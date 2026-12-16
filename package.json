@@ -1,0 +1,53 @@
+{
+  "name": "ares-game-factory",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node tools/start.mjs",
+    "test:highlights": "node --test checks/highlights/*.test.mjs checks/phase5b/*.test.mjs studio/highlights/share/*.test.mjs studio/highlights/portable/*.test.mjs library/next-dna/*.test.mjs studio/orchard/tests/*.test.mjs && node checks/capture-highlights.mjs && node studio/highlights/editorial/verify.mjs --reels",
+    "test:highlights-ui": "node checks/highlights/guide.mjs && node checks/highlights/flow.mjs && node checks/highlights/modes.mjs && node checks/clip-takeover/browser.mjs",
+    "pack:highlights": "node checks/highlights/pack.mjs",
+    "pack:workbench": "node --experimental-vm-modules checks/phase5c/standalone.mjs",
+    "pack:studio": "node --experimental-vm-modules checks/phase5c/collection.mjs",
+    "test:kit": "node checks/phase5c/kit-ui.mjs",
+    "test:composition": "node --test checks/phase5d/author-choice.test.mjs checks/phase5d/arrange.test.mjs library/goal-advice/tests/*.test.mjs library/decision-contracts/*.test.mjs && node checks/phase5d/arrangement-census.mjs && node checks/phase5d/shorts.mjs && node checks/phase5c/compile-visual.mjs",
+    "test:composition-ui": "node checks/phase5d/arrange-ui.mjs && node checks/phase5d/authoring-ui.mjs",
+    "test:shorts": "node checks/phase5d/reels-ui.mjs",
+    "test:weave": "node --test checks/phase5c/*.test.mjs fusion/clarity/tests/*.test.mjs fusion/questions/tests/*.test.mjs production/goals/*.test.mjs research/opensource/authoring/*.test.mjs",
+    "test:forge": "node --test checks/forge-core/*.test.mjs checks/phase5/*.test.mjs production/advisor/tests/*.test.mjs production/forge/*/tests/*.test.mjs library/dna/*.test.mjs library/recovery/*.test.mjs fusion/forge/tests/*.test.mjs",
+    "test:forge-ui": "node checks/forge-core/experience.mjs && node checks/forge-core/offline-wins.mjs && node checks/forge-core/recovery.mjs",
+    "study": "node production/forge/study.mjs",
+    "build:forge": "node production/forge/build.mjs",
+    "test": "node --test checks/*.test.mjs library/*.test.mjs */tests/*.test.mjs production/pipeline/tests/*.test.mjs checks/discovery/*.test.mjs library/volumes/*/*.test.mjs checks/cover-extra/*.test.mjs checks/cover-extra/phase4*/*.test.mjs checks/role-facets/*.test.mjs studio/actual/tests/*.test.mjs studio/mixer/tests/*.test.mjs studio/scope/tests/*.test.mjs studio/intake/tests/*.test.mjs fusion/planner/tests/*.test.mjs library/capabilities/tests/*.test.mjs production/deck/tests/*.test.mjs",
+    "verify": "node checks/verify.mjs && node checks/after.mjs",
+    "test:search": "node checks/discovery/test-search.mjs && node checks/discovery/holdout.mjs",
+    "test:atlas": "node checks/browser-atlas.mjs",
+    "test:studio": "node checks/filter-browser.mjs && node checks/studio-flow.mjs",
+    "test:covers": "node checks/official-probe.mjs && node checks/phase4-covers.mjs && node checks/extra-covers-browser.mjs",
+    "test:trio": "node checks/trio-through-atlas.mjs && node studio/scope/tests/browser.mjs",
+    "test:delivery": "node checks/start-four.mjs && node checks/delivery-browser.mjs && node production/pipeline/tests/edition-browser.mjs && node checks/build-four.mjs",
+    "demo": "node tools/example.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "smoke:browser": "node tools/browser.mjs",
+    "start:alpine": "node games/alpine/tools/server.mjs",
+    "host:alpine": "node integration/alpine/compare.mjs",
+    "host:juice": "node integration/juice/host.mjs",
+    "build:editor": "node games/editor/build.mjs",
+    "build:alpine": "node games/alpine/tools/distribute.mjs .local/alpine/tour22-create tour22-create",
+    "build:juice": "node tools/build-juice.mjs",
+    "test:team": "node --test tools/*.test.mjs production/authoring/authoring.test.mjs lab/tidebreak/tools/rules.test.mjs games/alpine/checks/rules.test.mjs production/shipping/sample/tests/rules.test.mjs",
+    "test:skill": "npm --prefix skills/zaochang-game-director test",
+    "check:progress": "node tools/compare-rounds.mjs --rounds 18,19,20,21,22 && node checks/phase6/branch22/overlap.mjs && node checks/phase6/branch22/isolate.mjs",
+    "check:assets": "node tools/assets.mjs",
+    "check:team": "npm run check:assets && npm run smoke && npm run test:team && npm run test:skill && npm run check:progress",
+    "check:all": "npm run check:team && npm test && npm run test:forge && npm run test:weave"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2"
+  }
+}
