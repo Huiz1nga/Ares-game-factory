@@ -1,0 +1,16 @@
+# Keep exact bytes of the fixed fixtures and signed release inputs on every OS.
+* -text
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.mp4 binary
+*.woff2 binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.gz binary
+*.jpeg binary
+*.wav binary
+*.jsonl -diff
+*.sha256 -diff
+games/editor/editor.template.html -diff
+integration/alpine/demo.html -diff
