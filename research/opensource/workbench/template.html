@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>玩法实验室 · 造场</title>
+<style>
+:root{--paper:#f6f4eb;--card:#fffefa;--ink:#1a263f;--muted:#55627a;--line:#d3d8da;--wash:#eef1ed;--blue:#235a77;--aqua:#d5f4e6;--accent:#11594e;--gold:#ffbd39;--ring:#2065ab;--shadow:#1b30400d;color-scheme:light}
+:root[data-theme=dark]{--paper:#101a2b;--card:#1a263f;--ink:#fff5d8;--muted:#becbe1;--line:#3a4b65;--wash:#243650;--blue:#aae2ff;--aqua:#164853;--accent:#7ffff0;--ring:#ffcf60;--shadow:#0b112029;color-scheme:dark}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+button,input,select,a{font:inherit;color:inherit;touch-action:manipulation}
+button,select,a{cursor:pointer}
+button{border:0;border-radius:10px;background:none;padding:6px 12px;font-weight:650}
+a{color:var(--blue);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+main{width:min(1160px,100%);margin:auto;padding:22px 24px}
+header,.row,.tabs,.foot,.actions,.labels,.buttons,.head{display:flex;gap:10px;align-items:center}
+header,.head,.foot{justify-content:space-between}
+header{margin-bottom:20px}
+h1{font-size:27px;letter-spacing:1px}
+#brand{width:48px;flex:none}
+.sub{font-size:14px;color:var(--muted);margin:1px 0}
+#theme{flex:none;display:flex;gap:6px;align-items:center;min-height:44px;background:var(--card);border:1px solid var(--line)}
+#theme svg{width:19px;fill:var(--ink)}
+.controls{display:grid;grid-template-columns:1.55fr 1fr 1fr auto;gap:10px;align-items:end}
+.controls label{font-size:14px;color:var(--muted);font-weight:650;min-width:0;display:block}
+input,select{background:var(--card);border:1px solid var(--line);padding:9px 12px;border-radius:12px;width:100%;min-height:46px;display:block;color:var(--ink);margin-top:5px;font-size:16px;font-weight:500}
+input::placeholder{color:var(--muted)}
+#clear,#top{color:var(--blue);min-height:44px}
+.tabs{margin:12px 0 17px;gap:6px;flex-wrap:wrap}
+.tabs button{background:var(--wash);font-size:15px;padding:7px 16px;min-height:40px;border-radius:28px}
+.tabs button[aria-pressed=true]{color:var(--card);background:var(--ink)}
+.tabs button:hover,#clear:hover,#theme:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+#match{margin-left:auto;color:var(--accent);font-weight:650;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(350px,1fr);gap:20px;align-items:start}
+.panel{background:var(--card);border-radius:21px;border:1px solid var(--line);box-shadow:0 5px 16px var(--shadow);min-width:0;overflow:hidden}
+#hero{scroll-margin-top:8px}
+#poster{position:relative;isolation:isolate;background:#77d7d1}
+#poster svg{display:block;width:100%;height:auto}
+#ribbon{position:absolute;top:14px;left:15px;color:#fff5d8;background:#1a263f;padding:5px 12px;border-radius:16px;font-size:13px;font-weight:bold}
+.copy{padding:17px 21px 20px}
+.labels{color:var(--accent);gap:7px;font-size:14px;font-weight:700;flex-wrap:wrap}
+h2{font-size:24px;line-height:1.35;margin:6px 0 7px}
+#prompt{font-size:16px;color:var(--muted)}
+.actions{margin:15px 0 11px}
+.actions button{flex:1;align-self:stretch;min-height:52px;border:1px solid var(--line);background:var(--wash);font-size:16px;padding:8px 6px}
+.actions button[aria-pressed=true]{background:var(--aqua);border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.actions button:hover{border-color:var(--accent)}
+.actions strong{display:block;font-size:18px}
+#readout{font-size:15px;border-left:3px solid var(--gold);padding:1px 0 1px 11px}
+.where{margin-top:16px;padding:12px 14px;border-radius:13px;background:var(--wash);font-size:14px}
+.where strong{display:block;margin-bottom:3px;color:var(--blue);font-size:15px}
+#go,.call{display:flex;align-items:center;justify-content:center;gap:11px;background:var(--gold);color:#17233a;border-radius:13px;font-weight:800;min-height:50px;text-decoration:none;margin-top:13px;padding:7px 10px;text-align:center}
+#go:hover,.call:hover{background:#ffcc66}
+#go{flex:1}#go span{font-size:21px}#full{font-size:14px;font-weight:700;border:1px solid var(--line);padding:12px 9px;border-radius:12px;margin-top:13px;text-decoration:none}#full:hover{background:var(--wash)}
+.head{padding:16px 19px 13px;border-bottom:1px solid var(--line);font-size:15px}
+.head a{font-size:14px}
+#list{max-height:580px;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;padding:6px;scroll-padding-block:8px}
+.entry{display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:13px 11px;min-height:81px;border-radius:13px}
+.entry + .entry{border-top:1px solid var(--line)}
+.entry:hover{background:var(--wash)}
+.entry[aria-pressed=true]{background:var(--aqua);border-color:transparent;color:var(--accent)}
+.entry[aria-pressed=true]+.entry{border-top-color:transparent}
+.entry svg{flex:0 0 52px;height:50px;width:52px}
+.entry span{flex:1;font-size:16px}
+.entry small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-bottom:4px}
+.entry[aria-pressed=true] small{color:var(--accent)}
+.entry i{font-size:21px;color:var(--muted);font-style:normal}
+.entry em{font-style:normal;font-weight:700;color:var(--accent);margin-right:6px}
+#empty{padding:36px 18px;text-align:center;max-width:620px;margin:auto}
+#empty p{color:var(--muted);margin:12px 0}
+#empty button{margin:12px auto 0}
+.foot{color:var(--muted);font-size:14px;margin-top:12px}
+#jumpList{display:none}[hidden]{display:none!important}
+@media(max-width:860px){
+ main{max-width:640px;padding:17px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:16px}#jumpList{display:inline-flex;min-height:36px;font-size:15px;font-weight:650}
+ #list{max-height:none}
+ .controls{grid-template-columns:1fr 1fr auto;gap:7px}
+ .controls label:first-child{grid-column:1/-1}
+ .tabs{gap:6px}.tabs button{padding:7px 14px}
+ #match{margin-left:0}
+ .copy{padding:16px}
+}
+@media(max-width:525px){
+ main{padding:13px 11px}
+ header{position:relative;align-items:flex-start;margin-bottom:12px}
+ header>.row{display:block;width:100%}
+ #brand{position:absolute;top:0;width:33px}
+ h1{font-size:20px;padding-left:40px;min-height:35px;display:flex;align-items:center;letter-spacing:0}
+ .sub{font-size:13px;line-height:1.45;margin:6px 0 0}
+ #theme{position:absolute;right:0;top:-5px;font-size:13px;min-height:42px;padding:6px 9px}
+ .controls{grid-template-columns:1fr 1fr;gap:5px 7px}
+ .controls label:first-child{grid-column:1 / 3;grid-row:1}
+ .controls label:first-child input{width:calc(100% - 60px)}
+ #clear{grid-column:2;grid-row:1;justify-self:end;align-self:end;padding-inline:5px;font-size:15px}
+ input,select{min-height:43px;margin-top:2px;padding:7px;font-size:16px}
+ .controls label{font-size:13px}
+ .tabs{margin:9px 0 12px;gap:5px}
+ .tabs button{font-size:14px;padding:5px 10px;min-height:38px}
+ #match{width:100%;font-size:13px}
+ .panel{border-radius:16px}
+ .copy{padding:12px}
+ h2{font-size:20px}#prompt{font-size:15px}.actions{gap:8px;margin:11px 0}
+ .actions button{font-size:15px}.actions strong{font-size:16px}
+ .entry{gap:9px;padding:11px 6px}
+ .entry span{font-size:15px}
+ .entry svg{flex-basis:43px;width:43px;height:44px}
+ #ribbon{font-size:12px;top:9px;left:9px;padding:3px 9px}
+ #readout{font-size:14px}.where{padding:10px;margin-top:11px}
+ .foot{font-size:13px}
+}
+</style></head>
+<body><main>
+<header><div class="row">
+<svg id="brand" aria-hidden="true" viewBox="0 0 50 50"><rect x="1" width="48" height="48" y="1" fill="#1a263f" rx="14"/>
+<path fill="#ffbd39" d="M8 18 25 8l17 10-17 10z"/><path fill="#7ffff0" d="M9 24l16 10 16-10v7L25 42 9 31z"/><path d="M25 13v10m-5-5h10" stroke="#1a263f" stroke-width="3"/></svg>
+<div><h1>造场 · 玩法实验室</h1><p class="sub">这是另一个实验，没有自动改动你的游戏。</p></div></div>
+<button id="theme" type="button" aria-label="切换明暗"></button></header>
+<div class="controls" id="filters">
+<label>想试什么动作？<input id="search" type="search" placeholder="搜架桥、松手、装货…" maxlength="80"></label>
+<label>想观察什么变化？<select id="effect"><option value="">全部影响</option></select></label>
+<label>第一步怎么选？<select id="decision"><option value="">全部决策</option></select></label>
+<button id="clear" type="button">清空</button>
+</div>
+<div class="tabs" role="group" aria-label="按动作筛选"><span id="match" hidden></span></div>
+<a id="jumpList" href="#results">挑选其他实验 ↓</a>
+<div class="grid" id="grid">
+<section id="hero" class="panel" aria-labelledby="question">
+<div id="poster"><div id="art" aria-hidden="true"></div><div id="ribbon"></div></div>
+<div class="copy">
+<div class="labels"><span id="crumb"></span></div>
+<h2 id="question" tabindex="-1"></h2><p id="prompt"></p>
+<div class="actions" aria-label="任选一个，比较两种结果"><button id="a"></button><button id="b"></button></div>
+<div id="readout" role="status"></div>
+<div class="where"><strong id="hint"></strong><span id="step"></span></div>
+<div class="buttons"><a id="go" target="_blank" rel="noopener noreferrer"></a><a id="full" target="_blank" rel="noopener noreferrer" hidden>看整册 ↗</a></div>
+</div></section>
+<section class="panel" id="results" aria-label="实验列表">
+<div class="head"><strong id="count" aria-live="polite"></strong><a href="#filters" id="back">重新筛选 ↑</a></div>
+<div id="list"></div>
+</section>
+</div>
+<section class="panel" id="empty" hidden><h2>没有同时符合的实验</h2><p>试试去掉一个条件，或只搜动作，比如“起跳”。</p><button class="call" id="reset">查看全部实验</button></section>
+<footer class="foot"><span>5 本实验册 · 28 个片段<br>索引展示固定条件下的结果</span><a href="#filters" id="top">回到筛选 ↑</a></footer>
+</main>
+<script>
+'use strict'
+;(()=>{
+/*APP*/
+})()
+</script></body></html>

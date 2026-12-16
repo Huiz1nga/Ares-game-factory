@@ -1,0 +1,156 @@
+{
+  "counts": {
+    "repos": 449,
+    "entries": 492,
+    "fixed": 434,
+    "leadOnly": 15,
+    "lead": 17,
+    "external": 0,
+    "pending": 2,
+    "review": 20
+  },
+  "fixedEntries": 475,
+  "primaryHashChecked": 475,
+  "byDevice": {
+    "touch": 15,
+    "pointer": 8,
+    "keyboard": 3,
+    "gamepad": 7,
+    "logic": 15,
+    "unknown": 417
+  },
+  "tests": [
+    {
+      "q": "手动移动防误触",
+      "k": "move",
+      "device": "touch",
+      "first": "open-era/OpenGames",
+      "source": "https://github.com/open-era/OpenGames/blob/c37c04ef77da00f0960bdaff9cfd2ef2ec4e5c04/engine/input/input-manager.ts#L171-L195",
+      "cases": [
+        {
+          "value": 11,
+          "began": false,
+          "held": false,
+          "cleared": true,
+          "summary": "未启动 → 保持静止 → 甲取消后停止"
+        },
+        {
+          "value": 12,
+          "began": false,
+          "held": false,
+          "cleared": true,
+          "summary": "未启动 → 保持静止 → 甲取消后停止"
+        },
+        {
+          "value": 13,
+          "began": true,
+          "held": true,
+          "cleared": true,
+          "summary": "已移动 → 乙松开后继续 → 甲取消后停止"
+        }
+      ],
+      "original": {
+        "repos": 16,
+        "entries": 16,
+        "fixed": 16,
+        "leadOnly": 0,
+        "lead": 0,
+        "external": 0,
+        "pending": 0,
+        "review": 1
+      }
+    },
+    {
+      "q": "换手轮流",
+      "k": "turn",
+      "device": "logic",
+      "first": "boardgameio/boardgame.io",
+      "source": "https://github.com/boardgameio/boardgame.io/blob/47adef2b46e375999931209ba7b41e9654c506e1/src/core/flow.ts#L466-L477",
+      "cases": [
+        {
+          "value": 2,
+          "player": "乙",
+          "count": 0,
+          "skipped": 2,
+          "canPass": false,
+          "summary": "前两次不计步 → 自动交给乙"
+        },
+        {
+          "value": 3,
+          "player": "甲",
+          "count": 2,
+          "skipped": 2,
+          "canPass": true,
+          "summary": "前两次不计步 → 甲可继续，也可交棒"
+        },
+        {
+          "value": 4,
+          "player": "甲",
+          "count": 2,
+          "skipped": 2,
+          "canPass": true,
+          "summary": "前两次不计步 → 甲可继续，也可交棒"
+        }
+      ],
+      "original": {
+        "repos": 5,
+        "entries": 5,
+        "fixed": 5,
+        "leadOnly": 0,
+        "lead": 0,
+        "external": 0,
+        "pending": 0,
+        "review": 0
+      }
+    },
+    {
+      "q": "资源经营交单",
+      "k": "order",
+      "device": "logic",
+      "first": "e308js/e308",
+      "source": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts#L27-L31",
+      "cases": [
+        {
+          "value": 4,
+          "stock": 20,
+          "demand": 4,
+          "coins": 0,
+          "accepted": false,
+          "summary": "拒单 · 余 20 件 / 4 点需求 / 0 币"
+        },
+        {
+          "value": 5,
+          "stock": 0,
+          "demand": 0,
+          "coins": 40,
+          "accepted": true,
+          "summary": "成交 · 余 0 件 / 0 点需求 / 40 币"
+        },
+        {
+          "value": 6,
+          "stock": 0,
+          "demand": 1,
+          "coins": 40,
+          "accepted": true,
+          "summary": "成交 · 余 0 件 / 1 点需求 / 40 币"
+        }
+      ],
+      "original": {
+        "repos": 4,
+        "entries": 5,
+        "fixed": 4,
+        "leadOnly": 0,
+        "lead": 0,
+        "external": 0,
+        "pending": 0,
+        "review": 0
+      }
+    }
+  ],
+  "patch": {
+    "sameRepoDedup": true,
+    "newRepoFixture": true,
+    "rejected": 8
+  },
+  "ui": "Node 模拟 DOM 事件，没有启动浏览器或设备"
+}

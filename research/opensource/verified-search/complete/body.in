@@ -1,0 +1,69 @@
+<main>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#14543f"/><path d="M7 24h7V13h9V8h6M7 29h13v-9h8" stroke="#bceac5" stroke-width="3" fill="none"/><circle cx="29" cy="20" r="4" fill="#ffc46b"/></svg>造场 · 研发参考</div><span class="muted">本地索引　/　离线可查</span></header>
+<div id="deckhead">
+<div><h1>从玩家的决定开始查</h1><p class="intro">找一条规则，改一个条件，再看哪些选择还成立。</p></div>
+<div class="numbers"><div><b>465</b>仓库</div><div><b>500</b>依据卡</div><div><b>15</b>仅线索仓</div></div>
+</div>
+<div class="tabs" id="tabs" aria-label="按操作找例子">
+<button data-track="双人协作与烹饪">双人做餐 · 新增</button>
+<button data-track="move">移动防误触</button><button data-track="turn">换手轮流</button>
+<button data-track="order">经营交单</button><button data-track="replay">改版复验</button>
+<button data-track="本批核验">前批操控 8 仓</button>
+</div>
+<div class="box" id="query">
+<div class="field"><input id="q" type="search" maxlength="240" placeholder="搜动作、仓名或文件名，例如「合成」" aria-label="查询条件" autocomplete="off"><button id="reset">重置</button></div>
+<div class="controls">
+<label>机制<select id="mechanism"></select></label>
+<label>输入方式<select id="device"></select></label>
+<label>证据状态<select id="status"></select></label>
+<label>许可状态<select id="licenseStatus"></select></label>
+</div>
+<div class="row tools"><details id="more"><summary>按许可名称、环境、用途或玩法筛选</summary>
+<div class="controls">
+<label>许可名称<select id="license"></select></label>
+<label>上游环境<select id="engine"></select></label>
+<label>用途类型<select id="role"></select></label>
+<label>玩法方向<select id="topic"></select></label>
+</div></details><label><input type="checkbox" id="literal"> 只匹配原文</label></div>
+</div>
+<section class="box" id="recipe" hidden>
+<div class="row"><h3>只调一个时间，还有几种做法？</h3><small>本地九步实验 · 已记录结果</small></div>
+<p>两人轮流备料，合成和交单各用一步。双梨盏、蜜梨花、鲜梨露分别值 3、5、4 币，九步内攒够 8 币。</p>
+<div class="experiment">
+<div class="choices">
+<label>蜜梨花截止<select id="due"><option value="9">第 9 步</option><option value="8">第 8 步</option></select></label>
+<label>鲜梨露开单<select id="arrival"><option value="5">第 5 步</option><option value="9">第 9 步</option></select></label>
+</div>
+<div><output id="paths" aria-live="polite"></output><div id="why"></div></div>
+</div>
+<div class="links"><button data-ref="coop-cooking/queue">查订单节奏</button><button data-ref="coop-cooking/mix">查配方核对</button><button data-ref="coop-cooking/invite">查换手提示</button><button data-ref="coop-cooking/teach">查教学反例</button></div>
+<details><summary>为什么两项叠加会断掉所有路线？</summary>
+<p>两格共用。拿料、切梨、合成和交单各耗一步。订单开放时才能合成，每单只收一次，交付才入账。材料顺序不同分别计数。</p>
+<p>双梨盏要两份鲜梨，4 步做完，最晚第 4 步交。蜜梨花要梨片加蜂蜜，需 5 步。鲜梨露要鲜梨加蜂蜜，需 4 步。双梨盏加鲜梨露合计只有 7 币，所以必须交蜜梨花。</p>
+<p>蜜梨花提前到第 8 步截止，就得先做它。此时若鲜梨露第 9 步才开单，剩一步来不及合成并交付。试着只改回其中一项。</p>
+</details>
+<small>计数只适用于这套规则，不能当作胜率或上游实测。切换选项不会改动任何游戏。</small>
+</section>
+<div id="probe" class="box" hidden></div>
+<!--PREVIEW-->
+<div class="row" id="counts"><h2 id="n" aria-live="polite"></h2><span class="muted" id="breakdown"></span></div>
+<div id="parsed" class="hint"></div>
+<div id="results"></div>
+<div id="empty" class="box" hidden>未找到同时满足这些条件的记录。可以减少一项筛选，或者改用原文查找。</div>
+<div id="pager"><button id="prev">上一页</button><span id="position"></span><button id="next">下一页</button></div>
+<footer>
+<details id="method"><summary>统计口径与授权边界</summary>
+<p>按 GitHub 仓主和仓名忽略大小写计算。457 个原有仓库加 8 个新仓库，共 465 个。513 条原记录中有 13 组同仓同版本的相同观察，折叠为 500 张依据卡。展开依据可以查看合并前的定位和建议。</p>
+<p>450 仓有固定实现，15 仓只有线索。共 17 仓含线索，因为其中 2 仓另有实现。工具、例程和原型也计入仓库数，不能视作可直接运行的游戏数量。公开记录未标设备时保留未知。</p>
+<p>443 仓有常规代码许可出处，20 仓需核对适用范围，2 仓许可待核。许可定位不授权复制实现、引擎、角色、音乐、字体、品牌或第三方素材。判断前请核对原文。</p>
+</details>
+<details><summary>临时加载本地扩展</summary>
+<p>仅接受 version 1 的 records 文件。内存中处理，不上传或持久保存。同仓同版本已有观察不会重复添加，新条目按扩展声明展示。465 仓底库已含本次 8 仓。</p>
+<input type="file" id="file" aria-label="选择本地扩展" accept=".json,application/json"><button id="remove" disabled>移除临时扩展</button>
+<output id="patchInfo" role="status"></output></details>
+<p>点击「查依据」在本页查看版本、行号与许可范围。只有点击 GitHub 链接才需联网。</p>
+</footer>
+</main>
+<dialog id="proof" aria-labelledby="proofTitle">
+<div class="row close"><b>依据与限制</b><button id="dismiss">关闭</button></div><div id="proofBody"></div>
+</dialog>
