@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>燃雪山脊　/　全山接力联调</title>
+<style>
+*{box-sizing:border-box}html{background:#091423;color:#f4f7fc;font:15px/1.6 "Microsoft YaHei UI",sans-serif}body{margin:0 auto;max-width:1470px;padding:25px 3vw}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}small{font:italic 850 13px Arial;color:#e4ff4a;letter-spacing:.09em}h1{font-size:clamp(23px,2.1vw,35px);letter-spacing:-.035em;line-height:1.4;margin:0}main{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:25px}#stage{height:min(68vh,780px);min-height:490px;position:relative;background:#172639;border-radius:12px;overflow:hidden}#stage.portrait{aspect-ratio:9/16;max-width:100%;margin:auto}iframe{border:none;position:absolute;inset:0;width:100%;height:100%}button{background:#16263a;color:#ecf4ff;border-radius:9px;padding:11px 15px;border:1px solid #375069;cursor:pointer;font:inherit;font-weight:bold;text-align:left}button[aria-pressed=true]{color:#e4ff4a;border-color:#daee4c;background:#25342c}button:disabled{opacity:.48}button:hover{filter:brightness(1.13)}button b{display:block;margin-top:5px;font-size:13px;font-weight:500}aside{display:grid;gap:11px;align-content:start}#fields{display:grid;grid-template-columns:1fr 1fr;margin:6px 0;gap:2px 11px}dt,dd{margin:0;padding:6px 0;border-bottom:1px solid #213347}dt{color:#aac1d6}dd{text-align:right;font-weight:bold}p{color:#b6c9df;margin:0;font-size:14px}#read,#total{font-size:13px;color:#b7c9df}footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}#event{color:#e4ff4a;font-weight:bold}#read{margin-top:10px}aside span{color:#b6d0e6;font-weight:bold}#result{font-variant-numeric:tabular-nums}#tip{padding:13px;background:#122236;border-radius:9px}#toggles{display:flex;gap:8px}#toggles button{font-size:14px;padding:9px 13px}
+@media(max-width:890px){main{display:flex;flex-direction:column-reverse;gap:13px}aside{grid-template-columns:1fr 1fr}aside span,#fields,aside p,#tip{display:none}#stage{min-height:310px;height:64dvh}#stage.portrait{height:68dvh;min-height:345px}body{padding:12px 14px}button{font-size:14px;padding:10px}button b{font-size:11px}header{margin-bottom:10px}#total{font-size:11px;text-align:right;max-width:36%}#read{font-size:12px}}
+</style></head>
+<body>
+<header><div><small>ALPINE LINE　/　REMIX LAB</small><h1>一座山，两场比赛</h1></div><div id="total">等待读取玩家包</div></header>
+<main><section>
+<div id="stage"></div>
+<footer><div id="event" role="status">准备中</div><div id="toggles"><button id="view">竖屏</button><button id="quit" disabled>退出游戏</button></div></footer>
+<div id="read"></div><p id="result"></p>
+</section><aside><span>切换独立版本</span>
+<button id="original" disabled>01　双板 · 暮光标准赛<b>摩托 → 单板 → 翼装 → 双板</b></button>
+<button id="remix" disabled>02　摩托 · 轻松夜场<b>单板 → 双板 → 翼装 → 摩托</b></button>
+<dl id="fields"></dl>
+<div id="tip"><p>36 道不变。双板暮光每秒 22 米，门宽 9 米。改成摩托夜场每秒 18 米，门宽 13 米。试试从高光接手，再把三门挑战另存到电脑。切换时会结束上一局。</p></div>
+<p>本页只读取这两个版本的玩家包。每版首次打开时按需下载，刷新前可从内存切回。</p>
+</aside></main>
+<script>
+const el=k=>document.getElementById(k),versions=["tour22-create", "tour22-night"],cache=new Map()
+let active=null,frame=null,release,ready,busy=false,total=0,acked=0
+const status=t=>el('event').textContent=t
+const controls=()=>{for(const k of ['original','remix','quit'])el(k).disabled=busy
+ el('quit').textContent=frame?'退出游戏':'重新载入'
+ el('original').setAttribute('aria-pressed',String(active===0))
+ el('remix').setAttribute('aria-pressed',String(active===1))}
+const summary=()=>{el('total').textContent='已读 '+cache.size+' 个玩家包　·　'+(total/1e6).toFixed(2)+' MB　·　释放 '+acked+' 次'}
+function show(c){
+ const terms={course:'赛道',sport:'装备',scene:'光照',speed:'起步速度',gateWidth:'基准门宽',target:'闪降门数'}
+ const map={tour:'全山接力',ski:'双板',board:'单板',bike:'越野摩托',summit:'越峰联赛',dash:'山脊闪降',skyline:'凌空终点',free:'自由滑行',glide:'翼装穿峡',sunset:'暮光',blue:'蓝调夜场'}
+ el('fields').replaceChildren()
+ for(const [k,name] of Object.entries(terms)){
+   const title=document.createElement('dt'),v=document.createElement('dd')
+   title.textContent=name
+   v.textContent=k==='target'&&c.course!=='dash'?'不适用':k==='sport'&&c.course==='glide'?'翼装':map[c[k]]||c[k]+({speed:' m/s',gateWidth:' m',target:' 门'}[k]||'')
+   el('fields').append(title,v)
+ }
+ el('read').textContent='alpine-line@'+versions[active]+'　/　'+map[c.course]+'　·　'+(c.course==='glide'?'翼装':map[c.sport])+'　·　'+map[c.scene]+'　·　'+c.speed+' m/s'
+}
+function latch(reg,ms){
+ return new Promise(ok=>{
+   const timer=setTimeout(()=>{reg(null);ok(false)},ms)
+   reg(()=>{clearTimeout(timer);reg(null);ok(true)})
+ })
+}
+addEventListener('message',e=>{
+ if(!frame||e.source!==frame.contentWindow||e.origin!=='null'||e.data?.slug!=='alpine-line')return
+ const msg=e.data
+ if(msg.type==='ZAOCHANG_DISPOSED'){release?.();return}
+ if(release)return
+ if(msg.type==='ZAOCHANG_READY'){
+   if(ready&&Object.entries(cache.get(active).game_config).some(([k,v])=>msg.rules[k]!==v)){status('配置回读错误');return}
+   show(msg.rules);status('待出发');ready?.()
+ }else if(msg.type==='ZAOCHANG_STARTED'){show(msg.rules);status('比赛中');el('result').textContent=''}
+ else if(msg.type==='ZAOCHANG_PAUSED')status(msg.paused?'比赛暂停':'比赛中')
+ else if(msg.type==='ZAOCHANG_END'){
+   status(msg.win?'已完赛':'未达标')
+   el('result').textContent=(msg.timeMs/1000).toFixed(2)+' 秒　/　通过 '+msg.passed+' 门　/　花式 '+msg.score+' 分'
+ }
+})
+async function choose(which){
+ if(busy||which===active&&frame)return
+ busy=true;controls()
+ try{
+   if(frame){
+     const ack=latch(fn=>release=fn,2400)
+     frame.contentWindow.postMessage({type:'ZAOCHANG_DISPOSE'},'*')
+     const ok=await ack
+     frame.remove();frame=null
+     if(!ok)throw Error('原场景未回复释放，请重新载入。')
+     acked++;summary();status('已退出')
+   }
+   el('result').textContent=''
+   if(which===null)return
+   status('载入版本…')
+   if(!cache.has(which)){
+     const r=await fetch('versions/alpine-line/'+versions[which]+'/play.json.gz')
+     if(!r.ok)throw Error('读取玩家包失败。')
+     const bytes=await r.arrayBuffer()
+     const s=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+     const pack=await new Response(s).json()
+     if(pack.game_metadata.game_id!=='alpine-line'||pack.game_metadata.version!==versions[which])throw Error('版本不符。')
+     cache.set(which,pack);total+=bytes.byteLength;summary()
+   }
+   active=which;const pack=cache.get(which)
+   const run='window.gameConfig='+JSON.stringify(pack.game_config).replaceAll('<','\\u003c')+';window.run("play")'
+   const start=latch(fn=>ready=fn,19000)
+   frame=document.createElement('iframe');frame.title='独立版本试玩';frame.setAttribute('sandbox','allow-scripts allow-downloads')
+   frame.srcdoc=pack.game_code.replace('</body>',()=>'<script>'+run+'<\/script></body>')
+   el('stage').append(frame)
+   if(!await start){frame.remove();frame=null;throw Error('未收到正确的开局设置。')}
+ }catch(e){status(e.message)}finally{busy=false;controls()}
+}
+el('original').onclick=()=>choose(0)
+el('remix').onclick=()=>choose(1)
+el('quit').onclick=()=>choose(frame?null:active??0)
+el('view').onclick=()=>{el('view').textContent=el('stage').classList.toggle('portrait')?'横屏':'竖屏'}
+if(location.protocol==='file:')status('请运行 node compare.mjs 后打开本机联调地址')
+else choose(0)
+</script></body></html>

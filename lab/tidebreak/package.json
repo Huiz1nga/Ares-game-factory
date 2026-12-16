@@ -1,0 +1,17 @@
+{
+  "name": "zaochang-tidebreak",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "造场原创像素机甲网页游戏与互动机库",
+  "scripts": {
+    "build": "node tools/export.mjs && node tools/workshop.mjs",
+    "test": "node --test tools/rules.test.mjs",
+    "check": "node tools/acceptance.cjs && node tools/check-hangar.cjs",
+    "benchmark": "node tools/speed.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2"
+  }
+}

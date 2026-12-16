@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>造场 · 雪峰巡灯</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--ink:#f5f7f2;--muted:#acbbc0;--edge:#32434b;--lime:#d4f68e;--dark:#0d171e;--sky:#83e4ed}
+body{margin:0;background:radial-gradient(ellipse at top left,#1d333e 0%,#0c161c 57%);min-height:100dvh;font:15px/1.5 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft Yahei',sans-serif;color:var(--ink);overscroll-behavior:none}
+main{max-width:1056px;margin:auto;padding:clamp(15px,4vw,38px) 16px 48px;padding-bottom:max(44px,env(safe-area-inset-bottom))}
+header,.bar,.hud,.buttons,.row,.pads,.chip,.actions,.tune{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:20px}
+.bug{color:var(--lime);letter-spacing:2px;font:750 12px/1.4 ui-monospace,monospace}
+.mini,small{font-size:12px;color:var(--muted)}
+h1{margin:5px 0 0;font-weight:780;letter-spacing:1px;font-size:clamp(26px,4vw,38px)}
+.chip{border-radius:50px;padding:5px 12px;font-size:12px;background:#0e1c23;color:#daecea;border:1px solid #334a53}
+.chip:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sky)}
+#view{aspect-ratio:16/9;isolation:isolate;background:#122432;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 14px 45px #0308104d}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+[hidden]{display:none!important}
+.hud{position:absolute;inset:12px 12px auto;pointer-events:none;font-size:13px;font-weight:650;text-shadow:0 1px 2px #0c1828}
+.hud span{background:#071a2ac9;border:1px solid #ffffff30;border-radius:20px;padding:5px 12px}
+#score{color:#fff7d8}
+#status{position:absolute;bottom:11px;left:12px;background:#112435df;color:white;padding:4px 10px;font-size:12px;font-weight:600;border-radius:7px;pointer-events:none}
+.bar{margin-top:16px;gap:8px}
+#hint{font-weight:670;color:#f1f5e7;min-height:24px;font-size:clamp(14px,2vw,17px)}
+button,select{font:inherit;font-size:14px;font-weight:650;border:1px solid var(--edge);background:#1d303a;border-radius:12px;color:var(--ink);min-height:44px;padding:9px 15px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button:active,.held{background:#48616c}
+.primary{color:#16241c;background:var(--lime);border-color:var(--lime)}
+.primary:active{background:#b2e985}
+.buttons{width:100%;margin-top:15px;justify-content:flex-start}
+.actions{gap:6px}
+#start{min-width:120px}
+#restore{margin-left:auto}
+.pads{margin:20px 0 14px;justify-content:center;gap:64px;user-select:none;-webkit-user-select:none}
+#pad{position:relative;border-radius:50%;background:radial-gradient(#263f49 25%,#162935 68%);border:1px solid #405560;width:126px;height:126px;touch-action:none;box-shadow:inset 0 2px 10px #19272c}
+#pad b{position:absolute;font-size:17px;line-height:20px;color:#d2e7e8;pointer-events:none}
+#pad b:nth-child(1){top:4px;left:calc(50% - 8px)}
+#pad b:nth-child(2){right:8px;top:calc(50% - 10px)}
+#pad b:nth-child(3){bottom:5px;left:calc(50% - 8px)}
+#pad b:nth-child(4){left:8px;top:calc(50% - 10px)}
+#knob{position:absolute;left:calc(50% - 23px);top:calc(50% - 23px);border-radius:50%;width:46px;height:46px;border:1px solid #a8ccd5;background:linear-gradient(145deg,#72949e,#345765);box-shadow:0 4px 10px #0005;pointer-events:none}
+#dash{width:84px;height:84px;border-radius:50%;color:#e9fcc3;border:1px solid #c6e68d82;box-shadow:inset 0 0 14px #bada6418;touch-action:none}
+#dash.held{background:var(--lime);color:var(--dark)}
+.tip{margin:8px 0 20px;text-align:center;font-size:13px;color:var(--muted)}
+.panel{padding:16px 0 0;border-top:1px solid var(--edge)}
+select{min-width:0;max-width:100%;padding:7px 10px}
+.row{margin:9px 0 0}
+.row label{font-size:14px;color:#cad8db}
+.row label select{display:block;margin-top:4px;width:100%}
+.tune{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#render{max-width:61%}
+summary{cursor:pointer;min-height:44px;padding:11px 0;font-weight:650;color:#c8dbdd}
+details{margin-top:17px;border-top:1px solid var(--edge)}
+p{margin:7px 0 13px}
+code,output{font:13px/1.65 ui-monospace,monospace}
+output{display:block;white-space:pre-wrap;color:#c4e8ec;font-variant-numeric:tabular-nums}
+textarea{display:block;width:100%;font:12px/1.45 monospace;background:#10212a;color:#d6e8ef;border:1px solid var(--edge);padding:10px;border-radius:8px;margin-top:9px}
+#error{border:1px solid #ab7f54;color:#ffdeaa;padding:10px;border-radius:12px}
+@media(min-width:760px){
+  .lower{display:grid;grid-template-columns:1.06fr 1fr;gap:32px;margin-top:8px}
+  .panel{padding:0;border:0}
+  .pads{margin-top:20px}
+  .buttons{margin-top:11px}
+  .tune{margin-top:12px}
+}
+@media(max-width:420px){
+  .buttons{gap:6px}
+  #start{min-width:94px}
+  button{padding:8px 12px;font-size:14px}
+  header{margin-bottom:14px}
+  #view{border-radius:13px}
+  .hud{inset:8px 8px auto}
+  .hud span{padding:3px 8px;font-size:12px}
+  #status{left:8px;bottom:8px;font-size:11px}
+  .bar{margin-top:12px}
+  #hint{min-height:42px}
+  .row label{font-size:13px}
+  .pads{gap:48px;margin:16px 0 10px}
+  #pad{width:116px;height:116px}
+  .tip{font-size:12px}
+}
+@media(max-width:354px){main{padding:13px 10px 30px}.buttons button{padding:7px 10px}#start{min-width:84px}.chip{padding:4px 8px}.row{gap:5px}.tune{gap:6px}select{padding:8px 5px;font-size:13px}}
+@media(orientation:landscape) and (max-height:520px){
+  main{padding:0 12px 40px}
+  header,.tip{display:none}
+  #view{margin:auto;max-width:min(100%,177.7778dvh);border-radius:0}
+  #status{top:54px;left:12px;bottom:auto}
+  .pads,.bar,.buttons{position:absolute;z-index:2;margin:0;pointer-events:none}
+  .pads{top:calc(min(100dvh,56.25vw) - 145px);left:max(22px,env(safe-area-inset-left));right:max(22px,env(safe-area-inset-right));justify-content:space-between}
+  .pads>*,.bar button,.buttons button{pointer-events:auto;background-color:#193641dd}
+  .pads #pad{background:#132e42af;width:108px;height:108px}
+  .buttons{left:auto;right:max(16px,env(safe-area-inset-right));width:auto;top:51px;gap:5px}
+  .buttons button{white-space:nowrap;font-size:13px;color:white;padding:8px 12px;min-width:auto!important}
+  .buttons button.primary{background:var(--lime);color:#122226}
+  .bar{left:50%;top:9px;transform:translateX(-50%);background:#112534c9;border-radius:20px;padding:4px 12px;width:max-content;max-width:58vw}
+  #hint{font-size:12px;text-align:center}
+  .lower{display:block}
+  .panel{margin:18px auto 0;max-width:560px}
+}
+</style></head><body><main>
+<header><div><div class="bug">造场　/　090</div><h1>雪峰巡灯</h1></div><span class="chip" id="chip">原版画布</span></header>
+<section id="view" aria-label="雪峰巡灯实机">
+<canvas id="classic" width="960" height="540" aria-label="游戏实景"></canvas>
+<canvas id="gpu" width="960" height="540" hidden aria-label="图形芯片绘制的雪峰"></canvas>
+<div class="hud"><span id="score">营灯 0 / 5</span><span id="fuel">灯油 45</span></div>
+<div id="status">高光接手点</div>
+</section>
+<div class="bar"><div id="hint" role="status">向下走回金圈，松开方向，停稳点灯。</div></div>
+<p id="error" role="alert" hidden></p>
+<div class="lower"><section>
+<div class="buttons"><button id="start" class="primary">接手这局</button><button id="restart">从头玩</button><button id="restore">回到高光</button></div>
+<div class="pads"><div id="pad" role="group" aria-label="方向摇杆，拖动或用方向键"><b>↑</b><b>→</b><b>↓</b><b>←</b><i id="knob"></i></div><button id="dash">冲刺</button></div>
+<p class="tip">拖动摇杆移动，松手刹停。键盘可用方向键和空格。</p></section>
+<section class="panel"><div class="row"><strong>画面</strong><select id="render" aria-label="画面"><option value="base">原版 · 960 × 540</option><option value="sharp">原画高清</option><option value="gl">雪岭新画面 · WebGL</option></select></div>
+<div class="row"><label for="size">高清与新画面的分辨率</label><select id="size"><option value="960">960 × 540</option><option value="1440" selected>1440 × 810</option><option value="1920">1920 × 1080</option></select></div>
+<div class="tune row"><label>场景<select id="world"><option value="alpine">雪岭</option><option value="dusk">落日</option><option value="neon">霓虹</option><option value="ink">水墨</option></select></label>
+<label>操控<select id="feel"><option value="flow">平顺</option><option value="snap">灵敏</option><option value="weight">惯性</option></select></label>
+<label>目标<select id="target"><option value="3">3 盏</option><option value="5" selected>5 盏</option><option value="7">7 盏</option></select></label></div>
+<p class="mini">改场景、操控或目标，会从头开新局。切换画面保留原地进度。</p>
+<div class="actions"><button id="copy">保存我的配置</button><button id="replay">原版同局回放</button></div>
+</section></div>
+<details id="stats"><summary>看画质与流畅度记录</summary>
+<output id="meter"></output><p class="mini">统计当前前台时段的绘制回调间隔，不代表屏幕实际呈现时间或耗电。原版与高清保持同一套绘制。WebGL 新场景只和同尺寸的 Metal 新场景配对。画面切换或暂停后重启会重新计时，请先导出需要的记录。</p>
+<div class="actions"><button id="save">导出本段记录</button><button id="clear">重新计时</button></div>
+</details><textarea id="receipt" aria-label="导出内容，可全选复制" rows="5" readonly hidden></textarea>
+</main><script>/*__TRAIL__*/</script>
+<script>const vertexSource=__VERTEX__;const fragmentSource=__FRAGMENT__;</script>
+<script>/*__BENCH__*/</script>
+</body></html>

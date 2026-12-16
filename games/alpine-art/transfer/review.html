@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>ALPINE / 07 • transition</title>
+<style>body{margin:0;background:#c9d7de}canvas{display:block}</style>
+<canvas id="sheet" width="1920" height="1152"></canvas>
+<script type="module">
+import * as T from '../../game/three.module.min.js'
+import {createSkier} from '../../game/alpine-rider.js'
+const out=document.querySelector('#sheet').getContext('2d')
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})
+renderer.setPixelRatio(1);renderer.setSize(640,768)
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,5/6,.045,44)
+const rider=createSkier(T);scene.add(rider.root)
+const sun=new T.DirectionalLight(0xffe0bc,3.2);sun.position.set(-3.8,5.1,2.3)
+sun.castShadow=true;sun.shadow.mapSize.set(1024,1024)
+Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:18})
+sun.shadow.bias=-.00018;sun.shadow.normalBias=.012;scene.add(sun)
+const rim=new T.DirectionalLight(0xb9deff,1.63);rim.position.set(3,2,-4);scene.add(rim)
+const fill=new T.HemisphereLight(0xb2d9ff,0xcedce9,1.29);scene.add(fill)
+const ground=new T.Mesh(new T.PlaneGeometry(50,50),new T.ShadowMaterial({opacity:.25,color:0x163658}))
+ground.rotation.x=-Math.PI*.5;ground.position.y=-.003;ground.receiveShadow=true;scene.add(ground)
+const fade=t=>{const k=Math.min(1,Math.max(0,t));return k*k*(3-2*k)}
+function pose(gear,u,exit){
+ const d=exit?1496-u*16:1100+u*19,wing=exit?1-fade((d-1486)/12):fade((d-1099)/17)
+ return {sport:'wing',gear,unfold:u,exit,wing,distance:d,time:11.1+(d-(exit?1496:1100))/33,
+   speed:exit?32:22+10*u,preload:exit?0:.48*(1-fade((d-1103)/8)),turn:.14,edge:.23,dive:.08,throttle:exit?0:.42}
+}
+const baseColor=out.createLinearGradient(0,0,0,384)
+baseColor.addColorStop(0,'#88a2b6');baseColor.addColorStop(1,'#ecf1f2')
+const v=(...p)=>new T.Vector3(...p)
+function draw(gear,x,y,u,exit,angle){
+ const p=pose(gear,u,exit)
+ rider.pose(p);scene.updateMatrixWorld(true)
+ const cameraDirection=angle==='side'?[1,.21,.13]:angle==='front'?[-.48,.45,-1]:[.305,.49,1]
+ const range=angle==='side'?5.86:4.77
+ const mid=v(0,.81,0)
+ camera.position.copy(mid).addScaledVector(v(...cameraDirection).normalize(),range);camera.lookAt(mid)
+ ground.position.y=-.003-5*fade(u);ground.material.opacity=.25*(1-fade(u*2))
+ renderer.render(scene,camera)
+ out.save();out.translate(x*320,y*384)
+ out.fillStyle=baseColor;out.fillRect(0,0,319,383);out.drawImage(renderer.domElement,0,0,319,383)
+ out.fillStyle='#112a41';out.font='bold 13px Segoe UI'
+ out.fillText(gear.toUpperCase()+'   /   '+Math.round(100*u)+'%     '+p.distance.toFixed(1)+' m',16,25)
+ out.fillStyle='#263f55';out.fillRect(16,350,288,3);out.fillStyle='#f34f24';out.fillRect(16,350,288*(exit?1-u:u),3)
+ out.restore()
+}
+window.renderSheet=(tag)=>{
+ const [phase,angle]=tag.split('-'),exit=phase==='land'
+ const list=[0,.148,.286,.46,.69,1]
+ if(exit)list.reverse()
+ for(const [y,gear] of ['ski','board','bike'].entries())for(const [x,u] of list.entries())draw(gear,x,y,u,exit,angle)
+ return renderer.getContext().getError()
+}
+window.ready=true
+</script></html>
