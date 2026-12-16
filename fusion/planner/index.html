@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f6f0">
+  <title>参考融合对照 · 造场</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./editor.mjs"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="对照页导航">
+      <a href="/" class="brand" aria-label="造场首页"><svg width="34" height="32" viewBox="0 0 38 34" fill="currentColor" aria-hidden="true"><path d="M10 2h27L24 15H12l6-6H3zm4 17h12l-6 6h15l-7 7H1z"/></svg>造场</a>
+      <span class="page">融合对照</span>
+      <button data-act="undo" id="undo" class="text" disabled><span data-icon="undo"></span>撤销</button>
+      <a class="text" href="/studio/">回创作室<span data-icon="exit"></span></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p id="notice" role="alert" hidden></p>
+    <section id="intro" aria-labelledby="headline">
+      <div class="intro-copy">
+        <div class="eyebrow"><i></i>参考实验室 &nbsp; / &nbsp; 01 — 03</div>
+        <h1 id="headline">拆开喜欢的游戏，<br>拼出<span>这一局。</span></h1>
+        <p>最多选三款，分别留下玩法、画风或手感。<br>拿掉一款试试，看看哪些选择真正改变了试玩。</p>
+        <div class="intro-actions">
+          <button data-act="sample" class="mint" disabled><span data-icon="stack"></span>加载三款示例</button>
+          <button data-act="search" class="outline" disabled><span data-icon="search"></span>自己挑选</button>
+        </div>
+      </div>
+      <img src="./layers.svg" width="560" height="420" alt="三层示意图分别绘有路线、配色和节奏，叠加成一局。">
+    </section>
+    <section id="recipe" hidden aria-labelledby="recipe-title"></section>
+    <section class="intent" aria-labelledby="intent-label">
+      <div class="between">
+        <label for="idea" id="intent-label">我的原话 <small>可留空</small></label>
+        <span id="meter">0 / 500</span>
+      </div>
+      <textarea id="idea" disabled rows="2" placeholder="想让玩家做什么？比如，沿途选一条航线，速度慢一点。"></textarea>
+      <p>编辑只保留在本页，确认后才会带入工作台。</p>
+    </section>
+    <section aria-labelledby="selection">
+      <div class="between heading">
+        <h2 id="selection">调整参考 <small id="count"></small></h2>
+        <button data-act="sample" id="example" class="text" hidden><span data-icon="stack"></span>加载示例</button>
+      </div>
+      <p class="helper">想要的部分可以让步，锁定的必须保留，排除的不能采用。移除前会先显示差异。</p>
+      <div id="books"><p role="status">正在读取本地百科…</p></div>
+    </section>
+    <section id="out" aria-label="试玩范围"></section>
+  </main>
+  <div id="dock" hidden>
+    <div class="wrap">
+      <div id="live" role="status"></div>
+      <button class="text" data-act="report">查看依据<span data-icon="down"></span></button>
+      <button class="primary" id="next" data-act="next">核对设计单<span data-icon="next"></span></button>
+    </div>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <dialog aria-labelledby="modal-title" id="modal"></dialog>
+  <noscript>请打开 JavaScript 再使用融合对照。</noscript>
+</body>
+</html>

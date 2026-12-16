@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>换你会怎么选 · 造场出品</title>
+<link rel="stylesheet" href="../../forge/player.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11191d;color:#f4f7ee;font:15px/1.55 system-ui,"Microsoft YaHei UI",sans-serif}
+main{width:min(100%,884px);margin:auto;padding:clamp(12px,3vw,28px)}
+header,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}
+header strong{letter-spacing:.04em}a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+nav a,footer button{border:0;background:#29363b;border-radius:10px;font-weight:650;min-height:44px;display:grid;place-items:center;padding:8px 14px}
+nav a[aria-current],#join{background:#c7fa92;color:#152b20}
+h1{margin:15px 0 4px;font-size:clamp(20px,3.5vw,29px);line-height:1.4}
+small{color:#aab8b9;font-size:13px}video{width:100%;border-radius:16px;aspect-ratio:16/9;background:#101516;display:block}
+#stage,video{margin:14px auto}#cue{margin:10px 0;font-weight:600}#file{margin-left:auto;color:#c7fa92;border-bottom:1px solid}
+footer+footer{margin-top:10px}#portable{color:#c7fa92}#portable:disabled{opacity:.7}details{margin-top:20px;border-top:1px solid #34434a;padding-top:14px;color:#d0dcdf}summary{cursor:pointer}p{margin:10px 0}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><strong>换你会怎么选 <small> / 内测</small></strong><nav aria-label="片号"></nav></header>
+<h1 id="caption">正在载入…</h1><small id="byline"></small>
+<video id="film" muted controls loop playsinline preload="auto"></video>
+<div id="stage" hidden></div>
+<p id="cue"></p>
+<footer>
+<button id="join" hidden>接手</button><button id="retry" hidden>重试这一刻</button>
+<button id="back" hidden>回看实机</button><a id="file" download>下载配方</a>
+</footer>
+<footer><button id="portable" disabled>下载这一步的可编辑版</button><small id="tip" role="status">用浏览器打开，改设置会从头开局。</small></footer>
+<details><summary>原片和另一种走法</summary><p id="main"></p><p id="other"></p></details>
+</main>
+<script type="module" src="./replay.mjs"></script>
+</html>

@@ -1,0 +1,668 @@
+{
+  "version": "Chrome/159.0.8154.58",
+  "before": true,
+  "source": {
+    "index": "e095650de31f157d07485a693808caf1777239b36f1616814cbc12d91defab17",
+    "editor": "18c06d367c85d63ed19dab8dc81c201fe96a7684c6c388170780d23e7bc47701"
+  },
+  "samples": {
+    "city": {
+      "bytes": 387463,
+      "sha256": "bfaacc13bc3f779cb26bc9b4da1852a76dfa640c0d7c3efa99079f2c9c264cb0",
+      "config": {
+        "engine": "circuit",
+        "world": "neon",
+        "feel": "snap",
+        "pattern": "sweep",
+        "difficulty": "normal",
+        "seed": 42,
+        "target": 5
+      }
+    },
+    "snow": {
+      "bytes": 387465,
+      "sha256": "0851dc1cc0b1d2ebdc4c25be20580bfa0c1794c4e27cf60e5c0f0eabebfcac96",
+      "config": {
+        "engine": "circuit",
+        "world": "alpine",
+        "feel": "snap",
+        "pattern": "sweep",
+        "difficulty": "normal",
+        "seed": 42,
+        "target": 5
+      }
+    },
+    "waterwheel": {
+      "bytes": 435054,
+      "sha256": "a27dc109e0f19de110a6269cf9d8c9a5444afab663ed4769dc32eaf036d24384",
+      "config": {
+        "engine": "quest",
+        "world": "ink",
+        "feel": "flow",
+        "pattern": "switch",
+        "difficulty": "hard",
+        "seed": 8961,
+        "target": 7,
+        "look": "spectrum",
+        "grade": [
+          "#080008",
+          "#181829",
+          "#4a4a52",
+          15,
+          10,
+          30,
+          0
+        ],
+        "tempo": "steady",
+        "challenge": "decision",
+        "composition": "waterwheel"
+      }
+    },
+    "station": {
+      "bytes": 435049,
+      "sha256": "dcd0bcb6fd76be52bbc3da70e1ef68ca93dca314ed666061eb9b5cfc68a08e74",
+      "config": {
+        "engine": "quest",
+        "world": "neon",
+        "feel": "flow",
+        "pattern": "switch",
+        "difficulty": "hard",
+        "seed": 8961,
+        "target": 7,
+        "look": "tech",
+        "grade": [
+          "#100800",
+          "#291800",
+          "#6b3108",
+          17,
+          15,
+          35,
+          15
+        ],
+        "tempo": "steady",
+        "challenge": "decision",
+        "composition": "station"
+      }
+    },
+    "relay": {
+      "bytes": 342611,
+      "sha256": "92d9034c1c056fe02fe7aecb692ce8d8e8800b3033e53ef92be9b79919431699",
+      "config": {
+        "engine": "relay",
+        "world": "ink",
+        "feel": "flow",
+        "pattern": "switch",
+        "difficulty": "hard",
+        "seed": 8961,
+        "target": 7,
+        "look": "spectrum",
+        "grade": [
+          "#080008",
+          "#181829",
+          "#4a4a52",
+          15,
+          10,
+          30,
+          0
+        ],
+        "tempo": "steady"
+      }
+    },
+    "layered": {
+      "bytes": 387547,
+      "sha256": "f8b550b0b2d0bfc2667e8d773b9074c0a36fca4a2fd5d1c4c19232984ae42fd9",
+      "config": {
+        "engine": "circuit",
+        "world": "neon",
+        "feel": "flow",
+        "pattern": "switch",
+        "difficulty": "hard",
+        "seed": 8961,
+        "target": 7,
+        "look": "tech",
+        "grade": [
+          "#100800",
+          "#291800",
+          "#6b3108",
+          17,
+          15,
+          35,
+          15
+        ],
+        "tempo": "steady"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "label": "city",
+      "step": "direct",
+      "bytes": 387501,
+      "sha256": "cd6a844e4e93d8a6f8822f62fc3d93c3c714ae7956bb8d700dfb982a49b331b3",
+      "delta": 38,
+      "same": false,
+      "insertions": [
+        {
+          "byte": 34,
+          "added": "<head>",
+          "left": "ml lang=\"zh-CN\">",
+          "right": "<meta charset"
+        },
+        {
+          "byte": 19239,
+          "added": "</head><body>",
+          "left": "e:28px}}</style>",
+          "right": "<main><header"
+        },
+        {
+          "byte": 19864,
+          "added": "=\"\"",
+          "left": "advanced\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 19902,
+          "added": "=\"\"",
+          "left": "\" data-challenge",
+          "right": " aria-describ"
+        },
+        {
+          "byte": 20580,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 20669,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 387456,
+          "added": "</body>",
+          "left": "'0')\n})</script>",
+          "right": "</html>"
+        }
+      ]
+    },
+    {
+      "label": "snow",
+      "step": "changed-from-city",
+      "bytes": 387503,
+      "sha256": "8186666eee4b8429a8c5982f973b9487cf5ca4d26ba65b912fdb5d474a57a917",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "city",
+      "step": "restored",
+      "bytes": 387501,
+      "sha256": "cd6a844e4e93d8a6f8822f62fc3d93c3c714ae7956bb8d700dfb982a49b331b3",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "city",
+      "step": "reopened",
+      "bytes": 387501,
+      "sha256": "cd6a844e4e93d8a6f8822f62fc3d93c3c714ae7956bb8d700dfb982a49b331b3",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "snow",
+      "step": "direct",
+      "bytes": 387503,
+      "sha256": "8186666eee4b8429a8c5982f973b9487cf5ca4d26ba65b912fdb5d474a57a917",
+      "delta": 38,
+      "same": false,
+      "insertions": [
+        {
+          "byte": 34,
+          "added": "<head>",
+          "left": "ml lang=\"zh-CN\">",
+          "right": "<meta charset"
+        },
+        {
+          "byte": 19239,
+          "added": "</head><body>",
+          "left": "e:28px}}</style>",
+          "right": "<main><header"
+        },
+        {
+          "byte": 19864,
+          "added": "=\"\"",
+          "left": "advanced\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 19902,
+          "added": "=\"\"",
+          "left": "\" data-challenge",
+          "right": " aria-describ"
+        },
+        {
+          "byte": 20580,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 20669,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 387458,
+          "added": "</body>",
+          "left": "'0')\n})</script>",
+          "right": "</html>"
+        }
+      ]
+    },
+    {
+      "label": "city",
+      "step": "changed-from-snow",
+      "bytes": 387501,
+      "sha256": "cd6a844e4e93d8a6f8822f62fc3d93c3c714ae7956bb8d700dfb982a49b331b3",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "snow",
+      "step": "restored",
+      "bytes": 387503,
+      "sha256": "8186666eee4b8429a8c5982f973b9487cf5ca4d26ba65b912fdb5d474a57a917",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "snow",
+      "step": "reopened",
+      "bytes": 387503,
+      "sha256": "8186666eee4b8429a8c5982f973b9487cf5ca4d26ba65b912fdb5d474a57a917",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "waterwheel",
+      "step": "direct",
+      "bytes": 435092,
+      "sha256": "3e9a8501b2aa0b9942aac00354c36f5191260ee77583f6f751e43f7e32519f88",
+      "delta": 38,
+      "same": false,
+      "insertions": [
+        {
+          "byte": 34,
+          "added": "<head>",
+          "left": "ml lang=\"zh-CN\">",
+          "right": "<meta charset"
+        },
+        {
+          "byte": 19239,
+          "added": "</head><body>",
+          "left": "e:28px}}</style>",
+          "right": "<main><header"
+        },
+        {
+          "byte": 19864,
+          "added": "=\"\"",
+          "left": "advanced\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 19902,
+          "added": "=\"\"",
+          "left": "\" data-challenge",
+          "right": " aria-describ"
+        },
+        {
+          "byte": 20580,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 20669,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 435047,
+          "added": "</body>",
+          "left": "'0')\n})</script>",
+          "right": "</html>"
+        }
+      ]
+    },
+    {
+      "label": "waterwheel",
+      "step": "restored",
+      "bytes": 435092,
+      "sha256": "3e9a8501b2aa0b9942aac00354c36f5191260ee77583f6f751e43f7e32519f88",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "waterwheel",
+      "step": "[data-keep=look]-reenabled",
+      "bytes": 435092,
+      "sha256": "3e9a8501b2aa0b9942aac00354c36f5191260ee77583f6f751e43f7e32519f88",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "waterwheel",
+      "step": "[data-keep=tempo]-reenabled",
+      "bytes": 435092,
+      "sha256": "3e9a8501b2aa0b9942aac00354c36f5191260ee77583f6f751e43f7e32519f88",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "waterwheel",
+      "step": "reopened",
+      "bytes": 435092,
+      "sha256": "3e9a8501b2aa0b9942aac00354c36f5191260ee77583f6f751e43f7e32519f88",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "station",
+      "step": "direct",
+      "bytes": 435087,
+      "sha256": "9a3e2de1cd209d1d4399018a11aa1ffdbe3e4919abf5769a2fe7e7d57152faae",
+      "delta": 38,
+      "same": false,
+      "insertions": [
+        {
+          "byte": 34,
+          "added": "<head>",
+          "left": "ml lang=\"zh-CN\">",
+          "right": "<meta charset"
+        },
+        {
+          "byte": 19239,
+          "added": "</head><body>",
+          "left": "e:28px}}</style>",
+          "right": "<main><header"
+        },
+        {
+          "byte": 19864,
+          "added": "=\"\"",
+          "left": "advanced\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 19902,
+          "added": "=\"\"",
+          "left": "\" data-challenge",
+          "right": " aria-describ"
+        },
+        {
+          "byte": 20580,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 20669,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 435042,
+          "added": "</body>",
+          "left": "'0')\n})</script>",
+          "right": "</html>"
+        }
+      ]
+    },
+    {
+      "label": "station",
+      "step": "restored",
+      "bytes": 435087,
+      "sha256": "9a3e2de1cd209d1d4399018a11aa1ffdbe3e4919abf5769a2fe7e7d57152faae",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "station",
+      "step": "[data-keep=look]-reenabled",
+      "bytes": 435087,
+      "sha256": "9a3e2de1cd209d1d4399018a11aa1ffdbe3e4919abf5769a2fe7e7d57152faae",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "station",
+      "step": "[data-keep=tempo]-reenabled",
+      "bytes": 435087,
+      "sha256": "9a3e2de1cd209d1d4399018a11aa1ffdbe3e4919abf5769a2fe7e7d57152faae",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "station",
+      "step": "reopened",
+      "bytes": 435087,
+      "sha256": "9a3e2de1cd209d1d4399018a11aa1ffdbe3e4919abf5769a2fe7e7d57152faae",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "relay",
+      "step": "direct",
+      "bytes": 342649,
+      "sha256": "2470886f6298160cb0511c9f8a248e10c5900f191623577e762c9ea04ecd0559",
+      "delta": 38,
+      "same": false,
+      "insertions": [
+        {
+          "byte": 34,
+          "added": "<head>",
+          "left": "ml lang=\"zh-CN\">",
+          "right": "<meta charset"
+        },
+        {
+          "byte": 19239,
+          "added": "</head><body>",
+          "left": "e:28px}}</style>",
+          "right": "<main><header"
+        },
+        {
+          "byte": 19864,
+          "added": "=\"\"",
+          "left": "advanced\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 19902,
+          "added": "=\"\"",
+          "left": "\" data-challenge",
+          "right": " aria-describ"
+        },
+        {
+          "byte": 20580,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 20669,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 342604,
+          "added": "</body>",
+          "left": "'0')\n})</script>",
+          "right": "</html>"
+        }
+      ]
+    },
+    {
+      "label": "relay",
+      "step": "restored",
+      "bytes": 342649,
+      "sha256": "2470886f6298160cb0511c9f8a248e10c5900f191623577e762c9ea04ecd0559",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "relay",
+      "step": "[data-keep=look]-reenabled",
+      "bytes": 342649,
+      "sha256": "2edce6ad367ef68b8a5d7c351300b352bfeae61f3abff1a323d04e1ff077e99f",
+      "delta": 38,
+      "same": false,
+      "reordered": {
+        "engine": "relay",
+        "world": "ink",
+        "feel": "flow",
+        "pattern": "switch",
+        "difficulty": "hard",
+        "seed": 8961,
+        "target": 7,
+        "tempo": "steady",
+        "look": "spectrum",
+        "grade": [
+          "#080008",
+          "#181829",
+          "#4a4a52",
+          15,
+          10,
+          30,
+          0
+        ]
+      }
+    },
+    {
+      "label": "relay",
+      "step": "[data-keep=tempo]-reenabled",
+      "bytes": 342649,
+      "sha256": "2470886f6298160cb0511c9f8a248e10c5900f191623577e762c9ea04ecd0559",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "relay",
+      "step": "reopened",
+      "bytes": 342649,
+      "sha256": "2470886f6298160cb0511c9f8a248e10c5900f191623577e762c9ea04ecd0559",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "layered",
+      "step": "direct",
+      "bytes": 387585,
+      "sha256": "34014307d67df54110eaa56347a2f3c914671bcfbf703b6d31f648516d4d5ba0",
+      "delta": 38,
+      "same": false,
+      "insertions": [
+        {
+          "byte": 34,
+          "added": "<head>",
+          "left": "ml lang=\"zh-CN\">",
+          "right": "<meta charset"
+        },
+        {
+          "byte": 19239,
+          "added": "</head><body>",
+          "left": "e:28px}}</style>",
+          "right": "<main><header"
+        },
+        {
+          "byte": 19864,
+          "added": "=\"\"",
+          "left": "advanced\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 19902,
+          "added": "=\"\"",
+          "left": "\" data-challenge",
+          "right": " aria-describ"
+        },
+        {
+          "byte": 20580,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 20669,
+          "added": "=\"\"",
+          "left": "s=\"layer\" hidden",
+          "right": "><input type="
+        },
+        {
+          "byte": 387540,
+          "added": "</body>",
+          "left": "'0')\n})</script>",
+          "right": "</html>"
+        }
+      ]
+    },
+    {
+      "label": "layered",
+      "step": "restored",
+      "bytes": 387585,
+      "sha256": "34014307d67df54110eaa56347a2f3c914671bcfbf703b6d31f648516d4d5ba0",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "layered",
+      "step": "[data-keep=look]-reenabled",
+      "bytes": 387585,
+      "sha256": "1435b4a87ef0f4ccedd045b4df6f30c97a01c1074d200a5a959cd8ba34760288",
+      "delta": 38,
+      "same": false,
+      "reordered": {
+        "engine": "circuit",
+        "world": "neon",
+        "feel": "flow",
+        "pattern": "switch",
+        "difficulty": "hard",
+        "seed": 8961,
+        "target": 7,
+        "tempo": "steady",
+        "look": "tech",
+        "grade": [
+          "#100800",
+          "#291800",
+          "#6b3108",
+          17,
+          15,
+          35,
+          15
+        ]
+      }
+    },
+    {
+      "label": "layered",
+      "step": "[data-keep=tempo]-reenabled",
+      "bytes": 387585,
+      "sha256": "34014307d67df54110eaa56347a2f3c914671bcfbf703b6d31f648516d4d5ba0",
+      "delta": 38,
+      "same": false
+    },
+    {
+      "label": "layered",
+      "step": "reopened",
+      "bytes": 387585,
+      "sha256": "34014307d67df54110eaa56347a2f3c914671bcfbf703b6d31f648516d4d5ba0",
+      "delta": 38,
+      "same": false
+    }
+  ],
+  "errors": [],
+  "outside": []
+}

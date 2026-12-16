@@ -1,0 +1,693 @@
+{
+  "version": "R17",
+  "reviewOnly": true,
+  "rows": [
+    {
+      "id": "east-golden-spatula",
+      "title": "金铲铲之战",
+      "url": "https://jcc.qq.com/",
+      "role": "B",
+      "before": "empty",
+      "evidence": {
+        "kind": "store-inset",
+        "source": "https://apps.apple.com/cn/app/%E9%87%91%E9%93%B2%E9%93%B2%E4%B9%8B%E6%88%98/id1478101301",
+        "locator": {
+          "file": "frames.json",
+          "ordinals": [
+            1,
+            2,
+            4
+          ],
+          "box": [
+            49,
+            22,
+            116,
+            60
+          ],
+          "representative": 4
+        },
+        "digest": "1a42fee3274c77ddbbf893c459d72bb8c37e2e8278dfa6717177f968d7492bb5"
+      },
+      "observation": "三张同作商品图的棋盘内框都偏亮，红蓝差较小。只取明暗与三色。",
+      "limit": "宣传图含排版，非原始实机截图。雪峰是本地布景，不推断雪地、镜头或原作画风。",
+      "trial": {
+        "mode": "preview",
+        "code": "alpine.spectrum",
+        "grade": [
+          "#adb5b5",
+          "#adcece",
+          "#addece",
+          73,
+          16,
+          28,
+          -9
+        ],
+        "ask": "只借棋盘里的浅色和明暗，场景沿用本地布景吗？"
+      }
+    },
+    {
+      "id": "console-pokemon-sword",
+      "title": "宝可梦 剑",
+      "url": "https://www.nintendo.com/us/store/products/pokemon-sword-switch/",
+      "role": "B",
+      "before": "empty",
+      "evidence": {
+        "kind": "unmeasured",
+        "source": "https://swordshield.pokemon.com/en-us/gameplay/version-exclusives/",
+        "locator": {
+          "section": "Pokémon Sword · Bea / Gordie",
+          "assets": [
+            "https://swordshield.pokemon.com/assets/img/screenshots/7_8_version_1.jpg",
+            "https://swordshield.pokemon.com/assets/img/screenshots/7_8_version_2.jpg",
+            "https://swordshield.pokemon.com/assets/img/screenshots/12_11_p19_01.jpg",
+            "https://swordshield.pokemon.com/assets/img/screenshots/12_11_p20_01.jpg"
+          ]
+        }
+      },
+      "observation": "官网有分版本角色和画廊，未取得可复核像素。",
+      "limit": "本机请求未完成。不能借另一版本、地区介绍、盒绘或角色属性推断场景光色。",
+      "trial": null
+    },
+    {
+      "id": "steam-2408840",
+      "title": "不炼丹，就会死",
+      "url": "https://store.steampowered.com/app/2408840/",
+      "role": "C",
+      "before": "empty",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/2408840/?l=schinese",
+        "lang": "schinese",
+        "digest": "b3692017f10dc6a18333bd4889708c270d3117a79d62d3fcff7c9cb5e0ac43b2",
+        "rule": "burst",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 241,
+          "size": 30,
+          "spanSha256": "a38688e76141706c8daa7cb683369f0042d669bb14fdb3a1c5e0e3c6af245185"
+        }
+      },
+      "observation": "蓄满后触发数秒窗口，连续操作使丹药升阶。",
+      "limit": "只支持短时间连续操作。全局加速会连别的环节也加快，原作键位和频率未知。",
+      "trial": {
+        "mode": "preview",
+        "code": "snap.quick",
+        "example": "jump.sweep",
+        "ask": "只借短时连续操作的紧凑感，能接受整局都变快吗？"
+      }
+    },
+    {
+      "id": "fill-gears-2",
+      "title": "战争机器 2",
+      "url": "https://www.gearsofwar.com/en-us/games/gears-of-war-2/",
+      "role": "C",
+      "before": "empty",
+      "evidence": {
+        "kind": "guide",
+        "source": "https://download.microsoft.com/download/F/9/9/F99AB8F0-5191-4EDD-B312-7A9B9E4784FA/GOW2_MNL_RU.pdf#page=12",
+        "locator": {
+          "section": "Xbox 360 · Gears of War 2 · Fig. 3–D / 3–G · P-20 / P-21"
+        }
+      },
+      "observation": "有方向输入时，按一下与持续按住同键可对应翻滚和奔跑。",
+      "limit": "只有按下时长的区别。两种本地响应都支持高低跳，无法由此断言灵敏度，未复现动作。",
+      "trial": {
+        "mode": "question",
+        "code": "snap.steady",
+        "example": "jump.sweep",
+        "ask": "愿意只借点按与长按的区别，试试高低跳吗？"
+      }
+    },
+    {
+      "id": "steam-4542640",
+      "title": "三国：谋定天下",
+      "url": "https://store.steampowered.com/app/4542640/",
+      "role": "C",
+      "before": "empty",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/4542640/?l=schinese",
+        "lang": "schinese",
+        "digest": "ed2690c389d74ecc68af21476b893f963a7e2d586a4f5002ad86b8e16818c610",
+        "rule": null,
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 995,
+          "size": 21,
+          "spanSha256": "cb2c3ce2084c2e61e241d51da940c49438f9647bbd7406433512a5ce899edd80"
+        }
+      },
+      "observation": "部分事务可自动处理，参与集结也可简化操作。",
+      "limit": "操作次数少不等于慢响应，战略安排不能推出按键节奏。",
+      "trial": null
+    },
+    {
+      "id": "steam-230410",
+      "title": "Warframe 星际战甲",
+      "url": "https://store.steampowered.com/app/230410/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "guide",
+        "source": "https://www.warframe.com/en/game/quickstart",
+        "locator": {
+          "section": "Parkour · Double Jump / Sliding / Bullet Jump"
+        }
+      },
+      "observation": "二次起跳需要再按跳跃，奔跑、滑行与起跳也有连续输入次序。",
+      "limit": "动作次序不能证明平缓加速。此试验仅演示连续方向修正，缺少二段跳与滑行衔接。",
+      "trial": {
+        "mode": "question",
+        "code": "flow.steady",
+        "example": "jump.sweep",
+        "ask": "若只保留连续移动，你想试平缓修正方向吗？"
+      }
+    },
+    {
+      "id": "steam-562010",
+      "title": "Tanki Online",
+      "url": "https://store.steampowered.com/app/562010/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/562010/?l=english",
+        "lang": "english",
+        "digest": "22152a2234e22cbaeb962c11f08a4a2ecc7f34b129925f6a4e373477dc8c621a",
+        "rule": null,
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 574,
+          "size": 87,
+          "spanSha256": "7e18d2282be5cd65a9af5589aa504ebc24d2421e376b35e475b874ee15b5088b"
+        }
+      },
+      "observation": "快速重生能让对局持续。",
+      "limit": "重生间隔描述局面，不是加速、刹停或连按时限。",
+      "trial": null
+    },
+    {
+      "id": "steam-5186410",
+      "title": "Hist Maker: ReMake",
+      "url": "https://store.steampowered.com/app/5186410/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/5186410/?l=english",
+        "lang": "english",
+        "digest": "5b3f74ea14a2e9aa45b64d1ab887cf25bfb437ccbed0129afb0504f06a3ff6dd",
+        "rule": null,
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 3532,
+          "size": 100,
+          "spanSha256": "6848194dedbdf9b25535bf628a3be4db4de97ffb0cf0af041f697d205c08a67c"
+        }
+      },
+      "observation": "放松的选项出现在消耗点数换帮助的说明里。",
+      "limit": "提示辅助不证明按键、动作或计时放慢。",
+      "trial": null
+    },
+    {
+      "id": "steam-3448650",
+      "title": "异形：火力精英2",
+      "url": "https://store.steampowered.com/app/3448650/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/3448650/?l=schinese",
+        "lang": "schinese",
+        "digest": "66de286c16bdc240e1f49a4844f38c8af73a09a3b6a76e8e612eafc490c9097b",
+        "rule": null,
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 664,
+          "size": 29,
+          "spanSha256": "2bbf11c3a704d38f9e30dbb4dc56029b8b724e51ba2532c6255f552498fc0d4e"
+        }
+      },
+      "observation": "数秒内变化的是局面。",
+      "limit": "没有要求玩家在这段时间按哪一个动作，不推紧凑输入。",
+      "trial": null
+    },
+    {
+      "id": "steam-3525970",
+      "title": "Horripilant",
+      "url": "https://store.steampowered.com/app/3525970/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/3525970/?l=schinese",
+        "lang": "schinese",
+        "digest": "6525ed134cf0c09016eb54209a9d214c009e138a419ca6fdca128b74574bbde3",
+        "rule": null,
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 47,
+          "size": 10,
+          "spanSha256": "4e12a68e093affe76931278f84e56f52cdf2e4a424dcbfc81acf71ebb92a1cb3"
+        }
+      },
+      "observation": "部分过程可自动进行。",
+      "limit": "自动结算不能当作人的输入节奏。",
+      "trial": null
+    },
+    {
+      "id": "steam-4172450",
+      "title": "捉迷藏",
+      "url": "https://store.steampowered.com/app/4172450/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/4172450/?l=schinese",
+        "lang": "schinese",
+        "digest": "3040f2d318133339e3b89ad78cd40f2e8198b55537e8b49f15c8050ede2a319e",
+        "rule": null,
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 10,
+          "size": 13,
+          "spanSha256": "65581fad7c5ffb847f4ac1940d6e4317c1d947e0083970038bc34dbb03d82d30"
+        }
+      },
+      "observation": "介绍列出联机人数和解谜合作。",
+      "limit": "联机和悬疑氛围不证明有操作窗口或松手停顿。",
+      "trial": null
+    },
+    {
+      "id": "steam-744900",
+      "title": "Dead Frontier 2",
+      "url": "https://store.steampowered.com/app/744900/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/744900/?l=schinese",
+        "lang": "schinese",
+        "digest": "79972d92191fe5680cbe9aba35c016a1d75d0a0d317a723e6fc83db039dd828a",
+        "rule": null,
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 40,
+          "size": 22,
+          "spanSha256": "e3a17715bc138356093208f7adcde7c70c64157ed489ac2830306fc8e610f798"
+        }
+      },
+      "supplement": [
+        {
+          "source": "https://store.steampowered.com/news/posts/?appids=744900&enddate=1661977497&feed=steam_community_announcements",
+          "section": "toggle Sprint"
+        },
+        {
+          "source": "https://store.steampowered.com/news/posts/?appids=744900&enddate=1743668789&feed=steam_community_announcements",
+          "section": "sprint bar"
+        }
+      ],
+      "observation": "商店介绍搜集与交易，历史公告另有切换冲刺和体力门槛。",
+      "limit": "切换方式和体力门槛不能确定移动惯性。历史说明也不能证明今天的数值。",
+      "trial": null
+    },
+    {
+      "id": "steam-4427280",
+      "title": "余影",
+      "url": "https://store.steampowered.com/app/4427280/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/4427280/?l=schinese",
+        "lang": "schinese",
+        "digest": "ff82dd2e8880961d377b30322a3c0bf20de43793085dc379819afc88c852e70c",
+        "rule": null,
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 529,
+          "size": 43,
+          "spanSha256": "3df007979d5061fc6143cb56729210d5f086475331e4da10bafb87b30974b351"
+        }
+      },
+      "observation": "搜集线索后解谜，剧情有多个结局。",
+      "limit": "调查顺序不说明停下来时会减速。",
+      "trial": null
+    },
+    {
+      "id": "steam-5118500",
+      "title": "Safari-TV",
+      "url": "https://store.steampowered.com/app/5118500/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/5118500/?l=schinese",
+        "lang": "schinese",
+        "digest": "2710d83166ca62ec1a6a13795d824b328db09cdaa7a76910a2e706ed29f3dcf0",
+        "rule": null,
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 31,
+          "size": 17,
+          "spanSha256": "489e94b4fa0fc345c576531ce871b1a5a13df98a638aa8a78fc6ac005f4c77c2"
+        }
+      },
+      "observation": "描述车辆物理和可破坏性。",
+      "limit": "未给转向、松手回正或刹车反应，不据此推厚重。",
+      "trial": null
+    },
+    {
+      "id": "steam-3347910",
+      "title": "Rat Game",
+      "url": "https://store.steampowered.com/app/3347910/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/3347910/?l=schinese",
+        "lang": "schinese",
+        "digest": "ac2f74623c0afc52bfbacb5c9d3a2d7ea67185a21b146afcdf538dbb269ce634",
+        "rule": "signal",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 287,
+          "size": 21,
+          "spanSha256": "fd27585a87e5412364d1ce789caf65d435b2b9a8a65b62d110482708169bf2f8"
+        }
+      },
+      "observation": "听到抓挠声后找时机抓取。",
+      "limit": "只借信号后择时。本地演示改用画面信号，不移植声音定位。",
+      "trial": {
+        "mode": "preview",
+        "code": "snap.steady",
+        "example": "duel.pulse",
+        "ask": "听声择时改成看信号后及时回应，可以吗？"
+      }
+    },
+    {
+      "id": "steam-3734220",
+      "title": "末世神枪",
+      "url": "https://store.steampowered.com/app/3734220/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/3734220/?l=schinese",
+        "lang": "schinese",
+        "digest": "464cc54168d231c2b80d29e6b0507290dfad112bf2b4bb25b173fd7d7eb293b4",
+        "rule": "window",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 565,
+          "size": 10,
+          "spanSha256": "0f2bc493b949d6ff87f781bdb4f4ff231ec1d01de653e9ef77ecd88b30b109a5"
+        }
+      },
+      "observation": "说明强调格挡和闪身需择时。",
+      "limit": "没有指明提示及窗口，不能断言整局快或需要连续点击。",
+      "trial": {
+        "mode": "question",
+        "code": "snap.steady",
+        "example": "duel.pulse",
+        "ask": "想要的只是看准时机后迅速挪开吗？"
+      }
+    },
+    {
+      "id": "steam-4244510",
+      "title": "掘地求狗",
+      "url": "https://store.steampowered.com/app/4244510/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/4244510/?l=schinese",
+        "lang": "schinese",
+        "digest": "6b46af43792edce58044f72415c1f7d4268a0883fdab87aac9f59db9915c1a6f",
+        "rule": "signal",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 456,
+          "size": 14,
+          "spanSha256": "e8fbd7a11b0c88d5dd87f5ba4bb6c711de1d034d8b1ed0648a2e1acc5dfc6074"
+        }
+      },
+      "observation": "同伴失足是提示，之后要及时接住。",
+      "limit": "只能借突发提示后的及时反应，不含联机接人。",
+      "trial": {
+        "mode": "preview",
+        "code": "snap.steady",
+        "example": "duel.pulse",
+        "ask": "保留看见提示就应对，改为单人回弹可以吗？"
+      }
+    },
+    {
+      "id": "steam-5365410",
+      "title": "ASTERIS",
+      "url": "https://store.steampowered.com/app/5365410/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/5365410/?l=schinese",
+        "lang": "schinese",
+        "digest": "55b9aa550964d98fc45764d461fe2d8384c54919cacf9956b6c9fda01997dd2f",
+        "rule": "window",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 879,
+          "size": 17,
+          "spanSha256": "bb4f93d49ff59f899674169832ece66242469529f9a4f320ce1cfe49595ef753"
+        }
+      },
+      "observation": "规避与分工同时列出。",
+      "limit": "未指明预警到输入的先后和时限，不能由战术职责推按键。",
+      "trial": null
+    },
+    {
+      "id": "steam-1266470",
+      "title": "Real VR Fishing",
+      "url": "https://store.steampowered.com/app/1266470/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/1266470/?l=english",
+        "lang": "english",
+        "digest": "70c24ed8b75c8e99c06562bf5244c2b4b83582369fab46a49db299dd762bdf9d",
+        "rule": "leisure",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 534,
+          "size": 70,
+          "spanSha256": "67e07b8bb3fd7a91e777419aa83c85df8cc2f014c4ecf67dd12e9650e02f1ca3"
+        }
+      },
+      "observation": "抛投、等待与咬钩并列，并允许自行掌握步调。",
+      "limit": "自行安排不等于全局减速。没有等待时停表，也不保留力反馈。",
+      "trial": {
+        "mode": "question",
+        "code": "flow.relaxed",
+        "example": "jump.sweep",
+        "ask": "若主要想多留反应时间，愿意让整局放慢吗？"
+      }
+    },
+    {
+      "id": "steam-593280",
+      "title": "猫咪斗恶龙 Cat Quest",
+      "url": "https://store.steampowered.com/app/593280/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/593280/?l=english",
+        "lang": "english",
+        "digest": "48112b09bd6902ac7524eaf720f50406f20de2ec9a70bd314e6a071e09779296",
+        "rule": "window",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 664,
+          "size": 36,
+          "spanSha256": "92e94641260e7c8c0dea000b5b5161e11d03c964b0f39a0232e02e3fbaec091a"
+        }
+      },
+      "observation": "在对方反击时翻滚回避。",
+      "limit": "只借反击前的回避时机。没有原作翻滚、输入延迟或时长数值。",
+      "trial": {
+        "mode": "question",
+        "code": "snap.steady",
+        "example": "duel.pulse",
+        "ask": "你想试试预判下次反击，迅速躲开吗？"
+      }
+    },
+    {
+      "id": "steam-3988570",
+      "title": "同步音律喵赛克:回归",
+      "url": "https://store.steampowered.com/app/3988570/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/3988570/?l=schinese",
+        "lang": "schinese",
+        "digest": "db9fdd81c7d5b2d32e34fea3fc2a39b887b23a0565065688a5dda49aa5322da4",
+        "rule": "notes",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 113,
+          "size": 109,
+          "spanSha256": "9f7d7fcf4fd561a9bcd20e5f456b19ef82eb2996580a2d1c338179a8af39ee27"
+        }
+      },
+      "observation": "按键与下落音符演奏相联系。",
+      "limit": "只借到点输入。本地为单键拍点，轨数、判定宽度和曲速均非原作。",
+      "trial": {
+        "mode": "preview",
+        "code": "snap.steady",
+        "example": "pulse.pulse",
+        "ask": "只留按准落点这一步，用单键试拍可以吗？"
+      }
+    },
+    {
+      "id": "steam-1260810",
+      "title": "东方华彩乱战2",
+      "url": "https://store.steampowered.com/app/1260810/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/1260810/?l=schinese",
+        "lang": "schinese",
+        "digest": "1938a02bbeac6a8755f185c90f26fe944df19e23f3364358d713896389d2268d",
+        "rule": "window",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 1142,
+          "size": 13,
+          "spanSha256": "d4ee501514a07c81e80c70fa300d9c1c6b052d86a98468dfa473df2fa5a1339d"
+        }
+      },
+      "observation": "冲刺期间有短暂的保护窗口，可用于躲避。",
+      "limit": "仅借有时限的闪避。不能推断按住、双击或原作精确帧数。",
+      "trial": {
+        "mode": "preview",
+        "code": "snap.steady",
+        "example": "duel.pulse",
+        "ask": "只借短暂的躲避机会，试试迅速换位吗？"
+      }
+    },
+    {
+      "id": "steam-3219180",
+      "title": "罪业烙印",
+      "url": "https://store.steampowered.com/app/3219180/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/3219180/?l=schinese",
+        "lang": "schinese",
+        "digest": "e33965fff34703f80e174df4f4baa859e6cf7c6092e7eb31ff7b175f9ce9d099",
+        "rule": "window",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 170,
+          "size": 16,
+          "spanSha256": "2b0cf4be88a4b83fb822c8ad7bbaa32a7591f6479ef48e0f13dcf67cc53bbaa9"
+        }
+      },
+      "observation": "读出对方节拍再打断。",
+      "limit": "只借循节拍回应，不推断全局加速或复现招式。",
+      "trial": {
+        "mode": "preview",
+        "code": "snap.steady",
+        "example": "duel.pulse",
+        "ask": "愿意读准对方节奏再按一下回应吗？"
+      }
+    },
+    {
+      "id": "steam-1699480",
+      "title": "笼子",
+      "url": "https://store.steampowered.com/app/1699480/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/1699480/?l=english",
+        "lang": "english",
+        "digest": "f8812438f7cb3edce9e7e8566512654d82faf6b8e87beb20d5d14e9e48afbbdb",
+        "rule": "signal",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 773,
+          "size": 87,
+          "spanSha256": "33c6f15f493e1deb28c01693d4766d90c1495a84b4945ffb3abbb4834af0e689"
+        }
+      },
+      "observation": "警报响起后应尽快返回电梯。",
+      "limit": "强调尽快返回，没有计时长度。加快整局只可由作者选择。",
+      "trial": {
+        "mode": "question",
+        "code": "snap.quick",
+        "example": "jump.sweep",
+        "ask": "想要紧迫感，还是只想保留听见警报再动？"
+      }
+    },
+    {
+      "id": "steam-4435810",
+      "title": "焚天烈火之元素领主",
+      "url": "https://store.steampowered.com/app/4435810/",
+      "role": "C",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "store-text",
+        "source": "https://store.steampowered.com/app/4435810/?l=schinese",
+        "lang": "schinese",
+        "digest": "065e5a822afca416f5cc199c0f006f480926bc63e09f0242689e8666f01f195a",
+        "rule": "window",
+        "locator": {
+          "field": "summary+LF+description",
+          "at": 1723,
+          "size": 27,
+          "spanSha256": "204defa3275dc2a79aa850a11fe872695ff267b38e25f62347f8cabcefbf4ff1"
+        }
+      },
+      "observation": "介绍建议把握时机。",
+      "limit": "没有具体触发信号、输入顺序或窗口，不能推反应曲线。",
+      "trial": null
+    },
+    {
+      "id": "steam-681840",
+      "title": "仙剑奇侠传五前传",
+      "url": "https://store.steampowered.com/app/681840/",
+      "role": "B",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "unmeasured",
+        "source": "https://store.steampowered.com/app/681840/",
+        "locator": {
+          "section": "仅留产品入口，未采样"
+        }
+      },
+      "observation": "未取得可定位并解码的合格画面样本。",
+      "limit": "题材和时代背景不足以确定笔触或用色。",
+      "trial": null
+    },
+    {
+      "id": "west-gta-2",
+      "title": "侠盗猎车手 2",
+      "url": "https://www.rockstargames.com/games/gta2",
+      "role": "B",
+      "before": "unconfirmed",
+      "evidence": {
+        "kind": "unmeasured",
+        "source": "https://www.rockstargames.com/games/gta2",
+        "locator": {
+          "section": "仅留产品入口，未采样"
+        }
+      },
+      "observation": "本轮没有量到同版本的画面。",
+      "limit": "城市地点或俯视镜头不等于霓虹滤镜。",
+      "trial": null
+    }
+  ]
+}

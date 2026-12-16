@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/lab/main.css"><script type="module" src="/lab/site.mjs"></script><link rel="stylesheet" href="rules.css"><title>规则工坊 · 造场</title></head><body class="factory"><header><a class="brand" href="/" aria-label="造场首页"><i class="zc-sign" aria-hidden="true"></i>造场</a><nav><a href="/studio/">创作室</a><a href="/studio/?view=library">游戏百科</a><a class="mixnav" href="/studio/?mix=1">三款融合</a><a href="/lab/rules.html">规则工坊</a></nav><button id="research" aria-haspopup="dialog">内部验证 <span>↗</span></button></header>
+<main><aside><small>RULE LAB &nbsp; / &nbsp; 01</small><h1>规则工坊</h1><p>同一套操作，试试一句话能改变什么。</p><div id="list" aria-label="版本选择"></div></aside>
+<section><div class="bar"><small id="kind"></small><button id="sound" aria-pressed="false">声音关</button><button id="copy">复制本机回放</button></div>
+<h2 id="name"></h2><p id="brief"></p><div id="play" class="play">
+<div class="tally"><div>得分<strong id="score"></strong></div><div>行动<strong id="turn"></strong></div><div id="battery">电量<strong id="energy"></strong></div></div>
+<div class="lower"><div class="trail" aria-label="行动记录"></div><b id="hint" role="status"></b></div><div id="spark" aria-hidden="true"></div></div>
+<div id="keys"><button id="A"><kbd>A</kbd>缓行 <i>+1</i></button><button id="B"><kbd>B</kbd>快行 <i>+2</i></button><button id="reset">重来 ↺</button></div>
+<div class="notes"><div id="rule"></div><p id="receipt"></p><span role="status" id="toast"></span></div></section></main><dialog id="researchbox"><form method="dialog"><button aria-label="关闭">×</button></form><small>INTERNAL &nbsp; / &nbsp; 01</small><h2>第一阶段验证</h2><p>演练使用合成题。真人样本需经本人同意，单独保存在当前浏览器。</p>
+<a href="/research/?demo"><em>01</em><div>记录原始想法<small>40 条分析题与 20 条留出题</small></div>↗</a>
+<a href="/audit/"><em>02</em><div>比较两版作品<small>12 组匿名试玩，允许都不要</small></div>↗</a>
+<a href="/lab/rules.html"><em>03</em><div>检查生成的规则<small>6 道新题与 1 次跨作品复用</small></div>↗</a>
+<a href="/lab/results.html"><em>↳</em><div>查看验证记录<small>实际覆盖、反例与交付边界</small></div>↗</a></dialog><script type="module" src="./rules.mjs"></script></body></html>

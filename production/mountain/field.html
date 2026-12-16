@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>燃雪山脊 · 设备复测</title>
+<style>
+*{box-sizing:border-box}html{background:#0b1524;color:#f4f9ff;--acid:#e4fc4e;--mute:#b4c5d8;font:16px/1.55 "Microsoft YaHei UI",system-ui,sans-serif}body{margin:0;min-height:100dvh}h1,h2,p{margin:0}button,input,select,textarea{font:inherit}button,select{cursor:pointer;touch-action:manipulation}button,select,input,textarea,a{border-radius:9px;color:inherit;padding:11px 13px;min-height:46px;background:#17273a;border:1px solid #35465b;max-width:100%;width:100%}textarea{resize:vertical}button{font-weight:750}button:focus-visible,a:focus-visible{outline:3px solid var(--acid);outline-offset:3px}button:disabled{opacity:.45}.prime{background:var(--acid);color:#141e0f;border:none}a{text-decoration:none;display:block;text-align:center;font-weight:bold}p{font-size:14px;color:var(--mute)}[hidden]{display:none!important}.page{max-width:640px;margin:0 auto;padding:max(17px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}.card{background:linear-gradient(40deg,#081a34eb,transparent 94%),url("@@poster@@") center 56% / cover;min-height:185px;border-radius:14px;display:flex;flex-direction:column;justify-content:end;padding:18px 22px;text-shadow:0 1px 6px #071122aa;box-shadow:inset 0 0 0 1px #ffffff1c;margin-bottom:19px}.card small,header{font:bold italic 12px Arial,sans-serif;color:var(--acid);letter-spacing:.1em}h1{font-size:30px;line-height:1.25;margin:7px 0 2px;letter-spacing:-.04em}h2{font-size:21px;margin:18px 0 7px}label{display:grid;gap:6px;font-weight:650;font-size:14px;margin:13px 0}input,select,textarea{font-size:16px;font-weight:400}.list{margin:16px 0 20px;color:#dce5f0;font-size:14px;padding-left:24px}.list li{padding-left:3px;margin:6px 0}.list li::marker{color:var(--acid);font-weight:650}.note{font-size:12px;color:#aac0d6;line-height:1.7;margin:10px 1px}#room{position:fixed;inset:0;display:flex;flex-direction:column;height:100dvh;background:#09131f}#bar{display:flex;align-items:center;justify-content:space-between;background:#101f30;font-size:13px;gap:8px;padding:calc(5px + env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) 5px max(9px,env(safe-area-inset-left))}#clock{font-weight:800;font-variant-numeric:tabular-nums;color:var(--acid);white-space:nowrap}#fps{color:#c5d7e9;font-size:12px;text-align:center;line-height:1.2}#end{width:auto;min-height:32px;padding:6px 11px;font-size:13px;white-space:nowrap}#slot{position:relative;flex:1;min-height:0}iframe{border:0;width:100%;height:100%;display:block;background:#101927}#error{position:absolute;top:10%;left:5%;width:90%;text-align:center;background:#132238;padding:13px 15px;border-radius:10px}#metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:18px}#metrics>div{background:#15283d;border-radius:9px;padding:11px 13px}#metrics strong,#metrics small{display:block}#metrics strong{font-size:22px;line-height:1.4}#metrics small{color:var(--mute);font-size:13px}#summary{margin-top:12px;padding:13px 14px;border-left:3px solid var(--acid);color:#d6e6f8;background:#102134}header{margin-top:8px}#result .stack{margin-top:16px;display:grid;gap:9px}#text{height:124px;font:12px/1.5 monospace}#status{text-align:center}
+@media(max-height:430px) and (orientation:landscape){#bar{padding-block:1px}#end{min-height:29px;padding:4px 10px}}
+</style></head><body>
+<main class="page" id="intro">
+<div class="card"><small>ALPINE LINE　/　FIELD TEST</small><h1>雪山设备复测</h1><strong>燃雪山脊　·　自由滑行　·　10 分钟</strong></div>
+<p>测试结果供团队复核，仅在这里生成。无需登录，不会提交设备标识或上传记录。</p>
+<label>测试环境<select id="device"><option value="unspecified">未标注设备</option><option value="iphone">实体 iPhone</option><option value="android4">实体安卓 · 4 GB 内存</option><option value="androidOther">其他实体安卓</option><option value="desktop">电脑或触屏模拟</option></select></label>
+<label>机型、系统和浏览器（选填）<input id="model" maxlength="90" autocomplete="off" placeholder="例如手机型号、系统版本、Safari"></label>
+<ol class="list">
+<li>从大厅出发，沿途点“换装备”，飞过冰谷，冲线后点“再来一局”。</li>
+<li>中途横竖屏互换，切一次后台再返回。检查暂停、声音恢复和操作。</li>
+<li>顶栏只累计实际滑行。到 10 分钟后点“结束记录”，补充发热和手感。提前结束会如实记录。</li>
+</ol>
+<button id="begin" class="prime">开始设备复测</button>
+<p class="note">环境由测试人填写。页面不会推断手机型号或温度。建议在浏览器中打开，聊天软件的文件预览可能无法运行游戏。</p>
+<p id="bad" role="alert"></p>
+</main>
+<section id="room" hidden>
+<div id="bar"><span id="clock">00:00 / 10:00</span><span id="fps">正在载入雪场</span><button id="end">结束记录</button></div>
+<div id="slot"><div id="error" role="alert" hidden></div></div>
+</section>
+<main id="result" class="page" hidden>
+<header>ALPINE LINE　 /　 DEVICE REPORT</header>
+<h1 id="outcome">复测记录</h1>
+<p id="deviceName"></p><div id="metrics"></div>
+<p id="summary"></p>
+<h2>补充体验</h2>
+<label>触摸机身的感觉<select id="heat"><option>未记录</option><option>无明显变化</option><option>温热</option><option>明显发热</option><option>烫手或系统告警，已停止</option></select></label>
+<label>切到后台再回来的声音<select id="sound"><option>未验证</option><option>暂停后安静，继续后恢复</option><option>退后台仍有声音</option><option>回来后无声或重复播放</option></select></label>
+<label>画面与操作（选填）<textarea id="note" maxlength="500" rows="3" placeholder="哪一段有卡顿、黑屏、按钮被挡或触摸失效？"></textarea></label>
+<div class="stack"><a id="export" class="prime" download="燃雪山脊-复测记录.json">保存复测记录 JSON</a><button id="copy">复制记录</button><button id="again">开始另一轮</button></div>
+<p class="note">仅包含上方填写内容及本局性能、状态和画面尺寸。保存后可交给研发。测试时长达标不代表真机验收已通过。</p>
+<p id="status" role="status"></p><textarea id="text" aria-label="复测数据" readonly hidden></textarea>
+</main>
+<script id="payload" type="application/octet-stream">@@engine@@</script>
+<script>
+@@probe@@
+@@tracker@@
+</script></body></html>

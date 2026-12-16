@@ -1,0 +1,552 @@
+{
+  "version": "Chrome/159.0.8154.58",
+  "scope": "Local in-memory player with two candidate control labels and one help line. No studio changes.",
+  "sources": {
+    "../index.mjs": "b73f37c55020ca1f5e3630a2b9fe497963482def22c5aa0ddded9bb01de23a2c",
+    "../source.mjs": "89a0315c25a17298e0e2b71cfeb1eb9a30d06fb8526d01d530fecff9cc526a16",
+    "../../../../production/forge/construct/adapter.mjs": "bca40c5a16e221a3eaedf6b7dbca25a409c2e36fb9ec619972a0bde63bf2f642",
+    "../../../../production/forge/expedition/adapter.mjs": "4b4e153849287a13761947bf6bbe3fa5bc823c2e78872a86e7a3a621782f3237",
+    "../guidance.mjs": "8898829d9e938ad116d2e6cdcb19adfa15cba1fc9ec0b6f68a968f1dc1e621bd",
+    "../tips.mjs": "1ed0ca7265cedf1a0a1bc387bfed48e549d008fbb75860ceb94d6ea7a7ef4949",
+    "../lens.mjs": "582556881e898b681cafa8b8f203419bc7433084cfee2ca79eb4bee7d1122f97",
+    "../../../../production/forge/construct/index.mjs": "f68db46d7c0a15dd6f60a51b21622ada58fe13bcab6584827fa128753317d936",
+    "../../../../production/forge/expedition/index.mjs": "cffdc848c4bf8d72015baa89d4f6a08e6f250a91256a6acd3464a9c3cc18d119",
+    "../../runtime.mjs": "612baa9db95a65fdceb4a20cc066e20d9a5c1202e460c76ed536190ed39eea58",
+    "playerCss": "a451b340d2fbae69d8928a2e0060ca5d317b64e712bf7fc5d5196f90aa319761"
+  },
+  "errors": [],
+  "outside": [],
+  "report": [
+    {
+      "config": {
+        "engine": "construct",
+        "pattern": "sweep",
+        "seed": 4819,
+        "world": "ink",
+        "feel": "snap",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 320,
+        "touch": true,
+        "button": "搭拆",
+        "control": "可直接点选画面。方向键选格，搭拆或送礼都按「搭拆」",
+        "first": "从旗旁横竖搭桥。先选亮屋，再选码头。",
+        "controls": "点水格搭，再点拆。点带勾目标确认。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "再按扣心。横竖接通旗子或码头。",
+      "score": 0,
+      "mode": "playing",
+      "placed": 1,
+      "removed": 1,
+      "armed": -1
+    },
+    {
+      "config": {
+        "engine": "construct",
+        "pattern": "switch",
+        "seed": 4819,
+        "world": "neon",
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 320,
+        "touch": true,
+        "button": "搭拆",
+        "control": "可直接点选画面。方向键选格，搭拆或送礼都按「搭拆」",
+        "first": "照图种草，可转不可翻。拼好选花心。",
+        "controls": "点水格搭，再点拆。点带勾目标确认。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "再按扣心。对准花心，只算相连的草地。",
+      "score": 0,
+      "mode": "playing",
+      "placed": 1,
+      "removed": 1,
+      "armed": -1
+    },
+    {
+      "config": {
+        "engine": "construct",
+        "pattern": "pulse",
+        "seed": 4819,
+        "world": "dusk",
+        "feel": "weight",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 320,
+        "touch": true,
+        "button": "搭拆",
+        "control": "可直接点选画面。方向键选格，搭拆或送礼都按「搭拆」",
+        "first": "照格数围池，花算一格。围好选花心。",
+        "controls": "点水格搭，再点拆。点带勾目标确认。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "再按扣心。先封住通往外海的缺口。",
+      "score": 0,
+      "mode": "playing",
+      "placed": 1,
+      "removed": 1,
+      "armed": -1
+    },
+    {
+      "config": {
+        "engine": "expedition",
+        "pattern": "sweep",
+        "seed": 4819,
+        "world": "alpine",
+        "feel": "snap",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 320,
+        "touch": true,
+        "button": "采集",
+        "control": "可直接点选画面。方向键游动，靠近贝按「采集」，回船等金环合拢",
+        "first": "先采浅贝，回上方灯船等金环合拢。",
+        "controls": "点贝游去采，点加号补氧，点船返航。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "金环未满就离船，货还在，要重等。",
+      "score": 1,
+      "mode": "playing",
+      "x": 428.0160873917848,
+      "saved": 1,
+      "cargo": 0,
+      "pried": 0
+    },
+    {
+      "config": {
+        "engine": "expedition",
+        "pattern": "switch",
+        "seed": 4819,
+        "world": "ink",
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 320,
+        "touch": true,
+        "button": "采集",
+        "control": "可直接点选画面。方向键游动，靠近贝按「采集」，回船等金环合拢",
+        "first": "日贝月贝各采一枚，回船等金环合拢。",
+        "controls": "点贝游去采，点加号补氧，点船返航。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "金环未满就离船，货还在，要重等。",
+      "score": 0,
+      "mode": "playing",
+      "x": 435.84366911245814,
+      "saved": 1,
+      "cargo": 0,
+      "pried": 0
+    },
+    {
+      "config": {
+        "engine": "expedition",
+        "pattern": "pulse",
+        "seed": 4819,
+        "world": "neon",
+        "feel": "weight",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 320,
+        "touch": true,
+        "button": "采集",
+        "control": "可直接点选画面。方向键游动，靠近贝按「采集」，回船等金环合拢",
+        "first": "换潮前采亮贝，回船等金环合拢。",
+        "controls": "点贝游去采，点加号补氧，点船返航。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "金环未满就离船，货还在，要重等。",
+      "score": 2,
+      "mode": "playing",
+      "x": 513.7634001989982,
+      "saved": 1,
+      "cargo": 0,
+      "pried": 0
+    },
+    {
+      "config": {
+        "engine": "construct",
+        "pattern": "sweep",
+        "seed": 4819,
+        "world": "ink",
+        "feel": "snap",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 390,
+        "touch": true,
+        "button": "搭拆",
+        "control": "可直接点选画面。方向键选格，搭拆或送礼都按「搭拆」",
+        "first": "从旗旁横竖搭桥。先选亮屋，再选码头。",
+        "controls": "点水格搭，再点拆。点带勾目标确认。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "再按扣心。横竖接通旗子或码头。",
+      "score": 0,
+      "mode": "playing",
+      "placed": 1,
+      "removed": 1,
+      "armed": -1
+    },
+    {
+      "config": {
+        "engine": "construct",
+        "pattern": "switch",
+        "seed": 4819,
+        "world": "neon",
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 390,
+        "touch": true,
+        "button": "搭拆",
+        "control": "可直接点选画面。方向键选格，搭拆或送礼都按「搭拆」",
+        "first": "照图种草，可转不可翻。拼好选花心。",
+        "controls": "点水格搭，再点拆。点带勾目标确认。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "再按扣心。对准花心，只算相连的草地。",
+      "score": 0,
+      "mode": "playing",
+      "placed": 1,
+      "removed": 1,
+      "armed": -1
+    },
+    {
+      "config": {
+        "engine": "construct",
+        "pattern": "pulse",
+        "seed": 4819,
+        "world": "dusk",
+        "feel": "weight",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 390,
+        "touch": true,
+        "button": "搭拆",
+        "control": "可直接点选画面。方向键选格，搭拆或送礼都按「搭拆」",
+        "first": "照格数围池，花算一格。围好选花心。",
+        "controls": "点水格搭，再点拆。点带勾目标确认。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "再按扣心。先封住通往外海的缺口。",
+      "score": 0,
+      "mode": "playing",
+      "placed": 1,
+      "removed": 1,
+      "armed": -1
+    },
+    {
+      "config": {
+        "engine": "expedition",
+        "pattern": "sweep",
+        "seed": 4819,
+        "world": "alpine",
+        "feel": "snap",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 390,
+        "touch": true,
+        "button": "采集",
+        "control": "可直接点选画面。方向键游动，靠近贝按「采集」，回船等金环合拢",
+        "first": "先采浅贝，回上方灯船等金环合拢。",
+        "controls": "点贝游去采，点加号补氧，点船返航。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "金环未满就离船，货还在，要重等。",
+      "score": 1,
+      "mode": "playing",
+      "x": 428.0160873917849,
+      "saved": 1,
+      "cargo": 0,
+      "pried": 0
+    },
+    {
+      "config": {
+        "engine": "expedition",
+        "pattern": "switch",
+        "seed": 4819,
+        "world": "ink",
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 390,
+        "touch": true,
+        "button": "采集",
+        "control": "可直接点选画面。方向键游动，靠近贝按「采集」，回船等金环合拢",
+        "first": "日贝月贝各采一枚，回船等金环合拢。",
+        "controls": "点贝游去采，点加号补氧，点船返航。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "金环未满就离船，货还在，要重等。",
+      "score": 0,
+      "mode": "playing",
+      "x": 435.8436634724736,
+      "saved": 1,
+      "cargo": 0,
+      "pried": 0
+    },
+    {
+      "config": {
+        "engine": "expedition",
+        "pattern": "pulse",
+        "seed": 4819,
+        "world": "neon",
+        "feel": "weight",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 390,
+        "touch": true,
+        "button": "采集",
+        "control": "可直接点选画面。方向键游动，靠近贝按「采集」，回船等金环合拢",
+        "first": "换潮前采亮贝，回船等金环合拢。",
+        "controls": "点贝游去采，点加号补氧，点船返航。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "金环未满就离船，货还在，要重等。",
+      "score": 2,
+      "mode": "playing",
+      "x": 514.5825505119832,
+      "saved": 1,
+      "cargo": 0,
+      "pried": 0
+    },
+    {
+      "config": {
+        "engine": "construct",
+        "pattern": "sweep",
+        "seed": 4819,
+        "world": "ink",
+        "feel": "snap",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 1024,
+        "touch": false,
+        "button": "搭拆",
+        "control": "可直接点选画面。方向键选格，搭拆或送礼都按空格",
+        "first": "从旗旁横竖搭桥。先选亮屋，再选码头。",
+        "controls": "方向键或 WASD 选格，空格搭拆或送礼。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "",
+      "score": 0,
+      "mode": "paused",
+      "placed": 1,
+      "removed": 0,
+      "armed": -1
+    },
+    {
+      "config": {
+        "engine": "construct",
+        "pattern": "switch",
+        "seed": 4819,
+        "world": "neon",
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 1024,
+        "touch": false,
+        "button": "搭拆",
+        "control": "可直接点选画面。方向键选格，搭拆或送礼都按空格",
+        "first": "照图种草，可转不可翻。拼好选花心。",
+        "controls": "方向键或 WASD 选格，空格搭拆或送礼。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "",
+      "score": 0,
+      "mode": "paused",
+      "placed": 1,
+      "removed": 0,
+      "armed": -1
+    },
+    {
+      "config": {
+        "engine": "construct",
+        "pattern": "pulse",
+        "seed": 4819,
+        "world": "dusk",
+        "feel": "weight",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 1024,
+        "touch": false,
+        "button": "搭拆",
+        "control": "可直接点选画面。方向键选格，搭拆或送礼都按空格",
+        "first": "照格数围池，花算一格。围好选花心。",
+        "controls": "方向键或 WASD 选格，空格搭拆或送礼。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "",
+      "score": 0,
+      "mode": "paused",
+      "placed": 1,
+      "removed": 0,
+      "armed": -1
+    },
+    {
+      "config": {
+        "engine": "expedition",
+        "pattern": "sweep",
+        "seed": 4819,
+        "world": "alpine",
+        "feel": "snap",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 1024,
+        "touch": false,
+        "button": "采集",
+        "control": "可直接点选画面。方向键游动，靠近贝按空格，回船等金环合拢",
+        "first": "先采浅贝，回上方灯船等金环合拢。",
+        "controls": "方向键或 WASD 游动，靠近贝按空格。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "",
+      "score": 0,
+      "mode": "paused",
+      "x": 547.9190528878652,
+      "saved": 0,
+      "cargo": 0,
+      "pried": 0
+    },
+    {
+      "config": {
+        "engine": "expedition",
+        "pattern": "switch",
+        "seed": 4819,
+        "world": "ink",
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 1024,
+        "touch": false,
+        "button": "采集",
+        "control": "可直接点选画面。方向键游动，靠近贝按空格，回船等金环合拢",
+        "first": "日贝月贝各采一枚，回船等金环合拢。",
+        "controls": "方向键或 WASD 游动，靠近贝按空格。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "",
+      "score": 0,
+      "mode": "paused",
+      "x": 552.9820547077259,
+      "saved": 0,
+      "cargo": 0,
+      "pried": 0
+    },
+    {
+      "config": {
+        "engine": "expedition",
+        "pattern": "pulse",
+        "seed": 4819,
+        "world": "neon",
+        "feel": "weight",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "info": {
+        "width": 1024,
+        "touch": false,
+        "button": "采集",
+        "control": "可直接点选画面。方向键游动，靠近贝按空格，回船等金环合拢",
+        "first": "换潮前采亮贝，回船等金环合拢。",
+        "controls": "方向键或 WASD 游动，靠近贝按空格。",
+        "keys": 5,
+        "firstLines": 1,
+        "overflow": 0,
+        "clipped": false
+      },
+      "message": "",
+      "score": 0,
+      "mode": "paused",
+      "x": 543.1112938007293,
+      "saved": 0,
+      "cargo": 0,
+      "pried": 0
+    }
+  ]
+}

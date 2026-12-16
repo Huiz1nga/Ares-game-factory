@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>橘子山果铺 · 第一口价</title>
+<link rel="icon" href="data:,"></head><body>
+<div id="fallback" style="max-width:26rem;margin:12vh auto;padding:24px;font:16px/1.6 system-ui;color:#17483d;background:#fff5d7;border-radius:24px">
+<h1>第一口价</h1><p>站内预览请点下方入口。保存到本机后，用启用 JavaScript 的浏览器直接打开这个文件。</p>
+<a href="./play.html">进果铺 →</a></div>
+<script type="module">
+const parts=[function renderDay(initial,parts,css){
+  const [,engine,artwork,decisionDay,single]=parts
+  const {start,spec,other}=decisionDay(engine)
+  let goal=initial,day=goal?start(goal):null,draft=0,rewind=0
+  const art=artwork(),guests=spec('volume').guests
+  const $=q=>document.querySelector(q)
+  const fill=(q,s)=>{$(q).innerHTML=s}
+  const stamp=(id,box)=>`<svg aria-hidden="true" viewBox="${box}"><use href="#${id}"/></svg>`
+  const orange=stamp('orange','-22 -26 44 45')
+  const coin=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="#b98121" stroke-width="3" fill="#ffda67"/><path d="M20 9L28 20L20 31L12 20Z" fill="#c18121"/></svg>`
+  const glass=stamp('glass','-18 -48 38 54')
+  const kbd=k=>`<kbd>${k}</kbd>`
+  const btn=(id,t,cls='')=>`<button type="button" class="${cls}" data-cmd="${id}">${t}</button>`
+  const need=g=>`${g.orders} 单 · 留 ${g.funds} 币`
+  const rate=p=>p?'加 2 币':'原价'
+  const priceName=p=>p?'加价':'原价'
+  const style=document.createElement('style')
+  style.textContent=css;document.head.append(style)
+  $('#fallback')?.remove()
+  document.body.insertAdjacentHTML('afterbegin',`<main>
+    <header><h1>${orange}橘子山果铺</h1><nav>${btn('help','玩法')}<span id="tools"></span>${btn('save','导出','dark')}</nav></header>
+    <div class="grid">
+      <article><div class="card view"><div class="scene">${art.base}<div id="stage"></div></div>
+        <div id="stats"></div></div><div id="after"></div></article>
+      <section class="card panel" id="play"></section>
+    </div>
+    <div id="note" role="status" aria-live="polite"></div>
+    <dialog aria-labelledby="heading"></dialog></main>`)
+  const dialog=$('dialog')
+  const say=t=>{$('#note').textContent=t}
+  function popup(title,body,buttons=btn('close','返回','dark')){
+    fill('dialog',`<h2 id="heading">${title}</h2>${body}<footer>${buttons}</footer>`)
+    if(!dialog.open)dialog.showModal()
+    dialog.scrollTop=0
+  }
+  const flow=()=>popup('今日客流',`<p>原价按份量定，加价时每单多 2 币。超预算的客人当步离开。</p>
+    <table><tr><th>窗口</th><th>客人</th><th>在店步数</th><th>用果</th><th>原价</th><th>预算</th></tr>
+    ${guests.map(g=>`<tr><td>${g.slot}</td><td>${g.name}</td><td>${g.from===g.due?g.due:g.from+'–'+g.due}</td><td>${g.need}</td><td>${g.base}</td><td>${g.budget}</td></tr>`).join('')}</table>
+    <p>自提另算。第 3、6、9 步末，余下 1 果就能多交 1 单，收 3 币。</p>`)
+  function help(){
+    popup('九步打烊',`<ol>
+      <li>挑一个目标。先给团子报价，Q 报 3 币，E 报 5 币。不买也用掉第 1 步。两种目标只改达标条件。</li>
+      <li>第 4、7 步行动前能再用 Q 选原价、E 选每单加 2 币。沿用上轮也行。报价超过预算，客人当步离开。其他客人等到截止步结束。</li>
+      <li>每步点一位客人出餐（1、2），或预付订小篮（A）、大筐（S），或等一步（W）。每次一车，两步后可用，最多存 6 果。</li>
+      <li>第 3、6、9 步操作后，有余货就自动卖 1 果收 3 币，记一单。缺货就错过。</li>
+      <li>Z 撤回一步。「找补救」只给提示，需要退回时由你确认。导出只带目标，朋友从第一步开始。</li></ol>`)
+  }
+  function openers(){
+    return `<div class="duo">${guests.slice(0,2).map(g=>`<div>${art.portrait(g.face)}<span><b>${g.name} · ${g.need} 果</b><small>预算 ${g.budget} 币 · 第 ${g.due} 步截止</small></span></div>`).join('')}</div>`
+  }
+  function comparison(){
+    const {here,there}=day.compare()
+    const row=(r,current)=>`<div class="case ${current?'mine':''}"><div><b>${current?'你报':'若报'} ${r.quote} 币</b><span>${r.paid?'团子买了':'团子没买'}</span></div>
+      <div><b>${r.fruit} 果 · ${r.funds} 币</b><span>${r.crate?'够订大筐':'大筐差 1 币'}</span></div>
+      <div><b>松糕 ${r.bearPrice} 币</b><span>${r.sale?'可以出餐':'还差 1 果'}</span></div></div>`
+    return `<section class="compare"><h3>换个开价，第二步能做什么？</h3>${row(here,true)+row(there,false)}</section>`
+  }
+  function goalPick(){
+    return `<small class="badge">九步午市</small><h2>今天先顾哪头？</h2>
+      <p>都是 2 果、4 币开张，客人也一样。<br>先选打烊目标，再亲自给团子报价。</p>
+      <div class="goals">${['capital','volume'].map((id,i)=>{
+        const g=spec(id)
+        return btn(id,(i?glass:coin)+`<span><b>${g.title}</b><em>${i?'初次推荐':'进阶'}</em><small>${i?'至少交 6 单，留 15 币':'至少留 24 币，交 5 单'}</small></span><i>›</i>`,i?'tea':'sun')
+      }).join('')}</div>
+      <div class="foot">${btn('flow','看今天的客人 ›')}<small>单人 · 不限思考时间</small></div>`
+  }
+  function goalLine(s){
+    return `<div class="line"><b class="badge">${spec(goal).title}</b><strong>${need(s.goal)}</strong></div>`
+  }
+  function quote(s){
+    return goalLine(s)+`<h2>第一杯，给团子报多少？</h2>
+      <p>团子只有 <b>3 币</b>，这步就走。松糕预算 <b>7 币</b>，要两颗果。头三步共用一档价格。</p>
+      <div class="offers">${btn('q',kbd('Q')+'<span><b>报 3 币</b><small>团子买一杯，用 1 果</small></span><i>›</i>','tea')}
+      ${btn('e',kbd('E')+'<span><b>报 5 币</b><small>团子不买，留 2 果给松糕</small></span><i>›</i>','sun')}</div>
+      <div class="foot">${btn('flow','看客流 ›')}<small>报价就用掉第 1 步</small></div>`
+  }
+  function lastMove(h){
+    const news=[h.info]
+    if(h.refused)news.push(h.refused+'嫌贵离开')
+    if(h.missed)news.push(h.missed+'等到超时')
+    if(h.pickup!==null)news.push(h.pickup?'自提 +3 币':'自提缺货，漏一单')
+    if(h.arrival)news.push('到货 '+h.arrival+' 果')
+    return news.join(' · ')
+  }
+  function gamePanel(s){
+    const n=s.step,round=Math.ceil(n/3),pickup=round*3
+    const slot=(g,i)=>{
+      const key=String(i+1)
+      if(!g?.ready)return `<div class="empty">${kbd(key)}${g?'第 '+g.from+' 步 · '+g.name+'来买，需 '+g.need+' 果':'本窗已收摊'}</div>`
+      const short=s.reasons[key]
+      return btn(key,kbd(key)+art.portrait(g.face)+
+        `<span><b>${g.name} · ${g.need} 果</b><small>${g.due===n?'本步截止':'第 '+g.due+' 步截止'}</small></span>
+        <span><b>报价 ${g.pay} 币</b><small>预算 ${g.budget} 币</small></span>
+        <em>${g.refuses?'不买':short?'差 '+(g.need-s.fruit)+' 果':'出餐'}</em>`,
+        'diner '+(g.refuses?'over':short?'short':g.due===n?'last':''))
+    }
+    const change=s.canPrice?`<div class="line price"><strong>换价机会</strong>${btn('q',kbd('Q')+'原价',draft===0?'dark':'')+btn('e',kbd('E')+'加 2 币',draft===2?'dark':'')}</div>`:
+      `<div class="line price"><b>本轮 · ${rate(s.markup)}</b><small>${round===3?'已锁价':'第 '+(pickup+1)+' 步可再改价'}</small></div>`
+    const van=s.van?'第 '+s.van.due+' 步到 '+s.van.amount+' 果':n<=7?'现在订，第 '+(n+2)+' 步可用':'新货赶不上打烊'
+    return goalLine(s)+change+`<div class="windows">${s.counters.map(slot).join('')}</div>
+      <div class="take ${n===pickup?'now':''}">${n===pickup?'本步':'第 '+pickup+' 步'}末自提 · 留 1 果收 3 币</div>
+      <div class="line dispatch"><b>预付备货</b><span>${van}</span></div>
+      <div class="supplies">${Object.entries(s.supplies).map(([k,b])=>btn(k,kbd(k.toUpperCase())+`<span>${b.name} +${b.amount} 果<small>付 ${b.price} 币</small></span>`,s.reasons[k]?'short':'sun')).join('')}
+      ${btn('-',kbd('W')+'等一步')}</div>
+      <div class="foot">${btn('flow','客流')+btn('undo','撤回')+btn('rescue','找补救','strong')}</div>`
+  }
+  function ending(s){
+    const {blocked,alternate:alt}=day.compare()
+    const ok=s.status==='won'
+    const fails=[s.sold<s.goal.orders?'差 '+(s.goal.orders-s.sold)+' 单':'',s.funds<s.goal.funds?'差 '+(s.goal.funds-s.funds)+' 币':''].filter(Boolean).join('、')
+    const same=alt.sold===s.sold&&alt.funds===s.funds
+    const note=blocked?'第 '+blocked.step+' 步不能照做「'+blocked.action+'」。'+blocked.reason:
+      (same?'结果相同，':'会')+'交 '+alt.sold+' 单、留 '+alt.funds+' 币，'+(alt.status==='won'?'能达标。':'没有达标。')
+    return goalLine(s)+`<h2>${ok?'收摊，目标达成！':'打烊了，'+fails}</h2>
+      <p>交了 ${s.sold} 单，留下 ${s.funds} 币。</p>
+      <div class="counter"><b>只换开局价，后面按键照旧</b><p>${note}</p></div>
+      <div class="again">${btn('other','换成「'+spec(other(goal)).title+'」再玩','dark')}
+        ${btn('reset','原目标重开')+btn(ok?'flow':'rescue',ok?'看客流':'找补救')}</div>`
+  }
+  function ledger(s){
+    return `<details><summary>看九步账本</summary><table>
+      <tr><th>步</th><th>操作</th><th>错过</th><th>自提</th><th>余额</th><th>单</th></tr>
+      ${s.history.map(h=>`<tr><td>${h.step}</td><td>${h.action}</td><td>${h.refused?h.refused+'嫌贵':h.missed?h.missed+'超时':'—'}</td><td>${h.pickup===null?'—':h.pickup?'已取':'缺货'}</td><td>${h.funds}</td><td>${h.sold}</td></tr>`).join('')}</table></details>`
+  }
+  function paint(message=''){
+    const s=day?day.view(draft):start('volume').view(),done=s.status!=='playing'
+    const count=s.history.length,opening=!goal||!count
+    $('main').className=opening?'begin':done?'done':'active'
+    fill('#tools',goal?btn('switch','换目标')+(count?btn('restart','重开'):''):'')
+    fill('#actors',art.actors(s))
+    fill('#stage',goal?(done?'已打烊':'第 '+s.step+' / 9 步'):'游园会 · 开市前')
+    fill('#stats',[[orange,'现有橘子',s.fruit,6],[coin,'周转金',s.funds,s.goal.funds],[glass,'准时交付',s.sold,s.goal.orders]]
+      .map(([ico,label,num,total])=>`<div>${ico}<span>${label}<strong><b>${num}</b>${goal?' / '+total:''}</strong></span></div>`).join(''))
+    fill('#after',opening?openers():done?ledger(s):count===1?comparison():
+      `<div class="last-action"><b>第 ${count} 步</b> ${lastMove(s.history.at(-1))}</div>`)
+    fill('#play',!goal?goalPick():!count?quote(s):done?ending(s):gamePanel(s))
+    say(message)
+  }
+  function reset(v){
+    goal=v
+    day=goal?start(goal):null
+    draft=rewind=0
+    paint()
+    window.scrollTo(0,0)
+  }
+  function rescue(){
+    const r=day.rescue()
+    if(!r||r.won)return
+    rewind=r.removed
+    const tip=r.step===1?'试着给团子报 '+(r.price+3)+' 币。':
+      '第 '+r.step+' 步按'+priceName(r.price)+'，试试「'+r.action+'」。'
+    popup(rewind?'回到第 '+r.step+' 步还有机会':'还有机会',
+      `<p>${rewind?'当前走法已无法达标。退回 '+rewind+' 步能再试。':'保留刚才的操作。'}${tip}</p>`,
+      btn('close','返回')+(rewind?btn('rewind','退回 '+rewind+' 步','dark'):''))
+  }
+  function save(){
+    const url=URL.createObjectURL(new Blob([single(goal,parts,css)],{type:'text/html;charset=utf-8'}))
+    const a=document.createElement('a')
+    a.download='第一口价-'+(goal?spec(goal).title:'两个目标自选')+'.html'
+    a.href=url;document.body.append(a)
+    try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+    say('已请求下载。朋友从开局开始，可再换目标。')
+  }
+  function command(k){
+    if(dialog.open){
+      dialog.close()
+      if(k==='rewind'){
+        for(let i=0;i<rewind;i++)day.undo()
+        draft=day.view().markup
+        paint('已退回，还没做新决定。')
+      }
+      if(k==='confirmSwitch')reset(null)
+      if(k==='confirmReset')reset(goal)
+      return
+    }
+    if(k==='flow')return flow()
+    if(k==='help')return help()
+    if(k==='save')return save()
+    if(!goal){
+      if(k==='capital'||k==='volume')reset(k)
+      return
+    }
+    const s=day.view()
+    if(k==='reset')return reset(goal)
+    if(k==='other')return reset(other(goal))
+    if(k==='switch'||k==='restart'){
+      const change=k==='switch'
+      if(!s.history.length||s.status!=='playing')return reset(change?null:goal)
+      return popup(change?'重新选目标？':'从头再试？','<p>会清空当前操作，回到 2 果、4 币的开局。</p>',
+        btn('close','保留当前局')+btn(change?'confirmSwitch':'confirmReset',change?'去选目标':'重开','dark'))
+    }
+    if(k==='rescue'&&s.history.length)return rescue()
+    if(k==='undo'&&s.history.length){day.undo();draft=day.view().markup;return paint('已撤回上一步。')}
+    if(s.status!=='playing')return
+    const quoting=k==='q'||k==='e'
+    if(!s.history.length&&!quoting)return say('先选 3 币或 5 币给团子报价。')
+    if(quoting){
+      if(!s.canPrice)return say('已锁价。第 4、7 步行动前可以调价。')
+      draft=k==='q'?0:2
+      if(s.history.length)return paint('本轮选了'+rate(draft)+'。还没用掉这一步。')
+      k='1'
+    }
+    const event=day.choose(k,draft)
+    if(!event.ok)return say(event.why+' 没有消耗步数。')
+    paint()
+  }
+  $('main').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-cmd]')
+    if(b)command(b.dataset.cmd)
+  })
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||dialog.open||!goal)return
+    const k=e.key.toLowerCase()
+    if(['1','2','a','s','q','e','w','z'].includes(k)){
+      e.preventDefault()
+      command(k==='w'?'-':k==='z'?'undo':k)
+    }
+  })
+  paint()
+},
+function marketEngine(){
+  const crowds={
+    fair:{name:'游园会',description:'6 位客人，常要 2～3 果',rows:[
+      [1,1,1,1,3,'团子','bunny'],[2,1,3,2,7,'松糕','bear'],
+      [1,3,4,2,7,'豆沙','panda'],[2,4,6,3,10,'栗栗','fox'],
+      [1,6,7,1,3,'小满','duck'],[2,8,9,2,7,'布丁','bunny']]},
+    school:{name:'放学路',description:'8 位客人，多买单果杯',rows:[
+      [1,1,1,1,3,'团子','bunny'],[2,1,2,1,3,'小满','duck'],
+      [1,3,3,2,7,'松糕','bear'],[2,4,5,1,5,'豆沙','panda'],
+      [1,5,6,1,3,'栗栗','fox'],[2,6,7,2,7,'布丁','bunny'],
+      [1,7,8,1,3,'豆苗','bear'],[2,8,9,1,5,'糖糖','duck']]}
+  }
+  const goals={
+    lunch:{name:'试营业',orders:5,funds:16},
+    volume:{name:'多接单',orders:6,funds:15},
+    capital:{name:'攒新车',orders:5,funds:24}
+  }
+  const configKeys=['crowd','delay','goal']
+  function marketConfig(input={}){
+    if(!input||typeof input!=='object'||![null,Object.prototype].includes(Object.getPrototypeOf(input)))
+      throw TypeError('请传入经营配置对象')
+    const out={crowd:'fair',delay:2,goal:'lunch'}
+    for(const key of Reflect.ownKeys(input)){
+      if(!configKeys.includes(key))throw TypeError('经营配置仅支持 crowd、delay、goal')
+      const d=Object.getOwnPropertyDescriptor(input,key)
+      if(!d.enumerable||!('value' in d))throw TypeError('配置必须为普通数据')
+      out[key]=d.value
+    }
+    if(!Object.keys(crowds).includes(out.crowd)||![1,2,3].includes(out.delay)||!Object.keys(goals).includes(out.goal))
+      throw RangeError('未知客流、运输步数或经营目标')
+    return Object.freeze(out)
+  }
+  function describe(input){
+    const {crowd,delay,goal}=marketConfig(input)
+    const c=crowds[crowd]
+    return {name:c.name,description:c.description,delay,goal:{...goals[goal],steps:9,capacity:6},
+      guests:c.rows.map(([slot,from,due,need,budget,name,face],id)=>({
+        slot,from,due,need,budget,name,face,id,dish:['','橘子杯','鲜榨汁','分享壶'][need],base:[0,3,5,8][need]
+      }))}
+  }
+  function createMarket(input){
+    const config=marketConfig(input),{delay}=config
+    const {goal,guests}=describe(config)
+    const supplies={a:{amount:2,price:3,name:'小篮'},s:{amount:4,price:5,name:'大筐'}}
+    let step,fruit,funds,sold,history,gone,van,markup
+    function reset(){
+      step=1;fruit=2;funds=4;sold=0;van=null;history=[];gone=0;markup=0
+    }
+    reset()
+    function pricing(value){
+      if(value!==0&&value!==2)throw RangeError('每单只能按原价或加 2 币')
+      if((step>9||step%3!==1)&&value!==markup)throw RangeError('本轮已锁价，下轮开始时可改')
+    }
+    const guestAt=slot=>guests.find(g=>g.slot===slot&&g.due>=step&&!(gone&(1<<g.id)))
+    const ready=g=>g&&g.from<=step
+    const refuses=(g,value)=>g.base+value>g.budget
+    function reason(key,value){
+      if(step>goal.steps)return '已经打烊。'
+      if(key==='-')return ''
+      if(key==='1'||key==='2'){
+        const g=guestAt(Number(key))
+        if(!ready(g))return '这个窗口暂时无人等餐。'
+        if(refuses(g,value))return '' // Quoting an unaffordable price spends a step.
+        return fruit<g.need?'还差 '+(g.need-fruit)+' 果。'+(van?'第 '+van.due+' 步到货。':'可以先备货。'):''
+      }
+      if(key!=='a'&&key!=='s')return '没有这项操作。'
+      const batch=supplies[key]
+      if(van)return '车第 '+van.due+' 步到，卸货后才能再订。'
+      if(step+delay>goal.steps)return '打烊前来不及到货。'
+      if(funds<batch.price)return '还差 '+(batch.price-funds)+' 币，先出餐回款。'
+      if(fruit+batch.amount>goal.capacity)return '果架只装 6 颗，先出餐腾位置。'
+      return ''
+    }
+    function snapshot(value=markup){
+      pricing(value)
+      const done=step>goal.steps
+      return {config,step:Math.min(step,goal.steps),delay,fruit,funds,sold,van:van&&{...van},goal:{...goal},
+        status:!done?'playing':sold>=goal.orders&&funds>=goal.funds?'won':'lost',
+        markup:value,canPrice:!done&&step%3===1,
+        counters:[1,2].map(slot=>{
+          const g=guestAt(slot)
+          return g&&{...g,ready:ready(g),pay:g.base+value,refuses:refuses(g,value)}
+        }),history:history.map(h=>({...h})),supplies:{a:{...supplies.a},s:{...supplies.s}},
+        reasons:Object.fromEntries(['1','2','a','s','-'].map(key=>[key,reason(key,value)]))}
+    }
+    function act(key,value=markup){
+      try{pricing(value)}catch(e){return {ok:false,why:e.message}}
+      const why=reason(key,value)
+      if(why)return {ok:false,why}
+      markup=value
+      const h={key,step,markup,fruitBefore:fruit,fundsBefore:funds,action:'等一步',info:'等了一步',
+        pickup:null,refused:'',missed:'',arrival:0,paid:0,prepaid:0,quote:0,buyer:''}
+      if(key==='1'||key==='2'){
+        const g=guestAt(Number(key))
+        h.buyer=g.name;h.quote=g.base+markup
+        if(refuses(g,markup)){
+          h.action='报价 '+h.quote
+          h.info='报价 '+h.quote+' 币，超出预算'
+        }else{
+          fruit-=g.need;funds+=h.quote;sold++;gone|=1<<g.id
+          h.action=g.name+' +'+h.quote
+          h.info=g.name+'取餐，−'+g.need+' 果，+'+h.quote+' 币'
+          h.paid=h.quote
+        }
+      }else if(key!=='-'){
+        const b=supplies[key]
+        funds-=b.price
+        van={due:step+delay,amount:b.amount}
+        h.action='订'+b.name+' −'+b.price
+        h.info='预付 '+b.price+' 币，第 '+van.due+' 步到 '+b.amount+' 果'
+        h.prepaid=b.price
+      }
+      // Everyone sees the posted price, not only the diner we served.
+      const refused=[],missed=[]
+      for(const g of guests){
+        if(g.from>step||g.due<step||(gone&(1<<g.id)))continue
+        if(refuses(g,markup)){refused.push(g.name);gone|=1<<g.id}
+        else if(step===g.due){missed.push(g.name);gone|=1<<g.id}
+      }
+      h.refused=refused.join('、')
+      h.missed=missed.join('、')
+      if(step%3===0){
+        h.pickup=fruit>0
+        if(h.pickup){fruit--;funds+=3;sold++}
+      }
+      Object.assign(h,{fruit,funds,sold})
+      step++
+      if(van?.due===step){
+        fruit+=van.amount;h.arrival=van.amount;van=null
+      }
+      history.push(h)
+      return {ok:true,entry:{...h}}
+    }
+    function undo(){
+      const keep=history.slice(0,-1)
+      reset()
+      for(const h of keep)act(h.key,h.markup)
+    }
+    return {snapshot,act,reset,undo}
+  }
+  function replay(config,keys,prices=[0,0,0]){
+    if(!Array.isArray(prices)||prices.length!==3||![0,1,2].every(i=>[0,2].includes(prices[i])))
+      throw TypeError('三轮各选 0 或 2')
+    const game=createMarket(config)
+    let i=0
+    for(const k of keys){
+      const event=game.act(k,prices[Math.min(2,Math.floor(i/3))])
+      if(!event.ok)return {rejected:event.why,at:i+1,...game.snapshot()}
+      i++
+    }
+    return game.snapshot()
+  }
+  return {marketConfig,createMarket,describe,replay}
+},
+function orchardArt(){
+  const range=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+  const group=(x,y,s,shape,angle=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${angle})">${shape}</g>`
+  const use=(id,x,y,s=1,angle=0)=>group(x,y,s,`<use href="#${id}"/>`,angle)
+  const oval=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`
+  const box=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+  const path=(d,c)=>`<path d="${d}" fill="${c}"/>`
+  const orange=oval(0,1,17,16,'url(#citrus)')+oval(-6,-5,5,3,'#ffe898')+path('M0-12Q-16-10-20-24Q-5-27 0-12M0-12Q4-26 15-22Q14-12 0-12','#468045')
+  function animal(kind){
+    const [fur,ear,shirt]=({bunny:['#fff8dc','#f3a897','#ed876b'],bear:['#b87444','#763f31','#8aa949'],
+      fox:['#ef893f','#944732','#62a89c'],duck:['#ffe078','#e79d38','#659dbb'],panda:['#fff7dc','#393f40','#ce7161'],
+      cat:['#ffc56d','#eb8971','#48a589']})[kind]
+    const triangular=kind==='cat'||kind==='fox',dark='#493326'
+    const pair=f=>[-1,1].map(n=>`<g transform="scale(${n} 1)">${f()}</g>`).join('')
+    const ears=kind==='duck'?path('M-8-25Q-16-43-4-33Q5-47 9-29Z',fur):pair(()=>triangular?
+      path('M9-24L32-40L34-10Z',fur)+path('M19-23L29-34L30-16Z',ear):
+      group(21,-25,1,oval(0,0,kind==='bunny'?10:13,kind==='bunny'?25:13,kind==='panda'?ear:fur)+
+        oval(0,-1,kind==='bunny'?5:8,kind==='bunny'?18:8,ear),15))
+    return pair(()=>oval(12,33,10,6,dark))+box(-22,3,44,31,12,shirt)+
+      box(-11,10,22,20,5,'#fff1c9')+pair(()=>oval(22,20,8,9,fur))+ears+
+      box(-35,-29,70,49,23,fur)+
+      (triangular?pair(()=>path('M0 13Q5-2 34-5Q35 22 0 20Z','#fff2ce')):oval(0,7,12,9,'#fff2ce'))+
+      (kind==='cat'?range(3,i=>box(-11+i*9,-28,5,i===1?12:9,3,'#da7733')):'')+
+      pair(()=>(kind==='panda'?oval(15,-5,10,11,ear):'')+oval(15,-5,3.4,4.8,dark)+oval(14,-7,1.35,1.35,'#fff8eb')+
+        oval(24,4,5.5,3,'#f49774'))+
+      (kind==='duck'?oval(0,4,10,5,'#f48328'):oval(0,0,4,2.8,dark)+'<path d="M-6 5Q-4 10 0 5Q4 10 6 5" fill="none" stroke="#523427" stroke-width="2" stroke-linecap="round"/>')
+  }
+  const defs=`<defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#78cdd6"/><stop offset="1" stop-color="#fff4b9"/></linearGradient>
+    <linearGradient id="citrus" x2=".3" y2="1"><stop stop-color="#ffdf60"/><stop offset=".65" stop-color="#ff9827"/><stop offset="1" stop-color="#e26c1c"/></linearGradient>
+    <linearGradient id="road" x2="0" y2="1"><stop stop-color="#f9d784"/><stop offset="1" stop-color="#e8ab56"/></linearGradient>
+    <g id="orange">${orange}</g>
+    <g id="bloom">${range(5,i=>group(0,0,1,oval(0,4,3,4,'#fffbe1'),i*72))}${oval(0,0,2.8,2.8,'#ffaa26')}</g>
+    <g id="puff">${oval(0,0,48,13,'#fff9df')+oval(-14,-8,20,18,'#fff9df')+oval(12,-13,16,16,'#fff9df')}</g>
+    <g id="bush">${oval(0,0,41,29,'#377952')+oval(-22,-11,23,20,'#529448')+oval(9,-18,30,23,'#78ad48')+oval(-3,-32,19,10,'#a7c64b')}
+      ${range(8,i=>group(Math.sin(i*2)*28,Math.cos(i*2)*16-9,1,oval(0,0,6,2.7,i%3?'#bbd557':'#5b923d'),i*53))}</g>
+    <g id="tray">${box(-59,-16,118,34,4,'#ac5733')+box(-62,-18,124,9,3,'#f4b65f')+box(-58,-6,116,8,2,'#dc8340')+box(-58,5,116,10,2,'#df8741')}
+      ${[-51,51].map(x=>box(x-5,-18,10,36,2,'#f5ad58')+oval(x,-12,2,2,'#8b4d30')+oval(x,11,2,2,'#8b4d30')).join('')}</g>
+    <g id="glass">${box(-12,-32,24,35,5,'#ffefd1')+box(-10,-26,20,26,3,'#ffa629')+box(-7,-24,4,21,2,'#ffe482')+box(-14,-35,28,6,3,'#fff9e8')+box(3,-47,4,13,1,'#ec6644')}${use('orange',-6,-35,.46)}</g>
+    ${['cat','bunny','bear','duck','fox','panda'].map(k=>`<g id="guest-${k}">${animal(k)}</g>`).join('')}
+  </defs>`
+  const blade=path('M-4 0L-10-59L9-65L4-20L0-14L0 0Z','#fffae4')+box(-2,-68,4,68,1,'#a65c36')+
+    range(4,i=>box(-8,-58+i*10,16,1.4,0,'#d6a964'))
+  const scenery=box(0,0,840,412,0,'url(#sky)')+oval(390,57,34,34,'#fffac6')+
+    use('puff',190,62,1.3)+use('puff',324,88,.7)+use('puff',40,130,1.45)+
+    path('M0 142Q73 95 163 145T375 115Q454 87 520 169V315H0Z','#8cbba0')+
+    path('M0 168Q92 90 212 179Q355 114 502 174L530 295H0Z','#94bc55')+
+    path('M0 213Q173 152 314 182T510 200V312H0Z','#c1d862')+
+    range(6,i=>path(`M${260+i*15} 175Q${180+i*21} 198 ${70+i*45} 240l10 3Q${202+i*20} 198 ${264+i*15} 175`,'#f0dc75'))+
+    group(282,120,1,path('M-27 73L-15 2H14L27 74Z','#fbf3d5')+path('M5 74L4 4H14L27 74Z','#ecd4a4')+
+      path('M-23 5L0-22L23 5Z','#cd4d39')+box(-7,49,13,24,6,'#865032')+box(-6,19,12,15,4,'#638a83')+
+      '<g class="mill">'+range(4,i=>group(0,0,1,blade,22+i*90))+'</g>'+oval(0,0,6,6,'#99522e'))+
+    range(10,i=>use('bush',i*54,224+Math.sin(i)*10,.9+.17*Math.sin(7*i)))+
+    path('M0 239Q281 197 600 249V412H0Z','#a5bc4f')+
+    path('M0 248Q235 232 600 263V412H0Z','url(#road)')+
+    range(36,i=>oval(32+(i*197)%422,265+(i*63)%147,3+i%7,1.5,i%3?'#d89d52':'#ffe6a3'))+
+    range(9,i=>box(i*49,202,10,42,5,'#ffebb4'))+box(0,218,430,6,2,'#fbda9c')+
+    path('M17 250Q57 160 0 84L0 40Q55 72 55 137L113 90Q114 136 68 171L77 248Z','#91522f')+
+    range(11,i=>use('bush',5+(i*67)%150,10+(i*77)%144,1.6-i%3*.17))+
+    [[93,33],[39,83],[136,95],[98,141],[32,156],[180,30]].map(([x,y])=>use('orange',x,y,.83)).join('')+
+    [[69,49],[120,70],[14,120],[156,22],[90,107]].map(([x,y])=>use('bloom',x,y,.8)).join('')+
+    range(4,i=>use('bush',i*29,241,1-i*.1))+
+    range(4,i=>use('bush',i*41-15,430,1.2))+
+    range(5,i=>use('bloom',i*30,387+Math.sin(i)*14,.92))
+  const shop=box(478,54,362,345,0,'#99522c')+box(494,96,330,174,0,'#653e31')+
+    range(10,i=>box(494+33*i,118,30,139,0,'#784831'))+box(492,177,330,9,2,'#ad6536')+
+    range(3,i=>use('glass',528+i*31,174,.78))+box(742,137,65,90,3,'#244f44')+
+    use('orange',768,165,.71)+use('glass',784,198,.7)+
+    range(2,i=>group(532+183*i,94,1,box(-2,0,4,34,1,'#573522')+oval(0,34,13,13,'#ffe47e')+box(-7,17,14,9,2,'#995124')))+
+    box(468,39,376,18,5,'#8d4c2d')+box(479,19,370,24,6,'#c77834')+
+    range(10,i=>group(439+i*43,36,1,path('M0 58L35 0H78L43 58Z',i%2?'#ffeac4':'#e7653d')+
+      path('M0 58H43V67Q21 100 0 67Z',i%2?'#f5d195':'#c84c33')))+
+    box(439,90,420,4,0,'#ffffff44')+box(477,120,16,129,2,'#c27a43')+
+    group(660,211,1.48,use('guest-cat',0,0)+path('M-32-24Q-21-46 5-39Q26-35 28-25Z','#fcfaf0')+
+      box(-34,-28,67,7,3,'#3e9a72')+use('orange',0,-33,.32))+
+    box(434,252,411,157,6,'#804424')+
+    range(10,i=>box(439+41*i,274,39,110,3,i%2?'#ce773d':'#da8641'))+
+    box(416,245,430,27,7,'#8e482c')+box(413,237,438,21,6,'#f5b664')+
+    box(417,238,427,5,2,'#ffe297')+use('glass',517,236,1)+use('glass',554,236,.9)+
+    box(439,372,414,17,2,'#a05830')+box(440,376,413,7,2,'#f4b35f')
+  function van(load){
+    return group(161,272,1,oval(0,15,83,9,'#82603566')+box(-67,-27,140,31,6,'#196b62')+
+      path('M14-48Q14-56 23-56H49Q57-56 69-26V-1H14Z','#368e73')+
+      path('M24-49H46Q51-49 59-29H24Z','#d6f3dc')+box(66,-22,7,12,2,'#ffe7a0')+
+      range(load,i=>use('orange',-52+(i%4)*17,-44-Math.floor(i/4)*12,.61))+
+      use('tray',-23,-28,.65)+[-42,42].map(x=>oval(x,4,13,13,'#503a2e')+oval(x,4,6,6,'#f7c89b')).join(''))
+  }
+  const portrait=face=>`<svg viewBox="-40 -53 80 92" aria-hidden="true">${use('guest-'+face,0,0)}</svg>`
+  const base=`<svg class="land" viewBox="0 0 840 412" aria-hidden="true">${defs+scenery+shop}<g id="actors"></g></svg>`
+  function actors(s){
+    const entry=s.history.at(-1)
+    return (s.van?`<g class="truck">${van(s.van.amount)}</g>`:entry?.arrival?van(0):'')+
+      s.counters.map((g,i)=>g?.ready?group(200+136*i,339-i*8,1.32,oval(0,36,40,8,'#90512755')+
+        '<g class="hop">'+use('guest-'+g.face,0,0)+'</g>'):'').join('')+
+      range(2,i=>group(533+i*198,348,1.48,range(Math.min(3,Math.max(0,s.fruit-i*3)),k=>use('orange',-35+35*k,-19,1.09,k*14-14))+use('tray',0,0)))+
+      (entry?.arrival?`<g class="fresh">${use('orange',395,265,.87)}</g>`:'')
+  }
+  return {base,actors,portrait}
+},
+function decisionDay(engine){
+  const {createMarket,describe,marketConfig}=engine()
+  const titles={capital:'多赚每单',volume:'尽量不漏单'}
+  function config(goal){
+    if(!['capital','volume'].includes(goal))throw RangeError('请选择经营目标')
+    return marketConfig({crowd:'fair',delay:2,goal})
+  }
+  function spec(goal){return {...describe(config(goal)),title:titles[goal]}}
+  function other(goal){config(goal);return goal==='capital'?'volume':'capital'}
+  function start(goal){
+    const setup=config(goal),shop=createMarket(setup)
+    function choose(key,price){
+      if(!shop.snapshot().history.length&&(key!=='1'||![0,2].includes(price)))
+        return {ok:false,why:'先给团子报一次价。'}
+      return shop.act(key,price)
+    }
+    // Replay only the player's orders. Change just the first three-step price.
+    function compare(){
+      const actual=shop.snapshot(),log=actual.history
+      if(!log.length)return null
+      function first(markup){
+        const day=createMarket(setup)
+        const event=day.act('1',markup).entry
+        const s=day.snapshot()
+        return {quote:event.quote,paid:event.paid,fruit:s.fruit,funds:s.funds,sold:s.sold,
+          bearPrice:s.counters[1].pay,sale:!s.reasons['2'],crate:!s.reasons.s}
+      }
+      const p=log[0].markup,opposite=2-p
+      const alt=createMarket(setup)
+      let blocked=null
+      for(const h of log){
+        const result=alt.act(h.key,h.step<=3?opposite:h.markup)
+        if(!result.ok){blocked={step:h.step,action:h.buyer?'点 '+h.key+' 号窗口':h.action,reason:result.why};break}
+      }
+      return {here:first(p),there:first(opposite),blocked,alternate:alt.snapshot()}
+    }
+    // A one-step hint is computed only on request in a different instance.
+    // If every continuation fails, locate the last recoverable prefix. Never auto-play.
+    function rescue(){
+      const log=shop.snapshot().history
+      const seen=new Map()
+      const simulate=createMarket(setup)
+      for(const h of log)simulate.act(h.key,h.markup)
+      function find(){
+        const s=simulate.snapshot()
+        if(s.status!=='playing')return s.status==='won'
+        const code=[s.step,s.sold,s.funds,s.fruit,s.markup,s.van?.due,s.van?.amount,...s.counters.map(g=>g?.id)].join('/')
+        if(seen.has(code))return seen.get(code)
+        for(const price of s.canPrice?[s.markup,2-s.markup]:[s.markup]){
+          const v=simulate.snapshot(price)
+          for(const key of s.step===1?'1':'12sa-'){
+            if(v.reasons[key]||s.step>1&&v.counters[Number(key)-1]?.refuses)continue
+            const {ok,entry}=simulate.act(key,price)
+            if(!ok)continue
+            const works=find()
+            simulate.undo()
+            if(works){
+              const plan={price,key,action:entry.action,step:s.step}
+              seen.set(code,plan)
+              return plan
+            }
+          }
+        }
+        seen.set(code,false)
+        return false
+      }
+      for(let removed=0;removed<=log.length;removed++){
+        const hint=find()
+        if(hint===true)return {won:true}
+        if(hint)return {removed,...hint}
+        simulate.undo()
+      }
+      return null
+    }
+    return {view:shop.snapshot,choose,reset:shop.reset,undo:shop.undo,compare,rescue}
+  }
+  return {start,spec,other,config}
+},
+function single(goal,parts,css){
+  if(![null,'capital','volume'].includes(goal))throw RangeError('目标无效')
+  const source=parts.map(p=>Function.prototype.toString.call(p)).join(',\n').replace(/\r\n?/g,'\n')
+  if(/<\/script/i.test(source))throw Error('无法内联源码')
+  return `<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>橘子山果铺 · 第一口价</title>
+<link rel="icon" href="data:,"></head><body>
+<div id="fallback" style="max-width:26rem;margin:12vh auto;padding:24px;font:16px/1.6 system-ui;color:#17483d;background:#fff5d7;border-radius:24px">
+<h1>第一口价</h1><p>站内预览请点下方入口。保存到本机后，用启用 JavaScript 的浏览器直接打开这个文件。</p>
+<a href="./play.html${goal?'?goal='+goal:''}">进果铺 →</a></div>
+\x3cscript type="module">
+const parts=[${source}]
+parts[0](${JSON.stringify(goal)},parts,${JSON.stringify(css.replace(/\r\n?/g,'\n')).replaceAll('<','\\u003c')})
+<\/script>
+</body></html>
+`
+}]
+parts[0](null,parts,"\n*{box-sizing:border-box}\n:root{--paper:#fffcf0;--leaf:#126349;--ink:#183f37;--faded:#536a5d;--line:#dddcbc;--orange:#ab451d;color:var(--ink);font:16px/1.5 \"Microsoft YaHei UI\",\"PingFang SC\",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:#faf3dc}\nbody{margin:0;background:radial-gradient(#b69c561c .9px,transparent 1px) 0 0/14px 14px,linear-gradient(165deg,#fff9e6,#f5efcc);min-height:100vh}\nh1,h2,h3,p{margin:0}\nmain{width:min(1150px,94%);margin:auto;padding:clamp(14px,6vh,66px) 0 20px}\nheader,nav,#tools,h1,button,#stats,#stats>div,.line,.duo,.duo>div,.foot,footer,.empty,.supplies,.case{display:flex;align-items:center;gap:10px}\nheader,.line,.foot,.case{justify-content:space-between}\nheader{margin-bottom:24px}\nh1{font-size:28px;letter-spacing:-1px}\nh1 svg{width:42px;height:42px;transform:rotate(-16deg)}\nh2{font-size:clamp(24px,2.1vw,30px);letter-spacing:-1px;line-height:1.3;margin:17px 0 10px}\nh3{font-size:16px;margin-bottom:9px}\nnav,#tools{gap:4px}\nbutton{font:inherit;color:inherit;font-weight:680;cursor:pointer;padding:9px 14px;justify-content:center;border:1px solid transparent;background:transparent;border-radius:13px;min-height:43px;line-height:1.4;touch-action:manipulation}\nbutton:focus-visible,summary:focus-visible{outline:3px solid #b95d2a;outline-offset:2px}\nbutton:active{transform:translateY(1px)}\n@media(hover:hover){button:hover{filter:brightness(.96);background-color:#f2efd9}.goals button:hover,.offers button:hover{transform:translateY(-2px)}}\nnav button,.foot button{font-size:15px}\nbutton.dark{background:var(--leaf);color:#fff}\nbutton.sun{background:#ffedba;border-color:#e9c67a;box-shadow:0 3px #e7bf75}\nbutton.tea{background:#e4f3d5;border-color:#b3d5ac;box-shadow:0 3px #aac99c}\nbutton.strong{border-color:#b0d5ad;color:var(--leaf);background:#eef7de}\nbutton.short,.diner.short{background:#f3f1e6;border-color:#e0dccb;color:#726b55}\n.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(408px,1fr);gap:22px;align-items:start}\narticle,.panel{min-width:0}\n.card,.duo,.compare,.last-action,details{border-radius:24px;background:var(--paper);border:1px solid #d9d4ae;box-shadow:0 4px #e8deb8,0 13px 39px #88551a0b}\n.view,.scene{overflow:hidden}\n.scene{position:relative}\n.land{width:100%;height:auto;display:block}\n#stage,.badge{font-size:15px;display:inline-flex;align-items:center;border-radius:50px;font-weight:750;padding:5px 13px}\n#stage{position:absolute;left:14px;top:14px;background:var(--paper);box-shadow:0 2px 10px #132e2122}\n.badge{color:#854416;background:#ffde8f}\n#stats{gap:0;padding:20px 0}\n#stats>div{flex:1;justify-content:center;color:var(--faded);font-size:14px}\n#stats>div+div,.duo>div+div{border-left:1px solid var(--line)}\n#stats strong{display:block;color:var(--ink);font-size:15px;line-height:1.18}\n#stats b{font-size:27px}\n#stats svg{width:38px;height:41px}\n.duo,.compare,.last-action,details{margin-top:16px;padding:16px 18px;border-radius:18px}\n.duo>div{flex:1;justify-content:center}\n.duo svg{width:45px;height:56px}\nsmall{display:block;font-weight:500;font-size:14px;color:var(--faded);margin-top:2px}\np,li{line-height:1.75;color:var(--faded)}\n.panel{padding:27px}\n.begin .panel{padding:30px}\n.goals,.offers{display:grid;gap:14px;margin:24px 0 22px}\n.goals button,.offers button{width:100%;padding:14px 18px;gap:14px;text-align:left;justify-content:start;transition:transform .15s ease;border-radius:17px}\n.goals button b,.offers button b{font-size:20px}\n.goals svg{width:37px;height:41px}\n.goals em{margin-left:8px;padding:2px 6px;font-weight:600;font-style:normal;font-size:12px;vertical-align:2px;background:#fff9e8;border-radius:6px;color:#87501b;white-space:nowrap}\n.goals .tea em{color:#17563f}\ni{font-style:normal;color:var(--leaf);font-size:28px;margin-left:auto}\n.foot{padding-top:8px;border-top:1px dashed var(--line);margin-top:12px}\n.foot button{padding:6px 8px}\n.begin .foot button:first-child{color:var(--leaf);padding-left:0}\n#note{margin:15px 0;color:var(--leaf);font-weight:680;text-align:center;font-size:15px;min-height:1.6em}\n.case{padding:9px 12px;gap:6px;text-align:left;font-size:14px;border-radius:12px}\n.case>div{flex:1}\n.case.mine{background:#e2f1d6;color:#15553c}\n.case span{display:block;font-size:13px}\n.last-action{font-size:15px}\n.last-action b{color:var(--orange)}\n.line strong{font-size:17px}\n.price{margin:16px 0 12px;padding:6px 10px;min-height:48px;background:#f0eedc;border-radius:13px;font-size:15px}\n.price button{padding:4px 8px;min-height:38px;gap:6px}\n.price strong{margin-right:auto}\n.windows{display:grid;gap:10px}\n.empty,.diner{min-height:76px;border-radius:15px;padding:8px 12px}\n.empty{border:1px dashed #c8c9ac;color:var(--faded);justify-content:center;font-size:14px}\n.diner{width:100%;justify-content:space-between;background:#f4f8e8;border-color:#cdddbd}\n.diner svg{width:42px;height:50px}\n.diner span{flex:1;text-align:center;white-space:nowrap}\n.diner em{padding:6px 10px;background:var(--leaf);color:white;border-radius:10px;font-style:normal;font-size:14px}\n.diner.last{background:#fff0da;border-color:#dfb27c}\n.diner.last small:first-of-type{color:var(--orange)}\n.diner.short em{background:#e6e0cd;color:#625b43}\n.diner.over{background:#f8ebdf;border-color:#d7b29d}\n.diner.over em{color:#902412;background:#fad7ca}\nkbd{font:660 13px/1.4 system-ui;display:inline-grid;place-items:center;color:#516455;background:#fffef4;border:1px solid #d9d5bc;border-bottom-width:2px;min-width:23px;border-radius:7px}\n.offers kbd{font-size:18px;padding:3px 8px}\n.take{margin-top:10px;text-align:center;font-size:14px;background:#f4f1dc;padding:7px 5px;border-radius:11px}\n.take.now{background:#ffdf94;font-weight:700}\n.dispatch{margin:14px 0 8px}\n.dispatch span{font-size:14px;color:var(--faded)}\n.supplies{gap:8px}\n.supplies button{padding:9px 4px;font-size:15px;white-space:nowrap;flex:1;gap:6px;min-height:62px}\n.supplies button:last-child{background:#eeefd9;flex:.78}\n.counter{background:#f1efd9;padding:14px 18px;border-radius:15px;margin:15px 0}\n.again{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.again button{border-color:var(--line);padding-inline:5px}\n.again .dark{grid-column:1/-1}\nsummary{cursor:pointer;font-weight:700}\ntable{border-collapse:collapse;width:100%;text-align:center;font-size:14px;margin:12px 0}\nth,td{border-bottom:1px solid var(--line);padding:6px 1px}\ndialog{border:0;color:var(--ink);background:var(--paper);width:min(93%,510px);padding:24px;border-radius:20px;max-height:92dvh}\ndialog h2{margin-top:0;font-size:23px}\nfooter{justify-content:flex-end;margin-top:20px;flex-wrap:wrap}\ndialog::backdrop{background:#12382cac;backdrop-filter:blur(4px)}\nol{margin:14px 0;padding-left:22px}\nli{margin:8px 0}\n.mill{animation:wind 19s linear infinite}\n.truck{animation:roll .55s ease-out both}\n.hop{animation:hop .34s ease-out}\n.fresh{animation:fresh .58s ease-in both}\n@keyframes wind{to{transform:rotate(360deg)}}\n@keyframes roll{from{transform:translateX(-250px)}}\n@keyframes hop{45%{transform:translateY(-6px)}}\n@keyframes fresh{to{transform:translate(195px,-80px);opacity:0}}\n@media(prefers-reduced-motion:reduce){.mill,.truck,.hop{animation:none}.fresh{display:none}}\n\n@media(max-width:1000px){\n main{width:96%}.grid{gap:14px;grid-template-columns:minmax(0,1fr) minmax(366px,1fr)}\n .panel,.begin .panel{padding:16px}.duo,.compare{padding:10px}\n .duo svg{width:36px}.duo small{font-size:12px}\n .diner{gap:5px;padding:6px}.diner svg{width:32px}\n .supplies button{font-size:14px;gap:4px}.case{font-size:13px;padding:8px}\n #stats svg{width:29px}\n}\n@media(max-width:790px){\n main{width:min(96%,550px);padding-top:7px}\n header{margin-bottom:7px;gap:3px}\n h1{font-size:19px;gap:4px}h1 svg{width:28px;height:30px}\n nav,#tools{gap:1px}nav button{font-size:13px;min-height:38px;padding:5px 7px;border-radius:10px}\n .grid{display:block}.panel,.begin .panel{margin-top:10px;padding:14px}\n .card{border-radius:17px}.land{margin-top:-5%}\n #stage,.badge{font-size:12px;padding:4px 9px}\n #stage{top:8px;left:8px}\n #stats{padding:7px 0}#stats>div{font-size:12px;gap:5px}#stats strong{font-size:13px}#stats b{font-size:21px}#stats svg{width:25px;height:32px}\n .duo,.compare,.last-action,details{margin-top:9px;padding:8px;border-radius:14px}\n .duo,.duo>div{gap:4px}.duo>div{font-size:13px}\n .duo svg{height:36px;width:27px}.duo small{font-size:11px}\n h2{font-size:22px;margin:10px 0 6px}h3{font-size:14px;margin-bottom:3px}\n p,li{font-size:14px;line-height:1.6}small{font-size:13px}\n .offers,.goals{margin:13px 0 12px;gap:9px}\n .goals button,.offers button{padding:9px 14px;gap:10px;border-radius:13px}\n .goals button b,.offers button b{font-size:17px}.goals svg{width:29px;height:35px}\n .foot{margin-top:9px;padding-top:4px;gap:4px}.foot button{font-size:14px;min-height:38px}\n .line strong{font-size:15px}\n #note{margin:9px 0;font-size:13px}\n .active .land{margin-top:-12%}\n .active .panel{padding:10px}\n .case{padding:5px 8px;line-height:1.4}.case span{font-size:12px}\n .price{margin:7px 0;padding:3px 8px;min-height:34px;font-size:14px}\n .price button{font-size:13px}\n .price kbd,.supplies kbd{display:none}\n .windows{gap:6px}.empty,.diner{min-height:54px;font-size:14px}\n .diner small{font-size:12px}.diner svg{height:39px}\n .diner em{font-size:13px;padding:6px}\n .dispatch{margin:7px 0 5px;font-size:14px}.dispatch span{font-size:13px}\n .take{font-size:13px;margin-top:6px;padding-block:5px}\n .supplies{gap:6px}.supplies button{min-height:52px;padding:5px 2px}.supplies small{font-size:12px}\n .last-action{font-size:13px}\n .done article{display:contents}.done .grid{display:flex;flex-direction:column}.done .view,.done .panel,.done #after{width:100%}\n .done .grid{gap:0}.done #after{order:2}\n .again button{font-size:14px}\n dialog{padding:16px}dialog h2{font-size:20px}\n table{font-size:13px}\n}\n@media(max-width:360px){\n h1{font-size:17px}h1 svg{width:23px}\n nav button{padding-inline:5px;font-size:12px}\n .duo svg{width:23px}\n .duo small{font-size:10px}\n .duo>div{font-size:12px}\n .duo,.compare,.last-action{padding:6px}\n h2{font-size:19px}h3{font-size:13px}\n .panel,.begin .panel,.active .panel{padding:9px}\n .line strong{font-size:14px}.badge{padding-inline:7px}\n .diner{gap:4px;font-size:13px}.diner svg{width:24px}\n .diner small,.case span{font-size:11px}.case{font-size:12px}\n .diner em{padding:5px;font-size:12px}\n .price button{padding-inline:7px}\n .price{gap:6px}\n .price strong{font-size:13px}\n .empty,.diner{min-height:48px;padding-block:4px}\n .supplies button,.dispatch span{font-size:12px}\n .offers button,.goals button{padding:9px}\n .active .land{margin-top:-14%}\n .active .panel{margin-top:6px;padding-block:6px}\n .active .price{margin-block:5px}\n .active .foot{margin-top:5px;padding-top:1px}\n .case{padding-block:3px}\n .foot button{font-size:13px;padding:6px}\n .foot small{font-size:12px}\n .take{font-size:12px}\n .counter{padding:10px 12px}\n table{font-size:12px}\n}\n")
+</script>
+</body></html>

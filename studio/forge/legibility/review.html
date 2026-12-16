@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>造场 · 失去颜色以后</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#10171e;color:#f9f5e9;font:16px/1.6 "Microsoft YaHei UI",system-ui,sans-serif}
+body{max-width:1170px;margin:auto;padding:1.5rem 4vw 4rem}a{color:#acedd9;text-underline-offset:.25em}
+header{max-width:48rem;margin-bottom:2.4rem}header small{color:#9ec5b8;letter-spacing:.08em}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.25;margin:1rem 0}h2{margin:2rem 0 .3rem;font-size:1.4rem}
+p,figcaption{margin:.5rem 0 1.2rem;color:#cad3d9}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+figure{margin:1rem 0}img{display:block;max-width:100%;height:auto}
+.pair{max-width:100%;overflow:auto}.pair img{width:100%;min-width:720px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem}
+.duo img{width:100%}details,footer{border-top:1px solid #31424c;padding:1rem 0}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem}summary::marker{color:#bbf3b4}details img{margin:1rem 0}
+.note{padding:1rem;background:#1b2b34;border-radius:10px}
+@media(max-width:740px){.duo{grid-template-columns:1fr}.duo img{max-width:368px}body{padding:1rem}}
+</style>
+<header>
+<small>造场 / 玩法辨识 / 内部同帧试验</small>
+<h1>失去颜色以后，还能选对哪张牌？</h1>
+<p>看下图的「接蓝牌」。鲸和贝壳都是蓝牌，右边那张暂时不能用。右图把花色和锁定状态写到牌上方，牌序和游戏进度与左图相同。</p>
+<nav><a href="#deep">深色同帧</a><a href="#gray">完全去色</a><a href="#phone">模拟触控</a><a href="#counter">反例</a></nav>
+</header>
+<figure><div class="pair"><a href="evidence/final-pairs/mono-deck.webp"><img src="evidence/final-pairs/mono-deck.webp" alt="黑白连锁牌局，左为原图，右为图形加文字的新版候选"></a></div>
+<figcaption>左为现有画面，右为候选。点击查看原尺寸。手机可横向滑动对照图。</figcaption></figure>
+<h2 id="deep">深色画面与调色同时生效</h2>
+<p>每格 352 × 198。每一行左右来自同一帧。深色调色参数为合成输入，画面由实际引擎绘制。</p>
+<details open><summary>出牌、过桥、合并</summary>
+<p>锁定信息随手牌变化。桥面已有叉号，标记只解释含义。果实种类和等级放在一起读。</p>
+<div class="pair"><img src="evidence/final-pairs/deep-deck.webp" alt="组牌、机关、果铺同帧对照"></div></details>
+<details open><summary>采贝、岔路、摆放</summary>
+<p>背包与船存分开计数。岔路两侧指路口的两支，方向不随玩家横移。两张茶桌只标出原来发光的那一张所在列。</p>
+<div class="pair"><img src="evidence/final-pairs/deep-expedition.webp" alt="远征、探索和陈设的深色前后图"></div></details>
+<details open><summary>布灯、接线、闪避</summary>
+<p>接线显示星灯、月灯两组数量与错接数。猫咪的提示留在场外，暗处的追兵仍可能难辨。</p>
+<div class="pair"><img src="evidence/final-pairs/deep-tactics.webp" alt="回合布灯、光路和生存的深色对照"></div></details>
+<h2 id="gray">完全去色的压力测试</h2>
+<p>生产黑白画法仍会保留部分色彩。以下图片将两侧都再去色，仅作诊断。每张从上到下依次为 sweep、switch、pulse，均为困难、七目标。展开可逐类比较。</p>
+<details><summary>出牌 · 观察最后一行回收与花色的区别</summary><div class="pair"><img loading="lazy" src="evidence/contrast/deck.png" alt="出牌 · 观察最后一行回收与花色的区别 三种玩法配对"></div></details>
+<details><summary>解谜 · 方箱、圆圈和关闭的桥已有形状</summary><div class="pair"><img loading="lazy" src="evidence/contrast/logic.png" alt="解谜 · 方箱、圆圈和关闭的桥已有形状 三种玩法配对"></div></details>
+<details><summary>果铺 · 当前种类与等级</summary><div class="pair"><img loading="lazy" src="evidence/contrast/merge.png" alt="果铺 · 当前种类与等级 三种玩法配对"></div></details>
+<details><summary>采贝 · 船存和潮水</summary><div class="pair"><img loading="lazy" src="evidence/contrast/expedition.png" alt="采贝 · 船存和潮水 三种玩法配对"></div></details>
+<details><summary>探索 · 左右岔路互换</summary><div class="pair"><img loading="lazy" src="evidence/contrast/traverse.png" alt="探索 · 左右岔路互换 三种玩法配对"></div></details>
+<details><summary>陈设 · 同款家具的列数和底牌</summary><div class="pair"><img loading="lazy" src="evidence/contrast/collect.png" alt="陈设 · 同款家具的列数和底牌 三种玩法配对"></div></details>
+<details><summary>行动 · 可选格和下一步</summary><div class="pair"><img loading="lazy" src="evidence/contrast/tactics.png" alt="行动 · 可选格和下一步 三种玩法配对"></div></details>
+<details><summary>接线 · 星灯和月灯</summary><div class="pair"><img loading="lazy" src="evidence/contrast/circuit.png" alt="接线 · 星灯和月灯 三种玩法配对"></div></details>
+<details><summary>闪避 · 护盾与加速</summary><div class="pair"><img loading="lazy" src="evidence/contrast/survive.png" alt="闪避 · 护盾与加速 三种玩法配对"></div></details>
+<h2 id="phone">触控后的真实播放器</h2>
+<p>使用本地 Chrome 的模拟触控，视口宽 368，画面宽 352。点按的是播放器原按钮。对照试验中启用候选，尚未接入主线。</p>
+<div class="duo"><figure><img loading="lazy" src="evidence/live-final/tap-deck.webp" alt="确认出牌，右牌进入锁定"><figcaption>确认出牌，右牌进入锁定</figcaption></figure><figure><img loading="lazy" src="evidence/live-final/tap-merge.webp" alt="确认选果，显示已选等级"><figcaption>确认选果，显示已选等级</figcaption></figure><figure><img loading="lazy" src="evidence/live-final/tap-expedition.webp" alt="向下游，标签避开船和潜水员"><figcaption>向下游，光带留出船和潜水员</figcaption></figure><figure><img loading="lazy" src="evidence/live-final/tap-traverse.webp" alt="向前走，岔路标签在画面外"><figcaption>向前走，岔路标签在画面外</figcaption></figure></div>
+<h2 id="counter">反例与未解决项</h2>
+<p class="note">初稿把选中列的一格月光说成整列状态。实际操作移动整列，会同时改变多盏灯的连接。现按两种灯分别计数。下图中间一行为弃用初稿。</p>
+<details><summary>检查弃用初稿</summary><div class="pair"><img loading="lazy" src="evidence/paired/deep-tactics.webp" alt="弃用初稿中间行的当前月光无法代表整列"></div></details>
+<footer>图形提示只说明可见状态。没有真人可读率或无障碍认证结论。<a href="RESULT.md">复验记录与接入说明</a></footer>
+</html>

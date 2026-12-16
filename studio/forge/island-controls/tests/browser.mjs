@@ -1,0 +1,112 @@
+// Isolated Chrome, local modules only. The DevTools pipe never binds a port.
+import {spawn} from 'node:child_process'
+import {mkdtemp,rm,readFile,mkdir,writeFile} from 'node:fs/promises'
+import path from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+const here=fileURLToPath(new URL('../evidence/',import.meta.url))
+await mkdir(here,{recursive:true})
+export const hash=b=>createHash('sha256').update(b).digest('hex')
+export async function launch(callback){
+const sources={}
+// Only authorized modules. No server, shell edits or imports from a sandbox.
+const allow=['../index.mjs','../source.mjs','../guidance.mjs','../tips.mjs','../lens.mjs','../../runtime.mjs',
+  ...['construct','expedition'].flatMap(e=>['adapter','index'].map(f=>'../../../../production/forge/'+e+'/'+f+'.mjs'))]
+const files=new Map(allow.map(p=>[new URL(p,import.meta.url).href,p]))
+async function uri(p,base=import.meta.url){
+  const abs=new URL(p,base)
+  const id=files.get(abs.href)
+  if(!id)throw Error('not a public component: '+p)
+  const bytes=await readFile(abs)
+  sources[id]=hash(bytes)
+  let source=bytes.toString()
+  if(id==='../../runtime.mjs'){
+    const line='export function controlScheme({engine,pattern}){'
+    assert.ok(source.includes(line))
+    // In-memory fixture for a player whose labels come from the candidate.
+    source=source.replace(line,line+'\n  if(engine==="construct"||engine==="expedition")return window.features.controlScheme({engine,pattern})')
+  }
+  for(const match of source.matchAll(/\bfrom\s+['"]([.][^'"]+)['"]/g)){
+    const path=match[1]
+    source=source.replace(match[0],match[0].replace(path,await uri(path,abs)))
+  }
+  return 'data:text/javascript;base64,'+Buffer.from(source).toString('base64')
+}
+const profile=await mkdtemp(path.join(here,'profile-'))
+const child=spawn(process.env.CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  ['--headless',...process.argv.includes('--cpu')?['--disable-gpu']:[],'--no-first-run','--disable-background-networking','--disable-extensions','--disable-sync',
+    '--disable-component-update','--disable-default-apps','--no-default-browser-check','--remote-debugging-pipe',
+    '--user-data-dir='+profile,'about:blank'],
+  {cwd:here,windowsHide:true,env:{...process.env,TEMP:profile,TMP:profile},stdio:['ignore','ignore','ignore','pipe','pipe']})
+const exit=new Promise(resolve=>{child.once('error',resolve);child.once('exit',resolve)})
+const pending=new Map(),errors=[],outside=[]
+let sessionId,serial=0,buf=''
+function call(method,params={}){
+  return new Promise((resolve,reject)=>{
+    const id=++serial
+    const timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timed out'))},45000)
+    pending.set(id,m=>{clearTimeout(timer);if(m.error)reject(Error(JSON.stringify(m.error)));else resolve(m.result)})
+    child.stdio[3].write(JSON.stringify({method,id,params,sessionId})+'\0')
+  })
+}
+child.stdio[4].setEncoding('utf8').on('data',chunk=>{
+  buf+=chunk
+  while(buf.includes('\0')){
+    const n=buf.indexOf('\0'),m=JSON.parse(buf.slice(0,n));buf=buf.slice(n+1)
+    if(m.id){pending.get(m.id)?.(m);pending.delete(m.id);continue}
+    if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text)
+    if(m.method==='Network.requestWillBeSent'&&/^https?:/.test(m.params.request.url))outside.push(m.params.request.url)
+  }
+})
+async function js(expression){
+  const result=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})
+  if(result.exceptionDetails)throw Error((result.exceptionDetails.exception?.description||result.exceptionDetails.text).slice(0,320))
+  return result.result.value
+}
+
+try{
+  const version=(await call('Browser.getVersion')).product
+  const {targetId}=await call('Target.createTarget',{url:'about:blank'})
+  sessionId=(await call('Target.attachToTarget',{targetId,flatten:true})).sessionId
+  for(const name of ['Runtime','Page','Network'])await call(name+'.enable')
+  await js(`(async()=>{
+
+    const meta=document.createElement('meta')
+    meta.name='viewport';meta.content='width=device-width,initial-scale=1'
+    document.head.append(meta)
+    window.features=await import("${await uri('../index.mjs')}")
+    window.games={
+      construct:(await import("${await uri('../../../../production/forge/construct/index.mjs')}")).createScene,
+      expedition:(await import("${await uri('../../../../production/forge/expedition/index.mjs')}")).createScene
+    }
+    window.mountPlayer=(await import("${await uri('../../runtime.mjs')}")).mountPlayer
+  })() `)
+  const invoke=(fn,...args)=>js('('+fn.toString()+')(...'+JSON.stringify(args)+')')
+  const css=await readFile(new URL('../../player.css',import.meta.url),'utf8')
+  sources.playerCss=hash(css)
+  await invoke(css=>{const s=document.createElement('style');s.textContent=css;document.head.append(s)},css)
+  await callback({version,invoke,js,call,errors,outside,sources})
+  assert.deepEqual(errors,[]);assert.deepEqual(outside,[])
+}finally{
+  sessionId=undefined
+  const timeout=setTimeout(()=>{if(child.exitCode===null)child.kill()},4000)
+  await Promise.race([call('Browser.close').catch(()=>{}),exit]);await exit;clearTimeout(timeout)
+  assert.equal(path.dirname(profile),path.resolve(here))
+  assert.match(path.basename(profile),/^profile-[a-zA-Z0-9]+$/)
+  await rm(profile,{force:true,recursive:true,maxRetries:5,retryDelay:240})
+}
+}
+export async function output(defaultName){
+  const folder=process.argv.find(a=>a.startsWith('--save='))?.slice(7)??defaultName
+  if(!/^[a-z0-9-]+$/.test(folder))throw Error('Use a fresh folder name')
+  const root=here
+  const dir=path.join(root,folder)
+  await mkdir(dir)
+  return async (file,data)=>{
+    if(!/^[a-zA-Z0-9.-]+$/.test(file)||file.startsWith('.'))throw Error('Invalid file')
+    const bytes=/\.(png|jpg|webp)$/.test(file)?Buffer.from(data,'base64'):Buffer.from(JSON.stringify(data,null,2)+'\n')
+    await writeFile(path.join(dir,file),bytes,{flag:'wx'})
+    return hash(bytes)
+  }
+}

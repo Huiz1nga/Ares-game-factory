@@ -1,0 +1,49 @@
+body:has(#cine[open]){overflow:hidden}
+#cine{max-width:none;max-height:none;inset:0;width:100%;height:100dvh;border:0;margin:0;padding:0;overflow:auto;overscroll-behavior:contain;color:#f4f8ff;border-radius:0;background:radial-gradient(80% 55% at 20% 0%,#243653,transparent),#0a121e}
+#cine .hill{width:min(1248px,92vw);margin:auto;padding:0 0 max(24px,env(safe-area-inset-bottom))}
+#cine .mast,#cine .mast div,#cine .headline,#cine .trailnote,#cine .sportline button,#cine .act button,#cine .onair{display:flex;align-items:center}
+#cine .mast{min-height:68px;gap:19px;border-bottom:1px solid #c8daec2b}
+#cine .mast div{font-size:20px;gap:11px;font-weight:900}
+#cine .mast div svg{width:34px;height:26px;fill:var(--lime);color:var(--lime)}
+#cine .mast b{font-size:13px;font-weight:500;padding-left:15px;border-left:1px solid #627289;color:#cfdae9}
+#cine .mast span{margin-left:auto;color:#b4c4d8;font-size:12px}
+#cine .mast button{background:#1e3046;padding:9px 14px;font-size:13px;min-height:42px;border-radius:10px}
+#cine .headline{padding:clamp(15px,3.25vh,42px) 0;gap:26px}
+#cine .headline h1{font:950 clamp(42px,4.45vw,78px)/1.12 "Microsoft YaHei UI",system-ui;letter-spacing:-.05em;margin:0;transform:skewX(-6deg);white-space:nowrap}
+#cine .headline i{font-style:normal;color:var(--lime);font-weight:950}
+#cine .headline div{font-size:18px;font-weight:600;color:#dfebf7;letter-spacing:.04em}
+#cine .headline small,#cine .briefing small{display:block;font:700 12px/1.6 Consolas,monospace;letter-spacing:.16em}
+#cine .headline small{color:#95aec9}
+#cine .showcase{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(326px,1fr);background:linear-gradient(132deg,#22314a,#172437);border-radius:22px;overflow:hidden;box-shadow:0 15px 34px #0002}
+#cine .film{position:relative;background:#030c18;isolation:isolate;min-width:0;overflow:hidden}
+#cine video{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+#cine .onair,#motion{position:absolute;background:#061524c9;border-radius:24px;color:#fff;padding:7px 14px;gap:7px;font-size:12px;font-weight:700}
+#cine .onair{left:19px;top:18px}#cine .onair i{width:6px;height:6px;border-radius:50%;background:var(--lime)}
+#motion{right:16px;bottom:15px;min-height:40px;min-width:68px}
+#cine .beam{position:absolute;bottom:0;left:0;width:100%;height:4px;background:#0002}
+#cine .beam i{display:block;background:var(--lime);width:100%;height:100%;transform-origin:0 50%;transform:scaleX(0)}
+#cine .briefing{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,2.6vw,40px);gap:22px}
+#cine .briefing small{color:var(--lime);font-size:14px}
+#cine .intent h2{font:900 clamp(27px,2.35vw,40px)/1.25 "Microsoft YaHei UI",system-ui;letter-spacing:-.025em;margin:16px 0 11px}
+#cine .intent b{font-size:14px;color:#f3f7ff}
+#cine .intent p{font-size:15px;color:#c1cfe2;line-height:1.85;margin:16px 0 0}
+#cine .act{display:grid;gap:10px}
+#cine .act button{width:100%;justify-content:center;gap:17px;min-height:50px;font-weight:750;font-size:16px;border-radius:12px;background:#293b54}
+#cine #launch{background:var(--lime);color:#101c29}
+#cine #launch svg{width:23px;height:23px}
+#cine .sportline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:21px 0}
+#cine .sportline button{min-height:90px;border:2px solid transparent;text-align:left;border-radius:15px;background:#172537;position:relative;padding:8px;gap:14px}
+#cine .sportline button[aria-pressed=true]{border-color:var(--lime);background:#243345}
+#cine .sportline img{width:40%;border-radius:8px;aspect-ratio:1.46;object-fit:cover}
+#cine .sportline b{font-size:17px;display:block;margin-bottom:3px}
+#cine .sportline small{display:block;color:#b1c4d7;font-size:13px}
+#cine .sportline i{font:700 12px/1.2 Consolas,monospace;position:absolute;top:11px;right:12px;color:#889db4}
+#cine .sportline [aria-pressed=true] i{color:var(--lime)}
+#cine .trailnote{gap:13px;font-size:13px;color:#adbed1}
+#cine .trailnote b{color:#e4ebef}
+#cine button{line-height:1.42;border:0;font-family:inherit;color:inherit;touch-action:manipulation}
+#cine button:hover{filter:brightness(1.12)}#cine button:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:1110px){#cine .briefing{padding:20px;gap:14px}#cine .sportline i{display:none}#cine .sportline button{min-height:68px;gap:10px}#cine .film video{object-fit:contain}#cine .intent p{margin:9px 0 0;font-size:14px}#cine .act button{min-height:45px}#cine .intent h2{margin:7px 0}#cine .sportline{gap:10px}}
+@media(max-width:870px){#cine .showcase{display:block;border-radius:17px}#cine .hill{width:min(92vw,670px)}#cine .mast{min-height:55px}#cine .briefing{padding:16px 20px;gap:14px}#cine .briefing small{font-size:12px}#cine .intent h2{font-size:25px}#cine .intent p{line-height:1.55}#cine .act{grid-template-columns:1.4fr 1fr;gap:8px}#cine .sportline{grid-template-columns:1fr 1fr;margin:14px 0}#cine .trailnote{display:block}#cine .trailnote b{display:none}#cine .headline{padding:17px 0;gap:12px}#cine .headline h1{font-size:39px}#cine .headline div{font-size:15px}#cine .headline small{font-size:10px;letter-spacing:.07em}#cine .mast div{font-size:18px;gap:8px}#cine .mast div svg{width:27px}#cine .mast b{padding-left:10px}#cine .onair{top:12px;left:11px;font-size:11px;padding:5px 9px}#motion{bottom:9px;right:9px;min-width:61px}}
+@media(max-width:570px){#cine .headline h1{font-size:clamp(27px,8.8vw,39px)}#cine .headline div{font-size:13px}#cine .headline small{display:none}#cine .mast span{font-size:11px}#cine .mast:has(#dismiss:not([hidden])) span{display:none}#cine #dismiss{margin-left:auto}#cine .sportline button{min-height:67px;gap:8px;padding:5px 6px}#cine .sportline b{font-size:14px;margin:0}#cine .sportline small{font-size:12px}#cine .sportline img{aspect-ratio:1.09;width:42%}#cine .briefing{padding:14px 15px}#cine .intent h2{font-size:23px}#cine .intent p{font-size:13px;min-height:41px}#cine .intent b{font-size:12px}#cine .act button{font-size:14px;gap:6px}#cine .act button svg{max-width:19px}#cine .trailnote{font-size:12px}}
+@media(max-width:360px){#cine .sportline{gap:6px}#cine .sportline small{font-size:11px}#cine .sportline img{width:39%}#cine .sportline button{gap:6px}#cine .headline div{font-size:12px}#cine .mast{gap:5px}#cine .intent h2{font-size:22px}#cine .mast div{font-size:17px}#cine .briefing{padding:12px}#cine .sportline{margin:11px 0}}

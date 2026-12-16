@@ -1,0 +1,2769 @@
+{
+  "base": {
+    "world": "ink",
+    "seed": 37,
+    "feel": "snap",
+    "target": 5,
+    "difficulty": "normal"
+  },
+  "dt": 0.016666666666666666,
+  "cases": [
+    {
+      "engine": "drive",
+      "pattern": "sweep",
+      "contrast": "加速过两门 / 正常速度过两门",
+      "contract": {
+        "verb": "跟着长弯转向穿过路门",
+        "choice": "先稳住车身还是立刻加速？",
+        "cost": "抢先加速会缩短修正方向的时间",
+        "visible": "看车离路心多远和过了几道门",
+        "limit": "车会自己前进，不能自由选路"
+      },
+      "A": {
+        "observed": {
+          "gates": [
+            [
+              1,
+              149
+            ],
+            [
+              2,
+              292
+            ]
+          ],
+          "score": 2,
+          "reason": "",
+          "time": 7.316666666666646,
+          "offset": -0.028820589044790602
+        },
+        "frames": 439
+      },
+      "B": {
+        "observed": {
+          "gates": [
+            [
+              1,
+              149
+            ],
+            [
+              2,
+              292
+            ]
+          ],
+          "score": 2,
+          "reason": "",
+          "time": 10.300000000000091,
+          "offset": -0.10491825300423764
+        },
+        "frames": 618
+      }
+    },
+    {
+      "engine": "drive",
+      "pattern": "switch",
+      "contrast": "第二弯换向 / 继续向右",
+      "contract": {
+        "verb": "看连续反弯左右换向过门",
+        "choice": "过门后马上回正还是再转一会？",
+        "cost": "旧方向按得太久会偏向路边",
+        "visible": "看换向后能否留在路面穿过下一门",
+        "limit": "只换弯道走向，不能调校车辆"
+      },
+      "A": {
+        "observed": {
+          "gates": [
+            [
+              1,
+              107
+            ],
+            [
+              2,
+              208
+            ]
+          ],
+          "score": 2,
+          "reason": "",
+          "time": 5.349999999999986,
+          "offset": -0.14729956884161985
+        },
+        "frames": 321
+      },
+      "B": {
+        "observed": {
+          "gates": [
+            [
+              1,
+              107
+            ]
+          ],
+          "score": 1,
+          "reason": "offroad",
+          "time": 3.6999999999999917,
+          "offset": 7.796798400476852
+        },
+        "frames": 222
+      }
+    },
+    {
+      "engine": "drive",
+      "pattern": "pulse",
+      "contrast": "短长两段加速 / 不加速",
+      "contract": {
+        "verb": "在长短弯之间分段加速",
+        "choice": "先冲短弯还是留到长弯再冲？",
+        "cost": "先求稳会晚些到第一道门",
+        "visible": "看过门时机和车身离路心的距离",
+        "limit": "只换门距，没有自由越野路线"
+      },
+      "A": {
+        "observed": {
+          "gates": [
+            [
+              1,
+              99
+            ],
+            [
+              2,
+              258
+            ]
+          ],
+          "score": 2,
+          "reason": "",
+          "time": 6.516666666666649,
+          "offset": -0.06342224166832328
+        },
+        "frames": 391
+      },
+      "B": {
+        "observed": {
+          "gates": [
+            [
+              1,
+              99
+            ],
+            [
+              2,
+              258
+            ]
+          ],
+          "score": 2,
+          "reason": "",
+          "time": 9.133333333333367,
+          "offset": -0.010548222025180094
+        },
+        "frames": 548
+      }
+    },
+    {
+      "engine": "jump",
+      "pattern": "sweep",
+      "contrast": "助跑后起跳 / 原地开始跳",
+      "contract": {
+        "verb": "向前助跑起跳去摘星印",
+        "choice": "立刻跳还是跑到平台边再跳？",
+        "cost": "跑得太靠前可能直接掉下去",
+        "visible": "看落在平台哪里，碰到星印才收下",
+        "limit": "只走固定跳台，不能自选多条路线"
+      },
+      "A": {
+        "observed": {
+          "frames": [
+            [
+              246.66666666666674,
+              1,
+              436.7666666666675,
+              1
+            ]
+          ],
+          "score": 1,
+          "status": "playing",
+          "platform": 1
+        },
+        "frames": 62
+      },
+      "B": {
+        "observed": {
+          "frames": [
+            [
+              246.66666666666674,
+              -1,
+              462.9833333333342,
+              0
+            ]
+          ],
+          "score": 0,
+          "status": "lost",
+          "platform": -1
+        },
+        "frames": 69
+      }
+    },
+    {
+      "engine": "jump",
+      "pattern": "switch",
+      "contrast": "回头跳 / 继续向右跳",
+      "contract": {
+        "verb": "跳上平台再转身向回跳",
+        "choice": "在台上先转身还是跳起来再转？",
+        "cost": "转向慢了容易错过身后的平台",
+        "visible": "下一颗星会出现在反方向",
+        "limit": "只换平台位置，不会折返解锁机关"
+      },
+      "A": {
+        "observed": {
+          "frames": [
+            [
+              274.6666666666667,
+              1,
+              497.1666666666678,
+              1
+            ],
+            [
+              192.6666666666667,
+              2,
+              256.14444444444456,
+              2
+            ]
+          ],
+          "score": 2,
+          "status": "playing",
+          "platform": 2
+        },
+        "frames": 120
+      },
+      "B": {
+        "observed": {
+          "frames": [
+            [
+              274.6666666666667,
+              1,
+              497.1666666666678,
+              1
+            ],
+            [
+              192.6666666666667,
+              -1,
+              911.2777777777769,
+              1
+            ]
+          ],
+          "score": 1,
+          "status": "lost",
+          "platform": -1
+        },
+        "frames": 144
+      }
+    },
+    {
+      "engine": "jump",
+      "pattern": "pulse",
+      "contrast": "宽缺口长按 / 短按",
+      "contract": {
+        "verb": "控制按住跳跃的时间跨过缺口",
+        "choice": "这段用低跳还是按住跳高些？",
+        "cost": "高跳落地较晚，低跳可能够不到",
+        "visible": "看跳到的高度和落在哪块平台",
+        "limit": "只换跳台布局，不按音乐节拍判分"
+      },
+      "A": {
+        "observed": {
+          "frames": [
+            [
+              246.66666666666674,
+              1,
+              425.01666666666733,
+              1
+            ],
+            [
+              189.6666666666667,
+              2,
+              740.5833333333331,
+              2
+            ]
+          ],
+          "score": 2,
+          "status": "playing",
+          "platform": 2
+        },
+        "frames": 139
+      },
+      "B": {
+        "observed": {
+          "frames": [
+            [
+              246.66666666666674,
+              1,
+              425.01666666666733,
+              1
+            ],
+            [
+              268.17555555555555,
+              2,
+              677.9000000000001,
+              1
+            ]
+          ],
+          "score": 1,
+          "status": "playing",
+          "platform": 2
+        },
+        "frames": 125
+      }
+    },
+    {
+      "engine": "fly",
+      "pattern": "sweep",
+      "contrast": "对准同时加速 / 只对准",
+      "contract": {
+        "verb": "沿弧线调整高低穿过金环",
+        "choice": "先对准环心还是先加速靠近？",
+        "cost": "提前加速会缩短调方向的时间",
+        "visible": "白点对进金环，穿过才算一环",
+        "limit": "沿航线自动向前，不能自由着陆"
+      },
+      "A": {
+        "observed": {
+          "gates": [
+            [
+              0,
+              9.665360070378105,
+              26.809138802963492,
+              75.54795281798579
+            ],
+            [
+              1,
+              17.74022584049869,
+              17.790787787174065,
+              167.34611792606302
+            ],
+            [
+              2,
+              10.013341003753407,
+              12.111558119603487,
+              261.46056735981256
+            ]
+          ],
+          "score": 2,
+          "time": 5.13333333333332,
+          "misses": 0
+        },
+        "frames": 308
+      },
+      "B": {
+        "observed": {
+          "gates": [
+            [
+              0,
+              9.665360070378105,
+              26.809138802963492,
+              75.54795281798579
+            ],
+            [
+              1,
+              17.74022584049869,
+              17.790787787174065,
+              167.34611792606302
+            ],
+            [
+              2,
+              10.013341003753407,
+              12.111558119603487,
+              261.46056735981256
+            ]
+          ],
+          "score": 2,
+          "time": 7.283333333333313,
+          "misses": 0
+        },
+        "frames": 437
+      }
+    },
+    {
+      "engine": "fly",
+      "pattern": "switch",
+      "contrast": "追下一环 / 不换边",
+      "contract": {
+        "verb": "左右换向同时调高低穿环",
+        "choice": "先调一边还是斜着追下一环？",
+        "cost": "分开调整会少些时间稳住位置",
+        "visible": "白点与下一环的横向和高度差会变",
+        "limit": "只换航线，不能自由探索空域"
+      },
+      "A": {
+        "observed": {
+          "gates": [
+            [
+              0,
+              12.14934034566395,
+              26.589178269309922,
+              75.54795281798579
+            ],
+            [
+              1,
+              -12.649859682144598,
+              14.570697167748586,
+              169.92826972459443
+            ],
+            [
+              2,
+              11.511855162936262,
+              25.36226040283218,
+              266.2037283522077
+            ]
+          ],
+          "score": 2,
+          "time": 7.399999999999979,
+          "misses": 0
+        },
+        "frames": 444
+      },
+      "B": {
+        "observed": {
+          "gates": [
+            [
+              0,
+              12.14934034566395,
+              26.589178269309922,
+              75.54795281798579
+            ],
+            [
+              1,
+              -12.649859682144598,
+              14.570697167748586,
+              169.92826972459443
+            ],
+            [
+              2,
+              11.511855162936262,
+              25.36226040283218,
+              266.2037283522077
+            ]
+          ],
+          "score": 1,
+          "time": 7.399999999999979,
+          "misses": 1
+        },
+        "frames": 444
+      }
+    },
+    {
+      "engine": "fly",
+      "pattern": "pulse",
+      "contrast": "加速穿近环 / 不加速",
+      "contract": {
+        "verb": "看前后环的间距调整飞速",
+        "choice": "近环前松开加速还是继续冲？",
+        "cost": "松开加速有时间对准但到得晚",
+        "visible": "看环靠近的速度和穿过的环数",
+        "limit": "只换环距，不能选择新的目的地"
+      },
+      "A": {
+        "observed": {
+          "gates": [
+            [
+              0,
+              14.15901925927028,
+              25.97566705471836,
+              75.54795281798579
+            ],
+            [
+              1,
+              4.804809601046145,
+              14.940024079801514,
+              135.80149742239155
+            ],
+            [
+              2,
+              -14.625471831997856,
+              25.00704768644646,
+              244.3184698408004
+            ]
+          ],
+          "score": 2,
+          "time": 4.183333333333324,
+          "misses": 0
+        },
+        "frames": 251
+      },
+      "B": {
+        "observed": {
+          "gates": [
+            [
+              0,
+              14.15901925927028,
+              25.97566705471836,
+              75.54795281798579
+            ],
+            [
+              1,
+              4.804809601046145,
+              14.940024079801514,
+              135.80149742239155
+            ],
+            [
+              2,
+              -14.625471831997856,
+              25.00704768644646,
+              244.3184698408004
+            ]
+          ],
+          "score": 2,
+          "time": 5.916666666666651,
+          "misses": 0
+        },
+        "frames": 355
+      }
+    },
+    {
+      "engine": "traverse",
+      "pattern": "sweep",
+      "contrast": "平缓弯道绕泉 / 抄近路",
+      "contract": {
+        "verb": "绕石找蓝泉，在金灯旁停步",
+        "choice": "先去补油还是直接走近路？",
+        "cost": "绕泉多走一段，抄近路少补一次",
+        "visible": "经过蓝泉油量回升，停稳才点灯",
+        "limit": "只能沿途补油，不能采料带回营地"
+      },
+      "A": {
+        "observed": {
+          "branch": "spring",
+          "score": 1,
+          "fuel": 57.5924285328006,
+          "travel": 18.969852048580023,
+          "goal": {
+            "x": 2.753661440469802,
+            "z": 15.714794763876125
+          },
+          "next": {
+            "x": 3.702847949287472,
+            "z": 32.10079138800502
+          }
+        },
+        "frames": 386
+      },
+      "B": {
+        "observed": {
+          "branch": "near",
+          "score": 1,
+          "fuel": 51.22527044477201,
+          "travel": 16.875583169390268,
+          "goal": {
+            "x": 2.753661440469802,
+            "z": 15.714794763876125
+          },
+          "next": {
+            "x": 3.702847949287472,
+            "z": 32.10079138800502
+          }
+        },
+        "frames": 348
+      }
+    },
+    {
+      "engine": "traverse",
+      "pattern": "switch",
+      "contrast": "左右折返绕泉 / 抄近路",
+      "contract": {
+        "verb": "沿折返弯道找泉再回到金灯",
+        "choice": "弯道换向后走近路还是找泉？",
+        "cost": "选近路就会错过这段补给",
+        "visible": "看下一盏灯的位置和蓝泉在哪侧",
+        "limit": "只改绕行路线，没有自由地图"
+      },
+      "A": {
+        "observed": {
+          "branch": "spring",
+          "score": 1,
+          "fuel": 57.72952797832937,
+          "travel": 18.95610204858002,
+          "goal": {
+            "x": 3.170901641584933,
+            "z": 15.714794763876125
+          },
+          "next": {
+            "x": -2.7832360154204068,
+            "z": 32.10079138800502
+          }
+        },
+        "frames": 385
+      },
+      "B": {
+        "observed": {
+          "branch": "near",
+          "score": 1,
+          "fuel": 51.13330700629122,
+          "travel": 16.90788410787104,
+          "goal": {
+            "x": 3.170901641584933,
+            "z": 15.714794763876125
+          },
+          "next": {
+            "x": -2.7832360154204068,
+            "z": 32.10079138800502
+          }
+        },
+        "frames": 349
+      }
+    },
+    {
+      "engine": "traverse",
+      "pattern": "pulse",
+      "contrast": "长短路段绕泉 / 抄近路",
+      "contract": {
+        "verb": "在长短路段间分配灯油",
+        "choice": "这一段要冲刺还是先去补给？",
+        "cost": "冲刺耗油，满油时再补也存不下",
+        "visible": "看前方路段长短和到灯旁剩下的油",
+        "limit": "路段长短有变，不能带物资撤回"
+      },
+      "A": {
+        "observed": {
+          "branch": "spring",
+          "score": 1,
+          "fuel": 59.81387584963457,
+          "travel": 15.897341677274882,
+          "goal": {
+            "x": 2.520901641584933,
+            "z": 12.814794763876124
+          },
+          "next": {
+            "x": -0.9696243612300723,
+            "z": 33.700791388005015
+          }
+        },
+        "frames": 332
+      },
+      "B": {
+        "observed": {
+          "branch": "near",
+          "score": 1,
+          "fuel": 54.68279429595884,
+          "travel": 13.974909318203498,
+          "goal": {
+            "x": 2.520901641584933,
+            "z": 12.814794763876124
+          },
+          "next": {
+            "x": -0.9696243612300723,
+            "z": 33.700791388005015
+          }
+        },
+        "frames": 294
+      }
+    },
+    {
+      "engine": "survive",
+      "pattern": "sweep",
+      "contrast": "分散时先拿金光 / 青光",
+      "contract": {
+        "verb": "绕开追兵，靠近光团拾取",
+        "choice": "先拿金光护盾还是青光提速？",
+        "cost": "拿盾先保命，这一次就少了提速",
+        "visible": "金光加盾，青光让移动更快",
+        "limit": "只取回避和拾取，不能搭建庇护所"
+      },
+      "A": {
+        "observed": {
+          "foes": [
+            4,
+            5,
+            5
+          ],
+          "locations": [
+            607,
+            349
+          ],
+          "gold": 1,
+          "wind": 0,
+          "shield": 1,
+          "speed": 187,
+          "recharge": 1.42
+        },
+        "frames": 92
+      },
+      "B": {
+        "observed": {
+          "foes": [
+            4,
+            5,
+            5
+          ],
+          "locations": [
+            607,
+            349
+          ],
+          "gold": 0,
+          "wind": 1,
+          "shield": 0,
+          "speed": 199.155,
+          "recharge": 1.3277
+        },
+        "frames": 111
+      }
+    },
+    {
+      "engine": "survive",
+      "pattern": "switch",
+      "contrast": "换边时先拿金光 / 青光",
+      "contract": {
+        "verb": "换边避开追兵，选择光团",
+        "choice": "要护盾还是更快恢复闪避？",
+        "cost": "先拿青光就少了一层护盾",
+        "visible": "看护盾层数和闪避恢复速度",
+        "limit": "仍是拾取增益，不能选择装备搭配"
+      },
+      "A": {
+        "observed": {
+          "foes": [
+            4,
+            5,
+            5
+          ],
+          "locations": [
+            171,
+            164
+          ],
+          "gold": 1,
+          "wind": 0,
+          "shield": 1,
+          "speed": 187,
+          "recharge": 1.42
+        },
+        "frames": 227
+      },
+      "B": {
+        "observed": {
+          "foes": [
+            4,
+            5,
+            5
+          ],
+          "locations": [
+            791,
+            784
+          ],
+          "gold": 0,
+          "wind": 1,
+          "shield": 0,
+          "speed": 199.155,
+          "recharge": 1.3277
+        },
+        "frames": 219
+      }
+    },
+    {
+      "engine": "survive",
+      "pattern": "pulse",
+      "contrast": "增援时先拿金光 / 青光",
+      "contract": {
+        "verb": "应对成对增援并拾取光团",
+        "choice": "趁增援前拿盾还是先提速？",
+        "cost": "先提速能绕行，但少一次挡伤机会",
+        "visible": "拾取第二枚后留意成对加入的追兵",
+        "limit": "只改增援节奏，没有组队淘汰赛"
+      },
+      "A": {
+        "observed": {
+          "foes": [
+            4,
+            4,
+            6
+          ],
+          "locations": [
+            548,
+            541
+          ],
+          "gold": 1,
+          "wind": 0,
+          "shield": 1,
+          "speed": 187,
+          "recharge": 1.42
+        },
+        "frames": 107
+      },
+      "B": {
+        "observed": {
+          "foes": [
+            4,
+            4,
+            6
+          ],
+          "locations": [
+            414,
+            407
+          ],
+          "gold": 0,
+          "wind": 1,
+          "shield": 0,
+          "speed": 199.155,
+          "recharge": 1.3277
+        },
+        "frames": 107
+      }
+    },
+    {
+      "engine": "aim",
+      "pattern": "sweep",
+      "contrast": "跟稳后拍 / 刚对准就拍",
+      "contract": {
+        "verb": "移动星标跟住金鸟再拍照",
+        "choice": "刚对上就拍还是等绿环亮起？",
+        "cost": "对准的时间不够就拍会浪费机会",
+        "visible": "跟稳后绿环亮起，拍中才计数",
+        "limit": "只做跟拍，不能随意挑选拍摄地点"
+      },
+      "A": {
+        "observed": {
+          "at": {
+            "ready": true,
+            "aligned": true,
+            "visible": true,
+            "focus": 1
+          },
+          "score": 1,
+          "misses": 0,
+          "streak": 1
+        },
+        "frames": 61
+      },
+      "B": {
+        "observed": {
+          "at": {
+            "ready": false,
+            "aligned": true,
+            "visible": true,
+            "focus": 0.08333333333333333
+          },
+          "score": 0,
+          "misses": 1,
+          "streak": 0
+        },
+        "frames": 50
+      }
+    },
+    {
+      "engine": "aim",
+      "pattern": "switch",
+      "contrast": "等露面 / 隔着叶片拍",
+      "contract": {
+        "verb": "跟着小精灵等它露面拍照",
+        "choice": "被叶片挡住时要不要等一等？",
+        "cost": "隔着叶片拍会用掉一次机会",
+        "visible": "精灵露面且对准后才会亮绿环",
+        "limit": "只能等遮挡移开，不能搜遍场景"
+      },
+      "A": {
+        "observed": {
+          "at": {
+            "ready": true,
+            "aligned": true,
+            "visible": true,
+            "focus": 1
+          },
+          "score": 1,
+          "misses": 0,
+          "streak": 1
+        },
+        "frames": 76
+      },
+      "B": {
+        "observed": {
+          "at": {
+            "ready": false,
+            "aligned": true,
+            "visible": false,
+            "focus": 0
+          },
+          "score": 0,
+          "misses": 1,
+          "streak": 0
+        },
+        "frames": 43
+      }
+    },
+    {
+      "engine": "aim",
+      "pattern": "pulse",
+      "contrast": "紧接着连拍 / 停四秒再拍",
+      "contract": {
+        "verb": "按金色编号逐颗拍星连线",
+        "choice": "拍完马上找下一颗还是慢慢对准？",
+        "cost": "间隔太久会断连拍，已点亮的星仍在",
+        "visible": "看连出的星线和连续拍中的次数",
+        "limit": "星图顺序固定，不能自行绘制路线"
+      },
+      "A": {
+        "observed": {
+          "at": {
+            "ready": true,
+            "aligned": true,
+            "visible": true,
+            "focus": 1
+          },
+          "score": 2,
+          "misses": 0,
+          "streak": 2
+        },
+        "frames": 96
+      },
+      "B": {
+        "observed": {
+          "at": {
+            "ready": true,
+            "aligned": true,
+            "visible": true,
+            "focus": 1
+          },
+          "score": 2,
+          "misses": 0,
+          "streak": 1
+        },
+        "frames": 331
+      }
+    },
+    {
+      "engine": "duel",
+      "pattern": "sweep",
+      "contrast": "连跳两次回应 / 蓄满后错过时机",
+      "contract": {
+        "verb": "连续跳上亮台蓄力再回弹",
+        "choice": "亮圈时就回应还是等到正中？",
+        "cost": "先要连跳躲开，错过时机会掉心",
+        "visible": "看蓄力进度和回弹是否正中",
+        "limit": "只按提示跳台，没有自由出招"
+      },
+      "A": {
+        "observed": {
+          "at": {
+            "charge": 2,
+            "dodges": 2,
+            "aimReady": true
+          },
+          "score": 1,
+          "hp": 3,
+          "misses": 0,
+          "perfects": 1,
+          "reason": ""
+        },
+        "frames": 301
+      },
+      "B": {
+        "observed": {
+          "at": {
+            "charge": 2,
+            "dodges": 2,
+            "aimReady": true
+          },
+          "score": 0,
+          "hp": 2,
+          "misses": 1,
+          "perfects": 0,
+          "reason": "late"
+        },
+        "frames": 300
+      }
+    },
+    {
+      "engine": "duel",
+      "pattern": "switch",
+      "contrast": "朝提示方向 / 反向回应",
+      "contract": {
+        "verb": "跳上亮台后对准箭头回弹",
+        "choice": "先转向再等正中还是尽早回弹？",
+        "cost": "方向没对上，踩准时间也会失手",
+        "visible": "看方向提示和回弹是否成功",
+        "limit": "只有提示方向，没有对手自由变招"
+      },
+      "A": {
+        "observed": {
+          "at": {
+            "charge": 1,
+            "dodges": 1,
+            "aimReady": true
+          },
+          "score": 1,
+          "hp": 3,
+          "misses": 0,
+          "perfects": 1,
+          "reason": ""
+        },
+        "frames": 273
+      },
+      "B": {
+        "observed": {
+          "at": {
+            "charge": 1,
+            "dodges": 1,
+            "aimReady": false
+          },
+          "score": 0,
+          "hp": 2,
+          "misses": 1,
+          "perfects": 0,
+          "reason": "aim"
+        },
+        "frames": 273
+      }
+    },
+    {
+      "engine": "duel",
+      "pattern": "pulse",
+      "contrast": "正中回应 / 等过头",
+      "contract": {
+        "verb": "跳到另一边，在金圈亮时回弹",
+        "choice": "一亮就按还是等到正中心？",
+        "cost": "等过头会掉心，也会打断连拍",
+        "visible": "看回弹是否正中和连续成功次数",
+        "limit": "只考闪避时机，没有自由连招"
+      },
+      "A": {
+        "observed": {
+          "at": {
+            "charge": 1,
+            "dodges": 1,
+            "aimReady": true
+          },
+          "score": 1,
+          "hp": 3,
+          "misses": 0,
+          "perfects": 1,
+          "reason": ""
+        },
+        "frames": 236
+      },
+      "B": {
+        "observed": {
+          "at": {
+            "charge": 1,
+            "dodges": 1,
+            "aimReady": true
+          },
+          "score": 0,
+          "hp": 2,
+          "misses": 1,
+          "perfects": 0,
+          "reason": "late"
+        },
+        "frames": 235
+      }
+    },
+    {
+      "engine": "pulse",
+      "pattern": "sweep",
+      "contrast": "长按至尾 / 点一下",
+      "contract": {
+        "verb": "长音到圈按住，尾端到圈松手",
+        "choice": "接住开头后要按到什么时候？",
+        "cost": "提早松手整颗长音都不算",
+        "visible": "看长音是否接完和剩余能量",
+        "limit": "只接长音，不能跟着拍点控制移动"
+      },
+      "A": {
+        "observed": {
+          "hits": 1,
+          "misses": 0,
+          "perfect": 1,
+          "lives": 3,
+          "last": "perfect"
+        },
+        "frames": 202
+      },
+      "B": {
+        "observed": {
+          "hits": 0,
+          "misses": 1,
+          "perfect": 0,
+          "lives": 2,
+          "last": "short"
+        },
+        "frames": 149
+      }
+    },
+    {
+      "engine": "pulse",
+      "pattern": "switch",
+      "contrast": "只按对应轨 / 两边同按",
+      "contract": {
+        "verb": "听拍看箭头，分左右接音符",
+        "choice": "这一拍按左边还是按右边？",
+        "cost": "两边一起按也会判错并扣能量",
+        "visible": "选对轨道才能接上连续的拍子",
+        "limit": "左右只用来接拍，不能控制跑跳"
+      },
+      "A": {
+        "observed": {
+          "hits": 1,
+          "misses": 0,
+          "perfect": 1,
+          "lives": 3,
+          "last": "perfect"
+        },
+        "frames": 149
+      },
+      "B": {
+        "observed": {
+          "hits": 0,
+          "misses": 1,
+          "perfect": 0,
+          "lives": 2,
+          "last": "wrong"
+        },
+        "frames": 149
+      }
+    },
+    {
+      "engine": "pulse",
+      "pattern": "pulse",
+      "contrast": "踩准拍点 / 漏掉",
+      "contract": {
+        "verb": "音符落进圈时轻点一下",
+        "choice": "一进圈就点还是等到正中？",
+        "cost": "等到音符出圈就会漏拍",
+        "visible": "看是否精准和连续接住的拍数",
+        "limit": "只能点按接拍，不能编曲或跳跃"
+      },
+      "A": {
+        "observed": {
+          "hits": 1,
+          "misses": 0,
+          "perfect": 1,
+          "lives": 3,
+          "last": "perfect"
+        },
+        "frames": 149
+      },
+      "B": {
+        "observed": {
+          "hits": 0,
+          "misses": 1,
+          "perfect": 0,
+          "lives": 2,
+          "last": "miss"
+        },
+        "frames": 166
+      }
+    },
+    {
+      "engine": "stealth",
+      "pattern": "sweep",
+      "contrast": "先等扫灯 / 同一路线立即出发",
+      "contract": {
+        "verb": "等移动灯光扫过再绕路投信",
+        "choice": "等光移开还是绕到另一侧？",
+        "cost": "在亮格停太久会掉心并退回",
+        "visible": "看灯光位置和被发现后的落脚点",
+        "limit": "只避开灯光，没有对手主动搜查"
+      },
+      "A": {
+        "observed": {
+          "marked": null,
+          "lives": 3,
+          "x": 4,
+          "y": 0,
+          "event": "start"
+        },
+        "frames": 174
+      },
+      "B": {
+        "observed": {
+          "marked": null,
+          "lives": 2,
+          "x": 0,
+          "y": 2,
+          "event": "wake"
+        },
+        "frames": 104
+      }
+    },
+    {
+      "engine": "stealth",
+      "pattern": "switch",
+      "contrast": "停在爪印 / 提前离开",
+      "contract": {
+        "verb": "在两处爪印上停稳盖印再投信",
+        "choice": "站稳盖好印还是先赶路？",
+        "cost": "走得太早盖不上，还得回来",
+        "visible": "盖好印后会在这里重新落脚",
+        "limit": "只需停步盖印，没有同伴分工"
+      },
+      "A": {
+        "observed": {
+          "marked": true,
+          "lives": 3,
+          "x": 2,
+          "y": 1,
+          "event": "stamp"
+        },
+        "frames": 92
+      },
+      "B": {
+        "observed": {
+          "marked": false,
+          "lives": 3,
+          "x": 2,
+          "y": 0,
+          "event": "start"
+        },
+        "frames": 104
+      }
+    },
+    {
+      "engine": "stealth",
+      "pattern": "pulse",
+      "contrast": "等灯灭 / 立即出发",
+      "contract": {
+        "verb": "等灯熄灭再穿过交替亮起的屋脊",
+        "choice": "趁黄灯赶过去还是等下一轮？",
+        "cost": "走到一半灯亮可能掉心退回",
+        "visible": "看格子明暗变化和剩余的心",
+        "limit": "只改亮灯节奏，没有自由潜入任务"
+      },
+      "A": {
+        "observed": {
+          "marked": null,
+          "lives": 3,
+          "x": 4,
+          "y": 2,
+          "event": "start"
+        },
+        "frames": 118
+      },
+      "B": {
+        "observed": {
+          "marked": null,
+          "lives": 2,
+          "x": 1,
+          "y": 2,
+          "event": "wake"
+        },
+        "frames": 80
+      }
+    },
+    {
+      "engine": "sport",
+      "pattern": "sweep",
+      "contrast": "对准蓄力 / 提早松开",
+      "contract": {
+        "verb": "瞄准球门亮圈，蓄力后松手",
+        "choice": "角度对了，要等多大力再松开？",
+        "cost": "松得太早球会够不到目标",
+        "visible": "看球的落点和是否射进球门",
+        "limit": "只练定向射门，没有整场球队比赛"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "hp": 3,
+          "power": 0.5751283092331476,
+          "reason": "goal",
+          "reply": 0
+        },
+        "frames": 138
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "hp": 2,
+          "power": 0.15766666666666668,
+          "reason": "short",
+          "reply": 0
+        },
+        "frames": 108
+      }
+    },
+    {
+      "engine": "sport",
+      "pattern": "switch",
+      "contrast": "向空当回击 / 向对手回击",
+      "contract": {
+        "verb": "跑到来球落点，朝空当回击",
+        "choice": "接球时往哪边回才能避开对手？",
+        "cost": "跑到位却打回对手身边也会失分",
+        "visible": "看球是否被接住和得分变化",
+        "limit": "仅练接球回击，没有完整联赛"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "hp": 3,
+          "power": 0,
+          "reason": "winner",
+          "reply": 1
+        },
+        "frames": 193
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "hp": 2,
+          "power": 0,
+          "reason": "caught",
+          "reply": -1
+        },
+        "frames": 193
+      }
+    },
+    {
+      "engine": "sport",
+      "pattern": "pulse",
+      "contrast": "对准旗杆再蓄力 / 提早松开",
+      "contract": {
+        "verb": "对准旗杆控制力度让球入洞",
+        "choice": "力度到绿区就松还是再多等一下？",
+        "cost": "力度不合适可能让球停在洞外",
+        "visible": "看球滚到哪里和是否进洞",
+        "limit": "只练方向与力度，不能自由走遍球场"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "hp": 3,
+          "power": 0.5659259888302414,
+          "reason": "cup",
+          "reply": 0
+        },
+        "frames": 174
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "hp": 2,
+          "power": 0.15766666666666668,
+          "reason": "short",
+          "reply": 0
+        },
+        "frames": 126
+      }
+    },
+    {
+      "engine": "story",
+      "pattern": "sweep",
+      "contrast": "先照图 / 先照信",
+      "contract": {
+        "verb": "在两位同伴之间选择帮谁带路",
+        "choice": "一直跟同一位还是中途换人？",
+        "cost": "照顾一方可能让另一方失望",
+        "visible": "看两位同伴的心和剩余灯油",
+        "limit": "只保留短篇关系选择，没有长期养成"
+      },
+      "A": {
+        "observed": {
+          "stock": {
+            "fox": 2,
+            "owl": 3,
+            "oil": 1,
+            "rope": 0
+          },
+          "verdict": null,
+          "clues": 0,
+          "phase": "reply"
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "stock": {
+            "fox": 3,
+            "owl": 1,
+            "oil": 3,
+            "rope": 0
+          },
+          "verdict": null,
+          "clues": 0,
+          "phase": "reply"
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "story",
+      "pattern": "switch",
+      "contrast": "符合印记 / 走错路",
+      "contract": {
+        "verb": "按对话中的印记找对去处",
+        "choice": "发现绕路后要不要改口？",
+        "cost": "认下绕路费油，改口也有次数限制",
+        "visible": "回信会告诉你是否走错了路",
+        "limit": "只用对话线索，不能去现场找证物"
+      },
+      "A": {
+        "observed": {
+          "stock": {
+            "fox": 2,
+            "owl": 3,
+            "oil": 1,
+            "rope": 0
+          },
+          "verdict": true,
+          "clues": 1,
+          "phase": "reply"
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "stock": {
+            "fox": 1,
+            "owl": 2,
+            "oil": 0,
+            "rope": 0
+          },
+          "verdict": false,
+          "clues": 0,
+          "phase": "reply"
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "story",
+      "pattern": "pulse",
+      "contrast": "换油 / 换绳",
+      "contract": {
+        "verb": "读清收支再决定用油还是用绳",
+        "choice": "把绳换成灯油还是留绳架桥？",
+        "cost": "现在换油可能让后面没有绳可用",
+        "visible": "确认后会看到油和绳的余量变化",
+        "limit": "只有短篇资源取舍，不能跨周目重演"
+      },
+      "A": {
+        "observed": {
+          "stock": {
+            "fox": 2,
+            "owl": 3,
+            "oil": 4,
+            "rope": 1
+          },
+          "verdict": null,
+          "clues": 0,
+          "phase": "reply"
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "stock": {
+            "fox": 3,
+            "owl": 2,
+            "oil": 1,
+            "rope": 4
+          },
+          "verdict": null,
+          "clues": 0,
+          "phase": "reply"
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "workshop",
+      "pattern": "sweep",
+      "contrast": "两块一起交 / 单块交",
+      "contract": {
+        "verb": "伐木加工木板再按订单发货",
+        "choice": "先发一块还是攒两块发大单？",
+        "cost": "大单多用一块板，也只算一单",
+        "visible": "看木板库存、收入和完成的单数",
+        "limit": "只能做木料生意，不能自由搭建房屋"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "goods": 0,
+          "level": 0,
+          "revenue": 10,
+          "shipped": 2,
+          "penalty": 0,
+          "rejected": 0
+        },
+        "frames": 88
+      },
+      "B": {
+        "observed": {
+          "score": 1,
+          "goods": 1,
+          "level": 0,
+          "revenue": 4,
+          "shipped": 1,
+          "penalty": 0,
+          "rejected": 0
+        },
+        "frames": 88
+      }
+    },
+    {
+      "engine": "workshop",
+      "pattern": "switch",
+      "contrast": "预算内报价 / 报价过高",
+      "contract": {
+        "verb": "进货做蛋糕，看顾客预算报价",
+        "choice": "报低价求稳还是报高价多赚？",
+        "cost": "要价超过预算会换客并扣时间",
+        "visible": "看交易是否成功和钱币变化",
+        "limit": "只有两档报价，不能自由定价"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "goods": 1,
+          "level": 0,
+          "revenue": 4,
+          "shipped": 1,
+          "penalty": 0,
+          "rejected": 0
+        },
+        "frames": 88
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "goods": 2,
+          "level": 0,
+          "revenue": 0,
+          "shipped": 0,
+          "penalty": 4,
+          "rejected": 1
+        },
+        "frames": 88
+      }
+    },
+    {
+      "engine": "workshop",
+      "pattern": "pulse",
+      "contrast": "两杯一起交 / 单杯交，均未升级",
+      "contract": {
+        "verb": "趁果树再生时榨汁交订单",
+        "choice": "有一杯就交还是等果子长齐再做一杯？",
+        "cost": "大单收入更高，果子没长好得等",
+        "visible": "交货后杯数减少，收入随订单变化",
+        "limit": "只采果加工，没有种植和农时安排"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "goods": 0,
+          "level": 0,
+          "revenue": 10,
+          "shipped": 2,
+          "penalty": 0,
+          "rejected": 0
+        },
+        "frames": 321
+      },
+      "B": {
+        "observed": {
+          "score": 1,
+          "goods": 1,
+          "level": 0,
+          "revenue": 4,
+          "shipped": 1,
+          "penalty": 0,
+          "rejected": 0
+        },
+        "frames": 321
+      }
+    },
+    {
+      "engine": "quest",
+      "pattern": "sweep",
+      "contrast": "采果委托 / 追星委托",
+      "contract": {
+        "verb": "先选委托，再跑跳摘星采果",
+        "choice": "接纯摘星的单还是顺路采果？",
+        "cost": "接采果委托只摘星不能交差",
+        "visible": "出发后看需要的星数和果数",
+        "limit": "只在短路段收集，没有自由接取任务"
+      },
+      "A": {
+        "observed": {
+          "job": "fruit",
+          "requiredFruit": 2,
+          "requiredStars": 1,
+          "partner": "体力上限高",
+          "stamina": 6,
+          "maxStamina": 6,
+          "experience": 0,
+          "charges": 0
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "job": "star",
+          "requiredFruit": 0,
+          "requiredStars": 3,
+          "partner": "果子多回体",
+          "stamina": 5,
+          "maxStamina": 5,
+          "experience": 0,
+          "charges": 0
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "quest",
+      "pattern": "switch",
+      "contrast": "增体力上限 / 吃果多回复",
+      "contract": {
+        "verb": "邀请不同特长的伙伴同行",
+        "choice": "先选哪位伙伴的特长帮你过关？",
+        "cost": "选了这位就用不上另一位的特长",
+        "visible": "出发前看队员特长和搭档组合",
+        "limit": "只选随行伙伴，不能实时指挥多人"
+      },
+      "A": {
+        "observed": {
+          "job": "partner",
+          "requiredFruit": 0,
+          "requiredStars": 2,
+          "partner": "体力上限高",
+          "stamina": 6,
+          "maxStamina": 6,
+          "experience": 0,
+          "charges": 0
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "job": "partner",
+          "requiredFruit": 0,
+          "requiredStars": 2,
+          "partner": "果子多回体",
+          "stamina": 5,
+          "maxStamina": 5,
+          "experience": 0,
+          "charges": 0
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "quest",
+      "pattern": "pulse",
+      "contrast": "野炊 / 学双收",
+      "contract": {
+        "verb": "用经验学双收或先野炊补体力",
+        "choice": "这站先学本领还是先休息？",
+        "cost": "学习要花经验，这次就没法野炊",
+        "visible": "看体力余量和能否使用双收",
+        "limit": "仅在本局培养，没有跨局装备成长"
+      },
+      "A": {
+        "observed": {
+          "job": "rest",
+          "requiredFruit": 0,
+          "requiredStars": 3,
+          "partner": "跳得更高",
+          "stamina": 5,
+          "maxStamina": 5,
+          "experience": 2,
+          "charges": 0
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "job": "train",
+          "requiredFruit": 0,
+          "requiredStars": 3,
+          "partner": "跳得更高",
+          "stamina": 5,
+          "maxStamina": 5,
+          "experience": 0,
+          "charges": 1
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "tactics",
+      "pattern": "sweep",
+      "contrast": "铺青地摘花 / 等待",
+      "contract": {
+        "verb": "沿相邻地块铺路摘花拦红藤",
+        "choice": "先向花扩展还是去拦红藤？",
+        "cost": "每走一步红藤也有机会靠近家园",
+        "visible": "看连接的青地和红藤前进方向",
+        "limit": "只能逐回合扩地，不能经营整个国家"
+      },
+      "A": {
+        "observed": {
+          "turn": 1,
+          "score": 1,
+          "unit": null,
+          "land": [
+            14,
+            15
+          ],
+          "lamps": [],
+          "lit": []
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "turn": 1,
+          "score": 0,
+          "unit": null,
+          "land": [
+            14
+          ],
+          "lamps": [],
+          "lit": []
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "tactics",
+      "pattern": "switch",
+      "contrast": "预判拦截 / 等待",
+      "contract": {
+        "verb": "预判影兽落点并走格拦截",
+        "choice": "现在去拦还是原地等一回合？",
+        "cost": "原地确认也过一回合，影兽仍会走",
+        "visible": "踩准下一格就能拦住影兽",
+        "limit": "只控制一个位置，不能调度整支队伍"
+      },
+      "A": {
+        "observed": {
+          "turn": 1,
+          "score": 1,
+          "unit": 15,
+          "land": [],
+          "lamps": [],
+          "lit": []
+        },
+        "frames": 33
+      },
+      "B": {
+        "observed": {
+          "turn": 1,
+          "score": 0,
+          "unit": 17,
+          "land": [],
+          "lamps": [],
+          "lit": []
+        },
+        "frames": 11
+      }
+    },
+    {
+      "engine": "tactics",
+      "pattern": "pulse",
+      "contrast": "布灯 / 等待",
+      "contract": {
+        "verb": "在路旁选位置布灯保护种子",
+        "choice": "现在布灯还是等影兽再靠近？",
+        "cost": "灯会熄灭，同一位置不能立刻重放",
+        "visible": "看亮起的路格和被拦住的影兽",
+        "limit": "按回合布灯，不能亲自下场追赶"
+      },
+      "A": {
+        "observed": {
+          "turn": 1,
+          "score": 1,
+          "unit": null,
+          "land": [],
+          "lamps": [
+            {
+              "cell": 25,
+              "ttl": 1
+            }
+          ],
+          "lit": [
+            24,
+            26
+          ]
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "turn": 1,
+          "score": 0,
+          "unit": null,
+          "land": [],
+          "lamps": [],
+          "lit": []
+        },
+        "frames": 33
+      }
+    },
+    {
+      "engine": "idle",
+      "pattern": "sweep",
+      "contrast": "开双产 / 升矿，均已满仓",
+      "contract": {
+        "verb": "让矿炉自动生产，攒晶石建楼",
+        "choice": "先升级矿炉还是先开双产？",
+        "cost": "仓里只剩一格时双产也装不下两颗",
+        "visible": "看仓里晶石和建成的楼层数",
+        "limit": "只在本局自动生产，退出后没有收益"
+      },
+      "A": {
+        "observed": {
+          "score": 0,
+          "coins": 0,
+          "crystals": 2,
+          "sold": 0,
+          "quarry": 0,
+          "double": true,
+          "burst": 0
+        },
+        "frames": 633
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "coins": 5,
+          "crystals": 2,
+          "sold": 0,
+          "quarry": 1,
+          "double": false,
+          "burst": 0
+        },
+        "frames": 611
+      }
+    },
+    {
+      "engine": "idle",
+      "pattern": "switch",
+      "contrast": "出售 / 建楼",
+      "contract": {
+        "verb": "等行情卖晶石或留着建楼",
+        "choice": "眼下就卖还是等下次变价？",
+        "cost": "卖了能回款，建楼的晶石就少了",
+        "visible": "看标价、余钱和仓里的晶石",
+        "limit": "只按标价交易，不能自己出价"
+      },
+      "A": {
+        "observed": {
+          "score": 0,
+          "coins": 11,
+          "crystals": 1,
+          "sold": 1,
+          "quarry": 0,
+          "double": false,
+          "burst": 0
+        },
+        "frames": 633
+      },
+      "B": {
+        "observed": {
+          "score": 1,
+          "coins": 4,
+          "crystals": 0,
+          "sold": 0,
+          "quarry": 0,
+          "double": false,
+          "burst": 0
+        },
+        "frames": 644
+      }
+    },
+    {
+      "engine": "idle",
+      "pattern": "pulse",
+      "contrast": "蓄五格 / 蓄两格再爆发",
+      "contract": {
+        "verb": "连按蓄力再放出生产加速",
+        "choice": "蓄两格就用还是攒满再用？",
+        "cost": "早放能赶上眼前需求，但持续更短",
+        "visible": "看蓄力格数和加速还剩多久",
+        "limit": "只有短时增产，不能离线积累"
+      },
+      "A": {
+        "observed": {
+          "score": 0,
+          "coins": 8,
+          "crystals": 2,
+          "sold": 0,
+          "quarry": 0,
+          "double": false,
+          "burst": 3.7333333333333343
+        },
+        "frames": 677
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "coins": 8,
+          "crystals": 2,
+          "sold": 0,
+          "quarry": 0,
+          "double": false,
+          "burst": 2.173333333333334
+        },
+        "frames": 644
+      }
+    },
+    {
+      "engine": "logic",
+      "pattern": "sweep",
+      "contrast": "推入金圈 / 绕开箱子",
+      "contract": {
+        "verb": "绕到箱子后面把它推入金圈",
+        "choice": "从哪一侧推才不会卡住？",
+        "cost": "贴墙后可能推不动，得撤销重走",
+        "visible": "看箱子移到哪格和还剩几步",
+        "limit": "箱子按格移动，不能双人合力搬运"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "player": 28,
+          "boxes": [
+            16,
+            24,
+            32,
+            21
+          ],
+          "closed": -1,
+          "turn": 2
+        },
+        "frames": 22
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "player": 20,
+          "boxes": [
+            16,
+            28,
+            24,
+            32,
+            21
+          ],
+          "closed": -1,
+          "turn": 2
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "logic",
+      "pattern": "switch",
+      "contrast": "踩踏板 / 到旁边格",
+      "contract": {
+        "verb": "按编号踩踏板切换通路",
+        "choice": "先绕到哪边再踩亮下一块？",
+        "cost": "一座桥打开时另一座会关上",
+        "visible": "踩对后能看到桥的位置变化",
+        "limit": "走格开路，不能跳跃操纵机关"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "player": 19,
+          "boxes": [],
+          "closed": 13,
+          "turn": 4
+        },
+        "frames": 44
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "player": 11,
+          "boxes": [],
+          "closed": 31,
+          "turn": 4
+        },
+        "frames": 44
+      }
+    },
+    {
+      "engine": "logic",
+      "pattern": "pulse",
+      "contrast": "滑到目标 / 滑向被挡的方向",
+      "contract": {
+        "verb": "沿直线滑到挡住才停下",
+        "choice": "借哪面墙停在目标金圈上？",
+        "cost": "滑过金圈却没停下就不算",
+        "visible": "看停下的格子和剩余步数",
+        "limit": "只能直线滑动，途中不能刹停"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "player": 0,
+          "boxes": [],
+          "closed": -1,
+          "turn": 2
+        },
+        "frames": 22
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "player": 9,
+          "boxes": [],
+          "closed": -1,
+          "turn": 1
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "circuit",
+      "pattern": "sweep",
+      "contrast": "转一次 / 转一整圈",
+      "contract": {
+        "verb": "逐块转动石片接通光路",
+        "choice": "从光源接起还是先调远处的灯？",
+        "cost": "每转一次用一步，断路的灯不会亮",
+        "visible": "看光能传到哪里和点亮的灯数",
+        "limit": "只连接固定光路，不能搜证破案"
+      },
+      "A": {
+        "observed": {
+          "changed": [
+            13
+          ],
+          "ports": [
+            6
+          ],
+          "score": 0,
+          "moves": 1,
+          "remaining": 18
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "changed": [],
+          "ports": [],
+          "score": 0,
+          "moves": 4,
+          "remaining": 15
+        },
+        "frames": 44
+      }
+    },
+    {
+      "engine": "circuit",
+      "pattern": "switch",
+      "contrast": "转一枚 / 转咬合的另一枚",
+      "contract": {
+        "verb": "选择一枚齿轮带动另一枚反转",
+        "choice": "转哪一枚能让另一边少转几次？",
+        "cost": "转动一处可能拆开另一处的连接",
+        "visible": "看两枚齿轮的开口一起改变",
+        "limit": "只有成对联动，不能自由拼装机械"
+      },
+      "A": {
+        "observed": {
+          "changed": [
+            6,
+            11
+          ],
+          "ports": [
+            14,
+            5
+          ],
+          "score": 1,
+          "moves": 1,
+          "remaining": 15
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "changed": [
+            6,
+            11
+          ],
+          "ports": [
+            11,
+            5
+          ],
+          "score": 0,
+          "moves": 1,
+          "remaining": 15
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "circuit",
+      "pattern": "pulse",
+      "contrast": "下移一次 / 循环三次",
+      "contract": {
+        "verb": "整列下移接通金蓝两路",
+        "choice": "先接金光还是先给蓝光让路？",
+        "cost": "整列一起移动，可能断开已接好的路",
+        "visible": "看星灯和月灯哪边已经接通",
+        "limit": "只能整列循环，不能单独挪动一格"
+      },
+      "A": {
+        "observed": {
+          "changed": [
+            1,
+            7,
+            13
+          ],
+          "ports": [
+            12,
+            3,
+            10
+          ],
+          "score": 3,
+          "moves": 1,
+          "remaining": 9
+        },
+        "frames": 11
+      },
+      "B": {
+        "observed": {
+          "changed": [],
+          "ports": [],
+          "score": 0,
+          "moves": 3,
+          "remaining": 7
+        },
+        "frames": 33
+      }
+    },
+    {
+      "engine": "deck",
+      "pattern": "sweep",
+      "contrast": "先回收至满能 / 直接出牌",
+      "contract": {
+        "verb": "回收手牌蓄能再出牌点灯",
+        "choice": "能量够用就出还是攒满再出？",
+        "cost": "回收这张牌就少一次点灯机会",
+        "visible": "看能量余量和出牌点亮的灯光",
+        "limit": "只做手牌循环，没有地图事件"
+      },
+      "A": {
+        "observed": {
+          "bonus": 3,
+          "generated": 5,
+          "swaps": 0,
+          "additions": 0,
+          "deckSize": 6,
+          "plays": 3,
+          "energy": 4
+        },
+        "frames": 66
+      },
+      "B": {
+        "observed": {
+          "bonus": 0,
+          "generated": 2,
+          "swaps": 0,
+          "additions": 0,
+          "deckSize": 6,
+          "plays": 2,
+          "energy": 3
+        },
+        "frames": 44
+      }
+    },
+    {
+      "engine": "deck",
+      "pattern": "switch",
+      "contrast": "加入 / 替换",
+      "contract": {
+        "verb": "过一轮选新牌，决定加入或替换",
+        "choice": "保留旧牌还是换掉其中一张？",
+        "cost": "只加不换会让牌组变厚",
+        "visible": "看变更后的牌组张数与新牌",
+        "limit": "只调整本局牌组，不能合并手牌"
+      },
+      "A": {
+        "observed": {
+          "bonus": 0,
+          "generated": 7,
+          "swaps": 0,
+          "additions": 1,
+          "deckSize": 7,
+          "plays": 5,
+          "energy": 2
+        },
+        "frames": 143
+      },
+      "B": {
+        "observed": {
+          "bonus": 0,
+          "generated": 7,
+          "swaps": 1,
+          "additions": 0,
+          "deckSize": 6,
+          "plays": 5,
+          "energy": 2
+        },
+        "frames": 143
+      }
+    },
+    {
+      "engine": "deck",
+      "pattern": "pulse",
+      "contrast": "绿蓝红 / 绿红蓝",
+      "contract": {
+        "verb": "按花色排出绿蓝红连锁",
+        "choice": "接着出下一色还是先回收补能？",
+        "cost": "中途回收会打断这次连锁",
+        "visible": "接对颜色后能多点亮一些灯光",
+        "limit": "只奖励出牌顺序，不会翻出剧情事件"
+      },
+      "A": {
+        "observed": {
+          "bonus": 4,
+          "generated": 9,
+          "swaps": 0,
+          "additions": 0,
+          "deckSize": 6,
+          "plays": 3,
+          "energy": 1
+        },
+        "frames": 66
+      },
+      "B": {
+        "observed": {
+          "bonus": 0,
+          "generated": 5,
+          "swaps": 0,
+          "additions": 0,
+          "deckSize": 6,
+          "plays": 3,
+          "energy": 1
+        },
+        "frames": 55
+      }
+    },
+    {
+      "engine": "collect",
+      "pattern": "sweep",
+      "contrast": "放在旁边 / 放远",
+      "contract": {
+        "verb": "把摆件放在对应家具旁边",
+        "choice": "占中排空位还是留给下一件？",
+        "cost": "挪动摆好的物件要再拿起放下",
+        "visible": "看摆件是否紧挨指定家具",
+        "limit": "只能按要求摆放，不能自由装修房屋"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "hp": 2,
+          "event": "place",
+          "done": []
+        },
+        "frames": 33
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "hp": 1,
+          "event": "miss",
+          "done": []
+        },
+        "frames": 11
+      }
+    },
+    {
+      "engine": "collect",
+      "pattern": "switch",
+      "contrast": "按底牌交换 / 错列",
+      "contract": {
+        "verb": "对照底牌交换摆错列的物件",
+        "choice": "先换哪两件能收好一整列？",
+        "cost": "放错列会掉心，只对一格还不算",
+        "visible": "整列摆对后才会标记收好",
+        "limit": "只整理固定格子，不能管理库存"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "hp": 2,
+          "event": "swap",
+          "done": [
+            0
+          ]
+        },
+        "frames": 143
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "hp": 1,
+          "event": "miss",
+          "done": []
+        },
+        "frames": 44
+      }
+    },
+    {
+      "engine": "collect",
+      "pattern": "pulse",
+      "contrast": "同款配对 / 不同款配对",
+      "contract": {
+        "verb": "从能拿到的物件里找同款配对",
+        "choice": "继续找另一件还是放回重新选？",
+        "cost": "配错会掉心，放回原位不扣心",
+        "visible": "配成一对后两件物品一起收走",
+        "limit": "只做眼前的配对，没有长期收藏册"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "hp": 2,
+          "event": "pair",
+          "done": []
+        },
+        "frames": 33
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "hp": 1,
+          "event": "miss",
+          "done": []
+        },
+        "frames": 44
+      }
+    },
+    {
+      "engine": "merge",
+      "pattern": "sweep",
+      "contrast": "凑成三枚 / 交换无效",
+      "contract": {
+        "verb": "交换相邻果子凑成横竖三枚",
+        "choice": "先消眼前的三枚还是找目标果？",
+        "cost": "成功交换用一步，消到目标才有收获",
+        "visible": "看果子消除、补位和目标进度",
+        "limit": "只能交换相邻果子，不能随意挪位"
+      },
+      "A": {
+        "observed": {
+          "score": 2,
+          "moves": 1,
+          "cleared": 12,
+          "event": "harvest",
+          "destination": 13
+        },
+        "frames": 98
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "moves": 0,
+          "cleared": 0,
+          "event": "noMatch",
+          "destination": -1
+        },
+        "frames": 98
+      }
+    },
+    {
+      "engine": "merge",
+      "pattern": "switch",
+      "contrast": "从右向左 / 从左向右合并",
+      "contract": {
+        "verb": "合并相邻的同种同级果子",
+        "choice": "先选哪一枚才能把新果留在好位置？",
+        "cost": "合到第二格，落远了就难接着合",
+        "visible": "看新果出现在哪格和是否合出皇冠",
+        "limit": "只合相邻果子，不能自由堆放碰撞"
+      },
+      "A": {
+        "observed": {
+          "score": 0,
+          "moves": 1,
+          "cleared": 0,
+          "event": "grown",
+          "destination": 1
+        },
+        "frames": 98
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "moves": 1,
+          "cleared": 0,
+          "event": "grown",
+          "destination": 2
+        },
+        "frames": 109
+      }
+    },
+    {
+      "engine": "merge",
+      "pattern": "pulse",
+      "contrast": "连三枚 / 连两枚确认",
+      "contract": {
+        "verb": "沿相邻同类果子画出连线",
+        "choice": "连三枚就收还是再找两枚？",
+        "cost": "只连两枚就确认会取消这条线",
+        "visible": "看连线长度和收下的目标份数",
+        "limit": "只连同类果子，不能任意绘图"
+      },
+      "A": {
+        "observed": {
+          "score": 1,
+          "moves": 1,
+          "cleared": 3,
+          "event": "harvest",
+          "destination": 22
+        },
+        "frames": 109
+      },
+      "B": {
+        "observed": {
+          "score": 0,
+          "moves": 0,
+          "cleared": 0,
+          "event": "short",
+          "destination": -1
+        },
+        "frames": 98
+      }
+    },
+    {
+      "engine": "settle",
+      "pattern": "sweep",
+      "contrast": "水塔旁建房 / 斜角建房",
+      "contract": {
+        "verb": "在住宅附近配水塔和公园",
+        "choice": "先建住宅还是先补公共设施？",
+        "cost": "只放公园花了材料也没人入住",
+        "visible": "看住宅是否有人住和人口变化",
+        "limit": "只有相邻配套，没有交通和城市税收"
+      },
+      "A": {
+        "observed": {
+          "money": 15,
+          "ore": 0,
+          "population": 1,
+          "score": 1,
+          "placed": 2
+        },
+        "frames": 66
+      },
+      "B": {
+        "observed": {
+          "money": 15,
+          "ore": 0,
+          "population": 0,
+          "score": 0,
+          "placed": 2
+        },
+        "frames": 77
+      }
+    },
+    {
+      "engine": "settle",
+      "pattern": "switch",
+      "contrast": "先接矿场 / 先接工坊",
+      "contract": {
+        "verb": "连接供能点、矿场和工坊",
+        "choice": "先接矿场还是先接工坊？",
+        "cost": "工坊先建也要花材料，缺矿就得等",
+        "visible": "看建筑是否通电和矿料产出",
+        "limit": "只管小片电网，没有城市交通规划"
+      },
+      "A": {
+        "observed": {
+          "money": 18,
+          "ore": 4,
+          "population": 1,
+          "score": 0,
+          "placed": 2
+        },
+        "frames": 66
+      },
+      "B": {
+        "observed": {
+          "money": 18,
+          "ore": 0,
+          "population": 0,
+          "score": 0,
+          "placed": 2
+        },
+        "frames": 66
+      }
+    },
+    {
+      "engine": "settle",
+      "pattern": "pulse",
+      "contrast": "花树左右建房 / 上下建房",
+      "contract": {
+        "verb": "按方位给住宅安排相邻景观",
+        "choice": "把花树放在左右还是把池塘放在上下？",
+        "cost": "摆反方向照花材料，住宅却不能入住",
+        "visible": "看房子是否入住和邻居能否连街",
+        "limit": "只能选格摆景，不能自由改造建筑外形"
+      },
+      "A": {
+        "observed": {
+          "money": 16,
+          "ore": 0,
+          "population": 1,
+          "score": 1,
+          "placed": 2
+        },
+        "frames": 66
+      },
+      "B": {
+        "observed": {
+          "money": 16,
+          "ore": 0,
+          "population": 0,
+          "score": 0,
+          "placed": 2
+        },
+        "frames": 66
+      }
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "sweep",
+      "contrast": "合抬重件 / 分头送件",
+      "contract": {
+        "verb": "看时限派两艘飞艇送货",
+        "choice": "合送一件重货还是分头抢轻件？",
+        "cost": "重件占用两艇，轻件就得等",
+        "visible": "看各岛到达的艇数和订单时限",
+        "limit": "只能分派两艇，不能亲自驾驶"
+      },
+      "A": {
+        "observed": {
+          "history": [
+            [
+              0,
+              "mail",
+              2
+            ]
+          ],
+          "stock": [
+            0,
+            0
+          ],
+          "score": 1,
+          "lives": 2
+        },
+        "frames": 458
+      },
+      "B": {
+        "observed": {
+          "history": [
+            [
+              1,
+              "mail",
+              1
+            ],
+            [
+              0,
+              "late",
+              1
+            ]
+          ],
+          "stock": [
+            0,
+            0
+          ],
+          "score": 1,
+          "lives": 1
+        },
+        "frames": 469
+      }
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "switch",
+      "contrast": "分头备料 / 只采果",
+      "contract": {
+        "verb": "给采果、造纸和装箱分派飞艇",
+        "choice": "先囤一种材料还是两边一起备料？",
+        "cost": "只囤果子会满仓，没纸也装不了箱",
+        "visible": "看果子和纸的库存及装箱进度",
+        "limit": "只有固定工序，不能自建生产线"
+      },
+      "A": {
+        "observed": {
+          "history": [],
+          "stock": [
+            3,
+            3
+          ],
+          "score": 0,
+          "lives": 0
+        },
+        "frames": 469
+      },
+      "B": {
+        "observed": {
+          "history": [],
+          "stock": [
+            3,
+            0
+          ],
+          "score": 0,
+          "lives": 0
+        },
+        "frames": 458
+      }
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "pulse",
+      "contrast": "按预告分派 / 两艇同岛",
+      "contract": {
+        "verb": "看下一轮预告提前调派飞艇",
+        "choice": "提前派过去还是等开窗再动？",
+        "cost": "预派占用一艇，派错还得花时间改派",
+        "visible": "看窗口开启时岛上是否正好够艇",
+        "limit": "只按预告调派，没有多人共同操船"
+      },
+      "A": {
+        "observed": {
+          "history": [
+            [
+              0,
+              "wind",
+              1
+            ]
+          ],
+          "stock": [
+            0,
+            0
+          ],
+          "score": 1,
+          "lives": 2
+        },
+        "frames": 469
+      },
+      "B": {
+        "observed": {
+          "history": [
+            [
+              0,
+              "over",
+              2
+            ]
+          ],
+          "stock": [
+            0,
+            0
+          ],
+          "score": 0,
+          "lives": 1
+        },
+        "frames": 458
+      }
+    },
+    {
+      "engine": "deduce",
+      "pattern": "sweep",
+      "contrast": "排除超时等待 / 错划能赶上的票",
+      "contract": {
+        "verb": "校正站钟再核对能否按时到达",
+        "choice": "先排除赶不上的车还是先对到站时间？",
+        "cost": "能赶上车也可能到得太晚",
+        "visible": "划对一张票就能继续核对线索",
+        "limit": "只能核对已给时刻，不能自由探索车站"
+      },
+      "A": {
+        "observed": {
+          "proof": [
+            0,
+            -1
+          ],
+          "phase": 1,
+          "errors": 0,
+          "lives": 3
+        },
+        "frames": 22
+      },
+      "B": {
+        "observed": {
+          "proof": [
+            -1,
+            -1
+          ],
+          "phase": 0,
+          "errors": 1,
+          "lives": 2
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "deduce",
+      "pattern": "switch",
+      "contrast": "划掉不符形状 / 错划符合形状",
+      "contract": {
+        "verb": "对照口供和照片排除不符的票",
+        "choice": "先看扣子形状还是先数纹路？",
+        "cost": "划掉符合线索的票会少一次机会",
+        "visible": "看划掉的票和剩余核对机会",
+        "limit": "只能比对给定线索，不能跨房间取证"
+      },
+      "A": {
+        "observed": {
+          "proof": [
+            1,
+            -1
+          ],
+          "phase": 1,
+          "errors": 0,
+          "lives": 3
+        },
+        "frames": 22
+      },
+      "B": {
+        "observed": {
+          "proof": [
+            -1,
+            -1
+          ],
+          "phase": 0,
+          "errors": 1,
+          "lives": 2
+        },
+        "frames": 22
+      }
+    },
+    {
+      "engine": "deduce",
+      "pattern": "pulse",
+      "contrast": "撤第二步 / 撤第一步",
+      "contract": {
+        "verb": "按山线和海线记录还原换乘路线",
+        "choice": "发现走错从第一步改还是只改第二步？",
+        "cost": "撤回第一步会一起清掉第二步",
+        "visible": "看已标出的两段路线和交接站",
+        "limit": "只还原给定行程，不能问话查案"
+      },
+      "A": {
+        "observed": {
+          "proof": [
+            0,
+            -1
+          ],
+          "phase": 1,
+          "errors": 0,
+          "lives": 3
+        },
+        "frames": 77
+      },
+      "B": {
+        "observed": {
+          "proof": [
+            -1,
+            -1
+          ],
+          "phase": 0,
+          "errors": 0,
+          "lives": 3
+        },
+        "frames": 110
+      }
+    }
+  ]
+}

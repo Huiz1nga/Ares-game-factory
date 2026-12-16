@@ -1,0 +1,455 @@
+{
+  "version": "Chrome/159.0.8154.58",
+  "sources": {
+    "../../../../production/forge/deck/index.mjs": "b6e37a2a3c40a0f54727fdb033187f570a8975b6706a4a0e8dc102aa5326ecd4",
+    "../../../../production/forge/logic/index.mjs": "fb79d5325c4c71a308d42f2801357439bc17a4f0940bf5385abfb0c77792e414",
+    "../../../../production/forge/merge/index.mjs": "2d2700dafcfc000bbed88e13708967b348f517175e74f3f8bd81588809fdbcbc",
+    "../../../../production/forge/expedition/index.mjs": "cffdc848c4bf8d72015baa89d4f6a08e6f250a91256a6acd3464a9c3cc18d119",
+    "../../../../production/forge/traverse/index.mjs": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+    "../../../../production/forge/collect/index.mjs": "1d80b008698c48edb41a8541b4871c75d8a5e7be707dadb69b04f16d33065712",
+    "../../../../production/forge/tactics/index.mjs": "b4af3624af930f7f1b5a1c0e825236e8fb6da626cc5087d250601b6f9d280624",
+    "../../../../production/forge/circuit/index.mjs": "c85662ba7f0b7f5dd89a005aacffd821661c3e37ce295cf352356ed9226e61ea",
+    "../../../../production/forge/survive/index.mjs": "4ffb5a45dacbc1374a7953b9c6d75f6076181a74c5faa5a1ce6896eb6cab6d65",
+    "../../runtime.mjs": "9f4194ee3023d01e419beb8680283ee359bc65b57aa6f13e978746d2c1933681",
+    "../../finish.mjs": "5610ba7a7f63566eacc0e4a33b7483ee2f9dbd71100fe5edcd227ea09702d37b",
+    "../index.mjs": "c350a7df34cf4ff1640a70093f0803ff868f14fc85ace1572dd706f8275e5a5b",
+    "playerCss": "7403ec04adf01a5efda31630f74d77420d74c2c033e2157e51852208bd8b6aae"
+  },
+  "errors": [],
+  "outside": [],
+  "log": [
+    {
+      "e": "deck",
+      "rows": [
+        {
+          "c": {
+            "engine": "deck",
+            "pattern": "sweep",
+            "look": "mono",
+            "world": "ink",
+            "seed": 1782,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "左牌能出，中牌能出，右牌回收",
+          "originalMeanRange": 6.38
+        },
+        {
+          "c": {
+            "engine": "deck",
+            "pattern": "switch",
+            "look": "mono",
+            "world": "dusk",
+            "seed": 5189,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "左牌回收，中牌能出，右牌能出",
+          "originalMeanRange": 7.3
+        },
+        {
+          "c": {
+            "engine": "deck",
+            "pattern": "pulse",
+            "look": "mono",
+            "world": "alpine",
+            "seed": 9345,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "左牌绿，中牌红 · 回收，右牌蓝",
+          "originalMeanRange": 7.56
+        }
+      ],
+      "hash": "bb04f689d630035d89ebc945fa3bbb87146c0110c2c4d3a328df6286694980a8"
+    },
+    {
+      "e": "logic",
+      "rows": [
+        {
+          "c": {
+            "engine": "logic",
+            "pattern": "sweep",
+            "look": "mono",
+            "world": "ink",
+            "seed": 1782,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "方箱 7，圆圈为终点",
+          "originalMeanRange": 20.61
+        },
+        {
+          "c": {
+            "engine": "logic",
+            "pattern": "switch",
+            "look": "mono",
+            "world": "dusk",
+            "seed": 5189,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "下个 1 号，叉号桥关闭",
+          "originalMeanRange": 39.57
+        },
+        {
+          "c": {
+            "engine": "logic",
+            "pattern": "pulse",
+            "look": "mono",
+            "world": "alpine",
+            "seed": 9345,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "停在星圈，菱形未开",
+          "originalMeanRange": 33.11
+        }
+      ],
+      "hash": "69a4bf6bdd917845694a30673d381b34f6b0a285418f4ff977f2b1c291b090f8"
+    },
+    {
+      "e": "merge",
+      "rows": [
+        {
+          "c": {
+            "engine": "merge",
+            "pattern": "sweep",
+            "look": "mono",
+            "world": "ink",
+            "seed": 1782,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "已选 柠檬，当前 柠檬",
+          "originalMeanRange": 34.4
+        },
+        {
+          "c": {
+            "engine": "merge",
+            "pattern": "switch",
+            "look": "mono",
+            "world": "dusk",
+            "seed": 5189,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "已选 青梨 1，当前 青梨 1",
+          "originalMeanRange": 41.95
+        },
+        {
+          "c": {
+            "engine": "merge",
+            "pattern": "pulse",
+            "look": "mono",
+            "world": "alpine",
+            "seed": 9345,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "桃子 ×1，收桃子",
+          "originalMeanRange": 41.43
+        }
+      ],
+      "hash": "78f735c8c2f2caff1ef02e69b4a5eade411be1ef4a66b97402244ee23cff2ede"
+    },
+    {
+      "e": "expedition",
+      "rows": [
+        {
+          "c": {
+            "engine": "expedition",
+            "pattern": "sweep",
+            "look": "mono",
+            "world": "ink",
+            "seed": 1782,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "空 2 格，深贝占 2 格",
+          "originalMeanRange": 7.25
+        },
+        {
+          "c": {
+            "engine": "expedition",
+            "pattern": "switch",
+            "look": "mono",
+            "world": "dusk",
+            "seed": 5189,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "带 日0 月0，存 日0 月0",
+          "originalMeanRange": 9.87
+        },
+        {
+          "c": {
+            "engine": "expedition",
+            "pattern": "pulse",
+            "look": "mono",
+            "world": "alpine",
+            "seed": 9345,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "左开 · 2珠，右闭 · 1珠",
+          "originalMeanRange": 9.39
+        }
+      ],
+      "hash": "a4a43e109cbe335077ae029e67e3d81e2ba62fd4dce3a792507bb76070c60934"
+    },
+    {
+      "e": "traverse",
+      "rows": [
+        {
+          "c": {
+            "engine": "traverse",
+            "pattern": "sweep",
+            "look": "mono",
+            "world": "ink",
+            "seed": 1782,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "左岔 · 泉，右岔 · 近路",
+          "originalMeanRange": 3.88
+        },
+        {
+          "c": {
+            "engine": "traverse",
+            "pattern": "switch",
+            "look": "mono",
+            "world": "dusk",
+            "seed": 5189,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "左岔 · 近路，右岔 · 泉",
+          "originalMeanRange": 7.29
+        },
+        {
+          "c": {
+            "engine": "traverse",
+            "pattern": "pulse",
+            "look": "mono",
+            "world": "alpine",
+            "seed": 9345,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "左岔 · 近路，右岔 · 泉",
+          "originalMeanRange": 6.54
+        }
+      ],
+      "hash": "0e2581484ca8802db86f56ca4c6d615065793f14d85c651480a17a6784c77c05"
+    },
+    {
+      "e": "collect",
+      "rows": [
+        {
+          "c": {
+            "engine": "collect",
+            "pattern": "sweep",
+            "look": "mono",
+            "world": "ink",
+            "seed": 1782,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "放小猫，第2列软垫",
+          "originalMeanRange": 20.33
+        },
+        {
+          "c": {
+            "engine": "collect",
+            "pattern": "switch",
+            "look": "mono",
+            "world": "dusk",
+            "seed": 5189,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "当前 盆栽，底牌 蛋糕",
+          "originalMeanRange": 40.01
+        },
+        {
+          "c": {
+            "engine": "collect",
+            "pattern": "pulse",
+            "look": "mono",
+            "world": "alpine",
+            "seed": 9345,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "空位，下层先取",
+          "originalMeanRange": 30.13
+        }
+      ],
+      "hash": "48897428707047c94fc04bd7cb0ff50b1974cecb9a1a8d1db64e042518ac2bd0"
+    },
+    {
+      "e": "tactics",
+      "rows": [
+        {
+          "c": {
+            "engine": "tactics",
+            "pattern": "sweep",
+            "look": "mono",
+            "world": "ink",
+            "seed": 1782,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "可接地，圈标蔓延处",
+          "originalMeanRange": 13.63
+        },
+        {
+          "c": {
+            "engine": "tactics",
+            "pattern": "switch",
+            "look": "mono",
+            "world": "dusk",
+            "seed": 5189,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "原地等待，圈标下一步",
+          "originalMeanRange": 46.16
+        },
+        {
+          "c": {
+            "engine": "tactics",
+            "pattern": "pulse",
+            "look": "mono",
+            "world": "alpine",
+            "seed": 9345,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "可布灯，圈标下一步",
+          "originalMeanRange": 28
+        }
+      ],
+      "hash": "e36667ecc3ae643adf1de2cca5e37e0e7c6f0411b3c15142fd71aa254a59ba71"
+    },
+    {
+      "e": "circuit",
+      "rows": [
+        {
+          "c": {
+            "engine": "circuit",
+            "pattern": "sweep",
+            "look": "mono",
+            "world": "ink",
+            "seed": 1782,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "未通光，亮灯 0/7",
+          "originalMeanRange": 19.75
+        },
+        {
+          "c": {
+            "engine": "circuit",
+            "pattern": "switch",
+            "look": "mono",
+            "world": "dusk",
+            "seed": 5189,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "未通光，亮灯 0/7",
+          "originalMeanRange": 39.8
+        },
+        {
+          "c": {
+            "engine": "circuit",
+            "pattern": "pulse",
+            "look": "mono",
+            "world": "alpine",
+            "seed": 9345,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "星灯 0/4，月灯 0/3，同形相接",
+          "originalMeanRange": 30.69
+        }
+      ],
+      "hash": "fef7df1196a7add88fcba56aa37dcfbe3337df077fc77b113a492d7cb6aa61c2"
+    },
+    {
+      "e": "survive",
+      "rows": [
+        {
+          "c": {
+            "engine": "survive",
+            "pattern": "sweep",
+            "look": "mono",
+            "world": "ink",
+            "seed": 1782,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "左 · 护盾，可闪避，右 · 加速",
+          "originalMeanRange": 3.52
+        },
+        {
+          "c": {
+            "engine": "survive",
+            "pattern": "switch",
+            "look": "mono",
+            "world": "dusk",
+            "seed": 5189,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "左 · 加速，可闪避，右 · 护盾",
+          "originalMeanRange": 7.78
+        },
+        {
+          "c": {
+            "engine": "survive",
+            "pattern": "pulse",
+            "look": "mono",
+            "world": "alpine",
+            "seed": 9345,
+            "feel": "flow",
+            "target": 7,
+            "difficulty": "hard"
+          },
+          "text": "左 · 加速，可闪避，右 · 护盾",
+          "originalMeanRange": 6.81
+        }
+      ],
+      "hash": "fec0bd5e12e6fd78c46977bea2b92576f966b7fbac19e697d8a19ef13d7a9eaf"
+    }
+  ],
+  "post": "grayscale(1) on both sides"
+}

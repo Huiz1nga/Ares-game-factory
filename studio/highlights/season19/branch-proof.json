@@ -1,0 +1,217 @@
+{
+  "secondsPerTick": 0.016666666666666666,
+  "invalidRejected": [
+    "label-too-long",
+    "empty-input",
+    "second-change",
+    "identical"
+  ],
+  "rows": [
+    {
+      "id": "clip-107",
+      "goal": "留在路面上，穿过第一道绿门",
+      "predicate": "s=>s.score>=1&&!s.offRoad",
+      "miss": "s=>s.offRoad",
+      "ticket": {
+        "v": 1,
+        "code": "dfff9eea",
+        "from": "337401ca",
+        "key": "bend"
+      },
+      "impact": [
+        "进度 1/5",
+        "进度 0/5"
+      ],
+      "frame": 67,
+      "leadTicks": 150,
+      "branchTicks": 158,
+      "decision": {
+        "from": 181,
+        "through": 212,
+        "primary": [
+          [
+            2,
+            32
+          ]
+        ],
+        "secondary": [
+          [
+            16,
+            32
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "main",
+          "label": "先往右打",
+          "firstHit": 296,
+          "missAt": null,
+          "achieved": true,
+          "visible": {
+            "score": 1,
+            "offRoad": false,
+            "kmh": 144,
+            "nextGate": 139.69
+          },
+          "hash": "ec59c6ebfeff23f3cbdbefac0c5f481038f330145132c7fb36ea9b6dc6bd6815",
+          "rgba": "2d12648f7ff5c227bbd3ae0bdd6a9473292736fab4ca37ef84f2dacb9ae5d639"
+        },
+        {
+          "path": "other",
+          "label": "先踩油门",
+          "firstHit": null,
+          "missAt": 244,
+          "achieved": false,
+          "visible": {
+            "score": 0,
+            "offRoad": true,
+            "kmh": 64,
+            "nextGate": 3.9
+          },
+          "hash": "0be26a2d5064be42e7e2932e9bcead879844952955962ae208d899a2c2744f6f",
+          "rgba": "836a937acf3dc6da5ba7762f7497dd9bb438fbd6e3e89eab03440bf7a8d2aec9"
+        }
+      ],
+      "continued": true
+    },
+    {
+      "id": "clip-108",
+      "goal": "连过两环，一环不漏",
+      "predicate": "s=>s.score>=2&&s.misses===0",
+      "miss": "s=>s.misses>0",
+      "ticket": {
+        "v": 1,
+        "code": "e08a64f0",
+        "from": "a17f140a",
+        "key": "ring"
+      },
+      "impact": [
+        "进度 2/5 · 错过 0",
+        "进度 1/5 · 错过 1"
+      ],
+      "frame": 94,
+      "leadTicks": 228,
+      "branchTicks": 114,
+      "decision": {
+        "from": 269,
+        "through": 308,
+        "primary": [
+          [
+            8,
+            40
+          ]
+        ],
+        "secondary": [
+          [
+            0,
+            40
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "main",
+          "label": "按住约一秒",
+          "firstHit": 328,
+          "missAt": null,
+          "achieved": true,
+          "visible": {
+            "score": 2,
+            "gateIndex": 2,
+            "misses": 0,
+            "retries": 1,
+            "event": "pass"
+          },
+          "hash": "497fdbcf26569d9d727f2b0444ac2226727a54da0ec1f857fbfba2e09e92201c",
+          "rgba": "3d4d4e5f072db3a123f3db1cda8c020e99535ad1a2a779a33d0d26c6f453637a"
+        },
+        {
+          "path": "other",
+          "label": "轻点一下",
+          "firstHit": null,
+          "missAt": 328,
+          "achieved": false,
+          "visible": {
+            "score": 1,
+            "gateIndex": 2,
+            "misses": 1,
+            "retries": 0,
+            "event": "miss"
+          },
+          "hash": "027faa8c097b49e11ae7c5432682fc31755d6c2079b69dab7b3e11563dfee490",
+          "rgba": "0258a11e5357bb14de47eb185c39e8cbca919b63e2c8c2dc07d69d4f663238d2"
+        }
+      ],
+      "continued": true
+    },
+    {
+      "id": "clip-109",
+      "goal": "回头捡起漏掉的星",
+      "predicate": "(s,b)=>s.score>=1&&s.platform===b.platform",
+      "miss": "(s,b)=>s.platform!==b.platform",
+      "ticket": {
+        "v": 1,
+        "code": "4648a140",
+        "from": "f0350060",
+        "key": "ledge"
+      },
+      "impact": [
+        "进度 2/5",
+        "进度 0/5"
+      ],
+      "frame": 44,
+      "leadTicks": 96,
+      "branchTicks": 164,
+      "decision": {
+        "from": 121,
+        "through": 132,
+        "primary": [
+          [
+            1,
+            12
+          ]
+        ],
+        "secondary": [
+          [
+            16,
+            12
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "main",
+          "label": "往左挪",
+          "firstHit": 132,
+          "missAt": null,
+          "achieved": true,
+          "visible": {
+            "score": 2,
+            "platform": 2,
+            "grounded": true,
+            "jumps": 2
+          },
+          "hash": "9050c2dbfac3a4e67b19476646671e35cb894f2c4c48f66a32936800743be874",
+          "rgba": "47b90638ec7167bf875b56214372a8e4ea942cfae898ba52bdb0439ed9c655cd"
+        },
+        {
+          "path": "other",
+          "label": "原地跳",
+          "firstHit": null,
+          "missAt": 121,
+          "achieved": false,
+          "visible": {
+            "score": 0,
+            "platform": 2,
+            "grounded": true,
+            "jumps": 3
+          },
+          "hash": "f7aa203a9d820c9b1066d02e0a1a30947834474944b47c92c1f475bbc22b8dbe",
+          "rgba": "2dcf8c2458162363d59e6fd17776e544247a02556a696807e99a53c9450a663c"
+        }
+      ],
+      "continued": true
+    }
+  ]
+}

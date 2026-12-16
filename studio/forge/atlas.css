@@ -1,0 +1,57 @@
+.weave-picks{margin:19px 0 23px;padding:16px;border-radius:16px;background:var(--wash);border:1px solid var(--line)}
+.weave-picks h3{font-weight:700;font-size:16px;color:var(--accent)}
+.weave-picks p{margin:3px 0 13px;color:var(--sub);font-size:13px}
+.weave-picks button{display:grid;grid-template-columns:46px minmax(0,1fr) auto;text-align:left;background:var(--surface);gap:11px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px}
+.weave-picks button+button{margin-top:8px}
+.weave-picks button[aria-pressed=true],.weave-picks button:hover{border-color:var(--accent)}
+.weave-picks b,.weave-picks em{font-size:13px;color:var(--accent);font-style:normal}
+.weave-picks strong{font-size:14px}
+.weave-picks small{display:block;color:var(--sub);margin-top:3px;font-size:12px}
+.weave-picks .origin{display:inline;margin-left:7px;color:var(--sub);font-weight:400}
+.dock.has-trio .classic-dock{display:none}
+#weave-dock{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+#weave-dock .tray{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#weave-dock .tray-actions{display:flex;align-items:center;gap:16px;flex:none}
+#weave-dock .tray-actions button,#weave-dock .restore-roles{color:var(--sub);padding:0;margin:0;font-size:14px}
+#weave-dock .tray button{display:flex;align-items:center;justify-content:flex-start;min-width:0;width:100%;margin:0;padding:6px 14px;gap:9px;flex:1;text-align:left;background:var(--wash);border:1px solid var(--line);font-size:11px;color:var(--accent)}
+#weave-dock button:hover{color:var(--accent);border-color:var(--accent)}
+#weave-dock button span{display:block;min-width:0}
+#weave-dock button b{display:block;color:var(--ink);font-weight:550;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#weave-dock .primary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;border-radius:11px}
+@media(max-width:760px){
+  #weave-dock{flex-direction:column;gap:7px;padding-top:6px}
+  #weave-dock .tray{width:100%;gap:6px}
+  #weave-dock .tray button{padding:5px 8px;gap:3px}
+  #weave-dock button b{font-size:12px}
+  #weave-dock .tray-actions{width:100%;justify-content:flex-end;gap:15px}
+  #weave-dock .tray-actions .primary{min-height:38px;padding:6px 14px}
+  #weave-dock .tray-actions button{font-size:12px;min-height:36px}
+  .weave-picks{padding:10px}
+  .weave-picks button{grid-template-columns:31px minmax(0,1fr) auto;padding:8px;gap:8px}
+  .weave-picks small{font-size:11px}
+  .weave-picks b,.weave-picks em{font-size:12px}
+  body:has(.dock.has-trio) #library{padding-bottom:150px}
+}
+
+#weave-dock .draft-idea{color:var(--sub);text-decoration:none;font-size:14px}
+#weave-dock .draft-idea:hover{color:var(--accent)}
+@media(max-width:760px){#weave-dock .draft-idea{font-size:13px}}
+
+/* Three adjacent role choices leave room for the classic project's first action, too. */
+.weave-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;margin:14px 0}
+.weave-picks h3,.weave-picks p{grid-column:1/-1}
+.weave-picks p{margin:-6px 0 2px}
+.weave-picks button,.weave-picks button+button{display:flex;align-items:stretch;flex-direction:column;gap:5px;min-width:0;margin:0;padding:9px 10px}
+.weave-picks button em{margin-top:auto}
+.weave-picks button strong,.weave-picks button small{display:block;overflow-wrap:anywhere}
+.weave-picks button .origin{margin:0;line-height:1.4}
+.weave-picks button span small:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+@media(max-width:640px){
+ .weave-picks{gap:5px;margin-block:12px;padding:8px}
+ .weave-picks h3{font-size:14px}
+ .weave-picks p{font-size:11px;margin:0}
+ .weave-picks button,.weave-picks button+button{padding:7px 6px;gap:3px}
+ .weave-picks button strong{font-size:12px;line-height:1.35}
+ .weave-picks button span small:last-child{font-size:11px}
+ .weave-picks button em{font-size:11px}
+}

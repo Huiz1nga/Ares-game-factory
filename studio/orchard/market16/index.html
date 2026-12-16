@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>橘子山果铺 · 九步定价</title></head><body>
+<div id="launch" style="max-width:26rem;margin:12vh auto;padding:24px;color:#173d34;background:#fff6dd;border-radius:24px;font:16px/1.65 system-ui">
+<h1 style="font-size:24px">橘子山果铺</h1><p>站内预览请走下方入口。下载后的单文件可以直接双击，需启用 JavaScript。</p>
+<a href="./play.html?crowd=fair&amp;delay=2&amp;goal=lunch" style="display:inline-block;background:#136448;color:white;border-radius:12px;padding:10px 20px;text-decoration:none">站内开店 →</a></div>
+<script type="module">
+const modules=[function openShop(initial,modules,css){
+  document.getElementById('launch')?.remove()
+  const [,marketEngine,orchardArt,packageMarket]=modules
+  const {marketConfig,createMarket,describe,replay}=marketEngine()
+  let config=marketConfig(initial),game=createMarket(config),draft=0
+  const art=orchardArt()
+  const style=document.createElement('style')
+  style.textContent=css
+  document.head.append(style)
+  const icons={
+    undo:'M9 4L3 10l6 6M4 10h10a6 6 0 010 12h-1',
+    restart:'M4 5v6h6M4 11a8.5 8.5 0 118 10',
+    save:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',
+    settings:'M3 7h7m4 0h7M3 17h11m4 0h3M10 4v6m6 4v6',
+    book:'M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 13h6',
+    clock:'M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l4 2',
+    check:'M4 12l5 5L20 6',
+    coin:'M12 3a9 9 0 100 18 9 9 0 000-18M12 8l3 4-3 4-3-4Z',
+    basket:'M3 10h18l-2 10H5ZM6 10l4-6m8 6-4-6M9 14v2m6-2v2',
+    shipment:'M2 6h12v11H8m-4 0H2V6m12 4h4l4 4v3h-2m-4 0h-2M4 18a2 2 0 104 0 2 2 0 10-4 0m12 0a2 2 0 104 0 2 2 0 10-4 0'
+  }
+  const icon=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]}"/></svg>`
+  const stamp=(id,view)=>`<svg class="stamp" viewBox="${view}" aria-hidden="true"><use href="#${id}"/></svg>`
+  const fruit=stamp('orange','-22 -26 44 45')
+  const $=q=>document.querySelector(q)
+  const set=(q,html)=>{$(q).innerHTML=html}
+  const button=(id,k,label)=>`<button id="${id}" title="${label}">${icon(k)}${label}</button>`
+  const act=(k,content)=>`<button type="button" data-key="${k}">${content}</button>`
+  const cmd=(name,label,primary=false)=>`<button data-do="${name}" class="${primary?'primary':''}">${label}</button>`
+  const keycap=k=>`<kbd>${k==='-'?'W':k.toUpperCase()}</kbd>`
+  const tag=(t,cls='')=>`<span class="tag ${cls}">${t}</span>`
+  const level=d=>['','快车','班车','慢车'][d]
+  const title=c=>{const spec=describe(c);return '橘子山果铺-'+spec.name+'-'+level(c.delay)+'-'+spec.goal.name+'.html'}
+  const rate=v=>v?'加 2 币':'原价'
+  const span=i=>(1+i*3)+'–'+(3+i*3)+' 步'
+  const exact=c=>c.crowd==='fair'&&c.delay===3&&c.goal==='capital'
+  document.body.insertAdjacentHTML('afterbegin',`<main>
+    <header><h1>${fruit}橘子山果铺</h1>
+    <div class="toolbar"><button id="help">玩法</button>${button('restart','restart','重开')+button('edit','settings','改版')+button('save','save','下载')}</div></header>
+    <section class="goals"></section>
+    <div class="shop">
+      <section class="visual">
+        <div class="scene">${art.base}<span id="stage"></span></div>
+        <div id="metrics"></div>
+        <div class="route"><div id="timing"></div><div id="steps"></div></div>
+      </section>
+      <section class="till">
+        <div class="head"><h2>给这一轮定价</h2><button id="list">看客流 <span>›</span></button></div>
+        <div id="price" role="group" aria-label="本轮定价">
+          <button data-mark="0"><kbd>Q</kbd> 原价</button>
+          <button data-mark="2"><kbd>E</kbd> 每单 +2</button>
+          <div id="period"></div>
+        </div>
+        <div class="head ordering"><h2>点客人出餐</h2><span id="promise"></span></div>
+        <div id="counters"></div>
+        <div id="pickup"></div>
+        <div class="head supplies"><h2>果园备货</h2><span id="eta"></span></div>
+        <div id="actions"></div>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <div class="foot">${button('undo','undo','撤回一步')}${button('book','book','看账本')}</div>
+      </section>
+    </div>
+    <dialog aria-labelledby="heading"></dialog>
+  </main>`)
+  const dialog=$('dialog')
+  const balance=(n,g)=>`<b>${n}</b> / ${g}${n>=g?icon('check'):''}`
+  function notify(text,bad=false){
+    const n=$('#notice')
+    n.textContent=text
+    n.classList.toggle('warn',bad)
+  }
+  function summary(h){
+    const notes=[h.info]
+    if(h.pickup!==null)notes.push(h.pickup?'自提 +3 币':'自提缺货，漏 1 单')
+    if(h.refused)notes.push(h.refused+'嫌贵离开')
+    if(h.missed)notes.push(h.missed+'已过期')
+    if(h.arrival)notes.push('到货 '+h.arrival+' 颗')
+    return notes.join(' · ')
+  }
+  function render(custom){
+    const s=game.snapshot(draft),done=s.status!=='playing',step=s.step
+    const {delay}=config,spec=describe(config),round=Math.floor((step-1)/3)
+    const nextPickup=3*Math.ceil(step/3),now=step===nextPickup
+    const last=s.history.at(-1)
+    set('.goals',`<strong>${spec.name} · ${s.goal.name}</strong><span>九步交够 <b>${s.goal.orders} 单</b>，留 <b>${s.goal.funds} 币</b></span>`)
+    for(const btn of document.querySelectorAll('[data-mark]')){
+      btn.setAttribute('aria-pressed',String(Number(btn.dataset.mark)===draft))
+      btn.disabled=!s.canPrice
+    }
+    set('#period',`<b>${span(round)}</b><small>${done?'已打烊':s.canPrice?'行动后锁价':step<7?'第 '+(nextPickup+1)+' 步可改':'已锁价'}</small>`)
+    const refused=s.counters.filter(g=>g?.ready&&g.refuses).map(g=>g.name).join('、')
+    $('#promise').textContent=refused?'超预算会走，点「不买」也用一步':'先看预算 · 每步一次操作'
+    $('#promise').classList.toggle('warn',!!refused)
+    set('#stage',icon('clock')+(done?'已打烊':'第 '+step+' / 9 步'))
+    set('#actors',art.actors(s))
+    set('#metrics',`<div>${fruit}<span>现有橘子</span><strong><b>${s.fruit}</b> / 6</strong></div>
+      <div>${icon('coin')}<span>周转金</span><strong>${balance(s.funds,s.goal.funds)}</strong></div>
+      <div>${stamp('glass','-18 -48 38 54')}<span>准时交付</span><strong>${balance(s.sold,s.goal.orders)}</strong></div>`)
+    set('#timing',icon('shipment')+(s.van?'运送中 · 第 '+s.van.due+' 步开始送到 '+s.van.amount+' 颗':
+      done?'今日收工':level(delay)+' · 下单后 '+delay+' 步到货')+'<small>橙点为自提日程</small>')
+    set('#steps',Array.from({length:9},(_,i)=>{
+      const n=i+1,h=s.history[i]
+      const note=h?h.action+(h.pickup===true?' · 自提成功':h.pickup===false?' · 漏自提':''):n%3?'可操作':'操作后自提'
+      return `<span class="${n%3?'':'pick'} ${h?'past':n===step?'current':''} ${h?.pickup===false?'missed':''} ${n===s.van?.due?'due':''}" title="${note}">${n}</span>`
+    }).join(''))
+    s.counters.forEach((g,i)=>{
+      let el=$('[data-key="'+(i+1)+'"]')
+      if(!el){
+        $('#counters').insertAdjacentHTML('beforeend',act(i+1,''))
+        el=$('[data-key="'+(i+1)+'"]')
+      }
+      if(!g||!g.ready){
+        el.className='empty'
+        el.innerHTML=keycap(String(i+1))+'<span>'+(!g?'本窗已收摊':'下一位 · 第 '+g.from+' 步来订'+g.dish+'，需 '+g.need+' 果')+'</span>'
+      }else{
+        const short=!g.refuses&&g.need>s.fruit
+        el.className=g.refuses?'refused':short?'short':''
+        el.innerHTML=`${keycap(String(i+1))}${art.portrait(g.face)}
+          <span class="dish"><b>${g.dish}</b><small>${g.name} · ${g.due===step?'本步截止':'第 '+g.due+' 步截止'}</small></span>
+          <span class="cost">${fruit}×${g.need} · <b>${g.pay} 币</b><small>预算 ${g.budget} 币</small></span>
+          ${tag(g.refuses?'不买':short?'缺 '+(g.need-s.fruit)+' 果':'出餐',g.refuses?'no':short?'low':g.due===step?'urgent':'')}`
+        if(g.due===step)el.classList.add('urgent')
+      }
+    })
+    set('#pickup',icon('basket')+`<span><b>自提</b> · 3 / 6 / 9 步末取 1 果，付 3 币</span>`+
+      tag(done?'已结束':now?'本步取':'第 '+nextPickup+' 步',now?'urgent':''))
+    $('#pickup').classList.toggle('now',now&&!done)
+    $('#eta').textContent=done?'已打烊':s.van?'第 '+s.van.due+' 步卸货后再订':step+delay>9?'新货赶不上打烊':'现在订，第 '+(step+delay)+' 步可用'
+    if(!$('#actions').children.length)set('#actions',Object.entries(s.supplies).map(([k,b])=>
+      act(k,keycap(k)+`<span>${b.name} +${b.amount} 果<small>花 ${b.price} 币</small></span>`)).join('')+
+      act('-',keycap('-')+'<span>等一步<small>不花钱</small></span>'))
+    for(const el of document.querySelectorAll('[data-key]')){
+      const why=s.reasons[el.dataset.key]
+      el.disabled=done
+      el.classList.toggle('blocked',!!why)
+      el.title=why
+      if(why)el.setAttribute('aria-description',why)
+      else el.removeAttribute('aria-description')
+    }
+    $('#undo').disabled=!last
+    $('#book').textContent=done?'结算与复算':'看账本'
+    $('#book').insertAdjacentHTML('afterbegin',icon('book'))
+    const start=exact(config)?'极限局，只有一种走法。先看客流，再决定报价。':delay===3?'第 4 步才到货。先给第 3 步自提留一果？':'选价不耗步。先出餐回款，还是先订货保自提？'
+    notify(custom||(last?summary(last):start),!custom&&!!(last?.refused||last?.pickup===false))
+    if(done)ledger()
+  }
+  function popup(heading,body,buttons){
+    dialog.innerHTML=`<h2 id="heading">${heading}</h2>${body}<footer>${buttons}</footer>`
+    if(!dialog.open)dialog.showModal()
+    dialog.scrollTop=0
+  }
+  function selected(){
+    const pick=name=>$('[name='+name+']:checked').value
+    return marketConfig({crowd:pick('crowd'),goal:pick('goal'),delay:Number(pick('delay'))})
+  }
+  function edit(){
+    function choices(prop,legend,items){
+      return `<fieldset><legend>${legend}</legend>${items.map(([key,label,detail])=>`<label>
+        <input type="radio" name="${prop}" value="${key}" ${config[prop]===key?'checked':''}>
+        <span>${label}<small>${detail}</small></span></label>`).join('')}</fieldset>`
+    }
+    popup('改一版果铺',
+      choices('crowd','客流',['fair','school'].map(c=>{const spec=describe({crowd:c});return [c,spec.name,spec.description]}))+
+      choices('delay','预付后多久到货？',[1,2,3].map(n=>[n,level(n),n+' 步']))+
+      choices('goal','九步打烊时要达成什么？',['lunch','volume','capital'].map(key=>{
+        const g=describe({goal:key}).goal
+        return [key,g.name,g.orders+' 单 / '+g.funds+' 币']
+      }))+
+      `<p class="total" id="start"></p><p>应用会重开。只下载会保留当前局，新文件从第 1 步开始，也能再改版。</p>
+      <p id="downloaded" role="status"></p>`,cmd('close','取消')+cmd('copy','只下载')+cmd('apply','应用并重开',true))
+    function preview(){
+      const c=selected(),g=describe(c).guests
+      $('#start').textContent=(exact(c)?'极限局，仅一种走法能达标。':'')+'开局两位客人各要 '+g[0].need+'、'+g[1].need+' 果。首步订货，第 '+(1+c.delay)+' 步可用。'
+      $('#downloaded').textContent=''
+    }
+    dialog.querySelectorAll('input').forEach(i=>i.onchange=preview)
+    preview()
+  }
+  function list(){
+    const spec=describe(config)
+    popup(spec.name+' · 今日客流',`<p>列出全天排班，含已离场的客人。首尾两步都能交付。</p>
+      <table><thead><tr><th>窗口</th><th>客人</th><th>在店步数</th><th>用果</th><th>原价</th><th>预算</th></tr></thead><tbody>
+      ${spec.guests.map(g=>`<tr><td>${g.slot}</td><td>${g.name}</td><td>${g.from===g.due?g.due:g.from+'–'+g.due}</td><td>${g.need}</td><td>${g.base}</td><td>${g.budget} 币</td></tr>`).join('')}</tbody></table>
+      <p>另有三笔固定自提，在第 3、6、9 步末各用 1 果换 3 币，不受定价影响。</p>`,cmd('close','返回',true))
+  }
+  function help(){
+    const g=game.snapshot().goal
+    popup('九步开店',`<ol>
+      <li>开局 2 果、4 币。每步一次操作，不限思考时间。打烊时交够 ${g.orders} 单，留下 ${g.funds} 币。</li>
+      <li>第 1、4、7 步先定价。Q 原价，E 每单加 2 币。默认沿用上轮，操作后锁三步。</li>
+      <li>点客人或按 1、2 出餐。报价超过预算，客人本步离开，即使你先忙别的。点「不买」会花一步报价，不消耗果子。其他人等到截止步结束。</li>
+      <li>A 订小篮，S 订大筐，先付钱，${config.delay} 步后到货。果架最多 6 颗，一次只运一批。W 等一步。</li>
+      <li>第 3、6、9 步操作后，自动卖 1 果收 3 币，记 1 单。没货就漏单。</li>
+      <li>灰色项可点看原因，不消耗步数。Z 撤回。账本能试算换价、对调备货顺序。</li></ol>`,cmd('close','去开店',true))
+  }
+  function ledger(){
+    const s=game.snapshot(),done=s.status!=='playing',h=s.history
+    const rows=h.map(x=>`<tr><td>${x.step}</td><td>${x.markup?'+2':'原价'}</td><td>${x.action}${x.refused?'<small>'+x.refused+'嫌贵</small>':''}${x.missed?'<small>'+x.missed+'超时</small>':''}</td>
+      <td>${x.pickup===null?'—':x.pickup?'已取':'缺货'}</td><td>${x.fruit}${x.arrival?'<small>下步 +'+x.arrival+'</small>':''}</td><td>${x.funds}</td><td>${x.sold}</td></tr>`).join('')
+    const goal=s.goal
+    const reason=[s.sold<goal.orders?'差 '+(goal.orders-s.sold)+' 单':'',s.funds<goal.funds?'差 '+(goal.funds-s.funds)+' 币':''].filter(Boolean).join('，')
+    const prices=[0,3,6].map(i=>h[i]?.markup??0)
+    const options=[]
+    for(let n=0;n<h.length;n+=3)options.push(`<option value="p${n/3}">${span(n/3)}改为${rate(2-h[n].markup)}</option>`)
+    for(let i=0;i+1<h.length;i++)if(!!h[i].prepaid!==!!h[i+1].prepaid)
+      options.push(`<option value="s${i}">对调第 ${i+1}、${i+2} 步备货顺序</option>`)
+    popup(!done?'今日账本':reason?'打烊 · '+reason:'准时交够，周转金达标',
+      `<p class="total">准时 ${s.sold} 单 · 余额 ${s.funds} 币 · 余 ${s.fruit} 果</p>
+      ${h.length?`<div class="compare"><b>只试算，不改本局</b><select id="choice" aria-label="只改一处试算">${options.join('')}</select><p id="compare" role="status"></p></div>
+      <table><thead><tr><th>步</th><th>定价</th><th>操作</th><th>自提</th><th>余果</th><th>余额</th><th>单</th></tr></thead><tbody>${rows}</tbody></table>`:'<p>完成一步后，可在这里按相同操作换价试算。</p>'}`,
+      cmd('close','返回')+cmd('edit','改版')+(done?cmd('reset','再开一局',true):''))
+    if(!h.length)return
+    function compare(){
+      const value=$('#choice').value,i=Number(value.slice(1)),keys=h.map(x=>x.key),rates=[...prices]
+      if(value[0]==='p')rates[i]=2-rates[i]
+      else [keys[i],keys[i+1]]=[keys[i+1],keys[i]]
+      const alt=replay(config,keys,rates)
+      const change=alt.history.find((x,j)=>x.pickup!==h[j].pickup)
+      const order=alt.history.find((x,j)=>x.buyer&&x.buyer===h[j].buyer&&x.paid!==h[j].paid)
+      let note=''
+      if(change)note='第 '+change.step+' 步自提'+(change.pickup?'补上':'漏单')+'。'
+      else if(order){
+        const was=h[order.step-1].paid
+        note=order.buyer+(!order.paid?'嫌贵不买':!was?'改为成交':order.paid>was?'多付 2 币':'少付 2 币')+'。'
+      }
+      $('#compare').textContent=alt.rejected?'第 '+alt.at+' 步无法照做。'+alt.rejected:
+        note+'改后 '+alt.sold+' 单、'+alt.funds+' 币、余 '+alt.fruit+' 果'+(done?(alt.status==='won'?'，达标。':'，未达标。'):'。')
+    }
+    $('#choice').onchange=compare
+    compare()
+  }
+  function save(d){
+    const text=packageMarket(d,modules,css)
+    const url=URL.createObjectURL(new Blob([text],{type:'text/html;charset=utf-8'}))
+    const link=document.createElement('a')
+    link.href=url;link.download=title(d)
+    document.body.append(link)
+    try{link.click()}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+    const msg='已请求下载「'+title(d)+'」，只带规则，不带账本。'
+    if(dialog.open)$('#downloaded').textContent=msg
+    else notify(msg)
+  }
+  function price(v){
+    if(!game.snapshot().canPrice){notify('本轮已锁价。第 1、4、7 步行动前可以改。');return}
+    draft=v
+    const decline=game.snapshot(v).counters.filter(g=>g?.ready&&g.refuses).map(g=>g.name).join('、')
+    render(decline?decline+'会嫌贵离开。行动前仍可改回原价。':'已预览'+rate(v)+'。行动后本轮锁价。')
+  }
+  function restart(){
+    game=createMarket(config);draft=0;render()
+  }
+  function action(key){
+    if(dialog.open)return
+    if(key==='z'){game.undo();draft=game.snapshot().markup;render('已撤回一步，订单和余额一并恢复。');return}
+    if(game.snapshot().status!=='playing'){ledger();return}
+    const event=game.act(key,draft)
+    if(event.ok)render()
+    else notify(event.why+' 不耗步。',true)
+  }
+  $('main').addEventListener('click',e=>{
+    const el=e.target.closest('[data-key]')
+    if(el)action(el.dataset.key)
+    const mark=e.target.closest('[data-mark]')
+    if(mark)price(Number(mark.dataset.mark))
+  })
+  $('#help').onclick=help
+  $('#list').onclick=list
+  $('#book').onclick=ledger
+  $('#edit').onclick=edit
+  $('#undo').onclick=()=>action('z')
+  $('#restart').onclick=()=>{
+    if(!game.snapshot().history.length){restart();return}
+    popup('重新开市？','<p>清空本局账本，保留当前规则。</p>',cmd('close','取消')+cmd('reset','重开',true))
+  }
+  $('#save').onclick=()=>save(config)
+  dialog.onclick=e=>{
+    const name=e.target.closest('[data-do]')?.dataset.do
+    if(!name)return
+    if(name==='edit')return edit()
+    if(name==='copy')return save(selected())
+    if(name==='apply')config=selected()
+    dialog.close()
+    if(name==='apply'||name==='reset')restart()
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||dialog.open)return
+    const k=e.key.toLowerCase()
+    if(k==='q'||k==='e'){e.preventDefault();price(k==='q'?0:2);return}
+    if(['1','2','a','s','w','z'].includes(k)){
+      e.preventDefault()
+      if(k!=='z'||!$('#undo').disabled)action(k==='w'?'-':k)
+    }
+  })
+  render()
+},
+function marketEngine(){
+  const crowds={
+    fair:{name:'游园会',description:'6 位客人，常要 2～3 果',rows:[
+      [1,1,1,1,3,'团子','bunny'],[2,1,3,2,7,'松糕','bear'],
+      [1,3,4,2,7,'豆沙','panda'],[2,4,6,3,10,'栗栗','fox'],
+      [1,6,7,1,3,'小满','duck'],[2,8,9,2,7,'布丁','bunny']]},
+    school:{name:'放学路',description:'8 位客人，多买单果杯',rows:[
+      [1,1,1,1,3,'团子','bunny'],[2,1,2,1,3,'小满','duck'],
+      [1,3,3,2,7,'松糕','bear'],[2,4,5,1,5,'豆沙','panda'],
+      [1,5,6,1,3,'栗栗','fox'],[2,6,7,2,7,'布丁','bunny'],
+      [1,7,8,1,3,'豆苗','bear'],[2,8,9,1,5,'糖糖','duck']]}
+  }
+  const goals={
+    lunch:{name:'试营业',orders:5,funds:16},
+    volume:{name:'多接单',orders:6,funds:15},
+    capital:{name:'攒新车',orders:5,funds:24}
+  }
+  const configKeys=['crowd','delay','goal']
+  function marketConfig(input={}){
+    if(!input||typeof input!=='object'||![null,Object.prototype].includes(Object.getPrototypeOf(input)))
+      throw TypeError('请传入经营配置对象')
+    const out={crowd:'fair',delay:2,goal:'lunch'}
+    for(const key of Reflect.ownKeys(input)){
+      if(!configKeys.includes(key))throw TypeError('经营配置仅支持 crowd、delay、goal')
+      const d=Object.getOwnPropertyDescriptor(input,key)
+      if(!d.enumerable||!('value' in d))throw TypeError('配置必须为普通数据')
+      out[key]=d.value
+    }
+    if(!Object.keys(crowds).includes(out.crowd)||![1,2,3].includes(out.delay)||!Object.keys(goals).includes(out.goal))
+      throw RangeError('未知客流、运输步数或经营目标')
+    return Object.freeze(out)
+  }
+  function describe(input){
+    const {crowd,delay,goal}=marketConfig(input)
+    const c=crowds[crowd]
+    return {name:c.name,description:c.description,delay,goal:{...goals[goal],steps:9,capacity:6},
+      guests:c.rows.map(([slot,from,due,need,budget,name,face],id)=>({
+        slot,from,due,need,budget,name,face,id,dish:['','橘子杯','鲜榨汁','分享壶'][need],base:[0,3,5,8][need]
+      }))}
+  }
+  function createMarket(input){
+    const config=marketConfig(input),{delay}=config
+    const {goal,guests}=describe(config)
+    const supplies={a:{amount:2,price:3,name:'小篮'},s:{amount:4,price:5,name:'大筐'}}
+    let step,fruit,funds,sold,history,gone,van,markup
+    function reset(){
+      step=1;fruit=2;funds=4;sold=0;van=null;history=[];gone=0;markup=0
+    }
+    reset()
+    function pricing(value){
+      if(value!==0&&value!==2)throw RangeError('每单只能按原价或加 2 币')
+      if((step>9||step%3!==1)&&value!==markup)throw RangeError('本轮已锁价，下轮开始时可改')
+    }
+    const guestAt=slot=>guests.find(g=>g.slot===slot&&g.due>=step&&!(gone&(1<<g.id)))
+    const ready=g=>g&&g.from<=step
+    const refuses=(g,value)=>g.base+value>g.budget
+    function reason(key,value){
+      if(step>goal.steps)return '已经打烊。'
+      if(key==='-')return ''
+      if(key==='1'||key==='2'){
+        const g=guestAt(Number(key))
+        if(!ready(g))return '这个窗口暂时无人等餐。'
+        if(refuses(g,value))return '' // Quoting an unaffordable price spends a step.
+        return fruit<g.need?'还差 '+(g.need-fruit)+' 果。'+(van?'第 '+van.due+' 步到货。':'可以先备货。'):''
+      }
+      if(key!=='a'&&key!=='s')return '没有这项操作。'
+      const batch=supplies[key]
+      if(van)return '车第 '+van.due+' 步到，卸货后才能再订。'
+      if(step+delay>goal.steps)return '打烊前来不及到货。'
+      if(funds<batch.price)return '还差 '+(batch.price-funds)+' 币，先出餐回款。'
+      if(fruit+batch.amount>goal.capacity)return '果架只装 6 颗，先出餐腾位置。'
+      return ''
+    }
+    function snapshot(value=markup){
+      pricing(value)
+      const done=step>goal.steps
+      return {config,step:Math.min(step,goal.steps),delay,fruit,funds,sold,van:van&&{...van},goal:{...goal},
+        status:!done?'playing':sold>=goal.orders&&funds>=goal.funds?'won':'lost',
+        markup:value,canPrice:!done&&step%3===1,
+        counters:[1,2].map(slot=>{
+          const g=guestAt(slot)
+          return g&&{...g,ready:ready(g),pay:g.base+value,refuses:refuses(g,value)}
+        }),history:history.map(h=>({...h})),supplies:{a:{...supplies.a},s:{...supplies.s}},
+        reasons:Object.fromEntries(['1','2','a','s','-'].map(key=>[key,reason(key,value)]))}
+    }
+    function act(key,value=markup){
+      try{pricing(value)}catch(e){return {ok:false,why:e.message}}
+      const why=reason(key,value)
+      if(why)return {ok:false,why}
+      markup=value
+      const h={key,step,markup,fruitBefore:fruit,fundsBefore:funds,action:'等一步',info:'等了一步',
+        pickup:null,refused:'',missed:'',arrival:0,paid:0,prepaid:0,quote:0,buyer:''}
+      if(key==='1'||key==='2'){
+        const g=guestAt(Number(key))
+        h.buyer=g.name;h.quote=g.base+markup
+        if(refuses(g,markup)){
+          h.action='报价 '+h.quote
+          h.info='报价 '+h.quote+' 币，超出预算'
+        }else{
+          fruit-=g.need;funds+=h.quote;sold++;gone|=1<<g.id
+          h.action=g.name+' +'+h.quote
+          h.info=g.name+'取餐，−'+g.need+' 果，+'+h.quote+' 币'
+          h.paid=h.quote
+        }
+      }else if(key!=='-'){
+        const b=supplies[key]
+        funds-=b.price
+        van={due:step+delay,amount:b.amount}
+        h.action='订'+b.name+' −'+b.price
+        h.info='预付 '+b.price+' 币，第 '+van.due+' 步到 '+b.amount+' 果'
+        h.prepaid=b.price
+      }
+      // Everyone sees the posted price, not only the diner we served.
+      const refused=[],missed=[]
+      for(const g of guests){
+        if(g.from>step||g.due<step||(gone&(1<<g.id)))continue
+        if(refuses(g,markup)){refused.push(g.name);gone|=1<<g.id}
+        else if(step===g.due){missed.push(g.name);gone|=1<<g.id}
+      }
+      h.refused=refused.join('、')
+      h.missed=missed.join('、')
+      if(step%3===0){
+        h.pickup=fruit>0
+        if(h.pickup){fruit--;funds+=3;sold++}
+      }
+      Object.assign(h,{fruit,funds,sold})
+      step++
+      if(van?.due===step){
+        fruit+=van.amount;h.arrival=van.amount;van=null
+      }
+      history.push(h)
+      return {ok:true,entry:{...h}}
+    }
+    function undo(){
+      const keep=history.slice(0,-1)
+      reset()
+      for(const h of keep)act(h.key,h.markup)
+    }
+    return {snapshot,act,reset,undo}
+  }
+  function replay(config,keys,prices=[0,0,0]){
+    if(!Array.isArray(prices)||prices.length!==3||![0,1,2].every(i=>[0,2].includes(prices[i])))
+      throw TypeError('三轮各选 0 或 2')
+    const game=createMarket(config)
+    let i=0
+    for(const k of keys){
+      const event=game.act(k,prices[Math.min(2,Math.floor(i/3))])
+      if(!event.ok)return {rejected:event.why,at:i+1,...game.snapshot()}
+      i++
+    }
+    return game.snapshot()
+  }
+  return {marketConfig,createMarket,describe,replay}
+},
+function orchardArt(){
+  const range=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+  const group=(x,y,s,shape,angle=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${angle})">${shape}</g>`
+  const use=(id,x,y,s=1,angle=0)=>group(x,y,s,`<use href="#${id}"/>`,angle)
+  const oval=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`
+  const box=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+  const path=(d,c)=>`<path d="${d}" fill="${c}"/>`
+  const orange=oval(0,1,17,16,'url(#citrus)')+oval(-6,-5,5,3,'#ffe898')+path('M0-12Q-16-10-20-24Q-5-27 0-12M0-12Q4-26 15-22Q14-12 0-12','#468045')
+  function animal(kind){
+    const [fur,ear,shirt]=({bunny:['#fff8dc','#f3a897','#ed876b'],bear:['#b87444','#763f31','#8aa949'],
+      fox:['#ef893f','#944732','#62a89c'],duck:['#ffe078','#e79d38','#659dbb'],panda:['#fff7dc','#393f40','#ce7161'],
+      cat:['#ffc56d','#eb8971','#48a589']})[kind]
+    const triangular=kind==='cat'||kind==='fox',dark='#493326'
+    const pair=f=>[-1,1].map(n=>`<g transform="scale(${n} 1)">${f()}</g>`).join('')
+    const ears=kind==='duck'?path('M-8-25Q-16-43-4-33Q5-47 9-29Z',fur):pair(()=>triangular?
+      path('M9-24L32-40L34-10Z',fur)+path('M19-23L29-34L30-16Z',ear):
+      group(21,-25,1,oval(0,0,kind==='bunny'?10:13,kind==='bunny'?25:13,kind==='panda'?ear:fur)+
+        oval(0,-1,kind==='bunny'?5:8,kind==='bunny'?18:8,ear),15))
+    return pair(()=>oval(12,33,10,6,dark))+box(-22,3,44,31,12,shirt)+
+      box(-11,10,22,20,5,'#fff1c9')+pair(()=>oval(22,20,8,9,fur))+ears+
+      box(-35,-29,70,49,23,fur)+
+      (triangular?pair(()=>path('M0 13Q5-2 34-5Q35 22 0 20Z','#fff2ce')):oval(0,7,12,9,'#fff2ce'))+
+      (kind==='cat'?range(3,i=>box(-11+i*9,-28,5,i===1?12:9,3,'#da7733')):'')+
+      pair(()=>(kind==='panda'?oval(15,-5,10,11,ear):'')+oval(15,-5,3.4,4.8,dark)+oval(14,-7,1.35,1.35,'#fff8eb')+
+        oval(24,4,5.5,3,'#f49774'))+
+      (kind==='duck'?oval(0,4,10,5,'#f48328'):oval(0,0,4,2.8,dark)+'<path d="M-6 5Q-4 10 0 5Q4 10 6 5" fill="none" stroke="#523427" stroke-width="2" stroke-linecap="round"/>')
+  }
+  const defs=`<defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#78cdd6"/><stop offset="1" stop-color="#fff4b9"/></linearGradient>
+    <linearGradient id="citrus" x2=".3" y2="1"><stop stop-color="#ffdf60"/><stop offset=".65" stop-color="#ff9827"/><stop offset="1" stop-color="#e26c1c"/></linearGradient>
+    <linearGradient id="road" x2="0" y2="1"><stop stop-color="#f9d784"/><stop offset="1" stop-color="#e8ab56"/></linearGradient>
+    <g id="orange">${orange}</g>
+    <g id="bloom">${range(5,i=>group(0,0,1,oval(0,4,3,4,'#fffbe1'),i*72))}${oval(0,0,2.8,2.8,'#ffaa26')}</g>
+    <g id="puff">${oval(0,0,48,13,'#fff9df')+oval(-14,-8,20,18,'#fff9df')+oval(12,-13,16,16,'#fff9df')}</g>
+    <g id="bush">${oval(0,0,41,29,'#377952')+oval(-22,-11,23,20,'#529448')+oval(9,-18,30,23,'#78ad48')+oval(-3,-32,19,10,'#a7c64b')}
+      ${range(8,i=>group(Math.sin(i*2)*28,Math.cos(i*2)*16-9,1,oval(0,0,6,2.7,i%3?'#bbd557':'#5b923d'),i*53))}</g>
+    <g id="tray">${box(-59,-16,118,34,4,'#ac5733')+box(-62,-18,124,9,3,'#f4b65f')+box(-58,-6,116,8,2,'#dc8340')+box(-58,5,116,10,2,'#df8741')}
+      ${[-51,51].map(x=>box(x-5,-18,10,36,2,'#f5ad58')+oval(x,-12,2,2,'#8b4d30')+oval(x,11,2,2,'#8b4d30')).join('')}</g>
+    <g id="glass">${box(-12,-32,24,35,5,'#ffefd1')+box(-10,-26,20,26,3,'#ffa629')+box(-7,-24,4,21,2,'#ffe482')+box(-14,-35,28,6,3,'#fff9e8')+box(3,-47,4,13,1,'#ec6644')}${use('orange',-6,-35,.46)}</g>
+    ${['cat','bunny','bear','duck','fox','panda'].map(k=>`<g id="guest-${k}">${animal(k)}</g>`).join('')}
+  </defs>`
+  const blade=path('M-4 0L-10-59L9-65L4-20L0-14L0 0Z','#fffae4')+box(-2,-68,4,68,1,'#a65c36')+
+    range(4,i=>box(-8,-58+i*10,16,1.4,0,'#d6a964'))
+  const scenery=box(0,0,840,412,0,'url(#sky)')+oval(390,57,34,34,'#fffac6')+
+    use('puff',190,62,1.3)+use('puff',324,88,.7)+use('puff',40,130,1.45)+
+    path('M0 142Q73 95 163 145T375 115Q454 87 520 169V315H0Z','#8cbba0')+
+    path('M0 168Q92 90 212 179Q355 114 502 174L530 295H0Z','#94bc55')+
+    path('M0 213Q173 152 314 182T510 200V312H0Z','#c1d862')+
+    range(6,i=>path(`M${260+i*15} 175Q${180+i*21} 198 ${70+i*45} 240l10 3Q${202+i*20} 198 ${264+i*15} 175`,'#f0dc75'))+
+    group(282,120,1,path('M-27 73L-15 2H14L27 74Z','#fbf3d5')+path('M5 74L4 4H14L27 74Z','#ecd4a4')+
+      path('M-23 5L0-22L23 5Z','#cd4d39')+box(-7,49,13,24,6,'#865032')+box(-6,19,12,15,4,'#638a83')+
+      '<g class="mill">'+range(4,i=>group(0,0,1,blade,22+i*90))+'</g>'+oval(0,0,6,6,'#99522e'))+
+    range(10,i=>use('bush',i*54,224+Math.sin(i)*10,.9+.17*Math.sin(7*i)))+
+    path('M0 239Q281 197 600 249V412H0Z','#a5bc4f')+
+    path('M0 248Q235 232 600 263V412H0Z','url(#road)')+
+    range(36,i=>oval(32+(i*197)%422,265+(i*63)%147,3+i%7,1.5,i%3?'#d89d52':'#ffe6a3'))+
+    range(9,i=>box(i*49,202,10,42,5,'#ffebb4'))+box(0,218,430,6,2,'#fbda9c')+
+    path('M17 250Q57 160 0 84L0 40Q55 72 55 137L113 90Q114 136 68 171L77 248Z','#91522f')+
+    range(11,i=>use('bush',5+(i*67)%150,10+(i*77)%144,1.6-i%3*.17))+
+    [[93,33],[39,83],[136,95],[98,141],[32,156],[180,30]].map(([x,y])=>use('orange',x,y,.83)).join('')+
+    [[69,49],[120,70],[14,120],[156,22],[90,107]].map(([x,y])=>use('bloom',x,y,.8)).join('')+
+    range(4,i=>use('bush',i*29,241,1-i*.1))+
+    range(4,i=>use('bush',i*41-15,430,1.2))+
+    range(5,i=>use('bloom',i*30,387+Math.sin(i)*14,.92))
+  const shop=box(478,54,362,345,0,'#99522c')+box(494,96,330,174,0,'#653e31')+
+    range(10,i=>box(494+33*i,118,30,139,0,'#784831'))+box(492,177,330,9,2,'#ad6536')+
+    range(3,i=>use('glass',528+i*31,174,.78))+box(742,137,65,90,3,'#244f44')+
+    use('orange',768,165,.71)+use('glass',784,198,.7)+
+    range(2,i=>group(532+183*i,94,1,box(-2,0,4,34,1,'#573522')+oval(0,34,13,13,'#ffe47e')+box(-7,17,14,9,2,'#995124')))+
+    box(468,39,376,18,5,'#8d4c2d')+box(479,19,370,24,6,'#c77834')+
+    range(10,i=>group(439+i*43,36,1,path('M0 58L35 0H78L43 58Z',i%2?'#ffeac4':'#e7653d')+
+      path('M0 58H43V67Q21 100 0 67Z',i%2?'#f5d195':'#c84c33')))+
+    box(439,90,420,4,0,'#ffffff44')+box(477,120,16,129,2,'#c27a43')+
+    group(660,211,1.48,use('guest-cat',0,0)+path('M-32-24Q-21-46 5-39Q26-35 28-25Z','#fcfaf0')+
+      box(-34,-28,67,7,3,'#3e9a72')+use('orange',0,-33,.32))+
+    box(434,252,411,157,6,'#804424')+
+    range(10,i=>box(439+41*i,274,39,110,3,i%2?'#ce773d':'#da8641'))+
+    box(416,245,430,27,7,'#8e482c')+box(413,237,438,21,6,'#f5b664')+
+    box(417,238,427,5,2,'#ffe297')+use('glass',517,236,1)+use('glass',554,236,.9)+
+    box(439,372,414,17,2,'#a05830')+box(440,376,413,7,2,'#f4b35f')
+  function van(load){
+    return group(161,272,1,oval(0,15,83,9,'#82603566')+box(-67,-27,140,31,6,'#196b62')+
+      path('M14-48Q14-56 23-56H49Q57-56 69-26V-1H14Z','#368e73')+
+      path('M24-49H46Q51-49 59-29H24Z','#d6f3dc')+box(66,-22,7,12,2,'#ffe7a0')+
+      range(load,i=>use('orange',-52+(i%4)*17,-44-Math.floor(i/4)*12,.61))+
+      use('tray',-23,-28,.65)+[-42,42].map(x=>oval(x,4,13,13,'#503a2e')+oval(x,4,6,6,'#f7c89b')).join(''))
+  }
+  const portrait=face=>`<svg viewBox="-40 -53 80 92" aria-hidden="true">${use('guest-'+face,0,0)}</svg>`
+  const base=`<svg class="land" viewBox="0 0 840 412" aria-hidden="true">${defs+scenery+shop}<g id="actors"></g></svg>`
+  function actors(s){
+    const entry=s.history.at(-1)
+    return (s.van?`<g class="truck">${van(s.van.amount)}</g>`:entry?.arrival?van(0):'')+
+      s.counters.map((g,i)=>g?.ready?group(200+136*i,339-i*8,1.32,oval(0,36,40,8,'#90512755')+
+        '<g class="hop">'+use('guest-'+g.face,0,0)+'</g>'):'').join('')+
+      range(2,i=>group(533+i*198,348,1.48,range(Math.min(3,Math.max(0,s.fruit-i*3)),k=>use('orange',-35+35*k,-19,1.09,k*14-14))+use('tray',0,0)))+
+      (entry?.arrival?`<g class="fresh">${use('orange',395,265,.87)}</g>`:'')
+  }
+  return {base,actors,portrait}
+},
+function packageMarket(config,modules,css){
+  const rules=modules[1]().marketConfig(config)
+  const code=modules.map(fn=>Function.prototype.toString.call(fn)).join(',\n').replace(/\r\n?/g,'\n')
+  if(/<\/script/i.test(code))throw Error('不可内联的源码')
+  return `<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>橘子山果铺 · 九步定价</title></head><body>
+<div id="launch" style="max-width:26rem;margin:12vh auto;padding:24px;color:#173d34;background:#fff6dd;border-radius:24px;font:16px/1.65 system-ui">
+<h1 style="font-size:24px">橘子山果铺</h1><p>站内预览请走下方入口。下载后的单文件可以直接双击，需启用 JavaScript。</p>
+<a href="./play.html?crowd=${rules.crowd}&amp;delay=${rules.delay}&amp;goal=${rules.goal}" style="display:inline-block;background:#136448;color:white;border-radius:12px;padding:10px 20px;text-decoration:none">站内开店 →</a></div>
+\x3cscript type="module">
+const modules=[${code}]
+modules[0](${JSON.stringify(rules)},modules,${JSON.stringify(css.replace(/\r\n?/g,'\n')).replaceAll('<','\\u003c')})
+<\/script>
+</body></html>
+`
+}]
+modules[0]({"crowd":"fair","delay":2,"goal":"lunch"},modules,"*{box-sizing:border-box}\n:root{color-scheme:light;--pine:#173d34;--green:#136448;--mint:#dfefce;--line:#dddbbb;--paper:#fffdf3;--rust:#a8401c;--moss:#526554;color:var(--pine);background:#faf4de;font:16px/1.5 \"Microsoft YaHei UI\",\"PingFang SC\",system-ui,sans-serif;font-variant-numeric:tabular-nums}\nbody{margin:0;min-height:100vh;background:radial-gradient(#b69c561a .85px,transparent 1px) 0 0/14px 14px,linear-gradient(#fffae9,#f5edcf)}\nmain{width:min(1180px,94%);margin:auto;padding:clamp(16px,3.3vh,42px) 0 max(20px,env(safe-area-inset-bottom))}\nh1,h2,p,fieldset{margin:0}\nh1,h2,.toolbar,header,.goals,.head,.foot,#metrics,#actions,#pickup,#timing,#steps,button,#stage,footer,.compare div{display:flex;align-items:center;gap:9px}\nheader,.head,.foot,#steps{justify-content:space-between}\nh1{font-size:clamp(25px,2.35vw,36px);letter-spacing:-.05em}\nh1 svg{width:1.5em;height:1.5em;transform:rotate(-15deg)}\nh2{font-size:20px}\nbutton,select{cursor:pointer;font:inherit;font-weight:700;color:inherit;border:1px solid transparent;border-radius:13px;background:none;min-height:43px;justify-content:center;padding:7px 13px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}\nbutton:focus-visible,select:focus-visible,input:focus-visible+span{outline:3px solid #e17a25;outline-offset:2px}\nbutton:disabled{opacity:.5;cursor:default}\nbutton:active:not(:disabled){transform:translateY(2px)}\n.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}\n.toolbar,.foot{font-size:14px;gap:2px}\n#edit,#save,footer button{background:var(--paper);border-color:var(--line);margin-left:6px}\n#save,.primary,#counters .tag:not(.low):not(.urgent):not(.no){background:var(--green);color:white}\n.goals{margin:15px 0 21px;gap:14px;font-size:17px}\n.goals strong{font-size:14px;color:#874518;background:#ffdf91;padding:4px 12px;border-radius:50px}\n.goals b{color:var(--rust)}\n.shop{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(375px,1fr);gap:21px;align-items:start}\n.visual,.till{background:var(--paper);border-radius:26px;border:1px solid #d9d5b3;box-shadow:0 4px #e7deba,0 16px 50px #6548130b;min-width:0}\n.visual{overflow:hidden}\n.scene{position:relative}\n.land{display:block;width:100%;height:auto}\n#stage{position:absolute;left:14px;top:14px;border-radius:30px;background:#fffef0fa;box-shadow:0 2px 8px #14211725;padding:7px 14px;font-size:16px;font-weight:800}\n#metrics{gap:0;padding:24px 0}\n#metrics>div{flex:1;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:10px}\n#metrics>div+div{border-left:1px solid var(--line)}\n#metrics>div>svg{grid-row:1/3;width:41px;height:45px;color:#d68f24;fill:#ffdb6b}\n#metrics span{font-size:14px;color:var(--moss)}\n#metrics strong{font-size:16px;line-height:1.25}\n#metrics b{font-size:30px}\n#metrics strong .icon{color:var(--green);vertical-align:middle;margin-left:4px}\n.route{border-top:1px dashed var(--line);padding:18px 25px 26px}\n#timing{font-weight:650;color:var(--green);font-size:15px}\n#timing small{margin-left:auto;color:var(--moss);font-size:13px;font-weight:500}\n#steps{margin-top:13px;position:relative;isolation:isolate}\n#steps:before{content:\"\";position:absolute;left:10px;right:10px;height:3px;background:#e7e2c9;z-index:-1}\n#steps span{width:34px;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#f2eedb;color:#6a705c;font-weight:700;position:relative}\n#steps .past{background:#dce8d1;color:#527056}\n#steps .current{background:var(--green);color:white;box-shadow:0 0 0 3px #b6d2b2}\n#steps .pick:after{content:\"\";position:absolute;bottom:-6px;width:9px;height:9px;background:#ef832e;border:2px solid var(--paper);border-radius:50%}\n#steps .missed:after{background:#ae4838}\n#steps .due{box-shadow:inset 0 0 0 2px var(--green)}\n.till{padding:20px 21px 10px}\n.head span,.dish small,#actions small,.empty{font-size:13px;font-weight:500;color:var(--moss)}\n#counters{display:grid;gap:10px;margin-top:13px}\n#counters button{width:100%;padding:9px 10px;min-height:82px;position:relative;background:#f5f9e9;border-color:#cdddbd;text-align:left;gap:9px;border-radius:16px}\n#counters button.urgent{background:#fff1df;border-color:#e6ad70}\n#counters button.empty{background:transparent;border:1.5px dashed var(--line)}\n#counters button.short{background:#f4f1e4;border-color:#dfd9c3}\nkbd{font:600 13px/1.5 system-ui;display:inline-grid;place-items:center;color:var(--moss);background:#fffef4cc;border:1px solid #d7d7c4;border-bottom-width:2px;min-width:22px;border-radius:6px}\n#counters button>svg{height:53px;width:48px;flex:none}\n.dish{display:flex;flex-direction:column;flex:1;min-width:95px}\n.dish b{font-size:17px}\n.urgent .dish small{color:var(--rust);font-weight:700}\n.cost{font-size:14px;line-height:1.5;white-space:nowrap;margin-right:4px;text-align:center}\n.cost b{display:block}\n.cost svg{width:19px;height:21px;vertical-align:bottom}\n.tag{background:#e0edcf;color:#245c42;border-radius:10px;padding:7px 11px;font-size:14px;font-weight:700;white-space:nowrap}\n.tag.urgent{color:white;background:#b84a1e}\n.tag.low{background:#e6e0cd;color:#635a41}\n#pickup{margin-top:10px;gap:11px;padding:10px 12px;background:#f4f0dc;border-radius:14px;font-size:13px;line-height:1.5}\n#pickup.now{background:#ffedc0}\n#pickup .icon{font-size:21px;color:#985719}\n#pickup .tag{margin-left:auto}\n.supplies{margin:16px 0 10px;border-top:1px dashed var(--line);padding-top:14px}\n#actions{gap:8px}\n#actions button{background:#ffedbc;flex:1;padding:11px 3px;font-size:15px;white-space:nowrap;border:1px solid #e5c987;gap:6px;box-shadow:0 2px #e2bf7d}\n#actions button:last-child{flex:.85;background:#eef4e7;border-color:#c4d8ba;box-shadow:0 2px #c9d8bd}\n#actions button.blocked{background:#f4f1e5;color:#776f57;border-color:#e3ddc6;box-shadow:0 2px #e1d9bb}\n#actions small{display:block}\n#notice{font-size:14px;font-weight:600;min-height:3em;margin:14px 0 4px;color:var(--green);display:flex;align-items:center}\n#notice.warn,.warn{color:var(--rust)}\n.foot{border-top:1px solid var(--line);padding-top:5px}\n.foot button{padding-inline:2px}\ndialog{width:min(94vw,520px);border:none;background:var(--paper);border-radius:23px;color:inherit;padding:22px;max-height:92dvh;box-shadow:0 12px 70px #153e3355}\ndialog::backdrop{background:#18332dad;backdrop-filter:blur(4px)}\ndialog p,li{margin-top:10px;font-size:15px}\nol{padding-left:24px}\nfooter{justify-content:flex-end;flex-wrap:wrap;margin-top:18px;gap:8px}\nfooter button{margin:0}\nfieldset{border:0;padding:12px 0 4px;display:flex;gap:8px;margin-top:16px}\nfieldset label{flex:1;position:relative}\nfieldset input{opacity:0;position:absolute}\nfieldset label span{display:block;border:1px solid var(--line);border-radius:13px;text-align:center;cursor:pointer;padding:10px 0}\nfieldset input:checked+span{background:var(--mint);font-weight:700;border-color:var(--green)}\n.total{font-size:18px;font-weight:700;color:var(--green)}\n.compare{padding:13px;background:#edf4db;border-radius:14px;margin-top:14px;font-size:14px}\n.compare small{margin-left:8px;color:var(--moss)}\n.compare div{margin-top:9px}\nselect{flex:1;min-width:0;padding:4px;font-size:14px;border-color:#c6d4ad;background:#fffef6;border-radius:8px}\ntable{font-size:14px;width:100%;border-collapse:collapse;margin-top:14px;text-align:center}\ntd,th{padding:5px 2px;border-bottom:1px solid var(--line)}\ntd small{font-size:11px;display:block;color:var(--rust)}\n@media(hover:hover){button:hover:not(:disabled){filter:brightness(.96)}.toolbar button:hover,.foot button:hover{background-color:#e8e7c9}}\n.mill{animation:wind 19s linear infinite}\n.truck{animation:roll .62s ease-out both}\n.hop{animation:hop .34s ease-out}\n.fresh{animation:fresh .58s ease-in both}\n@keyframes wind{to{transform:rotate(360deg)}}\n@keyframes roll{from{transform:translateX(-250px)}}\n@keyframes hop{45%{transform:translateY(-6px)}}\n@keyframes fresh{to{transform:translate(195px,-80px);opacity:0}}\n@media(prefers-reduced-motion:reduce){.mill,.truck,.hop{animation:none}.fresh{display:none}}\n@media(max-width:1010px){main{width:96%}.shop{grid-template-columns:minmax(0,1.25fr) minmax(355px,1fr);gap:13px}.till{padding:15px 12px 6px}.head span{font-size:12px}#actions button{font-size:14px}#metrics>div>svg{width:33px}#metrics>div{column-gap:6px}#counters button{gap:6px;padding-inline:7px}#counters button>svg{height:44px;width:38px}.tag{font-size:13px;padding:6px 9px}.route{padding:13px 13px 22px}#steps span{width:27px}.toolbar button{padding:7px 9px}}\n@media(max-width:790px){\n main{width:min(96%,560px);padding-top:8px}\n .shop{display:flex;flex-direction:column;gap:10px}\n .visual,.till{width:100%;border-radius:18px}\n header{flex-wrap:wrap;gap:4px}\n h1{font-size:20px;gap:5px}h2{font-size:17px}\n .toolbar{margin-left:auto}\n .toolbar button{padding:1px 7px;min-height:38px;font-size:13px;gap:4px;border-radius:10px}\n #edit,#save{margin-left:2px}\n .toolbar .icon{display:none}\n .goals{gap:7px;font-size:14px;margin:5px 0 8px}.goals strong{font-size:12px;padding:3px 9px}\n #stage{top:7px;left:7px;font-size:12px;padding:4px 8px;gap:5px}\n #metrics{padding:8px 0}#metrics b{font-size:21px}#metrics strong{font-size:13px}#metrics span{font-size:12px}#metrics>div>svg{width:27px;height:32px}#metrics>div{column-gap:5px}\n .route{padding:7px 10px 10px}\n #timing{font-size:12px;gap:5px}#timing small{font-size:11px}\n #steps{margin:7px 4px 0}#steps span{width:22px;font-size:12px}\n #steps .pick:after{width:6px;height:6px;bottom:-4px;border-width:1px}\n .till{padding:10px 12px 5px}\n #counters{gap:6px;margin-top:6px}\n #counters button{min-height:57px;padding-block:3px;border-radius:12px}\n #counters button>svg{width:35px;height:43px}\n .dish b{font-size:15px}.dish small,.head span,#actions small{font-size:12px}\n #pickup{padding:6px 9px;font-size:12px;gap:6px;margin-top:6px}\n .supplies{padding-top:7px;margin:8px 0 5px}\n #actions button{padding:7px 3px;font-size:14px}\n #notice{font-size:13px;margin:8px 0 3px}\n .foot{padding-top:0}.foot button{min-height:38px}\n dialog{padding:16px}dialog p{font-size:14px}td,th{padding:4px 1px}table{font-size:13px}\n}\n@media(max-width:420px){.toolbar button{padding-inline:5px}#actions{gap:6px}#actions kbd{display:none}#timing small{display:none}.tag{padding:7px 9px}.cost{margin:0}}\n@media(max-width:420px){\n dialog{padding:13px;max-height:96dvh}\n dialog footer{margin-top:10px;gap:6px}\n dialog p{margin-top:6px}\n dialog h2{font-size:18px}\n .compare{margin-top:8px;padding:9px}\n .compare div{margin-top:6px}\n .compare select{min-height:40px}\n table{margin-top:7px;line-height:1.35}\n td,th{padding:3px 1px}\n}\n@media(max-width:360px){.toolbar button{font-size:12px;padding-inline:3px}.toolbar{gap:0}h1{font-size:17px}.goals{font-size:13px}.goals strong{padding-inline:6px}.till{padding-inline:8px}.head span{font-size:11px}#counters button{padding-inline:5px;gap:4px}#pickup{padding-inline:6px}#pickup .icon{display:none}.tag{padding-inline:7px}.dish{min-width:82px}.cost{font-size:13px}#metrics>div>svg{width:22px}.total{font-size:15px}.compare{padding:9px}.compare small{display:block;margin:0}footer button{font-size:14px;padding-inline:9px}#steps{display:none}#stage{font-size:11px}}\n\n#list{min-height:37px;color:var(--green);padding:1px 8px;font-size:14px}\n#list span{font-size:20px}\n#price{display:grid;grid-template-columns:1fr 1fr .93fr;gap:6px;align-items:center;padding:5px 7px;background:#f1efde;border-radius:15px;margin:6px 0 11px}\n#price button{font-size:15px;white-space:nowrap;padding:7px 4px;color:#536451}\n#price button[aria-pressed=true]{background:var(--green);color:white;box-shadow:0 2px 4px #19413530}\n#price button:disabled{opacity:1}\n#price button:disabled:not([aria-pressed=true]){opacity:.55}\n#price kbd{background:#fffef2}\n#period{text-align:center;font-size:14px;line-height:1.4}\n#period small{display:block;color:var(--moss);font-size:12px}\n.head .warn,.refused .cost{color:var(--rust)}\n#counters button.refused{background:#f7ebdf;border-color:#d6b6a1}\n#counters .tag.no{background:#f7d6c8;color:#912612}\n.cost b{display:inline}\n.cost small{font-size:13px;font-weight:500;display:block}\n#pickup{padding-block:6px}\n#counters button{min-height:73px}\n.till{padding-top:14px}\n.supplies{padding-top:11px;margin:11px 0 9px}\n#notice{margin-top:9px}\n.compare select{display:block;width:100%;margin-top:5px}\ndialog #start{font-size:14px}\nfieldset{min-width:0}\nfieldset label span{font-weight:700}\nfieldset label span small{display:block;font-size:13px;color:var(--moss);font-weight:500}\n#downloaded:empty{display:none}\n#downloaded{font-size:13px;color:var(--green)}\n@media(min-width:1011px){\n  #metrics{padding:28px 0}\n  .route{padding-top:24px;padding-bottom:30px}\n  .shop{grid-template-columns:minmax(0,1.35fr) minmax(415px,1fr)}\n}\n@media(max-width:1010px){\n #price button{font-size:14px}\n #price button,#counters button{gap:5px}\n #counters button .cost{margin:0}\n}\n@media(max-width:790px){\n #price{padding:4px;margin:3px 0 6px}\n #price button{min-height:40px;font-size:14px}\n #list{font-size:13px;min-height:32px}\n #period{font-size:12px}\n #period small{font-size:11px}\n #counters button{min-height:56px}\n .cost small{font-size:12px}\n .supplies{padding-top:6px;margin:7px 0 4px}\n .till{padding:4px 10px}\n #pickup{padding-block:4px}\n #pickup .tag{padding-block:4px}\n #notice{margin-top:6px}\n .scene{overflow:hidden}\n .land{margin-top:-7%}\n .goals{font-size:13px}\n fieldset{margin-top:9px;padding-top:6px}\n fieldset label span{padding:8px 1px;font-size:14px}\n fieldset label span small{font-size:12px}\n footer{margin-top:10px}\n dialog{max-height:96dvh}\n .compare{padding:8px;margin-top:6px}\n .compare select{min-height:38px}\n}\n@media(max-width:420px){\n #price kbd{display:none}\n #counters button{gap:4px;padding-inline:6px}\n .dish small{white-space:nowrap}\n .tag{padding-inline:7px}\n #metrics{padding-block:6px}\n #counters button>svg{width:32px}\n table{font-size:12px}\n dialog{padding:12px}\n fieldset{gap:5px}\n}\n@media(max-width:360px){\n #counters button>svg{width:27px}\n #counters button{padding-inline:4px;gap:3px}\n #counters kbd{min-width:16px;font-size:12px}\n .head span{font-size:11px}\n .dish small{font-size:11px}\n .dish{min-width:82px}\n .cost svg{width:14px;height:18px}\n .cost small,.tag{font-size:12px}\n .tag{padding:6px}\n .till{padding-inline:7px}\n .goals{font-size:12px;gap:6px}\n .goals strong{font-size:11px}\n .land{margin-top:-10%}\n #period small,fieldset label span small{font-size:11px}\n #price{gap:3px}\n #price button{font-size:13px}\n #notice{font-size:12px}\n dialog h2{font-size:16px}\n .compare select,.compare p{font-size:13px}\n #pickup{gap:4px}\n}\n")
+</script>
+</body></html>

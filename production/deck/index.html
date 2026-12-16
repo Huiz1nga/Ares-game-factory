@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>云港邮路 · 造场</title>
+  <link rel="stylesheet" href="./page.css">
+  <link rel="stylesheet" href="./delivery.css">
+  <link rel="stylesheet" href="./deck.css">
+  <script type="module" src="./page.mjs"></script>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="#8aefd5"/>
+      <g transform="rotate(-14 24 24)" stroke="#132b34" stroke-width="2.2" fill="none" stroke-linecap="round">
+        <rect x="14" y="15" width="24" height="18" rx="3"/><path d="m15 17 11 9 11-9M6 19h5m-4 5h4m-2 5h2"/>
+      </g>
+    </svg>
+    <h1>云港邮路</h1><span>造场 · 回合组牌</span>
+    <a id="studio" href="/studio/"><span aria-hidden="true">←</span>返回工作台</a>
+    <button id="help" type="button">玩法说明</button>
+  </header>
+  <main hidden>
+    <section id="handoff" hidden aria-labelledby="handoff-title">
+      <div class="headline">
+        <h2 id="handoff-title">创作室原稿</h2>
+        <strong id="decision" role="status"></strong>
+      </div>
+      <p id="original"></p>
+      <p id="selection" hidden></p>
+      <ul id="references" aria-label="原稿参考"></ul>
+      <p id="reason" role="alert"></p>
+      <a href="/studio/" id="return-draft">返回创作室调整原稿 →</a>
+    </section>
+    <section class="board" aria-label="邮路试玩">
+      <div class="headline"><h2 id="title">正在装载邮袋…</h2><p id="goal"></p></div>
+      <div id="player"></div>
+      <p class="tips">每站选路、出牌、送信，再从两张新牌中选一张。点「牌组」查看账本。</p>
+    </section>
+    <aside>
+      <div id="presets">
+      <h2>换个开局</h2>
+      <div id="samples"></div>
+      <details id="custom">
+        <summary>用一句话生成</summary>
+        <form id="generate">
+          <label for="brief">写下「组牌」和你想要的条件</label>
+          <textarea id="brief" rows="3" maxlength="500" required>组牌，选路线，送3单，暮色，允许重选。</textarea>
+          <button type="submit">生成并重开</button>
+          <p role="alert" id="issue"></p>
+        </form>
+      </details>
+      </div>
+      <div class="subhead"><h2>调整这一版</h2><span id="edition"></span></div>
+      <form id="editor">
+        <label>目标<select name="target"><option value="3">3 单</option><option value="5">5 单</option><option value="7">7 单</option></select></label>
+        <label>配色<select name="palette"><option value="dusk">暮色</option><option value="mint">薄荷</option><option value="ink">墨线</option><option value="neon">霓虹</option></select></label>
+        <label>风力要求<select name="pace"><option value="calm">标准</option><option value="brisk">每条 +1</option></select></label>
+        <label>失误处理<select name="forgiving"><option value="true">重选一次</option><option value="false">立即结束</option></select></label>
+        <button type="submit" id="edit">试改并重开</button><button type="button" id="restore" disabled>恢复首版</button>
+      </form>
+      <p id="note" role="status"></p>
+      <section id="delivery" hidden aria-labelledby="deliver-title">
+        <div class="subhead"><h2 id="deliver-title">带走这一版</h2><span id="save-state"></span></div>
+        <button id="save" type="button">保存作品</button>
+        <p>保存在本机，回到「我的作品」可继续编辑。</p>
+        <button id="download-html" type="button">下载本版 HTML</button>
+        <p>单文件可离线玩，关闭后不保留局中进度。</p>
+        <button id="download-json" type="button">下载版本设计单 JSON</button>
+        <p>含原话、参考和版本历史，供复核和再制作。</p>
+        <p id="feedback" role="status"></p>
+        <details id="versions">
+          <summary>版本记录 <span id="count"></span></summary>
+          <ol id="history"></ol>
+        </details>
+      </section>
+    </aside>
+  </main>
+  <dialog id="rules" aria-labelledby="instructions">
+    <h2 id="instructions">如何跑完一趟邮路</h2>
+    <ol>
+      <li>每站送一单。近岸赚 2 金币，跨岭赚 5 金币。跑完时平均每单要赚到 4 金币。</li>
+      <li>一回合只能出一张牌。先加牌上的燃料与金币，风力差多少就扣多少燃料，剩余风力不结转。</li>
+      <li>上站打出帆牌，这一站的信封图案牌可借余风多赚 1 金币。加成会直接显示在牌面上。</li>
+      <li>送达后，三张手牌都进弃牌堆，先放已用的牌。挑一张新牌入组，下站先抽它，再补两张。牌堆抽空就依序循环弃牌。</li>
+      <li>燃料不够，或最后一单收入未达标，就算失误。有重选机会时可以保留资源重选本回合。</li>
+    </ol>
+    <p>键盘聚焦牌桌后，按 A / D 选路，数字 1 至 3 选牌，回车出发，R 重开。</p>
+    <form method="dialog"><button>明白了</button></form>
+  </dialog>
+</body>
+</html>

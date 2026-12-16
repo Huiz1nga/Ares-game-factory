@@ -1,0 +1,174 @@
+{
+  "synthetic": true,
+  "humanEvidence": false,
+  "worlds": [
+    "ink",
+    "alpine",
+    "neon",
+    "dusk"
+  ],
+  "seeds": [
+    1,
+    4967,
+    9999
+  ],
+  "source": {
+    "../index.mjs": "1d4c37a848119ea7549c430ae449afb4329a4bc84d30c8d17248e01480f5f816",
+    "./replay.mjs": "983d66489b8928bf8cfc8833e3a4c61022848b8fb01d05480e2d323ca73ab441",
+    "./run.mjs": "706966f01dc5470a91d802d4adbd8af575472d2689151a6d5608653c0ff5fcce",
+    "./matrix.mjs": "d5ce6e82ee0981a2c7810dcac4fc22fe595469edcde1b669e1838b48d9da1895",
+    "../../../forge/workshop/index.mjs": "4ffee72011ba4eecbdd131546436fc904fae47862c1bf9ed3435772f2e6fd807",
+    "../../../forge/workshop/tests/replay.mjs": "b141721d34d7c35d62597cba92e250e1e3cd4d4d16d530cf5d66cce171baec72",
+    "../../../forge/settle/index.mjs": "5c523c0c85706aacccd11e760517303de32b556fe0ac21b3db12454be5f37b6f",
+    "../../../forge/settle/tests/replay.mjs": "16ce912e2cd44dcbca56d95e5bbb22aebe6afa67a3327c4ad0bf3166f07ea3f3",
+    "../../../forge/dispatch/index.mjs": "5848718919bc407166791e3173acfa7841d5b10267d89e36eaea7e1527c2ef45",
+    "../../../forge/dispatch/tests/replay.mjs": "a80e404d80f919c51884d1628d1c10eea06eaa849195de1a50165ce30e1110db"
+  },
+  "rows": {
+    "workshop": {
+      "save": {
+        "n": 324,
+        "baseWins": 324,
+        "won": 324,
+        "lost": 0,
+        "playing": 0,
+        "over": 0,
+        "maxSpent": 16,
+        "maxTicks": 1229
+      },
+      "original": {
+        "n": 324,
+        "baseWins": 324,
+        "won": 36,
+        "lost": 288,
+        "playing": 0,
+        "over": 288,
+        "maxSpent": 22,
+        "maxTicks": 1276
+      },
+      "loose": {
+        "n": 324,
+        "baseWins": 324,
+        "won": 0,
+        "lost": 324,
+        "playing": 0,
+        "over": 324,
+        "maxSpent": 21,
+        "maxTicks": 1345
+      }
+    },
+    "settle": {
+      "save": {
+        "n": 324,
+        "baseWins": 324,
+        "won": 324,
+        "lost": 0,
+        "playing": 0,
+        "over": 0,
+        "maxSpent": 9,
+        "maxTicks": 401
+      },
+      "original": {
+        "n": 324,
+        "baseWins": 324,
+        "won": 0,
+        "lost": 324,
+        "playing": 0,
+        "over": 324,
+        "maxSpent": 15,
+        "maxTicks": 449
+      },
+      "loose": {
+        "n": 324,
+        "baseWins": 324,
+        "won": 0,
+        "lost": 324,
+        "playing": 0,
+        "over": 324,
+        "maxSpent": 15,
+        "maxTicks": 386
+      }
+    },
+    "dispatch": {
+      "save": {
+        "n": 324,
+        "baseWins": 324,
+        "won": 324,
+        "lost": 0,
+        "playing": 0,
+        "over": 0,
+        "maxSpent": 7,
+        "maxTicks": 3031
+      },
+      "original": {
+        "n": 324,
+        "baseWins": 324,
+        "won": 0,
+        "lost": 324,
+        "playing": 0,
+        "over": 324,
+        "maxSpent": 12,
+        "maxTicks": 3150
+      },
+      "loose": {
+        "n": 324,
+        "baseWins": 324,
+        "won": 216,
+        "lost": 108,
+        "playing": 0,
+        "over": 108,
+        "maxSpent": 9,
+        "maxTicks": 3094
+      }
+    }
+  },
+  "exceptions": [],
+  "counterexamples": {
+    "workshop.original": {
+      "c": {
+        "engine": "workshop",
+        "pattern": "pulse",
+        "target": 5,
+        "world": "ink",
+        "difficulty": "easy",
+        "feel": "flow",
+        "seed": 4967
+      },
+      "tick": 462,
+      "base": "won",
+      "status": "won",
+      "score": 5,
+      "limit": 14,
+      "spent": 14,
+      "counts": {
+        "press": 4,
+        "upgrade": 1,
+        "deliver": 5
+      },
+      "firstOver": null
+    },
+    "dispatch.loose": {
+      "c": {
+        "engine": "dispatch",
+        "pattern": "switch",
+        "target": 3,
+        "world": "ink",
+        "difficulty": "easy",
+        "feel": "flow",
+        "seed": 1
+      },
+      "tick": 1136,
+      "base": "won",
+      "status": "won",
+      "score": 3,
+      "limit": 4,
+      "spent": 4,
+      "counts": {
+        "send": 2,
+        "recall": 0,
+        "transfer": 2
+      },
+      "firstOver": null
+    }
+  }
+}

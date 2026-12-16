@@ -1,0 +1,179 @@
+{
+  "idle.sweep": [
+    {
+      "reason": "立即升级 / 暂存币",
+      "a": {
+        "coins": 2,
+        "quarry": 1,
+        "mineRate": 1.5912
+      },
+      "b": {
+        "coins": 5,
+        "quarry": 0,
+        "mineRate": 1.02
+      }
+    }
+  ],
+  "idle.switch": [
+    {
+      "reason": "立即升级 / 暂存币",
+      "a": {
+        "coins": 2,
+        "quarry": 1,
+        "mineRate": 1.5912
+      },
+      "b": {
+        "coins": 5,
+        "quarry": 0,
+        "mineRate": 1.02
+      }
+    },
+    {
+      "reason": "矿井优先 / 熔炼优先",
+      "a": {
+        "power": 1,
+        "mineRate": 1.683,
+        "forgeRate": 0.408
+      },
+      "b": {
+        "power": -1,
+        "mineRate": 0.612,
+        "forgeRate": 1.122
+      }
+    },
+    {
+      "reason": "出售一晶再建楼 / 留下晶石建楼",
+      "a": {
+        "event": "blocked",
+        "sold": 1,
+        "crystals": 1,
+        "coins": 12,
+        "score": 0
+      },
+      "b": {
+        "event": "build",
+        "sold": 0,
+        "crystals": 0,
+        "coins": 4,
+        "score": 1
+      }
+    }
+  ],
+  "workshop.switch": [
+    {
+      "reason": "同一预算，高价 / 低价",
+      "a": {
+        "rejected": 1,
+        "goods": 1,
+        "revenue": 0,
+        "coins": 1,
+        "shipped": 0
+      },
+      "b": {
+        "rejected": 0,
+        "goods": 0,
+        "revenue": 4,
+        "coins": 5,
+        "shipped": 1
+      }
+    },
+    {
+      "reason": "售后添炉 / 留钱，随后都尝试两次进货",
+      "a": {
+        "coins": 0,
+        "level": 1,
+        "batch": 2,
+        "event": "blocked",
+        "raw": 2
+      },
+      "b": {
+        "coins": 1,
+        "level": 0,
+        "batch": 1,
+        "event": "bought",
+        "raw": 4
+      }
+    }
+  ],
+  "story.pulse": [
+    {
+      "reason": "花油换绳 / 花绳换油，进入下一站",
+      "a": {
+        "oil": 1,
+        "rope": 4
+      },
+      "b": {
+        "oil": 4,
+        "rope": 1
+      }
+    }
+  ],
+  "expedition.sweep": [
+    {
+      "reason": "采后返船 / 水下停到缺氧",
+      "a": {
+        "returns": 1,
+        "score": 1,
+        "rescues": 0,
+        "dropped": 0,
+        "penalty": 0
+      },
+      "b": {
+        "returns": 0,
+        "score": 0,
+        "rescues": 1,
+        "dropped": 1,
+        "penalty": 4
+      }
+    }
+  ],
+  "deck.pulse": [
+    {
+      "reason": "相同三牌，按槽 1→2→3 / 2→1→3",
+      "a": {
+        "plays": 3,
+        "chains": 1,
+        "bonus": 4,
+        "score": 1,
+        "light": 2,
+        "energy": 1
+      },
+      "b": {
+        "plays": 3,
+        "chains": 0,
+        "bonus": 0,
+        "score": 0,
+        "light": 5,
+        "energy": 1
+      }
+    }
+  ],
+  "deck.sweep": [
+    {
+      "reason": "同一手牌，回收 / 立即打出",
+      "a": {
+        "event": "recycle",
+        "energy": 5,
+        "light": 0
+      },
+      "b": {
+        "event": "play",
+        "energy": 3,
+        "light": 2
+      }
+    }
+  ],
+  "traverse.pulse": [
+    {
+      "reason": "合成机制检查，经过补给泉 / 走捷径",
+      "a": {
+        "visited": 1,
+        "fuel": 63.3125
+      },
+      "b": {
+        "visited": 0,
+        "fuel": 56.5166
+      }
+    }
+  ]
+}

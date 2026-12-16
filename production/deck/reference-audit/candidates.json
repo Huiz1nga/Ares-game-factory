@@ -1,0 +1,280 @@
+{
+  "synthetic": true,
+  "humanEvidence": false,
+  "candidates": [
+    {
+      "id": "ridge",
+      "original": {
+        "text": "选路线，投递七封信，高风阻。",
+        "picks": [
+          {
+            "gameId": "steam-1092790",
+            "momentId": "steam-1092790-play-jt3h3n",
+            "priority": "prefer"
+          },
+          {
+            "gameId": "east-immortal-life",
+            "momentId": "east-immortal-life-idea-mint",
+            "priority": "must"
+          },
+          {
+            "gameId": "F7",
+            "momentId": "F7-strict",
+            "priority": "must"
+          }
+        ]
+      },
+      "search": [
+        {
+          "query": "邪恶冥刻",
+          "gameId": "steam-1092790",
+          "title": "邪恶冥刻",
+          "momentId": "steam-1092790-play-jt3h3n",
+          "label": "牌组构建",
+          "rank": 1,
+          "hits": 1,
+          "visibleWhenFiltered": false
+        },
+        {
+          "query": "一方灵田",
+          "gameId": "east-immortal-life",
+          "title": "一方灵田",
+          "momentId": "east-immortal-life-idea-mint",
+          "label": "提取田园的薄荷绿",
+          "rank": 1,
+          "hits": 1,
+          "visibleWhenFiltered": true
+        },
+        {
+          "query": "冰与火之舞",
+          "gameId": "F7",
+          "title": "冰与火之舞",
+          "momentId": "F7-strict",
+          "label": "失手就重新挑战",
+          "rank": 1,
+          "hits": 1,
+          "visibleWhenFiltered": true
+        }
+      ],
+      "params": {
+        "palette": "mint",
+        "pace": "brisk",
+        "forgiving": false,
+        "target": 7
+      },
+      "locks": {
+        "palette": "mint",
+        "forgiving": false
+      },
+      "dropped": [
+        {
+          "momentId": "steam-1092790-play-jt3h3n",
+          "selection": "standard",
+          "deckStatus": "needs_input",
+          "deckParams": null,
+          "changes": [],
+          "locks": {
+            "palette": "mint",
+            "forgiving": false
+          },
+          "fallback": {
+            "engine": "route",
+            "playable": true,
+            "params": {
+              "palette": "mint",
+              "pace": "calm",
+              "forgiving": false,
+              "target": 5
+            },
+            "gaps": [
+              "原话「投递七封信」还没对应到可试玩的改动。",
+              "原话「高风阻」还没对应到可试玩的改动。"
+            ]
+          }
+        },
+        {
+          "momentId": "east-immortal-life-idea-mint",
+          "selection": "deck",
+          "deckStatus": "ready",
+          "deckParams": {
+            "palette": "dusk",
+            "pace": "brisk",
+            "forgiving": false,
+            "target": 7
+          },
+          "changes": [
+            {
+              "field": "palette",
+              "from": "mint",
+              "to": "dusk"
+            }
+          ],
+          "locks": {
+            "forgiving": false
+          }
+        },
+        {
+          "momentId": "F7-strict",
+          "selection": "deck",
+          "deckStatus": "ready",
+          "deckParams": {
+            "palette": "mint",
+            "pace": "brisk",
+            "forgiving": true,
+            "target": 7
+          },
+          "changes": [
+            {
+              "field": "forgiving",
+              "from": false,
+              "to": true
+            }
+          ],
+          "locks": {
+            "palette": "mint"
+          }
+        }
+      ],
+      "patch": {
+        "pace": "calm"
+      },
+      "rejectedPatch": {
+        "forgiving": true
+      },
+      "boundary": "仅采用选牌入组、薄荷配色与失误即败。没有卡牌对战、种植或节拍判定。"
+    },
+    {
+      "id": "ink",
+      "original": {
+        "text": "经营邮路，允许重选一次。",
+        "picks": [
+          {
+            "gameId": "east-yugioh-master-duel",
+            "momentId": "east-yugioh-master-duel-play-ihzajy",
+            "priority": "prefer"
+          },
+          {
+            "gameId": "B3",
+            "momentId": "B3-ink",
+            "priority": "prefer"
+          },
+          {
+            "gameId": "A2",
+            "momentId": "A2-long",
+            "priority": "must"
+          }
+        ]
+      },
+      "search": [
+        {
+          "query": "大师决斗",
+          "gameId": "east-yugioh-master-duel",
+          "title": "游戏王：大师决斗",
+          "momentId": "east-yugioh-master-duel-play-ihzajy",
+          "label": "组建卡组",
+          "rank": 1,
+          "hits": 1,
+          "visibleWhenFiltered": false
+        },
+        {
+          "query": "无主之地3",
+          "gameId": "B3",
+          "title": "无主之地 3",
+          "momentId": "B3-ink",
+          "label": "用深色勾出轮廓",
+          "rank": 1,
+          "hits": 1,
+          "visibleWhenFiltered": true
+        },
+        {
+          "query": "地铁跑酷",
+          "gameId": "A2",
+          "title": "地铁跑酷",
+          "momentId": "A2-long",
+          "label": "多坚持几个目标",
+          "rank": 1,
+          "hits": 1,
+          "visibleWhenFiltered": true
+        }
+      ],
+      "params": {
+        "palette": "ink",
+        "pace": "calm",
+        "forgiving": true,
+        "target": 7
+      },
+      "locks": {
+        "target": 7
+      },
+      "dropped": [
+        {
+          "momentId": "east-yugioh-master-duel-play-ihzajy",
+          "selection": "standard",
+          "deckStatus": "needs_input",
+          "deckParams": null,
+          "changes": [],
+          "locks": {
+            "target": 7
+          },
+          "fallback": {
+            "engine": null,
+            "playable": false,
+            "params": null,
+            "gaps": [
+              "原话「经营邮路」还没对应到可试玩的改动。",
+              "原话「允许重选一次」还没对应到可试玩的改动。",
+              "还没确定这一局的核心动作。"
+            ]
+          }
+        },
+        {
+          "momentId": "B3-ink",
+          "selection": "deck",
+          "deckStatus": "ready",
+          "deckParams": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 7
+          },
+          "changes": [
+            {
+              "field": "palette",
+              "from": "ink",
+              "to": "dusk"
+            }
+          ],
+          "locks": {
+            "target": 7
+          }
+        },
+        {
+          "momentId": "A2-long",
+          "selection": "deck",
+          "deckStatus": "ready",
+          "deckParams": {
+            "palette": "ink",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 5
+          },
+          "changes": [
+            {
+              "field": "target",
+              "from": 7,
+              "to": 5
+            }
+          ],
+          "locks": {}
+        }
+      ],
+      "patch": {
+        "palette": "neon"
+      },
+      "rejectedPatch": {
+        "target": 3
+      },
+      "boundary": "仅采用组建卡组、墨线轮廓与七单目标。没有对战、射击或实时跑酷。"
+    }
+  ]
+}

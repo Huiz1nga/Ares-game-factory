@@ -1,0 +1,77 @@
+{
+  "checkedOn": "2026-12-15",
+  "initial": {
+    "selectionSize": 160,
+    "basicRequests": [
+      {
+        "size": 55,
+        "status": 200
+      },
+      {
+        "size": 55,
+        "status": 200
+      },
+      {
+        "size": 50,
+        "status": 200
+      }
+    ],
+    "detailRequests": [
+      {
+        "size": 25,
+        "status": 200
+      },
+      {
+        "size": 25,
+        "status": 200
+      },
+      {
+        "size": 25,
+        "status": 200
+      },
+      {
+        "size": 25,
+        "status": 200
+      },
+      {
+        "size": 25,
+        "status": 200
+      },
+      {
+        "size": 25,
+        "status": 200
+      },
+      {
+        "size": 10,
+        "status": 200
+      }
+    ],
+    "publishedRows": 120,
+    "identityAndLocatorMatches": 120,
+    "fullTextLocators": 118,
+    "shortTextLocators": 2,
+    "rawResponsesSaved": false
+  },
+  "freshCheck": {
+    "status": "incomplete",
+    "attempts": [
+      {
+        "batchSize": 25,
+        "timeoutMs": 18000,
+        "exitCode": 1,
+        "message": "[DOMException [TimeoutError]: The operation was aborted due to timeout]"
+      },
+      {
+        "batchSize": 15,
+        "timeoutMs": 32000,
+        "exitCode": 1,
+        "stoppedAt": [
+          1,
+          15
+        ],
+        "message": "停止核验，未检查的项目不能计入通过。 The operation was aborted due to timeout"
+      }
+    ],
+    "note": "两次联网复查均超时，后一次在第一批未完成。已停止重试。首轮资料核对与独立联网复查分开计算。"
+  }
+}

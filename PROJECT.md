@@ -1,0 +1,10 @@
+# 造场平台 · 首轮验证
+这是独立的私有本地研究项目。工作路径 .。除分组目录外不要改别处，不提交，不部署，不读取 research/private 或其他组未公开的评估题。所有用户文案为简体中文，普通人能读懂。原 21 款只读，本轮只实现共用能力。brief/plan.txt 第23至25页是三项验证，29页为分工。所有演练数据必须明确标为合成，不能算真实人数。
+## 版本 1 共用接口（总控维护）
+所有模块浏览器原生 .mjs，静态相对路径，可用 node --test，绝不直接执行用户代码。总控负责本地服务、导航、原创概念图、实际盲测接入、修复集成和验收。服务 http://127.0.0.1:47361/ ，各页面 /studio/ /research/ /audit/ /lab/。仅 studio、research、audit、production、library、fusion、media、lab 目录前端文件开放，private、测试、文档不开放。组员自行临时端口测试，不操作其他服务。
+1. research/ 独立研究页。研究组独自保管留出题。2. library/catalog.mjs 命名导出 games 数组，每个 {id,title,en,aliases:string[],year,group,genre,platforms:string[],stores:string[],summary,url,moments:[{id,kind:'play'|'feel'|'art'|'rule',label,description,tag}]}。id 沿用 brief/genres.json，另加 SKY 光遇、GTA GTA V、BAL 小丑牌。至少覆盖 A1 B3 C1 C3 D3 E1 E2 F1 F3 G2 G3 G7 SKY GTA BAL 的时刻且每个有1~3个。其余可只做百科。严禁假装授权。游戏标签看下。
+3. fusion/index.mjs 命名导出 compile({text,picks})，picks 每项 {gameId,momentId,priority:'must'|'prefer'|'exclude'}，最多三款且同款可选多项。内部 import {games} from '../library/catalog.mjs'。返回普通 JSON {title,summary,engine:'route'|'garden'|'grid'|null,params,applied:string[],gaps:string[],conflicts:string[],questions:string[]}。不支持则列差距，硬冲突不可静默解决。该组提供规则与编辑词典。4. studio/index.html 工作台按以上接口直接调用。5. production/index.mjs 命名导出 mount(el,plan) 同步返回 {destroy(),getState(),reset()}，getState() 至少 {status:'playing'|'won'|'lost',...}，相对容器自适应，建议宽320~1100px，高420~620px，销毁干净支持反复挂载，独立样式。6. audit/ 盲测研究页，独立于创作 UI。
+## 词典
+engine 枚举 route 航线选择与控速闯关，garden 采收配货和订单经营，grid 方格解谜收集。params 固定 {palette:'dusk'|'mint'|'neon'|'ink',pace:'calm'|'brisk',forgiving:boolean,target:3|5|7}，默认 dusk,calm,true,5。每种引擎必须真实支持全部参数，target 指计数目标，容错允许出错重试，节奏为反馈/移动/压力差异。moment.tag 只能为 route/garden/grid（核心玩法）或 dusk/mint/neon/ink（美术）、calm/brisk（节奏）、forgiving/strict（容错）、short/long（目标3/7）、unsupported（仅研究）。玩法本身不能支持的绝不硬贴标签。固定关联 F1 至少有 neon、brisk，SKY 有 calm，B3 有 ink，E2 有 garden、mint，D3 有 grid 或 strict，F3 有 route 或 brisk，G7 有 short 或 forgiving，C1 有 grid。不同作品引用提取体验层面，生成物不用商业角色、场景、品牌、图片或原台词。
+## 美术
+工作台主视觉为墨蓝夜色、奶白文本、薄荷青高光、带空间感的极光，第二主题为象牙纸张、黑墨、朱红。优先内容，避免满屏面板、术语或开发信息。总控提供 /media/route.webp /media/grid.webp /media/garden.webp 三个横向原创概念图供工作台大图和预览封面，严禁暗示是商业原作截图。其他团队可以复用。全部支持手机触控、键盘、无外部请求、无伪造转化数据。

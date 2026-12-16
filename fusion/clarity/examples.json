@@ -1,0 +1,1226 @@
+[
+  {
+    "group": "玩法/pass/preference",
+    "origin": "百科描述",
+    "rule": "signals.story.switch",
+    "cues": [
+      "对话抉择"
+    ],
+    "selected": "story.switch",
+    "choices": [
+      {
+        "text": "接委托上路",
+        "value": "quest.sweep"
+      },
+      {
+        "text": "选人配阵容",
+        "value": "quest.switch"
+      },
+      {
+        "text": "训练伙伴学技能",
+        "value": "quest.pulse"
+      }
+    ],
+    "kind": "preference",
+    "retains": "当前是查线索，这题会换玩法。",
+    "cost": "想继续当前玩法，可跳过这题。"
+  },
+  {
+    "group": "玩法/action-without-counter/preference",
+    "origin": "类型",
+    "rule": "action.duel.sweep",
+    "cues": [
+      "动作类 Rogue"
+    ],
+    "selected": "duel.sweep",
+    "choices": [
+      {
+        "text": "边打边组牌",
+        "value": "deck.switch"
+      },
+      {
+        "text": "训练伙伴学技能",
+        "value": "quest.pulse"
+      },
+      {
+        "text": "连续换台蓄力",
+        "value": "duel.sweep"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按偏好改玩调整牌组、练技能或换台蓄力。",
+    "cost": "动作类型不足以说明能闪避反击。"
+  },
+  {
+    "group": "玩法/exploration-without-path/preference",
+    "origin": "玩法标签",
+    "rule": "action.traverse.pulse",
+    "cues": [
+      "地牢探索"
+    ],
+    "selected": "traverse.pulse",
+    "choices": [
+      {
+        "text": "接委托上路",
+        "value": "quest.sweep"
+      },
+      {
+        "text": "选人配阵容",
+        "value": "quest.switch"
+      },
+      {
+        "text": "训练伙伴学技能",
+        "value": "quest.pulse"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按偏好改玩接委托、配队或练技能。",
+    "cost": "探索未必需要徒步找路。"
+  },
+  {
+    "group": "玩法/pass/partial",
+    "origin": "玩法标签",
+    "rule": "action.settle.switch",
+    "cues": [
+      "基地建设"
+    ],
+    "selected": "settle.switch",
+    "choices": [
+      {
+        "text": "选地建小城",
+        "value": "settle.sweep"
+      },
+      {
+        "text": "接通生产基地",
+        "value": "settle.switch"
+      },
+      {
+        "text": "加工木料扩仓",
+        "value": "workshop.sweep"
+      }
+    ],
+    "kind": "partial",
+    "retains": "「接通生产基地」可借建基地思路，其余自选。",
+    "cost": "本局另加相邻供电，不沿用原设施。"
+  },
+  {
+    "group": "玩法/indirect/preference",
+    "origin": "商店介绍",
+    "rule": "store.craft",
+    "cues": [
+      "生存、采集与制作",
+      "采集制作"
+    ],
+    "selected": "workshop.sweep",
+    "choices": [
+      {
+        "text": "选地建小城",
+        "value": "settle.sweep"
+      },
+      {
+        "text": "接通生产基地",
+        "value": "settle.switch"
+      },
+      {
+        "text": "加工木料扩仓",
+        "value": "workshop.sweep"
+      }
+    ],
+    "kind": "preference",
+    "retains": "可按偏好选建小城、连接基地或加工木料。",
+    "cost": "即使选回当前玩法，也只记录偏好。"
+  },
+  {
+    "group": "玩法/missing/unsupported",
+    "origin": null,
+    "rule": null,
+    "cues": [],
+    "selected": null,
+    "choices": [
+      {
+        "text": "抓时机回弹",
+        "value": "duel.pulse"
+      },
+      {
+        "text": "蓄力踢足球",
+        "value": "sport.sweep"
+      },
+      {
+        "text": "推高尔夫球入洞",
+        "value": "sport.pulse"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "这些选项都不能操作弹珠台。",
+    "cost": "可改玩择时回弹、踢球或推球入洞。"
+  },
+  {
+    "group": "玩法/group-not-solo/preference",
+    "origin": "类型",
+    "rule": "action.story.switch",
+    "cues": [
+      "隐藏身份与社交推理"
+    ],
+    "selected": "story.switch",
+    "choices": [
+      {
+        "text": "查线索辨方向",
+        "value": "story.switch"
+      },
+      {
+        "text": "选人帮忙改结局",
+        "value": "story.sweep"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按偏好改玩查线索或选帮谁。",
+    "cost": "缺少真人发言和投票，只能自己推断。"
+  },
+  {
+    "group": "玩法/management-without-production/preference",
+    "origin": "商店介绍",
+    "rule": "store.business",
+    "cues": [
+      "管理",
+      "交易经营"
+    ],
+    "selected": "workshop.switch",
+    "choices": [
+      {
+        "text": "开店自己报价",
+        "value": "workshop.switch"
+      },
+      {
+        "text": "调配动力卖货",
+        "value": "idle.switch"
+      },
+      {
+        "text": "选地建小城",
+        "value": "settle.sweep"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按偏好改玩开店报价、调配动力或建小城。",
+    "cost": "经营未必需要生产或卖货。"
+  },
+  {
+    "group": "玩法/puzzle-without-spatial-move/preference",
+    "origin": "玩法标签",
+    "rule": "action.circuit.sweep",
+    "cues": [
+      "解谜"
+    ],
+    "selected": "circuit.sweep",
+    "choices": [
+      {
+        "text": "推箱到指定位置",
+        "value": "logic.sweep"
+      },
+      {
+        "text": "旋转拼块接光",
+        "value": "circuit.sweep"
+      },
+      {
+        "text": "查线索辨方向",
+        "value": "story.switch"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按偏好改玩推箱、旋转拼块或查线索。",
+    "cost": "有谜题也未必需要挪动物件。"
+  },
+  {
+    "group": "手感/pass/preference",
+    "origin": "玩法节奏",
+    "rule": "handling.watch.flow",
+    "cues": [
+      "潜行与绕行"
+    ],
+    "selected": "flow",
+    "choices": [
+      {
+        "text": "平顺好调",
+        "value": "flow"
+      },
+      {
+        "text": "轻点快应",
+        "value": "snap"
+      },
+      {
+        "text": "沉稳有分量",
+        "value": "weight"
+      }
+    ],
+    "kind": "preference",
+    "retains": "原作按键响应未经实测。",
+    "cost": "答后只设响应，不再指定「观察」节奏。"
+  },
+  {
+    "group": "画面/pass/preference",
+    "origin": "画风",
+    "rule": "art.mono",
+    "cues": [
+      "黑白手绘"
+    ],
+    "selected": "ink",
+    "choices": [
+      {
+        "text": "水墨山色",
+        "value": "ink"
+      },
+      {
+        "text": "明亮雪岭",
+        "value": "alpine"
+      },
+      {
+        "text": "暖色沙海",
+        "value": "dusk"
+      },
+      {
+        "text": "霓虹夜城",
+        "value": "neon"
+      }
+    ],
+    "kind": "preference",
+    "retains": "这里只选场景，想留当前效果可跳过。",
+    "cost": "答后不再指定黑白效果。"
+  },
+  {
+    "group": "手感/unmeasured/preference",
+    "origin": "商店介绍",
+    "rule": "handling.think.weight",
+    "cues": [
+      "解决谜题"
+    ],
+    "selected": "weight",
+    "choices": [
+      {
+        "text": "平顺好调",
+        "value": "flow"
+      },
+      {
+        "text": "轻点快应",
+        "value": "snap"
+      },
+      {
+        "text": "沉稳有分量",
+        "value": "weight"
+      }
+    ],
+    "kind": "preference",
+    "retains": "原作按键响应未经实测。",
+    "cost": "答后只设响应，不再指定「留白」节奏。"
+  },
+  {
+    "group": "画面/treatment-not-in-tags/preference",
+    "origin": "画风",
+    "rule": "art.candy",
+    "cues": [
+      "卡通奇幻"
+    ],
+    "selected": "alpine",
+    "choices": [
+      {
+        "text": "水墨山色",
+        "value": "ink"
+      },
+      {
+        "text": "明亮雪岭",
+        "value": "alpine"
+      },
+      {
+        "text": "暖色沙海",
+        "value": "dusk"
+      },
+      {
+        "text": "霓虹夜城",
+        "value": "neon"
+      }
+    ],
+    "kind": "preference",
+    "retains": "画面效果还需确认。回答只选场景。",
+    "cost": "答后不再指定糖霜色效果。"
+  },
+  {
+    "group": "手感/missing/unsupported",
+    "origin": null,
+    "rule": null,
+    "cues": [],
+    "selected": null,
+    "choices": [
+      {
+        "text": "平顺好调",
+        "value": "flow"
+      },
+      {
+        "text": "轻点快应",
+        "value": "snap"
+      },
+      {
+        "text": "沉稳有分量",
+        "value": "weight"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "没有可靠操作线索，只能自选响应。",
+    "cost": "想借具体手感，建议换个参考。"
+  },
+  {
+    "group": "玩法/indirect/partial",
+    "origin": "百科动作",
+    "rule": "mechanism.roster",
+    "cues": [
+      "从候选中挑选队员"
+    ],
+    "selected": "quest.switch",
+    "choices": [
+      {
+        "text": "选人配阵容",
+        "value": "quest.switch"
+      },
+      {
+        "text": "训练伙伴学技能",
+        "value": "quest.pulse"
+      },
+      {
+        "text": "走格提前拦截",
+        "value": "tactics.switch"
+      }
+    ],
+    "kind": "partial",
+    "retains": "「选人配阵容」可借选人思路，其余自选。",
+    "cost": "改为挑旅伴摘星，不保留原队伍分工。"
+  },
+  {
+    "group": "画面/missing/unsupported",
+    "origin": null,
+    "rule": null,
+    "cues": [],
+    "selected": null,
+    "choices": [
+      {
+        "text": "水墨山色",
+        "value": "ink"
+      },
+      {
+        "text": "明亮雪岭",
+        "value": "alpine"
+      },
+      {
+        "text": "暖色沙海",
+        "value": "dusk"
+      },
+      {
+        "text": "霓虹夜城",
+        "value": "neon"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "没有可靠画面线索，只能自选场景。",
+    "cost": "想借具体画风，建议换个参考。"
+  },
+  {
+    "group": "手感/action-without-pause/preference",
+    "origin": "玩法节奏",
+    "rule": "handling.strike.snap",
+    "cues": [
+      "二战多线叙事射击"
+    ],
+    "selected": "snap",
+    "choices": [
+      {
+        "text": "平顺好调",
+        "value": "flow"
+      },
+      {
+        "text": "轻点快应",
+        "value": "snap"
+      },
+      {
+        "text": "沉稳有分量",
+        "value": "weight"
+      }
+    ],
+    "kind": "preference",
+    "retains": "动作类型推不出该在哪儿停顿。",
+    "cost": "答后只设响应，不再指定「顿挫」节奏。"
+  },
+  {
+    "group": "画面/effect-noir/preference",
+    "origin": "画风",
+    "rule": "art.noir",
+    "cues": [
+      "冷绿夜色"
+    ],
+    "selected": "neon",
+    "choices": [
+      {
+        "text": "水墨山色",
+        "value": "ink"
+      },
+      {
+        "text": "明亮雪岭",
+        "value": "alpine"
+      },
+      {
+        "text": "暖色沙海",
+        "value": "dusk"
+      },
+      {
+        "text": "霓虹夜城",
+        "value": "neon"
+      }
+    ],
+    "kind": "preference",
+    "retains": "夜雨效果还需确认。回答只选场景。",
+    "cost": "答后不再指定夜雨效果。"
+  },
+  {
+    "group": "玩法/horror-without-evasion/preference",
+    "origin": "玩法标签",
+    "rule": "action.survive.pulse",
+    "cues": [
+      "波次生存"
+    ],
+    "selected": "survive.pulse",
+    "choices": [
+      {
+        "text": "躲追兵抢光团",
+        "value": "survive.switch"
+      },
+      {
+        "text": "抓时机回弹",
+        "value": "duel.pulse"
+      },
+      {
+        "text": "控制高低跳",
+        "value": "jump.pulse"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按偏好改玩躲追兵、择时回弹或高低跳。",
+    "cost": "生存压力未必来自躲避追兵。"
+  },
+  {
+    "group": "画面/effect-tech/preference",
+    "origin": "画风",
+    "rule": "art.tech",
+    "cues": [
+      "未来都市"
+    ],
+    "selected": "neon",
+    "choices": [
+      {
+        "text": "水墨山色",
+        "value": "ink"
+      },
+      {
+        "text": "明亮雪岭",
+        "value": "alpine"
+      },
+      {
+        "text": "暖色沙海",
+        "value": "dusk"
+      },
+      {
+        "text": "霓虹夜城",
+        "value": "neon"
+      }
+    ],
+    "kind": "preference",
+    "retains": "科技题材未必用冷光。回答只选场景。",
+    "cost": "答后不再指定冷光效果。"
+  },
+  {
+    "group": "玩法/indirect/unsupported",
+    "origin": "百科动作",
+    "rule": "actions.swapTeam",
+    "cues": [
+      "替换出场队员"
+    ],
+    "selected": "quest.switch",
+    "choices": [
+      {
+        "text": "躲追兵抢光团",
+        "value": "survive.switch"
+      },
+      {
+        "text": "抓时机回弹",
+        "value": "duel.pulse"
+      },
+      {
+        "text": "控制高低跳",
+        "value": "jump.pulse"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "有「选人」线索，这题没有相同玩法。",
+    "cost": "想留这一步可跳过，回答会换玩法。"
+  },
+  {
+    "group": "手感/exploration-without-observation/preference",
+    "origin": "玩法节奏",
+    "rule": "handling.watch.flow",
+    "cues": [
+      "区域探索"
+    ],
+    "selected": "flow",
+    "choices": [
+      {
+        "text": "平顺好调",
+        "value": "flow"
+      },
+      {
+        "text": "轻点快应",
+        "value": "snap"
+      },
+      {
+        "text": "沉稳有分量",
+        "value": "weight"
+      }
+    ],
+    "kind": "preference",
+    "retains": "是否要放慢观察，还不能确定。",
+    "cost": "答后只设响应，不再指定「观察」节奏。"
+  },
+  {
+    "group": "画面/effect-ocean/preference",
+    "origin": "画风",
+    "rule": "art.ocean",
+    "cues": [
+      "热带海岛"
+    ],
+    "selected": "ink",
+    "choices": [
+      {
+        "text": "水墨山色",
+        "value": "ink"
+      },
+      {
+        "text": "明亮雪岭",
+        "value": "alpine"
+      },
+      {
+        "text": "暖色沙海",
+        "value": "dusk"
+      },
+      {
+        "text": "霓虹夜城",
+        "value": "neon"
+      }
+    ],
+    "kind": "preference",
+    "retains": "水域题材未必有水光效果。回答只选场景。",
+    "cost": "答后不再指定水光效果。"
+  },
+  {
+    "group": "玩法/group-not-solo/partial",
+    "origin": "百科动作",
+    "rule": "operation.tactics.sweep",
+    "cues": [
+      "占领据点"
+    ],
+    "selected": "tactics.sweep",
+    "choices": [
+      {
+        "text": "占格扩领地",
+        "value": "tactics.sweep"
+      },
+      {
+        "text": "选人配阵容",
+        "value": "quest.switch"
+      },
+      {
+        "text": "布灯守路",
+        "value": "tactics.pulse"
+      }
+    ],
+    "kind": "partial",
+    "retains": "「占格扩领地」可借争地思路，其余自选。",
+    "cost": "改为单人选格占地，不能联机配合。"
+  },
+  {
+    "group": "玩法/turn-without-board/partial",
+    "origin": "百科动作",
+    "rule": "operation.tactics.sweep",
+    "cues": [
+      "区域争夺"
+    ],
+    "selected": "tactics.sweep",
+    "choices": [
+      {
+        "text": "占格扩领地",
+        "value": "tactics.sweep"
+      },
+      {
+        "text": "选人配阵容",
+        "value": "quest.switch"
+      },
+      {
+        "text": "布灯守路",
+        "value": "tactics.pulse"
+      }
+    ],
+    "kind": "partial",
+    "retains": "「占格扩领地」可借争地思路，其余自选。",
+    "cost": "只做单人占格，不含实时团战。"
+  },
+  {
+    "group": "玩法/story-without-choice/preference",
+    "origin": "类型",
+    "rule": "action.story.pulse",
+    "cues": [
+      "多视角叙事生存冒险"
+    ],
+    "selected": "story.pulse",
+    "choices": [
+      {
+        "text": "选人帮忙改结局",
+        "value": "story.sweep"
+      },
+      {
+        "text": "查线索辨方向",
+        "value": "story.switch"
+      },
+      {
+        "text": "用物资换出路",
+        "value": "story.pulse"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按偏好改玩选帮谁、查线索或换物资。",
+    "cost": "有剧情也未必能选分支改结局。"
+  },
+  {
+    "group": "手感/speed-by-genre/preference",
+    "origin": "玩法节奏",
+    "rule": "handling.quick.snap",
+    "cues": [
+      "关卡式动作角色扮演"
+    ],
+    "selected": "snap",
+    "choices": [
+      {
+        "text": "平顺好调",
+        "value": "flow"
+      },
+      {
+        "text": "轻点快应",
+        "value": "snap"
+      },
+      {
+        "text": "沉稳有分量",
+        "value": "weight"
+      }
+    ],
+    "kind": "preference",
+    "retains": "光看类型无法判断响应快慢。",
+    "cost": "答后只设响应，不再指定「紧凑」节奏。"
+  },
+  {
+    "group": "玩法/turn-without-board/preference",
+    "origin": "类型",
+    "rule": "genre.tactics.sweep",
+    "cues": [
+      "科幻即时战略"
+    ],
+    "selected": "tactics.sweep",
+    "choices": [
+      {
+        "text": "占格扩领地",
+        "value": "tactics.sweep"
+      },
+      {
+        "text": "走格提前拦截",
+        "value": "tactics.switch"
+      },
+      {
+        "text": "接通生产基地",
+        "value": "settle.switch"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按偏好改玩争地、走格拦截或连接基地。",
+    "cost": "策略选择未必需要走格占地。"
+  },
+  {
+    "group": "画面/local-light-not-daylight/preference",
+    "origin": "画风",
+    "rule": "art.pastel",
+    "cues": [
+      "火把暖光"
+    ],
+    "selected": "dusk",
+    "choices": [
+      {
+        "text": "水墨山色",
+        "value": "ink"
+      },
+      {
+        "text": "明亮雪岭",
+        "value": "alpine"
+      },
+      {
+        "text": "暖色沙海",
+        "value": "dusk"
+      },
+      {
+        "text": "霓虹夜城",
+        "value": "neon"
+      }
+    ],
+    "kind": "preference",
+    "retains": "局部有光未必是日光。回答只选场景。",
+    "cost": "答后不再指定暖阳光斑效果。"
+  },
+  {
+    "group": "画面/silhouette-not-monochrome/preference",
+    "origin": "画风",
+    "rule": "art.mono",
+    "cues": [
+      "平面剪影"
+    ],
+    "selected": "ink",
+    "choices": [
+      {
+        "text": "水墨山色",
+        "value": "ink"
+      },
+      {
+        "text": "明亮雪岭",
+        "value": "alpine"
+      },
+      {
+        "text": "暖色沙海",
+        "value": "dusk"
+      },
+      {
+        "text": "霓虹夜城",
+        "value": "neon"
+      }
+    ],
+    "kind": "preference",
+    "retains": "剪影未必是黑白画面。回答只选场景。",
+    "cost": "答后不再指定黑白效果。"
+  },
+  {
+    "group": "手感/physics-without-momentum/preference",
+    "origin": "商店介绍",
+    "rule": "handling.steady.weight",
+    "cues": [
+      "物理惯性"
+    ],
+    "selected": "weight",
+    "choices": [
+      {
+        "text": "平顺好调",
+        "value": "flow"
+      },
+      {
+        "text": "轻点快应",
+        "value": "snap"
+      },
+      {
+        "text": "沉稳有分量",
+        "value": "weight"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按键惯性还没有实测依据。",
+    "cost": "答后只设响应，不再指定「连贯」节奏。"
+  },
+  {
+    "group": "玩法/building-without-arrangement/unsupported",
+    "origin": "百科描述",
+    "rule": "signals.collect.sweep",
+    "cues": [
+      "服饰收集",
+      "换装"
+    ],
+    "selected": "collect.sweep",
+    "choices": [
+      {
+        "text": "选地建小城",
+        "value": "settle.sweep"
+      },
+      {
+        "text": "接通生产基地",
+        "value": "settle.switch"
+      },
+      {
+        "text": "加工木料扩仓",
+        "value": "workshop.sweep"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "这些选项都不能给角色换装。",
+    "cost": "可改玩建小城、连接基地或加工木料。"
+  },
+  {
+    "group": "玩法/side-activity/unsupported",
+    "origin": "百科描述",
+    "rule": "signals.deck.switch",
+    "cues": [
+      "卡牌对局"
+    ],
+    "selected": "deck.switch",
+    "choices": [
+      {
+        "text": "接委托上路",
+        "value": "quest.sweep"
+      },
+      {
+        "text": "选人配阵容",
+        "value": "quest.switch"
+      },
+      {
+        "text": "训练伙伴学技能",
+        "value": "quest.pulse"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "这可能只是一项支线活动。",
+    "cost": "回答只能改编，想保留它可换参考。"
+  },
+  {
+    "group": "玩法/pass/unsupported",
+    "origin": "玩法标签",
+    "rule": "action.settle.switch",
+    "cues": [
+      "基地建设"
+    ],
+    "selected": "settle.switch",
+    "choices": [
+      {
+        "text": "选边绕过岩台",
+        "value": "traverse.switch"
+      },
+      {
+        "text": "踩踏板开路",
+        "value": "logic.switch"
+      },
+      {
+        "text": "接委托上路",
+        "value": "quest.sweep"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "有「建基地」线索，这题没有相同玩法。",
+    "cost": "想留这一步可跳过，回答会换玩法。"
+  },
+  {
+    "group": "玩法/cards-without-hand/preference",
+    "origin": "类型",
+    "rule": "action.deck.pulse",
+    "cues": [
+      "卡牌游戏"
+    ],
+    "selected": "deck.pulse",
+    "choices": [
+      {
+        "text": "边打边组牌",
+        "value": "deck.switch"
+      },
+      {
+        "text": "安排出牌连锁",
+        "value": "deck.pulse"
+      },
+      {
+        "text": "回收能量再出牌",
+        "value": "deck.sweep"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按偏好改玩调整牌组、出牌连锁或回收能量。",
+    "cost": "有卡牌也未必能选牌组牌。"
+  },
+  {
+    "group": "玩法/building-without-arrangement/preference",
+    "origin": "商店介绍",
+    "rule": "store.outfit",
+    "cues": [
+      "设计与插画",
+      "装饰搭配"
+    ],
+    "selected": "collect.sweep",
+    "choices": [
+      {
+        "text": "整理错位物品",
+        "value": "collect.switch"
+      },
+      {
+        "text": "配对露出后排",
+        "value": "collect.pulse"
+      },
+      {
+        "text": "给家具搭摆件",
+        "value": "collect.sweep"
+      }
+    ],
+    "kind": "preference",
+    "retains": "按偏好改玩整理物品、物件配对或搭配摆件。",
+    "cost": "还不确定原作是否需要摆放物件。"
+  },
+  {
+    "group": "玩法/building-without-arrangement/partial",
+    "origin": "原作介绍",
+    "rule": "mechanism.furnish",
+    "cues": [
+      "在室内布置家具或摆件"
+    ],
+    "selected": "collect.sweep",
+    "choices": [
+      {
+        "text": "给家具搭摆件",
+        "value": "collect.sweep"
+      },
+      {
+        "text": "采果做订单",
+        "value": "workshop.pulse"
+      },
+      {
+        "text": "选人帮忙改结局",
+        "value": "story.sweep"
+      }
+    ],
+    "kind": "partial",
+    "retains": "「给家具搭摆件」可借摆放思路，其余自选。",
+    "cost": "只给家具配摆件，不能自由装修。"
+  },
+  {
+    "group": "手感/pause-against-beat/preference",
+    "origin": "百科描述",
+    "rule": "handling.strike.snap",
+    "cues": [
+      "节奏",
+      "音乐"
+    ],
+    "selected": "snap",
+    "choices": [
+      {
+        "text": "平顺好调",
+        "value": "flow"
+      },
+      {
+        "text": "轻点快应",
+        "value": "snap"
+      },
+      {
+        "text": "沉稳有分量",
+        "value": "weight"
+      }
+    ],
+    "kind": "preference",
+    "retains": "有节拍也未必需要停顿。",
+    "cost": "答后只设响应，不再指定「顿挫」节奏。"
+  },
+  {
+    "group": "玩法/progress-owner/unsupported",
+    "origin": "原作介绍",
+    "rule": "mechanism.earnSkill",
+    "cues": [
+      "通过成长解锁新能力"
+    ],
+    "selected": "quest.pulse",
+    "choices": [
+      {
+        "text": "蓄力踢足球",
+        "value": "sport.sweep"
+      },
+      {
+        "text": "跑位回网球",
+        "value": "sport.switch"
+      },
+      {
+        "text": "推高尔夫球入洞",
+        "value": "sport.pulse"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "成长的可能是账号，未必是队员。",
+    "cost": "回答只能改编，想保留它可换参考。"
+  },
+  {
+    "group": "玩法/management-without-production/partial",
+    "origin": "原作介绍",
+    "rule": "mechanism.quote",
+    "cues": [
+      "给商品定价"
+    ],
+    "selected": "workshop.switch",
+    "choices": [
+      {
+        "text": "开店自己报价",
+        "value": "workshop.switch"
+      },
+      {
+        "text": "采果做订单",
+        "value": "workshop.pulse"
+      },
+      {
+        "text": "加工木料扩仓",
+        "value": "workshop.sweep"
+      }
+    ],
+    "kind": "partial",
+    "retains": "「开店自己报价」可借报价思路，其余自选。",
+    "cost": "卖的是蛋糕，成本和顾客预算另定。"
+  },
+  {
+    "group": "玩法/management-without-production/unsupported",
+    "origin": "原作介绍",
+    "rule": "mechanism.produce",
+    "cues": [
+      "把原料加工成商品"
+    ],
+    "selected": "workshop.pulse",
+    "choices": [
+      {
+        "text": "选地建小城",
+        "value": "settle.sweep"
+      },
+      {
+        "text": "接通生产基地",
+        "value": "settle.switch"
+      },
+      {
+        "text": "加工木料扩仓",
+        "value": "workshop.sweep"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "有「制作」线索，这题没有相同玩法。",
+    "cost": "想留这一步可跳过，回答会换玩法。"
+  },
+  {
+    "group": "手感/idle-not-pace/preference",
+    "origin": "玩法节奏",
+    "rule": "handling.relaxed.flow",
+    "cues": [
+      "放松"
+    ],
+    "selected": "flow",
+    "choices": [
+      {
+        "text": "平顺好调",
+        "value": "flow"
+      },
+      {
+        "text": "轻点快应",
+        "value": "snap"
+      },
+      {
+        "text": "沉稳有分量",
+        "value": "weight"
+      }
+    ],
+    "kind": "preference",
+    "retains": "氛围轻松，操作未必慢。",
+    "cost": "答后只设响应，不再指定「舒缓」节奏。"
+  },
+  {
+    "group": "玩法/story-without-choice/unsupported",
+    "origin": "原作介绍",
+    "rule": "mechanism.infer",
+    "cues": [
+      "比对线索作出判断"
+    ],
+    "selected": "story.switch",
+    "choices": [
+      {
+        "text": "循灯徒步找路",
+        "value": "traverse.sweep"
+      },
+      {
+        "text": "看方向弹回星铃",
+        "value": "duel.switch"
+      },
+      {
+        "text": "选人帮忙改结局",
+        "value": "story.sweep"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "有「比对」线索，这题没有相同玩法。",
+    "cost": "想留这一步可跳过，回答会换玩法。"
+  },
+  {
+    "group": "玩法/target-lock/unsupported",
+    "origin": "玩法标签",
+    "rule": "action.aim.sweep",
+    "cues": [
+      "第三人称射击"
+    ],
+    "selected": "aim.sweep",
+    "choices": [
+      {
+        "text": "看方向弹回星铃",
+        "value": "duel.switch"
+      },
+      {
+        "text": "训练伙伴学技能",
+        "value": "quest.pulse"
+      },
+      {
+        "text": "选人配阵容",
+        "value": "quest.switch"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "锁定目标不代表要手动瞄准。",
+    "cost": "回答只能改编，想保留它可换参考。"
+  },
+  {
+    "group": "玩法/check-pilot/unsupported",
+    "origin": "商店介绍",
+    "rule": "store.flight",
+    "cues": [
+      "太空飞船",
+      "飞行"
+    ],
+    "selected": "fly.sweep",
+    "choices": [
+      {
+        "text": "沿弧线滑翔",
+        "value": "fly.sweep"
+      },
+      {
+        "text": "左右折返过弯",
+        "value": "drive.switch"
+      },
+      {
+        "text": "选边绕过岩台",
+        "value": "traverse.switch"
+      }
+    ],
+    "kind": "unsupported",
+    "retains": "还不清楚玩家能否亲自驾驶。",
+    "cost": "回答只能改编，想保留它可换参考。"
+  },
+  {
+    "group": "玩法/story-without-choice/partial",
+    "origin": "原作介绍",
+    "rule": "mechanism.infer",
+    "cues": [
+      "比对线索作出判断"
+    ],
+    "selected": "story.switch",
+    "choices": [
+      {
+        "text": "查线索辨方向",
+        "value": "story.switch"
+      },
+      {
+        "text": "推箱到指定位置",
+        "value": "logic.sweep"
+      },
+      {
+        "text": "找出藏着的精灵",
+        "value": "aim.switch"
+      }
+    ],
+    "kind": "partial",
+    "retains": "「查线索辨方向」可借比对思路，其余自选。",
+    "cost": "只凭对话判断去向，线索由本局定。"
+  }
+]

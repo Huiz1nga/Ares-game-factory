@@ -1,0 +1,1087 @@
+{
+  "released": 69,
+  "pendingReleased": 0,
+  "scope": "内部模型独立复读，按引擎、置信和证据字段分层，每层最多两项。没有真人样本，不推算全库准确率。",
+  "salt": "second-review-0c2c73247ed3045b61d1",
+  "groups": 39,
+  "sample": 74,
+  "selection": "ec6c06ed356e157bacd70eb9a4344f707f2d44ca8896fd040f705cdea9e7888f",
+  "counts": {
+    "仅局部": 30,
+    "待核": 4,
+    "一致": 40
+  },
+  "review": [
+    {
+      "id": "steam-1243850",
+      "group": "collect/partial/store",
+      "rule": "actions.sort",
+      "label": "整理摆放物件 → 拿起放错的物件，换回对应的列",
+      "position": {
+        "code": "sort",
+        "at": 1406,
+        "size": 17
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "整理房间只取归整"
+    },
+    {
+      "id": "steam-427410",
+      "group": "collect/partial/store",
+      "rule": "actions.sort",
+      "label": "整理摆放物件 → 拿起放错的物件，换回对应的列",
+      "position": {
+        "code": "sort",
+        "at": 2436,
+        "size": 23
+      },
+      "released": false,
+      "rating": "待核",
+      "note": "打包搬走没有分类依据"
+    },
+    {
+      "id": "steam-3232690",
+      "group": "collect/strong/store",
+      "rule": "actions.furnish",
+      "label": "布置家具或室内摆件 → 将配套摆件放到指定家具旁",
+      "position": {
+        "code": "furnish",
+        "at": 1938,
+        "size": 17
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "实际摆放家具"
+    },
+    {
+      "id": "steam-815370",
+      "group": "collect/strong/store",
+      "rule": "actions.furnish",
+      "label": "布置家具或室内摆件 → 将配套摆件放到指定家具旁",
+      "position": {
+        "code": "furnish",
+        "at": 2088,
+        "size": 17
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "实际摆放装饰"
+    },
+    {
+      "id": "steam-3784030",
+      "group": "deck/strong/play",
+      "rule": "actions.deck",
+      "label": "组建自己的牌组 → 从三张进阶牌里选一张加入或换入牌组",
+      "position": {
+        "code": "deck",
+        "field": "play",
+        "at": 1,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "建牌组"
+    },
+    {
+      "id": "steam-3446770",
+      "group": "deck/strong/play",
+      "rule": "actions.deck",
+      "label": "组建自己的牌组 → 从三张进阶牌里选一张加入或换入牌组",
+      "position": {
+        "code": "deck",
+        "field": "play",
+        "at": 0,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "建牌组"
+    },
+    {
+      "id": "steam-4429430",
+      "group": "deck/strong/store",
+      "rule": "actions.deck",
+      "label": "组建自己的牌组 → 从三张进阶牌里选一张加入或换入牌组",
+      "position": {
+        "code": "deck",
+        "at": 141,
+        "size": 11
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "自组套牌"
+    },
+    {
+      "id": "steam-1213300",
+      "group": "deck/strong/store",
+      "rule": "actions.deck",
+      "label": "组建自己的牌组 → 从三张进阶牌里选一张加入或换入牌组",
+      "position": {
+        "code": "deck",
+        "at": 1362,
+        "size": 15
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "组建技能牌组"
+    },
+    {
+      "id": "steam-1953520",
+      "group": "drive/partial/store",
+      "rule": "actions.drive",
+      "label": "亲自操控车辆行驶 → 左右控制车辆转向，沿长弧过门",
+      "position": {
+        "code": "drive",
+        "at": 149,
+        "size": 14
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "玩家操控车辆"
+    },
+    {
+      "id": "steam-1952520",
+      "group": "drive/partial/store",
+      "rule": "actions.drive",
+      "label": "亲自操控车辆行驶 → 左右控制车辆转向，沿长弧过门",
+      "position": {
+        "code": "drive",
+        "at": 431,
+        "size": 20
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只取驾驶步骤"
+    },
+    {
+      "id": "phase4c-tunic",
+      "group": "duel/partial/store",
+      "rule": "actions.respond",
+      "label": "主动格挡或招架 → 看收圈时机，按键弹回星铃",
+      "position": {
+        "code": "respond",
+        "at": 1074,
+        "size": 5
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "主动招架"
+    },
+    {
+      "id": "steam-965680",
+      "group": "duel/partial/store",
+      "rule": "actions.parry",
+      "label": "招架或反弹来袭动作 → 看收圈时机，按键弹回星铃",
+      "position": {
+        "code": "parry",
+        "at": 769,
+        "size": 15
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "读来袭并反弹"
+    },
+    {
+      "id": "jp-wo-long",
+      "group": "duel/strong/play",
+      "rule": "actions.counter",
+      "label": "闪避或招架后反击 → 看方向避开预警，转身把铃送向接收圈",
+      "position": {
+        "code": "counter",
+        "field": "play",
+        "at": 0,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "化解后回应"
+    },
+    {
+      "id": "steam-544750",
+      "group": "duel/strong/store",
+      "rule": "actions.counter",
+      "label": "闪避或招架后反击 → 看方向避开预警，转身把铃送向接收圈",
+      "position": {
+        "code": "counter",
+        "at": 405,
+        "size": 47
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "格挡后反击"
+    },
+    {
+      "id": "steam-3079210",
+      "group": "fly/partial/store",
+      "rule": "actions.pilot",
+      "label": "亲自控制飞行方向 → 上下左右控制飞行，沿弧线穿门",
+      "position": {
+        "code": "pilot",
+        "at": 604,
+        "size": 15
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只截取飞行的控制"
+    },
+    {
+      "id": "steam-2987920",
+      "group": "fly/partial/store",
+      "rule": "actions.pilot",
+      "label": "亲自控制飞行方向 → 上下左右控制飞行，沿弧线穿门",
+      "position": {
+        "code": "pilot",
+        "at": 295,
+        "size": 13
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "直接操控飞行"
+    },
+    {
+      "id": "lore-everspace-ii",
+      "group": "fly/partial/summary",
+      "rule": "actions.pilot",
+      "label": "亲自控制飞行方向 → 上下左右控制飞行，沿弧线穿门",
+      "position": {
+        "code": "pilot",
+        "field": "summary",
+        "at": 0,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "直接操控飞行"
+    },
+    {
+      "id": "steam-2162800",
+      "group": "idle/partial/store",
+      "rule": "actions.factory",
+      "label": "升级生产设备 → 升级自动采矿和熔炼设备，用产出扩建",
+      "position": {
+        "code": "factory",
+        "at": 1728,
+        "size": 23
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "优化工厂转为提高设备产率"
+    },
+    {
+      "id": "E7",
+      "group": "idle/partial/store",
+      "rule": "actions.factory",
+      "label": "升级生产设备 → 升级自动采矿和熔炼设备，用产出扩建",
+      "position": {
+        "code": "factory",
+        "at": 1647,
+        "size": 16
+      },
+      "released": false,
+      "rating": "待核",
+      "note": "升级机器未必是生产设备"
+    },
+    {
+      "id": "steam-2285550",
+      "group": "idle/strong/store",
+      "rule": "actions.auto",
+      "label": "让生产流程自动运转 → 升级自动采矿和熔炼设备，用产出扩建",
+      "position": {
+        "code": "auto",
+        "at": 1192,
+        "size": 19
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "自动生产"
+    },
+    {
+      "id": "steam-2487190",
+      "group": "idle/strong/store",
+      "rule": "actions.balance",
+      "label": "平衡多条生产线 → 调配矿炉动力，选时机卖晶再建楼",
+      "position": {
+        "code": "balance",
+        "at": 935,
+        "size": 26
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "生产线规划取动力分配"
+    },
+    {
+      "id": "phase4d-rayman-origins",
+      "group": "jump/strong/play",
+      "rule": "actions.jump",
+      "label": "连续起跳或跳上平台 → 向前连续起跳，在平台间摘星",
+      "position": {
+        "code": "jump",
+        "field": "play",
+        "at": 1,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "横向起跳"
+    },
+    {
+      "id": "console-super-mario-bros",
+      "group": "jump/strong/play",
+      "rule": "actions.jump",
+      "label": "连续起跳或跳上平台 → 向前连续起跳，在平台间摘星",
+      "position": {
+        "code": "jump",
+        "field": "play",
+        "at": 0,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "跳跃推进"
+    },
+    {
+      "id": "phase4d-prince-two-thrones",
+      "group": "jump/strong/summary",
+      "rule": "actions.jump",
+      "label": "连续起跳或跳上平台 → 向前连续起跳，在平台间摘星",
+      "position": {
+        "code": "jump",
+        "field": "summary",
+        "at": 8,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "连续落点"
+    },
+    {
+      "id": "A2",
+      "group": "jump/strong/summary",
+      "rule": "actions.gap",
+      "label": "跳过断口或障碍 → 控制跳跃高度，越过不同宽度的间隔",
+      "position": {
+        "code": "gap",
+        "field": "summary",
+        "at": 9,
+        "size": 9
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "跳起避障"
+    },
+    {
+      "id": "steam-3219580",
+      "group": "logic/strong/play",
+      "rule": "actions.push",
+      "label": "推动箱子或方块 → 绕到箱子背后，把箱子推入金圈",
+      "position": {
+        "code": "push",
+        "field": "play",
+        "at": 1,
+        "size": 3
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "推箱"
+    },
+    {
+      "id": "steam-736260",
+      "group": "logic/strong/play",
+      "rule": "actions.push",
+      "label": "推动箱子或方块 → 绕到箱子背后，把箱子推入金圈",
+      "position": {
+        "code": "push",
+        "field": "play",
+        "at": 2,
+        "size": 3
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "推箱"
+    },
+    {
+      "id": "console-avowed",
+      "group": "quest/partial/play",
+      "rule": "actions.hire",
+      "label": "招募角色加入阵容 → 招募伙伴，在下一站选两人同行",
+      "position": {
+        "code": "hire",
+        "field": "play",
+        "at": 1,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "招募同伴"
+    },
+    {
+      "id": "lore-rogue-trader",
+      "group": "quest/partial/play",
+      "rule": "actions.hire",
+      "label": "招募角色加入阵容 → 招募伙伴，在下一站选两人同行",
+      "position": {
+        "code": "hire",
+        "field": "play",
+        "at": 0,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "招募同伴"
+    },
+    {
+      "id": "steam-1154030",
+      "group": "quest/partial/store",
+      "rule": "actions.talent",
+      "label": "取得新能力 → 花队伍经验训练伙伴，蓄一次双收技能",
+      "position": {
+        "code": "talent",
+        "at": 1947,
+        "size": 25
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "角色能力只保留一次训练技能"
+    },
+    {
+      "id": "steam-3656800",
+      "group": "quest/partial/store",
+      "rule": "actions.talent",
+      "label": "取得新能力 → 花队伍经验训练伙伴，蓄一次双收技能",
+      "position": {
+        "code": "talent",
+        "at": 145,
+        "size": 17
+      },
+      "released": false,
+      "rating": "待核",
+      "note": "兴趣技能未明确指向角色成长"
+    },
+    {
+      "id": "lore-odyssey",
+      "group": "quest/partial/summary",
+      "rule": "actions.job",
+      "label": "接取委托任务 → 接一份旅途委托，再跳起采果摘星",
+      "position": {
+        "code": "job",
+        "field": "summary",
+        "at": 8,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只保留委托选择"
+    },
+    {
+      "id": "fill-gears-4",
+      "group": "quest/partial/summary",
+      "rule": "actions.skill",
+      "label": "提升角色能力 → 花队伍经验训练伙伴，蓄一次双收技能",
+      "position": {
+        "code": "skill",
+        "field": "summary",
+        "at": 38,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只有能力成长步骤"
+    },
+    {
+      "id": "east-fate-grand-order",
+      "group": "quest/strong/play",
+      "rule": "actions.party",
+      "label": "挑选成员组成队伍 → 招募伙伴，在下一站选两人同行",
+      "position": {
+        "code": "party",
+        "field": "play",
+        "at": 1,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "选择队员组队"
+    },
+    {
+      "id": "lore-space-wolf",
+      "group": "quest/strong/play",
+      "rule": "actions.train",
+      "label": "训练同伴提高能力 → 花队伍经验训练伙伴，蓄一次双收技能",
+      "position": {
+        "code": "train",
+        "field": "play",
+        "at": 2,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "提高队员能力"
+    },
+    {
+      "id": "steam-3748090",
+      "group": "quest/strong/store",
+      "rule": "actions.party",
+      "label": "挑选成员组成队伍 → 招募伙伴，在下一站选两人同行",
+      "position": {
+        "code": "party",
+        "at": 622,
+        "size": 29
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "从英雄中选人"
+    },
+    {
+      "id": "steam-3679080",
+      "group": "quest/strong/store",
+      "rule": "actions.party",
+      "label": "挑选成员组成队伍 → 招募伙伴，在下一站选两人同行",
+      "position": {
+        "code": "party",
+        "at": 1033,
+        "size": 25
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "从英雄中选人"
+    },
+    {
+      "id": "east-golden-spatula",
+      "group": "quest/strong/summary",
+      "rule": "actions.party",
+      "label": "挑选成员组成队伍 → 招募伙伴，在下一站选两人同行",
+      "position": {
+        "code": "party",
+        "field": "summary",
+        "at": 31,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只保留阵容选择"
+    },
+    {
+      "id": "fill-gears-3",
+      "group": "settle/partial/play",
+      "rule": "actions.base",
+      "label": "建设或扩建基地 → 选址建风塔、矿场和工坊，相邻联网才生产",
+      "position": {
+        "code": "base",
+        "field": "play",
+        "at": 1,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "据点替换为联网工坊"
+    },
+    {
+      "id": "west-ac-shadows",
+      "group": "settle/partial/play",
+      "rule": "actions.base",
+      "label": "建设或扩建基地 → 选址建风塔、矿场和工坊，相邻联网才生产",
+      "position": {
+        "code": "base",
+        "field": "play",
+        "at": 2,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "建据点未必要求供能"
+    },
+    {
+      "id": "steam-233860",
+      "group": "settle/partial/store",
+      "rule": "actions.base",
+      "label": "建设或扩建基地 → 选址建风塔、矿场和工坊，相邻联网才生产",
+      "position": {
+        "code": "base",
+        "at": 1348,
+        "size": 12
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "选址建基地"
+    },
+    {
+      "id": "B4",
+      "group": "settle/partial/store",
+      "rule": "actions.facility",
+      "label": "选址建造生产设施 → 选址建风塔、矿场和工坊，相邻联网才生产",
+      "position": {
+        "code": "facility",
+        "at": 1328,
+        "size": 15
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "建工厂并投入生产"
+    },
+    {
+      "id": "east-gujian-3",
+      "group": "settle/partial/summary",
+      "rule": "actions.facility",
+      "label": "选址建造生产设施 → 选址建风塔、矿场和工坊，相邻联网才生产",
+      "position": {
+        "code": "facility",
+        "field": "summary",
+        "at": 30,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "保留工坊选址"
+    },
+    {
+      "id": "lore-drop-assault",
+      "group": "settle/partial/summary",
+      "rule": "actions.base",
+      "label": "建设或扩建基地 → 选址建风塔、矿场和工坊，相邻联网才生产",
+      "position": {
+        "code": "base",
+        "field": "summary",
+        "at": 16,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只取建基地"
+    },
+    {
+      "id": "console-the-last-of-us-part-i",
+      "group": "stealth/strong/play",
+      "rule": "actions.sneak",
+      "label": "潜行绕过警戒区域 → 避开巡游光区，绕到街角投信",
+      "position": {
+        "code": "sneak",
+        "field": "play",
+        "at": 2,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "观察绕行"
+    },
+    {
+      "id": "jp-mgs-delta",
+      "group": "stealth/strong/play",
+      "rule": "actions.sneak",
+      "label": "潜行绕过警戒区域 → 避开巡游光区，绕到街角投信",
+      "position": {
+        "code": "sneak",
+        "field": "play",
+        "at": 2,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "潜行通过"
+    },
+    {
+      "id": "console-detective-pikachu-returns",
+      "group": "story/partial/play",
+      "rule": "actions.clues",
+      "label": "比对或分析线索 → 核对纸条线索，排除错误去向",
+      "position": {
+        "code": "clues",
+        "field": "play",
+        "at": 1,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "证词改为核对纸条"
+    },
+    {
+      "id": "fill-infamous-second-son",
+      "group": "story/partial/play",
+      "rule": "actions.branch",
+      "label": "作出故事抉择 → 在两人间选择帮助对象，信任改变结局",
+      "position": {
+        "code": "branch",
+        "field": "play",
+        "at": 2,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只取抉择后果"
+    },
+    {
+      "id": "steam-5427600",
+      "group": "story/partial/store",
+      "rule": "actions.branch",
+      "label": "作出故事抉择 → 在两人间选择帮助对象，信任改变结局",
+      "position": {
+        "code": "branch",
+        "at": 6986,
+        "size": 35
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只取故事决定"
+    },
+    {
+      "id": "steam-368360",
+      "group": "story/partial/store",
+      "rule": "actions.ration",
+      "label": "在分支间权衡有限物资 → 在不同分支交换和消耗物资，决定末站用途",
+      "position": {
+        "code": "ration",
+        "at": 1052,
+        "size": 11
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "物资折算为末站用途"
+    },
+    {
+      "id": "steam-589530",
+      "group": "story/strong/store",
+      "rule": "actions.trust",
+      "label": "通过选择改变人物关系 → 在两人间选择帮助对象，信任改变结局",
+      "position": {
+        "code": "trust",
+        "at": 1439,
+        "size": 40
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "选择改变信任"
+    },
+    {
+      "id": "steam-4013270",
+      "group": "story/strong/store",
+      "rule": "actions.choices",
+      "label": "选择影响故事发展 → 在两人间选择帮助对象，信任改变结局",
+      "position": {
+        "code": "choices",
+        "at": 2969,
+        "size": 43
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "选项改变结局"
+    },
+    {
+      "id": "east-honkai-impact-3rd",
+      "group": "survive/partial/play",
+      "rule": "actions.dodge",
+      "label": "走位闪躲危险 → 闪避追兵，穿到另一侧选光团",
+      "position": {
+        "code": "dodge",
+        "field": "play",
+        "at": 0,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "闪避时机没有原作招式"
+    },
+    {
+      "id": "east-gujian-3",
+      "group": "survive/partial/play",
+      "rule": "actions.dodge",
+      "label": "走位闪躲危险 → 闪避追兵，穿到另一侧选光团",
+      "position": {
+        "code": "dodge",
+        "field": "play",
+        "at": 1,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "实时走位"
+    },
+    {
+      "id": "steam-4127490",
+      "group": "survive/partial/store",
+      "rule": "actions.bullet",
+      "label": "移动躲开密集弹幕 → 闪避追兵，穿到另一侧选光团",
+      "position": {
+        "code": "bullet",
+        "at": 114,
+        "size": 17
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "躲避来袭"
+    },
+    {
+      "id": "steam-5019800",
+      "group": "survive/partial/store",
+      "rule": "actions.dodge",
+      "label": "走位闪躲危险 → 闪避追兵，穿到另一侧选光团",
+      "position": {
+        "code": "dodge",
+        "at": 1973,
+        "size": 22
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "闪躲一步"
+    },
+    {
+      "id": "console-minecraft-legends",
+      "group": "tactics/partial/play",
+      "rule": "actions.defense",
+      "label": "部署防守设施 → 在路旁选点布灯，覆盖来路护住种子",
+      "position": {
+        "code": "defense",
+        "field": "play",
+        "at": 2,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "防线变成灯光覆盖"
+    },
+    {
+      "id": "lore-blood-bowl-ii",
+      "group": "tactics/partial/play",
+      "rule": "actions.position",
+      "label": "安排战术站位 → 走格换位，到预告地点拦截影兽",
+      "position": {
+        "code": "position",
+        "field": "play",
+        "at": 1,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "回合换位"
+    },
+    {
+      "id": "steam-686810",
+      "group": "tactics/partial/store",
+      "rule": "actions.defense",
+      "label": "部署防守设施 → 在路旁选点布灯，覆盖来路护住种子",
+      "position": {
+        "code": "defense",
+        "at": 3592,
+        "size": 14
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只演示设防落点"
+    },
+    {
+      "id": "steam-4855890",
+      "group": "tactics/partial/store",
+      "rule": "actions.position",
+      "label": "安排战术站位 → 走格换位，到预告地点拦截影兽",
+      "position": {
+        "code": "position",
+        "at": 1641,
+        "size": 15
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "调整站位"
+    },
+    {
+      "id": "jp-triangle-strategy",
+      "group": "tactics/partial/summary",
+      "rule": "actions.position",
+      "label": "安排战术站位 → 走格换位，到预告地点拦截影兽",
+      "position": {
+        "code": "position",
+        "field": "summary",
+        "at": 9,
+        "size": 6
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "多人调整变为单人"
+    },
+    {
+      "id": "D6",
+      "group": "tactics/partial/summary",
+      "rule": "actions.position",
+      "label": "安排战术站位 → 走格换位，到预告地点拦截影兽",
+      "position": {
+        "code": "position",
+        "field": "summary",
+        "at": 11,
+        "size": 4
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只保留选格定位"
+    },
+    {
+      "id": "east-wandering-sword",
+      "group": "tactics/strong/play",
+      "rule": "actions.grid",
+      "label": "在格子上移动换位 → 走格换位，到预告地点拦截影兽",
+      "position": {
+        "code": "grid",
+        "field": "play",
+        "at": 2,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "棋盘移动"
+    },
+    {
+      "id": "console-fire-emblem-engage",
+      "group": "tactics/strong/play",
+      "rule": "actions.grid",
+      "label": "在格子上移动换位 → 走格换位，到预告地点拦截影兽",
+      "position": {
+        "code": "grid",
+        "field": "play",
+        "at": 1,
+        "size": 4
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "回合换位"
+    },
+    {
+      "id": "D4",
+      "group": "tactics/strong/store",
+      "rule": "actions.land",
+      "label": "逐格争夺领地 → 占领相邻地块，夺回格子切断藤蔓",
+      "position": {
+        "code": "land",
+        "at": 845,
+        "size": 13
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只借占格舍弃多人"
+    },
+    {
+      "id": "steam-2781660",
+      "group": "tactics/strong/store",
+      "rule": "actions.tower",
+      "label": "选点布置防御塔 → 在路旁选点布灯，覆盖来路护住种子",
+      "position": {
+        "code": "tower",
+        "at": 533,
+        "size": 12
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "造塔与布灯都是在路径旁设防"
+    },
+    {
+      "id": "lore-storm-ground",
+      "group": "traverse/partial/play",
+      "rule": "actions.detour",
+      "label": "绕开障碍或另寻路线 → 从障碍两侧绕行，寻找下一盏灯",
+      "position": {
+        "code": "detour",
+        "field": "play",
+        "at": 0,
+        "size": 4
+      },
+      "released": false,
+      "rating": "待核",
+      "note": "分支选路可能只有菜单选择"
+    },
+    {
+      "id": "jp-ds3",
+      "group": "traverse/partial/play",
+      "rule": "actions.path",
+      "label": "寻找可通行的路 → 徒步找路，在金灯旁停步点亮",
+      "position": {
+        "code": "path",
+        "field": "play",
+        "at": 1,
+        "size": 4
+      },
+      "released": false,
+      "rating": "仅局部",
+      "note": "只借找路"
+    },
+    {
+      "id": "steam-4171850",
+      "group": "traverse/partial/store",
+      "rule": "actions.foot",
+      "label": "步行穿越场景 → 徒步找路，在金灯旁停步点亮",
+      "position": {
+        "code": "foot",
+        "at": 0,
+        "size": 29
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "徒步找路"
+    },
+    {
+      "id": "west-ac-odyssey",
+      "group": "traverse/partial/store",
+      "rule": "actions.path",
+      "label": "寻找可通行的路 → 徒步找路，在金灯旁停步点亮",
+      "position": {
+        "code": "path",
+        "at": 496,
+        "size": 21
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只借穿越地形"
+    },
+    {
+      "id": "steam-2670630",
+      "group": "workshop/partial/store",
+      "rule": "actions.merchant",
+      "label": "开店经营商品 → 进货烘焙，给顾客报价出售，再添炉",
+      "position": {
+        "code": "merchant",
+        "at": 0,
+        "size": 24
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "开店进销"
+    },
+    {
+      "id": "steam-3417120",
+      "group": "workshop/partial/store",
+      "rule": "actions.harvest",
+      "label": "采收作物 → 采果榨汁，按库存选订单交付",
+      "position": {
+        "code": "harvest",
+        "at": 813,
+        "size": 22
+      },
+      "released": true,
+      "rating": "仅局部",
+      "note": "只取采收"
+    },
+    {
+      "id": "steam-3058360",
+      "group": "workshop/strong/store",
+      "rule": "actions.orders",
+      "label": "制作餐食或处理订单 → 采果榨汁，按库存选订单交付",
+      "position": {
+        "code": "orders",
+        "at": 926,
+        "size": 24
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "制作订单"
+    },
+    {
+      "id": "steam-2715880",
+      "group": "workshop/strong/store",
+      "rule": "actions.process",
+      "label": "把原料加工成产品 → 采果榨汁，按库存选订单交付",
+      "position": {
+        "code": "process",
+        "at": 3706,
+        "size": 34
+      },
+      "released": true,
+      "rating": "一致",
+      "note": "收获加工"
+    }
+  ]
+}

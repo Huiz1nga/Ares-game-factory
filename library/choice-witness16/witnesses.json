@@ -1,0 +1,320 @@
+{
+  "purpose": "只读内测。pairs 由逐段核对得出，只用于提出问题，不参与作品判级或自动换玩法。part 表示可借某一步，ask 表示缺关键动作，exclude 表示依据不足。所有替代需先征得同意。",
+  "pairFields": ["scope", "partialBranch", "boundary"],
+  "pairs": {
+    "救一人→另一人失救": ["ask",null,"二选一时有即时损失，不能把一次救援改成累积好感。"],
+    "增加能力或找新信息→重开检定": ["ask",null,"可否重试发生了变化。若只要核对线索再改一次，另问能否接受 story.switch。"],
+    "回合选位→改变场上位置": ["part","tactics.switch","只留回合内走位与等待。"],
+    "挑选人手→组成小队": ["ask",null,"组队未必是分派。只有明确要分配有限单位到多地，才讨论 dispatch.sweep。"],
+    "核对给定材料→按条件筛除": ["part","deduce.switch","两条给定条件排除不符项。只想按单条提示二选一时，另问能否接受 story.switch。"],
+    "分支抉择→人物存亡": ["ask",null,"需要按人物保留生存结果。若明确接受两方关系耗尽即结束，才讨论 story.sweep。"],
+    "同时推进多人路线→失去支线资格": ["ask",null,"互斥路线会使兼顾双方产生反效果。"],
+    "帮助一方→另一方失去支持": ["part","story.sweep","可借关系此消彼长。归零即结束，不能表现离开后继续。"],
+    "探索地图→发现新任务": ["ask",null,"地图探索开任务与查证后新增对话分开。"],
+    "花钱购入→获得物品": ["ask",null,"购买与两种资源互换的方向不同。若只求固定收支，另问能否接受 story.pulse。"],
+    "调查现场→新增对话或动作": ["ask",null,"要先获得信息才出现新行动。原有选项改答案不够。"],
+    "明确拒绝→同伴永久离队": ["ask",null,"明确拒绝与暂时缺物分开。离队后是否能继续须单问。"],
+    "查看多处任务→指派可用单位": ["part","dispatch.sweep","保留有限单位去向、分头或合派，不区分个体能力。"],
+    "挑选一人→夜间外出": ["ask",null,"一人出门不证明要在多个任务间改派。"],
+    "物资交易→改变持有资源": ["part","story.pulse","只留库存交换。价格、谈判和交换后的实际用途另问。"],
+    "预读下一步→回合内应对": ["part","tactics.switch","对照下一步落点选择走格或等待。"],
+    "选择与秘密并列→因果未明": ["exclude",null,"同段并列缺少前后因果，不给映射。"]
+  },
+  "entries": [
+    {
+      "batch": "review",
+      "id": "steam-1449690",
+      "name": "行尸走肉：最终合集",
+      "pairs": [
+        "救一人→另一人失救"
+      ],
+      "action": "第一季的两人同时遇险时只能救一人。不同答复也可能使人起疑。",
+      "counter": "起疑与救援是两个例子。不能推断信任值直接决定生死。",
+      "limit": "原作第一季的作者说明只适用于合集内该季。需要角色离开后剧情仍继续，就超出现有短局。",
+      "question": "想承担只能救一人的结果，还是维持两位伙伴的信任？",
+      "at": "合集介绍含四季，原作编剧 Jake Rodkin 谈两人遇险的段落。",
+      "urls": [
+        "https://store.steampowered.com/app/1449690/?l=english",
+        "https://blog.playstation.com/archive/2012/04/23/the-walking-dead-game-series-lurches-to-psn-on-wednesday/"
+      ]
+    },
+    {
+      "batch": "review",
+      "id": "steam-632470",
+      "name": "极乐迪斯科：最终剪辑版",
+      "pairs": [
+        "增加能力或找新信息→重开检定"
+      ],
+      "action": "白色检定失败后，提升对应技能或取得相关修正，可重新尝试。",
+      "counter": "红色检定只有一次机会。不能把所有失败都变成免费改口。",
+      "limit": "改口重选原两项无法表现新信息改变可尝试状态，也没有掷骰成功率。",
+      "question": "要靠调查重新获得尝试资格，还是只想看答复后改一次？",
+      "at": "Dani_ZAUM 置顶 FAQ 的 White checks 和 Red checks。开发日志只作设计沿革参考。",
+      "urls": [
+        "https://steamcommunity.com/app/632470/discussions/0/3175526477766541689/",
+        "https://discoelysium.com/devblog/2016/10/06/active-skill-checks"
+      ]
+    },
+    {
+      "batch": "review",
+      "id": "steam-1096530",
+      "name": "索拉斯塔：魔导师之冠",
+      "pairs": [
+        "回合选位→改变场上位置"
+      ],
+      "action": "控制四名角色，在回合内选择站位，环境变化还会影响通路。",
+      "counter": "掷骰决定先后和角色性格影响对话，均不足以证明调查会新增回答。",
+      "limit": "只可借一个位置在平面格子上走或等。没有四人小队、高低差或桌面规则检定。",
+      "question": "想留回合站位，还是掷骰之后才能采取的新行动？",
+      "at": "About This Game 及 Key Features 的小队、环境与垂直空间说明。",
+      "urls": [
+        "https://store.steampowered.com/app/1096530/?l=english"
+      ]
+    },
+    {
+      "batch": "review",
+      "id": "steam-785740",
+      "name": "这就是警察2",
+      "pairs": [
+        "回合选位→改变场上位置",
+        "挑选人手→组成小队"
+      ],
+      "action": "先从可用人员中挑队员，特定任务再直接操控他们按回合选位。",
+      "counter": "挑人组成一队与在几处同时分工不同。此说明也没有保证证物能开启新选项。",
+      "limit": "要先选人再走格子就缺了组队环节。不能把两艘通用飞艇说成有个性的人员。",
+      "question": "更在意谁能出勤、派去哪里，还是到场后每回合怎么走？",
+      "at": "THQ Nordic 2018 年 4 月战术功能说明，开头两段。",
+      "urls": [
+        "https://thqnordic.com/news/in-new-trailer-story-driven-police-strategy-game-unveils-its-tactical-combat-features"
+      ]
+    },
+    {
+      "batch": "review",
+      "id": "steam-2881370",
+      "name": "感谢你的投递",
+      "pairs": [
+        "核对给定材料→按条件筛除"
+      ],
+      "action": "按当天要求检查简历、证明材料，决定录用或淘汰。",
+      "counter": "可以质疑求职者，未说明查出问题后才出现录用或拒绝键。",
+      "limit": "只借核对两条条件后排除。没有政策逐日变化、道德取舍或招聘后果。",
+      "question": "你要查出材料矛盾，还是明知不合规也能破例录用？",
+      "at": "关于此游戏，按每日招聘要求筛选的段落。",
+      "urls": [
+        "https://store.steampowered.com/app/2881370/?l=schinese"
+      ]
+    },
+    {
+      "batch": "review",
+      "id": "steam-1281590",
+      "name": "黑相集：灰冥界",
+      "pairs": [
+        "分支抉择→人物存亡"
+      ],
+      "action": "决定是否与另一方合作，故事有不同结果。制作组确认五位可操作角色都有生还或死亡的可能。",
+      "counter": "关系系统和生死分支并存，不能认定某个信任阈值会直接让一人退出。",
+      "limit": "关系耗尽会结束本机短局，不能保留幸存者群像、持续分支或多人协作。",
+      "question": "要保住关系还是让不同幸存者接着走下去？",
+      "at": "商店的阵营合作说明和发行商访谈首问中的制作组答复。",
+      "urls": [
+        "https://store.steampowered.com/app/1281590/?l=english",
+        "https://en.bandainamcoent.eu/the-dark-pictures/news/house-of-ashes-ask-me-anything-supermassive-games"
+      ]
+    },
+    {
+      "batch": "review",
+      "id": "steam-3069120",
+      "name": "不恋爱就完蛋了",
+      "pairs": [
+        "同时推进多人路线→失去支线资格"
+      ],
+      "action": "同一周目同时追求多位对象将进不了支线。",
+      "counter": "明确的是路线互斥。不能推断某人不信任而退队，也不能推断支线因调查解锁。",
+      "limit": "两边兼顾的玩法可能正好鼓励相反的行为。需要路线互斥时不建议替换。",
+      "question": "你要坚持一条线才进得去，还是在两方之间维持关系？",
+      "at": "关于此游戏，排雷说明第 3 条。",
+      "urls": [
+        "https://store.steampowered.com/app/3069120/?l=schinese"
+      ]
+    },
+    {
+      "batch": "review",
+      "id": "steam-2936290",
+      "name": "The Life and Suffering of Prince Jerian",
+      "pairs": [
+        "帮助一方→另一方失去支持"
+      ],
+      "action": "决定扶持哪一方，帮助一方会失去另一方的支持。",
+      "counter": "失去阵营支持没有证明一个人马上离队。国库紧张也没有证明具体资源兑换。",
+      "limit": "可展示双方关系此消彼长，不能模拟政治集团、终身治理和具体人物去留。",
+      "question": "要两边支持难兼顾，还是要有人离开以后政局继续变化？",
+      "at": "About This Game，选择盟友、资助与失去支持一段。",
+      "urls": [
+        "https://store.steampowered.com/app/2936290/?l=english"
+      ]
+    },
+    {
+      "batch": "review",
+      "id": "steam-3816120",
+      "name": "重生2我独自逆袭",
+      "pairs": [
+        "探索地图→发现新任务",
+        "花钱购入→获得物品"
+      ],
+      "action": "在地图探索可开启任务，挣钱后能购物提升能力。不同属性还会影响剧情和结局。",
+      "counter": "探索开任务、属性影响结局与花钱购物是三件事。没有证据把它们串成一次对话检定。",
+      "limit": "选购物只可借付出一种资源取得另一种。不能表现城市探索、人物养成或隐藏任务。",
+      "question": "最想保留的是找隐藏任务、花钱变强，还是属性改变结局？",
+      "at": "关于此游戏，养成系统与赚钱、道具两段。",
+      "urls": [
+        "https://store.steampowered.com/app/3816120/?l=schinese"
+      ]
+    },
+    {
+      "batch": "comparison",
+      "id": "steam-1222140",
+      "name": "底特律：化身为人",
+      "pairs": [
+        "调查现场→新增对话或动作"
+      ],
+      "action": "开场探索细节有机会多出对话或行动。",
+      "counter": "同一说明指出，另一些发现只补充动机。发现线索本身不保证选项改变。",
+      "limit": "PlayStation 官方试玩文章只说明开头场景。给定线索选路无法让新动作出现。",
+      "question": "少调查一步就少一个选项，这点必须保留吗？",
+      "at": "PlayStation Blog 的前半小时体验，谈好奇探索与对话树的段落。",
+      "urls": [
+        "https://blog.playstation.com/archive/2018/04/23/7-things-youll-notice-in-your-first-30-minutes-of-detroit-become-human"
+      ]
+    },
+    {
+      "batch": "comparison",
+      "id": "B2",
+      "name": "博德之门 3",
+      "pairs": [
+        "明确拒绝→同伴永久离队"
+      ],
+      "action": "明确表示永远不会提供物品会令一位同伴永久离队。",
+      "counter": "修补说明专门区分当下未交与明确拒绝。不能说一次没递交就必然离队。",
+      "limit": "只引用第 17 号热修时的具体条件，未推断现在的次数。短局无法在离队后保留其余成员继续游玩。",
+      "question": "要一句话决定去留，还是允许多次选择累积到离队？",
+      "at": "Larian Hotfix 17，Gale 离队说明及后面的临时修正解释。",
+      "urls": [
+        "https://baldursgate3.game/news/hotfix-17-now-live_107"
+      ]
+    },
+    {
+      "batch": "comparison",
+      "id": "steam-2172010",
+      "name": "Until Dawn",
+      "pairs": [
+        "分支抉择→人物存亡"
+      ],
+      "action": "在多位角色的剧情中作选择，影响谁能生还。",
+      "counter": "场景可调查不等于每件收集物都会改变之后可按的操作。",
+      "limit": "核对的是 PC 重制版。现有两人关系短局没有八位人物的独立生存状态。",
+      "question": "要的是谁能留下的多种组合，还是只要保住两方关系？",
+      "at": "Game Overview 与 Their fate in your hands。",
+      "urls": [
+        "https://store.steampowered.com/app/2172010/?l=english"
+      ]
+    },
+    {
+      "batch": "comparison",
+      "id": "phase4c-papers-please",
+      "name": "请出示文件",
+      "pairs": [
+        "核对给定材料→按条件筛除"
+      ],
+      "action": "检查来人文件和相关资料，再决定放行或拒绝等处置。",
+      "counter": "有检查和裁决，并不能证明某个文件会让新按钮出现。",
+      "limit": "可借矛盾排除。不能保留多种处置、制度压力和家庭代价。",
+      "question": "主要想比对矛盾，还是要承担放行或拒绝的后果？",
+      "at": "About This Game 末段对资料和决定的描述。",
+      "urls": [
+        "https://store.steampowered.com/app/239030/?l=english"
+      ]
+    },
+    {
+      "batch": "comparison",
+      "id": "steam-2592160",
+      "name": "Dispatch 超英派遣中心",
+      "pairs": [
+        "查看多处任务→指派可用单位"
+      ],
+      "action": "从地图查看发生中的事件，再选合适的人员出动。",
+      "counter": "选谁处理事件有直接依据。关系和立场受影响不能推出信任归零必退队。",
+      "limit": "双艇可以分头或合派，不能表现不同能力、成长或办公室关系。",
+      "question": "更在意两处同时缺人，还是要考虑每个成员擅长什么？",
+      "at": "About This Game，战略地图分派和成员特性两段。",
+      "urls": [
+        "https://store.steampowered.com/app/2592160/?l=english"
+      ]
+    },
+    {
+      "batch": "comparison",
+      "id": "steam-282070",
+      "name": "This War of Mine",
+      "pairs": [
+        "挑选一人→夜间外出",
+        "物资交易→改变持有资源"
+      ],
+      "action": "夜间挑一名成员外出找物品，白天可在住处交易。",
+      "counter": "单人外出没有说明多路并行。昼夜分工与交易不能合并成一套飞艇调度。",
+      "limit": "只借物资收支需另行确认。不保留角色差异、夜间探索或交易对象与报价。",
+      "question": "想要挑谁夜里出去，还是想权衡用哪种物资换另一种？",
+      "at": "ABOUT THIS WAR OF MINE，昼夜周期一段。",
+      "urls": [
+        "https://store.steampowered.com/app/282070/?l=english"
+      ]
+    },
+    {
+      "batch": "comparison",
+      "id": "D7",
+      "name": "卡坦岛宇宙",
+      "pairs": [
+        "物资交易→改变持有资源"
+      ],
+      "action": "基础桌游中按建设缺口用多余资源换到缺少的材料。",
+      "counter": "买卖材料不代表派人，交易后可建设也不等于线路调度。",
+      "limit": "只讨论应用里的基础桌游。两种存量互换没有多人议价、地块建设或扩展规则。",
+      "question": "只要换资源，还是必须有人可以还价、拒绝交易？",
+      "at": "数字版商店 The board game 与 CATAN 官网基础规则介绍的交易段。",
+      "urls": [
+        "https://store.steampowered.com/app/544730/?l=english",
+        "https://www.catan.com/catan"
+      ]
+    },
+    {
+      "batch": "comparison",
+      "id": "D3",
+      "name": "陷阵之志",
+      "pairs": [
+        "预读下一步→回合内应对"
+      ],
+      "action": "读出对方下一步意图，再选本回合应对方式保护建筑。",
+      "counter": "预告的行动是公开信息。它不会自动构成搜证开新选项或异地派人。",
+      "limit": "单位置走格与等待只能表现预判。没有多单位协同与多座建筑联动。",
+      "question": "要根据预告卡住下一格，还是给不同单位分别安排任务？",
+      "at": "Key Features 的 Defend the Cities 和 Perfect Your Strategy。",
+      "urls": [
+        "https://store.steampowered.com/app/590380/?l=english"
+      ]
+    },
+    {
+      "batch": "comparison",
+      "id": "steam-1703340",
+      "name": "史丹利的寓言：终极豪华版",
+      "pairs": [
+        "选择与秘密并列→因果未明"
+      ],
+      "action": "探索并作选择，叙事也可能剥夺选择。介绍另提到可发现秘密。",
+      "counter": "未说明具体哪个秘密改变了哪条选择，也没有指明同伴去留或物资损益。",
+      "limit": "不得凭选择、秘密或剧情标签借用任一现有规则。",
+      "question": "能举出一项发现之后才会出现的行动吗？",
+      "at": "About This Game 开头和 What’s New。",
+      "urls": [
+        "https://store.steampowered.com/app/1703340/?l=english"
+      ]
+    }
+  ]
+}

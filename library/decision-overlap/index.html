@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这一步，改变下一步吗？ · 造场</title>
+<link rel="stylesheet" href="./lab.css">
+<main>
+<header><div class="brand"><i aria-hidden="true"></i> 造场 <span>／ 规则实验</span></div><small>离线演练 · 不改草稿</small></header>
+<h1>这一步，改变下一步吗？</h1>
+<nav aria-label="已验证的动作组合">
+  <button data-case="reinvest">报价 × 添炉</button>
+  <button data-case="neighbor">选址 × 邻摆</button>
+  <button data-case="bridge">踩板 × 换人</button>
+</nav>
+<section id="stage">
+  <div class="line"><h2 id="title"></h2><span id="host"></span></div>
+  <p id="effect"></p>
+  <div class="boards">
+    <article><h3><b>甲</b><span id="left"></span></h3><canvas width="960" height="540" id="a" aria-label="甲的实际局面"></canvas><output id="a-result"></output></article>
+    <article><h3><b>乙</b><span id="right"></span></h3><canvas width="960" height="540" id="b" aria-label="乙的实际局面"></canvas><output id="b-result"></output></article>
+  </div>
+  <div class="tools">
+    <button id="same"></button>
+    <button id="before">退回这一步</button>
+    <button id="ordinary"></button>
+  </div>
+  <p id="outcome" role="status"></p>
+  <p class="note" id="detail"></p>
+</section>
+<section class="check">
+  <h2>换两个动作，看看能留下什么</h2>
+  <div class="pick">
+    <label>先做<select id="first"></select></label>
+    <button id="swap" aria-label="互换先后">⇆</button>
+    <label>再做<select id="second"></select></label>
+  </div>
+  <div class="line"><strong id="status"></strong><button id="open">看这组实验</button></div>
+  <p id="reply"></p><p class="note" id="limit"></p>
+</section>
+<footer>只演示已验证的三组操作。每次确认都向两局送入同一串按键，逻辑每秒 60 帧。回放跳到按键结果，未调整规则或分数。</footer>
+</main>
+<script type="module" src="./demo.mjs"></script>
+</html>

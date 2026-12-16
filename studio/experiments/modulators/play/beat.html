@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>一招两局 · 玩法试验场</title>
+<style>
+:root{--paper:#f7f3e9;--ink:#172e36;--acid:#daef63;--orange:#ee502a;--line:#cdcbbf;--muted:#516468;--leaf:#006752;color:var(--ink);font:16px/1.5 system-ui,'Microsoft YaHei UI','PingFang SC',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font-variant-numeric:tabular-nums}
+main,header{width:min(1120px,94%);margin:auto}
+header,.brand,nav,.bar,.lane footer,.rule,.keys,.summary,.dial,.band,.beat{display:flex;align-items:center;justify-content:space-between}
+header{padding:22px 0 18px;border-bottom:1px solid var(--ink);gap:16px}
+.brand{gap:12px;font-size:21px;font-weight:900;letter-spacing:.06em}
+.logo{display:block;width:36px;height:28px;border-radius:5px;background:linear-gradient(115deg,var(--orange) 43%,transparent 44% 55%,var(--ink) 56%);transform:skewX(-11deg)}
+.brand small,.muted,.end{font-weight:500;color:var(--muted);font-size:13px;letter-spacing:.02em}
+nav{gap:5px}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{font-weight:700;border:0;background:none;padding:0;min-height:44px;user-select:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #128eac;outline-offset:2px}
+button:active{transform:translateY(1px)}
+nav button{padding:0 15px;font-size:15px;border-radius:24px}
+nav button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+button:hover{filter:brightness(1.1)}
+[hidden]{display:none!important}
+.bar{gap:8px;margin:21px 0 12px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3.1vw,38px);letter-spacing:-.025em;line-height:1.25}
+#tag{font-size:13px;color:#b3351a;font-weight:800;letter-spacing:.1em}
+#reset{font-size:14px;white-space:nowrap;border-bottom:1px solid var(--ink);min-height:34px}
+.desk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(348px,1fr);grid-template-areas:"lanes knob" "lanes scores";gap:14px 28px;align-items:start}
+#lanes{grid-area:lanes;display:grid;gap:14px}
+.lane{position:relative;background:white;border-radius:17px;overflow:hidden;border:1px solid #1d323728}
+.lane canvas{display:block;width:100%;aspect-ratio:4/1}
+.lane footer{padding:10px 14px;gap:7px;font-size:15px;font-weight:600}
+.lane i{font:bold normal 14px system-ui;display:inline-block;border-radius:4px;padding:3px 7px;margin-right:7px;color:white;background:var(--ink)}
+.lane:nth-child(2) i{background:var(--acid);color:var(--ink)}
+.lane strong{font-size:23px;line-height:1.3;white-space:nowrap}
+.lane .why{flex:1;color:var(--muted);font-size:14px}
+.knob{grid-area:knob;padding:21px;background:var(--ink);color:white;border-radius:18px}
+#intro{font-size:15px;line-height:1.65}
+.rule{margin-top:12px;font-size:14px;color:#dcf1ee}
+.rule output{color:var(--acid);font:bold 21px system-ui}
+.dial{gap:10px}
+.dial button{font:24px system-ui;width:44px;flex:none}
+.dial button[disabled]{opacity:.45}
+input{width:100%;height:40px;margin:0;accent-color:var(--acid);min-width:64px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.keys button{border-radius:10px;border:1px solid #adc4c4;min-height:50px}
+.keys button[aria-pressed=true]{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+.keys button[aria-pressed=true]:before{content:'▶';margin-right:6px;font-size:.7em}
+.knob .muted{color:#c5d4d7;margin-top:10px;font-size:13px}
+.beat{gap:10px;margin-top:8px;padding-top:9px;border-top:1px solid #57717e}
+.beat button{padding:0 13px;white-space:nowrap;background:#fdd8ba;color:var(--ink);border-radius:8px}
+.beat span{font-size:13px}
+.scores{grid-area:scores}
+.summary{font-size:16px;line-height:1.4;font-weight:700;gap:6px;margin-bottom:6px}
+.summary span{font-size:13px;border-radius:5px;background:var(--acid);padding:4px 9px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;text-align:center}
+th,td{padding:6px 3px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+th{font-size:14px;font-weight:550}
+td.win{background:#dbe7d7;color:#005645;font-weight:800}
+.band{margin:9px 0 0;gap:4px;align-items:stretch}
+.band div{flex:1;text-align:center;font-size:13px;line-height:1.55;padding:5px;border-radius:6px;background:#e8e7dd}
+.band div[data-win="1"]{background:#fbd8c7}
+.band div[data-win="0"]{background:#d5e8e5}
+.note{margin-top:18px;border-top:1px solid var(--ink);padding:16px 0 32px;display:grid;grid-template-columns:1.5fr 1fr;gap:14px 28px}
+h2{font-size:16px}
+#shift{font-size:17px;margin:6px 0}
+details{font-size:14px}
+summary{cursor:pointer;font-weight:700;line-height:1.7;min-height:34px}details{overflow-wrap:anywhere}
+details p{margin-top:8px}#brief{user-select:all;background:#d5e8e5;padding:10px;border-radius:6px}
+.end{font-size:13px;margin-top:7px}
+@media(max-width:870px){
+ main,header{width:min(650px,94%)}
+ header{flex-wrap:wrap;padding:12px 0;gap:8px}
+ nav{width:100%}nav button{padding:0 5px;flex:1}
+ .desk,.note{grid-template-columns:1fr;gap:12px}
+ .desk{grid-template-areas:"knob" "lanes" "scores"}
+ .bar{margin:14px 0 10px}
+ .knob{padding:15px}
+ .knob .muted{margin-top:8px}
+}
+@media(max-width:520px){
+ header{padding:9px 0;gap:5px}
+ .brand{font-size:17px;gap:9px}
+ .logo{width:26px;height:21px}
+ nav{gap:1px}nav button{font-size:14px;min-height:38px}
+ .bar{margin:10px 0 9px}
+ #tag{font-size:11px;letter-spacing:.05em}
+ h1{font-size:clamp(18px,5.4vw,25px)}
+ #reset{font-size:13px}
+ .knob{border-radius:12px;padding:11px 12px}
+ #intro{font-size:14px;line-height:1.45}
+ .rule{margin-top:6px}
+ .rule output{font-size:17px}
+ .dial button{font-size:22px}
+ .keys{margin-top:0}
+ .keys button{font-size:15px;min-height:44px}
+ .knob .muted{margin-top:6px;font-size:12px}
+ .lane{border-radius:11px}
+ #lanes{gap:8px}
+ .lane footer{display:grid;grid-template-columns:auto 1fr;gap:0 5px;padding:6px 10px;font-size:14px}
+ .lane .why{grid-column:1;grid-row:2;font-size:13px}
+ .lane strong{grid-column:2;grid-row:1/3;text-align:right;font-size:19px}
+ .lane i{font-size:12px;padding:1px 5px;margin-right:5px}
+ .summary,h2,#shift{font-size:15px}
+ th{font-size:13px}.band div{font-size:12px;padding:5px 2px}
+ .note{margin-top:14px;padding-top:12px}
+}
+</style>
+<header><div class="brand"><span class="logo" aria-hidden="true"></span>一招两局 <small>玩法试验场</small></div>
+<nav aria-label="选择试验"></nav></header>
+<main>
+<div class="bar"><div><div id="tag"></div><h1></h1></div><button id="reset">↺ 复位</button></div>
+<div class="desk">
+<div class="knob">
+<p id="intro"></p>
+<label class="rule" for="value"><span id="label"></span><output id="readout"></output></label>
+<div class="dial"><button id="minus" aria-label="减小">−</button><input type="range" id="value"><button id="plus" aria-label="增大">+</button></div>
+<div class="keys"><button id="k0"></button><button id="k1"></button></div>
+<div class="beat" hidden><button id="tap">点两下</button><span id="tempo" aria-live="polite"></span></div>
+<p class="muted">点动作让两局一起重放。拖动滑杆只改 B 局。</p>
+</div>
+<div id="lanes" aria-live="polite" aria-atomic="true"></div>
+<div class="scores">
+<div class="summary"><b id="lead"></b><span id="flip"></span></div>
+<table><thead><tr><th id="unit"></th><th id="ha"></th><th id="hb"></th></tr></thead><tbody id="grid"></tbody></table>
+<div class="band" aria-label="不同参数下的最高收益动作" id="bands"></div>
+</div>
+</div>
+<section class="note"><div><h2>什么时候换招？</h2><p id="shift"></p></div>
+<div><details><summary>复现步骤与设计依据</summary><p id="brief"></p><p id="limit" class="muted"></p><div id="notes"></div></details>
+<p class="end">原创模拟 · 数值均为试验设定 · 无需联网</p></div>
+</section></main>
+<script src="./beat.js"></script></html>

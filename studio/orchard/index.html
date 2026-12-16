@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-target="3" data-difficulty="easy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf5e3">
+  <title>橘子山小铺 · 造场</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="orange" viewBox="0 0 48 48">
+    <path d="M24 15Q20 5 13 5" fill="none" stroke="#584526" stroke-width="3" stroke-linecap="round"/>
+    <path d="M23 13Q24 0 43 3Q40 17 23 13" fill="#298058"/>
+    <path d="M24 13Q43 8 44 27C46 49 5 53 4 28Q3 11 24 13Z" fill="#ef761d"/>
+    <ellipse cx="22" cy="26" rx="17" ry="14" fill="#ffa52c"/>
+    <path d="M11 24Q13 19 17 19" stroke="#fff1a5" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M19 13Q25 20 30 13Z" fill="#718732"/>
+  </symbol>
+  <symbol id="coin" viewBox="0 0 48 48">
+    <circle cx="24" cy="25" r="20" fill="#e49224"/><circle cx="24" cy="23" r="18" fill="#ffdc57" stroke="#ffbe32" stroke-width="3"/>
+    <path d="m24 10 4 8 9 2-7 6 1 9-7-4-8 4 2-9-7-6 9-2Z" fill="#d68c13"/>
+  </symbol>
+  <symbol id="bottle" viewBox="0 0 48 48">
+    <path d="M17 7H31V16Q38 21 38 27V40Q38 45 32 45H16Q10 45 10 40V27Q10 21 17 16Z" fill="#ffffdf" stroke="#486949" stroke-width="2.5"/>
+    <path d="M13 25H35V40Q35 42 31 42H17Q13 42 13 40Z" fill="#ff9e0e"/><rect x="15" y="3" width="18" height="7" rx="2" fill="#e06833"/>
+    <path d="M10 28H38V37H10Z" fill="#ffedb2"/><circle cx="24" cy="32" r="6" fill="#ff811d"/><path d="M24 27Q25 21 31 23Q30 28 24 27" fill="#388959"/>
+  </symbol>
+  <symbol id="bucket" viewBox="0 0 48 48">
+    <path d="M10 23Q23-12 38 23" fill="none" stroke="#8c5025" stroke-width="4"/>
+    <circle cx="15" cy="22" r="8" fill="#ff8b20"/><circle cx="33" cy="22" r="8" fill="#ef6f0f"/><circle cx="24" cy="18" r="9" fill="#ffb232"/>
+    <path d="M4 23H44L38 43H10Z" fill="#c47a38"/><path d="M6 29H42M8 37H40" stroke="#ffce7e" stroke-width="3"/><rect x="2" y="21" width="44" height="6" rx="3" fill="#96542b"/>
+  </symbol>
+  <symbol id="press" viewBox="0 0 48 48">
+    <path d="M8 16H40L34 43H14Z" fill="#f9e6ad" stroke="#a46023" stroke-width="2.5"/>
+    <path d="M12 24H37L33 41H15Z" fill="#e58626"/><path d="M20 25V40M28 25V40" stroke="#fff0a9" stroke-width="3"/>
+    <rect x="22" y="3" width="5" height="18" rx="2" fill="#6c6d46"/><path d="M10 6H38" stroke="#538158" stroke-width="6" stroke-linecap="round"/>
+    <rect x="5" y="16" width="38" height="6" rx="3" fill="#9a562c"/><rect x="10" y="39" width="28" height="6" rx="3" fill="#9a562c"/>
+  </symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C9 7 4 12 5 16a7 7 0 0 0 14 0C20 12 15 7 12 2" fill="#4a97cd"/><path d="M8 15q0 3 3 3" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M12 21V12Q4 14 2 5Q10 4 12 12Q13 1 23 2Q21 13 12 12" stroke="#497c3d" stroke-width="2" fill="#83b957"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle fill="#f4a61e" cx="12" cy="12" r="6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" stroke="#be7210" stroke-width="2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7 7-7-7 7-7"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11A8 8 0 1 1 5 17M4 4v7h7"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="hand" viewBox="0 0 24 24"><path d="M7 13V4a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v4-3a1.5 1.5 0 0 1 3 0v4-2a1.5 1.5 0 0 1 3 0v5q0 7-7 7-4 0-6-4l-3-5q-1-3 2-2Z"/></symbol>
+</defs></svg>
+<header class="wrap">
+  <div class="wordmark"><svg aria-hidden="true"><use href="#orange"/></svg><h1>橘子山小铺</h1></div>
+  <nav><a class="online" href="/studio/highlights/"><svg class="line"><use href="#back"/></svg>精选作品</a><a class="online" href="/studio/forge/">三款创作<svg class="line"><use href="#arrow"/></svg></a><a class="online" href="./pass-along/橘子山小铺-可改版-轻松-3瓶.html" target="_blank" rel="noopener" title="新开轻松 3 瓶版，可改目标和难度，另存给朋友">可改分享版 ↗</a></nav>
+  <div class="tools">
+    <button id="help">玩法</button>
+    <button id="restart" aria-label="重开"><svg class="line"><use href="#reset"/></svg><span>重开</span></button>
+    <button id="settings"><svg class="line"><use href="#tune"/></svg>改一版</button>
+    <button id="download"><svg class="line"><use href="#save"/></svg>下载<span>离线版</span></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="field" aria-label="橘园与苗圃">
+    <div class="scene">
+      <canvas id="view" width="1100" height="740" tabindex="0" aria-label="在树上点选橘子，按住或松开调整力度。也可用左右键选果，按空格拉枝。"></canvas>
+      <div class="stats">
+        <span id="bag"><svg><use href="#bucket"/></svg>果袋 <b id="fruit">0 / 4</b></span>
+        <span><svg><use href="#coin"/></svg><b id="coins">0</b> 币</span>
+        <span><svg><use href="#bottle"/></svg>交付 <b id="score">0 / 3</b></span>
+      </div>
+      <svg id="flight" hidden aria-hidden="true"><use href="#orange"/></svg>
+    </div>
+    <div class="garden">
+      <div class="garden-label"><strong>小苗圃</strong><span id="round">第 0 轮</span><small>浇水后换轮，两轮成熟</small></div>
+      <div id="beds"></div>
+      <button id="advance"><svg><use href="#sun"/></svg>换轮</button>
+    </div>
+  </section>
+  <aside class="shop" aria-label="采收和经营">
+    <div class="instruction">
+      <div class="eyebrow"><b id="stage">首单 · 第 1 步</b><span id="level">轻松</span></div>
+      <h2 id="task">先采两颗橘子</h2>
+      <p id="tip"></p>
+    </div>
+    <div class="harvest">
+      <div class="meter-row"><b id="force">力度 0%</b><span id="progress">绿区累计 0.0 / 0.9 秒</span></div>
+      <div id="meter" role="meter" aria-label="采果力度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="needle"></div></div>
+      <div class="labels"><span>加力</span><b>保持</b><span>松手</span></div>
+      <button id="pull"><svg class="line"><use href="#hand"/></svg><span>按住拉枝</span><kbd>空格</kbd></button>
+    </div>
+    <div class="counter">
+      <button id="process"><svg><use href="#press"/></svg><span>榨汁<small>2 果制 1 瓶</small></span></button>
+      <button id="deliver"><svg><use href="#bottle"/></svg><span>交付<small>1 瓶赚 8 币</small></span></button>
+    </div>
+    <div class="market">
+      <button id="sell"><span>回售鲜果</span><small id="price">每颗 3 币</small></button>
+      <button id="expand"><span>扩充果袋</span><small id="cost">10 币换 7 格</small></button>
+    </div>
+    <div class="stock" aria-hidden="true"><span>果袋</span><div id="slots"></div><svg class="line"><use href="#arrow"/></svg><div id="shelf"></div></div>
+    <div id="message" role="status" aria-live="polite"></div>
+  </aside>
+</main>
+<dialog id="popup" aria-labelledby="dialog-title"></dialog>
+<output id="toast" hidden></output>
+</body>
+</html>

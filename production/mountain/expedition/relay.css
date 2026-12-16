@@ -1,0 +1,15 @@
+.hand{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0 0;margin-top:18px;border-top:1px solid #354357}
+.hand div{display:grid;gap:3px}.hand b{font-size:15px}.hand div span,.return-card>span{font-size:13px;color:#adbed6}
+.hand button,.return-card button{font-size:14px;min-height:44px;background:#25333e;border:1px solid #465768;color:#ecf6fb;font-weight:700;padding:8px 17px;border-radius:10px;min-width:max-content}
+.hand button span{color:var(--lime);margin-left:4px}.hand button:disabled{opacity:.42}
+.hand button:hover:enabled,.return-card button:hover:enabled{background:#394e58}
+.return-card{border:1px solid #465768;border-radius:16px;background:linear-gradient(135deg,#233546,#142536);padding:15px 19px;margin-bottom:20px;display:grid;gap:5px}
+.return-card strong{font-size:21px}.return-card button{place-self:start;min-height:39px;margin-top:5px}
+.card-actions{display:grid;grid-template-columns:1.32fr 1fr;gap:10px}
+.card-actions button{width:100%;min-height:44px;padding:8px}
+.card-actions #race{background:var(--lime);color:#111923}
+.card-actions button:disabled{opacity:.54;cursor:default}
+.card-actions #race:hover:enabled{background:#eafa89}
+.big .hand{display:none}
+@media(max-width:570px){.hand{align-items:stretch;flex-direction:column;gap:9px}.hand button{font-size:16px}.exports button{white-space:nowrap}.tools #reopen{color:var(--lime);padding:6px 3px}.nav .tools{gap:3px}.nav .tools button{padding:6px 4px}.viewer .exports .cta{font-size:14px}}
+@media(max-width:359px){.nav .tools button{font-size:12px;padding:6px 2px}.nav #reset svg{display:none}.nav .logo{font-size:17px}.nav .logo svg{width:22px}}

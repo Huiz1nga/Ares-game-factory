@@ -1,0 +1,8 @@
+#routes [data-key="tour"]{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:1em}
+#routes [data-key="tour"]::after{content:'四项连赛';font-weight:500;font-size:12px;opacity:.8}
+#routes [hidden]{display:none!important}
+#tweak{display:none;flex-shrink:0}
+@media(orientation:landscape) and (max-height:520px){.big .viewer .state{display:none}.big .viewer{padding:0 6px 5px}.big .viewer .heading{min-height:38px;height:38px;margin-bottom:3px}.big .viewer #tweak{font-size:12px;line-height:16px;padding:7px 12px}.big .heading .mode button{min-height:29px;height:29px}}
+.big #tweak{display:block;background:var(--lime);color:#122030;border:0;border-radius:9px;font-size:14px;font-weight:800;padding:9px 16px}
+.big .heading #name{font-weight:600;color:#bbc9da;font-size:15px}
+@media(max-width:650px){.big .heading #name{display:none}.big #tweak{font-size:13px;padding:8px 12px}}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>晚归灯 · 暮岬</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c2235;color:#fff1d4;font-family:system-ui,"Microsoft YaHei",sans-serif;user-select:none}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:crosshair}
+header,footer{pointer-events:none;position:absolute;left:6vw}
+header{top:7vh}h1{font-family:"Songti SC",SimSun,serif;font-size:clamp(34px,8.6vh,84px);letter-spacing:.16em;margin:.18em 0 0;font-weight:500}
+small{font:600 clamp(10px,1.55vh,15px) system-ui;letter-spacing:.28em;color:#ffcf9d}
+footer{bottom:7vh;line-height:1.5}#status{font-size:clamp(18px,3.3vh,34px);font-weight:550;letter-spacing:.08em}
+#hint{margin-top:.43em;font-size:clamp(13px,2.1vh,22px);letter-spacing:.07em;color:#c2d9df}
+</style></head>
+<body>
+<canvas aria-label="海面右侧有座红白相间的灯塔。轻点顶部灯室或按空格点灯。"></canvas>
+<header><small>暮 岬　 /　 18 : 42</small><h1>晚归灯</h1></header>
+<footer><div id="status" role="status" aria-live="polite">远船在等一个信号</div><div id="hint"></div></footer>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),hud=document.querySelector('#status'),hint=document.querySelector('#hint');
+const tau=Math.PI*2, {sin,cos}=Math, coarse=matchMedia('(pointer: coarse)').matches;
+let W,L,ignition=null,miss=null,answered=false;
+const prompt=coarse?'轻点灯塔顶部的灯室':'点击灯室，或按空格点灯';
+hint.textContent=prompt;
+function resize(){
+ const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);
+ canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);
+ W=720*r.width/r.height; L=.68*W;
+ g.setTransform(canvas.width/W,0,0,canvas.height/720,0,0);
+}
+resize();addEventListener('resize',resize);
+function act(x,y){
+ const now=performance.now();
+ if(ignition!==null){
+   if(!answered || Math.hypot(x-L,y-275)>68)return;
+   ignition=null;answered=false;hud.textContent='远船在等一个信号';hint.textContent=prompt;return;
+ }
+ if(Math.hypot(x-L,y-275)>68){
+   miss={x,y,at:now};hud.textContent='信号落空';hint.textContent='再试一次，点亮塔顶的光圈';return;
+ }
+ miss=null;ignition=now;hud.textContent='航标已亮 · 等待回音';hint.textContent='看，海面上的帆船…';
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ const b=canvas.getBoundingClientRect();act((e.clientX-b.left)*W/b.width,(e.clientY-b.top)*720/b.height);
+});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)act(L,275)}});
+function fill(c){g.fillStyle=c;g.fill()}
+function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function poly(c,...p){g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();fill(c)}
+function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,tau);fill(c)}
+function line(x,y,u,v,c,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function ring(x,y,r,c,w){g.beginPath();g.arc(x,y,r,0,tau);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function gradient(y,z,...colors){const v=g.createLinearGradient(0,y,0,z);colors.forEach((c,i)=>v.addColorStop(i/(colors.length-1),c));return v}
+function glow(x,y,r,c){const v=g.createRadialGradient(x,y,0,x,y,r);v.addColorStop(0,c);v.addColorStop(1,'#ffb16a00');dot(x,y,r,v)}
+const hash=i=>{const x=sin(i*71.853+31)*9876;return x-Math.floor(x)};
+function draw(now){
+ const t=now/1000,sec=ignition===null?-1:(now-ignition)/1000,on=sec>=0,light=Math.min(1,Math.max(0,sec*3.7));
+ if(sec>1.2&&!answered){answered=true;hud.textContent='航标已亮 · 船已回应';hint.textContent=coarse?'再点灯室，重新值守':'再点灯室或按空格，重新值守'}
+ const sun=W*.354,boat=W*.288+Math.min(W*.06,Math.max(0,sec)*13);
+ box(0,0,W,440,gradient(0,440,'#172d4c','#555274','#de8581','#ffce90'));
+ for(let i=0;i<75;i++)dot(hash(i)*W,hash(i+78)*205,hash(i+3)*1.2+.25,'#ffecd57a');
+ glow(sun,355,178,'#ffb258ab');dot(sun,355,51,'#ffdfaa');
+ for(let i=0;i<18;i++){
+   const x=hash(i+11)*W,y=150+hash(i+21)*251,w=hash(i+54)*140+35;
+   poly('#ffbc9b33',x-w,y,x-12,y-3,x+w,y+1,x+13,y+3);
+ }
+ for(let j=0;j<2;j++){
+   g.beginPath();g.moveTo(0,438);
+   for(let i=0;i<=100;i++){
+     let x=i/100;
+     g.lineTo(x*W,422-(1.2+cos(7*x+.2))*((j?19:31)+sin(29*x+j)*8+hash(i+j)*4)-j*2);
+   }
+   g.lineTo(W,440);g.lineTo(0,440);fill(j?'#484964':'#a26875');
+ }
+ for(let i=0;i<4;i++){
+   const x=W*(.425+i*.034)+sin(t*.35+i)*8,y=224+sin(i*2)*18,k=7+i;
+   line(x-k,y-3,x,y+2,'#38344c',1.7);line(x,y+2,x+k,y-5,'#38344c',1.7);
+ }
+ box(0,438,W,282,gradient(438,720,'#6b687b','#254660','#0c293f','#091b2c'));
+ for(let i=0;i<320;i++){
+   const h=hash(i+207),x=hash(i)*W+sin(t*.85+i)*5,y=439+h*h*267;
+   line(x,y,x+3+hash(i+57)*(12+48*h),y,'#a9c4d82c',.9+hash(i+33));
+ }
+ for(let i=0;i<66;i++){
+   const f=i/66,y=439+f*f*132,x=sun+(hash(i+73)-.5)*(52+f*87)+sin(t*1.3+i)*9;
+   line(x-17,y,x+hash(i)*38,y,'rgba(255,185,127,'+(.72-.66*f)+')',1.8);
+ }
+ // The moving lamp shines through the lamp room, across the water to the sail.
+ if(on){
+   const a=Math.min(1,sec/.9),y=327+126*(1-(1-a)**3)+3*sin(t*1.3);
+   const beam=g.createLinearGradient(L,275,0,470);
+   beam.addColorStop(0,'#fff3b4d9');beam.addColorStop(.7,'#ffdb9361');beam.addColorStop(1,'#ffdfb200');
+   g.globalAlpha=light;poly(beam,L,267,L,283,0,275+(y-275)*L/(L-boat)+82,0,275+(y-275)*L/(L-boat)-82);g.globalAlpha=1;
+ }
+ g.save();g.translate(boat,472+sin(t*1.4)*2.4);g.rotate(sin(t*1.1)*.028);
+ poly('#152338',-44,0,39,0,25,12,-28,12);
+ line(-39,2,35,2,'#f1ad75',2);line(1,0,1,-73,'#242b40',2.6);
+ poly(answered?'#ffdea1':'#e1aca0',-3,-68,-3,-5,-37,-5);
+ poly('#ad6a63',6,-55,29,-6,6,-6);
+ if(answered){glow(17,-3,31,'#ffb345');dot(17,-3,4,'#fffacc');ring(17,-3,9+3*sin(t*3),'#ffe78d',1.3)}
+ g.restore();
+ g.save();g.translate(L,275);
+ const iron='#17283e';
+ poly('#263a4b',-153,246,-115,194,-79,184,-60,157,55,151,124,178,161,209,W,236,W,252);
+ poly('#12273c',-164,248,-73,211,-16,237,76,182,108,215,175,175,W,163,W,255);
+ poly('#bc7569',-118,195,-73,178,-59,157,46,154,-49,169,-78,193);
+ poly('#f7cfa0',-21,24,21,24,39,166,-38,166);
+ for(let j=0;j<2;j++){const y=53+64*j,k=24+8*j;poly('#bc4c40',-k,y,k,y,k+4,y+31,-k-4,y+31)}
+ poly('#342e476b',-1,23,22,23,41,167,5,167);
+ box(-8,139,16,27,iron);box(-5,95,8,14,iron);box(-4,45,7,12,iron);
+ poly(iron,-36,17,36,17,22,31,-22,31);box(-23,-22,46,40,iron);
+ box(-18,-17,36,31,on?'#fff4b5':'#684554');
+ for(let x=-35;x<=35;x+=10)line(x,4,x,19,iron,2);line(-36,4,36,4,iron,2);
+ poly('#7e3944',-31,-22,0,-43,31,-22);poly('#d8664a',-31,-22,0,-43,-7,-22);
+ line(0,-42,0,-54,iron,2);dot(0,-54,3,iron);
+ if(on){glow(0,0,104,'#ffb843d9');dot(0,0,10,'#fffde1');if(sec<.64)ring(0,0,24+sec*119,'rgba(255,235,174,'+(1-sec/.64)+')',3)}
+ else{dot(0,0,5,'#ffcb86');ring(0,0,44,'#ffe7ba',2);ring(0,0,52+5*sin(t*2.5),'#ffe7ba70',1.5)}
+ g.restore();
+ if(miss){let age=(now-miss.at)/1000;if(age<.65)ring(miss.x,miss.y,10+age*60,'rgba(255,235,206,'+(1-age/.65)+')',2);else miss=null}
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>

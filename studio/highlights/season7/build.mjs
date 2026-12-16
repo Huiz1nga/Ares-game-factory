@@ -1,0 +1,103 @@
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
+import {join} from 'node:path'
+import {spawn} from 'node:child_process'
+import {once} from 'node:events'
+import {fileURLToPath} from 'node:url'
+import assert from 'node:assert/strict'
+import {dir,isolated} from './browser.mjs'
+import {base,hash,digest,expand,bits} from './choreography.mjs'
+import {all} from './recording.mjs'
+const plan=await all(),render=process.argv.includes('--record'),refs=process.argv.includes('--references')
+const locked=existsSync(base('./origins.json'))?JSON.parse(readFileSync(base('./origins.json'))):null
+if(refs)assert.ok(locked&&!render)
+if(locked)for(const [i,r] of plan.entries()){
+  assert.deepEqual(r.component,locked[i].component,'组件已更新，请另行核对，保留旧片')
+  assert.equal(r.evidence.traceHash,locked[i].traceHash,'原录制输入与状态已变化')
+}
+const save=(name,data)=>writeFileSync(base(name),JSON.stringify(data,null,2)+'\n')
+const filenames=['reels','stills']
+for(const path of filenames)mkdirSync(base('./'+path+'/'),{recursive:true})
+const load=async({source,config,keys,names})=>{
+  const {createScene}=await import('data:text/javascript;base64,'+source)
+  const scene=createScene(config)
+  const canvas=document.createElement('canvas')
+  canvas.width=1280;canvas.height=720
+  const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true})
+  ctx.scale(4/3,4/3)
+  let step=0
+  const initial=scene.snapshot()
+  window.shot=({tick,png})=>{
+    const states=step?[]:[initial]
+    while(step<tick){
+      const m=keys[step++]
+      scene.step(1/60,Object.fromEntries(names.map((n,i)=>[n,!!(m&1<<i)])))
+      states.push(scene.snapshot())
+    }
+    scene.draw(ctx)
+    const pixels=ctx.getImageData(0,0,1280,720).data
+    const gray=new Uint8Array(128*72)
+    for(let y=0,k=0;y<720;y+=10)for(let x=0;x<1280;x+=10){
+      let sum=0
+      for(let j=y;j<y+10;j++)for(let p=(1280*j+x)*4,end=p+40;p<end;p+=4)sum+=54*pixels[p]+183*pixels[p+1]+19*pixels[p+2]
+      gray[k++]=Math.round(sum/25600)
+    }
+    return {states,gray:btoa(String.fromCharCode(...gray)),pic:canvas.toDataURL('image/jpeg',.982).split(',')[1],
+      png:png?canvas.toDataURL().split(',')[1]:null}
+  }
+}
+function encoder(target){
+  return spawn('ffmpeg',['-v','error','-nostdin','-y','-threads','1','-filter_threads','1','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','pipe:0',
+    '-an','-map_metadata','-1','-vf','scale=in_range=full:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p','-color_range','tv',
+    '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','2','-preset','fast','-crf','18','-g','30',
+    '-maxrate','2450k','-bufsize','3300k','-movflags','+faststart',target],{windowsHide:true,stdio:['pipe','ignore','inherit']})
+}
+const saved=[]
+await isolated(async({evaluate,product})=>{
+  for(const row of plan){
+    const {clip:c,timeline:t,component, evidence}=row
+    const bytes=readFileSync(base('../../../'+component.path))
+    assert.equal(hash(bytes),component.sha256)
+    await evaluate(load,{source:bytes.toString('base64'),config:c.config,keys:expand(t.runs),names:bits})
+    const ticks=(render||refs)?Array.from({length:c.frames},(_,f)=>c.firstTick+2*f):[...new Set([c.firstTick,c.handoff.tick,c.hero.tick,c.lastTick])].sort((a,b)=>a-b)
+    const output=render?encoder(fileURLToPath(base(c.video))):null
+    const exit=output?once(output,'exit'):null
+    const hashes=[],luma=[]
+    try{
+      for(const tick of ticks){
+        const shot=await evaluate(opts=>window.shot(opts),{tick,png:tick===c.handoff.tick||tick===c.hero.tick})
+        for(const s of shot.states)hashes.push(digest(s))
+        const jpg=Buffer.from(shot.pic,'base64')
+        if(refs){luma.push(Buffer.from(shot.gray,'base64'));continue}
+        if(!render){writeFileSync(join(dir,c.id+'-'+tick+'.jpg'),jpg);continue}
+        if(!output.stdin.write(jpg))await once(output.stdin,'drain')
+        if(tick===c.firstTick)writeFileSync(base(c.poster),jpg)
+        if(shot.png)writeFileSync(base(tick===c.hero.tick?c.hero.image:c.handoff.image),Buffer.from(shot.png,'base64'))
+        luma.push(Buffer.from(shot.gray,'base64'))
+      }
+      if(render){
+        output.stdin.end()
+        assert.equal((await exit)[0],0)
+        const ref=Buffer.concat(luma)
+        writeFileSync(join(dir,c.id+'-gray.bin'),ref)
+        const entries=[c.video,c.poster,c.hero.image,c.handoff.image]
+        saved.push({id:c.id,product,component,traceHash:digest(hashes),lumaHash:hash(ref),media:Object.fromEntries(entries.map(name=>[name,hash(readFileSync(base(name)))]))})
+      }
+      if(refs){
+        const data=Buffer.concat(luma)
+        assert.equal(hash(data),locked.find(e=>e.id===c.id).lumaHash,c.id+' 画面发生变化')
+        writeFileSync(join(dir,c.id+'-gray.bin'),data)
+      }
+      assert.equal(hashes.length,c.lastTick+1)
+      assert.equal(digest(hashes),evidence.traceHash,'浏览器状态漂移 '+c.id)
+      assert.equal(hash(readFileSync(base('../../../'+component.path))),component.sha256)
+      console.log(c.id,c.config.engine,c.config.pattern,ticks.length,'帧',c.handoff.tick,'接手')
+    }finally{if(output?.exitCode===null)output.kill()}
+  }
+})
+if(render){
+  save('./timeline.json',Object.fromEntries(plan.map(x=>[x.clip.id,x.timeline])))
+  save('./choices.json',plan.map(x=>x.evidence))
+  save('./origins.json',saved)
+  const {bundle}=await import('./package.mjs')
+  await bundle(true)
+}

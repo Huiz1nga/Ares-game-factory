@@ -1,0 +1,576 @@
+{
+  "format": "zaochang/deck-brief/1",
+  "original": {
+    "text": "我还没想好，选航道控速度穿过三个光环，或者组牌送三件快递。先做其中一个，薄荷绿，允许重选一次。",
+    "picks": []
+  },
+  "choice": "deck",
+  "version": {
+    "status": "ready",
+    "playable": true,
+    "engine": "deck",
+    "title": "云港邮路",
+    "summary": "投递 3 单，至少赚 12 金币。薄荷配色，标准风力要求，允许重选一次。",
+    "params": {
+      "palette": "mint",
+      "pace": "calm",
+      "forgiving": true,
+      "target": 3
+    },
+    "applied": [
+      "每站从两张牌中选一张入组，下一站抽到。",
+      "配色采用薄荷。",
+      "失误重选采用允许重选一次。",
+      "投递单数采用3 单。"
+    ],
+    "gaps": [],
+    "conflicts": [],
+    "questions": [],
+    "locks": {},
+    "excluded": {},
+    "sources": [],
+    "format": "zaochang.deck.version/1",
+    "id": "v3",
+    "draft": {
+      "text": "组牌送三个快递，薄荷绿，允许重选一次",
+      "picks": []
+    },
+    "history": [
+      {
+        "id": "v1",
+        "parent": null,
+        "op": "create",
+        "params": {
+          "palette": "mint",
+          "pace": "calm",
+          "forgiving": true,
+          "target": 3
+        },
+        "changes": []
+      },
+      {
+        "id": "v2",
+        "parent": "v1",
+        "op": "edit",
+        "patch": {
+          "forgiving": false
+        },
+        "params": {
+          "palette": "mint",
+          "pace": "calm",
+          "forgiving": false,
+          "target": 3
+        },
+        "changes": [
+          {
+            "field": "forgiving",
+            "before": true,
+            "after": false
+          }
+        ]
+      },
+      {
+        "id": "v3",
+        "parent": "v2",
+        "op": "restore",
+        "source": "v1",
+        "params": {
+          "palette": "mint",
+          "pace": "calm",
+          "forgiving": true,
+          "target": 3
+        },
+        "changes": [
+          {
+            "field": "forgiving",
+            "before": false,
+            "after": true
+          }
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "field": "forgiving",
+        "before": false,
+        "after": true
+      }
+    ],
+    "digest": "a55d7bbe414e4886fb71ae84c94738f3d9d5ddbc579b832293984d299cf04347",
+    "proof": {
+      "win": {
+        "actions": [
+          "near",
+          "card2",
+          "send",
+          "pick1",
+          "far",
+          "card1",
+          "send",
+          "pick1",
+          "far",
+          "card1",
+          "send"
+        ],
+        "trace": [
+          {
+            "action": "near",
+            "event": "route",
+            "score": 0,
+            "fuel": 4,
+            "coins": 0
+          },
+          {
+            "action": "card2",
+            "event": "selected",
+            "score": 0,
+            "fuel": 4,
+            "coins": 0
+          },
+          {
+            "action": "send",
+            "event": "delivered",
+            "score": 1,
+            "fuel": 5,
+            "coins": 2
+          },
+          {
+            "action": "pick1",
+            "event": "drafted",
+            "score": 1,
+            "fuel": 5,
+            "coins": 2
+          },
+          {
+            "action": "far",
+            "event": "route",
+            "score": 1,
+            "fuel": 5,
+            "coins": 2
+          },
+          {
+            "action": "card1",
+            "event": "selected",
+            "score": 1,
+            "fuel": 5,
+            "coins": 2
+          },
+          {
+            "action": "send",
+            "event": "delivered",
+            "score": 2,
+            "fuel": 5,
+            "coins": 7
+          },
+          {
+            "action": "pick1",
+            "event": "drafted",
+            "score": 2,
+            "fuel": 5,
+            "coins": 7
+          },
+          {
+            "action": "far",
+            "event": "route",
+            "score": 2,
+            "fuel": 5,
+            "coins": 7
+          },
+          {
+            "action": "card1",
+            "event": "selected",
+            "score": 2,
+            "fuel": 5,
+            "coins": 7
+          },
+          {
+            "action": "send",
+            "event": "won",
+            "score": 3,
+            "fuel": 5,
+            "coins": 12
+          }
+        ],
+        "state": {
+          "engine": "deck",
+          "params": {
+            "palette": "mint",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 3
+          },
+          "target": 3,
+          "goal": 12,
+          "status": "won",
+          "phase": "ended",
+          "score": 3,
+          "coins": 12,
+          "fuel": 5,
+          "retries": 1,
+          "mistakes": 0,
+          "hand": [],
+          "draw": [
+            "sail",
+            "mail",
+            "whale",
+            "wing",
+            "lamp"
+          ],
+          "discard": [
+            "flask",
+            "fruit",
+            "tank"
+          ],
+          "offers": [],
+          "added": [
+            "whale",
+            "flask"
+          ],
+          "ledger": [
+            {
+              "stop": "月牙湾",
+              "route": "near",
+              "card": "tank",
+              "relay": 0,
+              "profit": 2,
+              "fuel": 5
+            },
+            {
+              "stop": "白桦港",
+              "route": "far",
+              "card": "whale",
+              "relay": 0,
+              "profit": 5,
+              "fuel": 5
+            },
+            {
+              "stop": "栖风谷",
+              "route": "far",
+              "card": "flask",
+              "relay": 0,
+              "profit": 5,
+              "fuel": 5
+            }
+          ],
+          "card": null,
+          "route": "far",
+          "reason": "",
+          "last": "送达栖风谷，收入 5 金币"
+        }
+      },
+      "losses": [
+        {
+          "actions": [
+            "far",
+            "card3",
+            "send",
+            "pick1",
+            "far",
+            "card3",
+            "send",
+            "far",
+            "card3",
+            "send"
+          ],
+          "trace": [
+            {
+              "action": "far",
+              "event": "route",
+              "score": 0,
+              "fuel": 4,
+              "coins": 0
+            },
+            {
+              "action": "card3",
+              "event": "selected",
+              "score": 0,
+              "fuel": 4,
+              "coins": 0
+            },
+            {
+              "action": "send",
+              "event": "delivered",
+              "score": 1,
+              "fuel": 0,
+              "coins": 7
+            },
+            {
+              "action": "pick1",
+              "event": "drafted",
+              "score": 1,
+              "fuel": 0,
+              "coins": 7
+            },
+            {
+              "action": "far",
+              "event": "route",
+              "score": 1,
+              "fuel": 0,
+              "coins": 7
+            },
+            {
+              "action": "card3",
+              "event": "selected",
+              "score": 1,
+              "fuel": 0,
+              "coins": 7
+            },
+            {
+              "action": "send",
+              "event": "retry",
+              "score": 1,
+              "fuel": 0,
+              "coins": 7
+            },
+            {
+              "action": "far",
+              "event": "route",
+              "score": 1,
+              "fuel": 0,
+              "coins": 7
+            },
+            {
+              "action": "card3",
+              "event": "selected",
+              "score": 1,
+              "fuel": 0,
+              "coins": 7
+            },
+            {
+              "action": "send",
+              "event": "lost",
+              "score": 1,
+              "fuel": 0,
+              "coins": 7
+            }
+          ],
+          "state": {
+            "engine": "deck",
+            "params": {
+              "palette": "mint",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 3
+            },
+            "target": 3,
+            "goal": 12,
+            "status": "lost",
+            "phase": "ended",
+            "score": 1,
+            "coins": 7,
+            "fuel": 0,
+            "retries": 0,
+            "mistakes": 2,
+            "hand": [
+              "whale",
+              "wing",
+              "lamp"
+            ],
+            "draw": [
+              "fruit"
+            ],
+            "discard": [
+              "mail",
+              "sail",
+              "tank"
+            ],
+            "offers": [],
+            "added": [
+              "whale"
+            ],
+            "ledger": [
+              {
+                "stop": "月牙湾",
+                "route": "far",
+                "card": "mail",
+                "relay": 0,
+                "profit": 7,
+                "fuel": 0
+              }
+            ],
+            "card": 2,
+            "route": "far",
+            "reason": "燃料不足",
+            "last": "燃料不足，这次不扣资源，请重选"
+          }
+        },
+        {
+          "actions": [
+            "near",
+            "card2",
+            "send",
+            "pick1",
+            "near",
+            "card1",
+            "send",
+            "pick1",
+            "near",
+            "card1",
+            "send",
+            "near",
+            "card1",
+            "send"
+          ],
+          "trace": [
+            {
+              "action": "near",
+              "event": "route",
+              "score": 0,
+              "fuel": 4,
+              "coins": 0
+            },
+            {
+              "action": "card2",
+              "event": "selected",
+              "score": 0,
+              "fuel": 4,
+              "coins": 0
+            },
+            {
+              "action": "send",
+              "event": "delivered",
+              "score": 1,
+              "fuel": 5,
+              "coins": 2
+            },
+            {
+              "action": "pick1",
+              "event": "drafted",
+              "score": 1,
+              "fuel": 5,
+              "coins": 2
+            },
+            {
+              "action": "near",
+              "event": "route",
+              "score": 1,
+              "fuel": 5,
+              "coins": 2
+            },
+            {
+              "action": "card1",
+              "event": "selected",
+              "score": 1,
+              "fuel": 5,
+              "coins": 2
+            },
+            {
+              "action": "send",
+              "event": "delivered",
+              "score": 2,
+              "fuel": 5,
+              "coins": 4
+            },
+            {
+              "action": "pick1",
+              "event": "drafted",
+              "score": 2,
+              "fuel": 5,
+              "coins": 4
+            },
+            {
+              "action": "near",
+              "event": "route",
+              "score": 2,
+              "fuel": 5,
+              "coins": 4
+            },
+            {
+              "action": "card1",
+              "event": "selected",
+              "score": 2,
+              "fuel": 5,
+              "coins": 4
+            },
+            {
+              "action": "send",
+              "event": "retry",
+              "score": 2,
+              "fuel": 5,
+              "coins": 4
+            },
+            {
+              "action": "near",
+              "event": "route",
+              "score": 2,
+              "fuel": 5,
+              "coins": 4
+            },
+            {
+              "action": "card1",
+              "event": "selected",
+              "score": 2,
+              "fuel": 5,
+              "coins": 4
+            },
+            {
+              "action": "send",
+              "event": "lost",
+              "score": 2,
+              "fuel": 5,
+              "coins": 4
+            }
+          ],
+          "state": {
+            "engine": "deck",
+            "params": {
+              "palette": "mint",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 3
+            },
+            "target": 3,
+            "goal": 12,
+            "status": "lost",
+            "phase": "ended",
+            "score": 2,
+            "coins": 4,
+            "fuel": 5,
+            "retries": 0,
+            "mistakes": 2,
+            "hand": [
+              "flask",
+              "fruit",
+              "tank"
+            ],
+            "draw": [
+              "sail",
+              "mail",
+              "whale",
+              "wing",
+              "lamp"
+            ],
+            "discard": [],
+            "offers": [],
+            "added": [
+              "whale",
+              "flask"
+            ],
+            "ledger": [
+              {
+                "stop": "月牙湾",
+                "route": "near",
+                "card": "tank",
+                "relay": 0,
+                "profit": 2,
+                "fuel": 5
+              },
+              {
+                "stop": "白桦港",
+                "route": "near",
+                "card": "whale",
+                "relay": 0,
+                "profit": 2,
+                "fuel": 5
+              }
+            ],
+            "card": 0,
+            "route": "near",
+            "reason": "金币不足",
+            "last": "金币不足，这次不扣资源，请重选"
+          }
+        }
+      ]
+    }
+  }
+}

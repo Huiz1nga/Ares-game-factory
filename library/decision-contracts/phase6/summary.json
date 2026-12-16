@@ -1,0 +1,268 @@
+{
+  "pairs": 75,
+  "tracks": 150,
+  "frames": 25570,
+  "newFrames": 1972,
+  "common": {
+    "results": [
+      {
+        "engine": "drive",
+        "patterns": [
+          "sweep",
+          "switch",
+          "pulse"
+        ],
+        "command": "加速24帧",
+        "same": {
+          "speed": 26.925856346264712,
+          "boost": 0.8646647167633872
+        }
+      },
+      {
+        "engine": "jump",
+        "patterns": [
+          "sweep",
+          "switch",
+          "pulse"
+        ],
+        "command": "向右并跳15帧",
+        "same": {
+          "vx": 332,
+          "vy": -275.99999999999994,
+          "jumps": 1
+        }
+      },
+      {
+        "engine": "fly",
+        "patterns": [
+          "sweep",
+          "switch",
+          "pulse"
+        ],
+        "command": "向右加速24帧",
+        "same": {
+          "x": 7.925238361822497,
+          "y": 19,
+          "z": 11.412674072667679,
+          "speed": 31.37890597811073
+        }
+      },
+      {
+        "engine": "traverse",
+        "patterns": [
+          "sweep",
+          "switch",
+          "pulse"
+        ],
+        "command": "向前25帧",
+        "same": {
+          "z": 1.375,
+          "speed": 3.75,
+          "fuel": 64.625,
+          "spent": 1.375
+        }
+      },
+      {
+        "engine": "survive",
+        "patterns": [
+          "sweep",
+          "switch",
+          "pulse"
+        ],
+        "command": "追第一枚金光",
+        "same": {
+          "gold": 1,
+          "shield": 1,
+          "speed": 187,
+          "recharge": 1.42
+        }
+      },
+      {
+        "engine": "sport",
+        "patterns": [
+          "sweep",
+          "pulse"
+        ],
+        "command": "原地按住12帧",
+        "same": {
+          "phase": "charge",
+          "power": 0.17200000000000001,
+          "shots": 0
+        }
+      },
+      {
+        "engine": "settle",
+        "patterns": [
+          "sweep",
+          "pulse"
+        ],
+        "command": "首种建筑右侧建住宅",
+        "same": {
+          "population": 1,
+          "score": 1
+        }
+      },
+      {
+        "engine": "workshop",
+        "patterns": [
+          "sweep",
+          "pulse"
+        ],
+        "command": "分别备好两份货，再交第一笔大单",
+        "same": {
+          "score": 1,
+          "goods": 0,
+          "level": 0,
+          "revenue": 10,
+          "shipped": 2,
+          "penalty": 0,
+          "rejected": 0
+        }
+      }
+    ],
+    "vertical": [
+      1,
+      0
+    ]
+  },
+  "archive": {
+    "hashes": {
+      "evidence.json": "13b51616ffd541b28f6d3daaf7a03b62ff0d20c6bc03c8892293cbf4f2637de2",
+      "summary.json": "5ff21f79bc6b22496f6f2c584d537d03ea21e7e62145c34e9a98b50c2af2057f",
+      "pairs.tsv": "5521588caf4b8a1ca7da39f43361723bdfcc084658522994845bdd3d0e089239"
+    },
+    "revisions": [
+      [
+        "survive.sweep",
+        "choice",
+        "先拿金光护盾还是青光提速？",
+        "先拿盾牌防护还是双箭头提速？"
+      ],
+      [
+        "survive.sweep",
+        "visible",
+        "金光加盾，青光让移动更快",
+        "看护盾层数或移动速度的变化"
+      ],
+      [
+        "survive.switch",
+        "cost",
+        "先拿青光就少了一层护盾",
+        "先拿双箭头就少了一层护盾"
+      ]
+    ],
+    "pairs": 69,
+    "frames": 23598,
+    "totals": {
+      "rows": 3341,
+      "empty": 281,
+      "one": 1093,
+      "multiple": 1967,
+      "paired": 1958,
+      "pairedWithGap": 864,
+      "acrossFamilies": 1876,
+      "oneWithGap": 415,
+      "collapsedWithGap": 3,
+      "collapsedSilent": 6,
+      "confirmButtons": 1714,
+      "validAnchors": 5934
+    },
+    "gaps": {
+      "亲自驾驶时选择不同岔路": 44,
+      "离开固定路线自由探索大片地图": 170,
+      "用材料逐块搭出自己想要的形状": 182,
+      "让朋友一起操作或和我对局": 555,
+      "跟着音乐踩准拍点改变动作效果": 5,
+      "去不同地点取证再回来核对": 74,
+      "带着物资决定继续探索还是撤回": 28,
+      "用这一趟的收获改变下次的能力": 91,
+      "跳到踏板上改变后面的通路": 2,
+      "同时指挥多队实时移动和交接": 123,
+      "两个人共同搬动物件过关": 1,
+      "靠打出手里的牌建造城镇": 7
+    }
+  },
+  "keysSHA256": "fbbdb9c1069543afff072037c3e72997afb84030a8b1f88e53a057f567f80e4a",
+  "evidenceSHA256": "eee4be2d5460b6a4499d6b60460baaeb62b86665969f3db8245876a8819f15c8",
+  "pairsSHA256": "1c1125ff5750eb73fd8b4138b7c27154d73107b602179d9437926c81be6f313e",
+  "current": {
+    "totals": {
+      "rows": 3341,
+      "empty": 275,
+      "one": 1082,
+      "multiple": 1984,
+      "paired": 1975,
+      "pairedWithGap": 876,
+      "acrossFamilies": 1893,
+      "oneWithGap": 407,
+      "collapsedWithGap": 3,
+      "collapsedSilent": 6,
+      "confirmButtons": 1736,
+      "validAnchors": 5990
+    },
+    "gaps": {
+      "亲自驾驶时选择不同岔路": 44,
+      "离开固定路线自由探索大片地图": 170,
+      "用材料逐块搭出自己想要的形状": 182,
+      "让朋友一起操作或和我对局": 559,
+      "跟着音乐踩准拍点改变动作效果": 5,
+      "去不同地点取证再回来核对": 74,
+      "带着物资决定继续探索还是撤回": 28,
+      "用这一趟的收获改变下次的能力": 91,
+      "跳到踏板上改变后面的通路": 2,
+      "同时指挥多队实时移动和交接": 123,
+      "两个人共同搬动物件过关": 1,
+      "靠打出手里的牌建造城镇": 7
+    },
+    "added": {
+      "construct.sweep": 6,
+      "construct.switch": 2,
+      "construct.pulse": 0,
+      "expedition.sweep": 33,
+      "expedition.switch": 0,
+      "expedition.pulse": 0
+    },
+    "returnsConflict": 1,
+    "pairingSHA256": "0eadcfbfaf1fc6b18c1bce1c06c965391d344f617bc3ad885cdc7fcd2c238a19"
+  },
+  "filtered": {
+    "totals": {
+      "rows": 3341,
+      "empty": 281,
+      "one": 1089,
+      "multiple": 1971,
+      "paired": 1962,
+      "pairedWithGap": 866,
+      "acrossFamilies": 1880,
+      "oneWithGap": 413,
+      "collapsedWithGap": 3,
+      "collapsedSilent": 6,
+      "confirmButtons": 1718,
+      "validAnchors": 5948
+    },
+    "gaps": {
+      "亲自驾驶时选择不同岔路": 44,
+      "离开固定路线自由探索大片地图": 170,
+      "用材料逐块搭出自己想要的形状": 182,
+      "让朋友一起操作或和我对局": 555,
+      "跟着音乐踩准拍点改变动作效果": 5,
+      "去不同地点取证再回来核对": 74,
+      "带着物资决定继续探索还是撤回": 28,
+      "用这一趟的收获改变下次的能力": 91,
+      "跳到踏板上改变后面的通路": 2,
+      "同时指挥多队实时移动和交接": 123,
+      "两个人共同搬动物件过关": 1,
+      "靠打出手里的牌建造城镇": 7
+    },
+    "added": {
+      "construct.sweep": 0,
+      "construct.switch": 0,
+      "construct.pulse": 0,
+      "expedition.sweep": 0,
+      "expedition.switch": 0,
+      "expedition.pulse": 0
+    },
+    "returnsConflict": 0,
+    "pairingSHA256": "9a321c6cbb08d966b058dec85240d25726fa8734a3811f1b294cf4de6c46759c"
+  }
+}

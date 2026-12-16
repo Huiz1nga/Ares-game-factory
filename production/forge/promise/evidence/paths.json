@@ -1,0 +1,660 @@
+{
+  "synthetic": true,
+  "humanEvidence": false,
+  "config": {
+    "engine": "promise",
+    "pattern": "sweep",
+    "world": "dusk",
+    "feel": "flow",
+    "difficulty": "normal",
+    "target": 5,
+    "seed": 42
+  },
+  "opening": [
+    {
+      "keys": "A",
+      "status": "playing",
+      "score": 0,
+      "target": 5,
+      "bag": 2,
+      "favor": 0,
+      "time": 2,
+      "phase": "dispatch",
+      "weather": "fog",
+      "selected": 0,
+      "route": "lamp",
+      "event": "keep",
+      "cause": "油在包里，船已离港",
+      "options": [
+        {
+          "id": "walk",
+          "label": "绕岸步送",
+          "resource": "time",
+          "cost": 1,
+          "gain": 0,
+          "available": true,
+          "detail": "余时 −1 · 留下物资"
+        },
+        {
+          "id": "lamp",
+          "label": "点灯引路",
+          "resource": "bag",
+          "cost": 1,
+          "gain": 0,
+          "available": true,
+          "detail": "灯油 −1 · 能送达"
+        }
+      ]
+    },
+    {
+      "keys": "RA",
+      "status": "playing",
+      "score": 0,
+      "target": 5,
+      "bag": 0,
+      "favor": 2,
+      "time": 2,
+      "phase": "dispatch",
+      "weather": "fog",
+      "selected": 1,
+      "route": "boat",
+      "event": "give",
+      "cause": "油给了船队，不能点灯",
+      "options": [
+        {
+          "id": "boat",
+          "label": "请船捎信",
+          "resource": "favor",
+          "cost": 4,
+          "gain": 0,
+          "available": false,
+          "detail": "人情 −4 · 差 2"
+        },
+        {
+          "id": "walk",
+          "label": "绕岸步送",
+          "resource": "time",
+          "cost": 1,
+          "gain": 0,
+          "available": true,
+          "detail": "余时 −1 · 留下物资"
+        }
+      ]
+    },
+    {
+      "keys": "RALA",
+      "status": "playing",
+      "score": 0,
+      "target": 5,
+      "bag": 0,
+      "favor": 2,
+      "time": 2,
+      "phase": "dispatch",
+      "weather": "fog",
+      "selected": 0,
+      "route": "boat",
+      "event": "short",
+      "cause": "储备不足，可以改走岸边",
+      "options": [
+        {
+          "id": "boat",
+          "label": "请船捎信",
+          "resource": "favor",
+          "cost": 4,
+          "gain": 0,
+          "available": false,
+          "detail": "人情 −4 · 差 2"
+        },
+        {
+          "id": "walk",
+          "label": "绕岸步送",
+          "resource": "time",
+          "cost": 1,
+          "gain": 0,
+          "available": true,
+          "detail": "余时 −1 · 留下物资"
+        }
+      ]
+    },
+    {
+      "keys": "RAA",
+      "status": "playing",
+      "score": 1,
+      "target": 5,
+      "bag": 0,
+      "favor": 2,
+      "time": 1,
+      "phase": "pledge",
+      "weather": "tide",
+      "selected": 1,
+      "route": null,
+      "event": "delivered",
+      "cause": "绕岸送达 · 塔上的灯亮了",
+      "options": [
+        {
+          "id": "keep",
+          "label": "留下灯油",
+          "detail": "灯油 +2 · 点灯差 2",
+          "available": true,
+          "resource": "bag",
+          "cost": 0,
+          "gain": 2
+        },
+        {
+          "id": "give",
+          "label": "送给船队",
+          "detail": "人情 +2 · 能请船",
+          "available": true,
+          "resource": "favor",
+          "cost": 0,
+          "gain": 2
+        }
+      ]
+    },
+    {
+      "keys": "ARA",
+      "status": "playing",
+      "score": 1,
+      "target": 5,
+      "bag": 1,
+      "favor": 0,
+      "time": 2,
+      "phase": "pledge",
+      "weather": "tide",
+      "selected": 1,
+      "route": null,
+      "event": "delivered",
+      "cause": "点灯送达 · 塔上的灯亮了",
+      "options": [
+        {
+          "id": "keep",
+          "label": "留下灯油",
+          "detail": "灯油 +2 · 点灯差 1",
+          "available": true,
+          "resource": "bag",
+          "cost": 0,
+          "gain": 2
+        },
+        {
+          "id": "give",
+          "label": "送给船队",
+          "detail": "人情 +2 · 能请船",
+          "available": true,
+          "resource": "favor",
+          "cost": 0,
+          "gain": 2
+        }
+      ]
+    },
+    {
+      "keys": "ARAALA",
+      "status": "playing",
+      "score": 2,
+      "target": 5,
+      "bag": 1,
+      "favor": 1,
+      "time": 2,
+      "phase": "pledge",
+      "weather": "tide",
+      "selected": 0,
+      "route": null,
+      "event": "delivered",
+      "cause": "选这边还差物资，只能绕岸耗 1 余时",
+      "options": [
+        {
+          "id": "keep",
+          "label": "留下灯油",
+          "detail": "灯油 +2 · 点灯差 1",
+          "available": true,
+          "resource": "bag",
+          "cost": 0,
+          "gain": 2
+        },
+        {
+          "id": "give",
+          "label": "送给船队",
+          "detail": "人情 +2 · 能请船",
+          "available": true,
+          "resource": "favor",
+          "cost": 0,
+          "gain": 2
+        }
+      ]
+    }
+  ],
+  "trade": [
+    {
+      "keys": "ARALA",
+      "status": "playing",
+      "score": 1,
+      "target": 5,
+      "bag": 3,
+      "favor": 0,
+      "time": 2,
+      "phase": "dispatch",
+      "weather": "tide",
+      "selected": 0,
+      "route": "lamp",
+      "event": "keep",
+      "cause": "油在包里，船已离港",
+      "options": [
+        {
+          "id": "walk",
+          "label": "绕岸步送",
+          "resource": "time",
+          "cost": 1,
+          "gain": 0,
+          "available": true,
+          "detail": "余时 −1 · 留下物资"
+        },
+        {
+          "id": "lamp",
+          "label": "点灯引路",
+          "resource": "bag",
+          "cost": 4,
+          "gain": 0,
+          "available": false,
+          "detail": "灯油 −4 · 差 1"
+        }
+      ]
+    },
+    {
+      "keys": "AAA",
+      "status": "playing",
+      "score": 1,
+      "target": 5,
+      "bag": 4,
+      "favor": 0,
+      "time": 1,
+      "phase": "dispatch",
+      "weather": "tide",
+      "selected": 0,
+      "route": "lamp",
+      "event": "keep",
+      "cause": "油在包里，船已离港",
+      "options": [
+        {
+          "id": "walk",
+          "label": "绕岸步送",
+          "resource": "time",
+          "cost": 1,
+          "gain": 0,
+          "available": true,
+          "detail": "余时 −1 · 留下物资"
+        },
+        {
+          "id": "lamp",
+          "label": "点灯引路",
+          "resource": "bag",
+          "cost": 4,
+          "gain": 0,
+          "available": true,
+          "detail": "灯油 −4 · 能送达"
+        }
+      ]
+    },
+    {
+      "keys": "ARALARA",
+      "status": "playing",
+      "score": 1,
+      "target": 5,
+      "bag": 3,
+      "favor": 0,
+      "time": 2,
+      "phase": "dispatch",
+      "weather": "tide",
+      "selected": 1,
+      "route": "lamp",
+      "event": "short",
+      "cause": "储备不足，可以改走岸边",
+      "options": [
+        {
+          "id": "walk",
+          "label": "绕岸步送",
+          "resource": "time",
+          "cost": 1,
+          "gain": 0,
+          "available": true,
+          "detail": "余时 −1 · 留下物资"
+        },
+        {
+          "id": "lamp",
+          "label": "点灯引路",
+          "resource": "bag",
+          "cost": 4,
+          "gain": 0,
+          "available": false,
+          "detail": "灯油 −4 · 差 1"
+        }
+      ]
+    },
+    {
+      "keys": "AAARA",
+      "status": "playing",
+      "score": 2,
+      "target": 5,
+      "bag": 0,
+      "favor": 0,
+      "time": 1,
+      "phase": "pledge",
+      "weather": "tide",
+      "selected": 1,
+      "route": null,
+      "event": "delivered",
+      "cause": "点灯送达 · 海报贴上街头",
+      "options": [
+        {
+          "id": "keep",
+          "label": "留下灯油",
+          "detail": "灯油 +2 · 点灯差 2",
+          "available": true,
+          "resource": "bag",
+          "cost": 0,
+          "gain": 2
+        },
+        {
+          "id": "give",
+          "label": "送给船队",
+          "detail": "人情 +2 · 能请船",
+          "available": true,
+          "resource": "favor",
+          "cost": 0,
+          "gain": 2
+        }
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "seed": 41,
+      "target": 3,
+      "difficulty": "easy",
+      "win": "RALAARALARA",
+      "ending": "塔灯点亮了整座海湾",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 41,
+      "target": 3,
+      "difficulty": "normal",
+      "win": "RALAARALARA",
+      "ending": "塔灯点亮了整座海湾",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 41,
+      "target": 3,
+      "difficulty": "hard",
+      "win": "RALAARALARA",
+      "ending": "塔灯点亮了整座海湾",
+      "loss": "AAAA",
+      "lossScore": 1
+    },
+    {
+      "seed": 41,
+      "target": 5,
+      "difficulty": "easy",
+      "win": "RALAARALARAALARALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 41,
+      "target": 5,
+      "difficulty": "normal",
+      "win": "RALAARALARAALARALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 41,
+      "target": 5,
+      "difficulty": "hard",
+      "win": "RALAARALARAALARALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAA",
+      "lossScore": 1
+    },
+    {
+      "seed": 41,
+      "target": 7,
+      "difficulty": "easy",
+      "win": "RALAARALARAALARALAARALARA",
+      "ending": "塔灯点亮了整座海湾",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 41,
+      "target": 7,
+      "difficulty": "normal",
+      "win": "RALAARALARAALARALAARALARA",
+      "ending": "塔灯点亮了整座海湾",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 41,
+      "target": 7,
+      "difficulty": "hard",
+      "win": "RALAARALARAALARALAARALARA",
+      "ending": "塔灯点亮了整座海湾",
+      "loss": "AAAA",
+      "lossScore": 1
+    },
+    {
+      "seed": 42,
+      "target": 3,
+      "difficulty": "easy",
+      "win": "ARAALARALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 42,
+      "target": 3,
+      "difficulty": "normal",
+      "win": "ARAALARALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 42,
+      "target": 3,
+      "difficulty": "hard",
+      "win": "ARAALARALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAA",
+      "lossScore": 1
+    },
+    {
+      "seed": 42,
+      "target": 5,
+      "difficulty": "easy",
+      "win": "ARAALARALAARAALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 42,
+      "target": 5,
+      "difficulty": "normal",
+      "win": "ARAALARALAARAALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 42,
+      "target": 5,
+      "difficulty": "hard",
+      "win": "ARAALARALAARAALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAA",
+      "lossScore": 1
+    },
+    {
+      "seed": 42,
+      "target": 7,
+      "difficulty": "easy",
+      "win": "ARAALARALAARAALAARAALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 42,
+      "target": 7,
+      "difficulty": "normal",
+      "win": "ARAALARALAARAALAARAALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAAAA",
+      "lossScore": 2
+    },
+    {
+      "seed": 42,
+      "target": 7,
+      "difficulty": "hard",
+      "win": "ARAALARALAARAALAARAALA",
+      "ending": "船队载着满港灯火归来",
+      "loss": "AAAA",
+      "lossScore": 1
+    }
+  ],
+  "control": "normal, seeds 1..120, exact key motif repeated 12 times; playing = not finished",
+  "blind": [
+    {
+      "target": 3,
+      "repeat": "A",
+      "won": 0,
+      "lost": 120,
+      "playing": 0
+    },
+    {
+      "target": 5,
+      "repeat": "A",
+      "won": 0,
+      "lost": 120,
+      "playing": 0
+    },
+    {
+      "target": 7,
+      "repeat": "A",
+      "won": 0,
+      "lost": 120,
+      "playing": 0
+    },
+    {
+      "target": 3,
+      "repeat": "LA",
+      "won": 0,
+      "lost": 120,
+      "playing": 0
+    },
+    {
+      "target": 5,
+      "repeat": "LA",
+      "won": 0,
+      "lost": 120,
+      "playing": 0
+    },
+    {
+      "target": 7,
+      "repeat": "LA",
+      "won": 0,
+      "lost": 120,
+      "playing": 0
+    },
+    {
+      "target": 3,
+      "repeat": "RA",
+      "won": 0,
+      "lost": 120,
+      "playing": 0
+    },
+    {
+      "target": 5,
+      "repeat": "RA",
+      "won": 0,
+      "lost": 120,
+      "playing": 0
+    },
+    {
+      "target": 7,
+      "repeat": "RA",
+      "won": 0,
+      "lost": 120,
+      "playing": 0
+    },
+    {
+      "target": 3,
+      "repeat": "LARA",
+      "won": 120,
+      "lost": 0,
+      "playing": 0
+    },
+    {
+      "target": 5,
+      "repeat": "LARA",
+      "won": 68,
+      "lost": 52,
+      "playing": 0
+    },
+    {
+      "target": 7,
+      "repeat": "LARA",
+      "won": 51,
+      "lost": 69,
+      "playing": 0
+    },
+    {
+      "target": 3,
+      "repeat": "RALA",
+      "won": 120,
+      "lost": 0,
+      "playing": 0
+    },
+    {
+      "target": 5,
+      "repeat": "RALA",
+      "won": 78,
+      "lost": 42,
+      "playing": 0
+    },
+    {
+      "target": 7,
+      "repeat": "RALA",
+      "won": 55,
+      "lost": 65,
+      "playing": 0
+    },
+    {
+      "target": 3,
+      "repeat": "LARARALA",
+      "won": 120,
+      "lost": 0,
+      "playing": 0
+    },
+    {
+      "target": 5,
+      "repeat": "LARARALA",
+      "won": 120,
+      "lost": 0,
+      "playing": 0
+    },
+    {
+      "target": 7,
+      "repeat": "LARARALA",
+      "won": 117,
+      "lost": 3,
+      "playing": 0
+    }
+  ]
+}

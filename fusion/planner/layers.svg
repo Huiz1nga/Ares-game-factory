@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .48 -1 .48 270 39)">
+      <path d="M32 0H0V32" stroke="#e1fafa" stroke-opacity=".35"/>
+    </pattern>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2=".75">
+      <stop stop-color="#deffff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#18206b" stop-opacity=".28"/>
+    </linearGradient>
+    <path id="plane" d="M83 105Q75 101 83 97L265 10Q274 6 283 10L465 97Q473 101 465 105L283 192Q274 196 265 192Z"/>
+    <g id="sheet">
+      <use href="#plane" y="6" fill="#182f79" stroke="currentColor"/>
+      <use href="#plane" fill="currentColor" opacity=".24"/>
+      <use href="#plane" fill="url(#glass)" stroke="currentColor" stroke-width="2"/>
+      <use href="#plane" fill="url(#grid)"/>
+    </g>
+    <g id="node"><ellipse rx="17" ry="8" fill="#193a82" stroke="currentColor" stroke-width="2"/><ellipse rx="8" ry="4" fill="currentColor"/></g>
+  </defs>
+  <g transform="translate(0 14)">
+    <path d="M79 101V297M469 101V297M274 6V392M174 56V256M374 56V256" stroke="#ebfaff" stroke-dasharray="4 6" opacity=".5"/>
+    <g transform="translate(0 194)" color="#ffb78c">
+      <use href="#sheet"/>
+      <path d="M161 107l62 28 20-35 27 8 8-67 21 61 27-33 57 27" stroke="#ffdfbe" stroke-linejoin="round" stroke-width="5"/>
+      <use href="#node" x="161" y="107"/><use href="#node" x="383" y="96"/>
+    </g>
+    <g transform="translate(0 97)" color="#d6b7ff">
+      <use href="#sheet"/>
+      <g transform="matrix(1 .48 -1 .48 274 101)">
+        <circle cx="-24" cy="8" r="39" fill="#ffe090"/>
+        <circle cx="21" cy="13" r="39" fill="#dc9dff" fill-opacity=".84"/>
+        <circle cy="-26" r="39" fill="#a7edff" fill-opacity=".74"/>
+      </g>
+    </g>
+    <g color="#9bf8dc">
+      <use href="#sheet"/>
+      <path d="M274 161l-36-18Q216 133 241 121L336 74Q359 63 331 49L305 37M288 97L201 56" stroke="#bdffef" stroke-width="4"/>
+      <use href="#node" x="274" y="161"/><use href="#node" x="305" y="37"/><use href="#node" x="201" y="56"/>
+      <circle cx="289" cy="97" r="6" fill="white"/>
+    </g>
+  </g>
+  <g stroke="#acbff5" stroke-dasharray="3 3">
+    <path d="M332 64l55-26h65M159 173l-67-25H10M379 355l37 17h81"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-weight="600" font-size="15" letter-spacing="2">
+    <text x="411" y="28" fill="#b4ffe7">01　玩法</text><text x="4" y="130" fill="#eedcff">02　画风</text>
+    <text x="426" y="395" fill="#ffccab">03　手感</text>
+  </g>
+</svg>

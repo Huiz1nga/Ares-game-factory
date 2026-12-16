@@ -1,0 +1,355 @@
+{
+  "game/src/course.js": [
+    {
+      "at": 22,
+      "delete": 0,
+      "lines": [
+        "  tour:{name:'全山接力',code:'06',start:0,end:END,goal:.58,starts:0,scene:'五段自动换项，穿过 21 道检查点。'},"
+      ]
+    },
+    {
+      "at": 111,
+      "delete": 1,
+      "lines": [
+        " c.flair=dash?Math.max(190,265*c.jumps.length):({tour:2700,summit:2700,skyline:1350,glide:540,free:0})[c.id]"
+      ]
+    }
+  ],
+  "game/src/rules.js": [
+    {
+      "at": 3,
+      "delete": 0,
+      "lines": [
+        "import {stageFlight,resetStage,tourTick} from './tour.js'"
+      ]
+    },
+    {
+      "at": 6,
+      "delete": 1,
+      "lines": [
+        " return {...(c.id==='tour'?{team:stageFlight(cfg.sport),marks:0,first:0,armed:0,lesson:0}:{}),cfg,c,d,t:0,tick:0,x:0,v:0,yaw:0,edge:0,force:0,grade:0,load:0,hit:0,charge:0,shudder:0,"
+      ]
+    },
+    {
+      "at": 174,
+      "delete": 0,
+      "lines": [
+        "  if(s.team)resetStage(s,newZone)"
+      ]
+    },
+    {
+      "at": 192,
+      "delete": 0,
+      "lines": [
+        " if(s.team)tourTick(s,action)"
+      ]
+    }
+  ],
+  "game/venue.js": [
+    {
+      "at": 38,
+      "delete": 0,
+      "lines": [
+        "import {relayWorld} from './relay-world.js'"
+      ]
+    },
+    {
+      "at": 48,
+      "delete": 0,
+      "lines": [
+        "   m.customProgramCacheKey=()=>cloth.includes(m)?'relay-banner':'relay-post'"
+      ]
+    },
+    {
+      "at": 53,
+      "delete": 1,
+      "lines": [
+        "       // Thin posts remain readable at the crossing. Cloth fades out a metre sooner.",
+        "       diffuseColor.a*=smoothstep(${cloth.includes(m)?'-.17,1.77':'-.84,.38'},postD-riderD);"
+      ]
+    },
+    {
+      "at": 191,
+      "delete": 0,
+      "lines": [
+        " let relay=null"
+      ]
+    },
+    {
+      "at": 194,
+      "delete": 0,
+      "lines": [
+        "   if(s.team&&!relay)relay=relayWorld(scene,low,print)",
+        "   relay?.update(s,t)"
+      ]
+    },
+    {
+      "at": 232,
+      "delete": 1,
+      "lines": [
+        " return {update,dispose(){relay?.dispose();pads.dispose();for(const m of cloth.concat(base)){m.map?.dispose();m.dispose()}}}"
+      ]
+    }
+  ],
+  "game/src/reel.js": [
+    {
+      "at": 27,
+      "delete": 1,
+      "lines": [
+        " if(r.marks!==run.marks||!r.done||r.elapsed!==run.elapsed||r.style!==run.style||r.passed!==run.passed||r.x!==run.x||r.stamps!==run.stamps)throw Error('实跑与回放不一致')"
+      ]
+    },
+    {
+      "at": 38,
+      "delete": 1,
+      "lines": [
+        " if(c.id==='tour'){",
+        "    const label=q=>outfits[frames[q].sport].name",
+        "    const begin=find(50)",
+        "    add(label(begin)+'出发','carve',6,Math.min(begin,135),.89)",
+        "    for(const [start,end] of [[0,308],[308,704],[704,1100]]){",
+        "      const hit=jumps.find(j=>j.out!==undefined&&frames[j.in].d>=start&&frames[j.in].d<end&&j.out<=find(end)-9)",
+        "      if(start===308){",
+        "        const q=find(418)",
+        "        add(label(q)+'过林道','carve',q-59,q+46,.87)",
+        "      }",
+        "      const hero=start===704?jumps.find(j=>j.out!==undefined&&Math.abs(frames[j.in].d-895)<1.1)||hit:hit",
+        "      if(hero)add(label(hero.in)+' · '+frames[hero.in].stunt.label,'spin',hero.in-10,hero.out+9,.76)",
+        "    }",
+        "  }else if(c.start<TAKE||c.start>=LAND){"
+      ]
+    }
+  ],
+  "game/chase.js": [
+    {
+      "at": 199,
+      "delete": 4,
+      "lines": [
+        "   // Ease away at the two on-snow exchanges, then settle before the next turn.",
+        "   const handover=s.team&&!reduced?Math.pow(1-clamp(Math.min(abs(d-308),abs(d-704))/19),2):0",
+        "   const radius=mix(3.79,4.24,glide)-.19*press+.28*lift+.18*hit+followExtra+.59*handover",
+        "   const follow=radius*cos(arc)",
+        "   const tx=x+.68*yaw+sin(arc)*radius",
+        "   let ty=y+2.03+lift*.62+preload*.177-.14*hit-.294*press+.385*followExtra+.31*handover+sway*f*.013*(1-lift)"
+      ]
+    }
+  ],
+  "game/index.html": [
+    {
+      "at": 8,
+      "delete": 1,
+      "lines": [
+        "<title>燃雪山脊 · 全山接力</title>",
+        "<!--alpine-config--><script id=\"trail-run\" type=\"application/json\">{}</script>"
+      ]
+    },
+    {
+      "at": 48,
+      "delete": 3,
+      "lines": [
+        "   <div class=\"hero\"><div class=\"eyebrow\"><i></i><b id=\"tagline\">全山接力</b><small id=\"issue\">01 — 05</small></div>",
+        "    <h1>燃雪山脊</h1>",
+        "   </div>",
+        "   <button id=\"watch\" type=\"button\" aria-label=\"看接力示范，可随时接手\"><i></i><span><small>路线示范　/　AI 操作</small><b>看高光，接着玩</b></span></button>"
+      ]
+    },
+    {
+      "at": 72,
+      "delete": 1,
+      "lines": [
+        "  <div id=\"objective\" hidden></div><div id=\"power\"><i></i></div><div id=\"how\"></div>"
+      ]
+    },
+    {
+      "at": 89,
+      "delete": 1,
+      "lines": [
+        "   <div class=\"filmTools\"><button id=\"grab\" hidden>从这刻接手</button><button id=\"sendcut\" hidden>导出挑战</button><button id=\"again\" hidden>再看一次</button><button id=\"rec\">录制高光</button><a id=\"save\" download hidden>保存片段</a></div>"
+      ]
+    },
+    {
+      "at": 94,
+      "delete": 1,
+      "lines": [
+        "<!--alpine-script--><script type=\"module\" src=\"./game.js\"></script>"
+      ]
+    }
+  ],
+  "game/replay.js": [
+    {
+      "at": 80,
+      "delete": 1,
+      "lines": [
+        " let shown=null,displayed=0",
+        " function stop(){",
+        "   shown=null;displayed=0"
+      ]
+    },
+    {
+      "at": 87,
+      "delete": 1,
+      "lines": [
+        "   displayed=0;el('again').hidden=true"
+      ]
+    },
+    {
+      "at": 135,
+      "delete": 0,
+      "lines": [
+        "   displayed=take.index+1;shown=take.s"
+      ]
+    },
+    {
+      "at": 147,
+      "delete": 1,
+      "lines": [
+        " return {frame,open,stop,tick:()=>displayed,shown:()=>shown,recording:()=>recording}"
+      ]
+    }
+  ],
+  "game/game.js": [
+    {
+      "at": 2,
+      "delete": 0,
+      "lines": [
+        "import {cue,legend,trialLead,comparison,interval,rallyPanel} from './exchange.js'",
+        "import {readGift,teamRun,exportGift,cut,comeback,shareReply,record} from './pass.js'",
+        "import {missions,short,challenge} from './src/tour.js'"
+      ]
+    },
+    {
+      "at": 58,
+      "delete": 8,
+      "lines": [
+        "// @TRAVERSE",
+        "function openMovie(){",
+        " if(mode==='won'&&s.win&&!practice)screenMovie(s,false)"
+      ]
+    },
+    {
+      "at": 69,
+      "delete": 1,
+      "lines": [
+        " const sample=movie?.sample",
+        " movie=null;reel.stop()",
+        " if(sample){lobby();return}",
+        " view.frame(s,dt,'won',camera);showResult()"
+      ]
+    },
+    {
+      "at": 85,
+      "delete": 1,
+      "lines": [
+        " $('panel').hidden=!panelStates.has(mode);$('panel').dataset.kind=''"
+      ]
+    },
+    {
+      "at": 102,
+      "delete": 0,
+      "lines": [
+        " $('story').removeAttribute('aria-label')"
+      ]
+    },
+    {
+      "at": 116,
+      "delete": 3,
+      "lines": [
+        " practice=null;movie=null",
+        " if(mode==='reel')reel.stop()",
+        " cfg=configure(options,cfg)",
+        " s=makeRun();endAt=0;finishedUI=false;phase('lobby');selectMenu();relayLobby()"
+      ]
+    },
+    {
+      "at": 122,
+      "delete": 0,
+      "lines": [
+        " practice=null;movie=null;decisions=0"
+      ]
+    },
+    {
+      "at": 160,
+      "delete": 1,
+      "lines": [
+        " sheet('routes','ALPINE LINE  /  01–06','选择赛道','')"
+      ]
+    },
+    {
+      "at": 207,
+      "delete": 5,
+      "lines": [
+        " const guide=(touch?'滑动或点左右键':'A / D 或方向键')+'控制方向。'+(s.wing?'':s.gear==='bike'?'按住油门提速，上坡前加足油门可翻转。':'跳台前按住'+(touch?'动作键':'空格')+'蓄力，离地后松手，落地前回正。')",
+        " const race=practice?'接手练习不计排名，亲手通过至少两道门。':s.free?'自由滑行不计排名。地面立即换装，空中选择会在落雪时生效。':(s.c.id==='dash'?'漏过 4 道门就出局。':'至少通过 '+s.c.goal+' 个检查点。漏过一个加时 0.65 秒。')+(s.c.id==='glide'?'':'同场对手为电脑。')+' 花式星需零摔倒且达到 '+s.c.flair+' 分。'",
+        " sheet('paused','PAUSED  /  '+s.c.name,'暂停中',row(practice?'接手练习':'当前进度',practice?(s.passed-practice.source.score)+' / 3　'+timerText((s.tick-practice.source.tick)*dt):Math.floor(progress(s)*100)+'%　'+timerText(s.t))+",
+        "    (s.team&&!practice?'<p class=\"goalnote\">'+short[s.sport]+'　·　'+missions[challenge(s)]+'</p>':'')+",
+        "    '<p>'+guide+(s.wing?'按住'+(touch?'俯冲键':'空格')+'俯冲，松开拉平。':s.c.end>=TAKE&&s.d<TAKE?'翼装时按住俯冲，松开拉平。':'')+'</p><p class=\"sub\">'+race+'</p>',",
+        "    [button('继续滑行',resume,'primary'),button('重开',practice?startLeg:start),button('大厅',()=>lobby()),...(s.free?[button('雪山地图',openAtlas,'atlas-link')]:[]),button(camera==='near'?'远镜头':'近镜头',()=>{camera=camera==='near'?'wide':'near';resume()})])"
+      ]
+    },
+    {
+      "at": 284,
+      "delete": 0,
+      "lines": [
+        " if(s.team)body+=rallyPanel(s)"
+      ]
+    },
+    {
+      "at": 353,
+      "delete": 3,
+      "lines": [
+        " hudSignal();rallyHUD()",
+        "}",
+        "function bindInput(){",
+        " on($('watch'),'click',previewTour)",
+        " on($('grab'),'click',()=>chooseMoment(false))",
+        " on($('sendcut'),'click',()=>chooseMoment(true))"
+      ]
+    },
+    {
+      "at": 397,
+      "delete": 1,
+      "lines": [
+        "     else if(['won','lost'].includes(mode)&&performance.now()-endAt>530)(practice?startLeg:start)()"
+      ]
+    },
+    {
+      "at": 457,
+      "delete": 1,
+      "lines": [
+        "  if(mode==='lobby'||mode==='routes'&&!practice||mode==='ranking'&&openFrom==='lobby'){"
+      ]
+    },
+    {
+      "at": 464,
+      "delete": 0,
+      "lines": [
+        "     if(practice&&(Math.abs(v)>.08||a))decisions++"
+      ]
+    },
+    {
+      "at": 472,
+      "delete": 3,
+      "lines": [
+        "     if(practice&&s.index>=practice.end)break",
+        "   }",
+        "   sound.update(s);updateHUD();view.frame(s,delta,'play',camera)",
+        "   if(practice&&s.index>=practice.end)endLeg()",
+        "   else if(s.done){"
+      ]
+    },
+    {
+      "at": 480,
+      "delete": 1,
+      "lines": [
+        "    reel.frame(delta);updateReelTools()"
+      ]
+    },
+    {
+      "at": 537,
+      "delete": 0,
+      "lines": [
+        "   try{gift=readGift();if(gift)previewLeg(gift)}catch{gift=null;lobby();tell('无法复演来稿，已回到大厅',4)}"
+      ]
+    }
+  ]
+}

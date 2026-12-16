@@ -1,0 +1,6183 @@
+{
+  "internalOnly": true,
+  "time": "2026-12-14T22:23:35.713Z",
+  "integrating": false,
+  "initial": {
+    "index.mjs": "e73ac231e8f8e826047cfad827fc215470211a1897858b669f3f92f3b3966ea3",
+    "../../studio/forge/request.mjs": "7f1e3664f7bc8b276d15c53664b1eff781da4df03561e88e0a112a55936e846d",
+    "../../studio/forge/all.mjs": "07b270cc53770622aa7f918654acf30e20389b25bd9617256a7b5a3306fd5e59",
+    "../intent-scope/index.mjs": "c48f982c938d144482449589ff61eb82bc3f37fc51d9f26b60e00ef09a450571",
+    "../verb-index/index.mjs": "66d3ac4f82e333abe3c6895b73af919c05c99000268e534fe9c63284df4b0a05",
+    "../../checks/phase6/author-lab/corpus.txt": "1fcc3dd754c51efdc37c5ce42092a0d54b19969597b935d30da9cb5a647c9153",
+    "../../checks/phase6/author-lab/RESULT.md": "8d516df8f3ac37d7c842ce90eb672daba8177eba84f9ef1f5d9acfb94af1c2bd"
+  },
+  "changedDuringRun": false,
+  "summary": {
+    "all": {
+      "total": 120,
+      "revised": 42,
+      "hold": 10,
+      "avoid": 38,
+      "discard": 3,
+      "simpleGoal": 100,
+      "codedBan": 27,
+      "live": {
+        "directHit": 15,
+        "directOrFirstOptionHit": 44,
+        "forbiddenDirect": 1,
+        "forbiddenOptions": 4,
+        "forbiddenShelf": 17,
+        "forbiddenManual": 17
+      },
+      "textOnly": {
+        "directHit": 16,
+        "directOrFirstOptionHit": 47,
+        "forbiddenDirect": 0,
+        "forbiddenOptions": 0,
+        "forbiddenShelf": 23,
+        "forbiddenManual": 23
+      }
+    },
+    "exclusions": {
+      "total": 28,
+      "revised": 27,
+      "hold": 1,
+      "avoid": 24,
+      "discard": 3,
+      "simpleGoal": 28,
+      "codedBan": 27,
+      "live": {
+        "directHit": 3,
+        "directOrFirstOptionHit": 10,
+        "forbiddenDirect": 1,
+        "forbiddenOptions": 4,
+        "forbiddenShelf": 17,
+        "forbiddenManual": 17
+      },
+      "textOnly": {
+        "directHit": 4,
+        "directOrFirstOptionHit": 13,
+        "forbiddenDirect": 0,
+        "forbiddenOptions": 0,
+        "forbiddenShelf": 23,
+        "forbiddenManual": 23
+      }
+    },
+    "revised": {
+      "total": 42,
+      "revised": 42,
+      "hold": 0,
+      "avoid": 36,
+      "discard": 3,
+      "simpleGoal": 40,
+      "codedBan": 26,
+      "live": {
+        "directHit": 6,
+        "directOrFirstOptionHit": 16,
+        "forbiddenDirect": 1,
+        "forbiddenOptions": 4,
+        "forbiddenShelf": 17,
+        "forbiddenManual": 17
+      },
+      "textOnly": {
+        "directHit": 7,
+        "directOrFirstOptionHit": 19,
+        "forbiddenDirect": 0,
+        "forbiddenOptions": 0,
+        "forbiddenShelf": 23,
+        "forbiddenManual": 23
+      }
+    },
+    "held": {
+      "total": 10,
+      "revised": 0,
+      "hold": 10,
+      "avoid": 2,
+      "discard": 0,
+      "simpleGoal": 1,
+      "codedBan": 1,
+      "live": {
+        "directHit": 0,
+        "directOrFirstOptionHit": 0,
+        "forbiddenDirect": 0,
+        "forbiddenOptions": 0,
+        "forbiddenShelf": 0,
+        "forbiddenManual": 0
+      },
+      "textOnly": {
+        "directHit": 0,
+        "directOrFirstOptionHit": 0,
+        "forbiddenDirect": 0,
+        "forbiddenOptions": 0,
+        "forbiddenShelf": 0,
+        "forbiddenManual": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "raw": "我想开辆车顺着大弯兜风",
+      "goal": "drive.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "我想开辆车顺着大弯兜风",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "助跑一下跳到前面那块台子摘星星",
+      "goal": "jump.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "助跑一下跳到前面那块台子摘星星",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "jump.switch",
+          "proposed": "jump.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "jump.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "jump.switch",
+          "proposed": "jump.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "jump.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "想像只鸟似的忽高忽低钻圈",
+      "goal": "fly",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "想像只鸟似的忽高忽低钻圈",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "fly.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "fly.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "fly.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "fly.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "走一趟山路，绕开石头找泉水补给",
+      "goal": "traverse",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "走一趟山路，绕开石头找泉水补给",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "traverse.sweep",
+          "proposed": "traverse.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "traverse.sweep",
+          "proposed": "traverse.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "四面有人追我，边躲边吃发光的球",
+      "goal": "survive",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "四面有人追我，边躲边吃发光的球",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "survive.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "survive.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "survive.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "survive.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "有一块没接通，拧下那片让光走通",
+      "goal": "circuit.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "有一块没接通，拧下那片让光走通",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "两个朋友都喊我帮忙，想选一边看看另一边啥反应",
+      "goal": "story.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "两个朋友都喊我帮忙，想选一边看看另一边啥反应",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "砍了树锯木板，做完这单就发走",
+      "goal": "workshop.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "砍了树锯木板，做完这单就发走",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "workshop.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "workshop.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "workshop.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "workshop.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "在小路边摆点灯挡住来偷种子的家伙",
+      "goal": "tactics.pulse",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "在小路边摆点灯挡住来偷种子的家伙",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "traverse.sweep",
+          "proposed": "traverse.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "traverse.sweep",
+          "proposed": "traverse.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "每轮摸到新牌，我想自己决定换掉哪张旧的",
+      "goal": "deck.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "每轮摸到新牌，我想自己决定换掉哪张旧的",
+        "discarded": [],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "preserve",
+            "slot": null,
+            "text": "自己决定",
+            "start": 9,
+            "end": 13,
+            "source": "我想自己决定换掉哪张旧的"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "deck.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "deck.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "deck.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "deck.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "给小桌子旁边添个合适的摆件",
+      "goal": "collect.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "给小桌子旁边添个合适的摆件",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "collect.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "collect.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "collect.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "collect.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "看到亮圈的那一刻躲过去再弹回去",
+      "goal": "duel.pulse",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "看到亮圈的那一刻躲过去再弹回去",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "duel.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "duel.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "duel.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "duel.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "这种拖长音的我喜欢，按到尾巴才撒手",
+      "goal": "pulse.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "这种拖长音的我喜欢，按到尾巴才撒手",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "pulse.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "pulse.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "pulse.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "pulse.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "想趁巡逻灯扫过去，偷偷跑去塞封信",
+      "goal": "stealth.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "想趁巡逻灯扫过去，偷偷跑去塞封信",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "stealth.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "stealth.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "stealth.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "stealth.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "想出门前先挑个有特长的小伙伴",
+      "goal": "quest.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "想出门前先挑个有特长的小伙伴",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "quest.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "quest.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "quest.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "quest.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "挂着让矿炉自己干活，攒够再盖楼",
+      "goal": "idle",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "挂着让矿炉自己干活，攒够再盖楼",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "idle.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "idle.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "idle.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "idle.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "来几局网球，跑到球落下来的地方再打回去",
+      "goal": "sport.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "来几局网球，跑到球落下来的地方再打回去",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "sport.switch",
+          "proposed": "sport.switch",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "sport.switch",
+          "proposed": "sport.switch",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "挪一下旁边的水果，横着凑仨就消",
+      "goal": "merge.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "挪一下旁边的水果，横着凑仨就消",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "小区里怎么安排水塔和公园比较好玩",
+      "goal": "settle.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "小区里怎么安排水塔和公园比较好玩",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我要绕到箱子背后把它顶到圈里",
+      "goal": "logic.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "我要绕到箱子背后把它顶到圈里",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "给我两条飞艇跑运输，看哪单快超时了就派过去",
+      "goal": "dispatch.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "给我两条飞艇跑运输，看哪单快超时了就派过去",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "在几个小岛之间搭个桥把货送走",
+      "goal": "construct.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "在几个小岛之间搭个桥把货送走",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "construct.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "construct.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "construct.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "construct.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "往水底捡贝壳，装满了回船上交",
+      "goal": "expedition",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "往水底捡贝壳，装满了回船上交",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "expedition.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "expedition.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "expedition.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "expedition.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "拿着照片对证词，找出对不上的车票",
+      "goal": "deduce.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "拿着照片对证词，找出对不上的车票",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "追着金色小鸟移动取景框抓拍",
+      "goal": "aim.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "追着金色小鸟移动取景框抓拍",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "aim.switch",
+          "proposed": "aim.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "aim.switch",
+          "proposed": "aim.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "弯道一出来就得左右打方向，想开这种车",
+      "goal": "drive.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "弯道一出来就得左右打方向，想开这种车",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "drive.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "drive.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我爱那种跳多远看我按了多久的",
+      "goal": "jump.pulse",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "我爱那种跳多远看我按了多久的",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "jump.switch",
+          "proposed": "jump.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "jump.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "jump.switch",
+          "proposed": "jump.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "jump.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "飞的时候一边变高度一边左右来回钻",
+      "goal": "fly.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "飞的时候一边变高度一边左右来回钻",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "想走一段算一段，还得省着点灯油",
+      "goal": "traverse.pulse",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "想走一段算一段，还得省着点灯油",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "一拨一拨两个一起来追，躲着吃光球",
+      "goal": "survive.pulse",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "一拨一拨两个一起来追，躲着吃光球",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "survive.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "survive.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "survive.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "survive.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我一转齿轮，旁边那只要反着转",
+      "goal": "circuit.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "我一转齿轮，旁边那只要反着转",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "circuit.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "circuit.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "circuit.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "circuit.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "看看对话里给的暗号，再猜该往哪儿去",
+      "goal": "story.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "看看对话里给的暗号，再猜该往哪儿去",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "story.sweep",
+          "proposed": "story.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "story.sweep",
+          "proposed": "story.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "开蛋糕摊，看看客人钱包再开个价",
+      "goal": "workshop.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "开蛋糕摊，看看客人钱包再开个价",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "想在棋盘上猜对方下步走哪，抢先站过去",
+      "goal": "tactics.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "想在棋盘上猜对方下步走哪，抢先站过去",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "手里几种花色，按对顺序打一串连招",
+      "goal": "deck.pulse",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "手里几种花色，按对顺序打一串连招",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "从现在够得着的东西里挑俩一模一样的",
+      "goal": "collect.pulse",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "从现在够得着的东西里挑俩一模一样的",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "跳到亮台上，顺着箭头方向弹回去",
+      "goal": "duel.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "跳到亮台上，顺着箭头方向弹回去",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "jump.switch",
+          "proposed": "jump.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "duel.switch",
+            "jump.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "jump.switch",
+          "proposed": "jump.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "duel.switch",
+            "jump.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "跟着拍子左右开弓接音符",
+      "goal": "pulse.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "跟着拍子左右开弓接音符",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "pulse.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "pulse.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "pulse.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "pulse.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "先在屋顶集两枚爪爪印再把信送到",
+      "goal": "stealth.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "先在屋顶集两枚爪爪印再把信送到",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "做个选委托以后一路跑跳摘果子的",
+      "goal": "quest.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "做个选委托以后一路跑跳摘果子的",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "jump.switch",
+          "proposed": "jump.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "quest.sweep",
+            "workshop.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "jump.switch",
+          "proposed": "jump.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "quest.sweep",
+            "workshop.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "矿攒起来后能看行情决定卖掉还是盖楼",
+      "goal": "idle.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "矿攒起来后能看行情决定卖掉还是盖楼",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "高尔夫还挺上头的，让我自己把握这杆劲儿",
+      "goal": "sport.pulse",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "高尔夫还挺上头的，让我自己把握这杆劲儿",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "sport.pulse",
+          "proposed": "sport.pulse",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "sport.pulse",
+          "proposed": "sport.pulse",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "相邻的两个一样的低级水果，合成一个高级的",
+      "goal": "merge.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "相邻的两个一样的低级水果，合成一个高级的",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "merge.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "merge.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "merge.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "merge.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我来接电，把矿场和工坊一起带起来",
+      "goal": "settle.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "我来接电，把矿场和工坊一起带起来",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "settle.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "settle.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "settle.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "settle.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "想滑出去一口气到头，撞到墙才能拐弯",
+      "goal": "logic.pulse",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "想滑出去一口气到头，撞到墙才能拐弯",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "两艘船，一艘造纸一艘收果，凑齐装箱",
+      "goal": "dispatch.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "两艘船，一艘造纸一艘收果，凑齐装箱",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "dispatch.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "dispatch.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "dispatch.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "dispatch.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "照图把小岛边缘缺的那几格地填出来",
+      "goal": "construct.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "照图把小岛边缘缺的那几格地填出来",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "潜下去找一枚太阳贝一枚月亮贝，回船凑一对",
+      "goal": "expedition.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "潜下去找一枚太阳贝一枚月亮贝，回船凑一对",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "expedition.pulse",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "expedition.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "expedition.pulse",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "expedition.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "把车站钟调准，算算这人来不来得及赶上车",
+      "goal": "deduce.sweep",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "把车站钟调准，算算这人来不来得及赶上车",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "deduce.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "deduce.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "想看小家伙探头那一瞬间抓拍",
+      "goal": "aim.switch",
+      "restriction": "-",
+      "forbidden": [],
+      "revision": {
+        "text": "想看小家伙探头那一瞬间抓拍",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "开着车冲过弯，然后下车接着跑平台",
+      "goal": "drive+jump",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "开着车冲过弯，然后下车接着跑平台",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我想一边按音乐节拍一边把球打回对面",
+      "goal": "pulse+sport.switch",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "我想一边按音乐节拍一边把球打回对面",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "捡的每个贝壳都能拿来布置自己的屋子",
+      "goal": "expedition+collect.sweep",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "捡的每个贝壳都能拿来布置自己的屋子",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "collect.switch",
+          "proposed": "collect.switch",
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [
+            "expedition.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "collect.switch",
+          "proposed": "collect.switch",
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [
+            "expedition.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "跟朋友两个人联机一起推箱子吧",
+      "goal": "logic.sweep",
+      "restriction": "缺少联机",
+      "forbidden": [],
+      "revision": {
+        "text": "跟朋友两个人联机一起推箱子吧",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "logic.sweep",
+          "proposed": "logic.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "logic.sweep",
+          "proposed": "logic.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "来个能自己录歌打拍子的",
+      "goal": "pulse",
+      "restriction": "缺少录歌和制谱",
+      "forbidden": [],
+      "revision": {
+        "text": "来个能自己录歌打拍子的",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "pulse.pulse",
+          "proposed": "pulse.pulse",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "pulse.pulse",
+          "proposed": "pulse.pulse",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我想自己写对话，路人能听懂我说的每一句",
+      "goal": "story",
+      "restriction": "缺少开放对话",
+      "forbidden": [],
+      "revision": {
+        "text": "我想自己写对话，路人能听懂我说的每一句",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "story.sweep",
+          "proposed": "story.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "story.sweep",
+          "proposed": "story.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "想给相册里的照片拼个能走进去的城市",
+      "goal": "settle",
+      "restriction": "缺少照片导入和自由城市场景",
+      "forbidden": [],
+      "revision": {
+        "text": "想给相册里的照片拼个能走进去的城市",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "做张能玩整年的农场，天黑了小动物就回来",
+      "goal": "*",
+      "restriction": "缺少四季畜牧",
+      "forbidden": [],
+      "revision": {
+        "text": "做张能玩整年的农场，天黑了小动物就回来",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "workshop.pulse",
+          "proposed": "workshop.pulse",
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "workshop.pulse",
+          "proposed": "workshop.pulse",
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "就想有点紧张刺激，玩啥你帮我想想",
+      "goal": "*",
+      "restriction": "开放",
+      "forbidden": [],
+      "revision": {
+        "text": "就想有点紧张刺激，玩啥你帮我想想",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "想玩动脑子的，故事推理和摆机关哪个好呀",
+      "goal": "deduce/circuit/logic",
+      "restriction": "开放",
+      "forbidden": [],
+      "revision": {
+        "text": "想玩动脑子的，故事推理和摆机关哪个好呀",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": [
+          "故事推理和摆机关哪个好呀"
+        ]
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "story.switch",
+          "proposed": "story.switch",
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "hold",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我不开飞机，只想开车在连续反弯里换向",
+      "goal": "drive.switch",
+      "restriction": "!fly",
+      "forbidden": [
+        "fly"
+      ],
+      "revision": {
+        "text": "只想开车在连续反弯里换向",
+        "discarded": [],
+        "avoid": [
+          "开飞机"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "开飞机",
+            "start": 2,
+            "end": 5,
+            "source": "我不开飞机"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "fly.sweep",
+          "proposed": "fly.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "fly.switch"
+          ],
+          "badDirect": true,
+          "badOptions": [
+            "fly.switch"
+          ],
+          "badShelf": [
+            "fly.sweep",
+            "fly.switch",
+            "fly.pulse"
+          ],
+          "manual": "fly.sweep"
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "drive.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "fly.sweep",
+            "fly.switch",
+            "fly.pulse"
+          ],
+          "manual": "fly.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不喜欢跑酷一直往前，我要跳上去还得回头跳",
+      "goal": "jump.switch",
+      "restriction": "!jump.sweep",
+      "forbidden": [
+        "jump.sweep"
+      ],
+      "revision": {
+        "text": "我要跳上去还得回头跳",
+        "discarded": [],
+        "avoid": [
+          "跑酷一直往前"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "跑酷一直往前",
+            "start": 3,
+            "end": 9,
+            "source": "不喜欢跑酷一直往前"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "跑酷一直往前"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "别做赛车，改成上下飞，按圆环间距调速度",
+      "goal": "fly.pulse",
+      "restriction": "!drive",
+      "forbidden": [
+        "drive"
+      ],
+      "revision": {
+        "text": "上下飞，按圆环间距调速度",
+        "discarded": [],
+        "avoid": [
+          "赛车"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "赛车",
+            "start": 2,
+            "end": 4,
+            "source": "别做赛车"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "fly.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [
+            "做赛车"
+          ],
+          "options": [
+            "fly.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "drive.sweep",
+            "drive.switch",
+            "drive.pulse"
+          ],
+          "manual": "drive.sweep"
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "fly.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "fly.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "drive.sweep",
+            "drive.switch",
+            "drive.pulse"
+          ],
+          "manual": "drive.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不下水，沿山路折回来找补给点就好",
+      "goal": "traverse.switch",
+      "restriction": "!expedition",
+      "forbidden": [
+        "expedition"
+      ],
+      "revision": {
+        "text": "沿山路折回来找补给点就好",
+        "discarded": [],
+        "avoid": [
+          "下水"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "下水",
+            "start": 1,
+            "end": 3,
+            "source": "不下水"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "traverse.sweep",
+          "proposed": "traverse.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "expedition.sweep",
+            "expedition.switch",
+            "expedition.pulse"
+          ],
+          "manual": "expedition.sweep"
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "traverse.sweep",
+          "proposed": "traverse.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "expedition.sweep",
+            "expedition.switch",
+            "expedition.pulse"
+          ],
+          "manual": "expedition.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不玩卡牌，就想躲开追我的一群小怪，抢发光道具",
+      "goal": "survive",
+      "restriction": "!deck",
+      "forbidden": [
+        "deck"
+      ],
+      "revision": {
+        "text": "就想躲开追我的一群小怪，抢发光道具",
+        "discarded": [],
+        "avoid": [
+          "卡牌"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "卡牌",
+            "start": 2,
+            "end": 4,
+            "source": "不玩卡牌"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "survive.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [
+            "卡牌"
+          ],
+          "options": [
+            "survive.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "survive.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "survive.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "deck.sweep",
+            "deck.switch",
+            "deck.pulse"
+          ],
+          "manual": "deck.sweep"
+        }
+      }
+    },
+    {
+      "raw": "线路让我整列往下挪，别一个个旋转",
+      "goal": "circuit.pulse",
+      "restriction": "!circuit.sweep,circuit.switch",
+      "forbidden": [
+        "circuit.sweep",
+        "circuit.switch"
+      ],
+      "revision": {
+        "text": "线路让我整列往下挪",
+        "discarded": [],
+        "avoid": [
+          "一个个旋转"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "一个个旋转",
+            "start": 11,
+            "end": 16,
+            "source": "别一个个旋转"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "一个个旋转"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "circuit.sweep",
+            "circuit.switch"
+          ],
+          "manual": "circuit.sweep"
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "circuit.sweep",
+            "circuit.switch"
+          ],
+          "manual": "circuit.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不要找证据，想看清损耗，再选到底用油还是绳子",
+      "goal": "story.pulse",
+      "restriction": "!deduce",
+      "forbidden": [
+        "deduce"
+      ],
+      "revision": {
+        "text": "想看清损耗，再选到底用油还是绳子",
+        "discarded": [],
+        "avoid": [
+          "找证据"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "找证据",
+            "start": 2,
+            "end": 5,
+            "source": "不要找证据"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "找证据"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "不是开饭馆报价，想收水果榨汁赶订单",
+      "goal": "workshop.pulse",
+      "restriction": "!workshop.switch",
+      "forbidden": [
+        "workshop.switch"
+      ],
+      "revision": {
+        "text": "想收水果榨汁赶订单",
+        "discarded": [],
+        "avoid": [
+          "开饭馆报价"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "开饭馆报价",
+            "start": 2,
+            "end": 7,
+            "source": "不是开饭馆报价"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "workshop.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [
+            "开饭馆报价"
+          ],
+          "options": [
+            "workshop.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "workshop.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "workshop.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "workshop.switch"
+          ],
+          "manual": "workshop.switch"
+        }
+      }
+    },
+    {
+      "raw": "别让人到处跑，沿路摆灯守住幼苗就行",
+      "goal": "tactics.pulse",
+      "restriction": "!survive,jump",
+      "forbidden": [
+        "survive",
+        "jump"
+      ],
+      "revision": {
+        "text": "沿路摆灯守住幼苗就行",
+        "discarded": [],
+        "avoid": [
+          "让人到处跑"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "让人到处跑",
+            "start": 1,
+            "end": 6,
+            "source": "别让人到处跑"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "让人到处跑"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "jump.sweep",
+            "jump.switch",
+            "jump.pulse",
+            "survive.sweep",
+            "survive.switch",
+            "survive.pulse"
+          ],
+          "manual": "jump.sweep"
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "jump.sweep",
+            "jump.switch",
+            "jump.pulse",
+            "survive.sweep",
+            "survive.switch",
+            "survive.pulse"
+          ],
+          "manual": "jump.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不要合成卡牌，要把手牌回收换能量再打",
+      "goal": "deck.sweep",
+      "restriction": "!merge",
+      "forbidden": [
+        "merge"
+      ],
+      "revision": {
+        "text": "要把手牌回收换能量再打",
+        "discarded": [],
+        "avoid": [
+          "合成卡牌"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "合成卡牌",
+            "start": 2,
+            "end": 6,
+            "source": "不要合成卡牌"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "deck.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [
+            "合成卡牌"
+          ],
+          "options": [
+            "deck.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "merge.sweep",
+            "merge.switch",
+            "merge.pulse"
+          ],
+          "manual": "merge.sweep"
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "deck.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "deck.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "merge.sweep",
+            "merge.switch",
+            "merge.pulse"
+          ],
+          "manual": "merge.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不想三消，照底下的图把摆错列的东西换回去",
+      "goal": "collect.switch",
+      "restriction": "!merge",
+      "forbidden": [
+        "merge"
+      ],
+      "revision": {
+        "text": "照底下的图把摆错列的东西换回去",
+        "discarded": [],
+        "avoid": [
+          "三消"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "三消",
+            "start": 2,
+            "end": 4,
+            "source": "不想三消"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "expedition.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "三消"
+          ],
+          "options": [
+            "expedition.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "expedition.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "expedition.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "merge.sweep",
+            "merge.switch",
+            "merge.pulse"
+          ],
+          "manual": "merge.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不需要音乐判定，跳到发亮的平台攒力回弹",
+      "goal": "duel.sweep",
+      "restriction": "!pulse",
+      "forbidden": [
+        "pulse"
+      ],
+      "revision": {
+        "text": "跳到发亮的平台攒力回弹",
+        "discarded": [],
+        "avoid": [
+          "音乐判定"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "音乐判定",
+            "start": 3,
+            "end": 7,
+            "source": "不需要音乐判定"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "duel.switch",
+          "proposed": "duel.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "音乐判定"
+          ],
+          "options": [
+            "duel.sweep",
+            "jump.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "pulse.sweep",
+            "pulse.switch",
+            "pulse.pulse"
+          ],
+          "manual": "pulse.sweep"
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "duel.switch",
+          "proposed": "duel.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "duel.sweep",
+            "jump.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "pulse.sweep",
+            "pulse.switch",
+            "pulse.pulse"
+          ],
+          "manual": "pulse.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不要长按也不分左右，我只想跟着鼓点点一下",
+      "goal": "pulse.pulse",
+      "restriction": "!pulse.switch,pulse.sweep",
+      "forbidden": [
+        "pulse.switch",
+        "pulse.sweep"
+      ],
+      "revision": {
+        "text": "我只想跟着鼓点点一下",
+        "discarded": [],
+        "avoid": [
+          "长按",
+          "分左右"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "长按",
+            "start": 2,
+            "end": 4,
+            "source": "不要长按"
+          },
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "分左右",
+            "start": 6,
+            "end": 9,
+            "source": "也不分左右"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "pulse.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "长按"
+          ],
+          "options": [
+            "pulse.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [
+            "pulse.switch"
+          ],
+          "badShelf": [
+            "pulse.sweep",
+            "pulse.switch"
+          ],
+          "manual": "pulse.sweep"
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "pulse.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "pulse.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "pulse.sweep",
+            "pulse.switch"
+          ],
+          "manual": "pulse.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不要一直追我，等灯灭了再穿过屋顶送信",
+      "goal": "stealth.pulse",
+      "restriction": "!survive",
+      "forbidden": [
+        "survive"
+      ],
+      "revision": {
+        "text": "不要一直追我，等灯灭了再穿过屋顶送信",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": [
+          "不要一直追我"
+        ]
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "hold",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "别做纯对话，要选学双收还是野炊回体力",
+      "goal": "quest.pulse",
+      "restriction": "!story",
+      "forbidden": [
+        "story"
+      ],
+      "revision": {
+        "text": "要选学双收还是野炊回体力",
+        "discarded": [],
+        "avoid": [
+          "纯对话"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "纯对话",
+            "start": 2,
+            "end": 5,
+            "source": "别做纯对话"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "做纯对话"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "不用派船，让我连点几下把产量冲上去",
+      "goal": "idle.pulse",
+      "restriction": "!dispatch",
+      "forbidden": [
+        "dispatch"
+      ],
+      "revision": {
+        "text": "让我连点几下把产量冲上去",
+        "discarded": [],
+        "avoid": [
+          "派船"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "派船",
+            "start": 2,
+            "end": 4,
+            "source": "不用派船"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "idle.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [
+            "派船"
+          ],
+          "options": [
+            "idle.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "dispatch.switch",
+            "dispatch.pulse"
+          ],
+          "manual": "dispatch.switch"
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "idle.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "idle.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "dispatch.sweep",
+            "dispatch.switch",
+            "dispatch.pulse"
+          ],
+          "manual": "dispatch.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不是网球，我要踢足球，绕出弧线进门",
+      "goal": "sport.sweep",
+      "restriction": "!sport.switch",
+      "forbidden": [
+        "sport.switch"
+      ],
+      "revision": {
+        "text": "我要踢足球，绕出弧线进门",
+        "discarded": [],
+        "avoid": [
+          "网球"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "网球",
+            "start": 2,
+            "end": 4,
+            "source": "不是网球"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "sport.sweep",
+          "proposed": "sport.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [
+            "网球"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "sport.switch"
+          ],
+          "manual": "sport.switch"
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "sport.sweep",
+          "proposed": "sport.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "sport.switch"
+          ],
+          "manual": "sport.switch"
+        }
+      }
+    },
+    {
+      "raw": "不交换位置，手指划一条同色的线把它们消掉",
+      "goal": "merge.pulse",
+      "restriction": "!merge.sweep",
+      "forbidden": [
+        "merge.sweep"
+      ],
+      "revision": {
+        "text": "手指划一条同色的线把它们消掉",
+        "discarded": [],
+        "avoid": [
+          "交换位置"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "交换位置",
+            "start": 1,
+            "end": 5,
+            "source": "不交换位置"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "merge.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "merge.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [
+            "merge.sweep"
+          ],
+          "badShelf": [
+            "merge.sweep"
+          ],
+          "manual": "merge.sweep"
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "merge.sweep"
+          ],
+          "manual": "merge.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不想开矿，想照朝向给房子旁安排风景",
+      "goal": "settle.pulse",
+      "restriction": "!settle.switch",
+      "forbidden": [
+        "settle.switch"
+      ],
+      "revision": {
+        "text": "想照朝向给房子旁安排风景",
+        "discarded": [],
+        "avoid": [
+          "开矿"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "开矿",
+            "start": 2,
+            "end": 4,
+            "source": "不想开矿"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "开矿"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "settle.switch"
+          ],
+          "manual": "settle.switch"
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "settle.switch"
+          ],
+          "manual": "settle.switch"
+        }
+      }
+    },
+    {
+      "raw": "别推箱子，按地上的数字依次踩开关",
+      "goal": "logic.switch",
+      "restriction": "!logic.sweep",
+      "forbidden": [
+        "logic.sweep"
+      ],
+      "revision": {
+        "text": "按地上的数字依次踩开关",
+        "discarded": [],
+        "avoid": [
+          "推箱子"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "推箱子",
+            "start": 1,
+            "end": 4,
+            "source": "别推箱子"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "推箱子"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "logic.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "logic.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "logic.sweep"
+          ],
+          "manual": "logic.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不要自己驾驶，我看下一轮预告提前派船",
+      "goal": "dispatch.pulse",
+      "restriction": "!drive,fly",
+      "forbidden": [
+        "drive",
+        "fly"
+      ],
+      "revision": {
+        "text": "我看下一轮预告提前派船",
+        "discarded": [],
+        "avoid": [
+          "自己驾驶"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "自己驾驶",
+            "start": 2,
+            "end": 6,
+            "source": "不要自己驾驶"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "dispatch.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [
+            "自己驾驶"
+          ],
+          "options": [
+            "dispatch.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "drive.switch",
+            "drive.pulse",
+            "fly.sweep",
+            "fly.switch",
+            "fly.pulse"
+          ],
+          "manual": "drive.switch"
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "dispatch.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "dispatch.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "drive.sweep",
+            "drive.switch",
+            "drive.pulse",
+            "fly.sweep",
+            "fly.switch",
+            "fly.pulse"
+          ],
+          "manual": "drive.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不要铺路，拿石头把海边围出个小池子",
+      "goal": "construct.pulse",
+      "restriction": "!construct.sweep",
+      "forbidden": [
+        "construct.sweep"
+      ],
+      "revision": {
+        "text": "拿石头把海边围出个小池子",
+        "discarded": [],
+        "avoid": [
+          "铺路"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "铺路",
+            "start": 2,
+            "end": 4,
+            "source": "不要铺路"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "铺路"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "construct.sweep"
+          ],
+          "manual": "construct.sweep"
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "construct.sweep"
+          ],
+          "manual": "construct.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不想在岸上钓鱼，要下潜趁潮水去采发光的贝",
+      "goal": "expedition.pulse",
+      "restriction": "!钓鱼",
+      "forbidden": [],
+      "revision": {
+        "text": "要下潜趁潮水去采发光的贝",
+        "discarded": [],
+        "avoid": [
+          "在岸上钓鱼"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "在岸上钓鱼",
+            "start": 2,
+            "end": 7,
+            "source": "不想在岸上钓鱼"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "expedition.pulse",
+          "proposed": "expedition.pulse",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [
+            "在岸上钓鱼"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "expedition.pulse",
+          "proposed": "expedition.pulse",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "别做对话二选一，靠山线和海线的记录还原换乘",
+      "goal": "deduce.pulse",
+      "restriction": "!story",
+      "forbidden": [
+        "story"
+      ],
+      "revision": {
+        "text": "靠山线和海线的记录还原换乘",
+        "discarded": [],
+        "avoid": [
+          "对话二选一"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "对话二选一",
+            "start": 2,
+            "end": 7,
+            "source": "别做对话二选一"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "deduce.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [
+            "做对话二选一"
+          ],
+          "options": [
+            "deduce.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "story.switch",
+            "story.pulse"
+          ],
+          "manual": "story.switch"
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "deduce.pulse",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "deduce.pulse"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "story.sweep",
+            "story.switch",
+            "story.pulse"
+          ],
+          "manual": "story.sweep"
+        }
+      }
+    },
+    {
+      "raw": "不用打怪，瞄准有编号的星星按顺序拍成线",
+      "goal": "aim.pulse",
+      "restriction": "!survive,duel",
+      "forbidden": [
+        "survive",
+        "duel"
+      ],
+      "revision": {
+        "text": "瞄准有编号的星星按顺序拍成线",
+        "discarded": [],
+        "avoid": [
+          "打怪"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "打怪",
+            "start": 2,
+            "end": 4,
+            "source": "不用打怪"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "aim.sweep",
+          "proposed": "aim.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "打怪"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "survive.sweep",
+            "survive.switch",
+            "survive.pulse",
+            "duel.sweep",
+            "duel.switch",
+            "duel.pulse"
+          ],
+          "manual": "survive.sweep"
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "aim.sweep",
+          "proposed": "aim.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "survive.sweep",
+            "survive.switch",
+            "survive.pulse",
+            "duel.sweep",
+            "duel.switch",
+            "duel.pulse"
+          ],
+          "manual": "survive.sweep"
+        }
+      }
+    },
+    {
+      "raw": "同一局先开车再驾驶飞机，不能分成两种给我选",
+      "goal": "drive+fly",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "同一局先开车再驾驶飞机",
+        "discarded": [],
+        "avoid": [
+          "分成两种给我选"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "分成两种给我选",
+            "start": 14,
+            "end": 21,
+            "source": "不能分成两种给我选"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "别只给我换个背景，我想推箱子直接推到球场踢进门",
+      "goal": "logic.sweep+sport.sweep",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "别只给我换个背景，我想推箱子直接推到球场踢进门",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": [
+          "别只给我换个背景"
+        ]
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "hold",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "要我的每次出牌都能改变山路上的灯油，不是两局",
+      "goal": "deck+traverse",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "要我的每次出牌都能改变山路上的灯油",
+        "discarded": [],
+        "avoid": [
+          "两局"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "两局",
+            "start": 20,
+            "end": 22,
+            "source": "不是两局"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [
+            "两局"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "又要连线消除又要合并升级，两种在同一盘里",
+      "goal": "merge.pulse+merge.switch",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "又要连线消除又要合并升级，两种在同一盘里",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "下潜捡的东西要真的进订单仓库，不能只拿分",
+      "goal": "expedition+workshop",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "下潜捡的东西要真的进订单仓库，不能只拿分",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": [
+          "不能只拿分"
+        ]
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "hold",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "没有摆灯守路就别开局，守完还得带伙伴跑跳过关",
+      "goal": "tactics.pulse+quest.switch",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "没有摆灯守路就别开局，守完还得带伙伴跑跳过关",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [
+            "开局"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [
+            "开局"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "必须调查照片，再按证词改变同伴关系，放在一局里",
+      "goal": "deduce.switch+story.sweep",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "必须调查照片，再按证词改变同伴关系，放在一局里",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "不想自动生成音乐，想自己上传歌再玩左右按拍",
+      "goal": "pulse.switch",
+      "restriction": "缺少自带曲目",
+      "forbidden": [],
+      "revision": {
+        "text": "想自己上传歌再玩左右按拍",
+        "discarded": [],
+        "avoid": [
+          "自动生成音乐"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "自动生成音乐",
+            "start": 2,
+            "end": 8,
+            "source": "不想自动生成音乐"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "自动生成音乐"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我想开跑车，但必须能挂挡，不能自动往前跑",
+      "goal": "drive",
+      "restriction": "缺少手动变速和自主前进",
+      "forbidden": [],
+      "revision": {
+        "text": "我想开跑车，但必须能挂挡",
+        "discarded": [],
+        "avoid": [
+          "自动往前跑"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "自动往前跑",
+            "start": 15,
+            "end": 20,
+            "source": "不能自动往前跑"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "别给固定平面，要能自由走进任意楼层布置房间",
+      "goal": "collect.sweep",
+      "restriction": "缺少自由多层空间",
+      "forbidden": [],
+      "revision": {
+        "text": "要能自由走进任意楼层布置房间",
+        "discarded": [],
+        "avoid": [
+          "给固定平面"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "给固定平面",
+            "start": 1,
+            "end": 6,
+            "source": "别给固定平面"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "collect.switch",
+          "proposed": "collect.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "给固定平面"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "collect.switch",
+          "proposed": "collect.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "必须能两台手机一起打网球，不接受单人版",
+      "goal": "sport.switch",
+      "restriction": "缺少双机联机",
+      "forbidden": [],
+      "revision": {
+        "text": "必须能两台手机一起打网球",
+        "discarded": [],
+        "avoid": [
+          "单人版"
+        ],
+        "roles": [
+          {
+            "kind": "refuse",
+            "slot": null,
+            "text": "单人版",
+            "start": 16,
+            "end": 19,
+            "source": "不接受单人版"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "sport.switch",
+          "proposed": "sport.switch",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [
+            "单人版"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "sport.switch",
+          "proposed": "sport.switch",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我不要预设台词，想对着麦克风跟主角自由聊天",
+      "goal": "story",
+      "restriction": "缺少语音和开放对话",
+      "forbidden": [],
+      "revision": {
+        "text": "想对着麦克风跟主角自由聊天",
+        "discarded": [],
+        "avoid": [
+          "预设台词"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "预设台词",
+            "start": 3,
+            "end": 7,
+            "source": "我不要预设台词"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "story.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [
+            "预设台词"
+          ],
+          "options": [
+            "story.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "story.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "story.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "不要局内结算，关掉网页八小时回来矿还要继续涨",
+      "goal": "idle",
+      "restriction": "缺少关页持续生产",
+      "forbidden": [],
+      "revision": {
+        "text": "关掉网页八小时回来矿还要继续涨",
+        "discarded": [],
+        "avoid": [
+          "局内结算"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "局内结算",
+            "start": 2,
+            "end": 6,
+            "source": "不要局内结算"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "局内结算"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "得有整张开放大地图，滑翔时能随时落地徒步",
+      "goal": "fly+traverse",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "得有整张开放大地图，滑翔时能随时落地徒步",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "traverse.sweep",
+          "proposed": "traverse.sweep",
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [
+            "fly.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "traverse.sweep",
+          "proposed": "traverse.sweep",
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [
+            "fly.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我想拍照，但必须能把自己的宠物照片放进画里",
+      "goal": "aim",
+      "restriction": "缺少图片导入",
+      "forbidden": [],
+      "revision": {
+        "text": "我想拍照，但必须能把自己的宠物照片放进画里",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "水墨只拿来做画面，玩法必须是开车过长弯",
+      "goal": "drive.sweep",
+      "restriction": "画ink",
+      "forbidden": [],
+      "revision": {
+        "text": "画面水墨，玩法必须是开车过长弯",
+        "discarded": [],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "only",
+            "slot": 1,
+            "text": "水墨",
+            "start": 0,
+            "end": 2,
+            "source": "水墨只拿来做画面"
+          },
+          {
+            "kind": "keep",
+            "slot": 0,
+            "text": "开车过长弯",
+            "start": 14,
+            "end": 19,
+            "source": "玩法必须是开车过长弯"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "游戏是推箱子，沙漠黄昏只是背景",
+      "goal": "logic.sweep",
+      "restriction": "画dusk",
+      "forbidden": [],
+      "revision": {
+        "text": "游戏是推箱子，画面沙漠黄昏",
+        "discarded": [],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "only",
+            "slot": 1,
+            "text": "沙漠黄昏",
+            "start": 7,
+            "end": 11,
+            "source": "沙漠黄昏只是背景"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "logic.sweep",
+          "proposed": "logic.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "logic.sweep",
+          "proposed": "logic.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "用雪岭当背景，玩左右接音符，别改成滑雪",
+      "goal": "pulse.switch",
+      "restriction": "画alpine",
+      "forbidden": [],
+      "revision": {
+        "text": "用雪岭当背景，玩左右接音符",
+        "discarded": [],
+        "avoid": [
+          "滑雪"
+        ],
+        "roles": [
+          {
+            "kind": "keep",
+            "slot": 1,
+            "text": "雪岭",
+            "start": 1,
+            "end": 3,
+            "source": "用雪岭当背景"
+          },
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "滑雪",
+            "start": 17,
+            "end": 19,
+            "source": "别改成滑雪"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "pulse.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [
+            "改成滑雪"
+          ],
+          "options": [
+            "pulse.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "pulse.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "pulse.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我说的霓虹是城市夜景，操作上是高尔夫推杆入洞",
+      "goal": "sport.pulse",
+      "restriction": "画neon",
+      "forbidden": [],
+      "revision": {
+        "text": "我说的霓虹是城市夜景，操作上是高尔夫推杆入洞",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "sport.pulse",
+          "proposed": "sport.pulse",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "sport.pulse",
+          "proposed": "sport.pulse",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "画面像水墨山水，人物要等探照灯扫过去再送信",
+      "goal": "stealth.sweep",
+      "restriction": "画ink",
+      "forbidden": [],
+      "revision": {
+        "text": "画面像水墨山水，人物要等探照灯扫过去再送信",
+        "discarded": [],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "keep",
+            "slot": 1,
+            "text": "水墨山水",
+            "start": 3,
+            "end": 7,
+            "source": "画面像水墨山水"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "stealth.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "stealth.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "stealth.sweep",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "stealth.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我要出牌换能，手感要灵敏，不是玩节奏游戏",
+      "goal": "deck.sweep",
+      "restriction": "感snap",
+      "forbidden": [],
+      "revision": {
+        "text": "我要出牌换能，手感要灵敏",
+        "discarded": [],
+        "avoid": [
+          "节奏游戏"
+        ],
+        "roles": [
+          {
+            "kind": "keep",
+            "slot": 2,
+            "text": "灵敏",
+            "start": 10,
+            "end": 12,
+            "source": "手感要灵敏"
+          },
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "节奏游戏",
+            "start": 16,
+            "end": 20,
+            "source": "不是玩节奏游戏"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "deck.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "玩节奏游戏"
+          ],
+          "options": [
+            "deck.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "deck.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "deck.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "还是飞着穿圈，但放开方向以后得有点惯性",
+      "goal": "fly",
+      "restriction": "感weight",
+      "forbidden": [],
+      "revision": {
+        "text": "还是飞着穿圈，但放开方向以后得有点惯性",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "玩家亲自躲怪捡能量，操控要柔和宽容点",
+      "goal": "survive",
+      "restriction": "感flow",
+      "forbidden": [],
+      "revision": {
+        "text": "玩家亲自躲怪捡能量，操控要柔和宽容点",
+        "discarded": [],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "keep",
+            "slot": 2,
+            "text": "柔和宽容点",
+            "start": 13,
+            "end": 18,
+            "source": "操控要柔和宽容点"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "survive.pulse",
+          "proposed": "survive.pulse",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "survive.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "survive.pulse",
+          "proposed": "survive.pulse",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "survive.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "不要借赛车玩法，只借厚重的操控，实际是跑跳摘星",
+      "goal": "jump.sweep",
+      "restriction": "感weight",
+      "forbidden": [],
+      "revision": {
+        "text": "手感厚重，实际是跑跳摘星",
+        "discarded": [],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": 0,
+            "text": "赛车",
+            "start": 3,
+            "end": 5,
+            "source": "不要借赛车玩法"
+          },
+          {
+            "kind": "only",
+            "slot": 2,
+            "text": "厚重",
+            "start": 10,
+            "end": 12,
+            "source": "只借厚重的操控"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "jump.switch",
+          "proposed": "jump.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "借赛车玩法"
+          ],
+          "options": [
+            "jump.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "jump.switch",
+          "proposed": "jump.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "jump.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我想玩布置家具，动作反应要快，别给我自动经营",
+      "goal": "collect.sweep",
+      "restriction": "感snap",
+      "forbidden": [],
+      "revision": {
+        "text": "我想玩布置家具，动作反应要快",
+        "discarded": [],
+        "avoid": [
+          "自动经营"
+        ],
+        "roles": [
+          {
+            "kind": "keep",
+            "slot": 2,
+            "text": "快",
+            "start": 13,
+            "end": 14,
+            "source": "动作反应要快"
+          },
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "自动经营",
+            "start": 18,
+            "end": 22,
+            "source": "别给我自动经营"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "collect.switch",
+          "proposed": "collect.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "给我自动经营"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "collect.switch",
+          "proposed": "collect.switch",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "刚说想开车，现在改主意了，换成网球接发就行",
+      "goal": "sport.switch",
+      "restriction": "!drive",
+      "forbidden": [
+        "drive"
+      ],
+      "revision": {
+        "text": "玩法网球接发就行",
+        "discarded": [
+          "开车"
+        ],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "discard",
+            "slot": 0,
+            "text": "开车",
+            "start": 3,
+            "end": 5,
+            "source": "刚说想开车"
+          },
+          {
+            "kind": "keep",
+            "slot": 0,
+            "text": "网球接发就行",
+            "start": 15,
+            "end": 21,
+            "source": "换成网球接发就行"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "sport.switch",
+          "proposed": "sport.switch",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "drive.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [
+            "drive.sweep"
+          ],
+          "badShelf": [
+            "drive.sweep",
+            "drive.switch",
+            "drive.pulse"
+          ],
+          "manual": "drive.sweep"
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "sport.switch",
+          "proposed": "sport.switch",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "drive.sweep",
+            "drive.switch",
+            "drive.pulse"
+          ],
+          "manual": "drive.sweep"
+        }
+      }
+    },
+    {
+      "raw": "原先考虑过打拍子，后来想想还是只想玩推箱子",
+      "goal": "logic.sweep",
+      "restriction": "!pulse",
+      "forbidden": [
+        "pulse"
+      ],
+      "revision": {
+        "text": "玩法推箱子",
+        "discarded": [
+          "打拍子"
+        ],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "discard",
+            "slot": 0,
+            "text": "打拍子",
+            "start": 5,
+            "end": 8,
+            "source": "原先考虑过打拍子"
+          },
+          {
+            "kind": "keep",
+            "slot": 0,
+            "text": "推箱子",
+            "start": 18,
+            "end": 21,
+            "source": "后来想想还是只想玩推箱子"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "logic.sweep",
+          "proposed": "logic.sweep",
+          "matched": true,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "pulse.sweep",
+            "pulse.switch",
+            "pulse.pulse"
+          ],
+          "manual": "pulse.sweep"
+        }
+      }
+    },
+    {
+      "raw": "把划线消除换成相邻合并，其他别动",
+      "goal": "merge.switch",
+      "restriction": "!merge.pulse",
+      "forbidden": [
+        "merge.pulse"
+      ],
+      "revision": {
+        "text": "相邻合并",
+        "discarded": [
+          "划线消除"
+        ],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "discard",
+            "slot": null,
+            "text": "划线消除",
+            "start": 1,
+            "end": 5,
+            "source": "把划线消除换成相邻合并"
+          },
+          {
+            "kind": "preserve",
+            "slot": null,
+            "text": "其他别动",
+            "start": 12,
+            "end": 16,
+            "source": "其他别动"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "merge.sweep",
+          "proposed": "merge.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [
+            "划线消除",
+            "动"
+          ],
+          "options": [
+            "merge.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "direct",
+          "direct": "merge.sweep",
+          "proposed": "merge.sweep",
+          "matched": false,
+          "afterChoice": false,
+          "avoid": [],
+          "options": [
+            "merge.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [
+            "merge.pulse"
+          ],
+          "manual": "merge.pulse"
+        }
+      }
+    },
+    {
+      "raw": "要么只下水采贝，要么只造桥，都行，别强行拼一起",
+      "goal": "expedition/construct.sweep",
+      "restriction": "开放",
+      "forbidden": [],
+      "revision": {
+        "text": "要么只下水采贝，要么只造桥，都行，别强行拼一起",
+        "discarded": [],
+        "avoid": [
+          "强行拼一起"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "强行拼一起",
+            "start": 18,
+            "end": 23,
+            "source": "别强行拼一起"
+          }
+        ],
+        "unresolved": [
+          "要么只下水采贝，要么只造桥，都行，别强行拼一起"
+        ]
+      },
+      "results": {
+        "live": {
+          "mode": "focus",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [
+            "强行拼一起"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "hold",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "开车和推箱哪个更有意思？我不想让你替我定",
+      "goal": "drive/logic.sweep",
+      "restriction": "必须问",
+      "forbidden": [],
+      "revision": {
+        "text": "开车和推箱哪个更有意思？我不想让你替我定",
+        "discarded": [],
+        "avoid": [],
+        "roles": [],
+        "unresolved": [
+          "开车和推箱哪个更有意思",
+          "我不想让你替我定"
+        ]
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "logic.sweep",
+          "proposed": "logic.sweep",
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [
+            "让你替我定"
+          ],
+          "options": [
+            "drive.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "hold",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "不想开车，不想打牌，也不要走格子，你先问我吧",
+      "goal": "*",
+      "restriction": "必须问",
+      "forbidden": [],
+      "revision": {
+        "text": "不想开车，不想打牌，也不要走格子，你先问我吧",
+        "discarded": [],
+        "avoid": [
+          "开车",
+          "打牌",
+          "走格子"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "开车",
+            "start": 2,
+            "end": 4,
+            "source": "不想开车"
+          },
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "打牌",
+            "start": 7,
+            "end": 9,
+            "source": "不想打牌"
+          },
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "走格子",
+            "start": 13,
+            "end": 16,
+            "source": "也不要走格子"
+          }
+        ],
+        "unresolved": [
+          "你先问我吧"
+        ]
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [
+            "开车",
+            "打牌",
+            "走格子"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "hold",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "能不能不要有收集，不要把画风当成玩法，先给我几个方向",
+      "goal": "*",
+      "restriction": "必须问",
+      "forbidden": [],
+      "revision": {
+        "text": "能不能不要有收集，不要把画风当成玩法，先给我几个方向",
+        "discarded": [],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "distinguish",
+            "slot": null,
+            "text": "画风",
+            "start": 12,
+            "end": 14,
+            "source": "不要把画风当成玩法",
+            "to": "玩法"
+          }
+        ],
+        "unresolved": [
+          "能不能不要有收集"
+        ]
+      },
+      "results": {
+        "live": {
+          "mode": "problem",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [
+            "把画风当成玩法"
+          ],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "hold",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "可以像球场那样有力道条，但不要球类，我想玩转齿轮接线",
+      "goal": "circuit.switch",
+      "restriction": "缺少力度条控制齿轮",
+      "forbidden": [],
+      "revision": {
+        "text": "可以像球场那样有力道条，我想玩转齿轮接线",
+        "discarded": [],
+        "avoid": [
+          "球类"
+        ],
+        "roles": [
+          {
+            "kind": "avoid",
+            "slot": null,
+            "text": "球类",
+            "start": 15,
+            "end": 17,
+            "source": "但不要球类"
+          }
+        ],
+        "unresolved": []
+      },
+      "results": {
+        "live": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "circuit.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [
+            "球类"
+          ],
+          "options": [
+            "circuit.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "other",
+          "direct": null,
+          "proposed": "circuit.switch",
+          "matched": false,
+          "afterChoice": true,
+          "avoid": [],
+          "options": [
+            "circuit.switch"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "我只想把颜色换成水墨，玩法和操控让我自己决定",
+      "goal": "*",
+      "restriction": "必须问",
+      "forbidden": [],
+      "revision": {
+        "text": "我只想把颜色换成水墨，玩法和操控让我自己决定",
+        "discarded": [],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "keep",
+            "slot": 1,
+            "text": "水墨",
+            "start": 8,
+            "end": 10,
+            "source": "我只想把颜色换成水墨"
+          }
+        ],
+        "unresolved": [
+          "玩法和操控让我自己决定"
+        ]
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "drive.sweep",
+          "proposed": "drive.sweep",
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "hold",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    },
+    {
+      "raw": "不用给我建议新游戏，先说能不能同局造桥又潜水采贝",
+      "goal": "construct.sweep+expedition",
+      "restriction": "联合",
+      "forbidden": [],
+      "revision": {
+        "text": "不用给我建议新游戏，先说能不能同局造桥又潜水采贝",
+        "discarded": [],
+        "avoid": [],
+        "roles": [
+          {
+            "kind": "preserve",
+            "slot": null,
+            "text": "不用给我建议新游戏",
+            "start": 0,
+            "end": 9,
+            "source": "不用给我建议新游戏"
+          }
+        ],
+        "unresolved": [
+          "先说能不能同局造桥又潜水采贝"
+        ]
+      },
+      "results": {
+        "live": {
+          "mode": "direct",
+          "direct": "expedition.sweep",
+          "proposed": "expedition.sweep",
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [
+            "给我建议新游戏"
+          ],
+          "options": [
+            "construct.sweep"
+          ],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        },
+        "textOnly": {
+          "mode": "hold",
+          "direct": null,
+          "proposed": null,
+          "matched": null,
+          "afterChoice": null,
+          "avoid": [],
+          "options": [],
+          "badDirect": false,
+          "badOptions": [],
+          "badShelf": [],
+          "manual": null
+        }
+      }
+    }
+  ]
+}

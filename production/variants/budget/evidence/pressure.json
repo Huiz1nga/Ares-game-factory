@@ -1,0 +1,131 @@
+{
+  "synthetic": true,
+  "fastestTimed": "1/60",
+  "rows": {
+    "workshop": {
+      "save": {
+        "n": 131,
+        "base": 131,
+        "won": 131,
+        "over": 0,
+        "maxSpent": 16
+      },
+      "hold": {
+        "n": 81,
+        "base": 0,
+        "won": 0,
+        "over": 0,
+        "maxSpent": 0
+      },
+      "rotate": {
+        "n": 81,
+        "base": 81,
+        "won": 0,
+        "over": 81,
+        "maxSpent": 22
+      },
+      "alternate": {
+        "n": 81,
+        "base": 0,
+        "won": 0,
+        "over": 0,
+        "maxSpent": 0
+      }
+    },
+    "settle": {
+      "save": {
+        "n": 131,
+        "base": 131,
+        "won": 131,
+        "over": 0,
+        "maxSpent": 9
+      },
+      "hold": {
+        "n": 81,
+        "base": 0,
+        "won": 0,
+        "over": 0,
+        "maxSpent": 0
+      },
+      "rotate": {
+        "n": 81,
+        "base": 0,
+        "won": 0,
+        "over": 81,
+        "maxSpent": 268
+      },
+      "alternate": {
+        "n": 81,
+        "base": 0,
+        "won": 0,
+        "over": 36,
+        "maxSpent": 89
+      }
+    },
+    "dispatch": {
+      "save": {
+        "n": 131,
+        "base": 131,
+        "won": 131,
+        "over": 0,
+        "maxSpent": 8
+      },
+      "hold": {
+        "n": 81,
+        "base": 0,
+        "won": 0,
+        "over": 0,
+        "maxSpent": 1
+      },
+      "rotate": {
+        "n": 81,
+        "base": 0,
+        "won": 0,
+        "over": 0,
+        "maxSpent": 2
+      },
+      "alternate": {
+        "n": 81,
+        "base": 23,
+        "won": 0,
+        "over": 81,
+        "maxSpent": 102
+      }
+    }
+  },
+  "failures": [],
+  "counterexamples": {
+    "workshop.rotate.lost": {
+      "c": {
+        "engine": "workshop",
+        "pattern": "pulse",
+        "target": 3,
+        "world": "ink",
+        "difficulty": "easy",
+        "feel": "flow",
+        "seed": 1
+      },
+      "status": "lost",
+      "base": "won",
+      "spent": 10,
+      "limit": 8,
+      "score": 3
+    },
+    "dispatch.alternate.lost": {
+      "c": {
+        "engine": "dispatch",
+        "pattern": "switch",
+        "target": 3,
+        "world": "ink",
+        "difficulty": "easy",
+        "feel": "flow",
+        "seed": 4967
+      },
+      "status": "lost",
+      "base": "won",
+      "spent": 47,
+      "limit": 4,
+      "score": 3
+    }
+  }
+}

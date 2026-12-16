@@ -1,0 +1,33 @@
+// 某些 V8 版本的三角函数有末位浮点差异。保留原始摘要，仅对非整数连续量使用录制器的误差界。
+import assert from 'node:assert/strict'
+import {decorate} from '../../forge/finish.mjs'
+import {digest,decode,expand} from './choreography.mjs'
+
+export async function reference(c,q){
+  const {createScene}=await import('../../../production/forge/'+c.engine+'/index.mjs')
+  const make=decorate(createScene,true)
+  const points={}
+  for(const [name,runs,expected] of [['lead',[],q.startHash],['main',q.afterRuns,q.endHash],['other',q.alternateRuns,q.altHash]]){
+    const scene=make(c.config)
+    for(const mask of expand(q.beforeRuns.concat(runs)))scene.step(1/60,decode(mask))
+    const state=scene.snapshot()
+    assert.equal(digest(state),expected)
+    points[name]=state
+  }
+  return (name,browserState)=>{
+    const source=points[name],hash=digest(browserState),nodeHash=digest(source)
+    const offsets={}
+    assert.deepEqual(Object.keys(browserState),Object.keys(source))
+    for(const key of Object.keys(source)){
+      const a=source[key],b=browserState[key]
+      if(a===b)continue
+      if(typeof a==='number'&&typeof b==='number'&&!Number.isInteger(a)&&!Number.isInteger(b)){
+        const d=Math.abs(a-b)
+        assert.ok(d<=1e-12,c.id+' '+name+' '+key+' 差值 '+d)
+        offsets[key]=d
+      }else assert.deepEqual(b,a,c.id+' '+name+' '+key)
+    }
+    if(hash!==nodeHash)assert.ok(Object.keys(offsets).length)
+    return {hash,nodeHash,offsets}
+  }
+}

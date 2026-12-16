@@ -1,0 +1,204 @@
+{
+  "secondsPerTick": 0.016666666666666666,
+  "invalidRejected": [
+    "label-too-long",
+    "empty-input",
+    "second-change",
+    "identical"
+  ],
+  "rows": [
+    {
+      "id": "clip-110",
+      "goal": "卖掉第二块蛋糕，别被退单",
+      "predicate": "(s,b)=>s.score>b.score&&s.rejected===b.rejected",
+      "miss": "(s,b)=>s.rejected>b.rejected",
+      "key": "budget",
+      "impact": [
+        "进度 2/5 · 钱币 13",
+        "进度 1/5 · 钱币 9"
+      ],
+      "frame": 60,
+      "leadTicks": 166,
+      "branchTicks": 126,
+      "decision": {
+        "from": 197,
+        "through": 201,
+        "primary": [
+          [
+            8,
+            5
+          ]
+        ],
+        "secondary": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "main",
+          "label": "改报四币",
+          "firstHit": 229,
+          "missAt": null,
+          "achieved": true,
+          "visible": {
+            "score": 2,
+            "goods": 0,
+            "coins": 13,
+            "rejected": 0,
+            "penalty": 0
+          },
+          "hash": "a05e059aecc954cec014422361aa0b74ae762cd2814d4f83808e0d6279fb0049",
+          "rgba": "7ad79f0d6e14d326a407d206651078843e2e75680e89b3b94d1d4cf9f99e576d"
+        },
+        {
+          "path": "other",
+          "label": "还报七币",
+          "firstHit": null,
+          "missAt": 229,
+          "achieved": false,
+          "visible": {
+            "score": 1,
+            "goods": 1,
+            "coins": 9,
+            "rejected": 1,
+            "penalty": 4
+          },
+          "hash": "b9d012b35240c170c0ac5a3e35ba7b06675a301b2f1ddf61503554455a83cb09",
+          "rgba": "59faf26236a0dbffb93a924de2566711bd0ac155b564cc54f75954636ca33233"
+        }
+      ],
+      "continued": true
+    },
+    {
+      "id": "clip-111",
+      "goal": "先点金灯，别先回蓝泉",
+      "predicate": "(s,b)=>s.score>b.score&&s.visited===b.visited",
+      "miss": "(s,b)=>s.visited>b.visited",
+      "key": "lamp",
+      "impact": [
+        "进度 1/5",
+        "进度 0/5"
+      ],
+      "frame": 103,
+      "leadTicks": 246,
+      "branchTicks": 238,
+      "decision": {
+        "from": 273,
+        "through": 332,
+        "primary": [
+          [
+            1,
+            60
+          ]
+        ],
+        "secondary": [
+          [
+            8,
+            60
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "main",
+          "label": "往左去点灯",
+          "firstHit": 449,
+          "missAt": null,
+          "achieved": true,
+          "visible": {
+            "score": 1,
+            "visited": 0,
+            "fuel": 42.56
+          },
+          "hash": "df40d64ec5ad6f5ac0839d1145697cc33e97da498c8b11b2b7e8310c8e43b861",
+          "rgba": "ca32a143ec4d457843de5c99023222d5321e20856dff02924a140f1af324fa06"
+        },
+        {
+          "path": "other",
+          "label": "回头去蓝泉",
+          "firstHit": null,
+          "missAt": 290,
+          "achieved": false,
+          "visible": {
+            "score": 0,
+            "visited": 1,
+            "fuel": 59.59
+          },
+          "hash": "9d941647309f442246acb72722208d892b0e43b3b441d0c3373c52a000af9c66",
+          "rgba": "f54444ecb9f26d6e71689c87d8c968109f9ce20ea1f2fc27807810bf0cbf6143"
+        }
+      ],
+      "continued": true
+    },
+    {
+      "id": "clip-112",
+      "goal": "下一枚拿提速，别掉心",
+      "predicate": "(s,b)=>s.wind>b.wind&&s.hp===b.hp",
+      "miss": "(s,b)=>s.gold>b.gold||s.hp<b.hp",
+      "key": "wind",
+      "impact": [
+        "拿盾 1 · 提速 1",
+        "拿盾 2 · 提速 0"
+      ],
+      "frame": 58,
+      "leadTicks": 126,
+      "branchTicks": 118,
+      "decision": {
+        "from": 149,
+        "through": 184,
+        "primary": [
+          [
+            4,
+            36
+          ]
+        ],
+        "secondary": [
+          [
+            8,
+            36
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "main",
+          "label": "上去拿提速",
+          "firstHit": 172,
+          "missAt": null,
+          "achieved": true,
+          "visible": {
+            "score": 2,
+            "wind": 1,
+            "gold": 1,
+            "shield": 0,
+            "blocks": 1,
+            "hp": 3
+          },
+          "hash": "58143f18491680552e65ecf04a9a87aa54f888eca74f5218a4e9eb1d8a376208",
+          "rgba": "9d048d3d5b6f15ef145b927453a349d206da0a0c60172c5100ec9359c1b309fd"
+        },
+        {
+          "path": "other",
+          "label": "下去再拿盾",
+          "firstHit": null,
+          "missAt": 177,
+          "achieved": false,
+          "visible": {
+            "score": 2,
+            "wind": 0,
+            "gold": 2,
+            "shield": 0,
+            "blocks": 1,
+            "hp": 3
+          },
+          "hash": "b3abb50e19b87d3101813ec32dead953258b819aab1091637d736540dc39d804",
+          "rgba": "e51a9adde5d04cdf1b8f77d9c52aec6b859d49c75323d2eb97ce146c4aeab921"
+        }
+      ],
+      "continued": true
+    }
+  ]
+}

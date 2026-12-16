@@ -1,0 +1,85 @@
+{
+  "schema": "zaochang/reel-maker/1",
+  "manifestHash": "c326f542b2c59c782be53c5f5a1a1bd1fefbec2a020d5f3e3806093de70a75b5",
+  "reports": [
+    {
+      "id": "reel-01",
+      "frames": 183,
+      "handoff": 218,
+      "hero": 272,
+      "firstInput": 233,
+      "main": 4,
+      "other": 2,
+      "status": "lost",
+      "alternateTraceHash": "2b7bc80a10a1b642ecfdfb2552792762175a0c7bc4b4bf527cf6a36ab3453524",
+      "seekAndStep": 183,
+      "media": {
+        "decoded": 183,
+        "moving": 182,
+        "peak": 1.46354,
+        "average": 1.20596,
+        "referenceHash": "5b307f65479e99a6d5465a89b23dfbdc51ee9e50a9f073dac8d4c3ee9d73edca"
+      }
+    },
+    {
+      "id": "reel-02",
+      "frames": 152,
+      "handoff": 274,
+      "hero": 448,
+      "firstInput": 289,
+      "main": 1,
+      "other": 0,
+      "status": "lost",
+      "alternateTraceHash": "b58269a27787c061f81bb65a732626157bc6cffeee57a7cd16be34c3f54d0855",
+      "seekAndStep": 152,
+      "media": {
+        "decoded": 152,
+        "moving": 96,
+        "peak": 1.41461,
+        "average": 1.39811,
+        "referenceHash": "654fac7c5fa1181cb4a06089feab6f0b5e7db31e75065df9505abb616f7619ed"
+      }
+    },
+    {
+      "id": "reel-03",
+      "frames": 120,
+      "handoff": 204,
+      "hero": 306,
+      "firstInput": 214,
+      "main": 1,
+      "other": 0,
+      "status": "playing",
+      "alternateTraceHash": "16a966701663f3858a3ff2fbace6956015250ea20bcc0edee8d7dc824dbb5cc5",
+      "seekAndStep": 120,
+      "media": {
+        "decoded": 120,
+        "moving": 97,
+        "peak": 1.53809,
+        "average": 1.50244,
+        "referenceHash": "6dd9a11af05cc4a1cad9ae30e0670e4b8e29a541cc3104c76510058b50d7c027"
+      }
+    }
+  ],
+  "counterexamples": [
+    {
+      "name": "有方向操作，只有光标移动",
+      "reason": "片内没有可验证的得分变化，不能把光标移动当成果"
+    },
+    {
+      "name": "不足四秒",
+      "reason": "没有连续四秒可接手的画面"
+    },
+    {
+      "name": "空按键",
+      "reason": "没有实际按键"
+    },
+    {
+      "name": "未知输入位",
+      "reason": "无效按键或超过 3600 个逻辑步"
+    },
+    {
+      "name": "已变动的导出配方",
+      "reason": "原始配方已漂移"
+    }
+  ]
+}

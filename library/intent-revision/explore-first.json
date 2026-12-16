@@ -1,0 +1,806 @@
+[
+  {
+    "raw": "路上计算了速度再转弯",
+    "text": "玩法速度再转弯",
+    "discarded": [
+      "路上计"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "discard",
+        "slot": 0,
+        "text": "路上计",
+        "start": 0,
+        "end": 3,
+        "source": "路上计"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "速度再转弯",
+        "start": 5,
+        "end": 10,
+        "source": "算了速度再转弯"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "把车票换成硬币再出发",
+    "text": "把车票换成硬币再出发",
+    "discarded": [],
+    "avoid": [],
+    "roles": [],
+    "unresolved": []
+  },
+  {
+    "raw": "我先开店，画面雪山，算了，还是水墨",
+    "text": "画面雪山，玩法水墨",
+    "discarded": [
+      "开店"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "keep",
+        "slot": 1,
+        "text": "雪山",
+        "start": 7,
+        "end": 9,
+        "source": "画面雪山"
+      },
+      {
+        "kind": "discard",
+        "slot": 0,
+        "text": "开店",
+        "start": 2,
+        "end": 4,
+        "source": "我先开店"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "水墨",
+        "start": 15,
+        "end": 17,
+        "source": "还是水墨"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "画面参考《甲》，玩法用邮差，算了，还是选《丙》",
+    "text": "画面参考《甲》，玩法参考《丙》",
+    "discarded": [
+      "邮差"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "keep",
+        "slot": 1,
+        "text": "《甲》",
+        "start": 4,
+        "end": 7,
+        "source": "画面参考《甲》"
+      },
+      {
+        "kind": "discard",
+        "slot": 0,
+        "text": "邮差",
+        "start": 11,
+        "end": 13,
+        "source": "玩法用邮差"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "《丙》",
+        "start": 20,
+        "end": 23,
+        "source": "还是选《丙》"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "先开店，画面雪山，手感惯性，换成灵敏",
+    "text": "画面雪山，手感惯性，玩法灵敏",
+    "discarded": [
+      "开店"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "keep",
+        "slot": 1,
+        "text": "雪山",
+        "start": 6,
+        "end": 8,
+        "source": "画面雪山"
+      },
+      {
+        "kind": "keep",
+        "slot": 2,
+        "text": "惯性",
+        "start": 11,
+        "end": 13,
+        "source": "手感惯性"
+      },
+      {
+        "kind": "discard",
+        "slot": 0,
+        "text": "开店",
+        "start": 1,
+        "end": 3,
+        "source": "先开店"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "灵敏",
+        "start": 16,
+        "end": 18,
+        "source": "换成灵敏"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "先选角色再跑酷，算了，还是跳台",
+    "text": "玩法跳台",
+    "discarded": [
+      "角色再跑酷"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "discard",
+        "slot": 0,
+        "text": "角色再跑酷",
+        "start": 2,
+        "end": 7,
+        "source": "先选角色再跑酷"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "跳台",
+        "start": 13,
+        "end": 15,
+        "source": "还是跳台"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "甲只借画面，玩法也用甲",
+    "text": "甲只借画面，玩法也用甲",
+    "discarded": [],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "only",
+        "slot": 1,
+        "text": "甲",
+        "start": 0,
+        "end": 1,
+        "source": "甲只借画面"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "甲",
+        "start": 10,
+        "end": 11,
+        "source": "玩法也用甲"
+      }
+    ],
+    "unresolved": [
+      "玩法也用甲"
+    ]
+  },
+  {
+    "raw": "不要把轻松当作慢",
+    "text": "",
+    "discarded": [],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "distinguish",
+        "slot": null,
+        "text": "轻松",
+        "start": 3,
+        "end": 5,
+        "source": "不要把轻松当作慢",
+        "to": "慢"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "我不是说不要骑车，只是别一路狂奔",
+    "text": "我不是说不要骑车，只是别一路狂奔",
+    "discarded": [],
+    "avoid": [],
+    "roles": [],
+    "unresolved": [
+      "我不是说不要骑车"
+    ]
+  },
+  {
+    "raw": "别按住不放，我只要点一次",
+    "text": "我只要点一次",
+    "discarded": [],
+    "avoid": [
+      "按住不放"
+    ],
+    "roles": [
+      {
+        "kind": "avoid",
+        "slot": null,
+        "text": "按住不放",
+        "start": 1,
+        "end": 5,
+        "source": "别按住不放"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "《甲》的玩法不要，只想借画面",
+    "text": "《甲》的玩法不要，只想借画面",
+    "discarded": [],
+    "avoid": [],
+    "roles": [],
+    "unresolved": [
+      "只想借画面"
+    ]
+  },
+  {
+    "raw": "玩法用甲，画面用乙，把甲换成丙",
+    "text": "画面用乙，玩法丙",
+    "discarded": [
+      "甲"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "keep",
+        "slot": 1,
+        "text": "乙",
+        "start": 8,
+        "end": 9,
+        "source": "画面用乙"
+      },
+      {
+        "kind": "discard",
+        "slot": 0,
+        "text": "甲",
+        "start": 11,
+        "end": 12,
+        "source": "把甲换成丙"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "丙",
+        "start": 14,
+        "end": 15,
+        "source": "把甲换成丙"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "画面参考《甲》,把《甲》的玩法改成《乙》",
+    "text": "画面参考《甲》，玩法参考《乙》",
+    "discarded": [
+      "《甲》"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "keep",
+        "slot": 1,
+        "text": "《甲》",
+        "start": 4,
+        "end": 7,
+        "source": "画面参考《甲》"
+      },
+      {
+        "kind": "discard",
+        "slot": 0,
+        "text": "《甲》",
+        "start": 9,
+        "end": 12,
+        "source": "把《甲》的玩法改成《乙》"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "《乙》",
+        "start": 17,
+        "end": 20,
+        "source": "把《甲》的玩法改成《乙》"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "我想开店，不要开店",
+    "text": "我想开店，不要开店",
+    "discarded": [],
+    "avoid": [
+      "开店"
+    ],
+    "roles": [
+      {
+        "kind": "avoid",
+        "slot": null,
+        "text": "开店",
+        "start": 7,
+        "end": 9,
+        "source": "不要开店"
+      }
+    ],
+    "unresolved": [
+      "我想开店"
+    ]
+  },
+  {
+    "raw": "我不想重复按住不放",
+    "text": "",
+    "discarded": [],
+    "avoid": [
+      "重复按住不放"
+    ],
+    "roles": [
+      {
+        "kind": "avoid",
+        "slot": null,
+        "text": "重复按住不放",
+        "start": 3,
+        "end": 9,
+        "source": "我不想重复按住不放"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "开店，手感选厚重，换成水彩",
+    "text": "手感选厚重，玩法水彩",
+    "discarded": [
+      "开店"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "keep",
+        "slot": 2,
+        "text": "厚重",
+        "start": 6,
+        "end": 8,
+        "source": "手感选厚重"
+      },
+      {
+        "kind": "discard",
+        "slot": 0,
+        "text": "开店",
+        "start": 0,
+        "end": 2,
+        "source": "开店"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "水彩",
+        "start": 11,
+        "end": 13,
+        "source": "换成水彩"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "别拿《甲》当玩法，画风用《甲》",
+    "text": "画风用《甲》",
+    "discarded": [],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "avoid",
+        "slot": 0,
+        "text": "拿《甲》",
+        "start": 1,
+        "end": 5,
+        "source": "别拿《甲》当玩法"
+      },
+      {
+        "kind": "keep",
+        "slot": 1,
+        "text": "《甲》",
+        "start": 12,
+        "end": 15,
+        "source": "画风用《甲》"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "想要顺滑，不要把顺滑等于慢",
+    "text": "想要顺滑",
+    "discarded": [],
+    "avoid": [
+      "把顺滑等于慢"
+    ],
+    "roles": [
+      {
+        "kind": "avoid",
+        "slot": null,
+        "text": "把顺滑等于慢",
+        "start": 7,
+        "end": 13,
+        "source": "不要把顺滑等于慢"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "玩法改成采果，手感保留，画风不变",
+    "text": "玩法采果，手感保留",
+    "discarded": [],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "采果",
+        "start": 4,
+        "end": 6,
+        "source": "玩法改成采果"
+      },
+      {
+        "kind": "keep",
+        "slot": 2,
+        "text": "保留",
+        "start": 9,
+        "end": 11,
+        "source": "手感保留"
+      },
+      {
+        "kind": "preserve",
+        "slot": 1,
+        "text": "画风",
+        "start": 12,
+        "end": 14,
+        "source": "画风不变"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "我想先开店，后来还是打牌",
+    "text": "玩法打牌",
+    "discarded": [
+      "开店"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "discard",
+        "slot": 0,
+        "text": "开店",
+        "start": 3,
+        "end": 5,
+        "source": "我想先开店"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "打牌",
+        "start": 10,
+        "end": 12,
+        "source": "后来还是打牌"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "先做医生，算了，还是那个",
+    "text": "先做医生，算了，还是那个",
+    "discarded": [],
+    "avoid": [],
+    "roles": [],
+    "unresolved": [
+      "还是那个",
+      "算了"
+    ]
+  },
+  {
+    "raw": "先跳台，算了，先不做了",
+    "text": "先跳台，算了，先不做了",
+    "discarded": [],
+    "avoid": [],
+    "roles": [],
+    "unresolved": [
+      "先不做了",
+      "算了"
+    ]
+  },
+  {
+    "raw": "把A改成B，后面改成C",
+    "text": "B，后面改成C",
+    "discarded": [
+      "A"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "discard",
+        "slot": null,
+        "text": "A",
+        "start": 1,
+        "end": 2,
+        "source": "把A改成B"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "先做拍照，算了，改做写字",
+    "text": "玩法写字",
+    "discarded": [
+      "拍照"
+    ],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "discard",
+        "slot": 0,
+        "text": "拍照",
+        "start": 2,
+        "end": 4,
+        "source": "先做拍照"
+      },
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "写字",
+        "start": 10,
+        "end": 12,
+        "source": "改做写字"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "别按住不放也不要连敲",
+    "text": "",
+    "discarded": [],
+    "avoid": [
+      "按住不放",
+      "连敲"
+    ],
+    "roles": [
+      {
+        "kind": "avoid",
+        "slot": null,
+        "text": "按住不放",
+        "start": 1,
+        "end": 5,
+        "source": "别按住不放"
+      },
+      {
+        "kind": "avoid",
+        "slot": null,
+        "text": "连敲",
+        "start": 8,
+        "end": 10,
+        "source": "也不要连敲"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "不要把我说的轻松当作慢",
+    "text": "",
+    "discarded": [],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "distinguish",
+        "slot": null,
+        "text": "我说的轻松",
+        "start": 3,
+        "end": 8,
+        "source": "不要把我说的轻松当作慢",
+        "to": "慢"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "不想要收集只想做料理",
+    "text": "",
+    "discarded": [],
+    "avoid": [
+      "收集只想做料理"
+    ],
+    "roles": [
+      {
+        "kind": "avoid",
+        "slot": null,
+        "text": "收集只想做料理",
+        "start": 3,
+        "end": 10,
+        "source": "不想要收集只想做料理"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "不要水墨要黑白",
+    "text": "",
+    "discarded": [],
+    "avoid": [
+      "水墨要黑白"
+    ],
+    "roles": [
+      {
+        "kind": "avoid",
+        "slot": null,
+        "text": "水墨要黑白",
+        "start": 2,
+        "end": 7,
+        "source": "不要水墨要黑白"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "不要双击只要单击",
+    "text": "",
+    "discarded": [],
+    "avoid": [
+      "双击只要单击"
+    ],
+    "roles": [
+      {
+        "kind": "avoid",
+        "slot": null,
+        "text": "双击只要单击",
+        "start": 2,
+        "end": 8,
+        "source": "不要双击只要单击"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "开店，算了，先做水墨画面",
+    "text": "开店，算了，先做水墨画面",
+    "discarded": [],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "keep",
+        "slot": 1,
+        "text": "水墨",
+        "start": 8,
+        "end": 10,
+        "source": "先做水墨画面"
+      }
+    ],
+    "unresolved": [
+      "先做水墨画面"
+    ]
+  },
+  {
+    "raw": "别开车，不是说不要开车",
+    "text": "别开车，不是说不要开车",
+    "discarded": [],
+    "avoid": [
+      "开车"
+    ],
+    "roles": [
+      {
+        "kind": "avoid",
+        "slot": null,
+        "text": "开车",
+        "start": 1,
+        "end": 3,
+        "source": "别开车"
+      }
+    ],
+    "unresolved": [
+      "不是说不要开车"
+    ]
+  },
+  {
+    "raw": "不一定非要换成开车",
+    "text": "不一定非要换成开车",
+    "discarded": [],
+    "avoid": [],
+    "roles": [],
+    "unresolved": []
+  },
+  {
+    "raw": "《甲》只借画面，玩法别用它",
+    "text": "画面参考《甲》",
+    "discarded": [],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "only",
+        "slot": 1,
+        "text": "《甲》",
+        "start": 0,
+        "end": 3,
+        "source": "《甲》只借画面"
+      },
+      {
+        "kind": "avoid",
+        "slot": 0,
+        "text": "《甲》",
+        "start": 0,
+        "end": 3,
+        "source": "玩法别用它"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "raw": "玩法改成滑翔，手感用《甲》，画面只借《甲》",
+    "text": "玩法改成滑翔，手感用《甲》，画面只借《甲》",
+    "discarded": [],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "keep",
+        "slot": 0,
+        "text": "滑翔",
+        "start": 4,
+        "end": 6,
+        "source": "玩法改成滑翔"
+      },
+      {
+        "kind": "keep",
+        "slot": 2,
+        "text": "《甲》",
+        "start": 10,
+        "end": 13,
+        "source": "手感用《甲》"
+      },
+      {
+        "kind": "only",
+        "slot": 1,
+        "text": "《甲》",
+        "start": 18,
+        "end": 21,
+        "source": "画面只借《甲》"
+      }
+    ],
+    "unresolved": [
+      "手感用《甲》"
+    ]
+  },
+  {
+    "raw": "我想换成选择职业，玩法不变",
+    "text": "择职业",
+    "discarded": [],
+    "avoid": [],
+    "roles": [
+      {
+        "kind": "preserve",
+        "slot": 0,
+        "text": "玩法",
+        "start": 9,
+        "end": 11,
+        "source": "玩法不变"
+      }
+    ],
+    "unresolved": []
+  }
+]

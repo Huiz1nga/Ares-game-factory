@@ -1,0 +1,99 @@
+// 运行时只取已实装的玩法描述。共同动作和本局额外设计分开表述。
+import {transfers} from '../actions/routes.mjs'
+
+export const rules=Object.create(null)
+function route(key,definitions){
+  if(!transfers[key])throw Error(key)
+  for(const [name,cue,scope='',strong=false] of definitions){
+    if(Object.hasOwn(rules,name))throw Error(name)
+    rules[name]={...transfers[key],cue,scope,confidence:strong?'strong':'partial'}
+  }
+}
+route('quest.pulse',[
+  ['spend','投入点数提升角色能力','本局把点数改成队伍经验。',true],
+  ['practice','培养同行伙伴提升能力','',true],
+  ['earnSkill','通过成长解锁新能力','升级对象和获得的技能改为本局同伴。',true],
+  ['newSkill','解锁角色能力','仅保留获得新能力，训练费用由本局设定。'],
+  ['grow','提升角色等级或属性','本局只升级同伴，不保留原来的成长数值。']
+])
+route('quest.switch',[
+  ['compose','挑选成员组成出场队伍','只借选人搭配，不含对战。',true],
+  ['roster','从候选中挑选队员','队员改为采集旅伴。',true],
+  ['invite','招募同伴','本局额外要求搭配两人。'],
+  ['appoint','招募人员','原有职能、经营和工资系统不保留。'],
+  ['swap','换人调整出场阵容','本局只在出发前换人。']
+])
+route('quest.sweep',[
+  ['contract','挑选或接取委托','任务改成短途收集。',true]
+])
+route('duel.pulse',[
+  ['return','看准时机招架或弹回','本局只用一个按键回弹。',true],
+  ['stop','主动招架来袭动作','本局另加时机窗口。']
+])
+route('duel.switch',[
+  ['reply','先闪避或招架再反击','回弹方向提示由本局设计。',true]
+])
+route('survive.switch',[
+  ['evade','侧身或走位躲开来袭动作','光团为本局目标。'],
+  ['flee','移动躲避追赶者','',true]
+])
+route('survive.pulse',[['swarm','在成群来敌间躲避','本局按批次出现。',true]])
+route('stealth.sweep',[['slip','绕开守卫或避开侦察','',true]])
+route('stealth.switch',[['shade','躲入阴影隐蔽','盖印由本局设计。',true]])
+route('story.sweep',[
+  ['fork','作出改变故事结果的选择','故事角色及信任条件为本局设计。',true],
+  ['bond','选择改变人物关系','',true],
+  ['help','选择帮助谁','',true],
+  ['replyText','选择对话回应','不把有对话等同于多结局。']
+])
+route('story.switch',[
+  ['infer','比对线索作出判断','线索和判断目标均重新设计。',true],
+  ['trace','寻找或调查线索','仅保留查线索，另加去向判断。']
+])
+route('story.pulse',[['barter','用物资交换所需物品','只演示一次次交换选择。']])
+route('traverse.switch',[
+  ['foot','在实地障碍间找路','只演示步行绕行。',true],
+  ['maze','在迷宫中寻找出口','本局改为绕过岩台。']
+])
+route('traverse.pulse',[['supply','途中管理体力或补给','本局以冲刺消耗和蓝泉补给表示。',true]])
+route('jump.sweep',[['hop','在平台间跳跃','',true]])
+route('jump.pulse',[['leap','跳过缺口或障碍','',true]])
+route('logic.sweep',[['push','推移物块到指定位置','',true]])
+route('logic.switch',[['open','操作开关打开通路','',true]])
+route('circuit.sweep',[['connect','旋转拼块连通路径','',true]])
+route('aim.switch',[['seek','从场景中找出隐藏物件','拍摄是本局新增动作。']])
+route('settle.sweep',[
+  ['plan','安排住宅和市政设施','',true],
+  ['town','兴建或扩建城镇','只保留建房扩城，人口条件为本局设计。']
+])
+route('settle.switch',[['base','建造或扩建基地设施','连接和供电要求由本局设定。']])
+route('settle.pulse',[
+  ['green','布置房屋和户外景物','',true],
+  ['house','建造房屋或住所','街景搭配为本局玩法。']
+])
+route('collect.sweep',[
+  ['furnish','在室内布置家具或摆件','仅保留室内摆放和搭配。',true],
+  ['decorate','装饰自己的住处','本局只支持配套摆件。']
+])
+route('workshop.switch',[
+  ['quote','给商品定价','只借用报价，顾客预算与纸币为虚构局内数值。',true],
+  ['exchange','买进商品再售出','只借进销取舍，另加烘焙步骤。',true],
+  ['vendor','向顾客卖货','报价规则由本局设定。'],
+  ['goods','出售商品或农产','烘焙与报价为本局新增步骤。']
+])
+route('workshop.pulse',[
+  ['fulfil','按顾客要求完成订单','改为用果汁供货。',true],
+  ['cook','制作食品供应顾客','改为制作与交付果汁。',true],
+  ['gather','采收作物','制作与订单为本局设计。'],
+  ['produce','把原料加工成商品','本局只加工水果。',true]
+])
+route('workshop.sweep',[['process','采集资源后加工制作','本局原料限定为木料，扩仓是额外目标。']])
+route('idle.sweep',[['machines','提高生产设施的产量','改为自动矿炉。',true]])
+route('idle.switch',[['market','根据行情选择出售时机','本局只关注虚构晶石价格。',true]])
+route('deck.switch',[['alter','选择卡牌增补或调整牌组','',true]])
+route('deck.pulse',[['hand','安排卡牌组合或出牌顺序','',true]])
+route('tactics.sweep',[['zone','占领地块扩大控制范围','本局改为单人相邻地块。']])
+route('tactics.switch',[['tile','在棋盘上移动单位','',true]])
+route('tactics.pulse',[['tower','选址部署防御设施','本局改为路旁布灯。',true]])
+route('merge.switch',[['fuse','合并相同物品升级','',true]])
+route('pulse.pulse',[['beat','跟着节拍按键','',true]])

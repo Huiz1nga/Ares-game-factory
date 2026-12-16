@@ -1,0 +1,1 @@
+export const anchors={"clip-27":{"frame":25,"quiz":106,"order":"ba"},"clip-41":{"frame":97,"quiz":97,"order":"ab"},"clip-57":{"frame":78,"quiz":78,"order":"ba"},"clip-21":{"frame":63,"quiz":63,"order":"ba"},"clip-29":{"frame":104,"quiz":104,"order":"ab"},"clip-31":{"frame":122,"quiz":122,"order":"ab"}}

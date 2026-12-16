@@ -1,0 +1,40 @@
+// 造场出品。沿用编辑部栏目，三项候选均固定。
+export const creators=[]
+export const posts=[
+  {
+    id:'clip-53',author:'tower',
+    ids:['console-hyrule-warriors-age-of-calamity','steam-892970','A1'],
+    options:{difficulty:'normal',seed:42,target:5,picks:['dispatch.sweep','alpine.base','snap.standard']},
+    caption:'大件刚抬完，搭档就散伙',challenge:'东港送完，给西港和云桥各派一艇。',tag:'散装搭档',
+  },
+  {
+    id:'clip-54',author:'ledger',
+    ids:['steam-5019920','F2','G7'],
+    options:{difficulty:'normal',seed:42,target:5,picks:['dispatch.switch','dusk.base','flow.standard']},
+    caption:'果园都满仓了，礼盒还在等一张纸',challenge:'纸一到就调果园的艇去装箱，纸坊留一艘。',tag:'缺纸警告',
+  },
+  {
+    id:'clip-55',author:'tower',
+    ids:['steam-1067360','steam-1139900','G7'],
+    options:{difficulty:'normal',seed:42,target:5,picks:['@dispatch.pulse','neon.base','flow.standard']},
+    caption:'云桥就要一艘艇，多送一艘还扣血啊',challenge:'趁风还没到，把云桥多出的一艇改派去东港。',tag:'作者改编',
+  },
+  {
+    id:'clip-56',author:'mail',
+    ids:['steam-3845070','steam-892970','A1'],
+    options:{difficulty:'normal',seed:42,target:5,picks:['deduce.switch','alpine.base','snap.standard']},
+    caption:'月亮扣挺像，数完条纹就露馅',challenge:'划掉叶扣和两道纹，选中四道纹的星扣。',tag:'扣子破案',
+  },
+  {
+    id:'clip-57',author:'mail',
+    ids:['steam-3101040','E5','G7'],
+    options:{difficulty:'normal',seed:42,target:5,picks:['@deduce.pulse','ink.base','flow.standard']},
+    caption:'从茶山寄去茶山，还得中转两回？',challenge:'从茶山出发，走山线再连走两次海线。',tag:'作者改编',
+  },
+  {
+    id:'clip-58',author:'copilot',
+    ids:['steam-3845070','steam-1139900','F4'],
+    options:{difficulty:'normal',seed:42,target:5,picks:['@deduce.sweep','neon.base','weight.standard']},
+    caption:'站钟都八点十分了，还赶八点零五的车？',challenge:'站钟快五分，找出八点四十五前能到的车。',tag:'作者改编',
+  },
+]

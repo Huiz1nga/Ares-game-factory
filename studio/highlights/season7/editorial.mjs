@@ -1,0 +1,27 @@
+// 造场编辑部手选改编。拍摄配置由 requirements.json 指定。
+export const slate=[
+  {author:'mail',caption:'刚签收的那家，转头就当上了发货站',tag:'顺路捎件',
+   challenge:'从刚收过礼的码头发第二件，别退回邮局。',prompt:'光标下就是新码头，按确认发货。',
+   main:'从新码头出发',other:'退回邮局试送',result:'礼物沿桥送到顶上那间屋，变成 2 分。',alternative:'邮局够不到这段新桥，没发出去。',
+   cut:[24,406,344]},
+  {author:'release',caption:'手欠多铺一格，拆了反倒能交差',tag:'少即是好',
+   challenge:'先避开扣心提示，拆掉方块右边多出的草地。',prompt:'向右拆一格，向左回花心确认。',
+   main:'拆掉多的一格',other:'原地再按一次',result:'方形草地合上，三颗心都在。',alternative:'多连了一格，试送扣一颗心。',
+   cut:[16,338,294]},
+  {author:'scenery',caption:'池子挖大了，挪一块堤石就能缩水',tag:'寸土寸金',
+   challenge:'把最右边的堤石往左挪一格，围出含花的三格水。',prompt:'拆下脚边的堤石，左移一格放好，再回花心确认。',
+   main:'拆一块往里挪',other:'直接再加一块',result:'花也算一格，三格池正好送礼。',alternative:'堤石已用完，池里还是四格水。',
+   cut:[144,540,492]},
+  {author:'tower',caption:'空着一格，为啥这颗就是塞不进包？',tag:'满载误会',
+   challenge:'先回灯船卸完浅贝，扩包后再潜回原处取深贝。',prompt:'往右上游回船，等金环合拢，再往左下潜。',
+   main:'在船边等卸完',other:'刚碰到船就折返',result:'先存一珠再送两珠，合计三珠。',alternative:'补满了氧，货还在身上，依然装不下。',
+   cut:[76,510,372]},
+  {author:'ledger',caption:'两枚日贝交上去，账上怎么还是个零',tag:'日月配对',
+   challenge:'右边浅水有两枚月贝，带回去配掉船上的两枚日贝。',prompt:'沿浅水向右，见到两枚月贝各采一次，再回船。',
+   main:'带回两枚月贝',other:'只带一枚就回船',result:'日月凑成两对，入账两分。',alternative:'入账一分，船上还存着一枚日贝。',
+   cut:[236,700,496]},
+  {author:'copilot',caption:'手都伸到贝壳边了，忍一下，能多拿一珠',tag:'等等潮水',
+   challenge:'等左边贝壳亮起再采，路过左侧气泉，绕礁回船。',prompt:'先停一下，贝壳一亮就采，从左边的气泉往上走。',
+   main:'等潮换边再采',other:'趁没亮直接撬',result:'亮贝值两珠，回船拿两分。',alternative:'多花两秒氧气撬开，只带回一珠。',
+   cut:[42,514,242]}
+]

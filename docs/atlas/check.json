@@ -1,0 +1,637 @@
+{
+  "name": "run-0da73dce-7b61",
+  "seal": "3c3be17ae1dbad17d512f9dc11d0514df013bcd42b731f833ec2107c5f0e84d8",
+  "compilerChanged": false,
+  "asOf": "2026-12-13",
+  "source": "https://store.steampowered.com/charts/mostplayed",
+  "chartSha256": "d12ced3643b838acdf5edccfa46246e316297f6949a5ca59559d98b3046a3617",
+  "games": [
+    {
+      "steamId": 730,
+      "rank": 1,
+      "gameId": "west-cs-2",
+      "title": "反恐精英 2",
+      "legacy": false
+    },
+    {
+      "steamId": 570,
+      "rank": 2,
+      "gameId": "east-dota-2",
+      "title": "刀塔2",
+      "legacy": false
+    },
+    {
+      "steamId": 2694490,
+      "rank": 4,
+      "gameId": "steam-2694490",
+      "title": "流放之路 2",
+      "legacy": false
+    },
+    {
+      "steamId": 2868840,
+      "rank": 9,
+      "gameId": "steam-2868840",
+      "title": "杀戮尖塔 2",
+      "legacy": false
+    },
+    {
+      "steamId": 1030300,
+      "rank": 10,
+      "gameId": "steam-1030300",
+      "title": "空洞骑士：丝之歌",
+      "legacy": false
+    },
+    {
+      "steamId": 1091500,
+      "rank": 21,
+      "gameId": "west-cyberpunk-2077",
+      "title": "赛博朋克 2077",
+      "legacy": false
+    }
+  ],
+  "counts": {
+    "ready": 6,
+    "needs_input": 0,
+    "unsupported": 6
+  },
+  "checks": [
+    {
+      "base": "A01",
+      "negative": "B01",
+      "aligned": true,
+      "won": true,
+      "blocked": true
+    },
+    {
+      "base": "A02",
+      "negative": "B02",
+      "aligned": true,
+      "won": true,
+      "blocked": true
+    },
+    {
+      "base": "A03",
+      "negative": "B03",
+      "aligned": true,
+      "won": true,
+      "blocked": true
+    },
+    {
+      "base": "A04",
+      "negative": "B04",
+      "aligned": true,
+      "won": true,
+      "blocked": true
+    },
+    {
+      "base": "A05",
+      "negative": "B05",
+      "aligned": true,
+      "won": true,
+      "blocked": true
+    },
+    {
+      "base": "A06",
+      "negative": "B06",
+      "aligned": true,
+      "won": true,
+      "blocked": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "text": "想走方格，收集3颗晶石。",
+      "refs": [
+        {
+          "rank": 1,
+          "gameId": "west-cs-2",
+          "momentId": "west-cs-2-idea-strict",
+          "priority": "must",
+          "tag": "strict",
+          "label": "失手就结束这轮"
+        },
+        {
+          "rank": 10,
+          "gameId": "steam-1030300",
+          "momentId": "steam-1030300-idea-ink",
+          "priority": "prefer",
+          "tag": "ink",
+          "label": "用墨线提取手绘轮廓"
+        },
+        {
+          "rank": 2,
+          "gameId": "east-dota-2",
+          "momentId": "east-dota-2-idea-brisk",
+          "priority": "prefer",
+          "tag": "brisk",
+          "label": "压缩每次决策的时间"
+        }
+      ],
+      "status": "ready",
+      "proof": {
+        "engine": "grid",
+        "params": {
+          "palette": "ink",
+          "pace": "brisk",
+          "forgiving": false,
+          "target": 3
+        },
+        "win": 3,
+        "changed": [
+          "目标数 3 → 5"
+        ],
+        "restored": true,
+        "losses": [
+          "踩到裂石",
+          "步数用完"
+        ],
+        "without": [
+          {
+            "status": "ready",
+            "changes": [
+              "失误后 严格判定 → 允许重试"
+            ]
+          },
+          {
+            "status": "ready",
+            "changes": [
+              "配色 墨线 → 暮色"
+            ]
+          },
+          {
+            "status": "ready",
+            "changes": [
+              "节奏 明快 → 舒缓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "A02",
+      "text": "按订单采摘水果，手动发货，完成5笔订单。",
+      "refs": [
+        {
+          "rank": 2,
+          "gameId": "east-dota-2",
+          "momentId": "east-dota-2-idea-brisk",
+          "priority": "must",
+          "tag": "brisk",
+          "label": "压缩每次决策的时间"
+        },
+        {
+          "rank": 21,
+          "gameId": "west-cyberpunk-2077",
+          "momentId": "west-cyberpunk-2077-idea-neon",
+          "priority": "prefer",
+          "tag": "neon",
+          "label": "只借都市霓虹的配色"
+        }
+      ],
+      "status": "ready",
+      "proof": {
+        "engine": "garden",
+        "params": {
+          "palette": "neon",
+          "pace": "brisk",
+          "forgiving": true,
+          "target": 5
+        },
+        "win": 5,
+        "changed": [
+          "目标数 5 → 3"
+        ],
+        "restored": true,
+        "losses": [
+          "配货不符",
+          "订单超时"
+        ],
+        "without": [
+          {
+            "status": "ready",
+            "changes": [
+              "节奏 明快 → 舒缓"
+            ]
+          },
+          {
+            "status": "ready",
+            "changes": [
+              "配色 霓虹 → 暮色"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "A03",
+      "text": "想采摘水果，按订单配货，允许重试。",
+      "refs": [
+        {
+          "rank": 4,
+          "gameId": "steam-2694490",
+          "momentId": "steam-2694490-idea-long",
+          "priority": "must",
+          "tag": "long",
+          "label": "一局追七个目标"
+        },
+        {
+          "rank": 10,
+          "gameId": "steam-1030300",
+          "momentId": "steam-1030300-idea-ink",
+          "priority": "prefer",
+          "tag": "ink",
+          "label": "用墨线提取手绘轮廓"
+        }
+      ],
+      "status": "ready",
+      "proof": {
+        "engine": "garden",
+        "params": {
+          "palette": "ink",
+          "pace": "calm",
+          "forgiving": true,
+          "target": 7
+        },
+        "win": 7,
+        "changed": [
+          "节奏 舒缓 → 明快"
+        ],
+        "restored": true,
+        "losses": [
+          "配货不符",
+          "订单超时"
+        ],
+        "without": [
+          {
+            "status": "ready",
+            "changes": [
+              "目标数 7 → 5"
+            ]
+          },
+          {
+            "status": "ready",
+            "changes": [
+              "配色 墨线 → 暮色"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "A04",
+      "text": "我想要3个目标，允许重试。",
+      "refs": [
+        {
+          "rank": 9,
+          "gameId": "steam-2868840",
+          "momentId": "steam-2868840-idea-route",
+          "priority": "must",
+          "tag": "route",
+          "label": "把分支选择变成选航线"
+        },
+        {
+          "rank": 2,
+          "gameId": "east-dota-2",
+          "momentId": "east-dota-2-idea-brisk",
+          "priority": "prefer",
+          "tag": "brisk",
+          "label": "压缩每次决策的时间"
+        }
+      ],
+      "status": "ready",
+      "proof": {
+        "engine": "route",
+        "params": {
+          "palette": "dusk",
+          "pace": "brisk",
+          "forgiving": true,
+          "target": 3
+        },
+        "win": 3,
+        "changed": [
+          "目标数 3 → 5"
+        ],
+        "restored": true,
+        "losses": [
+          "错过航道",
+          "速度不符"
+        ],
+        "without": [
+          {
+            "status": "needs_input",
+            "changes": [
+              "不再有可玩版本"
+            ]
+          },
+          {
+            "status": "ready",
+            "changes": [
+              "节奏 明快 → 舒缓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "A05",
+      "text": "走格子，规划步数，目标5个，允许重试。",
+      "refs": [
+        {
+          "rank": 10,
+          "gameId": "steam-1030300",
+          "momentId": "steam-1030300-idea-ink",
+          "priority": "must",
+          "tag": "ink",
+          "label": "用墨线提取手绘轮廓"
+        }
+      ],
+      "status": "ready",
+      "proof": {
+        "engine": "grid",
+        "params": {
+          "palette": "ink",
+          "pace": "calm",
+          "forgiving": true,
+          "target": 5
+        },
+        "win": 5,
+        "changed": [
+          "目标数 5 → 3"
+        ],
+        "restored": true,
+        "losses": [
+          "踩到裂石",
+          "步数用完"
+        ],
+        "without": [
+          {
+            "status": "ready",
+            "changes": [
+              "配色 墨线 → 暮色"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "A06",
+      "text": "在岔路选方向，控制速度，穿过3道光环。",
+      "refs": [
+        {
+          "rank": 21,
+          "gameId": "west-cyberpunk-2077",
+          "momentId": "west-cyberpunk-2077-idea-neon",
+          "priority": "must",
+          "tag": "neon",
+          "label": "只借都市霓虹的配色"
+        },
+        {
+          "rank": 1,
+          "gameId": "west-cs-2",
+          "momentId": "west-cs-2-idea-strict",
+          "priority": "prefer",
+          "tag": "strict",
+          "label": "失手就结束这轮"
+        },
+        {
+          "rank": 2,
+          "gameId": "east-dota-2",
+          "momentId": "east-dota-2-idea-brisk",
+          "priority": "prefer",
+          "tag": "brisk",
+          "label": "压缩每次决策的时间"
+        }
+      ],
+      "status": "ready",
+      "proof": {
+        "engine": "route",
+        "params": {
+          "palette": "neon",
+          "pace": "brisk",
+          "forgiving": false,
+          "target": 3
+        },
+        "win": 3,
+        "changed": [
+          "目标数 3 → 5"
+        ],
+        "restored": true,
+        "losses": [
+          "错过航道",
+          "速度不符"
+        ],
+        "without": [
+          {
+            "status": "ready",
+            "changes": [
+              "配色 霓虹 → 暮色"
+            ]
+          },
+          {
+            "status": "ready",
+            "changes": [
+              "失误后 严格判定 → 允许重试"
+            ]
+          },
+          {
+            "status": "ready",
+            "changes": [
+              "节奏 明快 → 舒缓"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B01",
+      "text": "想走方格，收集3颗晶石。必须支持在线排位赛。",
+      "refs": [
+        {
+          "rank": 1,
+          "gameId": "west-cs-2",
+          "momentId": "west-cs-2-idea-strict",
+          "priority": "must",
+          "tag": "strict",
+          "label": "失手就结束这轮"
+        },
+        {
+          "rank": 10,
+          "gameId": "steam-1030300",
+          "momentId": "steam-1030300-idea-ink",
+          "priority": "prefer",
+          "tag": "ink",
+          "label": "用墨线提取手绘轮廓"
+        },
+        {
+          "rank": 2,
+          "gameId": "east-dota-2",
+          "momentId": "east-dota-2-idea-brisk",
+          "priority": "prefer",
+          "tag": "brisk",
+          "label": "压缩每次决策的时间"
+        }
+      ],
+      "status": "unsupported",
+      "reasons": [
+        "原话「必须支持在线排位赛」，当前只能单人试玩，没有联机或排名功能。",
+        "请单独确认「必须支持在线排位赛」中的未覆盖要求。"
+      ],
+      "questions": [
+        "原话「必须支持在线排位赛」还做不到，愿意先去掉这项要求再试吗？"
+      ]
+    },
+    {
+      "id": "B02",
+      "text": "按订单采摘水果，手动发货，完成5笔订单。必须支持两人联机。",
+      "refs": [
+        {
+          "rank": 2,
+          "gameId": "east-dota-2",
+          "momentId": "east-dota-2-idea-brisk",
+          "priority": "must",
+          "tag": "brisk",
+          "label": "压缩每次决策的时间"
+        },
+        {
+          "rank": 21,
+          "gameId": "west-cyberpunk-2077",
+          "momentId": "west-cyberpunk-2077-idea-neon",
+          "priority": "prefer",
+          "tag": "neon",
+          "label": "只借都市霓虹的配色"
+        }
+      ],
+      "status": "unsupported",
+      "reasons": [
+        "原话「必须支持两人联机」，当前只能单人试玩，没有联机或排名功能。",
+        "请单独确认「必须支持两人联机」中的未覆盖要求。"
+      ],
+      "questions": [
+        "原话「必须支持两人联机」还做不到，愿意先去掉这项要求再试吗？"
+      ]
+    },
+    {
+      "id": "B03",
+      "text": "想采摘水果，按订单配货，允许重试。必须有装备系统。",
+      "refs": [
+        {
+          "rank": 4,
+          "gameId": "steam-2694490",
+          "momentId": "steam-2694490-idea-long",
+          "priority": "must",
+          "tag": "long",
+          "label": "一局追七个目标"
+        },
+        {
+          "rank": 10,
+          "gameId": "steam-1030300",
+          "momentId": "steam-1030300-idea-ink",
+          "priority": "prefer",
+          "tag": "ink",
+          "label": "用墨线提取手绘轮廓"
+        }
+      ],
+      "status": "unsupported",
+      "reasons": [
+        "原话「必须有装备系统」，这条额外规则还没有实现。",
+        "请单独确认「必须有装备系统」中的未覆盖要求。"
+      ],
+      "questions": [
+        "原话「必须有装备系统」还做不到，愿意先去掉这项要求再试吗？"
+      ]
+    },
+    {
+      "id": "B04",
+      "text": "我想要3个目标，允许重试。必须加入卡牌组建和抽牌。",
+      "refs": [
+        {
+          "rank": 9,
+          "gameId": "steam-2868840",
+          "momentId": "steam-2868840-idea-route",
+          "priority": "must",
+          "tag": "route",
+          "label": "把分支选择变成选航线"
+        },
+        {
+          "rank": 2,
+          "gameId": "east-dota-2",
+          "momentId": "east-dota-2-idea-brisk",
+          "priority": "prefer",
+          "tag": "brisk",
+          "label": "压缩每次决策的时间"
+        }
+      ],
+      "status": "unsupported",
+      "reasons": [
+        "原话「必须加入卡牌组建和抽牌」，这种规则还没有实现。",
+        "请单独确认「必须加入卡牌组建和抽牌」中的未覆盖要求。"
+      ],
+      "questions": [
+        "原话「必须加入卡牌组建和抽牌」还做不到，愿意先去掉这项要求再试吗？"
+      ]
+    },
+    {
+      "id": "B05",
+      "text": "走格子，规划步数，目标5个，允许重试。必须有跳跃和冲刺。",
+      "refs": [
+        {
+          "rank": 10,
+          "gameId": "steam-1030300",
+          "momentId": "steam-1030300-idea-ink",
+          "priority": "must",
+          "tag": "ink",
+          "label": "用墨线提取手绘轮廓"
+        }
+      ],
+      "status": "unsupported",
+      "reasons": [
+        "原话「必须有跳跃」，选路和控速不能模拟这套运动手感。",
+        "请单独确认「必须有跳跃和冲刺」中的未覆盖要求。"
+      ],
+      "questions": [
+        "原话「必须有跳跃」还做不到，愿意先去掉这项要求再试吗？"
+      ]
+    },
+    {
+      "id": "B06",
+      "text": "在岔路选方向，控制速度，穿过3道光环。必须支持开放世界自由驾驶。",
+      "refs": [
+        {
+          "rank": 21,
+          "gameId": "west-cyberpunk-2077",
+          "momentId": "west-cyberpunk-2077-idea-neon",
+          "priority": "must",
+          "tag": "neon",
+          "label": "只借都市霓虹的配色"
+        },
+        {
+          "rank": 1,
+          "gameId": "west-cs-2",
+          "momentId": "west-cs-2-idea-strict",
+          "priority": "prefer",
+          "tag": "strict",
+          "label": "失手就结束这轮"
+        },
+        {
+          "rank": 2,
+          "gameId": "east-dota-2",
+          "momentId": "east-dota-2-idea-brisk",
+          "priority": "prefer",
+          "tag": "brisk",
+          "label": "压缩每次决策的时间"
+        }
+      ],
+      "status": "unsupported",
+      "reasons": [
+        "原话「必须支持开放世界」，还没有这类自由探索或布置功能。",
+        "原话「必须支持开放世界自由驾驶」，还没有这类自由探索或布置功能。",
+        "请单独确认「必须支持开放世界自由驾驶」中的未覆盖要求。"
+      ],
+      "questions": [
+        "原话「必须支持开放世界」还做不到，愿意先去掉这项要求再试吗？",
+        "原话「必须支持开放世界自由驾驶」还做不到，愿意先去掉这项要求再试吗？"
+      ]
+    }
+  ]
+}

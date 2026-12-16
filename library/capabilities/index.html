@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#091523">
+  <title>原型能力库 · 造场</title>
+  <link rel="stylesheet" href="../../production/preview.css">
+  <link rel="stylesheet" href="./page.css">
+  <script type="module" src="./page.mjs"></script>
+</head>
+<body>
+  <header class="site">
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="造场首页"><i aria-hidden="true"></i>造场</a>
+      <nav aria-label="主导航">
+        <a href="/studio/?view=library">游戏百科</a>
+        <a href="./" aria-current="page">能力库</a>
+      </nav>
+      <a class="studio" href="/studio/">创作室 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell layout">
+    <aside id="rail" aria-label="查找能力">
+      <div class="intro">
+        <h1>原型能力库</h1>
+        <button class="numbers" id="proof" type="button" aria-haspopup="dialog">查看核验范围</button>
+      </div>
+      <div class="search-row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="q" type="search" aria-label="按需求或标签搜索" placeholder="搜需求，如「连胜保护」" maxlength="96" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <button id="expand" aria-expanded="false" aria-controls="directory" type="button">目录</button>
+      </div>
+      <section id="experiment" aria-label="组牌送货" hidden>
+        <a id="deckLink" href="/production/deck/" aria-label="试玩组牌送货独立试样云港邮路">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="4" y="5" width="18" height="25" rx="3" transform="rotate(-13 13 17)"/>
+            <g transform="rotate(10 22 18)">
+              <rect x="12" y="5" width="20" height="27" rx="3"/>
+              <path d="M16 14h12v9H16zM16 14l6 5 6-5"/>
+            </g>
+          </svg>
+          <span><b>组牌送货</b><small>云港邮路 · 独立试样</small></span>
+          <strong>玩样例 <span aria-hidden="true">→</span></strong>
+        </a>
+        <div><button id="deckScope" type="button" aria-haspopup="dialog">参考与条件</button>
+          <a href="/studio/intake/" id="deckCreate"><span id="deckStatus">可保存与下载</span>去创作引导 →</a>
+        </div>
+      </section>
+      <div id="directory">
+        <div class="switch" role="group" aria-label="内容范围">
+          <button id="liveTab" aria-pressed="true" type="button">可试玩</button>
+          <button id="ideaTab" aria-pressed="false" type="button">仅供设计</button>
+        </div>
+        <div id="filterline">
+          <span role="status" id="found"></span>
+          <select id="category" aria-label="筛选分类"></select>
+        </div>
+        <div id="list" aria-label="检索结果"></div>
+      </div>
+      <p class="rights">原作资料与封面仅供参考，不可直接用作生产素材。试玩采用造场原创图形。</p>
+    </aside>
+    <section class="work" id="work" aria-label="能力详情">
+      <div id="invalid" class="reference" hidden>
+        <h2>这个链接里的配置无法核验</h2>
+        <p>标签可能已失效，或与指定的变体不一致。请从目录重新选择，或打开默认航线。</p>
+        <button id="startDefault" class="primary" type="button">打开默认航线</button>
+      </div>
+      <div id="live">
+        <div class="title-line">
+          <h2 id="title" tabindex="-1">正在加载试玩</h2>
+          <span class="badge" id="badge">载入中</span>
+          <button type="button" class="primary" id="reuse" disabled aria-haspopup="dialog">复用配置 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg></button>
+        </div>
+        <p class="effect" id="effect"></p>
+        <div id="game"></div>
+        <div class="variants">
+          <div class="vlabel"><span class="pulse"></span><span id="current" aria-live="polite"></span></div>
+          <div class="turn">
+            <button type="button" aria-label="上一个变体" id="prev">←</button>
+            <span id="position"></span>
+            <button type="button" aria-label="下一个变体" id="next">→</button>
+          </div>
+        </div>
+        <div id="controls" aria-label="选择试玩配置"></div>
+        <p class="note">搜索只列出候选项。切换选项或前往设计目录会重新开局。连胜保护包含两次重试，与失误即败互斥。</p>
+        <dl class="guide">
+          <div><dt>使用条件</dt><dd id="condition"></dd></div>
+          <div><dt>试一试</dt><dd id="try"></dd></div>
+          <div><dt>当前节奏</dt><dd id="timing"></dd></div>
+          <div><dt>操作方式</dt><dd id="keys"></dd></div>
+        </dl>
+      </div>
+      <div id="design" hidden>
+        <div class="title-line"><h2 id="idea" tabindex="-1"></h2><span class="badge muted">仅供设计</span></div>
+        <p id="ideaKind" class="effect"></p>
+        <div id="simplified"></div>
+        <div class="reference">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 15 30 4l20 11-20 11ZM10 26l20 11 20-11M10 37l20 11 20-11"/></svg>
+          <h3>设计标签只描述体验</h3>
+          <p>同名标签不会自动启用玩法。原作资料与封面只能用于参考，没有可直接复用的角色、场景、图像或声音。</p>
+          <button type="button" id="resume" class="primary">返回可试玩能力</button>
+        </div>
+        <h3 id="exampleTitle">参考作品</h3>
+        <ul id="examples"></ul>
+        <a class="more" href="/studio/?view=library">前往游戏百科 ↗</a>
+      </div>
+      <p id="problem" role="alert" hidden></p>
+    </section>
+  </main>
+  <dialog id="details" aria-labelledby="dialogTitle">
+    <div class="title-line"><h2 id="dialogTitle"></h2><button type="button" id="close" aria-label="关闭">×</button></div>
+    <div id="verification" hidden></div>
+    <div id="deckInfo" hidden>
+      <p>《云港邮路》是单人回合玩法。每站选近岸或跨岭，出牌投递，用燃料补足风力。送达后从两张牌里选一张带到下一站。</p>
+      <div class="tools">
+        <a id="deckGuide" class="primary" href="/studio/intake/">去创作引导 →</a>
+        <a id="deckStart" href="/production/deck/">只玩独立试样</a>
+      </div>
+      <p>想保存作品，请在引导中选「组牌送货」，或自行添加下方参考。示例不会自动带入。进入创作室后制作并保存到本机，可下载本版离线 HTML。设计单 JSON 含原话、参考和版本历史，请妥善保管。</p>
+      <section class="recipe">
+        <h3>三款参考怎么搭配</h3>
+        <label for="deckSource" id="deckCount">正在核对可用动作…</label>
+        <select id="deckSource" disabled></select>
+        <div id="deckDemo" role="status"></div>
+      </section>
+      <details id="deckRules">
+        <summary>单项效果、可调参数与限制</summary>
+        <p id="deckSolo"></p>
+        <p>可选 3、5、7 单，分别至少赚 12、20、28 金币。配色有暮色、薄荷、墨线、霓虹。只调整原创画面，不含原作素材授权。风力选标准或每条路线多 1 点。即时玩法的快慢节奏不等于组牌风力，参考须另行核对。失误可重选一次或立即结束，没有倒计时。</p>
+        <p>最多参考 3 款、共 24 项。「必须」锁定指定参数，「想要」可在改版时调整，「不要」排除该值。选路和组牌是固定动作。相互冲突或暂未支持的要求需要先调整。</p>
+        <p>不支持卡牌对战、多人联机或自定义卡牌。不能叠加即时航道、配货、方格或连胜保护。组牌单独核验，不计入本页 216 组配置。</p>
+        <p>浏览器后退可恢复目录筛选和配置，单局进度会重开。</p>
+      </details>
+    </div>
+    <div id="config" hidden>
+      <p id="chosen"></p>
+      <p>只包含原创玩法的运行参数。没有作品资料、封面或商业资产。</p>
+      <details id="bounds">
+        <summary>查看这组配置的使用条件</summary>
+        <dl id="limits"></dl>
+      </details>
+      <pre id="json" tabindex="0"></pre>
+      <div class="tools">
+        <button type="button" class="primary" id="copy">复制配置</button>
+        <button type="button" id="download">保存配置</button>
+        <button type="button" id="link">复制本机链接</button>
+      </div>
+      <p id="feedback" role="status"></p>
+    </div>
+  </dialog>
+  <noscript>请启用 JavaScript 后查看可运行的原型。</noscript>
+</body>
+</html>

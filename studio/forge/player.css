@@ -1,0 +1,434 @@
+.zcplay{position:relative;outline:none;color:inherit;width:100%;isolation:isolate;--green:#bcf693;--ink:#14231d;font:500 13px/1.5 "Microsoft YaHei UI",system-ui,sans-serif}
+.zcplay *{box-sizing:border-box}
+.zcscreen{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:17px;background:#0c1924;box-shadow:inset 0 0 0 1px #ffffff13}
+.zcscreen canvas{width:100%;height:100%;display:block}
+.zcplay[data-state=playing] canvas[data-direct]{cursor:pointer;touch-action:manipulation}
+.zctap{position:absolute;pointer-events:none;opacity:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid #fff;box-shadow:0 0 8px #223a42;border-radius:50%}
+.zcplay button{cursor:pointer;font:inherit;color:inherit;border:0;background:transparent;border-radius:9px;padding:8px 11px}
+.zcplay button:disabled{opacity:.4;cursor:default}
+.zcplay button:focus-visible{outline:3px solid #63cbbe;outline-offset:2px}
+.zchud{position:absolute;inset:3.5% 2.5% auto;display:flex;align-items:flex-start;justify-content:space-between;gap:5%;color:white;pointer-events:none}
+.zchud>*{font-size:clamp(11px,1vw,15px);padding:5px 11px;border-radius:9px;background:#081625b8;backdrop-filter:blur(10px)}
+.zchud b{font:700 clamp(14px,1.4vw,22px)/1.25 ui-monospace,monospace;white-space:nowrap}
+.zchud span{text-align:right}
+.zchud .zc-life{font-size:13px;color:#ffad9c;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zchud:has(.zc-life){gap:10px}
+.zcplay[data-state=ready] .zchud,.zcplay[data-state=playing] .zccurtain{display:none}
+.zccurtain{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;background:#07132275;color:white;backdrop-filter:blur(3px)}
+.zccurtain strong{font-size:clamp(20px,2vw,32px);letter-spacing:2px}
+.zcplay[data-state=ready] .zccurtain{background:linear-gradient(transparent 70%,#06132677);backdrop-filter:none;justify-content:flex-end;align-items:flex-start;padding:0 0 4% 4%}
+.zccurtain [data-start]{font-weight:750;display:flex;gap:10px;align-items:center;background:var(--green);color:var(--ink);border-radius:99px;padding:12px 23px;box-shadow:0 6px 20px #061e243a;font-size:16px}
+.zccurtain [data-start]:before{content:"";width:0;height:0;border-left:10px solid;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.zccurtain [data-start]:hover{background:#daffc1;transform:translateY(-1px)}
+.zcline{display:flex;gap:3px;align-items:center;padding-top:10px;flex-wrap:wrap}
+.zcline span{margin-right:auto;opacity:.78}
+.zcline button:hover:not(:disabled){background:#828d9f25}
+.zcpad{display:none;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.zcpad button{background:#8192952b;min-width:48px;height:53px;flex:1;touch-action:none;font-size:21px;font-weight:bold}
+.zcpad button[data-key=action]{background:var(--green);color:var(--ink);font-size:17px;margin-left:5%;flex:1.8}
+.zcpad button[data-held]{filter:brightness(.74);transform:scale(.96)}
+.zcplay:fullscreen,.zcplay.zcmobile{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#060d14;color:white;position:fixed;inset:0;z-index:100;width:100%;height:100%}
+:is(.zcplay:fullscreen,.zcplay.zcmobile) .zcscreen{width:min(100vw,calc((100dvh - 52px)*16/9));border-radius:0}
+:is(.zcplay:fullscreen,.zcplay.zcmobile) .zcline{width:min(100%,1200px);padding:6px 12px}
+@media(pointer:coarse),(max-width:750px){
+.zcpad{display:flex;width:100%;margin-top:10px}
+.zcline{padding-top:7px;justify-content:space-between}
+.zcline span{display:none}
+.zcline button{font-size:13px;padding:8px}
+.zcscreen{border-radius:12px}
+.zccurtain [data-start]{font-size:14px;padding:9px 16px}
+.zchud span{max-width:78%;font-size:11px}
+:is(.zcplay:fullscreen,.zcplay.zcmobile) .zcscreen{width:min(100vw,calc((100dvh - 115px)*16/9))}
+:is(.zcplay:fullscreen,.zcplay.zcmobile) .zcpad{padding:0 12px}
+}
+@media(pointer:coarse) and (orientation:landscape){
+:is(.zcplay:fullscreen,.zcplay.zcmobile) .zcpad{position:absolute;bottom:54px;z-index:2;pointer-events:none;gap:10px}
+:is(.zcplay:fullscreen,.zcplay.zcmobile) .zcpad button{pointer-events:auto;flex:none;width:52px;background:#11283e9c}
+:is(.zcplay:fullscreen,.zcplay.zcmobile) .zcpad button[data-key=action]{margin-left:auto;width:84px;background:var(--green)}
+:is(.zcplay:fullscreen,.zcplay.zcmobile) .zcscreen{width:min(100vw,calc((100dvh - 52px)*16/9))}
+}
+.zccurtain strong{max-width:86%;text-align:center;text-shadow:0 2px 8px #07131f;font-size:clamp(15px,1.7vw,26px)}.zcplay:is([data-state=won],[data-state=lost]) [data-hint]{display:none}.zchud b{transform-origin:center left}
+.zcplay[data-state=playing] .zcpad button[data-guide]{box-shadow:inset 0 0 0 2px #62caa0;background:#206f5b;color:white}.zcplay[data-state=playing] .zcpad button[data-held]{box-shadow:inset 0 0 0 3px #bbf89e}
+.zcplay .zc-visual-surface { position:relative; width:100%; aspect-ratio:16 / 9 }
+.zcplay .zc-visual-surface canvas { display:block; }
+.zcplay:not(:fullscreen):not(.zcmobile) .zcscreen{aspect-ratio: auto;border-radius: 0;background: transparent;}
+.zcplay:not(:fullscreen):not(.zcmobile) .zcscreen canvas{height: auto;aspect-ratio: 16 / 9;border-radius: 12px;}
+.zcplay:is([data-state=won],[data-state=lost],[data-state=paused]) .zchud{display: none;}
+.zcplay[data-state=ready] .zccurtain,
+.zcplay[data-state=playing] .zchud{position: static;box-sizing: border-box;padding: 4px 8px;margin-top: 4px;height: auto;min-height: 48px;background: #112234;color:#f0f7ff;border-radius: 10px;flex-flow: row nowrap;align-items: center;justify-content: space-between;gap: 8px;}
+.zcplay[data-state=ready] .zccurtain{justify-content: center;background: transparent;padding: 2px 0;}
+.zcplay[data-state=ready] [data-start]{min-height: 44px;padding: 8px 24px;font-size: 15px;box-shadow: none;}
+.zcplay .zccurtain strong:empty { display: none; }
+.zcplay .zchud > *{background: none;backdrop-filter: none;padding: 0;flex-shrink: 0;}
+.zcplay .zchud span{flex: 1 1 auto;max-width: none;font-size: 13px;line-height: 1.38;text-wrap: pretty;}
+.zcplay .zchud b { font-size: 16px; color: #bcf693; }
+.zcplay .zcline button { min-height: 44px; }
+@media (pointer: coarse), (max-width:750px){.zcplay:not(:fullscreen):not(.zcmobile) .zcline { padding-top: 4px; }
+.zcplay:not(:fullscreen):not(.zcmobile)[data-state=ready] .zcline span{display: block;flex: 1 0 100%;text-align: center;font-size: 13px;line-height: 1.4;opacity: 1;}
+.zcplay:not(:fullscreen):not(.zcmobile):not([data-join])[data-state=ready] .zcpad {display:none}
+.zcplay .zcpad button[data-key=action] { margin-left:0; min-width:65px; padding-inline:4px; }}
+@media (pointer: coarse) and (orientation: portrait){.zcplay:is(:fullscreen,.zcmobile) .zcscreen{width: min(100vw,calc((100dvh - 188px)*16/9)); aspect-ratio:auto;}
+.zcplay:is(:fullscreen,.zcmobile) .zcscreen canvas {height:auto;aspect-ratio:16/9}
+.zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zcline span{display:block; flex:1 0 100%; text-align:center;}}
+@media (pointer:fine){.zcplay:is(:fullscreen,.zcmobile) .zcscreen{width:min(100vw,calc((100dvh - 124px)*16/9)); aspect-ratio:auto;}
+.zcplay:is(:fullscreen,.zcmobile) canvas {height:auto;aspect-ratio:16/9}}
+@media (pointer: coarse) and (orientation: landscape){.zcplay:is(:fullscreen,.zcmobile){--field-width: min(calc(100vw - 230px), calc((100dvh - 52px)*16/9));display: grid;grid-template-rows: minmax(0,1fr) 48px;grid-template-columns: minmax(0,1fr) var(--field-width) minmax(0,1fr);align-items:center;}
+.zcplay:is(:fullscreen,.zcmobile) .zcscreen{grid-column:2;grid-row:1;width:100%;aspect-ratio:auto;border-radius:0;background:transparent;}
+.zcplay:is(:fullscreen,.zcmobile) canvas {height:auto;aspect-ratio:16/9}
+.zcplay:is(:fullscreen,.zcmobile):is([data-state=ready],[data-state=playing]) .zcscreen{position: static; overflow: visible;}
+.zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zccurtain{position:absolute; inset: 0 0 48px calc((100% + var(--field-width)) / 2);padding:0; margin:0;}
+.zcplay:is(:fullscreen,.zcmobile)[data-state=ready] [data-start]{font-size:14px; padding:10px 9px; gap:6px;}
+.zcplay:is(:fullscreen,.zcmobile)[data-state=playing] .zchud{position:absolute; inset: 12px 0 auto;display:grid; grid-template-columns:1fr var(--field-width) 1fr;background:none; padding:0; margin:0; gap:0; align-items:start;justify-items:center;}
+.zcplay:is(:fullscreen,.zcmobile) .zchud b {grid-column:1; padding:6px 0}
+.zcplay:is(:fullscreen,.zcmobile) .zchud span{grid-column:3; width:calc(100% - 14px); text-align:center;line-height:1.45; font-size:13px; text-wrap:balance;}
+.zcplay:is(:fullscreen,.zcmobile) .zcline{grid-column:1 / -1;grid-row:2;width:100%;padding: 0 12px;justify-content:center;gap: 14px;}
+.zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zcline span{display:block; font-size:13px; max-width:54%; line-height:1.35;}
+.zcplay:is(:fullscreen,.zcmobile) .zcpad{display:grid;position:absolute;inset:50px 0 48px;width:auto;height:auto;padding:0;margin:0;grid-template-columns: 1fr 1fr var(--field-width) 1fr 1fr;grid-template-rows:repeat(3,52px);align-content:center;justify-items:center;gap:8px 0;}
+.zcplay:is(:fullscreen,.zcmobile):not([data-state=playing]) .zcpad {visibility:hidden}
+.zcplay:is(:fullscreen,.zcmobile) .zcpad button {margin:0; width:52px; height:52px; background:#24394c}
+.zcplay:is(:fullscreen,.zcmobile) [data-key=left] {grid-area:2/1}
+.zcplay:is(:fullscreen,.zcmobile) [data-key=right] {grid-area:2/2}
+.zcplay:is(:fullscreen,.zcmobile) [data-key=up] {grid-area:1/1/2/3}
+.zcplay:is(:fullscreen,.zcmobile) [data-key=down] {grid-area:3/1/4/3}
+.zcplay:is(:fullscreen,.zcmobile) .zcpad button[data-key=action]{grid-area:2/4/3/6; margin:0; width:92px; height:56px; background:var(--green);}}
+
+/* Ready, feedback and controls have separate hit areas, even on small touch displays. */
+.zcplay[data-state=ready] .zccurtain{margin-top:9px}
+.zcplay:is([data-state=won],[data-state=lost],[data-state=paused]) .zchud{display:flex;z-index:1;justify-content:flex-start;top:6%;left:5%;pointer-events:none}
+.zcplay:is([data-state=won],[data-state=lost],[data-state=paused]) .zchud span{display:none}
+.zcplay:is([data-state=won],[data-state=lost],[data-state=paused]) .zchud b{padding:4px 12px;border-radius:9px;background:#081625cc}
+.zcplay .zc-visual-surface{overflow:hidden;border-radius:13px}
+.zcplay .zccurtain,.zcplay .zchud{border-radius:12px}
+@media(min-width:980px) and (pointer:fine){
+.zcplay:not(:fullscreen):not(.zcmobile)[data-state=ready]{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:14px}
+.zcplay:not(:fullscreen):not(.zcmobile)[data-state=ready] .zcscreen{display:contents}
+.zcplay:not(:fullscreen):not(.zcmobile)[data-state=ready] .zc-visual-surface{grid-column:1/-1}
+.zcplay:not(:fullscreen):not(.zcmobile)[data-state=ready] .zcline{justify-content:flex-end}
+.zcplay:not(:fullscreen):not(.zcmobile) .zcline span{flex:1 1 190px;min-width:0}
+.zcplay:not(:fullscreen):not(.zcmobile)[data-state=ready] .zccurtain [data-start]{padding-inline:16px;font-size:14px}
+}
+@media(max-width:500px){.zcplay .zchud span{font-size:12px}.zcplay .zchud b{font-size:14px}.zcplay .zcline button{padding-block:4px}}
+/* A hand-off can start with a direction. Keep the same row between the image
+   and the pad so a second tap still lands on its original button. */
+@media (pointer:coarse), (max-width:750px){
+  .zcplay[data-join-layout]:not(:fullscreen):not(.zcmobile){--zc-join-row:63px}
+  .zcplay[data-join-layout]:not(:fullscreen):not(.zcmobile):is([data-state=ready],[data-state=playing]) :is(.zchud,.zccurtain){margin-top:4px;min-height:var(--zc-join-row)}
+  .zcplay[data-join-layout]:not(:fullscreen):not(.zcmobile) .zcline span{display:block;flex:1 0 100%;text-align:center;font-size:13px;line-height:1.4;opacity:1}
+}
+/* A blur can pause between pointerdown and click. Keep those controls in the same place. */
+.zcplay:not(:fullscreen):not(.zcmobile):is([data-state=paused],[data-state=won],[data-state=lost]) .zcscreen{padding-bottom:calc(var(--zc-join-row,48px) + 4px)}
+.zcplay:not(:fullscreen):not(.zcmobile):is([data-state=paused],[data-state=won],[data-state=lost]) .zccurtain{bottom:calc(var(--zc-join-row,48px) + 4px)}
+.zcplay:not(:fullscreen):not(.zcmobile):is([data-state=paused],[data-state=won],[data-state=lost]) .zchud{inset:auto 0 0;min-height:var(--zc-join-row,48px);align-items:center;background:#112234;color:#f0f7ff;padding:4px 8px}
+.zcplay:not(:fullscreen):not(.zcmobile):is([data-state=paused],[data-state=won],[data-state=lost]) .zchud b{padding:0;background:none}
+.zcplay:not(:fullscreen):not(.zcmobile)[data-state=paused] .zchud span{display:block}
+.zcplay .zcline [data-instructions]{text-wrap:pretty}
+/* Touch landscape starts above the action pad. A second tap in the same place is harmless. */
+@media (pointer:coarse) and (orientation:landscape){
+ .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zccurtain{padding-bottom:min(96px,32dvh)}
+}
+
+.zcplay .zc-goal{display:flex;align-items:center;justify-content:center;text-align:center;color:#ffda93;background:#392b18;border-radius:8px;min-height:32px;padding:5px 10px;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+.zcplay .zc-goal[data-met]{color:#c5fcbb;background:#18362e}
+@media(max-width:560px){.zcplay .zc-goal{font-size:12px;padding:3px 5px}}
+
+/* 让准备态的可操作控件占同一行，禁用的暂停待正式开局再显示。 */
+@media (pointer:coarse) and (orientation:landscape) and (max-width:539px) {
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zcline {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto auto;
+    gap:4px;
+    padding:0 4px;
+  }
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zcline span {
+    max-width:none;
+    line-height:1.2;
+    text-align:center;
+    margin:0;
+  }
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] [data-pause]:disabled {display:none}
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zccurtain {pointer-events:none}
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] [data-start] {pointer-events:auto}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-width:425px) {
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zcline {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-self:end;
+    row-gap:0;
+  }
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zcline span {grid-column:1/-1}
+  /* 极窄时解除暂停层对画布小框的裁切，保留底部工具栏。 */
+  .zcplay:is(:fullscreen,.zcmobile):is([data-state=paused],[data-state=won],[data-state=lost]) .zcscreen {
+    position:static;
+    overflow:visible;
+  }
+  .zcplay:is(:fullscreen,.zcmobile):is([data-state=paused],[data-state=won],[data-state=lost]) .zccurtain {
+    bottom:48px;
+  }
+}
+/* 在竖屏全屏的准备阶段让开始按钮处于下一帧的提示栏区间。 */
+@media (pointer:coarse) and (orientation:portrait) {
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zcpad {display:none}
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zccurtain {margin-bottom:24px}
+}
+
+.zcplay .zc-goal{grid-column:1/-1}
+
+/* 进阶横屏多一行目标。仅为此状态预留下栏，给靠右的工具键让出命中区。 */
+@media (pointer:coarse) and (orientation:landscape) {
+  .zcplay:is(:fullscreen,.zcmobile):has(> .zc-goal) {
+    --field-width:min(calc(100vw - 230px),calc((100dvh - 84px)*16/9));
+  }
+  .zcplay:is(:fullscreen,.zcmobile):has(> .zc-goal)[data-state=ready] .zccurtain {
+    pointer-events:none;
+    bottom:80px;
+  }
+  .zcplay:is(:fullscreen,.zcmobile):has(> .zc-goal)[data-state=ready] [data-start] {
+    pointer-events:auto;
+  }
+  .zcplay:is(:fullscreen,.zcmobile):has(> .zc-goal) .zcpad {bottom:80px}
+}
+/* Four directions and an action must fit a dialog as narrow as 256 CSS pixels. */
+@media(max-width:390px){
+ .zcplay:not(:fullscreen):not(.zcmobile) .zcpad:has([data-key=up]){gap:4px}
+ .zcplay:not(:fullscreen):not(.zcmobile) .zcpad:has([data-key=up]) button{min-width:0;min-height:48px;padding:0;font-size:19px}
+ .zcplay:not(:fullscreen):not(.zcmobile) .zcpad:has([data-key=up]) button[data-key=action]{flex:1.32;min-width:53px;margin:0;font-size:16px}
+}
+
+/* Place first-play advice after controls. Input dismisses it without moving the pad. */
+.zcplay .zc-opening{
+  grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;
+  margin:7px 0 4px;padding:10px 13px;background:#182d39;color:#edf6f1;
+  border-radius:11px;font:500 13px/1.5 system-ui,"Microsoft YaHei UI",sans-serif;
+}
+.zc-opening b{color:#c0f69e;font-size:14px;letter-spacing:0}
+.zc-opening span+span{color:#b2cad1}
+.zcplay .zc-opening[hidden],.zcplay:is(:fullscreen,.zcmobile,[data-state=won],[data-state=lost]) .zc-opening{display:none}
+@media(max-width:750px),(pointer:coarse){
+  .zcplay .zc-opening{display:grid;gap:1px;margin-top:7px;padding:9px 12px}
+  .zcplay .zc-opening b{font-size:14px}
+}
+
+.zcplay:is([data-state=playing],[data-join]) canvas[data-steer]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.zcplay[data-state=playing] canvas[data-steer]:active{cursor:grabbing}
+.zc-steer{position:absolute;pointer-events:none;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:1;
+ border-radius:50%;border:1.5px solid #ffffffce;background:#09223840;box-shadow:0 0 0 1px #09223850,0 3px 9px #07172933}
+.zc-steer[hidden]{display:none}
+.zc-steer>i{width:23px;height:23px;display:block;border-radius:50%;background:#e8ffd6e6;border:2px solid #24483e;box-shadow:0 1px 8px #10282f87}
+.zc-visual-surface:has(canvas[data-steer]){overflow:hidden}
+
+/* Local, opt-in handoff. Contrast stays stable in the bright and dark hosts. */
+.zc-baton{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0 2px;padding:12px 14px;border:1px solid #344c55;border-radius:14px;color:#e9f4f2;background:#182b36;font:500 13px/1.55 system-ui,"Microsoft YaHei UI",sans-serif;text-align:left}
+.zc-baton [hidden]{display:none!important}
+.zc-baton b{margin-right:10px;letter-spacing:.02em;color:#a4ebd8;font-size:14px;font-weight:700}
+.zc-baton span{color:#e3eced}
+.zc-baton small{color:#b2c6cb;font-size:12px}
+.zc-baton.with-point{border-color:#5b9880;background:#142f33}
+.zc-baton-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zc-baton-tools button{display:block;margin:0;width:auto;flex:0 1 auto;min-height:44px;padding:8px 12px;border:1px solid #496270;border-radius:10px;background:#243e4b;color:#f1f7f6;cursor:pointer;line-height:1.3;font-size:13px;font-weight:650}
+.zc-baton-tools button[data-baton=send],.zc-baton-tools button[data-baton=source]{background:#bcf693;color:#14231d;border-color:#bcf693}
+.zc-baton-tools button[data-baton=clear]{color:#edddcd;border-color:transparent;background:transparent}
+.zc-baton-tools button:disabled{opacity:.62;cursor:default}
+.zc-baton-tools button:focus-visible{outline:3px solid #fbd38b;outline-offset:2px}
+.zc-baton-tools button:hover:not(:disabled){filter:brightness(1.09)}
+@media(max-width:440px){.zc-baton{padding:10px;gap:7px}.zc-baton-tools{gap:6px}.zc-baton-tools button{padding:8px}}
+
+/* One input, two real outcomes. The containing player keeps its own paused instance. */
+body:has(.zc-split[open]){overflow:hidden}
+.zc-baton-tools button.zc-split-trigger,.zc-baton-tools button[data-baton=retrace]{background:var(--green,#bcf693);border-color:transparent;color:var(--ink,#10251c);font-weight:750}
+.zc-baton-tools button.zc-split-trigger::before{content:"⇄";font-size:17px;line-height:1;margin-right:6px}
+dialog.zc-split{color-scheme:dark;--lime:#bdf88f;--fg:#f5f8f3;--muted:#aec1cb;--ice:#acdafb;background:#0d1923;color:var(--fg);margin:auto;padding:14px 22px 16px;border:1px solid #33485a;box-shadow:0 30px 100px #0008;border-radius:24px;width:min(96vw,920px,max(456px,calc(167dvh - 560px)));max-width:96vw;max-height:96dvh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;font:15px/1.45 system-ui,"Microsoft YaHei UI",sans-serif;text-align:left;isolation:isolate}
+dialog.zc-split[open]{display:block;gap:0}
+dialog.zc-split::backdrop{background:rgba(4,10,16,.86);backdrop-filter:blur(10px)}
+.zc-split [hidden]{display:none!important}
+.zc-split header,.zc-split-end,.zc-picks{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.zc-split header{position:static;height:auto;min-height:0;padding:0;border:0;box-shadow:none;background:transparent;color:var(--lime);font-size:13px;font-weight:700;letter-spacing:.03em}
+.zc-split h2{color:var(--fg);font-size:clamp(20px,3.1vw,29px);letter-spacing:-.025em;line-height:1.24;margin:0 0 13px;overflow-wrap:anywhere}
+.zc-split button{font:inherit;line-height:1.35;border:1px solid #425261;border-radius:12px;background:#172634;color:#e5eef3;padding:9px 14px;min-height:44px;cursor:pointer;white-space:normal}
+.zc-split button:enabled:hover{background:#253745;border-color:var(--ice)}
+.zc-split button:focus-visible{outline:3px solid #ffcf90;outline-offset:2px}
+.zc-split [data-close]{font-size:16px;padding:0;border:0;min-width:44px;background:transparent}
+.zc-split-view>canvas,.zc-finish canvas{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#07121d}
+.zc-split-meter{height:3px;border-radius:6px;background:#354653;margin:6px 0 0;overflow:hidden}
+.zc-split-meter i{display:block;height:100%;background:var(--lime)}
+.zc-split-status{box-sizing:border-box;display:flex;align-items:center;min-height:48px;color:#e5efee;font-size:15px;line-height:1.45;padding:8px 1px}
+.zc-split .zc-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.zc-split .zc-picks button{display:flex;align-items:center;gap:10px;min-height:54px;text-align:left;font-size:clamp(14px,2.1vw,17px);background:#182b39;color:var(--fg);border:1px solid #456079;letter-spacing:0}
+.zc-picks button span{font:650 12px/1 ui-monospace,monospace;border:1px solid currentColor;border-radius:7px;min-width:23px;height:23px;display:grid;place-content:center;color:var(--ice)}
+.zc-picks button i{margin-left:auto;color:var(--ice);font:bold 17px/1 system-ui}
+.zc-picks button b{overflow-wrap:anywhere}
+.zc-split .zc-picks button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#203729}
+.zc-split .zc-picks button[aria-pressed=true] :is(i,span){color:var(--lime)}
+.zc-split-end{margin-top:14px;border-top:1px solid #2f414e;padding-top:12px}
+.zc-split .zc-split-end [data-enter]{background:var(--lime);color:#102719;border-color:var(--lime);font-weight:750}
+.zc-split [data-again]{padding-inline:4px;background:none;border-color:transparent;color:var(--muted);font-size:14px}
+.zc-split [data-again]:disabled{opacity:.5;cursor:default}
+.zc-split p{color:var(--muted);font-size:12px;line-height:1.5;margin:7px 0 0}
+.zc-finish{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.zc-finish section{min-width:0;padding:0;border:none;color:var(--fg);background:transparent;overflow-wrap:anywhere}
+.zc-finish b,.zc-finish span{display:block}
+.zc-finish b{margin:9px 0 3px;color:var(--ice);font-size:15px}
+.zc-finish span{font-size:14px}
+.zc-paired .zc-split-meter{visibility:hidden}
+@media(max-width:650px){
+ dialog.zc-split{padding:7px 12px 14px;border-radius:17px;max-height:98dvh}
+ .zc-split .zc-picks{gap:7px}
+ .zc-split .zc-picks button{padding:8px 9px;gap:7px}
+ .zc-picks button i{display:none}
+ .zc-split-status{min-height:58px;font-size:14px}
+ .zc-finish{grid-template-columns:1fr;gap:15px}
+ .zc-finish section{display:grid;grid-template-columns:45% 1fr;grid-template-rows:auto 1fr;gap:4px 10px}
+ .zc-finish b{margin:0}
+ .zc-finish canvas{grid-row:1/3;margin:auto}
+ .zc-finish span,.zc-split p{font-size:12px}
+ .zc-split-end{margin-top:10px;padding-top:9px}
+ .zc-split .zc-split-end button{font-size:14px}
+}
+@media(max-width:360px){.zc-picks button span{display:none}.zc-split .zc-split-end button{font-size:13px;padding-inline:6px}}
+@media(max-height:510px) and (min-width:600px){
+ dialog.zc-split{width:97vw;max-height:98dvh;padding:9px 14px}
+ dialog.zc-split[open]{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:14px;align-content:center}
+ .zc-split header{grid-row:1;grid-column:2}.zc-split h2{grid-column:2;font-size:18px;margin-bottom:5px}
+ .zc-split-view{grid-row:1/7;grid-column:1;align-self:center}.zc-split .zc-split-meter{grid-row:7;grid-column:1}
+ .zc-split-status,.zc-picks,.zc-split-end,.zc-split p{grid-column:2}
+ .zc-split .zc-picks button{font-size:13px;padding:7px;min-height:44px}
+ .zc-picks button :is(span,i){display:none}
+ .zc-split-status{min-height:35px;font-size:13px}.zc-split .zc-split-end button{font-size:13px;padding-inline:5px}
+ .zc-split-end{padding-top:6px;margin-top:6px}
+}
+
+/* Optional assignment, positioned outside the playfield and its controls. */
+.zc-invite,.zc-invite-modal{font:14px/1.5 system-ui,"Microsoft YaHei UI",sans-serif;color:#f2f8f4;text-align:left;box-sizing:border-box;letter-spacing:normal;overflow-wrap:anywhere}
+.zc-invite [hidden],.zc-invite-modal [hidden]{display:none!important}
+.zc-invite{display:flex;gap:8px;align-items:center;padding:10px 12px;margin:0 0 9px;background:#112e33;border-radius:12px;border-left:3px solid #98eed1}
+.zc-invite-body{flex:1;min-width:0}
+.zc-invite b,.zc-invite strong,.zc-invite span{font:inherit;color:inherit}
+.zc-invite b{display:inline-block;margin-right:9px;color:#9ce6d3;font-size:12px;font-weight:720}
+.zc-invite strong{font-weight:680}
+.zc-invite span{display:block;font-size:12px;color:#b7cdd3;margin-top:3px;font-variant-numeric:tabular-nums}
+.zc-invite[data-result=won]{background:#193525;border-color:#c0f78a}
+.zc-invite[data-result=won] b{color:#c0f78a}
+.zc-invite[data-result=won] b::before{content:'✓  '}
+.zc-invite[data-result=miss]{background:#3b2a20;border-color:#f8be80}
+.zc-invite[data-result=miss] b{color:#ffd39e}
+.zc-invite[data-result=miss] span{color:#eed1bf}
+.zc-invite button,.zc-invite-modal button{color:#e1f0ee;padding:9px 12px;background:#233943;border:1px solid #435c61;border-radius:10px;cursor:pointer;font:650 14px/1.4 system-ui,"Microsoft YaHei UI",sans-serif;min-height:44px;text-align:center;margin:0;width:auto;box-sizing:border-box}
+.zc-invite button{white-space:nowrap;background:#0002;border-color:#9dd2c35c;font-weight:650;font-size:13px}
+.zc-invite button[data-invite=detail]{color:#baf1db}
+.zc-invite button[data-invite=again]{color:#f2f8f4}
+.zc-invite button:focus-visible,.zc-invite-modal button:focus-visible{outline:3px solid #facc88;outline-offset:2px}
+.zc-invite-modal{width:min(445px,94vw);max-height:90dvh;padding:clamp(15px,3vw,25px);margin:auto;background:#0d1e29;border:1px solid #395365;border-radius:22px;box-shadow:0 22px 90px #02091477;overscroll-behavior:contain}
+.zc-invite-modal::backdrop{background:#020a14bd}
+.zc-invite-modal header{display:flex;justify-content:space-between;align-items:center;padding:0;margin:0 0 4px;gap:10px;border:0;position:static;background:none;box-shadow:none;width:100%;max-width:100%;color:#a6e6d1;font-weight:700}
+.zc-invite-modal [data-invite=close]{background:transparent;border:0;padding:0;font-size:24px;min-width:44px}
+.zc-invite-modal h2{color:#fff;margin:0 0 16px;font-size:23px;line-height:1.45;font-weight:760}
+.zc-invite-options{display:grid;gap:8px}
+.zc-invite-modal [data-invite=item]{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 12px;color:#cfe0e9;font-size:15px;background:#132733;font-weight:600}
+.zc-invite-modal [data-invite=item] span{font:650 12px/1.5 system-ui;border-radius:7px;background:#ffffff10;padding:4px 6px;flex-shrink:0}
+.zc-invite-modal button[aria-pressed=true]{color:#dffced;background:#163f37;border-color:#a0e4c8}
+.zc-invite-modal button[aria-pressed=true] span{color:#15342d;background:#a0e4c8}
+.zc-invite-modal p{margin:14px 0;line-height:1.65;font-size:14px;color:#dce7ed}
+.zc-invite-modal .zc-invite-privacy{font-size:13px;color:#adbfca;margin:12px 0 19px}
+.zc-invite-actions{display:flex;gap:9px}
+.zc-invite-actions button{flex:1;font-size:14px;font-weight:700}
+.zc-invite-modal [data-invite=save]{background:#c0f78a;border-color:transparent;color:#142018}
+.zc-invite-modal .zc-invite-receipt:empty{display:none}
+.zc-invite-modal .zc-invite-receipt{margin:12px 0 0;color:#b4f3d6}
+@media(max-width:660px){
+  .zc-invite{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:8px 10px}
+  .zc-invite-body{grid-column:1;grid-row:1 / span 2}
+  .zc-invite button{grid-column:2;min-height:42px;padding:7px 9px;font-size:12px}
+  .zc-invite b{display:block;margin:0;font-size:11px}
+  .zc-invite strong{font-size:14px}
+  .zc-invite span{font-size:11px}
+}
+
+/* Personal plays have one playback surface, opened on demand. */
+.zc-take-strip,.zc-take{font:500 14px/1.5 system-ui,"Microsoft YaHei UI",sans-serif;color:#f1f8f2;box-sizing:border-box;letter-spacing:normal;text-align:left}
+.zc-take-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(10px,2vw,18px);margin:0 0 10px;background:linear-gradient(105deg,#183533,#112531);border-radius:14px;border:1px solid #315649}
+.zc-take-strip div{min-width:0;display:grid;gap:2px}
+.zc-take-strip b{font-size:clamp(14px,1.6vw,18px);line-height:1.35;text-wrap:balance}
+.zc-take-strip small{font-size:12px;color:#acd1c6}
+.zc-take-strip [data-take],.zc-take button{font:700 14px/1.3 system-ui,"Microsoft YaHei UI",sans-serif;cursor:pointer;background:#243648;color:#f5faff;padding:10px 15px;border:1px solid #425769;border-radius:12px;min-height:44px;text-decoration:none;letter-spacing:0;box-shadow:none;white-space:normal}
+.zc-take-strip [data-take],.zc-take [data-take=go]{background:#c2f798;border-color:#c2f798;color:#153121;flex-shrink:0}
+.zc-take-strip button:focus-visible,.zc-take :focus-visible{outline:3px solid #ffcc81;outline-offset:3px}
+.zc-take-strip button:hover,.zc-take button:hover{filter:brightness(1.1)}
+.zc-baton .zc-baton-tools [data-take=cut]{color:#ffe2a1;background:#302c24;border-color:#735735}
+.zc-take:not([open]),.zc-take [hidden],.zc-baton .zc-baton-tools [data-take=cut][hidden]{display:none!important}
+.zc-take{margin:auto;inset:0;position:fixed;max-width:none;max-height:94dvh;width:min(780px,94vw);padding:clamp(12px,2vw,22px);background:#0f1c28;border:1px solid #405463;border-radius:19px;box-shadow:0 20px 80px #0008;overflow:auto;overscroll-behavior:contain}
+.zc-take::backdrop{background:#030a11ce;backdrop-filter:blur(7px)}
+.zc-take .zc-take-top,.zc-take .zc-take-bottom,.zc-take .zc-take-controls{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.zc-take .zc-take-top span{font:700 13px/1.5 system-ui,sans-serif;color:#bef298;font-variant-numeric:tabular-nums}
+.zc-take .zc-take-top button{background:transparent;min-width:44px;padding:0}
+.zc-take h2{font-size:clamp(18px,2.4vw,26px);line-height:1.26;color:#f5f8ff;margin:0 0 14px;letter-spacing:0}
+.zc-take-film{position:relative;width:min(100%,76dvh);margin:0 auto;border-radius:13px;overflow:hidden;background:#0b1016}
+.zc-take-film canvas{width:100%;aspect-ratio:16/9;height:auto;display:block}
+.zc-take-meta{display:flex;justify-content:space-between;align-items:center;margin:8px 0 0;gap:14px;color:#d9f3ff;font:700 13px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}.zc-take-meta output::before{opacity:.73;font-size:12px;margin-right:6px}.zc-take-meta [data-take=keys]{color:#c6f9a4}.zc-take-meta [data-take=keys]::before{content:"操作"}.zc-take-meta [data-take=points]::before{content:"进度"}
+.zc-take-controls{padding:10px 0}
+.zc-take-controls input[type=range]{flex:1;min-width:32px;width:40%;height:35px;border:0;padding:0;accent-color:#bffa97;background:transparent;touch-action:pan-y}
+.zc-take time{font:600 13px/1.3 ui-monospace,monospace;color:#dfefe8;white-space:nowrap}
+.zc-take-events{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 9px}
+.zc-take-events button{font-size:12px;padding:6px 9px;background:transparent;min-height:38px}
+.zc-take-events [aria-pressed=true]{border-color:#8dd1c5;background:#214442;color:#baf6e8}
+.zc-take [data-take=summary]{font-size:14px;color:#f3f5fb;line-height:1.6;overflow-wrap:anywhere}
+.zc-take .zc-take-bottom{border-top:1px solid #304252;margin-top:12px;padding-top:12px}
+.zc-take .zc-take-bottom p{margin:0;font:500 13px/1.55 system-ui,"Microsoft YaHei UI",sans-serif;color:#b1c6d6;text-align:left}
+.zc-take [role=status]:not(:empty){margin-top:10px;color:#cef9a8;font-size:13px}
+@media(max-width:560px){
+  .zc-take-strip{gap:8px}
+  .zc-take-strip [data-take]{padding:8px 10px;font-size:13px}
+  .zc-take-strip small{font-size:11px}
+  .zc-take-strip b{font-size:14px}
+  .zc-take .zc-take-controls{gap:8px}
+  .zc-take .zc-take-bottom{flex-direction:column;align-items:stretch;gap:8px}
+  .zc-take time{font-size:11px}
+  .zc-take .zc-take-top span{font-size:12px}
+  .zc-take .zc-take-events button{min-height:44px}
+}
+@media (max-height:530px) and (orientation:landscape){
+  .zc-take[open]{display:grid;grid-template-columns:56% 1fr;align-items:start;gap:7px 12px;padding:10px 13px}
+  .zc-take .zc-take-top,.zc-take h2,.zc-take [data-take=summary],.zc-take .zc-take-events,.zc-take .zc-take-bottom,.zc-take [role=status]{grid-column:2}
+  .zc-take h2{font-size:16px;margin-bottom:0}
+  .zc-take .zc-take-bottom{padding:4px 0 0;margin:0;flex-direction:column;align-items:stretch;gap:4px}
+  .zc-take .zc-take-bottom p{font-size:11px}
+  .zc-take .zc-take-film{grid-column:1;grid-row:1/8;width:min(100%,121dvh)}
+  .zc-take .zc-take-controls{position:absolute;bottom:4px;left:12px;width:52%;padding:0}
+}
+
+.zc-take .zc-trim{display:flex;gap:10px;align-items:center;font:650 13px/1.5 system-ui,sans-serif;color:#ffdb8f}
+.zc-take .zc-trim input{flex:1;min-width:32px;width:35%;height:36px;accent-color:#ffd58c;margin:0;padding:0;border:0;background:transparent;touch-action:pan-y}
+.zc-take .zc-trim span{text-align:end;font-variant-numeric:tabular-nums;min-width:55px}
+@media (max-height:530px) and (orientation:landscape){
+  .zc-take .zc-trim{grid-column:2}
+  .zc-take .zc-take-controls{position:static;grid-column:1;grid-row:7;width:100%}.zc-take .zc-take-meta{grid-column:1;grid-row:6;margin-top:0}
+  .zc-take .zc-take-film{grid-row:1/6}
+}
+
+.zc-rival:not([hidden]){display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;margin:10px 0;padding:12px 16px;background:#142f34;border:1px solid #285954;border-radius:12px;font:500 14px/1.55 system-ui,"Microsoft YaHei UI",sans-serif;color:#d3e5f2}
+.zc-rival b,.zc-rival span{grid-column:1}
+.zc-rival b{color:#a1c3c7;font-size:12px}
+.zc-rival span:first-of-type{color:#d2ffa2;font-weight:750}
+.zc-rival button{grid-column:2;grid-row:1/4;color:#d7fbb6;background:#1d453e;border:1px solid #577f6b;border-radius:10px;font-weight:750;font-size:13px;padding:8px 13px;min-height:44px;cursor:pointer}
+@media(max-width:480px){.zc-rival:not([hidden]){font-size:12px;padding:10px;border-radius:10px}.zc-rival button{font-size:12px;padding:7px}}
+
+/* An input edge is a shortcut. The slider still addresses every tick. */
+.zc-take .zc-spots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
+.zc-take .zc-spots button{font-size:12px;font-variant-numeric:tabular-nums;min-height:40px;border-radius:20px;padding:7px 11px;letter-spacing:0;background:#162939;color:#d7e8f7}
+.zc-take .zc-spots button[aria-pressed=true]{background:#203c36;border-color:#bffa97;color:#d6ffb7}
+.zc-join-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:fit-content;justify-content:flex-end}
+.zc-take [data-take=here]:not(:disabled){background:#c2f798;border-color:#c2f798;color:#153121}
+.zc-take [data-take=here]:disabled{cursor:default;color:#96acb9;background:#1c2b38;border-color:#304451}
+.zc-take [data-take=here]:not([hidden]) + [data-take=go]{background:#203247;border-color:#40586f;color:#e4f2ff}
+.zc-rival small{grid-column:1/-1;border-top:1px solid #305158;padding-top:7px;margin-top:4px;font:600 13px/1.5 system-ui,"Microsoft YaHei UI",sans-serif;color:#ffe0ac;overflow-wrap:anywhere}
+@media(max-width:670px){
+ .zc-take .zc-take-bottom{flex-direction:column;align-items:stretch;gap:8px}
+ .zc-join-actions{min-width:0;display:flex;justify-content:stretch}
+ .zc-join-actions button{flex:1;padding:8px 6px;font-size:13px;min-inline-size:100px}
+ .zc-take .zc-spots button{font-size:12px;min-height:44px;padding:7px 9px}
+ .zc-take .zc-spots{gap:4px}
+}
+@media (max-height:530px) and (orientation:landscape){
+ .zc-take .zc-spots{grid-column:2;margin:0;gap:5px}
+ .zc-take .zc-spots button{min-height:38px;padding:5px 9px}
+ .zc-take .zc-join-actions{min-width:0;display:flex;justify-content:stretch}
+ .zc-take .zc-join-actions button{flex:1;padding:7px;font-size:12px;min-inline-size:88px}
+}

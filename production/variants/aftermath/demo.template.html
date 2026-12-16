@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>留一手 · 双局实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b141f;color:#f7f6ec;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1500px;margin:auto;padding:3vh 3vw 48px}header,nav,.status,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,34px);letter-spacing:.03em}
+h2{font-size:19px}small{display:block;color:#93cec4;font-weight:bold;letter-spacing:.12em}p{color:#c1cddb}
+button,select{background:#203448;color:#fff;border-radius:10px;border:1px solid #516781;font:inherit;font-weight:600;padding:9px 15px;cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{border-color:#65dbce}button:focus-visible,select:focus-visible{outline:3px solid #ffce73}button:disabled{opacity:.5;cursor:default}
+#commit,.active{background:#68edd2;color:#072723;border-color:#68edd2}
+.rule{padding:16px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{background:#142738;min-width:0;border-radius:16px;border:1px solid #324857;overflow:hidden}
+.status{padding:11px 16px;justify-content:space-between}.left h2{color:#81eed3}.right h2{color:#ffd28a}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}article p{padding:11px 16px;min-height:49px}
+nav{margin-top:16px}#what{margin:14px 0 6px;font-size:19px;font-weight:bold}#result{min-height:3.3em;color:#e1cd9f}
+footer{border-top:1px solid #314557;padding-top:16px}footer button{min-width:48px;user-select:none;touch-action:none}
+#pad{display:flex;gap:6px;flex-wrap:wrap}#pad button{padding:10px 12px}#guide{margin:12px 0}
+@media(max-width:790px){main{padding:12px}.grid{grid-template-columns:1fr;gap:10px}article p,.status{padding:6px 10px;min-height:0}button,select{padding:8px 10px;font-size:15px}h2{font-size:16px}.rule{padding:8px 0}#what{font-size:16px}}
+</style>
+<main>
+<header><div><small>造场　/　双局实验台</small><h1>留一手</h1></div>
+<select id="branch" aria-label="选择玩法"></select></header>
+<div class="rule"><p id="rules"></p><p id="explain"></p></div>
+<div class="grid">
+<article class="left"><div class="status"><h2 id="left"></h2><span id="a"></span></div><canvas id="one" width="960" height="540" aria-label="甲的游戏"></canvas><p id="p"></p></article>
+<article class="right"><div class="status"><h2 id="right"></h2><span id="b"></span></div><canvas id="two" width="960" height="540" aria-label="乙的游戏"></canvas><p id="q"></p></article>
+</div>
+<nav><button id="commit">两边一起确认</button><button id="rewind">重看前一步</button><button id="again">回到确认前</button><button id="ordinary">对照普通局</button></nav>
+<div id="what"></div><p id="result" aria-live="polite"></p>
+<footer><button id="take">接手乙局</button><button id="fresh">从头玩乙局</button><div id="pad">
+<button data-m="1">←</button><button data-m="4">↑</button><button data-m="8">↓</button><button data-m="2">→</button><button data-m="16">确认</button>
+</div></footer>
+<p id="guide"></p>
+<p>键盘方向键移动，空格确认。也可按住上方按键。两个画面均由同一款本地游戏实时绘制。重看时慢放，接手时按正常速度运行。</p>
+</main>
+<script>
+/*FACTORIES*/
+const paired=/*FORKS*/
+const labels=['卡组 · 能量','卡组 · 换牌','卡组 · 连锁','开店 · 报价','棋盘 · 铺地','潜水 · 采集']
+const $=n=>document.getElementById(n)
+const branch=$('branch'),ctx=[$('one').getContext('2d'),$('two').getContext('2d')]
+const controls=Array.from(document.querySelectorAll('[data-m]'))
+labels.forEach((title,i)=>branch.add(new Option(title,i)))
+branch.value='3'
+let demo,scenes,tapes,cursor,stop,mode='',plain=false,last=0,debt=0
+const active=new Map()
+let taps=0
+const expand=tape=>tape.flatMap(([mask,n])=>Array(n).fill(mask))
+function build(){
+ const {challenge,...bare}=demo.config
+ const create=factories[bare.engine]
+ return plain?create(bare):api.wrapAftermath(create)(demo.config)
+}
+function show(){
+ for(let i=0;i<2;i++){
+  const s=scenes[i].snapshot()
+  scenes[i].draw(ctx[i])
+  $(i?'b':'a').textContent=(plain?'普通局':'储备 '+s.aftermath.balance+'/2')+'　进度 '+s.score+'/'+s.target
+  const stats=demo.config.engine==='deck'?'能量 '+s.energy+' · 已用 '+s.plays+' 张':
+    demo.config.engine==='workshop'?s.coins+' 币 · '+(s.level?'已添炉':'未添炉'):
+    demo.config.engine==='tactics'?'第 '+s.turn+' 回合 · 剩 '+s.buds.length+' 朵':
+    '载重 '+s.load+'/'+s.capacity+' · 氧气 '+s.air.toFixed(1)
+  $(i?'q':'p').textContent=stats+'　'+s.hint
+ }
+}
+function switchMode(next){
+ mode=next;debt=last=0;active.clear();taps=0
+ $('take').className=next==='play'?'active':''
+ $('commit').disabled=next!=='ready'
+ $('ordinary').textContent=plain?'返回留一手':'对照普通局'
+ $('take').disabled=next==='play'||next==='finished'
+ controls.forEach(b=>b.disabled=next!=='play')
+ $('result').textContent=next==='ready'?'两局已停在同一次确认之前。先看储备，再一起按。':
+   next==='replay'?'从同一起点开始。前一手不同，后半段按键完全相同。':
+   next==='play'?'乙局由你操控，甲局保持不动。':
+   next==='finished'?'乙局结束，可从头再来。':
+   plain?'普通局两边都能执行这一步。切回留一手，对比同一串按键。':demo.captions[3]
+}
+function setup(fromStart){
+ demo=paired[+branch.value]
+ const rule=api.aftermathFor(demo.config)
+ $('rules').textContent=plain?'普通局对照 · 不消耗储备，保留原有费用和路线。':rule.conditions[1]
+ $('explain').textContent='同一起点 · 种子 '+demo.config.seed+' · 目标 '+demo.config.target+' · '+labels[+branch.value]
+ $('guide').textContent=plain?'当前为普通局。':rule.tip
+ $('left').textContent='甲　'+demo.captions[0];$('right').textContent='乙　'+demo.captions[1]
+ $('what').textContent=demo.captions[2]
+ scenes=[build(),build()]
+ tapes=demo.paths.map(p=>expand([...p.prior,...demo.common]))
+ stop=tapes[0].length-2
+ cursor=0
+ if(!fromStart)while(cursor<stop)stepPair()
+ switchMode(fromStart?'replay':'ready')
+ show()
+}
+function stepPair(){
+ scenes.forEach((s,i)=>s.step(1/60,keys(tapes[i][cursor])))
+ cursor++
+}
+$('commit').onclick=()=>{
+ if(mode!=='ready')return
+ stepPair();stepPair()
+ switchMode('done');show()
+}
+$('ordinary').onclick=()=>{plain=!plain;setup(false)}
+$('again').onclick=()=>setup(false)
+$('rewind').onclick=()=>setup(true)
+branch.onchange=()=>setup(false)
+$('take').onclick=()=>switchMode('play')
+$('fresh').onclick=()=>{setup(false);scenes[1].reset();$('right').textContent='乙　从头试玩';switchMode('play');show()}
+const bindings={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8,Space:16}
+addEventListener('keydown',e=>{
+ if(mode!=='play'||!bindings[e.code]||e.target===branch)return
+ e.preventDefault();active.set(e.code,bindings[e.code]);if(!e.repeat)taps|=bindings[e.code]
+})
+addEventListener('keyup',e=>active.delete(e.code))
+controls.forEach(button=>{
+ button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);active.set(e.pointerId,+button.dataset.m);taps|=+button.dataset.m}
+ button.onlostpointercapture=button.onpointercancel=button.onpointerup=e=>active.delete(e.pointerId)
+})
+addEventListener('blur',()=>{active.clear();taps=last=0})
+function loop(now){
+ if(mode==='replay'||mode==='play'){
+  const slow=mode==='replay'?(stop<50?10:3):1
+  debt+=last?Math.min(100,now-last):0;last=now
+  const step=1000*slow/60
+  let change=false
+  while(debt>=step){
+   debt-=step;change=true
+   if(mode==='replay'){
+    stepPair()
+    if(cursor===stop){switchMode('ready');break}
+   }else{
+    const m=[...active.values()].reduce((m,n)=>m|n,taps);taps=0
+    scenes[1].step(1/60,keys(m))
+    if(scenes[1].snapshot().status!=='playing'){switchMode('finished');break}
+   }
+  }
+  if(change)show()
+ }
+ requestAnimationFrame(loop)
+}
+setup(false)
+requestAnimationFrame(loop)
+</script>
+</html>

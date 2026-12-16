@@ -1,0 +1,4968 @@
+{
+  "version": "Chrome/159.0.8154.58",
+  "sources": {
+    "../index.mjs": "eaf2c67554244bb06ae8ad89a530dcfdbdbe5ebea28e6d00ba705e66cfd92b6a",
+    "../../finish.mjs": "b72651e77fbe0cda5998ddc973513b6f0fbda8a6f27fccc6647ea91ff700227d",
+    "../../runtime.mjs": "5d9c5a1a0db7d1ea14d8953fd15810a1b0b09e3087a69679df2c9627b0ae4eeb",
+    "../../../../production/forge/drive/index.mjs": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+    "../../../../production/forge/jump/index.mjs": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+    "../../../../production/forge/fly/index.mjs": "6fb2cac567b878e9f17339966da161cab04a6c6868f9a01b4bb98a97d0f7e708",
+    "../../../../production/forge/traverse/index.mjs": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+    "../../../../production/forge/survive/index.mjs": "1ba8caef608aaa9a6777ba47f73928bb1cc81d7a6b27c5cad2e247d6636ca5c1",
+    "../../../../production/forge/circuit/index.mjs": "c85662ba7f0b7f5dd89a005aacffd821661c3e37ce295cf352356ed9226e61ea",
+    "../../../../production/forge/story/index.mjs": "3ad8291665c0d7a6d5a412a80aac20a9162fe35abbeb801de6df69e314b66098",
+    "../../../../production/forge/workshop/index.mjs": "4ffee72011ba4eecbdd131546436fc904fae47862c1bf9ed3435772f2e6fd807",
+    "../../../../production/forge/tactics/index.mjs": "b4af3624af930f7f1b5a1c0e825236e8fb6da626cc5087d250601b6f9d280624",
+    "../../../../production/forge/deck/index.mjs": "b6e37a2a3c40a0f54727fdb033187f570a8975b6706a4a0e8dc102aa5326ecd4",
+    "../../../../production/forge/collect/index.mjs": "1d80b008698c48edb41a8541b4871c75d8a5e7be707dadb69b04f16d33065712",
+    "../../../../production/forge/duel/index.mjs": "93efe9423a7ee2bdc1bc737eb1d6a771ba3396eda7d7393470acdc2ceb0335c8",
+    "../../../../production/forge/pulse/index.mjs": "10fae0fb4687670f863ff4486d40a88b833078871dd454f1d94ab007c1df82f1",
+    "../../../../production/forge/stealth/index.mjs": "a9545c91aa7f2c319a2382fd5e0d6d67946e475e473be7407c374918db30a4ba",
+    "../../../../production/forge/quest/index.mjs": "dd295e598103a42a9b678082b1fd2959dfc6111bb8bdec1d7119963f0c41c60c",
+    "../../../../production/forge/idle/index.mjs": "89e4dcd4a9b281e12d655673fa3a39a7b8e4cc30b762afe9b54d5b1227559547",
+    "../../../../production/forge/sport/index.mjs": "44c20579443cb9c08fb1ef7b63f3d3c9b45b89a127a7066a2044282df0848b00",
+    "../../../../production/forge/merge/index.mjs": "2d2700dafcfc000bbed88e13708967b348f517175e74f3f8bd81588809fdbcbc",
+    "../../../../production/forge/settle/index.mjs": "5c523c0c85706aacccd11e760517303de32b556fe0ac21b3db12454be5f37b6f",
+    "../../../../production/forge/logic/index.mjs": "fb79d5325c4c71a308d42f2801357439bc17a4f0940bf5385abfb0c77792e414",
+    "../../../../production/forge/aim/index.mjs": "49b7b1413b61084718085ed7e97b453de1617696b9fff72907f7c114f2f977d5"
+  },
+  "results": [
+    {
+      "engine": "drive",
+      "art": false,
+      "configs": [
+        {
+          "engine": "drive",
+          "world": "neon",
+          "feel": "snap",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        },
+        {
+          "engine": "drive",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        },
+        {
+          "engine": "drive",
+          "world": "neon",
+          "feel": "weight",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2026787205,
+            2273190118,
+            3707510533
+          ],
+          "metrics": [
+            "车身居中",
+            "车身居中",
+            "车身居中"
+          ]
+        },
+        {
+          "t": 23,
+          "hashes": [
+            2727427721,
+            464623201,
+            20727091
+          ],
+          "metrics": [
+            "车身偏右 0.71 米",
+            "车身偏右 0.35 米",
+            "车身偏右 0.24 米"
+          ]
+        },
+        {
+          "t": 41,
+          "hashes": [
+            3490808001,
+            1567871755,
+            1127318099
+          ],
+          "metrics": [
+            "车身偏右 1.48 米",
+            "车身偏右 1.01 米",
+            "车身偏右 0.85 米"
+          ]
+        },
+        {
+          "t": 58,
+          "hashes": [
+            4206843815,
+            339579630,
+            4154843066
+          ],
+          "metrics": [
+            "车身偏右 0.90 米",
+            "车身偏右 0.90 米",
+            "车身偏右 0.98 米"
+          ]
+        },
+        {
+          "t": 74,
+          "hashes": [
+            939004595,
+            1398316181,
+            623760322
+          ],
+          "metrics": [
+            "车身偏右 0.77 米",
+            "车身偏右 0.87 米",
+            "车身偏右 1.07 米"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            3616746115,
+            4234114662,
+            2632055567
+          ],
+          "metrics": [
+            "车身偏右 0.92 米",
+            "车身偏右 1.05 米",
+            "车身偏右 1.30 米"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "drive-feel.png",
+      "sha256": "7d2ef242a15044fa9d8a59a0c35e6c0a0aa8bb55a0067c5f57eed1e71c04003a"
+    },
+    {
+      "engine": "drive",
+      "art": true,
+      "configs": [
+        {
+          "engine": "drive",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5,
+          "look": "paper"
+        },
+        {
+          "engine": "drive",
+          "world": "alpine",
+          "feel": "snap",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5,
+          "look": "aurora"
+        },
+        {
+          "engine": "drive",
+          "world": "neon",
+          "feel": "snap",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5,
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            4185450782,
+            2888776653,
+            3064600220
+          ],
+          "metrics": [
+            "车身居中",
+            "车身居中",
+            "车身居中"
+          ]
+        },
+        {
+          "t": 23,
+          "hashes": [
+            1862176763,
+            482712902,
+            2743122835
+          ],
+          "metrics": [
+            "车身偏右 0.71 米",
+            "车身偏右 0.71 米",
+            "车身偏右 0.71 米"
+          ]
+        },
+        {
+          "t": 41,
+          "hashes": [
+            3366559865,
+            4213170710,
+            1161410539
+          ],
+          "metrics": [
+            "车身偏右 1.48 米",
+            "车身偏右 1.48 米",
+            "车身偏右 1.48 米"
+          ]
+        },
+        {
+          "t": 58,
+          "hashes": [
+            1731397455,
+            839048662,
+            1504932712
+          ],
+          "metrics": [
+            "车身偏右 0.90 米",
+            "车身偏右 0.90 米",
+            "车身偏右 0.90 米"
+          ]
+        },
+        {
+          "t": 74,
+          "hashes": [
+            2030809520,
+            2401008544,
+            2157202501
+          ],
+          "metrics": [
+            "车身偏右 0.77 米",
+            "车身偏右 0.77 米",
+            "车身偏右 0.77 米"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            3139112181,
+            2722762761,
+            809769028
+          ],
+          "metrics": [
+            "车身偏右 0.92 米",
+            "车身偏右 0.92 米",
+            "车身偏右 0.92 米"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "drive-art.png",
+      "sha256": "8c568f73bee1456fc62345c8a0f9c31e89331ab3d72379ba7added9a1dfccb15"
+    },
+    {
+      "engine": "jump",
+      "art": false,
+      "configs": [
+        {
+          "engine": "jump",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "switch",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        },
+        {
+          "engine": "jump",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        },
+        {
+          "engine": "jump",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "switch",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2351035871,
+            1004142751,
+            1522254718
+          ],
+          "metrics": [
+            "站稳 · 右移 0.0% 画宽",
+            "站稳 · 右移 0.0% 画宽",
+            "站稳 · 右移 0.0% 画宽"
+          ]
+        },
+        {
+          "t": 27,
+          "hashes": [
+            2943440586,
+            1958725327,
+            2522942855
+          ],
+          "metrics": [
+            "腾空 · 右移 3.0% 画宽",
+            "腾空 · 右移 1.7% 画宽",
+            "腾空 · 右移 0.9% 画宽"
+          ]
+        },
+        {
+          "t": 48,
+          "hashes": [
+            1287376832,
+            1229273846,
+            2847546065
+          ],
+          "metrics": [
+            "腾空 · 右移 4.3% 画宽",
+            "腾空 · 右移 3.0% 画宽",
+            "腾空 · 右移 1.5% 画宽"
+          ]
+        },
+        {
+          "t": 68,
+          "hashes": [
+            198028127,
+            4016791784,
+            3615558091
+          ],
+          "metrics": [
+            "站稳 · 右移 4.3% 画宽",
+            "腾空 · 右移 3.0% 画宽",
+            "腾空 · 右移 1.5% 画宽"
+          ]
+        },
+        {
+          "t": 87,
+          "hashes": [
+            290156735,
+            2210773265,
+            2811697353
+          ],
+          "metrics": [
+            "站稳 · 右移 4.3% 画宽",
+            "站稳 · 右移 3.0% 画宽",
+            "站稳 · 右移 1.5% 画宽"
+          ]
+        },
+        {
+          "t": 105,
+          "hashes": [
+            1606724404,
+            2981977941,
+            1961834710
+          ],
+          "metrics": [
+            "站稳 · 右移 4.3% 画宽",
+            "站稳 · 右移 3.0% 画宽",
+            "站稳 · 右移 1.5% 画宽"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "jump-feel.png",
+      "sha256": "b8bedb9a656cdc71ec638dff18eaf0b1ed4ee270949b5eec1b94d014b9c96cad"
+    },
+    {
+      "engine": "jump",
+      "art": true,
+      "configs": [
+        {
+          "engine": "jump",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5,
+          "look": "paper"
+        },
+        {
+          "engine": "jump",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "switch",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5,
+          "look": "aurora"
+        },
+        {
+          "engine": "jump",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "switch",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5,
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            540029408,
+            2843655392,
+            2421435695
+          ],
+          "metrics": [
+            "站稳 · 右移 0.0% 画宽",
+            "站稳 · 右移 0.0% 画宽",
+            "站稳 · 右移 0.0% 画宽"
+          ]
+        },
+        {
+          "t": 27,
+          "hashes": [
+            2155342934,
+            2314182004,
+            1894830187
+          ],
+          "metrics": [
+            "腾空 · 右移 1.7% 画宽",
+            "腾空 · 右移 1.7% 画宽",
+            "腾空 · 右移 1.7% 画宽"
+          ]
+        },
+        {
+          "t": 48,
+          "hashes": [
+            2858175680,
+            3111447173,
+            425915757
+          ],
+          "metrics": [
+            "腾空 · 右移 3.0% 画宽",
+            "腾空 · 右移 3.0% 画宽",
+            "腾空 · 右移 3.0% 画宽"
+          ]
+        },
+        {
+          "t": 68,
+          "hashes": [
+            4161495621,
+            240110088,
+            4110413328
+          ],
+          "metrics": [
+            "腾空 · 右移 3.0% 画宽",
+            "腾空 · 右移 3.0% 画宽",
+            "腾空 · 右移 3.0% 画宽"
+          ]
+        },
+        {
+          "t": 87,
+          "hashes": [
+            547241811,
+            540881151,
+            3249730406
+          ],
+          "metrics": [
+            "站稳 · 右移 3.0% 画宽",
+            "站稳 · 右移 3.0% 画宽",
+            "站稳 · 右移 3.0% 画宽"
+          ]
+        },
+        {
+          "t": 105,
+          "hashes": [
+            743278254,
+            2188034417,
+            1054013077
+          ],
+          "metrics": [
+            "站稳 · 右移 3.0% 画宽",
+            "站稳 · 右移 3.0% 画宽",
+            "站稳 · 右移 3.0% 画宽"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "jump-art.png",
+      "sha256": "7d64bac0fd9877765a15984008832f216090c4f7694545fd4091ac5f309ae0ef"
+    },
+    {
+      "engine": "fly",
+      "art": false,
+      "configs": [
+        {
+          "engine": "fly",
+          "world": "dusk",
+          "feel": "snap",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        },
+        {
+          "engine": "fly",
+          "world": "dusk",
+          "feel": "flow",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        },
+        {
+          "engine": "fly",
+          "world": "dusk",
+          "feel": "weight",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3514071612,
+            2410480837,
+            3274037237
+          ],
+          "metrics": [
+            "横移 0.00 米 · 高 19.00 米",
+            "横移 0.00 米 · 高 19.00 米",
+            "横移 0.00 米 · 高 19.00 米"
+          ]
+        },
+        {
+          "t": 28,
+          "hashes": [
+            3917926842,
+            312342587,
+            2285657343
+          ],
+          "metrics": [
+            "横移 3.96 米 · 高 20.07 米",
+            "横移 1.95 米 · 高 19.42 米",
+            "横移 1.44 米 · 高 19.28 米"
+          ]
+        },
+        {
+          "t": 50,
+          "hashes": [
+            1336828633,
+            4116810253,
+            187589826
+          ],
+          "metrics": [
+            "横移 7.77 米 · 高 24.54 米",
+            "横移 5.12 米 · 高 22.42 米",
+            "横移 5.19 米 · 高 22.02 米"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            804991260,
+            1679177924,
+            1374007267
+          ],
+          "metrics": [
+            "横移 7.78 米 · 高 24.67 米",
+            "横移 5.26 米 · 高 22.80 米",
+            "横移 6.74 米 · 高 23.69 米"
+          ]
+        },
+        {
+          "t": 91,
+          "hashes": [
+            3930967180,
+            1479174050,
+            3847076728
+          ],
+          "metrics": [
+            "横移 7.78 米 · 高 24.67 米",
+            "横移 5.26 米 · 高 22.81 米",
+            "横移 7.31 米 · 高 24.30 米"
+          ]
+        },
+        {
+          "t": 110,
+          "hashes": [
+            1030567453,
+            227912868,
+            4228400530
+          ],
+          "metrics": [
+            "横移 7.78 米 · 高 24.67 米",
+            "横移 5.26 米 · 高 22.81 米",
+            "横移 7.52 米 · 高 24.53 米"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "fly-feel.png",
+      "sha256": "719a34b2f9190e27e6fb447ee477865709940da3586367bb9e1c2a2436bf93c3"
+    },
+    {
+      "engine": "fly",
+      "art": true,
+      "configs": [
+        {
+          "engine": "fly",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5,
+          "look": "paper"
+        },
+        {
+          "engine": "fly",
+          "world": "alpine",
+          "feel": "weight",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5,
+          "look": "aurora"
+        },
+        {
+          "engine": "fly",
+          "world": "neon",
+          "feel": "weight",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5,
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            472154692,
+            334743044,
+            2812073
+          ],
+          "metrics": [
+            "横移 0.00 米 · 高 19.00 米",
+            "横移 0.00 米 · 高 19.00 米",
+            "横移 0.00 米 · 高 19.00 米"
+          ]
+        },
+        {
+          "t": 28,
+          "hashes": [
+            2110954759,
+            3308577426,
+            3308647965
+          ],
+          "metrics": [
+            "横移 1.44 米 · 高 19.28 米",
+            "横移 1.44 米 · 高 19.28 米",
+            "横移 1.44 米 · 高 19.28 米"
+          ]
+        },
+        {
+          "t": 50,
+          "hashes": [
+            4179821102,
+            2456690541,
+            1011703410
+          ],
+          "metrics": [
+            "横移 5.19 米 · 高 22.02 米",
+            "横移 5.19 米 · 高 22.02 米",
+            "横移 5.19 米 · 高 22.02 米"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            2696799191,
+            1505082934,
+            247442284
+          ],
+          "metrics": [
+            "横移 6.74 米 · 高 23.69 米",
+            "横移 6.74 米 · 高 23.69 米",
+            "横移 6.74 米 · 高 23.69 米"
+          ]
+        },
+        {
+          "t": 91,
+          "hashes": [
+            300483603,
+            1998551406,
+            1992476792
+          ],
+          "metrics": [
+            "横移 7.31 米 · 高 24.30 米",
+            "横移 7.31 米 · 高 24.30 米",
+            "横移 7.31 米 · 高 24.30 米"
+          ]
+        },
+        {
+          "t": 110,
+          "hashes": [
+            3199934864,
+            3147537675,
+            2124661555
+          ],
+          "metrics": [
+            "横移 7.52 米 · 高 24.53 米",
+            "横移 7.52 米 · 高 24.53 米",
+            "横移 7.52 米 · 高 24.53 米"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "2a78661a74975825ec91d1a10a1b2e6292b30e60b04724bbb4913a4d74e8921c"
+    },
+    {
+      "engine": "traverse",
+      "art": false,
+      "configs": [
+        {
+          "engine": "traverse",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "traverse",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "traverse",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2835894022,
+            3696165131,
+            131421434
+          ],
+          "metrics": [
+            "已走 0.00 米",
+            "已走 0.00 米",
+            "已走 0.00 米"
+          ]
+        },
+        {
+          "t": 28,
+          "hashes": [
+            1137565530,
+            819929585,
+            2886260566
+          ],
+          "metrics": [
+            "已走 0.68 米",
+            "已走 0.50 米",
+            "已走 0.31 米"
+          ]
+        },
+        {
+          "t": 50,
+          "hashes": [
+            474699737,
+            4137240033,
+            2798050491
+          ],
+          "metrics": [
+            "已走 1.93 米",
+            "已走 1.75 米",
+            "已走 1.51 米"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            892450680,
+            1898560358,
+            3143238496
+          ],
+          "metrics": [
+            "已走 1.93 米",
+            "已走 1.79 米",
+            "已走 1.70 米"
+          ]
+        },
+        {
+          "t": 91,
+          "hashes": [
+            1551290373,
+            632358187,
+            1038694878
+          ],
+          "metrics": [
+            "已走 1.93 米",
+            "已走 1.79 米",
+            "已走 1.70 米"
+          ]
+        },
+        {
+          "t": 110,
+          "hashes": [
+            1829199279,
+            1290309053,
+            2158811532
+          ],
+          "metrics": [
+            "已走 1.93 米",
+            "已走 1.79 米",
+            "已走 1.70 米"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "traverse-feel.png",
+      "sha256": "38116cb16557af6b12104ebd6d2109274aa68fcb4a3280364a6d1999f3494767"
+    },
+    {
+      "engine": "traverse",
+      "art": true,
+      "configs": [
+        {
+          "engine": "traverse",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "traverse",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "traverse",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3044083636,
+            99604684,
+            1230539872
+          ],
+          "metrics": [
+            "已走 0.00 米",
+            "已走 0.00 米",
+            "已走 0.00 米"
+          ]
+        },
+        {
+          "t": 28,
+          "hashes": [
+            1524758953,
+            1083815238,
+            2263132204
+          ],
+          "metrics": [
+            "已走 0.50 米",
+            "已走 0.50 米",
+            "已走 0.50 米"
+          ]
+        },
+        {
+          "t": 50,
+          "hashes": [
+            3228589576,
+            498108701,
+            3825856107
+          ],
+          "metrics": [
+            "已走 1.75 米",
+            "已走 1.75 米",
+            "已走 1.75 米"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            3059655781,
+            1349906323,
+            614346028
+          ],
+          "metrics": [
+            "已走 1.79 米",
+            "已走 1.79 米",
+            "已走 1.79 米"
+          ]
+        },
+        {
+          "t": 91,
+          "hashes": [
+            3164978356,
+            2867774164,
+            545660047
+          ],
+          "metrics": [
+            "已走 1.79 米",
+            "已走 1.79 米",
+            "已走 1.79 米"
+          ]
+        },
+        {
+          "t": 110,
+          "hashes": [
+            3148335206,
+            1458787726,
+            3258789408
+          ],
+          "metrics": [
+            "已走 1.79 米",
+            "已走 1.79 米",
+            "已走 1.79 米"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "traverse-art.png",
+      "sha256": "02b3e2174cacdc7ec1698387d8f3e764f07aa56b8623d0d6e62f44be664d3e86"
+    },
+    {
+      "engine": "survive",
+      "art": false,
+      "configs": [
+        {
+          "engine": "survive",
+          "world": "neon",
+          "feel": "snap",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "survive",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "survive",
+          "world": "neon",
+          "feel": "weight",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            4143960848,
+            911715822,
+            4204331038
+          ],
+          "metrics": [
+            "右移 0.0% 画宽 · 上移 0.0% 画高",
+            "右移 0.0% 画宽 · 上移 0.0% 画高",
+            "右移 0.0% 画宽 · 上移 0.0% 画高"
+          ]
+        },
+        {
+          "t": 23,
+          "hashes": [
+            1409722223,
+            2304047371,
+            955869695
+          ],
+          "metrics": [
+            "右移 2.1% 画宽 · 上移 0.0% 画高",
+            "右移 1.1% 画宽 · 上移 0.0% 画高",
+            "右移 0.7% 画宽 · 上移 0.0% 画高"
+          ]
+        },
+        {
+          "t": 41,
+          "hashes": [
+            1443677729,
+            2280912193,
+            3590556170
+          ],
+          "metrics": [
+            "右移 7.9% 画宽 · 上移 0.0% 画高",
+            "右移 5.7% 画宽 · 上移 0.0% 画高",
+            "右移 4.8% 画宽 · 上移 0.0% 画高"
+          ]
+        },
+        {
+          "t": 58,
+          "hashes": [
+            1524806688,
+            695764314,
+            94890957
+          ],
+          "metrics": [
+            "右移 8.4% 画宽 · 上移 4.9% 画高",
+            "右移 7.0% 画宽 · 上移 2.7% 画高",
+            "右移 7.3% 画宽 · 上移 1.9% 画高"
+          ]
+        },
+        {
+          "t": 74,
+          "hashes": [
+            764953652,
+            3741121250,
+            1214020473
+          ],
+          "metrics": [
+            "右移 8.4% 画宽 · 上移 6.9% 画高",
+            "右移 7.0% 画宽 · 上移 5.2% 画高",
+            "右移 8.0% 画宽 · 上移 5.4% 画高"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            1896974261,
+            2581397096,
+            65435765
+          ],
+          "metrics": [
+            "右移 8.4% 画宽 · 上移 6.9% 画高",
+            "右移 7.0% 画宽 · 上移 5.3% 画高",
+            "右移 8.2% 画宽 · 上移 6.6% 画高"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "survive-feel.png",
+      "sha256": "79915e109f91867986e2bfa0053e45a4c057417269b4376890c8f364bc221699"
+    },
+    {
+      "engine": "survive",
+      "art": true,
+      "configs": [
+        {
+          "engine": "survive",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "survive",
+          "world": "alpine",
+          "feel": "snap",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "survive",
+          "world": "neon",
+          "feel": "snap",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            1747825212,
+            1133477488,
+            3716028722
+          ],
+          "metrics": [
+            "右移 0.0% 画宽 · 上移 0.0% 画高",
+            "右移 0.0% 画宽 · 上移 0.0% 画高",
+            "右移 0.0% 画宽 · 上移 0.0% 画高"
+          ]
+        },
+        {
+          "t": 23,
+          "hashes": [
+            3764404740,
+            1482342745,
+            681377124
+          ],
+          "metrics": [
+            "右移 2.1% 画宽 · 上移 0.0% 画高",
+            "右移 2.1% 画宽 · 上移 0.0% 画高",
+            "右移 2.1% 画宽 · 上移 0.0% 画高"
+          ]
+        },
+        {
+          "t": 41,
+          "hashes": [
+            3893490076,
+            1490795600,
+            3557217306
+          ],
+          "metrics": [
+            "右移 7.9% 画宽 · 上移 0.0% 画高",
+            "右移 7.9% 画宽 · 上移 0.0% 画高",
+            "右移 7.9% 画宽 · 上移 0.0% 画高"
+          ]
+        },
+        {
+          "t": 58,
+          "hashes": [
+            1063836646,
+            2126763712,
+            3271910701
+          ],
+          "metrics": [
+            "右移 8.4% 画宽 · 上移 4.9% 画高",
+            "右移 8.4% 画宽 · 上移 4.9% 画高",
+            "右移 8.4% 画宽 · 上移 4.9% 画高"
+          ]
+        },
+        {
+          "t": 74,
+          "hashes": [
+            1060084118,
+            1595141684,
+            4255331833
+          ],
+          "metrics": [
+            "右移 8.4% 画宽 · 上移 6.9% 画高",
+            "右移 8.4% 画宽 · 上移 6.9% 画高",
+            "右移 8.4% 画宽 · 上移 6.9% 画高"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            1094488619,
+            1275221919,
+            1520430783
+          ],
+          "metrics": [
+            "右移 8.4% 画宽 · 上移 6.9% 画高",
+            "右移 8.4% 画宽 · 上移 6.9% 画高",
+            "右移 8.4% 画宽 · 上移 6.9% 画高"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "1e3d8b7365ab12cff1c0c6fe775dc2ef1f820fa07b6c3358d95a18bea31e430d"
+    },
+    {
+      "engine": "circuit",
+      "art": false,
+      "configs": [
+        {
+          "engine": "circuit",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "circuit",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "circuit",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2487178614,
+            3595504085,
+            3595504085
+          ],
+          "metrics": [
+            "第 3 行 · 第 2 列",
+            "第 3 行 · 第 2 列",
+            "第 3 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 40,
+          "hashes": [
+            3174019258,
+            2509156398,
+            2509156398
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            299400816,
+            299400816,
+            2799712566
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 101,
+          "hashes": [
+            2859884392,
+            3115637944,
+            1231048857
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 130,
+          "hashes": [
+            1322726300,
+            1283206243,
+            1070240026
+          ],
+          "metrics": [
+            "第 3 行 · 第 3 列",
+            "第 3 行 · 第 2 列",
+            "第 3 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 157,
+          "hashes": [
+            1092626293,
+            916618496,
+            1473930911
+          ],
+          "metrics": [
+            "第 3 行 · 第 5 列",
+            "第 3 行 · 第 3 列",
+            "第 3 行 · 第 2 列"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "circuit-feel.png",
+      "sha256": "f74baaf5114d51005973c102a541a4c39d3e30ffab35c13b54d3b115e2cf1c95"
+    },
+    {
+      "engine": "circuit",
+      "art": true,
+      "configs": [
+        {
+          "engine": "circuit",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "circuit",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "circuit",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2812488057,
+            3965218411,
+            168518633
+          ],
+          "metrics": [
+            "第 3 行 · 第 2 列",
+            "第 3 行 · 第 2 列",
+            "第 3 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 40,
+          "hashes": [
+            1457439858,
+            3399616568,
+            3816126466
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            3831557108,
+            842870411,
+            1744385085
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 101,
+          "hashes": [
+            1803094548,
+            3393084468,
+            2593603940
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 130,
+          "hashes": [
+            3308520862,
+            2533477782,
+            2352435385
+          ],
+          "metrics": [
+            "第 3 行 · 第 2 列",
+            "第 3 行 · 第 2 列",
+            "第 3 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 157,
+          "hashes": [
+            1185446689,
+            3887380734,
+            1869302724
+          ],
+          "metrics": [
+            "第 3 行 · 第 3 列",
+            "第 3 行 · 第 3 列",
+            "第 3 行 · 第 3 列"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "97a3b7d96baec627170b52165d9145680075354b9a659f8f5ee553e947a00caa"
+    },
+    {
+      "engine": "story",
+      "art": false,
+      "configs": [
+        {
+          "engine": "story",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "story",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "story",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3720843055,
+            3720843055,
+            3720843055
+          ],
+          "metrics": [
+            "选信笺 · 左侧 · 可改口 1 次",
+            "选信笺 · 左侧 · 可改口 1 次",
+            "选信笺 · 左侧 · 可改口 1 次"
+          ]
+        },
+        {
+          "t": 27,
+          "hashes": [
+            1250787046,
+            1904917454,
+            1904917454
+          ],
+          "metrics": [
+            "选信笺 · 右侧 · 可改口 1 次",
+            "选信笺 · 右侧 · 可改口 1 次",
+            "选信笺 · 右侧 · 可改口 1 次"
+          ]
+        },
+        {
+          "t": 49,
+          "hashes": [
+            1101362683,
+            3666264349,
+            3666264349
+          ],
+          "metrics": [
+            "看回信 · 左侧 · 可改口 1 次",
+            "已撤回 · 左侧 · 可改口 1 次",
+            "已撤回 · 左侧 · 可改口 1 次"
+          ]
+        },
+        {
+          "t": 69,
+          "hashes": [
+            4199639629,
+            380782053,
+            380782053
+          ],
+          "metrics": [
+            "看回信 · 左侧 · 可改口 1 次",
+            "已撤回 · 左侧 · 可改口 1 次",
+            "已撤回 · 左侧 · 可改口 1 次"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            3267435480,
+            3382223646,
+            1026083343
+          ],
+          "metrics": [
+            "选信笺 · 右侧 · 可改口 0 次",
+            "看回信 · 右侧 · 可改口 1 次",
+            "已撤回 · 右侧 · 可改口 1 次"
+          ]
+        },
+        {
+          "t": 107,
+          "hashes": [
+            24239907,
+            137837713,
+            24239907
+          ],
+          "metrics": [
+            "选信笺 · 右侧 · 可改口 0 次",
+            "看回信 · 右侧 · 可改口 1 次",
+            "已撤回 · 右侧 · 可改口 1 次"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "story-feel.png",
+      "sha256": "42969945a66a0127f0e5bee6065775d4a810036854653c45a2207bbfbf351ccf"
+    },
+    {
+      "engine": "story",
+      "art": true,
+      "configs": [
+        {
+          "engine": "story",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "story",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "story",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3546794540,
+            3903427815,
+            1235484825
+          ],
+          "metrics": [
+            "选信笺 · 左侧 · 可改口 1 次",
+            "选信笺 · 左侧 · 可改口 1 次",
+            "选信笺 · 左侧 · 可改口 1 次"
+          ]
+        },
+        {
+          "t": 27,
+          "hashes": [
+            863577646,
+            20415861,
+            414294498
+          ],
+          "metrics": [
+            "选信笺 · 右侧 · 可改口 1 次",
+            "选信笺 · 右侧 · 可改口 1 次",
+            "选信笺 · 右侧 · 可改口 1 次"
+          ]
+        },
+        {
+          "t": 49,
+          "hashes": [
+            2004020034,
+            2277398227,
+            1734720495
+          ],
+          "metrics": [
+            "已撤回 · 左侧 · 可改口 1 次",
+            "已撤回 · 左侧 · 可改口 1 次",
+            "已撤回 · 左侧 · 可改口 1 次"
+          ]
+        },
+        {
+          "t": 69,
+          "hashes": [
+            2610573168,
+            3495797004,
+            3746275036
+          ],
+          "metrics": [
+            "已撤回 · 左侧 · 可改口 1 次",
+            "已撤回 · 左侧 · 可改口 1 次",
+            "已撤回 · 左侧 · 可改口 1 次"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            134782031,
+            81390001,
+            1152071672
+          ],
+          "metrics": [
+            "看回信 · 右侧 · 可改口 1 次",
+            "看回信 · 右侧 · 可改口 1 次",
+            "看回信 · 右侧 · 可改口 1 次"
+          ]
+        },
+        {
+          "t": 107,
+          "hashes": [
+            3339445948,
+            2640817829,
+            3581615379
+          ],
+          "metrics": [
+            "看回信 · 右侧 · 可改口 1 次",
+            "看回信 · 右侧 · 可改口 1 次",
+            "看回信 · 右侧 · 可改口 1 次"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "story-art.png",
+      "sha256": "53a8e1808c8565b8653889573bdeca5f40b3d5468772aadb8ccdca02c8e5038d"
+    },
+    {
+      "engine": "workshop",
+      "art": false,
+      "configs": [
+        {
+          "engine": "workshop",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "workshop",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "workshop",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3286844965,
+            4137078253,
+            4137078253
+          ],
+          "metrics": [
+            "选中第 1 项 · 采果",
+            "选中第 1 项 · 采果",
+            "选中第 1 项 · 采果"
+          ]
+        },
+        {
+          "t": 33,
+          "hashes": [
+            3930993058,
+            1155271524,
+            1155271524
+          ],
+          "metrics": [
+            "选中第 3 项 · 交单",
+            "选中第 2 项 · 榨汁",
+            "选中第 2 项 · 榨汁"
+          ]
+        },
+        {
+          "t": 59,
+          "hashes": [
+            2571256319,
+            2388223216,
+            2670969757
+          ],
+          "metrics": [
+            "选中第 1 项 · 采果",
+            "切向第 4 项 · 精酿",
+            "切向第 3 项 · 交单"
+          ]
+        },
+        {
+          "t": 84,
+          "hashes": [
+            3111293043,
+            902164522,
+            2684007854
+          ],
+          "metrics": [
+            "选中第 4 项 · 精酿",
+            "选中第 3 项 · 交单",
+            "切向第 2 项 · 榨汁"
+          ]
+        },
+        {
+          "t": 108,
+          "hashes": [
+            1804000107,
+            1859721920,
+            1963436046
+          ],
+          "metrics": [
+            "选中第 4 项 · 精酿",
+            "选中第 3 项 · 交单",
+            "选中第 2 项 · 榨汁"
+          ]
+        },
+        {
+          "t": 131,
+          "hashes": [
+            2494353751,
+            2510410211,
+            4057818516
+          ],
+          "metrics": [
+            "选中第 4 项 · 精酿",
+            "选中第 3 项 · 交单",
+            "选中第 2 项 · 榨汁"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "workshop-feel.png",
+      "sha256": "23eb840ccb1da21a404082c3e7f083698c3941b8be03a29d70713d4fa2c668f9"
+    },
+    {
+      "engine": "workshop",
+      "art": true,
+      "configs": [
+        {
+          "engine": "workshop",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "workshop",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "workshop",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3959590183,
+            999396516,
+            1631726491
+          ],
+          "metrics": [
+            "选中第 1 项 · 采果",
+            "选中第 1 项 · 采果",
+            "选中第 1 项 · 采果"
+          ]
+        },
+        {
+          "t": 33,
+          "hashes": [
+            3867453352,
+            3580505163,
+            2637079443
+          ],
+          "metrics": [
+            "选中第 2 项 · 榨汁",
+            "选中第 2 项 · 榨汁",
+            "选中第 2 项 · 榨汁"
+          ]
+        },
+        {
+          "t": 59,
+          "hashes": [
+            3321610892,
+            334838538,
+            4124409434
+          ],
+          "metrics": [
+            "切向第 4 项 · 精酿",
+            "切向第 4 项 · 精酿",
+            "切向第 4 项 · 精酿"
+          ]
+        },
+        {
+          "t": 84,
+          "hashes": [
+            1310474868,
+            381845097,
+            3640175923
+          ],
+          "metrics": [
+            "选中第 3 项 · 交单",
+            "选中第 3 项 · 交单",
+            "选中第 3 项 · 交单"
+          ]
+        },
+        {
+          "t": 108,
+          "hashes": [
+            4191330491,
+            2901201622,
+            2558416078
+          ],
+          "metrics": [
+            "选中第 3 项 · 交单",
+            "选中第 3 项 · 交单",
+            "选中第 3 项 · 交单"
+          ]
+        },
+        {
+          "t": 131,
+          "hashes": [
+            2688303024,
+            35596798,
+            2758367468
+          ],
+          "metrics": [
+            "选中第 3 项 · 交单",
+            "选中第 3 项 · 交单",
+            "选中第 3 项 · 交单"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "f55c66b5ff28a5727055875978d2af62bddc9ce1796ce519474882ec103b8287"
+    },
+    {
+      "engine": "tactics",
+      "art": false,
+      "configs": [
+        {
+          "engine": "tactics",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "tactics",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "tactics",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            1929929643,
+            2965953023,
+            2873969466
+          ],
+          "metrics": [
+            "第 3 行 · 第 4 列",
+            "第 3 行 · 第 4 列",
+            "第 3 行 · 第 4 列"
+          ]
+        },
+        {
+          "t": 40,
+          "hashes": [
+            30468975,
+            400687606,
+            2414906115
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            79411286,
+            3747716558,
+            2777610620
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 101,
+          "hashes": [
+            309750617,
+            3074424929,
+            1816590367
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 130,
+          "hashes": [
+            2291305909,
+            48880225,
+            2334201819
+          ],
+          "metrics": [
+            "第 3 行 · 第 3 列",
+            "第 3 行 · 第 2 列",
+            "第 3 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 157,
+          "hashes": [
+            1795284336,
+            1780783786,
+            342195104
+          ],
+          "metrics": [
+            "第 3 行 · 第 4 列",
+            "第 3 行 · 第 3 列",
+            "第 3 行 · 第 2 列"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "tactics-feel.png",
+      "sha256": "6d372486f370ae036acbd2f07510eb6b7dbd454faae639fe21930d9437db14ea"
+    },
+    {
+      "engine": "tactics",
+      "art": true,
+      "configs": [
+        {
+          "engine": "tactics",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "tactics",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "tactics",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3806564074,
+            3843118324,
+            1051632749
+          ],
+          "metrics": [
+            "第 3 行 · 第 4 列",
+            "第 3 行 · 第 4 列",
+            "第 3 行 · 第 4 列"
+          ]
+        },
+        {
+          "t": 40,
+          "hashes": [
+            1883575172,
+            2391513645,
+            444620876
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            96798680,
+            3229509344,
+            3297446255
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 101,
+          "hashes": [
+            3258852174,
+            2402124652,
+            1878629581
+          ],
+          "metrics": [
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列",
+            "第 3 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 130,
+          "hashes": [
+            168044994,
+            3576866088,
+            2402743087
+          ],
+          "metrics": [
+            "第 3 行 · 第 2 列",
+            "第 3 行 · 第 2 列",
+            "第 3 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 157,
+          "hashes": [
+            3973618624,
+            481786079,
+            1993537959
+          ],
+          "metrics": [
+            "第 3 行 · 第 3 列",
+            "第 3 行 · 第 3 列",
+            "第 3 行 · 第 3 列"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "3024cbbeac7ff323d9638f29f834b000118798d8154a39a8aa8eedc12b9b978e"
+    },
+    {
+      "engine": "deck",
+      "art": false,
+      "configs": [
+        {
+          "engine": "deck",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "deck",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "deck",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            975607164,
+            2484410934,
+            3773551546
+          ],
+          "metrics": [
+            "选中第 3 张牌",
+            "选中第 3 张牌",
+            "选中第 3 张牌"
+          ]
+        },
+        {
+          "t": 33,
+          "hashes": [
+            1224397742,
+            841858741,
+            3554102752
+          ],
+          "metrics": [
+            "选中第 2 张牌",
+            "选中第 1 张牌",
+            "选中第 1 张牌"
+          ]
+        },
+        {
+          "t": 59,
+          "hashes": [
+            1183022662,
+            2119785176,
+            357998521
+          ],
+          "metrics": [
+            "切向第 3 张牌",
+            "选中第 3 张牌",
+            "选中第 2 张牌"
+          ]
+        },
+        {
+          "t": 84,
+          "hashes": [
+            2213726387,
+            2938822695,
+            2728459066
+          ],
+          "metrics": [
+            "切向第 2 张牌",
+            "切向第 3 张牌",
+            "切向第 2 张牌"
+          ]
+        },
+        {
+          "t": 108,
+          "hashes": [
+            556052555,
+            824605225,
+            3773067368
+          ],
+          "metrics": [
+            "选中第 1 张牌",
+            "选中第 3 张牌",
+            "选中第 2 张牌"
+          ]
+        },
+        {
+          "t": 131,
+          "hashes": [
+            2385374034,
+            4251455771,
+            2337886066
+          ],
+          "metrics": [
+            "选中第 1 张牌",
+            "选中第 3 张牌",
+            "选中第 2 张牌"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "deck-feel.png",
+      "sha256": "8bd03136f6e82b98220f9b301a946089702c2374db2821d540db93f2e9cf6679"
+    },
+    {
+      "engine": "deck",
+      "art": true,
+      "configs": [
+        {
+          "engine": "deck",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "deck",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "deck",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            1759955057,
+            96949083,
+            1398953595
+          ],
+          "metrics": [
+            "选中第 3 张牌",
+            "选中第 3 张牌",
+            "选中第 3 张牌"
+          ]
+        },
+        {
+          "t": 33,
+          "hashes": [
+            3683301088,
+            745216933,
+            822065684
+          ],
+          "metrics": [
+            "选中第 1 张牌",
+            "选中第 1 张牌",
+            "选中第 1 张牌"
+          ]
+        },
+        {
+          "t": 59,
+          "hashes": [
+            1143611406,
+            3526824789,
+            2853416654
+          ],
+          "metrics": [
+            "选中第 3 张牌",
+            "选中第 3 张牌",
+            "选中第 3 张牌"
+          ]
+        },
+        {
+          "t": 84,
+          "hashes": [
+            360986333,
+            3786960754,
+            3037205765
+          ],
+          "metrics": [
+            "切向第 3 张牌",
+            "切向第 3 张牌",
+            "切向第 3 张牌"
+          ]
+        },
+        {
+          "t": 108,
+          "hashes": [
+            2367164782,
+            3137817552,
+            3563790725
+          ],
+          "metrics": [
+            "选中第 3 张牌",
+            "选中第 3 张牌",
+            "选中第 3 张牌"
+          ]
+        },
+        {
+          "t": 131,
+          "hashes": [
+            1909444246,
+            191841457,
+            3440484732
+          ],
+          "metrics": [
+            "选中第 3 张牌",
+            "选中第 3 张牌",
+            "选中第 3 张牌"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "deck-art.png",
+      "sha256": "0ecbb39b977a852136934bd67918498d0de5002a45669a74fc88f5730f1665e1"
+    },
+    {
+      "engine": "collect",
+      "art": false,
+      "configs": [
+        {
+          "engine": "collect",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "collect",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "collect",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            1955803753,
+            2077772704,
+            544240540
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 40,
+          "hashes": [
+            3299927731,
+            2529649114,
+            1288764249
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            776243407,
+            939580334,
+            1847140301
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 101,
+          "hashes": [
+            4018848966,
+            3975407728,
+            3080692985
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 130,
+          "hashes": [
+            3549668520,
+            1783142365,
+            2075410637
+          ],
+          "metrics": [
+            "第 1 行 · 第 3 列",
+            "第 1 行 · 第 2 列",
+            "第 1 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 157,
+          "hashes": [
+            4026110201,
+            1275938276,
+            2882271125
+          ],
+          "metrics": [
+            "第 1 行 · 第 5 列",
+            "第 1 行 · 第 3 列",
+            "第 1 行 · 第 2 列"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "collect-feel.png",
+      "sha256": "0fae7e89b28faee8bbbb3a1113c85754673014700e196d4ca3f86c8f7e6d6ea0"
+    },
+    {
+      "engine": "collect",
+      "art": true,
+      "configs": [
+        {
+          "engine": "collect",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "collect",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "collect",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            4109187363,
+            1280842403,
+            3532344399
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 40,
+          "hashes": [
+            1753118069,
+            3516981726,
+            1008383872
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            994577038,
+            91203941,
+            4158241055
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 101,
+          "hashes": [
+            1633901897,
+            102606258,
+            894616470
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 130,
+          "hashes": [
+            1147399404,
+            1116043141,
+            3406588401
+          ],
+          "metrics": [
+            "第 1 行 · 第 2 列",
+            "第 1 行 · 第 2 列",
+            "第 1 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 157,
+          "hashes": [
+            4018761253,
+            1412380756,
+            2834640517
+          ],
+          "metrics": [
+            "第 1 行 · 第 3 列",
+            "第 1 行 · 第 3 列",
+            "第 1 行 · 第 3 列"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "fb46d744fd403c7b91773978b568472635ddf9a12192eace1f2f362567b07394"
+    },
+    {
+      "engine": "duel",
+      "art": false,
+      "configs": [
+        {
+          "engine": "duel",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "duel",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "duel",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3966507851,
+            3818330814,
+            4185698076
+          ],
+          "metrics": [
+            "起跳 0 次 · 第 2 台",
+            "起跳 0 次 · 第 2 台",
+            "起跳 0 次 · 第 2 台"
+          ]
+        },
+        {
+          "t": 23,
+          "hashes": [
+            4208386551,
+            2232626627,
+            1194492792
+          ],
+          "metrics": [
+            "起跳 2 次 · 腾空",
+            "起跳 2 次 · 腾空",
+            "起跳 1 次 · 腾空"
+          ]
+        },
+        {
+          "t": 41,
+          "hashes": [
+            2502947690,
+            738757912,
+            1555977589
+          ],
+          "metrics": [
+            "起跳 4 次 · 腾空",
+            "起跳 3 次 · 腾空",
+            "起跳 2 次 · 腾空"
+          ]
+        },
+        {
+          "t": 58,
+          "hashes": [
+            2077610102,
+            3984126115,
+            2620657998
+          ],
+          "metrics": [
+            "起跳 5 次 · 腾空",
+            "起跳 3 次 · 第 3 台",
+            "起跳 2 次 · 腾空"
+          ]
+        },
+        {
+          "t": 74,
+          "hashes": [
+            894739535,
+            3255168917,
+            4133477751
+          ],
+          "metrics": [
+            "起跳 5 次 · 第 3 台",
+            "起跳 3 次 · 第 3 台",
+            "起跳 2 次 · 第 2 台"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            1636206129,
+            1636206129,
+            3790775451
+          ],
+          "metrics": [
+            "起跳 5 次 · 第 3 台",
+            "起跳 3 次 · 第 3 台",
+            "起跳 2 次 · 第 2 台"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "duel-feel.png",
+      "sha256": "03f0dafdf72af5a8bd7c01f1f09e6de44886201f2704e7e00340a8e4cb6ffd9f"
+    },
+    {
+      "engine": "duel",
+      "art": true,
+      "configs": [
+        {
+          "engine": "duel",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "duel",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "duel",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            1831582819,
+            1873171972,
+            3293209871
+          ],
+          "metrics": [
+            "起跳 0 次 · 第 2 台",
+            "起跳 0 次 · 第 2 台",
+            "起跳 0 次 · 第 2 台"
+          ]
+        },
+        {
+          "t": 23,
+          "hashes": [
+            3254113937,
+            1696482514,
+            1648947471
+          ],
+          "metrics": [
+            "起跳 2 次 · 腾空",
+            "起跳 2 次 · 腾空",
+            "起跳 2 次 · 腾空"
+          ]
+        },
+        {
+          "t": 41,
+          "hashes": [
+            2631515447,
+            120484936,
+            1034110217
+          ],
+          "metrics": [
+            "起跳 3 次 · 腾空",
+            "起跳 3 次 · 腾空",
+            "起跳 3 次 · 腾空"
+          ]
+        },
+        {
+          "t": 58,
+          "hashes": [
+            1053705570,
+            1623675275,
+            623854991
+          ],
+          "metrics": [
+            "起跳 3 次 · 第 3 台",
+            "起跳 3 次 · 第 3 台",
+            "起跳 3 次 · 第 3 台"
+          ]
+        },
+        {
+          "t": 74,
+          "hashes": [
+            3089824811,
+            2769064735,
+            3964080881
+          ],
+          "metrics": [
+            "起跳 3 次 · 第 3 台",
+            "起跳 3 次 · 第 3 台",
+            "起跳 3 次 · 第 3 台"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            3373524598,
+            1326373926,
+            2922382918
+          ],
+          "metrics": [
+            "起跳 3 次 · 第 3 台",
+            "起跳 3 次 · 第 3 台",
+            "起跳 3 次 · 第 3 台"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "20f423725ecded93c674d2b383758648f02a130f169a0f74d00c075dab4edbe0"
+    },
+    {
+      "engine": "pulse",
+      "art": false,
+      "configs": [
+        {
+          "engine": "pulse",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "pulse",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "pulse",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            4171405967,
+            4171405967,
+            4171405967
+          ],
+          "metrics": [
+            "待拍 · 命中 0 · 可早 100 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 83 毫秒"
+          ]
+        },
+        {
+          "t": 47,
+          "hashes": [
+            1360050536,
+            140231353,
+            2065776431
+          ],
+          "metrics": [
+            "待拍 · 命中 0 · 可早 100 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 83 毫秒"
+          ]
+        },
+        {
+          "t": 85,
+          "hashes": [
+            4238654831,
+            182273107,
+            182273107
+          ],
+          "metrics": [
+            "待拍 · 命中 0 · 可早 100 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 83 毫秒"
+          ]
+        },
+        {
+          "t": 121,
+          "hashes": [
+            4078378228,
+            1623948802,
+            1573871648
+          ],
+          "metrics": [
+            "待拍 · 命中 0 · 可早 100 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 83 毫秒"
+          ]
+        },
+        {
+          "t": 155,
+          "hashes": [
+            2179074524,
+            1018316895,
+            4161134788
+          ],
+          "metrics": [
+            "抢拍 · 命中 0 · 可早 100 毫秒",
+            "稍早 · 命中 1 · 可早 133 毫秒",
+            "抢拍 · 命中 0 · 可早 83 毫秒"
+          ]
+        },
+        {
+          "t": 188,
+          "hashes": [
+            2652508463,
+            1927269329,
+            644032928
+          ],
+          "metrics": [
+            "稍早 · 命中 1 · 可早 100 毫秒",
+            "稍早 · 命中 2 · 可早 133 毫秒",
+            "抢拍 · 命中 0 · 可早 83 毫秒"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "pulse-feel.png",
+      "sha256": "480a5bf941368ec43f564182848eae44f9e29d86532e5c538fd2026a9c4cc2d8"
+    },
+    {
+      "engine": "pulse",
+      "art": true,
+      "configs": [
+        {
+          "engine": "pulse",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "pulse",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "pulse",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            1866587409,
+            2741100477,
+            2529199473
+          ],
+          "metrics": [
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒"
+          ]
+        },
+        {
+          "t": 47,
+          "hashes": [
+            1332048349,
+            2400675139,
+            1761777724
+          ],
+          "metrics": [
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒"
+          ]
+        },
+        {
+          "t": 85,
+          "hashes": [
+            1987628963,
+            3433049793,
+            73526667
+          ],
+          "metrics": [
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒"
+          ]
+        },
+        {
+          "t": 121,
+          "hashes": [
+            4258140045,
+            1854886604,
+            2240197311
+          ],
+          "metrics": [
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒",
+            "待拍 · 命中 0 · 可早 133 毫秒"
+          ]
+        },
+        {
+          "t": 155,
+          "hashes": [
+            2927116726,
+            1824878168,
+            4258970696
+          ],
+          "metrics": [
+            "稍早 · 命中 1 · 可早 133 毫秒",
+            "稍早 · 命中 1 · 可早 133 毫秒",
+            "稍早 · 命中 1 · 可早 133 毫秒"
+          ]
+        },
+        {
+          "t": 188,
+          "hashes": [
+            4217574264,
+            1440499207,
+            1685890446
+          ],
+          "metrics": [
+            "稍早 · 命中 2 · 可早 133 毫秒",
+            "稍早 · 命中 2 · 可早 133 毫秒",
+            "稍早 · 命中 2 · 可早 133 毫秒"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "2a4cd4f5f99f762d09fdc29fa9b67ea00b03bc566b56f25b7678cb13a5ea5da7"
+    },
+    {
+      "engine": "stealth",
+      "art": false,
+      "configs": [
+        {
+          "engine": "stealth",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "stealth",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "stealth",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2303516035,
+            3144809271,
+            2303516035
+          ],
+          "metrics": [
+            "走完 0 格 · 第 3 行",
+            "走完 0 格 · 第 3 行",
+            "走完 0 格 · 第 3 行"
+          ]
+        },
+        {
+          "t": 28,
+          "hashes": [
+            1876845405,
+            2452425675,
+            2061594223
+          ],
+          "metrics": [
+            "走完 1 格 · 第 2 行",
+            "走完 1 格 · 第 2 行",
+            "走完 1 格 · 第 2 行"
+          ]
+        },
+        {
+          "t": 50,
+          "hashes": [
+            1889861706,
+            3074044157,
+            1228566203
+          ],
+          "metrics": [
+            "走完 2 格 · 第 1 行",
+            "走完 2 格 · 第 1 行",
+            "走完 1 格 · 第 2 行"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            895479959,
+            1496793151,
+            3877098089
+          ],
+          "metrics": [
+            "走完 4 格 · 第 3 行",
+            "走完 4 格 · 第 3 行",
+            "走完 2 格 · 第 3 行"
+          ]
+        },
+        {
+          "t": 91,
+          "hashes": [
+            1243355590,
+            887639339,
+            1229809362
+          ],
+          "metrics": [
+            "走完 6 格 · 第 5 行",
+            "走完 5 格 · 第 4 行",
+            "走完 3 格 · 第 4 行"
+          ]
+        },
+        {
+          "t": 110,
+          "hashes": [
+            397513010,
+            2295552339,
+            3111249029
+          ],
+          "metrics": [
+            "走完 6 格 · 第 5 行",
+            "走完 5 格 · 第 4 行",
+            "走完 3 格 · 第 4 行"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "stealth-feel.png",
+      "sha256": "db9a0b62af26cff7a683a143cc18b908a7c8557d6945fcfa33cc7adbd6dbf625"
+    },
+    {
+      "engine": "stealth",
+      "art": true,
+      "configs": [
+        {
+          "engine": "stealth",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "stealth",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "stealth",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            4009639971,
+            1016068552,
+            582351608
+          ],
+          "metrics": [
+            "走完 0 格 · 第 3 行",
+            "走完 0 格 · 第 3 行",
+            "走完 0 格 · 第 3 行"
+          ]
+        },
+        {
+          "t": 28,
+          "hashes": [
+            2570094800,
+            2194663432,
+            3705297187
+          ],
+          "metrics": [
+            "走完 1 格 · 第 2 行",
+            "走完 1 格 · 第 2 行",
+            "走完 1 格 · 第 2 行"
+          ]
+        },
+        {
+          "t": 50,
+          "hashes": [
+            3151160654,
+            1557817279,
+            2449951380
+          ],
+          "metrics": [
+            "走完 2 格 · 第 1 行",
+            "走完 2 格 · 第 1 行",
+            "走完 2 格 · 第 1 行"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            966516556,
+            1999170436,
+            798078407
+          ],
+          "metrics": [
+            "走完 4 格 · 第 3 行",
+            "走完 4 格 · 第 3 行",
+            "走完 4 格 · 第 3 行"
+          ]
+        },
+        {
+          "t": 91,
+          "hashes": [
+            4214707117,
+            1453517103,
+            4034889984
+          ],
+          "metrics": [
+            "走完 5 格 · 第 4 行",
+            "走完 5 格 · 第 4 行",
+            "走完 5 格 · 第 4 行"
+          ]
+        },
+        {
+          "t": 110,
+          "hashes": [
+            1459441381,
+            3299414924,
+            977408229
+          ],
+          "metrics": [
+            "走完 5 格 · 第 4 行",
+            "走完 5 格 · 第 4 行",
+            "走完 5 格 · 第 4 行"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "5b825bae2e3f392a6ebebfe8f7a490b10ca583bdab6935edab104e9b1171386a"
+    },
+    {
+      "engine": "quest",
+      "art": false,
+      "configs": [
+        {
+          "engine": "quest",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "quest",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "quest",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3171410744,
+            3171410744,
+            3171410744
+          ],
+          "metrics": [
+            "营地 · 右移 0.0% 画宽",
+            "营地 · 右移 0.0% 画宽",
+            "营地 · 右移 0.0% 画宽"
+          ]
+        },
+        {
+          "t": 30,
+          "hashes": [
+            1054324193,
+            2103788027,
+            173160734
+          ],
+          "metrics": [
+            "着地 · 右移 0.1% 画宽",
+            "着地 · 右移 0.0% 画宽",
+            "着地 · 右移 0.0% 画宽"
+          ]
+        },
+        {
+          "t": 54,
+          "hashes": [
+            1381753080,
+            4072365091,
+            2363804779
+          ],
+          "metrics": [
+            "腾空 · 右移 11.7% 画宽",
+            "腾空 · 右移 9.7% 画宽",
+            "腾空 · 右移 7.5% 画宽"
+          ]
+        },
+        {
+          "t": 77,
+          "hashes": [
+            3169196675,
+            3896081962,
+            434776536
+          ],
+          "metrics": [
+            "腾空 · 右移 12.6% 画宽",
+            "腾空 · 右移 11.5% 画宽",
+            "腾空 · 右移 10.7% 画宽"
+          ]
+        },
+        {
+          "t": 99,
+          "hashes": [
+            687686062,
+            3883672508,
+            2806193949
+          ],
+          "metrics": [
+            "着地 · 右移 12.6% 画宽",
+            "着地 · 右移 11.5% 画宽",
+            "着地 · 右移 10.7% 画宽"
+          ]
+        },
+        {
+          "t": 120,
+          "hashes": [
+            1599572002,
+            4256330060,
+            3949108122
+          ],
+          "metrics": [
+            "着地 · 右移 12.6% 画宽",
+            "着地 · 右移 11.5% 画宽",
+            "着地 · 右移 10.7% 画宽"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "quest-feel.png",
+      "sha256": "c35c38248709adc33e9e1c1b8470cd9d4f7c6dd36a7a503c6f292714a2367394"
+    },
+    {
+      "engine": "quest",
+      "art": true,
+      "configs": [
+        {
+          "engine": "quest",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "quest",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "quest",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3262027096,
+            2765950617,
+            4220297321
+          ],
+          "metrics": [
+            "营地 · 右移 0.0% 画宽",
+            "营地 · 右移 0.0% 画宽",
+            "营地 · 右移 0.0% 画宽"
+          ]
+        },
+        {
+          "t": 30,
+          "hashes": [
+            716108020,
+            2746910991,
+            1503178228
+          ],
+          "metrics": [
+            "着地 · 右移 0.0% 画宽",
+            "着地 · 右移 0.0% 画宽",
+            "着地 · 右移 0.0% 画宽"
+          ]
+        },
+        {
+          "t": 54,
+          "hashes": [
+            1632025601,
+            602728733,
+            2211955102
+          ],
+          "metrics": [
+            "腾空 · 右移 9.7% 画宽",
+            "腾空 · 右移 9.7% 画宽",
+            "腾空 · 右移 9.7% 画宽"
+          ]
+        },
+        {
+          "t": 77,
+          "hashes": [
+            3173798365,
+            1878905260,
+            2581001287
+          ],
+          "metrics": [
+            "腾空 · 右移 11.5% 画宽",
+            "腾空 · 右移 11.5% 画宽",
+            "腾空 · 右移 11.5% 画宽"
+          ]
+        },
+        {
+          "t": 99,
+          "hashes": [
+            2434017660,
+            1454501862,
+            3405295713
+          ],
+          "metrics": [
+            "着地 · 右移 11.5% 画宽",
+            "着地 · 右移 11.5% 画宽",
+            "着地 · 右移 11.5% 画宽"
+          ]
+        },
+        {
+          "t": 120,
+          "hashes": [
+            608351577,
+            3039118821,
+            3907650406
+          ],
+          "metrics": [
+            "着地 · 右移 11.5% 画宽",
+            "着地 · 右移 11.5% 画宽",
+            "着地 · 右移 11.5% 画宽"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "3fc4322002e8eedfcdbd2762228417441bcdfc1dcdb541aac2aadd982326d833"
+    },
+    {
+      "engine": "idle",
+      "art": false,
+      "configs": [
+        {
+          "engine": "idle",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "idle",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "idle",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3270396475,
+            4225533796,
+            3270396475
+          ],
+          "metrics": [
+            "选中第 1 项 · 升矿",
+            "选中第 1 项 · 升矿",
+            "选中第 1 项 · 升矿"
+          ]
+        },
+        {
+          "t": 33,
+          "hashes": [
+            3559740253,
+            518526712,
+            1211375611
+          ],
+          "metrics": [
+            "选中第 3 项 · 双产",
+            "选中第 2 项 · 升炉",
+            "选中第 2 项 · 升炉"
+          ]
+        },
+        {
+          "t": 59,
+          "hashes": [
+            1366439777,
+            1245712034,
+            1528709271
+          ],
+          "metrics": [
+            "选中第 2 项 · 升炉",
+            "选中第 4 项 · 建楼",
+            "选中第 3 项 · 双产"
+          ]
+        },
+        {
+          "t": 84,
+          "hashes": [
+            2793121847,
+            346184417,
+            3383665373
+          ],
+          "metrics": [
+            "选中第 1 项 · 升矿",
+            "选中第 3 项 · 双产",
+            "切向第 2 项 · 升炉"
+          ]
+        },
+        {
+          "t": 108,
+          "hashes": [
+            2743448261,
+            316158167,
+            2487745990
+          ],
+          "metrics": [
+            "选中第 1 项 · 升矿",
+            "选中第 3 项 · 双产",
+            "选中第 2 项 · 升炉"
+          ]
+        },
+        {
+          "t": 131,
+          "hashes": [
+            374010471,
+            4068635249,
+            3151975664
+          ],
+          "metrics": [
+            "选中第 1 项 · 升矿",
+            "选中第 3 项 · 双产",
+            "选中第 2 项 · 升炉"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "idle-feel.png",
+      "sha256": "7f512e98a556acb412c281258742fe3c732b1dcd0a15bb893c9da0450fee3a4a"
+    },
+    {
+      "engine": "idle",
+      "art": true,
+      "configs": [
+        {
+          "engine": "idle",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "idle",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "idle",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3372620667,
+            2113389413,
+            671396092
+          ],
+          "metrics": [
+            "选中第 1 项 · 升矿",
+            "选中第 1 项 · 升矿",
+            "选中第 1 项 · 升矿"
+          ]
+        },
+        {
+          "t": 33,
+          "hashes": [
+            2111406369,
+            2952176760,
+            289274503
+          ],
+          "metrics": [
+            "选中第 2 项 · 升炉",
+            "选中第 2 项 · 升炉",
+            "选中第 2 项 · 升炉"
+          ]
+        },
+        {
+          "t": 59,
+          "hashes": [
+            351018698,
+            39693566,
+            815577651
+          ],
+          "metrics": [
+            "选中第 4 项 · 建楼",
+            "选中第 4 项 · 建楼",
+            "选中第 4 项 · 建楼"
+          ]
+        },
+        {
+          "t": 84,
+          "hashes": [
+            2357252452,
+            3963038650,
+            1399933608
+          ],
+          "metrics": [
+            "选中第 3 项 · 双产",
+            "选中第 3 项 · 双产",
+            "选中第 3 项 · 双产"
+          ]
+        },
+        {
+          "t": 108,
+          "hashes": [
+            1933383376,
+            3888286908,
+            812830519
+          ],
+          "metrics": [
+            "选中第 3 项 · 双产",
+            "选中第 3 项 · 双产",
+            "选中第 3 项 · 双产"
+          ]
+        },
+        {
+          "t": 131,
+          "hashes": [
+            4246942361,
+            2227142913,
+            3387258963
+          ],
+          "metrics": [
+            "选中第 3 项 · 双产",
+            "选中第 3 项 · 双产",
+            "选中第 3 项 · 双产"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "958604b1a969d0836716cf62ee8d2c0fabdcb30903c52b0767a2175fe0af240d"
+    },
+    {
+      "engine": "sport",
+      "art": false,
+      "configs": [
+        {
+          "engine": "sport",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "sport",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "sport",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3068656065,
+            2227249078,
+            1143018545
+          ],
+          "metrics": [
+            "准线居中",
+            "准线居中",
+            "准线居中"
+          ]
+        },
+        {
+          "t": 23,
+          "hashes": [
+            2604613514,
+            3523074367,
+            943189322
+          ],
+          "metrics": [
+            "准线偏右 0.89 米",
+            "准线偏右 0.43 米",
+            "准线偏右 0.30 米"
+          ]
+        },
+        {
+          "t": 41,
+          "hashes": [
+            3303115908,
+            4155662823,
+            3994382783
+          ],
+          "metrics": [
+            "准线偏右 2.40 米",
+            "准线偏右 1.63 米",
+            "准线偏右 1.49 米"
+          ]
+        },
+        {
+          "t": 58,
+          "hashes": [
+            667782680,
+            855113533,
+            742343048
+          ],
+          "metrics": [
+            "准线偏右 2.40 米",
+            "准线偏右 1.69 米",
+            "准线偏右 1.81 米"
+          ]
+        },
+        {
+          "t": 74,
+          "hashes": [
+            3791869606,
+            2826891040,
+            410539135
+          ],
+          "metrics": [
+            "准线偏右 2.40 米",
+            "准线偏右 1.69 米",
+            "准线偏右 1.87 米"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            1114137006,
+            132974364,
+            3057203549
+          ],
+          "metrics": [
+            "准线偏右 2.40 米",
+            "准线偏右 1.69 米",
+            "准线偏右 1.88 米"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "sport-feel.png",
+      "sha256": "276da89b06377488c79bf4c8d5601b46f3f7087903af15757259e6fbd56fe20e"
+    },
+    {
+      "engine": "sport",
+      "art": true,
+      "configs": [
+        {
+          "engine": "sport",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "sport",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "sport",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            1365938766,
+            2063815830,
+            2418246563
+          ],
+          "metrics": [
+            "准线居中",
+            "准线居中",
+            "准线居中"
+          ]
+        },
+        {
+          "t": 23,
+          "hashes": [
+            966374990,
+            639098028,
+            3907243539
+          ],
+          "metrics": [
+            "准线偏右 0.43 米",
+            "准线偏右 0.43 米",
+            "准线偏右 0.43 米"
+          ]
+        },
+        {
+          "t": 41,
+          "hashes": [
+            2809981669,
+            809071596,
+            1895030941
+          ],
+          "metrics": [
+            "准线偏右 1.63 米",
+            "准线偏右 1.63 米",
+            "准线偏右 1.63 米"
+          ]
+        },
+        {
+          "t": 58,
+          "hashes": [
+            3910331057,
+            3187162889,
+            1061010278
+          ],
+          "metrics": [
+            "准线偏右 1.69 米",
+            "准线偏右 1.69 米",
+            "准线偏右 1.69 米"
+          ]
+        },
+        {
+          "t": 74,
+          "hashes": [
+            2711759729,
+            4194390538,
+            2475304400
+          ],
+          "metrics": [
+            "准线偏右 1.69 米",
+            "准线偏右 1.69 米",
+            "准线偏右 1.69 米"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            2128245357,
+            1449578737,
+            140928074
+          ],
+          "metrics": [
+            "准线偏右 1.69 米",
+            "准线偏右 1.69 米",
+            "准线偏右 1.69 米"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "f5dd978b01f38722daff604da4e204408be8e504df29f1d153cc350122463d79"
+    },
+    {
+      "engine": "merge",
+      "art": false,
+      "configs": [
+        {
+          "engine": "merge",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "merge",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "merge",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2221014422,
+            2221014422,
+            2221014422
+          ],
+          "metrics": [
+            "第 1 行 · 第 5 列",
+            "第 1 行 · 第 5 列",
+            "第 1 行 · 第 5 列"
+          ]
+        },
+        {
+          "t": 40,
+          "hashes": [
+            2370451087,
+            2370451087,
+            2566115967
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 3 列"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            2968222217,
+            2968222217,
+            2968222217
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 101,
+          "hashes": [
+            1244163713,
+            1244163713,
+            1244163713
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 130,
+          "hashes": [
+            66392345,
+            99035775,
+            99035775
+          ],
+          "metrics": [
+            "第 1 行 · 第 3 列",
+            "第 1 行 · 第 2 列",
+            "第 1 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 157,
+          "hashes": [
+            75898305,
+            2339126397,
+            4096340641
+          ],
+          "metrics": [
+            "第 1 行 · 第 5 列",
+            "第 1 行 · 第 3 列",
+            "第 1 行 · 第 2 列"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "merge-feel.png",
+      "sha256": "d3cfa5d0a2fe0038c7d97d8233be1c310d2836f1264ce65067fe5c5943226c17"
+    },
+    {
+      "engine": "merge",
+      "art": true,
+      "configs": [
+        {
+          "engine": "merge",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "merge",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "merge",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            1738918808,
+            3824942755,
+            4046322346
+          ],
+          "metrics": [
+            "第 1 行 · 第 5 列",
+            "第 1 行 · 第 5 列",
+            "第 1 行 · 第 5 列"
+          ]
+        },
+        {
+          "t": 40,
+          "hashes": [
+            2654994699,
+            3709991186,
+            4116015579
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 71,
+          "hashes": [
+            1616034856,
+            2208028964,
+            626911549
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 101,
+          "hashes": [
+            2485623559,
+            2041256564,
+            1896094921
+          ],
+          "metrics": [
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列",
+            "第 1 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 130,
+          "hashes": [
+            3265291152,
+            419308137,
+            2412677304
+          ],
+          "metrics": [
+            "第 1 行 · 第 2 列",
+            "第 1 行 · 第 2 列",
+            "第 1 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 157,
+          "hashes": [
+            3777211644,
+            1737308070,
+            3272128264
+          ],
+          "metrics": [
+            "第 1 行 · 第 3 列",
+            "第 1 行 · 第 3 列",
+            "第 1 行 · 第 3 列"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "bfc9471885cc0b9f1bdbdf2c9b5f74cefa5ee9234594ba29acfbeef81a9eaf2b"
+    },
+    {
+      "engine": "settle",
+      "art": false,
+      "configs": [
+        {
+          "engine": "settle",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "settle",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "settle",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2886433533,
+            2886433533,
+            2886433533
+          ],
+          "metrics": [
+            "第 2 行 · 第 3 列",
+            "第 2 行 · 第 3 列",
+            "第 2 行 · 第 3 列"
+          ]
+        },
+        {
+          "t": 36,
+          "hashes": [
+            4235316915,
+            2784147156,
+            1233104270
+          ],
+          "metrics": [
+            "第 2 行 · 第 1 列",
+            "第 2 行 · 第 1 列",
+            "第 2 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 65,
+          "hashes": [
+            2040572926,
+            2040572926,
+            2040572926
+          ],
+          "metrics": [
+            "第 2 行 · 第 1 列",
+            "第 2 行 · 第 1 列",
+            "第 2 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 93,
+          "hashes": [
+            2477878604,
+            2477878604,
+            4159692092
+          ],
+          "metrics": [
+            "第 2 行 · 第 2 列",
+            "第 2 行 · 第 2 列",
+            "第 2 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 119,
+          "hashes": [
+            936176469,
+            785969396,
+            545906375
+          ],
+          "metrics": [
+            "第 2 行 · 第 5 列",
+            "第 2 行 · 第 3 列",
+            "第 2 行 · 第 3 列"
+          ]
+        },
+        {
+          "t": 144,
+          "hashes": [
+            3528810720,
+            4128464840,
+            2726566144
+          ],
+          "metrics": [
+            "第 2 行 · 第 5 列",
+            "第 2 行 · 第 4 列",
+            "第 2 行 · 第 3 列"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "settle-feel.png",
+      "sha256": "81752ea3dab20d821411c53977faf3a9e590e11cacaccebd1cd634ade0350106"
+    },
+    {
+      "engine": "settle",
+      "art": true,
+      "configs": [
+        {
+          "engine": "settle",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "settle",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "settle",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            1648102480,
+            2294999013,
+            2768140589
+          ],
+          "metrics": [
+            "第 2 行 · 第 3 列",
+            "第 2 行 · 第 3 列",
+            "第 2 行 · 第 3 列"
+          ]
+        },
+        {
+          "t": 36,
+          "hashes": [
+            2791826032,
+            3147428865,
+            1203615941
+          ],
+          "metrics": [
+            "第 2 行 · 第 1 列",
+            "第 2 行 · 第 1 列",
+            "第 2 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 65,
+          "hashes": [
+            2751582507,
+            181012908,
+            1309857872
+          ],
+          "metrics": [
+            "第 2 行 · 第 1 列",
+            "第 2 行 · 第 1 列",
+            "第 2 行 · 第 1 列"
+          ]
+        },
+        {
+          "t": 93,
+          "hashes": [
+            3065945880,
+            1272324671,
+            1508966879
+          ],
+          "metrics": [
+            "第 2 行 · 第 2 列",
+            "第 2 行 · 第 2 列",
+            "第 2 行 · 第 2 列"
+          ]
+        },
+        {
+          "t": 119,
+          "hashes": [
+            3843944245,
+            915873691,
+            316900081
+          ],
+          "metrics": [
+            "第 2 行 · 第 3 列",
+            "第 2 行 · 第 3 列",
+            "第 2 行 · 第 3 列"
+          ]
+        },
+        {
+          "t": 144,
+          "hashes": [
+            1246178375,
+            3652608565,
+            3812359048
+          ],
+          "metrics": [
+            "第 2 行 · 第 4 列",
+            "第 2 行 · 第 4 列",
+            "第 2 行 · 第 4 列"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "8ce356b87915da3552cce2c34b33a750e7fd6e086b1a34f25ad5800cc6f9653a"
+    },
+    {
+      "engine": "logic",
+      "art": false,
+      "configs": [
+        {
+          "engine": "logic",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "logic",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "logic",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            3207875836,
+            2467148161,
+            1224831975
+          ],
+          "metrics": [
+            "尝试 0 次 · 停步 · 0 步",
+            "尝试 0 次 · 停步 · 0 步",
+            "尝试 0 次 · 停步 · 0 步"
+          ]
+        },
+        {
+          "t": 38,
+          "hashes": [
+            3677977915,
+            2532215733,
+            2364711894
+          ],
+          "metrics": [
+            "尝试 4 次 · 移动中 · 4 步",
+            "尝试 3 次 · 移动中 · 3 步",
+            "尝试 2 次 · 移动中 · 2 步"
+          ]
+        },
+        {
+          "t": 68,
+          "hashes": [
+            2398368387,
+            3266540435,
+            3588165567
+          ],
+          "metrics": [
+            "尝试 6 次 · 停步 · 6 步",
+            "尝试 4 次 · 停步 · 4 步",
+            "尝试 3 次 · 移动中 · 3 步"
+          ]
+        },
+        {
+          "t": 96,
+          "hashes": [
+            1521115747,
+            1798363166,
+            1035945083
+          ],
+          "metrics": [
+            "尝试 9 次 · 移动中 · 9 步",
+            "尝试 6 次 · 移动中 · 6 步",
+            "尝试 4 次 · 停步 · 4 步"
+          ]
+        },
+        {
+          "t": 123,
+          "hashes": [
+            1748246411,
+            343427919,
+            2274375678
+          ],
+          "metrics": [
+            "尝试 11 次 · 停步 · 11 步",
+            "尝试 8 次 · 停步 · 8 步",
+            "尝试 6 次 · 停步 · 6 步"
+          ]
+        },
+        {
+          "t": 149,
+          "hashes": [
+            2281146676,
+            3610012179,
+            1551207956
+          ],
+          "metrics": [
+            "尝试 12 次 · 停步 · 12 步",
+            "尝试 8 次 · 停步 · 8 步",
+            "尝试 6 次 · 停步 · 6 步"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "logic-feel.png",
+      "sha256": "51ae75525bde2e7b0bd2909010be0386a49286ec548172e5818efdba2f93093e"
+    },
+    {
+      "engine": "logic",
+      "art": true,
+      "configs": [
+        {
+          "engine": "logic",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "logic",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "logic",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2013270114,
+            1992894898,
+            115156910
+          ],
+          "metrics": [
+            "尝试 0 次 · 停步 · 0 步",
+            "尝试 0 次 · 停步 · 0 步",
+            "尝试 0 次 · 停步 · 0 步"
+          ]
+        },
+        {
+          "t": 38,
+          "hashes": [
+            859322872,
+            1179669865,
+            417865927
+          ],
+          "metrics": [
+            "尝试 3 次 · 移动中 · 3 步",
+            "尝试 3 次 · 移动中 · 3 步",
+            "尝试 3 次 · 移动中 · 3 步"
+          ]
+        },
+        {
+          "t": 68,
+          "hashes": [
+            1006793963,
+            3675023261,
+            1226341533
+          ],
+          "metrics": [
+            "尝试 4 次 · 停步 · 4 步",
+            "尝试 4 次 · 停步 · 4 步",
+            "尝试 4 次 · 停步 · 4 步"
+          ]
+        },
+        {
+          "t": 96,
+          "hashes": [
+            1980414519,
+            3053107516,
+            4165797718
+          ],
+          "metrics": [
+            "尝试 6 次 · 移动中 · 6 步",
+            "尝试 6 次 · 移动中 · 6 步",
+            "尝试 6 次 · 移动中 · 6 步"
+          ]
+        },
+        {
+          "t": 123,
+          "hashes": [
+            3544982752,
+            957224217,
+            66649066
+          ],
+          "metrics": [
+            "尝试 8 次 · 停步 · 8 步",
+            "尝试 8 次 · 停步 · 8 步",
+            "尝试 8 次 · 停步 · 8 步"
+          ]
+        },
+        {
+          "t": 149,
+          "hashes": [
+            1354165030,
+            31998924,
+            3781903180
+          ],
+          "metrics": [
+            "尝试 8 次 · 停步 · 8 步",
+            "尝试 8 次 · 停步 · 8 步",
+            "尝试 8 次 · 停步 · 8 步"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "3b7015f3d6d67c17d49327911fa20a1581a4f0e2eac04b678a6aa07b91b7dd8b"
+    },
+    {
+      "engine": "aim",
+      "art": false,
+      "configs": [
+        {
+          "engine": "aim",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "aim",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        },
+        {
+          "engine": "aim",
+          "world": "ink",
+          "feel": "weight",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2258263667,
+            995757753,
+            2933458671
+          ],
+          "metrics": [
+            "右移 0.0% 画宽 · 上移 0.0% 画高",
+            "右移 0.0% 画宽 · 上移 0.0% 画高",
+            "右移 0.0% 画宽 · 上移 0.0% 画高"
+          ]
+        },
+        {
+          "t": 27,
+          "hashes": [
+            3625005083,
+            972511077,
+            217388806
+          ],
+          "metrics": [
+            "右移 8.5% 画宽 · 上移 0.0% 画高",
+            "右移 5.7% 画宽 · 上移 0.0% 画高",
+            "右移 4.6% 画宽 · 上移 0.0% 画高"
+          ]
+        },
+        {
+          "t": 49,
+          "hashes": [
+            2043201979,
+            2245644861,
+            3387775094
+          ],
+          "metrics": [
+            "右移 13.6% 画宽 · 上移 8.9% 画高",
+            "右移 11.3% 画宽 · 上移 5.2% 画高",
+            "右移 11.9% 画宽 · 上移 3.8% 画高"
+          ]
+        },
+        {
+          "t": 69,
+          "hashes": [
+            3905374906,
+            1521112605,
+            2569530467
+          ],
+          "metrics": [
+            "右移 13.6% 画宽 · 上移 14.4% 画高",
+            "右移 11.3% 画宽 · 上移 11.5% 画高",
+            "右移 12.3% 画宽 · 上移 12.4% 画高"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            2905725521,
+            1488460833,
+            3032992237
+          ],
+          "metrics": [
+            "右移 13.6% 画宽 · 上移 14.4% 画高",
+            "右移 11.3% 画宽 · 上移 11.5% 画高",
+            "右移 12.3% 画宽 · 上移 12.9% 画高"
+          ]
+        },
+        {
+          "t": 107,
+          "hashes": [
+            146826386,
+            3094701409,
+            2103679988
+          ],
+          "metrics": [
+            "右移 13.6% 画宽 · 上移 14.4% 画高",
+            "右移 11.3% 画宽 · 上移 11.5% 画高",
+            "右移 12.3% 画宽 · 上移 12.9% 画高"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": "aim-feel.png",
+      "sha256": "7d8d60229c8c39afa2e65a60d146a0c2b3e6ca69512aeb68130a8f9b64136e8d"
+    },
+    {
+      "engine": "aim",
+      "art": true,
+      "configs": [
+        {
+          "engine": "aim",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "paper"
+        },
+        {
+          "engine": "aim",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "aurora"
+        },
+        {
+          "engine": "aim",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal",
+          "look": "tech"
+        }
+      ],
+      "probes": [
+        {
+          "t": 0,
+          "hashes": [
+            2778934842,
+            3604692598,
+            1001264023
+          ],
+          "metrics": [
+            "右移 0.0% 画宽 · 上移 0.0% 画高",
+            "右移 0.0% 画宽 · 上移 0.0% 画高",
+            "右移 0.0% 画宽 · 上移 0.0% 画高"
+          ]
+        },
+        {
+          "t": 27,
+          "hashes": [
+            2334136187,
+            3829624897,
+            3945473618
+          ],
+          "metrics": [
+            "右移 5.7% 画宽 · 上移 0.0% 画高",
+            "右移 5.7% 画宽 · 上移 0.0% 画高",
+            "右移 5.7% 画宽 · 上移 0.0% 画高"
+          ]
+        },
+        {
+          "t": 49,
+          "hashes": [
+            2393011322,
+            1122866919,
+            1418774260
+          ],
+          "metrics": [
+            "右移 11.3% 画宽 · 上移 5.2% 画高",
+            "右移 11.3% 画宽 · 上移 5.2% 画高",
+            "右移 11.3% 画宽 · 上移 5.2% 画高"
+          ]
+        },
+        {
+          "t": 69,
+          "hashes": [
+            4045732555,
+            2910465519,
+            1466303184
+          ],
+          "metrics": [
+            "右移 11.3% 画宽 · 上移 11.5% 画高",
+            "右移 11.3% 画宽 · 上移 11.5% 画高",
+            "右移 11.3% 画宽 · 上移 11.5% 画高"
+          ]
+        },
+        {
+          "t": 89,
+          "hashes": [
+            3372704873,
+            2319471425,
+            2393238349
+          ],
+          "metrics": [
+            "右移 11.3% 画宽 · 上移 11.5% 画高",
+            "右移 11.3% 画宽 · 上移 11.5% 画高",
+            "右移 11.3% 画宽 · 上移 11.5% 画高"
+          ]
+        },
+        {
+          "t": 107,
+          "hashes": [
+            3339131874,
+            3363676825,
+            2969953308
+          ],
+          "metrics": [
+            "右移 11.3% 画宽 · 上移 11.5% 画高",
+            "右移 11.3% 画宽 · 上移 11.5% 画高",
+            "右移 11.3% 画宽 · 上移 11.5% 画高"
+          ]
+        }
+      ],
+      "visual": 3,
+      "file": null,
+      "sha256": "3541d1f54b8b16a2f56cae0f7d7063dab6a698ace16ef49ce067fa8e2032fdfe"
+    }
+  ],
+  "errors": [],
+  "outside": []
+}

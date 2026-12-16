@@ -1,0 +1,115 @@
+序	分组	类型与标签	事先可借范围	判读依据	输出代码	逐项评估	整题判断
+1	weak	指向点击 / 放松 / 探索 / 卡通风格 / 彩色	-	交互方式与气氛没有关键操作	-	-	empty
+2	absent	体育 / 滑板 / 滑行 / 风格化 / 抽象	-	滑板滑行不能换作冰面机关	-	-	empty
+3	absent	第一人称叙事动作 / 护送守护 / 海底漫步 / 异能搭配	-	守护和漫步缺可核对的目标	-	-	empty
+4	weak	卡牌游戏 / 大型多人在线 / 赌博 / 体育 / 玩家对战	-	博彩对局不支持手牌点灯取舍	deck.sweep(卡牌游戏)|deck.pulse(卡牌游戏)	bad|bad	misleading
+5	weak	解谜 / 动漫 / 黑暗 / 生存恐怖 / 氛围	-	生存恐怖和解谜没说谜面	-	-	empty
+6	weak	故事架构丰富 / 回合制战斗 / 视觉小说 / 回合制战术 / 回合战略	tactics.switch,~tactics.pulse	轮流布局能问走位或另做回合守线	tactics.switch(回合制战术)|tactics.pulse(回合制战术)	direct|ask	direct
+7	weak	探索 / 解谜 / 自选历险体验 / 多结局 / 可爱	story.sweep,~story.pulse	选项改写结局，也可问改成资源分支	story.sweep(自选历险体验)|story.pulse(自选历险体验)	direct|ask	direct
+8	absent	掌机二战多线外传 / 三线任务 / 单人闯关 / 本地对局	-	多线战役不是同时派工	-	-	empty
+9	weak	动作角色扮演 / 卡牌游戏 / 大型多人在线角色扮演 / 增量 / 日系角色扮演	deck.sweep,~deck.switch,~deck.pulse,idle.sweep,~idle.pulse	卡牌管理和增量可以分开问	idle.sweep(增量)|deck.sweep(卡牌游戏)	direct|direct	direct
+10	weak	类魂系列 / 3D 平台 / 砍杀 / 探索 / 动作角色扮演	jump	平台落点与跳幅均可问	jump.sweep(3D 平台)|jump.switch(3D 平台)|jump.pulse(3D 平台)	direct|direct|direct	direct
+11	absent	非对称团队竞技 / 干员选择 / 轮换攻守 / 目标争夺	~quest.switch	选干员可问是否只保留挑特长	-	-	miss
+12	absent	开放世界 / 超级英雄 / 合作 / 本地合作 / 角色自定义	-	合作与角色自定义未指定实际取舍	-	-	empty
+13	weak	视觉小说 / 恋爱模拟 / 第三人称射击 / 爱情 / 多结局	story.sweep,~story.pulse,~aim.sweep,~aim.switch	感情分支和瞄准都可辨认但拍照得明说	story.sweep(多结局)|aim.sweep(第三人称射击)	direct|ask	direct
+14	weak	体育 / 足球 / 生活模拟 / 工作模拟 / 经济	~sport.sweep	足球和经营并存只能问愿不愿单练射门	sport.sweep(足球)	ask	ask
+15	absent	团队分路竞技 MOBA	~dispatch.sweep,~tactics.pulse	可以借分路，但没有亲自控制英雄	dispatch.sweep(团队分路竞技 MOBA)|tactics.pulse(团队分路竞技 MOBA)	ask|ask	ask
+16	absent	分屏 / 社交聚会游戏 / 竞技场射击 / 4 人本地 / 社交聚会	~aim.sweep,~aim.switch	只取瞄准再改拍照需要明确	-	-	miss
+17	absent	现代战争重启篇 / 多线战役 / 双人对抗 / 合作任务	-	章节与合作不代表派人到多线	-	-	empty
+18	weak	沙盒 / 物理 / 科学 / 建造 / 可模组化	construct.sweep,construct.switch,~construct.pulse	可问搭建用途与造型，物理部分要放弃	construct.sweep(建造)|construct.switch(建造)	direct|direct	direct
+19	absent	章节式合作动作前传 / 回忆叙事 / 附加挑战 / 关卡评级	-	评级和回忆叙事不足	-	-	empty
+20	absent	桌面伴侣 / 挂机游戏 / 猫 / 休闲 / 模拟	idle.sweep,~idle.pulse	借放置等产出，不含常驻陪伴	idle.sweep(挂机游戏)|idle.pulse(挂机游戏)	direct|ask	direct
+21	absent	科幻协作剧情射击 / 合作战役 / 墙面奔跑 / 僵尸生存	-	墙面奔跑无对应动作	-	-	empty
+22	absent	太空题材精灵收集页游 / 星球探索 / 精灵收集 / 属性对局	-	收精灵跟找同款没有相同的选择	-	-	empty
+23	weak	清版射击 / 射击 / 弹幕射击 / 竞分 / 信仰	survive.sweep,~survive.pulse	回避弹幕可问走位，追兵只是替代	survive.sweep(弹幕射击)|aim.sweep(射击)	direct|bad	direct
+24	weak	类 Rogue / 战斗 / 资源管理 / 塔防 / 程序生成	tactics.pulse,~tactics.switch,~traverse.pulse,~story.pulse	守线明确，资源要改成单种额外约束	tactics.pulse(塔防)|traverse.pulse(资源管理)	direct|ask	direct
+25	absent	桌面伴侣 / 情感 / 放松 / 休闲 / 模拟	-	只有陪伴需求，不能自动推收入	-	-	empty
+26	weak	建造 / 沙盒 / 管理 / 水底 / 生物收集	construct.sweep,construct.switch,~construct.pulse	可以问建什么，水下不足以推断采集	construct.sweep(建造)|construct.switch(建造)	direct|direct	direct
+27	weak	平台解谜 / 解谜 / 心理 / 物理 / 黑色幽默	jump,logic.switch,~logic.sweep	平台跳跃和物理机关有区别	jump.pulse(平台解谜)|logic.switch(平台解谜)	direct|direct	direct
+28	absent	节点地图与小队策略养成 / 节点占领 / 行动点分配 / 队形调整	tactics.sweep,tactics.switch	抢节点或走位，别暗示能指挥多队	tactics.sweep(节点占领)	direct	direct
+29	weak	犯罪 / 劫掠 / 第一人称射击 / 合作战役 / 生活模拟	~aim.sweep,~aim.switch	只能借瞄准，缺合作劫掠	aim.sweep(第一人称射击)|aim.switch(第一人称射击)	ask|ask	ask
+30	absent	破坏 / 物理 / 沙盒 / 劫掠 / 重玩价值	-	破坏没有搬运建造的依据	-	-	empty
+31	weak	飞行 / 军事 / 虚拟现实 / 战争 / 开放世界	fly	飞行控制可追问穿环和变速意愿	fly.sweep(飞行)|fly.pulse(飞行)	direct|direct	direct
+32	absent	桌面伴侣 / 挂机游戏 / 角色自定义 / 生物收集 / 团队角色扮演	idle.sweep,~idle.pulse	放置明确，收集未指定搭配	idle.sweep(挂机游戏)|idle.pulse(挂机游戏)	direct|ask	direct
+33	weak	烹饪 / 生物收集 / 照片编辑 / 生活模拟 / 收集马拉松	workshop.pulse,~workshop.switch,~quest.sweep	烹饪有加工，收集有目标，未见撤回	quest.sweep(收集马拉松)|workshop.pulse(烹饪)	ask|direct	direct
+34	absent	社交聚会游戏 / 合作 / 物理 / 氛围 / 心理恐怖	-	物理协作和情绪没指明操作	-	-	empty
+35	weak	惊悚 / 悬疑 / 剧集 / 第三人称射击 / 灵异	~aim.sweep,~aim.switch	可改跟拍，灵异悬疑不能推理查案	aim.sweep(第三人称射击)|aim.switch(第三人称射击)	ask|ask	ask
+36	weak	潜行 / 刺客 / 虚拟现实 / 沙盒 / 射击	stealth.sweep,~stealth.pulse,~aim.sweep,~aim.switch	可借警戒绕行，瞄准可另问	aim.sweep(射击)|stealth.sweep(潜行)	ask|direct	direct
+37	weak	基地建设 / 管理 / 殖民模拟 / 武术 / 沙盒	settle,~workshop.sweep	基地供能与安置住房是不同取舍	settle.sweep(殖民模拟)|settle.switch(殖民模拟)	direct|direct	direct
+38	weak	武术 / 回合制战斗 / 多结局 / 时间管理 / 策略角色扮演	story.sweep,~story.pulse	仅多结局可转成一次选择	story.sweep(多结局)|story.pulse(多结局)	direct|ask	direct
+39	absent	钢琴节奏与叙事探索 / 下落式演奏 / 培育古树 / 房间探索	pulse	音符下落和演奏足够明确	-	-	miss
+40	absent	奇幻生活多人角色扮演 / 自由学艺 / 乐曲合奏 / 转生培养	~quest.pulse,~pulse.pulse	学艺成长或合奏节拍需说明只能取一步	-	-	miss
+41	absent	视觉小说 / 恋爱模拟 / 自选历险体验 / 选择取向 / 互动小说	story.sweep,~story.pulse	恋爱互动和分支选择有依据	story.sweep(自选历险体验)|story.pulse(自选历险体验)	direct|ask	direct
+42	absent	经典 / 回合制 / 仙侠 / 角色扮演 / 剧情丰富	-	回合不一定走棋，剧情不一定选择	-	-	empty
+43	absent	线上立直麻将对局 / 摸牌取舍 / 牌型组合 / 好友对局	-	麻将牌型不等于能量和花色	-	-	empty
+44	absent	二战群像剧情射击 / 角色轮换 / 章节闯关 / 小队协作	-	切换主角不支持分配伙伴	-	-	empty
+45	weak	视觉小说 / 悬疑 / 推理 / 调查 / 迷幻	deduce.switch,~deduce.pulse,~story.switch	可问推断、线索顺序与按线索选路	deduce.switch(推理)|story.switch(调查)	direct|ask	direct
+46	weak	动作类 Rogue / 刷宝 / 类 Rogue / 轻度 Rogue / 砍杀	-	刷宝砍杀无法借出具体动作	-	-	empty
+47	weak	隐藏物体 / 恋爱模拟 / 黑色喜剧 / 生存恐怖 / 多结局	story.sweep,~story.pulse,~aim.switch	感情分支和隐藏对象都可问	story.sweep(多结局)|aim.switch(隐藏物体)	direct|ask	direct
+48	absent	物理 / 社交聚会游戏 / 合作 / 本地合作 / 分屏	-	聚会合作没有明确动作	-	-	empty
+49	weak	轻度 Rogue / 塔防 / 殖民模拟 / 探索 / 类 Rogue	tactics.pulse,~tactics.switch,settle.sweep,settle.switch	可以问布防和居住建设	tactics.pulse(塔防)|settle.sweep(殖民模拟)	direct|direct	direct
+50	absent	第三人称合作动作 / 双人合作 / 分路推进 / 队友救援	~dispatch.sweep,~tactics.pulse	分路能借调配或守线，协作救援会丢失	dispatch.sweep(分路推进)|tactics.pulse(分路推进)	ask|ask	ask
+51	absent	第一人称岛屿冒险 / 海岛探索 / 载具移动 / 分区闯关	-	载具未说是舟车还是可驾驶	-	-	empty
+52	absent	开放世界 / 超级英雄 / 本地合作 / 合作 / 分屏	-	合作和本地分屏不指向操作	-	-	empty
+53	weak	动作类 Rogue / 类 Rogue / 迷宫探索 / 砍杀 / 快节奏	~traverse.sweep,~traverse.switch	迷宫探路可改短路线，未见油耗或冲刺	traverse.sweep(迷宫探索)|traverse.pulse(迷宫探索)	ask|bad	ask
+54	absent	经典队伍制角色扮演 / 魔晶石搭配 / 行动条战斗 / 世界地图	-	搭配装备与控制行动条均缺	-	-	empty
+55	absent	国际象棋变体策略 / 象棋走位 / 技能回合 / 剧情挑战	tactics.switch	走位拦截可借，缺完整象棋	-	-	miss
+56	weak	牌组构建式类 Rogue / 视觉小说 / 卡牌游戏 / 卡牌战斗 / 轻度 Rogue	deck	卡组选择与出牌行为均明确	deck.sweep(卡牌游戏)|deck.pulse(卡牌游戏)	direct|direct	direct
+57	weak	重玩价值 / 策略角色扮演 / 类 Rogue / 回合制 / 回合战略	-	回合战略未提走位或占地	-	-	empty
+58	absent	永久死亡 / 街机 / 角色自定义 / 程序生成 / 竞分	-	重开与计分不能直接指定玩法	-	-	empty
+59	weak	即时战略 / 战争游戏 / 动作即时战略 / 合作 / 即时战术	-	即时战略合作没有具体分派任务	-	-	empty
+60	absent	移动端轨道式机甲动作 / 轨道推进 / 触屏互动 / 外观定制	-	触屏和自动推进没有转向线索	-	-	empty
+61	weak	随机构筑动作闯关 / 招式组合 / 圣物搭配 / 随机路线	-	构筑对象不是卡牌	-	-	empty
+62	weak	LGBTQ+ / 恋爱模拟 / 视觉小说 / 爱情 / 增量	story.sweep,idle.sweep,~idle.pulse	感情经营和增量可分开	story.sweep(恋爱模拟)|idle.sweep(增量)	direct|direct	direct
+63	absent	棋盘派对与体感小游戏 / 投掷骰子 / 争夺星星 / 体感小游戏	-	掷骰子和争星不能换跳台	-	-	empty
+64	absent	四人职业合作闯关 / 职业分工 / 团队救援 / 收集魔典	~quest.switch	职业分工可只借挑搭档	-	-	miss
+65	weak	冷战 / 政治模拟 / 沙盒 / 回合战略 / 军事	-	政治战争缺具体回合操作	-	-	empty
+66	absent	虚拟现实 / 体育 / 棒球 / 篮球 / 保龄球	-	棒球篮球保龄球均无直接分支	-	-	empty
+67	weak	管理 / 生活模拟 / 政治模拟 / 经济 / 沙盒	-	模拟管理没有交易对象与建造要求	-	-	empty
+68	absent	大型多人角色世界	-	大型多人是组织形态	-	-	empty
+69	absent	四人合作生存闯关 / 四人协作 / 动态遭遇 / 关卡逃生	-	逃生关卡未说明追逐或搜集	-	-	empty
+70	absent	太空剧情角色扮演 / 联盟谈判 / 资源汇集 / 存档继承	~story.sweep	谈判可只借人际结果，无联盟制	-	-	miss
+71	absent	选举旅途角色扮演 / 旅程排期 / 职业继承 / 即时转回合	-	旅程排期未见走路或燃料	-	-	empty
+72	weak	生存恐怖 / 拟真 / 超现实 / 惊悚 / 战斗	-	惊悚拟真不表示闪避	-	-	empty
+73	weak	合作 / 本地合作 / 平台游戏 / 射击 / 本地多人	jump,~aim.sweep,~aim.switch	可在平台移动与改成瞄准之间选择	aim.sweep(射击)|jump.sweep(平台游戏)	ask|direct	direct
+74	weak	地牢动作角色扮演 / 随机地牢 / 装备鉴定 / 城镇补给	~traverse.sweep	只有补给对应，缺地牢和鉴定	-	-	miss
+75	absent	职业篮球模拟 / 球队操控 / 生涯养成 / 经典比赛	~quest.pulse	生涯培养可问是否只借训练	-	-	miss
+76	weak	科幻 / 探索 / 反乌托邦 / 电影式 / 步行模拟	traverse.sweep,~traverse.switch	步行可问绕路，未说要管理油料	traverse.sweep(步行模拟)|traverse.pulse(步行模拟)	direct|bad	direct
+77	weak	横版物理解谜 / 切换角色 / 召唤木箱 / 绳索摆荡 / 搭桥过关	construct.sweep,~logic.sweep	桥梁可搭，木箱可问推箱，绳索无对应	construct.sweep(搭桥过关)|logic.sweep(横版物理解谜)	direct|ask	direct
+78	weak	横版动作与忍者对决 / 角色轮换 / 技能连段 / 决斗场竞技	-	连段没有读方向或回弹的直接约束	-	-	empty
+79	weak	时间管理 / 火车 / 沉浸式模拟 / 自动化 / 即时战术	~idle.sweep,~dispatch.switch	自动化可问产出或工位，缺铁路调度	idle.sweep(自动化)	ask	ask
+80	absent	功能机二战俯视过关 / 按键移动 / 跟队推进 / 章节任务	-	跟队推进没有自主调度	-	-	empty
+81	weak	破坏 / 第一人称射击 / 射击 / 玩家对战 / 团队导向	~aim.sweep,~aim.switch	只能改成拍照，团队破坏不保留	aim.sweep(第一人称射击)|aim.switch(第一人称射击)	ask|ask	ask
+82	weak	自由转职角色扮演 / 职业练级 / 能力混搭 / 行动条战斗	quest.pulse,~quest.switch	练级可问学习，职业切换只能改为选特长	quest.pulse(职业练级)	direct	direct
+83	weak	灵异 / 第三人称射击 / 超现实 / 心理恐怖 / 射击	~aim.sweep,~aim.switch	只借瞄准，不从灵异推断找物	aim.sweep(第三人称射击)|aim.switch(第三人称射击)	ask|ask	ask
+84	absent	开放区域生态调查冒险 / 观察习性 / 野外捕捉 / 调查图鉴	-	观察图鉴与推理证据不等同	-	-	empty
+85	weak	沙盒 / 建造 / 军事 / 战争 / 车辆作战	~construct.sweep,~construct.switch	可以问搭拆，不涉及车辆战斗	construct.sweep(建造)|construct.switch(建造)	ask|ask	ask
+86	absent	剧团群像角色扮演 / 装备学技 / 切换视角 / 行动条战斗	~quest.pulse	技能学习可借的只是成长步骤	-	-	miss
+87	weak	棋盘游戏 / 3D 平台 / 放松 / 桌上游戏 / 休闲	-	棋盘桌游里的平台标签有较大歧义	jump.sweep(3D 平台)|jump.switch(3D 平台)|jump.pulse(3D 平台)	bad|bad|bad	misleading
+88	weak	六边形拼图造景 / 旋转拼块 / 拼接河道 / 延伸铁轨 / 连片造景	~circuit.sweep,~construct.switch	可以借旋转连接或拼形，不含地形系统	-	-	miss
+89	weak	探索 / 惊悚 / 悬疑 / 黑暗奇幻 / 可爱	-	气氛悬疑无可执行决定	-	-	empty
+90	weak	恋爱模拟 / 全动态影像 / 生活模拟 / 策略角色扮演 / 探索	story.sweep	恋爱可问关系取舍	story.sweep(恋爱模拟)	direct	direct
+91	absent	功能机冷战过关 / 按键移动 / 关卡推进 / 任务挑战	-	按键移动和过关不能决定动作	-	-	empty
+92	absent	工作模拟 / 物理 / 放松 / 彩色 / 拟真	-	物理工作模拟未给工作对象	-	-	empty
+93	weak	火车 / 驾驶 / 放松 / 开放世界 / 可模组化	-	火车驾驶与公路过弯明显不同	drive.switch(驾驶)|drive.pulse(驾驶)	bad|bad	misleading
+94	absent	第一人称科幻探索复刻版 / 扫描环境 / 形态转换 / 区域回访	-	扫描并非手持跟拍，形态切换无对应	-	-	empty
+95	absent	战术 / 生活模拟 / 开放世界 / 收集马拉松 / 小游戏	~quest.sweep	收集目标可借，未提返航	quest.sweep(收集马拉松)|expedition.sweep(收集马拉松)	ask|bad	ask
+96	absent	第三人称合作动作 / 合作剧情 / 独立难度 / 持久战模式	-	持久战没指明追赶或防守	-	-	empty
+97	weak	互联地图动作角色扮演 / 篝火休整 / 探索捷径 / 体力管理	traverse.sweep,traverse.pulse,~quest.pulse	有捷径和体力取舍，休整可借	traverse.pulse(体力管理)|story.pulse(体力管理)	direct|bad	direct
+98	weak	回合战略 / 多结局 / 故事架构丰富 / 回合制战斗 / 建造	story.sweep,~story.pulse,construct.sweep,construct.switch	可问决定结局还是动手建造	story.sweep(多结局)|construct.sweep(建造)	direct|direct	direct
+99	weak	多场景机关解谜 / 切换视角 / 搜集零件 / 解锁机关 / 对齐图案	logic.switch,circuit.switch,~logic.sweep,~circuit.sweep	机关联动或对齐可以拆开问	logic.sweep(多场景机关解谜)|logic.switch(多场景机关解谜)|circuit.switch(多场景机关解谜)	ask|direct|direct	direct
+100	absent	即时小队奇幻球赛 / 即时对局 / 明星球员 / 赞助选择	-	未说什么球，赞助没对应	-	-	empty
+101	weak	第一人称射击 / 玩家对战 / 射击 / 大逃杀 / 合作	~aim.sweep,~aim.switch,~survive.sweep	淘汰压力与瞄准可改编为局部	aim.sweep(第一人称射击)|aim.switch(第一人称射击)	ask|ask	ask
+102	absent	神话 / 黑暗 / 情感 / 3D / 故事架构丰富	-	电影叙事不表示可选剧情	-	-	empty
+103	weak	故事架构丰富 / 教育 / 太空 / 解谜 / 文字游戏	-	文字游戏解谜没有具体操作	-	-	empty
+104	absent	第一人称随机合作闯关 / 多人协作 / 随机增益 / 英雄觉醒	-	觉醒与随机增益不表示可选能力	-	-	empty
+105	absent	奇幻小队角色扮演 / 出身选择 / 暂停指挥 / 同伴关系	story.sweep,~dispatch.sweep	同伴关系较直接，暂停时派人只能另问	-	-	miss
+106	weak	回合制战斗 / 电脑角色扮演 / 武术 / 回合制 / 续作	-	回合制与武术没指明时机	-	-	empty
+107	absent	第一人称科幻闯关 / 载具穿行 / 区域探索 / 双人合作	-	穿行没有给驾驶或过门方式	-	-	empty
+108	absent	体感主机移植版 / 体感指向 / 同屏辅助 / 章节闯关	-	指向是控制方式	-	-	empty
+109	weak	竞速 / 驾驶 / 汽车模拟 / 体育 / 物理	drive	可以比较转向、反弯和加速	drive.sweep(汽车模拟)|drive.switch(汽车模拟)|drive.pulse(汽车模拟)	direct|direct|direct	direct
+110	absent	二战主机独立战役 / 三线任务 / 角色切换 / 单人过关	-	分三条剧情不表示分派人手	-	-	empty
+111	weak	开放世界 / 犯罪 / 第三人称射击 / 90 年代 / 战斗	~aim.sweep,~aim.switch	可以问只保留瞄准	aim.sweep(第三人称射击)|aim.switch(第三人称射击)	ask|ask	ask
+112	weak	历史潜行动作 / 招募学徒 / 城市修复 / 协同行动	stealth.sweep,~stealth.pulse,~quest.switch,~quest.pulse	潜行与招募都有依据，未明示培养	quest.switch(招募学徒)|stealth.sweep(历史潜行动作)	ask|direct	direct
+113	weak	社交推理 / 团队导向 / 雪 / 玩家对战 / 探索	~deduce.switch	社交推理能借比对证词，不能按口信找路	story.switch(社交推理)|deduce.switch(社交推理)	bad|ask	ask
+114	weak	驾驶 / 汽车模拟 / 贸易 / 生活模拟 / 沉浸式模拟	drive,~workshop.switch,~idle.switch	可以问开车或贸易，需脱离整套生活模拟	workshop.switch(贸易)|drive.sweep(汽车模拟)	ask|direct	direct

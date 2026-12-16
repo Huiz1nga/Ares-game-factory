@@ -1,0 +1,913 @@
+{
+  "sources": {
+    "index.mjs": "838019f947396477629cbb7bb14f5ea271655a8aeb2ab9227d48ee2797cdf9d2",
+    "examples.json": "bced18c4a27fb54cfed55d67d31627b84213f0a6ae9da78aa6f6f83eeee6580e",
+    "criteria.md": "f27083050003ef4a8d67dee6f2915a5c2efbf7e4855464426c8fda3cdd5be774",
+    "challenge.json": "b8ab337cb7aacbfbd1a55f6cbcf211f29f79a1f6f41a94b414b9d38e7a2b4e7d",
+    "boundaries.json": "b80879618816010058649ad7209cc9314c302814ec3cf875feee23508d53922a",
+    "../intent-scope/index.mjs": "c48f982c938d144482449589ff61eb82bc3f37fc51d9f26b60e00ef09a450571",
+    "../../fusion/weave/components.mjs": "c9487a8c67b7fcd645536d493703bc91b82543988b2fda4a7925032cee49aab4",
+    "../../studio/forge/runtime.mjs": "612baa9db95a65fdceb4a20cc066e20d9a5c1202e460c76ed536190ed39eea58",
+    "../../studio/forge/export.mjs": "4dc31b35d19521f6489f1bfcdb89a408b9edaf7a0fcaef69bcc0d0fbd520e67e"
+  },
+  "initial": {
+    "total": 186,
+    "explicit": 95,
+    "negative": 91,
+    "exact": 186
+  },
+  "extended": {
+    "total": 157,
+    "explicit": 97,
+    "negative": 60,
+    "exact": 157
+  },
+  "boundaries": {
+    "total": 67,
+    "explicit": 37,
+    "negative": 30,
+    "exact": 67
+  },
+  "groups": {
+    "local": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "online": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "together": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "social": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "voice": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "media": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "open-world": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "resume": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "offline-progress": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "live": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "native": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "ai": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "editor": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "vr": {
+      "count": 12,
+      "miss": 0,
+      "extra": 0
+    },
+    "mixed": {
+      "count": 18,
+      "miss": 0,
+      "extra": 0
+    }
+  },
+  "quoted": {
+    "names": 3341,
+    "checksum": "ed223582b4f7a03d593440955710d89b58f36eaf4256d47b37ccf4787b194e6e",
+    "runs": 6682,
+    "failures": []
+  },
+  "scenes": [
+    {
+      "engine": "drive",
+      "source": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "沿大弧连续转向过门",
+          "first": "前方右弯，左右转向，松手回正。按住动作键加速",
+          "after": "前方右弯，左右转向，松手回正。按住动作键加速",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "连续反向过弯，找准车线",
+          "first": "前方右弯，左右转向，松手回正。按住动作键加速",
+          "after": "前方右弯，左右转向，松手回正。按住动作键加速",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "在疏密变化的弯道间掌握时机",
+          "first": "前方右弯，左右转向，松手回正。按住动作键加速",
+          "after": "前方右弯，左右转向，松手回正。按住动作键加速",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "jump",
+      "source": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "连续向前起跳摘星",
+          "first": "向右助跑，按住跳跃跨过缺口，收集星印。",
+          "after": "空中可左右修正，松开跳跃可降低高度。",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "跳上平台后折返摘星",
+          "first": "向右助跑，按住跳跃跨过缺口，收集星印。",
+          "after": "空中可左右修正，松开跳跃可降低高度。",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "控制高低跳，跨越不同间距",
+          "first": "向右助跑，按住跳跃跨过缺口，收集星印。",
+          "after": "空中可左右修正，松开跳跃可降低高度。",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "fly",
+      "source": "6fb2cac567b878e9f17339966da161cab04a6c6868f9a01b4bb98a97d0f7e708",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "控制飞行方向，沿弧线穿环",
+          "first": "向右上飞，让白点进入金环。",
+          "after": "向右上飞，让白点进入金环。",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "左右换向，调整高度穿环",
+          "first": "向右上飞，让白点进入金环。",
+          "after": "向右上飞，让白点进入金环。",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "穿越间距变化的航门",
+          "first": "向右上飞，让白点进入金环。",
+          "after": "向右上飞，让白点进入金环。",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "traverse",
+      "source": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "找路到金灯旁停步，沿途补给",
+          "first": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+          "after": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "在两侧绕行，用蓝泉补油",
+          "first": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+          "after": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "长短路径间权衡冲刺和补给",
+          "first": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+          "after": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "survive",
+      "source": "1ba8caef608aaa9a6777ba47f73928bb1cc81d7a6b27c5cad2e247d6636ca5c1",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "沿场边绕开影兽，拾取护盾",
+          "first": "靠近金光得盾，青光提速，按闪避穿怪。",
+          "after": "靠近吸收，金光护盾，青光提速。",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "闪避追兵，在两类光团间取舍",
+          "first": "靠近金光得盾，青光提速，按闪避穿怪。",
+          "after": "靠近吸收，金光护盾，青光提速。",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "应对成对增援，收集光团",
+          "first": "靠近金光得盾，青光提速，按闪避穿怪。",
+          "after": "靠近吸收，金光护盾，青光提速。",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "circuit",
+      "source": "c85662ba7f0b7f5dd89a005aacffd821661c3e37ce295cf352356ed9226e61ea",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "转动石片，接通一条完整光路",
+          "first": "方向选格 · 顺时针转动接通星灯",
+          "after": "方向选格 · 顺时针转动接通星灯",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "转动联动齿轮，接通分支",
+          "first": "齿轮成对反转 · 选另一枚可反向",
+          "after": "固定格不耗步，另选一格",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "平移整列，同时接通金蓝两路",
+          "first": "左右选列 · 金光接星，蓝光接月",
+          "after": "左右选列 · 金光接星，蓝光接月",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "story",
+      "source": "3ad8291665c0d7a6d5a412a80aac20a9162fe35abbeb801de6df69e314b66098",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "选择回应，维护同伴的信任",
+          "first": "左右选，心别归零",
+          "after": "左右选择，再确认",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "根据对话线索推断方向，选对去处",
+          "first": "左右选，错路费油",
+          "after": "左右选择，再确认",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "在分支故事中控制物资消耗",
+          "first": "左右选，物资别透支",
+          "after": "左右选择，再确认",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "workshop",
+      "source": "4ffee72011ba4eecbdd131546436fc904fae47862c1bf9ed3435772f2e6fd807",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "伐木加工，投入木料建仓扩产",
+          "first": "确认伐木，左右换工位",
+          "after": "到位后锯板",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "进货烘焙，卖货再投资",
+          "first": "确认进2袋，左右换工位",
+          "after": "到位后烤糕",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "采果、加工和升级，再按订单交货",
+          "first": "确认采果，左右换工位",
+          "after": "到位后榨汁",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "tactics",
+      "source": "b4af3624af930f7f1b5a1c0e825236e8fb6da626cc5087d250601b6f9d280624",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "扩张领地，截断红藤并收集花朵",
+          "first": "连青地摘花，可截断红藤。",
+          "after": "选与青地相邻的格子。",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "走格预判，拦截扑向种子的影兽",
+          "first": "走两格内青点，拦红圈。",
+          "after": "走青点拦红圈，原地可等。",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "在路边布灯，照亮来路保护种子",
+          "first": "路边青点布灯，照亮邻格。",
+          "after": "只能在路边青点布灯。",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "deck",
+      "source": "b6e37a2a3c40a0f54727fdb033187f570a8975b6706a4a0e8dc102aa5326ecd4",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "回收能量，让手牌循环生效",
+          "first": "左右选牌，确认出牌点灯",
+          "after": "左右换牌，另出一张后解锁",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "选择加入或替换的牌，调整牌组",
+          "first": "左右选牌，确认出牌点灯",
+          "after": "左右换牌，另出一张后解锁",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "安排出牌顺序，打出连锁",
+          "first": "左右选牌，确认出牌点灯",
+          "after": "左右换牌，另出一张后解锁",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "collect",
+      "source": "1d80b008698c48edb41a8541b4871c75d8a5e7be707dadb69b04f16d33065712",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "摆放物件，匹配相邻的空位",
+          "first": "台灯放在发光扶椅旁，别放斜角。",
+          "after": "没靠在家具旁，换个空位。",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "把散落物品放回对应位置",
+          "first": "看底牌，选错位摆件交换。",
+          "after": "选底牌是盆栽的列，换掉错件。",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "找相同物品，消去配对",
+          "first": "每列从下往上，选两件同款。",
+          "after": "再选一个蛋糕，原位可放回。",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "duel",
+      "source": "93efe9423a7ee2bdc1bc737eb1d6a771ba3396eda7d7393470acdc2ceb0335c8",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "接连躲过预警，积蓄回弹力量",
+          "first": "连跳亮台蓄能",
+          "after": "连跳亮台蓄能",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "看清方向预兆，及时闪避回应",
+          "first": "左右跳到亮台",
+          "after": "左右跳到亮台",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "掌握时机，弹回飞来的能量",
+          "first": "左右跳到亮台",
+          "after": "左右跳到亮台",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "pulse",
+      "source": "10fae0fb4687670f863ff4486d40a88b833078871dd454f1d94ab007c1df82f1",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "踩准落点，按住长音再松开",
+          "first": "头到按住，尾到松开",
+          "after": "头到按住，尾到松开",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "分别接住左轨和右轨的音符",
+          "first": "箭头进圈，按对应左右键",
+          "after": "箭头进圈，按对应左右键",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "跟随星点落下的节拍轻点",
+          "first": "音符进圈，点按一下",
+          "after": "音符进圈，点按一下",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "stealth",
+      "source": "a9545c91aa7f2c319a2382fd5e0d6d67946e475e473be7407c374918db30a4ba",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "避开移动的亮格，把信投到街角",
+          "first": "绕开屋脊，避开亮格去投信",
+          "after": "走到金色信箱上再投信",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "在阴影里停步盖印，集齐两枚再投信",
+          "first": "在两枚青色爪印上停步",
+          "after": "快离开亮格",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "等梦灯熄灭，穿过交替亮起的屋脊",
+          "first": "等灯暗了再走，途中可停步",
+          "after": "快离开亮格",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "quest",
+      "source": "dd295e598103a42a9b678082b1fd2959dfc6111bb8bdec1d7119963f0c41c60c",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "接下旅行委托，跳起采果或摘星",
+          "first": "左右选，确认出发",
+          "after": "向右走，跳起摘星",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "招募旅伴，按不同能力搭配队友",
+          "first": "左右选，确认邀请",
+          "after": "向右走，跳起摘星",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "安排休息和训练，管理体力完成冒险",
+          "first": "左右选，确认出发",
+          "after": "向右走，跳起摘星",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "idle",
+      "source": "89e4dcd4a9b281e12d655673fa3a39a7b8e4cc30b762afe9b54d5b1227559547",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "让矿场和熔炉自动生产，升级建楼",
+          "first": "自动采炼，建楼得分",
+          "after": "晶仓已扩至4格",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "在出售与扩建间平衡收支，再投资",
+          "first": "自动采炼，建楼得分",
+          "after": "晶仓已扩至4格",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "蓄力引发连锁爆发，把资源投入建设",
+          "first": "连按蓄力，向右爆发",
+          "after": "至少蓄力两次",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "sport",
+      "source": "44c20579443cb9c08fb1ef7b63f3d3c9b45b89a127a7066a2044282df0848b00",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "调整方向与力度，把球送进球门",
+          "first": "向左瞄球门亮圈，按住到绿区松开。",
+          "after": "看弧线能否绕过人墙。",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "移动到落点，抓住时机回击网球",
+          "first": "向左跑到圈，变绿时击球。",
+          "after": "向左跑到圈，变绿时击球。",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "控制蓄力和方向，让球滚入旗洞",
+          "first": "向左瞄旗杆，按住到绿区松开。",
+          "after": "看球滚向洞口。",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "merge",
+      "source": "2d2700dafcfc000bbed88e13708967b348f517175e74f3f8bd81588809fdbcbc",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "交换相邻果子，横竖凑三枚并触发连消",
+          "first": "交换相邻果，消掉青梨",
+          "after": "再选相邻格，横竖凑三枚",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "合并同种同级果子，选好落点合出皇冠",
+          "first": "合并同种同级，两个 2 合成皇冠",
+          "after": "第二格是落点，选同种同级",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "连起相邻同类果子，完成指定颜色的请求",
+          "first": "选中桃子，沿相邻同种果连线",
+          "after": "沿同种果子走，至少三枚",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "settle",
+      "source": "5c523c0c85706aacccd11e760517303de32b556fe0ac21b3db12454be5f37b6f",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "选择地块与公共设施，吸引居民入住",
+          "first": "方向键选地，确认挑建筑",
+          "after": "确认建水塔 · 邻格供水",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "连接供能点和基地，利用相邻地块扩建",
+          "first": "方向键选地，确认挑建筑",
+          "after": "确认建风塔 · 提供5电",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "安放景观与住宅，沿街连起合适的邻居",
+          "first": "方向键选地，确认挑建筑",
+          "after": "确认建花树 · 美化左右",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "logic",
+      "source": "fb79d5325c4c71a308d42f2801357439bc17a4f0940bf5385abfb0c77792e414",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "绕到箱子后方，把箱子推入金圈",
+          "first": "推蓝箱入金圈，卡住按撤销。",
+          "after": "推蓝箱入金圈，卡住按撤销。",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "按序踩下踏板，利用交替开合的桥",
+          "first": "先踩 1 号，桥会交替开。",
+          "after": "踏板有顺序，先踩金色数字。",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "预判滑行落点，把角色停在金圈上",
+          "first": "滑到头才停，停在金圈上。",
+          "after": "滑到头才停，停在金圈上。",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "dispatch",
+      "source": "5848718919bc407166791e3173acfa7841d5b10267d89e36eaea7e1527c2ef45",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "看时限派两只飞艇，合力送重件或分头抢单",
+          "first": "西港重件要两艇合抬",
+          "after": "西港重件要两艇合抬",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "给备料和装箱分配信使，让前后工序接上",
+          "first": "先派到果园和纸坊",
+          "after": "本单要1果、1纸，齐了装箱",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "读下一站的风向预告，提前改派信使",
+          "first": "西港开窗时要正好1艇",
+          "after": "西港开窗时要正好1艇",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "construct",
+      "source": "f68db46d7c0a15dd6f60a51b21622ada58fe13bcab6584827fa128753317d936",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "在海上铺桥接通礼屋，选择发货码头，拆掉旧桥再用",
+          "first": "用桥板把邮局和礼屋连起来",
+          "after": "这里有礁石，换个位置",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "围着花心填出可旋转的岛形，材料不够就拆回",
+          "first": "照图拼草地，蝴蝶结对准花心",
+          "after": "这里有礁石，换个位置",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "靠礁石筑堤，把指定大小的池水与外海隔开",
+          "first": "围住花，池水共3格，花也算",
+          "after": "礁石也能挡水",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "expedition",
+      "source": "cffdc848c4bf8d72015baa89d4f6a08e6f250a91256a6acd3464a9c3cc18d119",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "下潜采珠，权衡背包和氧气，回到灯船停稳卸货",
+          "first": "浅贝一珠，深贝两珠 · 采后回船",
+          "after": "浅贝一珠，深贝两珠 · 采后回船",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "把日贝和月贝带回配对，一起带回或分两趟寄存",
+          "first": "采日和月，回灯船配一对",
+          "after": "采日和月，回灯船配一对",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "趁潮抢亮贝或耗氧撬开闭贝，留够返船时间",
+          "first": "左边亮贝值两珠 · 采后回船",
+          "after": "左边亮贝值两珠 · 采后回船",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "deduce",
+      "source": "f51e8b11f836f4edb24c73b9c0ce407b58b1ef52e3b4cbed0c6a82ee9dced329",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "先校时再核对车程，找出可能的交接站",
+          "first": "左右选 · 上下换步 · 确认",
+          "after": "左右选 · 上下换步 · 确认",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "对照图案与条纹，逐项排除不符的信物",
+          "first": "左右选 · 上下换步 · 确认",
+          "after": "左右选 · 上下换步 · 确认",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "按山线和海线的换乘记录，还原寄送路线",
+          "first": "左右选 · 上下换步 · 确认",
+          "after": "左右选 · 上下换步 · 确认",
+          "unexpected": []
+        }
+      ]
+    },
+    {
+      "engine": "aim",
+      "source": "49b7b1413b61084718085ed7e97b453de1617696b9fff72907f7c114f2f977d5",
+      "variants": [
+        {
+          "pattern": "sweep",
+          "action": "跟随飞行轨迹，找准时机拍摄",
+          "first": "方向追踪金鸟，绿环亮时拍",
+          "after": "移动星标，对准金光",
+          "unexpected": []
+        },
+        {
+          "pattern": "switch",
+          "action": "从遮挡中辨认目标，移动准星扫描",
+          "first": "对准小精灵，避开叶片拍摄",
+          "after": "移动星标，对准金光",
+          "unexpected": []
+        },
+        {
+          "pattern": "pulse",
+          "action": "按顺序捕捉光点，连出星图",
+          "first": "对准金色 1 号星，按序连线",
+          "after": "移动星标，对准金光",
+          "unexpected": []
+        }
+      ]
+    }
+  ],
+  "handoff": [
+    {
+      "raw": "只想选角色组队，不要联机",
+      "want": [],
+      "candidate": "只想选角色组队",
+      "restrictions": [
+        "联机"
+      ],
+      "held": false,
+      "actual": []
+    },
+    {
+      "raw": "想保留同屏双人，别用联网匹配",
+      "want": [
+        "local"
+      ],
+      "candidate": "想保留同屏双人",
+      "restrictions": [
+        "联网匹配"
+      ],
+      "held": false,
+      "actual": [
+        "local"
+      ]
+    },
+    {
+      "raw": "想做节奏游戏，不想导入自己的歌",
+      "want": [],
+      "candidate": "想做节奏游戏",
+      "restrictions": [
+        "导入自己的歌"
+      ],
+      "held": false,
+      "actual": []
+    },
+    {
+      "raw": "想开店，不要自动存档",
+      "want": [],
+      "candidate": "想开店",
+      "restrictions": [
+        "自动存档"
+      ],
+      "held": false,
+      "actual": []
+    },
+    {
+      "raw": "只想修改手感，不要原生安装包",
+      "want": [],
+      "candidate": "只想修改手感",
+      "restrictions": [
+        "原生安装包"
+      ],
+      "held": false,
+      "actual": []
+    },
+    {
+      "raw": "希望云存档，不想要每日签到",
+      "want": [
+        "resume"
+      ],
+      "candidate": "希望云存档",
+      "restrictions": [
+        "每日签到"
+      ],
+      "held": false,
+      "actual": [
+        "resume"
+      ]
+    },
+    {
+      "raw": "保留上传自己的照片，但不要语音控制",
+      "want": [
+        "media"
+      ],
+      "candidate": "保留上传自己的照片",
+      "restrictions": [
+        "语音控制"
+      ],
+      "held": false,
+      "actual": [
+        "media"
+      ]
+    },
+    {
+      "raw": "想保留搭桥，不需要关卡编辑器",
+      "want": [],
+      "candidate": "想保留搭桥",
+      "restrictions": [
+        "关卡编辑器"
+      ],
+      "held": false,
+      "actual": []
+    },
+    {
+      "raw": "开车时想听语音报弯，不需要同屏比赛",
+      "want": [
+        "voice"
+      ],
+      "candidate": "开车时想听语音报弯",
+      "restrictions": [
+        "同屏比赛"
+      ],
+      "held": false,
+      "actual": [
+        "voice"
+      ]
+    },
+    {
+      "raw": "我想要地图编辑器，但不用开麦",
+      "want": [
+        "editor"
+      ],
+      "candidate": "我想要地图编辑器",
+      "restrictions": [
+        "开麦"
+      ],
+      "held": false,
+      "actual": [
+        "editor"
+      ]
+    }
+  ]
+}

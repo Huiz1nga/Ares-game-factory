@@ -1,0 +1,307 @@
+{
+  "options": {
+    "seed": 271,
+    "difficulty": "normal",
+    "feel": "flow",
+    "target": 3,
+    "world": "alpine"
+  },
+  "results": {
+    "workshop.pulse": {
+      "skipProcessing": {
+        "sequence": "A R _ R D A",
+        "tick": 90,
+        "score": 0,
+        "picked": 2,
+        "raw": 2,
+        "produced": 0,
+        "goods": 0,
+        "shipped": 0,
+        "revenue": 0,
+        "event": "blocked",
+        "error": "还缺1份果汁，去榨汁"
+      },
+      "small": {
+        "sequence": "A R A R D A",
+        "tick": 90,
+        "score": 1,
+        "picked": 2,
+        "raw": 0,
+        "produced": 1,
+        "goods": 0,
+        "shipped": 1,
+        "revenue": 4,
+        "event": "sold",
+        "error": ""
+      },
+      "short": {
+        "sequence": "A R A R U A",
+        "tick": 90,
+        "score": 0,
+        "picked": 2,
+        "raw": 0,
+        "produced": 1,
+        "goods": 1,
+        "shipped": 0,
+        "revenue": 0,
+        "event": "blocked",
+        "error": "还缺1份果汁，去榨汁"
+      },
+      "filledSmall": {
+        "sequence": "A R A L 65 A 105 A R A R D A",
+        "tick": 335,
+        "score": 1,
+        "picked": 4,
+        "raw": 0,
+        "produced": 2,
+        "goods": 1,
+        "shipped": 1,
+        "revenue": 4,
+        "event": "sold",
+        "error": ""
+      },
+      "filledLarge": {
+        "sequence": "A R A L 65 A 105 A R A R U A",
+        "tick": 335,
+        "score": 1,
+        "picked": 4,
+        "raw": 0,
+        "produced": 2,
+        "goods": 0,
+        "shipped": 2,
+        "revenue": 9,
+        "event": "sold",
+        "error": ""
+      }
+    },
+    "dispatch.sweep": {
+      "urgent": {
+        "sequence": "L A A 390",
+        "tick": 435,
+        "score": 1,
+        "misses": 0,
+        "lives": 2,
+        "assistTicks": 111,
+        "parallelTicks": 0,
+        "event": "delivered"
+      },
+      "parallel": {
+        "sequence": "A R A 390",
+        "tick": 435,
+        "score": 2,
+        "misses": 1,
+        "lives": 1,
+        "assistTicks": 0,
+        "parallelTicks": 186,
+        "event": "miss"
+      },
+      "outOfTime": {
+        "sequence": "250 L A A 140",
+        "tick": 435,
+        "score": 0,
+        "misses": 1,
+        "lives": 1,
+        "assistTicks": 80,
+        "parallelTicks": 0,
+        "event": "miss"
+      },
+      "noHelp": {
+        "sequence": "L A _ 390",
+        "tick": 435,
+        "score": 0,
+        "misses": 1,
+        "lives": 1,
+        "assistTicks": 0,
+        "parallelTicks": 0,
+        "event": "miss"
+      },
+      "idle": {
+        "sequence": "435",
+        "tick": 435,
+        "score": 0,
+        "misses": 1,
+        "lives": 1,
+        "assistTicks": 0,
+        "parallelTicks": 0,
+        "event": "miss"
+      }
+    },
+    "dispatch.switch": {
+      "balanced": {
+        "sequence": "A L A 190 L D 245",
+        "tick": 510,
+        "score": 1,
+        "stock": [
+          0,
+          2
+        ],
+        "harvest": [
+          1,
+          3
+        ],
+        "used": [
+          1,
+          1
+        ],
+        "transfers": 1,
+        "event": "delivered"
+      },
+      "sameStation": {
+        "sequence": "A _ A 190 L L D 245",
+        "tick": 525,
+        "score": 0,
+        "stock": [
+          0,
+          3
+        ],
+        "harvest": [
+          0,
+          3
+        ],
+        "used": [
+          0,
+          0
+        ],
+        "transfers": 1,
+        "event": "made"
+      },
+      "neverPack": {
+        "sequence": "A L A 190 L _ 245",
+        "tick": 510,
+        "score": 0,
+        "stock": [
+          3,
+          3
+        ],
+        "harvest": [
+          3,
+          3
+        ],
+        "used": [
+          0,
+          0
+        ],
+        "transfers": 0,
+        "event": "made"
+      }
+    },
+    "idle.sweep": {
+      "machine": {
+        "sequence": "A 360",
+        "tick": 375,
+        "score": 0,
+        "coins": 4,
+        "invested": 3,
+        "mineRate": 1.6848,
+        "forgeRate": 0.62,
+        "mined": 10,
+        "capacity": 4,
+        "crystals": 2
+      },
+      "refine": {
+        "sequence": "R A 345",
+        "tick": 375,
+        "score": 0,
+        "coins": 4,
+        "invested": 3,
+        "mineRate": 1.08,
+        "forgeRate": 0.9796,
+        "mined": 6,
+        "capacity": 4,
+        "crystals": 2
+      },
+      "idle": {
+        "sequence": "_ 360",
+        "tick": 375,
+        "score": 0,
+        "coins": 7,
+        "invested": 0,
+        "mineRate": 1.08,
+        "forgeRate": 0.62,
+        "mined": 6,
+        "capacity": 2,
+        "crystals": 1
+      }
+    },
+    "idle.switch": {
+      "sell": {
+        "sequence": "420 R R A R A",
+        "tick": 495,
+        "score": 0,
+        "coins": 13,
+        "crystals": 1,
+        "consumed": 0,
+        "sold": 1,
+        "income": 6,
+        "passive": 2,
+        "rentRate": 0.33333,
+        "event": "blocked"
+      },
+      "build": {
+        "sequence": "420 R R _ R A",
+        "tick": 495,
+        "score": 1,
+        "coins": 3,
+        "crystals": 0,
+        "consumed": 2,
+        "sold": 0,
+        "income": 0,
+        "passive": 2,
+        "rentRate": 0.38,
+        "event": "build"
+      },
+      "noBuild": {
+        "sequence": "420 R R _ R _",
+        "tick": 495,
+        "score": 0,
+        "coins": 7,
+        "crystals": 2,
+        "consumed": 0,
+        "sold": 0,
+        "income": 0,
+        "passive": 2,
+        "rentRate": 0.33333,
+        "event": ""
+      },
+      "laterBuild": {
+        "sequence": "420 R R _ R A 533",
+        "tick": 1028,
+        "score": 1,
+        "coins": 7,
+        "crystals": 2,
+        "consumed": 2,
+        "sold": 0,
+        "income": 0,
+        "passive": 6,
+        "rentRate": 0.38,
+        "event": "build"
+      },
+      "laterSell": {
+        "sequence": "420 R R A R A 533",
+        "tick": 1028,
+        "score": 0,
+        "coins": 16,
+        "crystals": 2,
+        "consumed": 0,
+        "sold": 1,
+        "income": 6,
+        "passive": 5,
+        "rentRate": 0.33333,
+        "event": "blocked"
+      },
+      "laterWait": {
+        "sequence": "420 R R _ R _ 533",
+        "tick": 1028,
+        "score": 0,
+        "coins": 10,
+        "crystals": 2,
+        "consumed": 0,
+        "sold": 0,
+        "income": 0,
+        "passive": 5,
+        "rentRate": 0.33333,
+        "event": ""
+      }
+    }
+  }
+}

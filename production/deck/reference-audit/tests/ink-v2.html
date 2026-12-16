@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xyd375BuWtUNAwjMtUQJtT7wBsj83zpOqAXNarAkSlM='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云港邮路 · 离线版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(10px,3vh,28px) 12px;color:#faf8ee;background:radial-gradient(ellipse at 28% 0,#1c424e,transparent 63%),#091724;min-height:100vh;font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+main{width:min(830px,100%);margin:auto}
+header,header h1,.goal{display:flex;align-items:center;gap:10px}
+header,.goal{justify-content:space-between}
+header{border-bottom:1px solid #37525d;padding-bottom:13px}
+h1,p{margin:0}
+h1{font-size:clamp(20px,4vw,27px);letter-spacing:2px}
+header svg{width:1.7em;height:1.7em}
+header span{color:#99e4d0;font-size:13px;border:1px solid #49746f;padding:5px 13px;border-radius:20px}
+.goal{margin:14px 2px;flex-wrap:wrap;gap:4px}
+.goal b{color:#f6eacb;font-size:16px}
+.goal span,footer{color:#b1cbd3;font-size:14px}
+footer{padding:13px 3px}
+summary{cursor:pointer;color:#9fefd8;min-height:44px;padding:10px 0}
+ol{padding-left:22px;margin:0}
+li{margin:0 0 8px}
+@media(max-width:500px){body{padding:10px 8px}.goal b{font-size:15px}.goal span,footer{font-size:13px}.goal{margin:10px 3px}}
+.zd-game {
+  --sky:#884d67;--skyline:#ffb573;--sun:#fff0ad;--ridge:#644761;--land:#281f3c;
+  --paper:#201e31;--face:#322d47;--accent:#ffb98b;--fuel:#a0e8f1;--sub:#d0bfd4;
+  --gold:#ffda80;--text:#fff8e9;--hair:#ffffff25;--deep:#13242b;
+  --gap:clamp(6px,1.6cqw,12px);
+  container-type:inline-size;
+  position:relative;isolation:isolate;width:100%;background:var(--paper);color:var(--text);
+  font:500 15px/1.45 "Microsoft YaHei",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:0;
+  border:1px solid var(--hair);border-radius:24px;overflow:hidden;
+  box-shadow:0 24px 60px -24px #0009;
+}
+.zd-game[data-palette=mint] {
+  --sky:#166278;--skyline:#ffc583;--sun:#ffedb3;--ridge:#226776;--land:#103a49;
+  --paper:#102836;--face:#193b4a;--accent:#8aefd5;--sub:#afcbd2;--fuel:#89e2f6;
+}
+.zd-game[data-palette=neon] {
+  --sky:#392687;--skyline:#f376a8;--sun:#fffb9d;--ridge:#453788;--land:#17184a;
+  --paper:#171739;--face:#292955;--accent:#fd91d6;--sub:#c3bde5;--fuel:#61f4ff;
+}
+.zd-game[data-palette=ink] {
+  --sky:#a8abad;--skyline:#fff9ec;--sun:#fffefa;--ridge:#505353;--land:#202328;
+  --paper:#f2eddd;--face:#fffaf0;--text:#1f2226;--accent:#a43727;--sub:#5c5650;
+  --hair:#29272355;--fuel:#185960;--gold:#8f4a0a;--deep:#fff8ed
+}
+.zd-game,.zd-game *{box-sizing:border-box}
+.zd-game :is(h2,p,b,button,span,small,svg){margin:0;padding:0;line-height:inherit;font-family:inherit}
+.zd-game p{color:var(--sub)}
+.zd-game h2{font-size:clamp(20px,4cqw,25px);font-weight:760;color:var(--text)}
+.zd-game button {
+  color:inherit;background:transparent;border:1px solid transparent;border-radius:14px;
+  letter-spacing:inherit;font-size:inherit;cursor:pointer;min-height:44px;touch-action:manipulation;
+  transition:background .18s,border-color .18s,transform .14s;box-shadow:none
+}
+.zd-game button:disabled{opacity:.54;cursor:default}
+.zd-game :is(button:focus-visible),.zd-game:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.zd-game button:active:not(:disabled){transform:scale(.97)}
+@media(hover:hover){.zd-game button:hover:not(:disabled){border-color:var(--accent);filter:brightness(1.09)}}
+.zd-game .zd-icon{width:1.28em;height:1.28em;flex:none;vertical-align:middle}
+.zd-game .zd-coin{color:var(--gold)}
+.zd-game .zd-fuel{color:var(--fuel)}
+.zd-game :where(.zd-hud,.zd-hud b,.zd-hud button,.zd-caption,.zd-caption span,.zd-footer,.zd-go,.zd-route,.zd-route b,.zd-stats,.zd-coin,.zd-fuel,.zd-wind) {
+  display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap
+}
+.zd-game .zd-hud{padding:6px 12px 6px 20px;gap:clamp(8px,3.3cqw,28px);font-size:clamp(13px,2.4cqw,16px)}
+.zd-game .zd-library{margin-left:auto;font-size:14px;color:var(--sub);padding-inline:6px;background:var(--face)}
+.zd-game .zd-reset{width:44px;flex:none;margin-left:-10px;color:var(--sub)}
+.zd-game .zd-sky {
+  width:100%;height:clamp(110px,21cqw,172px);position:relative;
+  background:radial-gradient(circle at 78% 47%,var(--sun) 0 5.1%,#ffed9a47 5.2% 6.7%,#ffdfa121 6.8% 8%,transparent 8.1%),
+  linear-gradient(176deg,var(--sky) 10%,var(--skyline) 89%)
+}
+.zd-game .zd-line{position:absolute;top:81%;inset-inline:0}
+.zd-game .zd-line:before{content:"";position:absolute;inset:0 9% auto 8%;border-top:2px dashed #ffe4b6ae}
+.zd-game .zd-line i{position:absolute;transform:translate(-50%,-40%);width:12px;height:12px;border:2px solid #ffedbc;border-radius:50%;background:var(--land)}
+.zd-game .zd-line .zd-done{background:#ffe993;box-shadow:0 0 12px #ffdb78}
+.zd-game .zd-balloon{position:absolute;bottom:8px;width:clamp(56px,11cqw,86px);transform:translateX(-50%);transition:left .62s ease;filter:drop-shadow(0 5px 4px #08172155)}
+.zd-game .zd-balloon g{animation:zd-float 4s ease-in-out infinite alternate}
+@keyframes zd-float{to{transform:translateY(4px)}}
+.zd-game .zd-panel{padding:0 clamp(10px,3cqw,22px) clamp(12px,3cqw,20px);font-size:clamp(13px,2.4cqw,16px)}
+.zd-game .zd-caption,.zd-game .zd-footer{justify-content:space-between}
+.zd-game .zd-caption{min-height:43px}
+.zd-game .zd-caption span,.zd-game .zd-footer span{font-size:.93em;color:var(--sub)}
+.zd-game .zd-caption .zd-icon{width:1.15em;color:var(--fuel)}
+.zd-game .zd-routes,.zd-game .zd-hand{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+.zd-game .zd-route{background:var(--face);min-height:56px;gap:clamp(6px,3.2cqw,30px);border-color:var(--hair)}
+.zd-game .zd-wind{color:var(--text)}
+.zd-game :is(.zd-card,.zd-route)[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--face))}
+.zd-game .zd-route[aria-pressed=true] b{color:var(--accent)}
+.zd-game .zd-hand{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zd-game .zd-card{position:relative;display:grid;justify-items:center;gap:3px;background:linear-gradient(160deg,#ffffff0d,transparent),var(--face);border-color:var(--hair);padding:8px 0 11px}
+.zd-game .zd-card[aria-pressed=true]{transform:translateY(-4px)}
+.zd-game .zd-card small{position:absolute;inset:6px auto auto 9px;color:var(--sub);opacity:.8}
+.zd-game .zd-art{width:clamp(76px,14cqw,108px);display:block;color:var(--accent)}
+.zd-game .zd-fuel-art .zd-art{color:var(--fuel)}
+.zd-game .zd-mail-art .zd-art{color:var(--gold)}
+.zd-game .zd-stats{gap:2cqw;font-weight:700;font-size:.95em}
+.zd-game .zd-footer{padding-top:16px;gap:4px}
+.zd-game .zd-risk span{color:var(--gold)}
+.zd-game .zd-go{font-weight:750;gap:10px;font-size:1.05em;min-width:30%;min-height:49px;background:var(--accent);color:var(--deep)}
+.zd-game .zd-risk .zd-go{background:var(--gold)}
+.zd-game :is(.zd-end,.zd-draft,.zd-log){min-height:clamp(335px,49cqw,370px);padding:22px 0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}
+.zd-game .zd-income{color:var(--accent);font-weight:700}
+.zd-game .zd-draft .zd-hand{width:min(100%,450px);grid-template-columns:1fr 1fr;margin-top:12px}
+.zd-game .zd-log p{max-width:100%}
+.zd-game .zd-log h2{font-size:1.15em}
+.zd-game :is(.zd-log,.zd-end) button{margin-top:12px;min-width:150px}
+@container (max-width:520px) {
+  .zd-game .zd-hud{padding:4px 2px 4px 8px;gap:1.8cqw;font-size:clamp(11px,3.6cqw,15px)}
+  .zd-game .zd-hud b,.zd-game .zd-library{gap:1px;font-size:inherit}
+  .zd-game .zd-hud b:first-child .zd-icon,.zd-game .zd-library .zd-icon,.zd-game .zd-route b .zd-icon{display:none}
+  .zd-game .zd-library{padding-inline:3px}
+  .zd-game .zd-reset{margin-left:-4px}
+  .zd-game .zd-route{display:grid;grid-template-columns:auto auto;gap:1px 12px;justify-content:center;padding:6px 0}
+  .zd-game .zd-route b{grid-column:span 2;font-size:15px}
+  .zd-game .zd-stats{gap:7px}
+  .zd-game .zd-stats span{gap:1px}
+  .zd-game .zd-card small{display:none}
+  .zd-game .zd-caption span{gap:1px}
+  .zd-game .zd-footer span{white-space:normal}
+  .zd-game .zd-card{gap:3px}
+  .zd-game .zd-art{width:clamp(64px,20cqw,83px)}
+  .zd-game .zd-go{gap:5px;min-width:32%}
+}
+@media(prefers-reduced-motion:reduce){.zd-game *{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<main>
+  <header><h1><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#8aefd5"/><g transform="rotate(-14 24 24)" stroke="#132b34" stroke-width="2.2" fill="none" stroke-linecap="round"><rect x="14" y="15" width="24" height="18" rx="3"/><path d="m15 17 11 9 11-9M6 19h5m-4 5h4m-2 5h2"/></g></svg>云港邮路</h1><span>离线版</span></header>
+  <div class="goal"><b>投递 7 单，至少赚 28 金币</b><span>标准风力 · 失误可重选一次</span></div>
+  <div id="player"><noscript>请在允许 JavaScript 的浏览器中打开此文件。</noscript></div>
+  <footer>
+    <p>每站选航线，出一张牌送信，再挑一张新牌。点「牌组」查看账本。</p>
+    <details><summary>玩法说明与键盘操作</summary><ol>
+      <li>近岸赚 2 金币，跨岭赚 5 金币。平均每单要赚到 4 金币。</li>
+      <li>先加牌上的燃料与金币，风力差多少扣多少燃料。剩余风力不结转。</li>
+      <li>上站打出帆牌，本站的信封牌多赚 1 金币，已计入牌面。</li>
+      <li>送达后手牌进弃牌堆。下站先抽新牌，再补两张。抽空后依序循环弃牌。</li>
+      <li>燃料不足或最后一站收入未达标算失误。重选保留本回合的手牌与资源。</li>
+      <li>聚焦牌桌后，按 A 或 D 选路，数字 1 到 3 选牌，回车出发，R 重开。关闭文件不保存进度。</li>
+    </ol></details>
+  </footer>
+</main>
+<script type="module">// 纯回合规则，所有结算均来自手牌、账本和动作。无存储、网络或随机时钟。
+const options=Object.freeze({
+  palette:Object.freeze(['dusk','mint','ink','neon']),
+  pace:Object.freeze(['calm','brisk']),
+  forgiving:Object.freeze([true,false]),
+  target:Object.freeze([5,3,7])
+})
+function paramsOf(p={}) {
+  if(!p || typeof p!=='object' || Array.isArray(p) || Object.keys(p).some(k=>!Object.hasOwn(options,k))) throw Error('存在未知参数')
+  return Object.fromEntries(Object.entries(options).map(([key,values])=>{
+    const value=Object.hasOwn(p,key)?p[key]:values[0]
+    if(!values.includes(value)) throw Error('参数不在可用范围内')
+    return [key,value]
+  }))
+}
+const card=(title,wind,fuel,bonus,art)=>Object.freeze({title,wind,fuel,bonus,art})
+const cards=Object.freeze({
+  sail:card('顺风帆',3,0,0,'sail'),
+  tank:card('补给桶',1,2,0,'fuel'),
+  mail:card('急件袋',1,0,2,'mail'),
+  wing:card('双翼帆',4,0,0,'sail'),
+  lamp:card('引航灯',2,1,0,'fuel'),
+  fruit:card('果香包',2,0,1,'mail'),
+  whale:card('云鲸帆',5,0,0,'sail'),
+  bell:card('金铃件',2,0,3,'mail'),
+  flask:card('满载桶',2,3,0,'fuel'),
+  sun:card('日光帆',4,0,1,'sail')
+})
+const rewards=[['whale','bell'],['flask','sun'],['bell','flask'],['sun','whale'],['whale','flask'],['bell','sun']]
+const coast=[2,3,2,3,3,2,3]
+const ridge=[5,4,5,6,4,5,6]
+const stops=Object.freeze(['月牙湾','白桦港','栖风谷','流萤岛','云桥镇','潮汐埠','日晷城'])
+
+function routes(s) {
+  const i=Math.min(s.score,s.target-1)
+  const pressure=s.params.pace==='brisk'?1:0
+  return [
+    {id:'near',name:'近岸',need:coast[i]+pressure,coins:2},
+    {id:'far',name:'跨岭',need:ridge[i]+pressure,coins:5}
+  ]
+}
+// 上站用帆，本次出邮袋牌可借余风多赚一枚金币。
+function relay(s,id) {
+  return cards[s.ledger.at(-1)?.card]?.art==='sail' && cards[id]?.art==='mail'?1:0
+}
+function preview(s,route=s.route,index=s.card) {
+  if(s.phase!=='play' || !Number.isInteger(index) || !s.hand[index]) return null
+  const selected=routes(s).find(x=>x.id===route)
+  if(!selected) return null
+  const piece=cards[s.hand[index]]
+  const cost=Math.max(0,selected.need-piece.wind)
+  const fuel=s.fuel+piece.fuel-cost
+  const profit=selected.coins+piece.bonus+relay(s,s.hand[index])
+  const coins=s.coins+profit
+  const reason=fuel<0?'燃料不足':s.score+1===s.target && coins<s.goal?'金币不足':''
+  return {cost,profit,coins,fuel,reason}
+}
+
+function start(params) {
+  const target=params.target
+  return {
+    engine:'deck',params,target,goal:target*4,status:'playing',phase:'play',
+    score:0,coins:0,fuel:4,retries:params.forgiving?1:0,mistakes:0,
+    hand:['sail','tank','mail'],draw:['wing','lamp','fruit'],discard:[],
+    offers:[],added:[],ledger:[],card:null,route:'near',reason:'',last:''
+  }
+}
+function apply(s,action) {
+  if(s.status!=='playing'||typeof action!=='string') return null
+  if(s.phase==='draft') {
+    const i=['pick1','pick2'].indexOf(action)
+    if(i<0) return null
+    const id=s.offers[i]
+    s.added.push(id)
+    s.draw.unshift(id)
+    while(s.hand.length<3) {
+      if(!s.draw.length) s.draw.push(...s.discard.splice(0))
+      s.hand.push(s.draw.shift())
+    }
+    s.offers=[]
+    s.phase='play'
+    s.card=null
+    s.route='near'
+    s.last=cards[id].title+' 已加入手牌'
+    return 'drafted'
+  }
+  if(action==='near' || action==='far') {
+    s.route=action
+    return 'route'
+  }
+  const index=['card1','card2','card3'].indexOf(action)
+  if(index>=0) {
+    s.card=index
+    return 'selected'
+  }
+  if(action!=='send' || s.card===null) return null
+  const result=preview(s)
+  if(result.reason) {
+    s.mistakes++
+    if(s.retries>0) {
+      s.retries--
+      s.last=result.reason+'，这次不扣资源，请重选'
+      s.card=null
+      return 'retry'
+    }
+    s.status='lost'
+    s.phase='ended'
+    s.reason=result.reason
+    return 'lost'
+  }
+  const id=s.hand[s.card]
+  s.ledger.push({stop:stops[s.score],route:s.route,card:id,relay:relay(s,id),profit:result.profit,fuel:result.fuel})
+  s.fuel=result.fuel
+  s.coins=result.coins
+  s.score++
+  s.last='送达'+stops[s.score-1]+'，收入 '+result.profit+' 金币'
+  // 已用的一张先入弃牌堆，未用的按原顺序入堆。抽空后按该顺序循环。
+  s.discard.push(...s.hand.splice(s.card,1),...s.hand.splice(0))
+  s.card=null
+  if(s.score===s.target) {
+    s.status='won'
+    s.phase='ended'
+    return 'won'
+  }
+  s.phase='draft'
+  s.offers=[...rewards[s.score-1]]
+  return 'delivered'
+}
+
+function createGame(params) {
+  const config=paramsOf(params)
+  let state=start(config)
+  return {
+    input:action=>apply(state,action),
+    snapshot:()=>structuredClone(state),
+    reset(){state=start(config)}
+  }
+}
+
+// 所有插画均由本地几何图形绘制。色板继承自挂载容器。
+const marks={
+  wind:'<path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a2 2 0 1 0-2-2M4 16h10a3 3 0 1 1-3 3"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7l3 5-3 5-3-5z"/>',
+  fuel:'<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0q0-4-7-13ZM9 15q0 3 3 3"/>',
+  stack:'<rect x="8" y="5" width="12" height="16" rx="2"/><path d="M5 17 3 4q0-1 2-1l9-1"/>',
+  letter:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/>',
+  reset:'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',
+  near:'<path d="M2 10q2 2 5 0t5 0 5 0 5 0M2 15q2 2 5 0t5 0 5 0 5 0"/>',
+  far:'<path d="m2 19 8-15 4 8 3-4 5 11Zm5-9 3 2 3-2"/>',
+  next:'<path d="M3 12h17m-7-7 7 7-7 7"/>'
+}
+const icon=name=>'<svg class="zd-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+marks[name]+'</svg>'
+const pieces={
+  sail:`<path fill="#f78350" d="m52 8 21 5-21 6z"/><path d="M51 6v57"/>
+    <path fill="#ffecc0" d="M47 16Q37 33 17 49l30-2z"/><path fill="#ff9960" d="M56 20q21 9 26 26l-26 1z"/>
+    <path fill="#e26a41" d="M14 53q36 5 74-2L74 65H32z"/><path d="M24 55l10 6h34" stroke="#ffd99a"/>
+    <path d="M8 63q10-4 21 4t22 0q10-6 21 0t20-4" stroke="#86eadf"/>`,
+  fuel:`<path fill="#d5793e" d="M42 6h16v12H42z"/><path fill="#94e1d8" d="M38 15h24v6h-3v8a22 22 0 1 1-18 0v-8h-3z"/>
+    <path fill="#157581" d="M31 45q7-7 19-3 12 4 19-1a20 20 0 1 1-38 4z"/>
+    <path d="M39 36Q29 45 37 55M44 19h11" stroke="#ffefc0" stroke-width="4"/>
+    <path fill="#ffbd61" d="m51 36-9 15h7l-2 9 11-15h-8z" stroke-width="1.4"/>`,
+  mail:`<path fill="#ffb353" d="m9 21 35 7v24q-20-1-24-11h9Q16 37 15 32l9 1Q12 30 9 21Zm82 0-35 7v24q20-1 24-11h-9q13-4 14-9l-9 1q12-3 15-12Z"/>
+    <g transform="rotate(-10 50 43)"><rect x="25" y="23" width="51" height="37" rx="4" fill="#fff0d2"/>
+    <path fill="#ffda99" d="m26 57 24-18 25 18M26 25l24 20 25-20"/>
+    <circle fill="#f46a4e" cx="50" cy="44" r="7"/><path d="m48 42 4 3-3 1" stroke="#ffda99"/></g>`
+}
+const art=kind=>`<svg class="zd-art" viewBox="0 0 100 76" aria-hidden="true">
+  <circle cx="50" cy="39" r="33" fill="currentColor" opacity=".17"/>
+  <circle cx="50" cy="39" r="36" fill="none" stroke="currentColor" opacity=".45" stroke-dasharray="1 5"/>
+  <path fill="currentColor" d="M17 7l2 5 5 2-5 1-2 6-1-6-5-1 5-2zM85 48l2 5 5 1-5 2-2 6-2-6-5-2 5-1zM73 5l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>
+  <g stroke="#202d36" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">${pieces[kind]}</g></svg>`
+
+const balloon=`<svg class="zd-balloon" viewBox="0 0 98 108" aria-hidden="true">
+  <g stroke="#233840" stroke-linejoin="round" stroke-width="2">
+  <path d="M31 62l10 30h16l9-30" fill="none"/>
+  <path d="M49 4C3 4 6 50 32 73l34 0C91 50 95 4 49 4" fill="#ee6145"/>
+  <path d="M49 4C24 4 20 39 39 73H59C78 39 74 4 49 4Z" fill="#ffdf9a"/>
+  <path d="M49 4Q38 25 46 73h6Q60 25 49 4Z" fill="#f58354" stroke="none"/>
+  <path d="M17 42Q48 52 81 42L78 52Q49 63 20 52Z" fill="#fff6cf"/>
+  <path d="M31 70h36l-4 7H35Z" fill="#f59d4c"/>
+  <path d="M34 85h30l-3 16H37Z" fill="#ffeac5"/><path d="m35 86 14 10 14-10" fill="none"/>
+  </g><path d="M25 28q1-7 9-11" fill="none" stroke="#fff" opacity=".7" stroke-width="4" stroke-linecap="round"/></svg>`
+function tower(x,y,k) {
+  return `<g transform="translate(${x} ${y}) scale(${k})" stroke="var(--ridge)" stroke-linejoin="round" stroke-width="2">
+    <path fill="var(--land)" d="m-35 0 16-6 28 1 25 8-16 6L4 25-2 14-15 18-26 5z"/>
+    <path fill="#ffe7aa" d="m-10-5 4-33H5l4 34z"/><path fill="#ea7655" d="m-8-22 14-5v9l-15 5Z"/>
+    <path fill="#ffb648" d="M-8-38v-12H8v12z"/><path fill="#df533f" d="M-12-50 0-61l12 11Z"/>
+    <path stroke="var(--sun)" stroke-width="4" d="M-3-45H2"/></g>`
+}
+function landscape(n) {
+  const line=i=>8+83*i/n
+  const dots=Array.from({length:n+1},(_,i)=>`<i style="left:${line(i)}%"></i>`).join('')
+  const stars=Array.from({length:80},(_,i)=>`<circle cx="${(i*199)%800}" cy="${(i*i*29+8)%118}" r="${i%6===0?1.4:.7}"/>`).join('')
+  return `<svg width="100%" height="100%" viewBox="0 0 800 170" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#fffcce" opacity=".7">${stars}</g>
+    <path fill="var(--sun)" d="M0 57q44 4 73-9c39-19 83 8 123 2L0 70ZM409 66q46-9 62-17t56-2l44 6-117 11zm200-34 191-19v15z" opacity=".3"/>
+    <path fill="var(--ridge)" opacity=".42" d="m0 61 88 44 67-24 34 9 116-58 59 39 24-12 70 40 154-43 54 39 98-54 36 21v108H0Z"/>
+    <path fill="var(--sun)" opacity=".36" d="m226 72 79-40-28 32-9-4-20 14 3-8zm70-16 9-24 30 20-18-5 4 9-13-6z"/>
+    <path fill="var(--ridge)" opacity=".75" d="M0 96L57 61 192 119 291 94 435 125 520 80 650 124 743 88 800 94V170H0Z"/>
+    <path fill="var(--skyline)" d="M0 125Q120 106 248 129T500 120T800 119V170H0Z"/>
+    ${tower(157,97,.64)}${tower(465,83,.48)}${tower(730,101,1.13)}
+    <g fill="var(--sun)" opacity=".52"><path d="m50 108 116-8-81 13zm189 16 318-14-135 15zM626 97l87-3-43 7z"/></g>
+    <path fill="var(--ridge)" d="m0 82 45 37 47 4 65 26 190-4 79 15 136-23 42 4 80-20 34 5 82-30v74H0Z"/>
+    <path fill="var(--land)" d="M0 120Q18 99 49 123Q99 119 136 151L280 163 414 157 535 164Q611 141 669 145Q685 122 737 130Q777 110 800 121V170H0Z"/>
+    <path d="m359 39q6-4 11 0 2-6 9-8m12-9q6-3 10 1 3-6 8-7M386 45q6-3 9 1 4-6 9-6" fill="none" stroke="var(--land)" stroke-width="2"/>
+    </svg><div class="zd-line">${dots}${balloon}</div>`
+}
+
+
+
+
+
+
+
+const live=new WeakMap()
+
+const button=(act,cls,content,attributes='')=>`<button type="button" class="zd-${cls}" data-act="${act}" ${attributes}>${content}</button>`
+const pressed=on=>'aria-pressed="'+on+'"'
+const pair=(name,value)=>`<span class="zd-${name}">${icon(name)}${value}</span>`
+
+function hand(s,draft) {
+  return (draft?s.offers:s.hand).map((id,i)=>{
+    const item=cards[id]
+    const bonus=item.bonus+(draft?0:relay(s,id))
+    const extras=(bonus?pair('coin','+'+bonus):'')+(item.fuel?pair('fuel','+'+item.fuel):'')
+    return button((draft?'pick':'card')+(i+1),'card zd-'+item.art+'-art',
+      `<small>${i+1}</small>${art(item.art)}<b>${item.title}</b><span class="zd-stats">${pair('wind',item.wind)}${extras}</span>`,
+      (draft?'':pressed(s.card===i))+' aria-label="'+(draft?'选入':'出牌候选')+item.title+'，风力 '+item.wind+
+      (item.fuel?'，燃料加 '+item.fuel:'')+(bonus?'，金币加 '+bonus:'')+'"')
+  }).join('')
+}
+function panel(s) {
+  if(s.phase==='ended') {
+    const won=s.status==='won'
+    const text=won?'全部送达':s.reason
+    const hint=won?'邮袋已空，沿途的灯塔都亮了。':s.reason==='燃料不足'?'下次选近岸，或用补给牌先加燃料。':'试试多走跨岭，或用带金币的牌。'
+    return `<div class="zd-end">${art(won?'mail':'fuel')}<h2>${text}</h2><p>${hint}</p>
+      <p>成功投递 ${s.score} 单 · 赚到 ${s.coins} 金币 · 新增 ${s.added.length} 张牌</p>
+      ${button('reset','go',icon('reset')+' 再跑一趟')}</div>`
+  }
+  if(s.phase==='draft') return `<div class="zd-draft">
+    <p class="zd-income">${s.last}</p><h2>挑一张加入牌组</h2><p>下一站直接拿到这张牌</p>
+    <div class="zd-hand">${hand(s,true)}</div></div>`
+  const p=preview(s)
+  const info=p?(p.reason?p.reason+' · '+(s.retries?'将用掉重选机会':'本局将失败'):
+    `燃料 ${s.fuel} → ${p.fuel}　金币 ${s.coins} → ${p.coins}`):(s.last||'选一张牌，查看本次收支')
+  return `<div class="zd-caption"><b>选航线 · ${stops[s.score]}</b><span>${s.retries?'可重选 1 次':'失误即结束'}</span></div>
+    <div class="zd-routes">${routes(s).map(r=>button(r.id,'route',`<b>${icon(r.id)}${r.name}</b>${pair('wind','需 '+r.need)}${pair('coin','+'+r.coins)}`,
+      pressed(s.route===r.id)+' aria-label="'+r.name+'，需要风力 '+r.need+'，金币加 '+r.coins+'"')).join('')}</div>
+    <div class="zd-caption"><b>出一张牌</b><span>${s.hand.some(id=>relay(s,id))?'余风加成 · 邮袋牌已加 1 金币':icon('wind')+'风力不够，用'+icon('fuel')+'燃料补'}</span></div>
+    <div class="zd-hand">${hand(s,false)}</div>
+    <div class="zd-footer ${p?.reason?'zd-risk':''}"><span>${info}</span>${button('send','go',(p?.reason?'仍出发':'出发')+icon('next'),p?'':'disabled')}</div>`
+}
+
+function contents(s) {
+  const list=ids=>ids.map(x=>cards[x].title).join('、')||'空'
+  return `<div class="zd-log"><h2>我的牌组</h2>
+    <p>手牌 · ${list(s.hand)}</p><p>待抽 · ${list(s.draw)}</p><p>弃牌 · ${list(s.discard)}</p>
+    <p>途中加入 · ${list(s.added)}</p>
+    <h2>投递账本</h2>${s.ledger.map(row=>`<p>${row.stop} · ${row.route==='far'?'跨岭':'近岸'} · ${cards[row.card].title} · +${row.profit} 金币${row.relay?'（含余风）':''}</p>`).join('')||'<p>还没有投递记录</p>'}
+    ${button('deck','go','返回')}</div>`
+}
+
+// 可直接内嵌，无全局键盘事件。选择编译器时单独导入 compiler.mjs，纯预览无需载入参考库。
+function mount(el,plan) {
+  if(el?.nodeType!==1||!el.ownerDocument?.defaultView) throw TypeError('需要可挂载的网页元素')
+  if(plan?.engine!=='deck'||!plan.params||plan.playable===false||(plan.status&&plan.status!=='ready')) throw TypeError('仅支持可玩的组牌方案')
+  const game=createGame(plan.params)
+  live.get(el)?.destroy()
+  const doc=el.ownerDocument,view=doc.defaultView
+  const root=doc.createElement('section')
+  root.tabIndex=0
+  root.className='zd-game'
+  root.setAttribute('aria-label','云港邮路，选航线出牌投递')
+  const {params,target}=game.snapshot()
+  root.dataset.palette=params.palette
+  root.innerHTML=`<div class="zd-hud"></div>
+    <div class="zd-sky" aria-hidden="true">${landscape(target)}</div>
+    <div class="zd-panel" aria-live="polite"></div>`
+  const hud=root.querySelector('.zd-hud'),body=root.querySelector('.zd-panel')
+  const balloon=root.querySelector('.zd-balloon'),dots=root.querySelectorAll('.zd-line i')
+  let destroyed=false,open=false,seq=0,round=1
+  const getState=()=>({...game.snapshot(),seq,round,destroyed})
+  function emit(type,action=null) {
+    seq++
+    const state=getState()
+    if(!destroyed) {
+      const s=state
+      hud.innerHTML=`<b>${icon('letter')}投递 ${s.score}/${target}</b>
+        <b class="zd-coin">${icon('coin')}金币 ${s.coins}/${s.goal}</b><b class="zd-fuel">${icon('fuel')}燃料 ${s.fuel}</b>
+        ${button('deck','library',icon('stack')+(open?'收起':'牌组 '+(6+s.added.length)),pressed(open))}
+        ${button('reset','reset',icon('reset'),'aria-label="重开本局" title="重开本局"')}`
+      balloon.style.left=(8+83*s.score/target)+'%'
+      dots.forEach((dot,i)=>dot.classList.toggle('zd-done',i<=s.score))
+      body.innerHTML=open?contents(s):panel(s)
+    }
+    el.dispatchEvent(new view.CustomEvent('zc:state',{bubbles:true,composed:true,detail:{type,action,state}}))
+  }
+  function reset() {
+    if(destroyed)return
+    game.reset()
+    round++
+    open=false
+    emit('reset','reset')
+  }
+  function input(action,keyboard=false) {
+    if(destroyed)return
+    if(action==='reset') reset()
+    else if(action==='deck') {
+      open=!open
+      emit(open?'opened':'closed','deck')
+    } else {
+      if(open)return
+      const type=game.input(action)
+      if(!type)return
+      emit(type,action)
+    }
+    const target=keyboard && [...root.querySelectorAll('button')].find(x=>x.dataset.act===action)
+    ;(target||root).focus({preventScroll:true})
+  }
+  const click=e=>{
+    const btn=e.target.closest('button[data-act]')
+    if(btn && root.contains(btn)) input(btn.dataset.act,e.detail===0)
+  }
+  const key=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+    const k=e.key.toLowerCase()
+    if(e.target!==root && ['enter',' '].includes(k))return
+    const action=({a:'near',d:'far',arrowleft:'near',arrowright:'far',enter:'send',' ':'send',r:'reset',escape:open?'deck':null})[k]
+      || (/^[123]$/.test(k)?(game.snapshot().phase==='draft'?'pick':'card')+k:null)
+    if(action) {e.preventDefault();input(action)}
+  }
+  const api={reset,getState,destroy(){
+    if(destroyed)return
+    destroyed=true
+    root.removeEventListener('click',click)
+    root.removeEventListener('keydown',key)
+    root.remove()
+    live.delete(el)
+    emit('destroy')
+  }}
+  root.addEventListener('click',click)
+  root.addEventListener('keydown',key)
+  el.append(root)
+  live.set(el,api)
+  emit('mount')
+  return api
+}
+
+mount(document.getElementById("player"),{engine:"deck",params:{"palette":"neon","pace":"calm","forgiving":true,"target":7}})
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>造场 · 四地同帧对照</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 "Microsoft YaHei UI",system-ui,sans-serif;background:#101a22;color:#f6f4e7}
+*{box-sizing:border-box}body{max-width:864px;margin:auto;padding:24px clamp(12px,4vw,32px) 72px}
+a{color:#9de2d9;text-underline-offset:4px}header,nav,.tools,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;font-size:14px;color:#abd6c6}h1{font-size:clamp(24px,4vw,36px);margin:18px 0 8px}
+p{margin:8px 0 16px;color:#c4d3d7}nav{margin:12px 0;gap:6px}button,select{font:inherit;cursor:pointer;border:1px solid #47616b;border-radius:9px;background:#182832;color:#f6f4e7;padding:8px 14px;min-height:44px}
+button[aria-pressed=true]{background:#cdf2bc;color:#152d28;border-color:transparent}button:hover,select:hover{border-color:#c1edda}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f7c97b;outline-offset:2px}
+#view{position:relative;aspect-ratio:16 / 9;background:#0b111a;overflow:hidden;border-radius:12px}
+canvas{position:absolute;width:100%;height:100%;display:block}
+#divider{position:absolute;width:2px;top:0;bottom:0;background:#fffdf4;box-shadow:0 0 6px #0009;pointer-events:none}
+.row{margin-top:5px;font-size:14px}input{flex:1 1 0;min-width:55px;accent-color:#bdebc3;height:36px;cursor:ew-resize}
+.tools{gap:18px;margin:8px 0 20px}.tools a{min-height:34px}
+details{padding:15px 0;border-top:1px solid #304955}summary{font-weight:bold;cursor:pointer}details img{width:100%}
+footer{margin-top:24px;color:#b6c6cf;font-size:14px}
+@media(min-width:820px){nav{display:inline-flex;margin:2px 16px 12px 0}body{padding-top:16px}h1{margin:10px 0 4px}p{margin:6px 0 12px}}
+@media(max-width:520px){body{padding-top:15px}nav{justify-content:space-between}button{flex:1;padding:8px 5px}
+select{flex:1;max-width:53%;font-size:14px;padding:8px 2px}p{font-size:14px}.tools{gap:12px;font-size:14px}.row button{font-size:13px;flex:0 0 54px}}
+</style>
+<header><span>造场　/　场景试验</span><a href="RESULT.md">接入与复验</a></header>
+<h1>四个世界，同一刻的两种构图</h1>
+<p>左边是当前版，右边是候选。拖动滑杆看同一局的变化，或直接切换整幅画面。</p>
+<nav id="engines" aria-label="选择玩法">
+<button type="button">故事</button><button type="button">伙伴</button><button type="button">收集</button><button type="button">远征</button></nav>
+<nav>
+<select id="world" aria-label="选择世界"><option>水墨 · 花坞</option><option>雪岭 · 蓝冰峡</option><option>沙海 · 日轮城</option><option>霓虹 · 海月街</option></select>
+<select id="paint" aria-label="选择画法"><option>清晰画法</option><option>纸张画法</option></select>
+</nav>
+<div id="view"><canvas width="720" height="405" aria-label="当前公开画面"></canvas><canvas width="720" height="405" aria-label="同帧候选"></canvas><div id="divider"></div></div>
+<div class="row"><button type="button" data-pct="100">原画</button>
+<input type="range" min="0" max="100" value="50" aria-label="原画显示比例">
+<button type="button" data-pct="0">候选</button><button type="button" data-pct="50">各半</button></div>
+<p id="caption" role="status"></p>
+<div class="tools"><a id="pair">四地原图</a><a id="phone">手机触控</a><a id="pc">桌面键盘</a><a href="evidence/sheets/three-modes.webp">三种玩法</a></div>
+<p>触控和键盘链接分别打开模拟手机与桌面播放器的独立演练，每类固定一组世界和画法。主图为引擎画面，均未缩改操作区域。</p>
+<details><summary>去掉后期调色后，单看画法与进度</summary>
+<p>第一张从左到右为清晰、纸张和深色三组场景。第二张从左到右为起点与第 120 步。两张均在背景时钟 0.6 秒处绘制，后期画刷关闭。</p>
+<a href="evidence/sheets/paint.webp"><img loading="lazy" src="evidence/sheets/paint.webp" alt="四类的三种画法"></a>
+<a href="evidence/sheets/progress.webp"><img loading="lazy" src="evidence/sheets/progress.webp" alt="起点和操作后"></a>
+</details>
+<details><summary>淘汰的探索版与第一版桌布</summary>
+<p>右侧探索试画在路口后方多了一条水岸，雪岭与沙海的远近关系变弱。保留原有远景。第一版沙海桌布的尖角也容易被看成落点标记。</p>
+<a href="evidence/trail-final/walk.webp"><img loading="lazy" src="evidence/trail-final/walk.webp" alt="探索对照，弃用右侧场景"></a>
+<a href="evidence/plates/collect.webp"><img loading="lazy" src="evidence/plates/collect.webp" alt="弃用的桌布尖角试画"></a>
+</details>
+<footer>本地独立候选 · 按输入同步绘制 · 尚无真人测试结论</footer>
+<script>
+const engines=['story','quest','collect','expedition']
+const texts=['看船上方的信使和岸边的花枝、冰晶或棕榈。人物和选项保留原位。',
+  '营地的人物、标题和浮岛在地标之前。键盘和触控图里可以检查跑动时的果实与星星。',
+  '桌面在摆件下方。对照茶桌或座椅旁的小星点，以及织纹、冰面和雨后反光。',
+  '船后是新岸线，水下建筑和远处的鳐鱼为装饰。只认原来两座带亮边的礁柱。']
+const $=s=>document.querySelector(s)
+const buttons=[...document.querySelectorAll('#engines button')]
+const [a,b]=document.querySelectorAll('canvas')
+const slide=$('input'),w=$('#world'),p=$('#paint')
+let which=0,id=0
+function set(n){
+  slide.value=n;b.style.clipPath='inset(0 0 0 '+n+'%)'
+  $('#divider').style.left=n+'%';$('#divider').hidden=n==0||n==100
+}
+function update(){
+ const e=engines[which],j=w.selectedIndex
+ buttons.forEach((v,k)=>v.setAttribute('aria-pressed',String(k===which)))
+ p.options[1].textContent=['纸张画法','夜雨画法','黑白画法','深色画法'][j]
+ const file='evidence/'+(p.selectedIndex?'final-styles':'final')+'/'+e+'.webp'
+ const img=new Image(),ver=++id
+ img.onload=()=>{
+   if(ver!==id)return
+   for(const [i,cv] of [a,b].entries())cv.getContext('2d').drawImage(img,i*736,j*414,720,405,0,0,720,405)
+   $('#caption').textContent=texts[which]
+ }
+ img.onerror=()=>{$('#caption').textContent='请将页面与 evidence 截图目录放在一起。'}
+ $('#pair').href=file;$('#phone').href='evidence/live/touch-'+e+'.webp';$('#pc').href='evidence/live/keys-'+e+'.webp'
+ img.src=file
+}
+buttons.forEach((v,k)=>v.onclick=()=>{which=k;update()})
+w.onchange=p.onchange=update
+for(const v of document.querySelectorAll('[data-pct]'))v.onclick=()=>set(v.dataset.pct)
+slide.oninput=()=>set(slide.value)
+set(50);update()
+</script>
+</html>

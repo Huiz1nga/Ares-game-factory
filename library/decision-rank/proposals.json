@@ -1,0 +1,451 @@
+[
+  {
+    "binding": "1ga8ggn-ab8v12",
+    "id": "console-hyrule-warriors-age-of-calamity",
+    "source": "https://www.nintendo.com/us/store/products/hyrule-warriors-age-of-calamity-switch/",
+    "before": "tactics.sweep",
+    "after": "dispatch.sweep",
+    "why": "百科说明提到分派人手处理多处任务。比起扩展相邻领地，可考虑改为看时限分派两只飞艇。",
+    "confidence": "partial",
+    "prior": {
+      "position": 1,
+      "priority": 109,
+      "rule": "operation.tactics.sweep",
+      "grade": {
+        "key": "tactics.sweep",
+        "scope": "part",
+        "score": 1,
+        "decision": "pass",
+        "confidence": "strong",
+        "typeStrength": 0,
+        "foreground": false,
+        "anchored": false,
+        "variant": "unclear",
+        "witness": null,
+        "mixedFocus": false,
+        "rival": true,
+        "promote": false
+      }
+    },
+    "proposed": {
+      "position": 2,
+      "priority": 60,
+      "rule": "dispatch.sweep",
+      "grade": {
+        "key": "dispatch.sweep",
+        "scope": "part",
+        "score": 8,
+        "decision": "pass",
+        "confidence": "strong",
+        "typeStrength": 1,
+        "foreground": true,
+        "anchored": false,
+        "variant": null,
+        "witness": {
+          "field": "summary",
+          "at": 11,
+          "size": 23,
+          "constraint": null,
+          "context": [
+            [
+              0,
+              38
+            ]
+          ],
+          "front": true,
+          "source": "validated"
+        },
+        "mixedFocus": false,
+        "rival": false,
+        "promote": true
+      }
+    }
+  },
+  {
+    "binding": "6q5ab2-1mr1qnd",
+    "id": "console-age-of-empires-4",
+    "source": "https://store.steampowered.com/app/1466860/",
+    "before": "settle.sweep",
+    "after": "dispatch.switch",
+    "why": "百科说明提到分派人手参与生产。比起摆放设施满足居民需求，可考虑改为给备料和装箱分派信使。",
+    "confidence": "strong",
+    "prior": {
+      "position": 1,
+      "priority": 69,
+      "rule": "zh.town",
+      "grade": {
+        "key": "settle.sweep",
+        "scope": "analogy",
+        "score": 0,
+        "decision": "pass",
+        "confidence": "strong",
+        "typeStrength": 0,
+        "foreground": false,
+        "anchored": false,
+        "variant": "unclear",
+        "witness": null,
+        "mixedFocus": true,
+        "rival": true,
+        "promote": false
+      }
+    },
+    "proposed": {
+      "position": 3,
+      "priority": 60,
+      "rule": "dispatch.switch",
+      "grade": {
+        "key": "dispatch.switch",
+        "scope": "part",
+        "score": 10,
+        "decision": "pass",
+        "confidence": "strong",
+        "typeStrength": 2,
+        "foreground": true,
+        "anchored": true,
+        "variant": null,
+        "witness": {
+          "field": "summary",
+          "at": 10,
+          "size": 15,
+          "constraint": null,
+          "context": [
+            [
+              0,
+              25
+            ]
+          ],
+          "front": true,
+          "source": "validated"
+        },
+        "mixedFocus": false,
+        "rival": false,
+        "promote": true
+      }
+    }
+  },
+  {
+    "binding": "1m3bdug-15prucu",
+    "id": "west-warcraft",
+    "source": "https://us.shop.battle.net/en-us/product/warcraft-orcs-and-humans",
+    "before": "settle.switch",
+    "after": "dispatch.switch",
+    "why": "百科说明提到分派人手参与生产。比起连接供能设施，可考虑改为给备料和装箱分派信使。",
+    "confidence": "strong",
+    "prior": {
+      "position": 1,
+      "priority": 84,
+      "rule": "action.settle.switch",
+      "grade": {
+        "key": "settle.switch",
+        "scope": "analogy",
+        "score": 0,
+        "decision": "pass",
+        "confidence": "partial",
+        "typeStrength": 0,
+        "foreground": false,
+        "anchored": false,
+        "variant": "unclear",
+        "witness": null,
+        "mixedFocus": false,
+        "rival": true,
+        "promote": false
+      }
+    },
+    "proposed": {
+      "position": 2,
+      "priority": 60,
+      "rule": "dispatch.switch",
+      "grade": {
+        "key": "dispatch.switch",
+        "scope": "part",
+        "score": 10,
+        "decision": "pass",
+        "confidence": "strong",
+        "typeStrength": 2,
+        "foreground": true,
+        "anchored": true,
+        "variant": null,
+        "witness": {
+          "field": "summary",
+          "at": 21,
+          "size": 8,
+          "constraint": null,
+          "context": [
+            [
+              0,
+              40
+            ]
+          ],
+          "front": true,
+          "source": "validated"
+        },
+        "mixedFocus": false,
+        "rival": false,
+        "promote": true
+      }
+    }
+  },
+  {
+    "binding": "c5w0pc-bhx968",
+    "id": "steam-4352900",
+    "source": "https://store.steampowered.com/app/4352900/",
+    "before": "idle.sweep",
+    "after": "tactics.pulse",
+    "why": "商店资料提到布置防御塔。比起升级自动生产，可考虑改为沿路布灯防守。",
+    "confidence": "strong",
+    "prior": {
+      "position": 1,
+      "priority": 123,
+      "rule": "store.idle",
+      "grade": {
+        "key": "idle.sweep",
+        "scope": "analogy",
+        "score": 1,
+        "decision": "pass",
+        "confidence": "partial",
+        "typeStrength": 3,
+        "foreground": false,
+        "anchored": false,
+        "variant": "unclear",
+        "witness": null,
+        "mixedFocus": false,
+        "rival": false,
+        "promote": false
+      }
+    },
+    "proposed": {
+      "position": 2,
+      "priority": 113,
+      "rule": "actions.tower",
+      "grade": {
+        "key": "tactics.pulse",
+        "scope": "part",
+        "score": 10,
+        "decision": "pass",
+        "confidence": "strong",
+        "typeStrength": 2,
+        "foreground": true,
+        "anchored": true,
+        "variant": null,
+        "witness": {
+          "field": "schinese",
+          "at": 36,
+          "size": 2,
+          "constraint": [
+            38,
+            3
+          ],
+          "line": 36,
+          "front": true,
+          "source": "action-result",
+          "digest": "aa89ff1cf669984885189df70d95be8b07286e1d035b96ad107a73f356e2a652"
+        },
+        "mixedFocus": false,
+        "rival": false,
+        "promote": true
+      }
+    }
+  },
+  {
+    "binding": "y5ev8g-fybh91",
+    "id": "steam-3101040",
+    "source": "https://store.steampowered.com/app/3101040/",
+    "before": "story.sweep",
+    "after": "deduce.switch",
+    "why": "商店资料提到核对多条证据。比起选择回应并承担关系变化，可考虑改为比对图案与条纹排除不符项。",
+    "confidence": "partial",
+    "prior": {
+      "position": 1,
+      "priority": 115,
+      "rule": "action.story.sweep",
+      "grade": {
+        "key": "story.sweep",
+        "scope": "part",
+        "score": 2,
+        "decision": "pass",
+        "confidence": "partial",
+        "typeStrength": 3,
+        "foreground": false,
+        "anchored": false,
+        "variant": "unclear",
+        "witness": null,
+        "mixedFocus": false,
+        "rival": false,
+        "promote": false
+      }
+    },
+    "proposed": {
+      "position": 2,
+      "priority": 60,
+      "rule": "deduce.switch",
+      "grade": {
+        "key": "deduce.switch",
+        "scope": "part",
+        "score": 9,
+        "decision": "pass",
+        "confidence": "strong",
+        "typeStrength": 2,
+        "foreground": true,
+        "anchored": true,
+        "variant": null,
+        "witness": {
+          "field": "schinese",
+          "at": 743,
+          "size": 2,
+          "constraint": [
+            754,
+            6
+          ],
+          "inputs": [
+            [
+              723,
+              2
+            ],
+            [
+              734,
+              2
+            ]
+          ],
+          "digest": "9640d37a8fc9c499dddac9918fa88a2acae83661b9ec577c6747b1d8c5afcc4d",
+          "context": [
+            [
+              695,
+              70
+            ]
+          ],
+          "front": false,
+          "source": "validated"
+        },
+        "mixedFocus": false,
+        "rival": false,
+        "promote": true
+      }
+    }
+  },
+  {
+    "binding": "1od6m3c-1i9c26y",
+    "id": "steam-1258080",
+    "source": "https://store.steampowered.com/app/1258080/",
+    "before": "idle.sweep",
+    "after": "workshop.switch",
+    "why": "商店资料提到制作与销售。比起升级自动生产，可考虑改为烘焙卖货再投资。",
+    "confidence": "partial",
+    "prior": {
+      "position": 1,
+      "priority": 115,
+      "rule": "action.idle.sweep",
+      "grade": {
+        "key": "idle.sweep",
+        "scope": "analogy",
+        "score": 1,
+        "decision": "pass",
+        "confidence": "partial",
+        "typeStrength": 3,
+        "foreground": false,
+        "anchored": false,
+        "variant": "unclear",
+        "witness": null,
+        "mixedFocus": false,
+        "rival": false,
+        "promote": false
+      }
+    },
+    "proposed": {
+      "position": 2,
+      "priority": 107,
+      "rule": "store.business.craft",
+      "grade": {
+        "key": "workshop.switch",
+        "scope": "analogy",
+        "score": 9,
+        "decision": "pass",
+        "confidence": "partial",
+        "typeStrength": 2,
+        "foreground": true,
+        "anchored": true,
+        "variant": null,
+        "witness": {
+          "field": "english",
+          "at": 55,
+          "size": 5,
+          "constraint": [
+            101,
+            4
+          ],
+          "line": 54,
+          "front": true,
+          "source": "action-result",
+          "digest": "e46879d448f504338cf2b0ba6103557373020d71b43787d73e07eab45b69fd3b"
+        },
+        "mixedFocus": false,
+        "rival": false,
+        "promote": true
+      }
+    }
+  },
+  {
+    "binding": "1d35fjz-8agqtm",
+    "id": "steam-4714820",
+    "source": "https://store.steampowered.com/app/4714820/",
+    "before": "idle.sweep",
+    "after": "workshop.pulse",
+    "why": "商店资料提到采收后处理产物。比起升级自动生产，可考虑改为采果加工后按单交货。",
+    "confidence": "partial",
+    "prior": {
+      "position": 1,
+      "priority": 115,
+      "rule": "action.idle.sweep",
+      "grade": {
+        "key": "idle.sweep",
+        "scope": "part",
+        "score": 2,
+        "decision": "pass",
+        "confidence": "partial",
+        "typeStrength": 3,
+        "foreground": false,
+        "anchored": false,
+        "variant": "unclear",
+        "witness": null,
+        "mixedFocus": false,
+        "rival": false,
+        "promote": false
+      }
+    },
+    "proposed": {
+      "position": 3,
+      "priority": 72,
+      "rule": "zh.farm",
+      "grade": {
+        "key": "workshop.pulse",
+        "scope": "part",
+        "score": 10,
+        "decision": "pass",
+        "confidence": "strong",
+        "typeStrength": 2,
+        "foreground": true,
+        "anchored": true,
+        "variant": null,
+        "witness": {
+          "field": "schinese",
+          "at": 27,
+          "size": 7,
+          "constraint": [
+            35,
+            2
+          ],
+          "objective": [
+            39,
+            2
+          ],
+          "front": true,
+          "source": "synopsis",
+          "cue": "采收后处理产物",
+          "digest": "bfe9f988d814c1f4e730cdfaa4e99c7d69e1a536e203363bb27b2215cbad86e0"
+        },
+        "mixedFocus": false,
+        "rival": false,
+        "promote": true
+      }
+    }
+  }
+]

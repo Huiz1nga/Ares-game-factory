@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>夜城追光 · 闪避重选</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f8f8ff;--fade:#b2b4ce;--mint:#7cf4d4;--coral:#ff839d;--fog:#1b1d32;--line:#373952;--lav:#c3b4ff}
+body{margin:0;color:var(--paper);font:15px/1.52 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 18% 4%,#282445 0,transparent 49%),#10111f;min-height:100svh}
+h1,h2,p{margin:0}button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:1px solid var(--line);border-radius:12px;background:#272941;min-height:43px;padding:7px 14px;font-weight:660;user-select:none;-webkit-user-select:none}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,input:focus-visible{outline:3px solid #ffc550;outline-offset:2px}
+button:enabled:active,.pad.active{transform:translateY(1px);filter:brightness(.87)}
+@media(hover:hover){button:enabled:hover{border-color:var(--mint);filter:brightness(1.1)}}
+main{width:min(1170px,100%);margin:auto;padding:24px 24px 38px}
+header,.line,.brand,.row,.keys,.ruler,.bar,.lane,.tools,footer{display:flex;align-items:center;gap:10px}
+header,.line,.row,.bar,footer{justify-content:space-between}
+.brand{font-size:14px;font-weight:670;color:var(--lav);letter-spacing:.07em}
+.logo{width:32px;height:32px;background:var(--mint);border-radius:10px;display:grid;place-items:center;color:#152534}
+#save{background:transparent;border-color:#696786;display:flex;align-items:center;gap:7px}
+h1{margin:19px 0 4px;font-size:clamp(25px,3.1vw,36px);line-height:1.27;letter-spacing:-.025em}
+h1 span{color:var(--mint)}
+.intro,.meta,footer,small{color:var(--fade)}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr);gap:20px;margin-top:22px;align-items:start}
+.stage,.panel{min-width:0;background:#1a1c30;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 28px #0002}
+.bar{padding:12px 18px;font-size:14px;font-weight:650}
+#mode{color:var(--mint)}
+#life{color:var(--coral)}#score{color:var(--mint)}
+canvas{display:block;background:#0b1021;width:100%;height:auto;aspect-ratio:16/9}
+.deck{padding:12px 16px 16px}
+.ruler{gap:12px}
+input[type=range]{min-width:0;flex:1;width:100%;height:36px;accent-color:var(--mint);margin:0;display:block}
+#time{color:var(--fade);font-size:13px;white-space:nowrap}
+#play{min-width:103px;background:var(--mint);color:#0a2a29;border-color:transparent}
+.stream{display:flex;align-items:center;gap:11px;min-height:44px;font-size:14px}
+#pressed{font-weight:700;color:var(--lav);white-space:nowrap}
+#cue{color:var(--fade)}
+.keys{gap:12px}
+.keys button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:69px;touch-action:none;-webkit-touch-callout:none;font-size:17px;background:#343655;border-color:#525570;position:relative}
+.keys button:last-child{background:#453967;border-color:#695c9b}
+.keys .active{background:#a4f4df;color:#121228;border-color:#a4f4df}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:33px;height:32px;padding:0 8px;font:650 14px system-ui;background:#0003;border-radius:8px;box-shadow:inset 0 -2px #0002}
+.pad span{line-height:1.4}.pad small{font-weight:450;font-size:12px;display:block}.pad.active small{color:#284d53}
+#speed{min-height:36px;font-size:13px;padding:5px 9px;background:transparent}
+.footline{margin-top:10px;font-size:13px;gap:5px}
+.panel{padding:18px}
+h2{font-size:18px}
+#pin,#restore,#omit,#trace,#cancel{font-size:13px;padding:5px 10px;min-height:37px}
+.lane{width:100%;min-height:62px;padding:10px;text-align:left;justify-content:space-between;gap:6px;background:#23253b;margin-top:10px;font-size:14px}
+.lane[aria-pressed=true]{border-color:var(--mint);background:#203843}
+.lane .tag{display:grid;place-items:center;min-width:29px;height:29px;background:#393958;border-radius:9px;color:var(--lav)}
+.lane[aria-pressed=true] .tag{background:var(--mint);color:#143334}
+.lane .plan{flex:1}.lane small{font-weight:480;display:block;font-size:12px}
+.lane strong{font-size:14px;white-space:nowrap;text-align:right}
+.lane strong[data-hurt=true]{color:var(--coral)}
+#diff{margin:11px 0 0;color:#e0dcff;font-size:14px;min-height:43px}
+.edit{border-top:1px solid var(--line);padding-top:14px;margin-top:13px}
+#earlier{background:#c5b4ff;color:#201433;border-color:transparent;min-height:39px;font-size:14px;padding:5px 11px}
+.adjust{margin-top:12px}
+.adjust .line{font-size:14px}
+output{color:var(--mint);font-size:14px}
+.stepper{display:flex;align-items:center;gap:12px;margin-top:4px}
+.stepper button{min-width:41px;min-height:39px;padding:0;font-size:21px;line-height:1}
+.tools{justify-content:space-between;margin-top:12px}
+#omit[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#cancel{color:#ffe3cd}
+#saved{font-size:13px;color:var(--mint)}
+[hidden]{display:none!important}
+footer{margin-top:16px;font-size:13px}
+details{margin-top:14px;font-size:14px;color:var(--fade);background:#191b2c;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;color:var(--paper);font-weight:600}
+details p{margin:10px 0}
+#records{color:#e5e3ff}
+@media(max-width:850px){
+main{max-width:660px;padding:16px}
+.layout{grid-template-columns:1fr;gap:12px;margin-top:14px}
+h1{margin-top:12px}
+.panel{padding:15px}
+.lane{margin-top:8px}
+#diff{min-height:0}
+footer{align-items:start;flex-wrap:wrap}
+}
+@media(max-width:520px){
+main{padding:10px 11px 24px}
+header{gap:5px}
+h1{font-size:23px}
+.brand{font-size:12px;gap:6px;letter-spacing:.02em}
+.logo{width:28px;height:28px}
+#save{min-height:39px;font-size:13px;padding:4px 10px;gap:5px}
+.intro{font-size:13px}
+.panel,.deck{padding:10px 12px}
+.bar{padding:8px 12px;font-size:13px}
+.stage,.panel{border-radius:15px}
+.ruler,.line,.keys{gap:7px}
+.keys button{min-height:60px;font-size:15px;gap:6px;padding:4px}
+kbd{height:29px;padding:0 6px;min-width:28px;font-size:12px}
+.stream,.footline{font-size:12px;gap:6px;min-height:37px}
+.footline{margin-top:5px}
+#speed{flex-shrink:0;font-size:12px}
+#time{font-size:11px}
+#play{font-size:13px;padding:5px;min-width:85px;min-height:39px}
+h2{font-size:16px}
+.lane{padding:7px 8px;min-height:56px}
+.lane strong{font-size:13px}
+#diff{margin-top:8px}
+}
+@media(max-width:350px){.brand{font-size:11px}h1{font-size:21px}.keys kbd{display:none}.lane{font-size:13px}.lane .tag{min-width:23px;height:25px}.lane small{font-size:11px}#save{padding:5px 8px}.panel,.deck{padding:8px 9px}}
+@media(orientation:landscape) and (max-height:540px){
+main{max-width:1100px;padding:8px 12px}
+.layout{grid-template-columns:minmax(0,1.12fr) minmax(298px,1fr);gap:10px}
+.stage{position:sticky;top:2px}
+canvas{max-height:calc(100svh - 172px);object-fit:contain}
+.bar,.deck{padding:4px 9px}.stream{min-height:29px;font-size:12px}.keys button{min-height:44px;font-size:14px;padding:1px}
+.footline{margin:0;font-size:11px}#speed{min-height:28px;font-size:11px}#play{min-height:36px;padding:3px}
+.panel{padding:10px}
+}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 11-13h-8z" fill="currentColor"/></svg></span>夜城追光　/　091</div>
+<button id="save"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M2 13v4h16v-4"/></svg>下载可改版</button></header>
+<h1>早闪一点，能<span>保住两颗心</span>吗？</h1>
+<p class="intro">先看一次，再从同一个弯道接手，抢第二枚风能。</p>
+<p id="saved" role="status"></p>
+<div class="layout">
+<section class="stage" aria-label="同局重试">
+<div class="bar"><span id="mode"></span><div class="row"><span id="life"></span><span id="score"></span></div></div>
+<canvas aria-label="俯视夜城，角色在右侧，风能在左上方" width="960" height="540"></canvas>
+<div class="deck">
+<div class="ruler"><button id="play">▶ 看示范</button><input aria-label="从转弯处逐步回看" id="seek" type="range" min="0" max="90" value="0"><span id="time"></span></div>
+<div class="stream"><span id="pressed"></span><span id="cue"></span></div>
+<div class="keys">
+<button id="up" class="pad"><kbd>↑</kbd><span>按住上行<small>松手向左拐</small></span></button>
+<button id="dash" class="pad"><kbd>空格</kbd><span>点按闪避<small>途中按一次</small></span></button>
+</div>
+<div class="line footline"><span class="meta">按住 ↑ 重新开跑。双指或键盘操作。</span><button id="speed">¼ 倍慢放</button></div>
+</div>
+</section>
+<section class="panel" aria-label="结果和调整">
+<div class="line"><h2>同一弯道 · 两次选择</h2><button id="pin">把 B 留作 A</button></div>
+<button id="a" class="lane"><span class="tag">A</span><span class="plan"></span><strong></strong></button>
+<button id="b" class="lane"><span class="tag">B</span><span class="plan"></span><strong></strong></button>
+<p id="diff" aria-live="polite"></p>
+<div class="edit">
+<div class="line"><h2>微调 B 的按键</h2><button id="earlier">提前 7 步闪</button></div>
+<div class="adjust">
+<div class="line"><label for="flash">点下闪避</label><output id="flashTime" for="flash"></output></div>
+<div class="stepper"><button id="flashLess" aria-label="闪避提前一步">−</button><input id="flash" type="range" min="0" max="89"><button id="flashMore" aria-label="闪避推后一步">+</button></div>
+</div>
+<div class="adjust">
+<div class="line"><label for="upTime">松开 ↑ 转左</label><output id="turnTime" for="upTime"></output></div>
+<div class="stepper"><button id="upLess" aria-label="提前一步松手">−</button><input id="upTime" type="range" min="0" max="90"><button id="upMore" aria-label="晚一步松手">+</button></div>
+</div>
+<div class="tools"><button id="omit">这次不闪</button><button id="cancel" hidden>取消本次</button><button id="restore">恢复打开时</button></div>
+</div>
+</section>
+</div>
+<footer><span>急停转向 · 困难　｜　只看转弯后的 1.5 秒，每秒 60 步。</span><span>单文件离线 · 下载后还能再改</span></footer>
+<details><summary>看清每一下按键与受击</summary>
+<p>两次都从头向右走 90 步，拿到第一枚后再交给你。表中时间从此刻起算。按住 ↑ 或 W 开始，松开后自动向左，每段只接收一次闪避。闪避键转为 3 步短按。慢放只延长操作时间。</p>
+<div id="records"></div>
+<p>点 A 或 B 回看各自的路线，拖动进度条逐步核对。按键微调按 1 步计算，约为 17 毫秒。两心都掉完才算失败，片段结束不代表通关。</p>
+<button id="trace">下载两次按键与结果 JSON</button></details>
+</main>
+<script type="application/json" id="takes">{"a":{"up":24,"flash":16},"b":null}</script>
+<script type="module" src="./survival-web.mjs"></script>
+</body></html>

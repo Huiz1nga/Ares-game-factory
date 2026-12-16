@@ -1,0 +1,1767 @@
+{
+  "schema": 1,
+  "games": [
+    {
+      "slug": "desk-gp",
+      "templateId": "racing.desk_gp",
+      "name": "课桌极速 · DESK GP",
+      "category": "竞速",
+      "keywords": [
+        "课桌",
+        "书桌",
+        "玩具车",
+        "微缩",
+        "跳台",
+        "木尺",
+        "四驱",
+        "desk",
+        "micro",
+        "toy"
+      ],
+      "hook": "冲上木尺跳台，在落地前找准下一个弯心。",
+      "variations": [
+        {
+          "title": "飞跃一圈",
+          "reason": "只跑一圈，抢在对手前冲上双跳台。",
+          "patch": {
+            "trackId": "science_desk",
+            "laps": 1,
+            "jumpSlowMo": true
+          }
+        },
+        {
+          "title": "五圈拉锯",
+          "reason": "对手更快，连续五圈守住内线。",
+          "patch": {
+            "laps": 5,
+            "aiPaceScale": 1.1,
+            "jumpSlowMo": false
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "trackId",
+          "label": "书桌赛道",
+          "type": "enum",
+          "values": [
+            "classic_desk",
+            "science_desk"
+          ],
+          "applyMode": "restart",
+          "default": "classic_desk"
+        },
+        {
+          "key": "laps",
+          "label": "比赛圈数",
+          "type": "float",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "applyMode": "restart",
+          "default": 3
+        },
+        {
+          "key": "aiPaceScale",
+          "label": "对手车速系数",
+          "type": "float",
+          "min": 0.7,
+          "max": 1.25,
+          "step": 0.02,
+          "applyMode": "hot",
+          "default": 0.94
+        },
+        {
+          "key": "jumpSlowMo",
+          "label": "飞跃木尺慢镜头",
+          "type": "bool",
+          "applyMode": "hot",
+          "default": true
+        },
+        {
+          "key": "topSpeedKmh",
+          "label": "引擎最高时速",
+          "type": "float",
+          "min": 120,
+          "max": 240,
+          "step": 4,
+          "applyMode": "hot",
+          "default": 168
+        },
+        {
+          "key": "gripScale",
+          "label": "轮胎抓地系数",
+          "type": "float",
+          "min": 0.7,
+          "max": 1.4,
+          "step": 0.05,
+          "applyMode": "hot",
+          "default": 1
+        }
+      ]
+    },
+    {
+      "slug": "deep-rift",
+      "templateId": "explore.deep_rift",
+      "name": "极渊掘迹 · DEEP RIFT",
+      "category": "探索",
+      "keywords": [
+        "挖掘",
+        "考古",
+        "冰川",
+        "冰核",
+        "声呐",
+        "探索",
+        "极地",
+        "化石",
+        "ice",
+        "dig",
+        "arctic",
+        "explore"
+      ],
+      "hook": "深入冰层，判断何时敲击、何时等震动平息，在缆绳收回前挖出遗迹。",
+      "variations": [
+        {
+          "title": "耐心发掘",
+          "reason": "延长作业时间，降低每次敲击的震动。",
+          "patch": {
+            "cableTimerSec": 120,
+            "tremorPerChip": 6
+          }
+        },
+        {
+          "title": "薄冰限时",
+          "reason": "倒计时减半，失误后要等更久。",
+          "patch": {
+            "cableTimerSec": 45,
+            "tremorDecayPerSec": 4
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "cableTimerSec",
+          "label": "缆绳作业时限",
+          "type": "float",
+          "min": 30,
+          "max": 120,
+          "step": 5,
+          "applyMode": "restart",
+          "default": 90
+        },
+        {
+          "key": "tremorPerChip",
+          "label": "单次敲击震动",
+          "type": "float",
+          "min": 3,
+          "max": 15,
+          "step": 0.5,
+          "applyMode": "hot",
+          "default": 8.5
+        },
+        {
+          "key": "tremorDecayPerSec",
+          "label": "震动平息速度",
+          "type": "float",
+          "min": 2,
+          "max": 10,
+          "step": 0.2,
+          "applyMode": "hot",
+          "default": 9
+        },
+        {
+          "key": "chamberFov",
+          "label": "冰室镜头广角",
+          "type": "float",
+          "min": 30,
+          "max": 52,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 38
+        }
+      ]
+    },
+    {
+      "slug": "helios-colony",
+      "templateId": "sim.helios_colony",
+      "name": "曦光星港 · HELIOS",
+      "category": "模拟",
+      "keywords": [
+        "模拟",
+        "建造",
+        "太阳能",
+        "海岛",
+        "星港",
+        "电网",
+        "火箭",
+        "光伏",
+        "colony",
+        "sim",
+        "build",
+        "solar"
+      ],
+      "hook": "沿岛岸铺设电网，在山影盖住发电站之前攒够发射所需的电量。",
+      "variations": [
+        {
+          "title": "从容规划",
+          "reason": "多一点时间和经费，慢慢铺开电网。",
+          "patch": {
+            "durationSec": 150,
+            "startingCredits": 480
+          }
+        },
+        {
+          "title": "日落冲刺",
+          "reason": "时间更短，山影也移动得更快。",
+          "patch": {
+            "durationSec": 70,
+            "shadowSpeed": 1.4
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "durationSec",
+          "label": "日落倒计时",
+          "type": "float",
+          "min": 60,
+          "max": 180,
+          "step": 10,
+          "applyMode": "restart",
+          "default": 90
+        },
+        {
+          "key": "startingCredits",
+          "label": "初始建设经费",
+          "type": "float",
+          "min": 160,
+          "max": 800,
+          "step": 40,
+          "applyMode": "restart",
+          "default": 320
+        },
+        {
+          "key": "targetChargeKwh",
+          "label": "发射目标电量",
+          "type": "float",
+          "min": 100,
+          "max": 320,
+          "step": 20,
+          "applyMode": "restart",
+          "default": 180
+        },
+        {
+          "key": "shadowSpeed",
+          "label": "山影移动速率",
+          "type": "float",
+          "min": 0.5,
+          "max": 1.8,
+          "step": 0.1,
+          "applyMode": "hot",
+          "default": 1
+        },
+        {
+          "key": "windStrength",
+          "label": "海岛阵风强度",
+          "type": "float",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "applyMode": "hot",
+          "default": 1
+        }
+      ]
+    },
+    {
+      "slug": "star-vanguard",
+      "templateId": "shooter.star_vanguard",
+      "name": "星穹破阵 · VANGUARD",
+      "category": "空战",
+      "keywords": [
+        "空战",
+        "飞机",
+        "战机",
+        "炮艇",
+        "导弹",
+        "云海",
+        "射击",
+        "太空",
+        "母舰",
+        "flight",
+        "shooter",
+        "jet",
+        "vanguard"
+      ],
+      "hook": "在云海上方穿越交错航线，避开迎面而来的威胁。",
+      "variations": [
+        {
+          "title": "熟悉航线",
+          "reason": "减慢巡航速度，多留一点容错。",
+          "patch": {
+            "forwardSpeed": 55,
+            "maxShield": 160
+          }
+        },
+        {
+          "title": "高速穿云",
+          "reason": "高速巡航，护盾更薄，提前判断路线。",
+          "patch": {
+            "forwardSpeed": 100,
+            "maxShield": 70
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "forwardSpeed",
+          "label": "巡航飞行速度",
+          "type": "float",
+          "min": 45,
+          "max": 110,
+          "step": 5,
+          "applyMode": "hot",
+          "default": 72
+        },
+        {
+          "key": "autoFire",
+          "label": "主炮自动连射",
+          "type": "bool",
+          "applyMode": "hot",
+          "default": true
+        },
+        {
+          "key": "fireRate",
+          "label": "激光射速",
+          "type": "float",
+          "min": 5,
+          "max": 16,
+          "step": 0.5,
+          "applyMode": "hot",
+          "default": 9.5
+        },
+        {
+          "key": "maxMissileLocks",
+          "label": "导弹最大锁定数",
+          "type": "float",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 4
+        },
+        {
+          "key": "maxShield",
+          "label": "炮艇护盾上限",
+          "type": "float",
+          "min": 60,
+          "max": 220,
+          "step": 10,
+          "applyMode": "hot",
+          "default": 100
+        }
+      ]
+    },
+    {
+      "slug": "mecha-breach",
+      "templateId": "roguelite.mecha_breach",
+      "name": "铁骸突围 · BREACH",
+      "category": "肉鸽",
+      "keywords": [
+        "机甲",
+        "肉鸽",
+        "割草",
+        "虫潮",
+        "突围",
+        "幸存者",
+        "磁轨",
+        "mecha",
+        "survivor",
+        "roguelite",
+        "boss"
+      ],
+      "hook": "驾驶机甲穿过敌群，留住最后一次冲刺，从包围圈里脱身。",
+      "variations": [
+        {
+          "title": "闪避练习",
+          "reason": "打开辅助瞄准，专心找空隙。",
+          "patch": {
+            "autoAim": true,
+            "dashCooldownSec": 1.4
+          }
+        },
+        {
+          "title": "重围求生",
+          "reason": "更密的敌群，更长的冲刺间隔。",
+          "patch": {
+            "densityMultiplier": 1.6,
+            "dashCooldownSec": 4
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "moveSpeed",
+          "label": "机甲移动速度",
+          "type": "float",
+          "min": 6,
+          "max": 18,
+          "step": 0.5,
+          "applyMode": "hot",
+          "default": 12.5
+        },
+        {
+          "key": "dashCooldownSec",
+          "label": "冲刺冷却时间",
+          "type": "float",
+          "min": 0.8,
+          "max": 4.5,
+          "step": 0.2,
+          "applyMode": "hot",
+          "default": 3
+        },
+        {
+          "key": "autoAim",
+          "label": "智能辅助瞄准",
+          "type": "bool",
+          "applyMode": "hot",
+          "default": false
+        },
+        {
+          "key": "densityMultiplier",
+          "label": "敌群密度倍率",
+          "type": "float",
+          "min": 0.6,
+          "max": 2,
+          "step": 0.1,
+          "applyMode": "hot",
+          "default": 1
+        },
+        {
+          "key": "enemyHpMultiplier",
+          "label": "敌人护甲倍率",
+          "type": "float",
+          "min": 0.6,
+          "max": 2,
+          "step": 0.1,
+          "applyMode": "hot",
+          "default": 1
+        },
+        {
+          "key": "railgunDamage",
+          "label": "磁轨炮伤害",
+          "type": "float",
+          "min": 20,
+          "max": 120,
+          "step": 2,
+          "applyMode": "hot",
+          "default": 34
+        }
+      ]
+    },
+    {
+      "slug": "windward",
+      "templateId": "sim.windward",
+      "name": "乘风破浪 · WINDWARD",
+      "category": "航海",
+      "keywords": [
+        "航海",
+        "帆船",
+        "海浪",
+        "地中海",
+        "峡湾",
+        "海洋",
+        "风帆",
+        "sail",
+        "ocean",
+        "boat",
+        "wind"
+      ],
+      "hook": "迎着峡湾的风出航，调整帆角，抢在下一道涌浪前过标。",
+      "variations": [
+        {
+          "title": "顺风入门",
+          "reason": "让系统调帆，专心驶过浮标。",
+          "patch": {
+            "autoTrim": true,
+            "waveHeightM": 0.45,
+            "speedKnots": 12
+          }
+        },
+        {
+          "title": "峡湾逆风",
+          "reason": "手动调帆，在强风和大浪间找航线。",
+          "patch": {
+            "stage": "fjord_headwind_7",
+            "autoTrim": false,
+            "waveHeightM": 1.3,
+            "speedKnots": 24
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "stage",
+          "label": "航海赛道",
+          "type": "enum",
+          "values": [
+            "archipelago_regatta_6",
+            "fjord_headwind_7"
+          ],
+          "applyMode": "restart",
+          "default": "archipelago_regatta_6"
+        },
+        {
+          "key": "speedKnots",
+          "label": "海面风速",
+          "type": "float",
+          "min": 8,
+          "max": 28,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 16
+        },
+        {
+          "key": "waveHeightM",
+          "label": "涌浪浪高",
+          "type": "float",
+          "min": 0.3,
+          "max": 1.8,
+          "step": 0.05,
+          "applyMode": "hot",
+          "default": 0.95
+        },
+        {
+          "key": "autoTrim",
+          "label": "智能自动调帆",
+          "type": "bool",
+          "applyMode": "hot",
+          "default": false
+        },
+        {
+          "key": "gustBoostMult",
+          "label": "阵风加速倍率",
+          "type": "float",
+          "min": 1,
+          "max": 1.8,
+          "step": 0.05,
+          "applyMode": "hot",
+          "default": 1.35
+        }
+      ]
+    },
+    {
+      "slug": "galaxy-defense",
+      "templateId": "td.prism_bastion",
+      "name": "银河防线：守望者",
+      "category": "塔防",
+      "keywords": [
+        "塔防",
+        "炮塔",
+        "守卫",
+        "棱镜",
+        "激光",
+        "迷宫",
+        "波次",
+        "tower",
+        "defense",
+        "td",
+        "银河",
+        "黑曜"
+      ],
+      "hook": "找出敌群的必经之路，用棱镜把一束光折进整条航道。",
+      "variations": [
+        {
+          "title": "自由布阵",
+          "reason": "用充足的资金，自己规划迷宫。",
+          "patch": {
+            "mode": "maze_builder",
+            "theme": "cyber_circuit",
+            "startingGold": 500
+          }
+        },
+        {
+          "title": "精打细算",
+          "reason": "少一些本金，靠折射守住航道。",
+          "patch": {
+            "startingGold": 180,
+            "laserBounceCount": 5
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "theme",
+          "label": "战场主题",
+          "type": "enum",
+          "values": [
+            "obsidian_prism",
+            "desert_relay",
+            "cyber_circuit"
+          ],
+          "applyMode": "hot",
+          "default": "obsidian_prism"
+        },
+        {
+          "key": "mode",
+          "label": "布防模式",
+          "type": "enum",
+          "values": [
+            "fixed_lane",
+            "maze_builder"
+          ],
+          "applyMode": "restart",
+          "default": "fixed_lane"
+        },
+        {
+          "key": "enemyHpMult",
+          "label": "敌军血量倍率",
+          "type": "float",
+          "min": 0.5,
+          "max": 2.5,
+          "step": 0.1,
+          "applyMode": "hot",
+          "default": 1
+        },
+        {
+          "key": "enemySpeedMult",
+          "label": "敌军移速倍率",
+          "type": "float",
+          "min": 0.6,
+          "max": 1.8,
+          "step": 0.1,
+          "applyMode": "hot",
+          "default": 1
+        },
+        {
+          "key": "startingGold",
+          "label": "开局启动资金",
+          "type": "float",
+          "min": 120,
+          "max": 800,
+          "step": 20,
+          "applyMode": "restart",
+          "default": 280
+        },
+        {
+          "key": "laserBounceCount",
+          "label": "棱镜折射次数",
+          "type": "float",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 3
+        },
+        {
+          "key": "towerCostMult",
+          "label": "造塔成本倍率",
+          "type": "float",
+          "min": 0.5,
+          "max": 1.6,
+          "step": 0.1,
+          "applyMode": "hot",
+          "default": 1
+        }
+      ]
+    },
+    {
+      "slug": "bumper-arena",
+      "templateId": "party.bumper_arena",
+      "name": "碰碰星环",
+      "category": "派对",
+      "keywords": [
+        "派对",
+        "碰碰",
+        "击飞",
+        "乱斗",
+        "六边",
+        "陨石",
+        "冰面",
+        "party",
+        "bumper",
+        "knockout",
+        "arena"
+      ],
+      "hook": "在不断缩小的擂台上抢占中心，趁对手失去平衡时把它撞出场外。",
+      "variations": [
+        {
+          "title": "冰面滑行",
+          "reason": "摩擦更小，一撞就飞得更远。",
+          "patch": {
+            "artPreset": "cryo_ice",
+            "frictionMult": 0.5,
+            "knockbackMult": 1.8
+          }
+        },
+        {
+          "title": "陨石求生",
+          "reason": "在陨石之间找安全落脚点。",
+          "patch": {
+            "mode": "meteor_survival",
+            "meteorIntervalSec": 2
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "artPreset",
+          "label": "竞技场风格",
+          "type": "enum",
+          "values": [
+            "cloud_glass",
+            "cryo_ice",
+            "magma_hex"
+          ],
+          "applyMode": "hot",
+          "default": "cloud_glass"
+        },
+        {
+          "key": "mode",
+          "label": "派对模式",
+          "type": "enum",
+          "values": [
+            "ring_knockout",
+            "meteor_survival",
+            "crown_hold"
+          ],
+          "applyMode": "restart",
+          "default": "ring_knockout"
+        },
+        {
+          "key": "knockbackMult",
+          "label": "撞击击飞倍率",
+          "type": "float",
+          "min": 0.5,
+          "max": 2.2,
+          "step": 0.1,
+          "applyMode": "hot",
+          "default": 1
+        },
+        {
+          "key": "frictionMult",
+          "label": "地面摩擦系数",
+          "type": "float",
+          "min": 0.4,
+          "max": 1.8,
+          "step": 0.1,
+          "applyMode": "hot",
+          "default": 1
+        },
+        {
+          "key": "dashCooldownSec",
+          "label": "冲刺冷却",
+          "type": "float",
+          "min": 0.8,
+          "max": 4,
+          "step": 0.2,
+          "applyMode": "hot",
+          "default": 2
+        },
+        {
+          "key": "meteorIntervalSec",
+          "label": "陨石坠落间隔",
+          "type": "float",
+          "min": 1.2,
+          "max": 6,
+          "step": 0.2,
+          "applyMode": "hot",
+          "default": 3.2
+        }
+      ]
+    },
+    {
+      "slug": "card-dushen",
+      "templateId": "tabletop.space_cards",
+      "name": "我不是赌神",
+      "category": "牌桌",
+      "keywords": [
+        "扑克",
+        "德州",
+        "21点",
+        "二十一点",
+        "黑杰克",
+        "斗地主",
+        "牌桌",
+        "荷官",
+        "赌神",
+        "筹码",
+        "poker",
+        "blackjack",
+        "cards"
+      ],
+      "hook": "挑一种牌桌规则，观察出牌节奏，在倒计时前做决定。",
+      "variations": [
+        {
+          "title": "三人斗地主",
+          "reason": "留足思考时间，练习记牌和配合。",
+          "patch": {
+            "mode": "doudizhu_3p",
+            "turnTimerSec": 35
+          }
+        },
+        {
+          "title": "快节奏牌局",
+          "reason": "切换德州玩法，每次只有十秒考虑。",
+          "patch": {
+            "mode": "texas_holdem",
+            "turnTimerSec": 10
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "theme",
+          "label": "场馆主题",
+          "type": "enum",
+          "values": [
+            "space_holo",
+            "macau_vip",
+            "wild_west"
+          ],
+          "applyMode": "hot",
+          "default": "space_holo"
+        },
+        {
+          "key": "mode",
+          "label": "牌局玩法",
+          "type": "enum",
+          "values": [
+            "blackjack_21",
+            "texas_holdem",
+            "doudizhu_3p"
+          ],
+          "applyMode": "restart",
+          "default": "blackjack_21"
+        },
+        {
+          "key": "startingChips",
+          "label": "初始筹码",
+          "type": "float",
+          "min": 500,
+          "max": 10000,
+          "step": 250,
+          "applyMode": "restart",
+          "default": 2000
+        },
+        {
+          "key": "minBet",
+          "label": "最小底注",
+          "type": "float",
+          "min": 10,
+          "max": 200,
+          "step": 5,
+          "applyMode": "restart",
+          "default": 25
+        },
+        {
+          "key": "turnTimerSec",
+          "label": "行动限时",
+          "type": "float",
+          "min": 10,
+          "max": 45,
+          "step": 5,
+          "applyMode": "hot",
+          "default": 20
+        },
+        {
+          "key": "skillCardsEnabled",
+          "label": "技能牌加倍",
+          "type": "bool",
+          "applyMode": "restart",
+          "default": true
+        }
+      ]
+    },
+    {
+      "slug": "neon-pinball",
+      "templateId": "arcade.neon_pinball",
+      "name": "极光弹珠",
+      "category": "街机",
+      "keywords": [
+        "弹珠",
+        "台球",
+        "太空台球",
+        "桌球",
+        "街机",
+        "八球",
+        "九球",
+        "翻板",
+        "pinball",
+        "billiards",
+        "pool",
+        "arcade"
+      ],
+      "hook": "看准反弹角度，卡着节拍翻起挡板，让弹珠留在台面上。",
+      "variations": [
+        {
+          "title": "月球弹珠",
+          "reason": "重力更小，五颗球慢慢练。",
+          "patch": {
+            "ballsPerRun": 5,
+            "gravityScale": 0.75
+          }
+        },
+        {
+          "title": "水晶台球",
+          "reason": "换成台球桌，控制击球角度。",
+          "patch": {
+            "mode": "space_billiards",
+            "theme": "crystal_lounge"
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "mode",
+          "label": "街机模式",
+          "type": "enum",
+          "values": [
+            "cyber_pinball",
+            "space_billiards"
+          ],
+          "applyMode": "restart",
+          "default": "cyber_pinball"
+        },
+        {
+          "key": "theme",
+          "label": "场景皮肤",
+          "type": "enum",
+          "values": [
+            "tokyo_arcade",
+            "mars_base",
+            "crystal_lounge"
+          ],
+          "applyMode": "hot",
+          "default": "tokyo_arcade"
+        },
+        {
+          "key": "gravityScale",
+          "label": "台面重力倍率",
+          "type": "float",
+          "min": 0.6,
+          "max": 1.6,
+          "step": 0.05,
+          "applyMode": "hot",
+          "default": 1
+        },
+        {
+          "key": "bouncinessMult",
+          "label": "碰撞弹性倍率",
+          "type": "float",
+          "min": 0.7,
+          "max": 1.5,
+          "step": 0.05,
+          "applyMode": "hot",
+          "default": 1
+        },
+        {
+          "key": "ballsPerRun",
+          "label": "单局弹珠数",
+          "type": "float",
+          "min": 1,
+          "max": 7,
+          "step": 1,
+          "applyMode": "restart",
+          "default": 3
+        },
+        {
+          "key": "flipperStrength",
+          "label": "翻板击打力度",
+          "type": "float",
+          "min": 0.7,
+          "max": 1.5,
+          "step": 0.05,
+          "applyMode": "hot",
+          "default": 1
+        }
+      ]
+    },
+    {
+      "slug": "neonrush",
+      "templateId": "racing.neonrush",
+      "name": "霓虹狂飙",
+      "category": "竞速",
+      "keywords": [
+        "赛车",
+        "漂移",
+        "超跑",
+        "警车",
+        "追击",
+        "霓虹",
+        "雨夜",
+        "氮气",
+        "racing",
+        "drift",
+        "car",
+        "speed"
+      ],
+      "hook": "开上滨海公路，挑准出弯时机，用一次加速甩开追兵。",
+      "variations": [
+        {
+          "title": "自由练漂",
+          "reason": "关掉追击，在三环赛里多跑两圈。",
+          "patch": {
+            "policeEnabled": false,
+            "fullModeLaps": 5
+          }
+        },
+        {
+          "title": "极速追逐",
+          "reason": "更快的车，更难甩掉的对手。",
+          "patch": {
+            "topSpeedKmh": 320,
+            "nitroTopSpeedKmh": 370,
+            "policeEnabled": true,
+            "pitAggression": 1.3
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "topSpeedKmh",
+          "label": "常规极速",
+          "type": "float",
+          "min": 180,
+          "max": 340,
+          "step": 5,
+          "applyMode": "hot",
+          "default": 245
+        },
+        {
+          "key": "nitroTopSpeedKmh",
+          "label": "氮气极速",
+          "type": "float",
+          "min": 220,
+          "max": 380,
+          "step": 5,
+          "applyMode": "hot",
+          "default": 295
+        },
+        {
+          "key": "gripDrift",
+          "label": "漂移抓地力",
+          "type": "float",
+          "min": 3,
+          "max": 8,
+          "step": 0.2,
+          "applyMode": "hot",
+          "default": 5.4
+        },
+        {
+          "key": "policeEnabled",
+          "label": "警车追击围堵",
+          "type": "bool",
+          "applyMode": "hot",
+          "default": true
+        },
+        {
+          "key": "pitAggression",
+          "label": "警车拦截凶度",
+          "type": "float",
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.02,
+          "applyMode": "hot",
+          "default": 0.78
+        },
+        {
+          "key": "fullModeLaps",
+          "label": "三环赛圈数",
+          "type": "float",
+          "min": 1,
+          "max": 9,
+          "step": 1,
+          "applyMode": "restart",
+          "default": 3
+        }
+      ]
+    },
+    {
+      "slug": "alpine-line",
+      "templateId": "original.alpine_line",
+      "name": "燃雪山脊 · ALPINE LINE",
+      "category": "滑雪",
+      "keywords": [
+        "滑雪",
+        "雪山",
+        "雪坡",
+        "滑降",
+        "单板",
+        "雪道",
+        "冬奥"
+      ],
+      "hook": "沿山脊压弯过旗门，飞出雪台，在落日里抓板腾空。",
+      "variations": [
+        {
+          "title": "雪原初行",
+          "reason": "宽旗门，慢速入弯。",
+          "patch": {
+            "speed": 15,
+            "gateWidth": 14,
+            "target": 7
+          }
+        },
+        {
+          "title": "山巅速降",
+          "reason": "窄门高速连穿，提前预判。",
+          "patch": {
+            "speed": 32,
+            "gateWidth": 7,
+            "target": 18
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "speed",
+          "label": "滑行速度",
+          "type": "float",
+          "min": 12,
+          "max": 36,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 22
+        },
+        {
+          "key": "gateWidth",
+          "label": "旗门宽度",
+          "type": "float",
+          "min": 6,
+          "max": 16,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 9
+        },
+        {
+          "key": "target",
+          "label": "目标旗门",
+          "type": "float",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 12
+        }
+      ]
+    },
+    {
+      "slug": "ink-flight",
+      "templateId": "original.ink_flight",
+      "name": "云岫归鹤 · PAPER WINGS",
+      "category": "飞行",
+      "keywords": [
+        "白鹤",
+        "水墨",
+        "国风",
+        "山水",
+        "飞鸟",
+        "仙鹤",
+        "金环"
+      ],
+      "hook": "借一缕风越过松岭，穿过落日下的金环。",
+      "variations": [
+        {
+          "title": "烟雨慢行",
+          "reason": "舒缓横移，慢慢掌握升降。",
+          "patch": {
+            "speed": 160,
+            "lift": 7,
+            "target": 6
+          }
+        },
+        {
+          "title": "乘风掠影",
+          "reason": "加快掠过山峰的速度。",
+          "patch": {
+            "speed": 315,
+            "lift": 10,
+            "target": 18
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "speed",
+          "label": "飞行速度",
+          "type": "float",
+          "min": 140,
+          "max": 360,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 240
+        },
+        {
+          "key": "lift",
+          "label": "升力",
+          "type": "float",
+          "min": 4,
+          "max": 12,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 8
+        },
+        {
+          "key": "target",
+          "label": "目标光环",
+          "type": "float",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 12
+        }
+      ]
+    },
+    {
+      "slug": "tide-town",
+      "templateId": "original.tide_town",
+      "name": "潮汐小镇 · TIDE TOWN",
+      "category": "建造",
+      "keywords": [
+        "海港",
+        "小镇",
+        "建造",
+        "城建",
+        "城市",
+        "开拓",
+        "海岛",
+        "灯塔"
+      ],
+      "hook": "从灯塔旁的一块空地出发，经营一座海港。",
+      "variations": [
+        {
+          "title": "度假海岸",
+          "reason": "给新岛充足预算，轻松发展。",
+          "patch": {
+            "budget": 46,
+            "income": 5,
+            "target": 130
+          }
+        },
+        {
+          "title": "寸土寸金",
+          "reason": "用更少的资金规划相邻建筑。",
+          "patch": {
+            "budget": 22,
+            "income": 2,
+            "target": 210
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "budget",
+          "label": "启动预算",
+          "type": "float",
+          "min": 16,
+          "max": 50,
+          "step": 1,
+          "applyMode": "restart",
+          "default": 28
+        },
+        {
+          "key": "income",
+          "label": "基础收益",
+          "type": "float",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 3
+        },
+        {
+          "key": "target",
+          "label": "目标繁荣度",
+          "type": "float",
+          "min": 80,
+          "max": 360,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 180
+        }
+      ]
+    },
+    {
+      "slug": "koi-pond",
+      "templateId": "original.koi_pond",
+      "name": "锦池物语 · KOI JOURNAL",
+      "category": "摄影",
+      "keywords": [
+        "锦鲤",
+        "池塘",
+        "摄影",
+        "图鉴",
+        "荷花",
+        "拍照",
+        "鱼塘",
+        "找鱼"
+      ],
+      "hook": "穿过荷叶间的光斑，捕捉指定花色的锦鲤。",
+      "variations": [
+        {
+          "title": "初夏赏鱼",
+          "reason": "锦鲤放慢速度，练习构图。",
+          "patch": {
+            "fishCount": 10,
+            "speed": 42,
+            "target": 5
+          }
+        },
+        {
+          "title": "游鱼掠影",
+          "reason": "在更密集的鱼群里抓拍。",
+          "patch": {
+            "fishCount": 18,
+            "speed": 98,
+            "target": 12
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "fishCount",
+          "label": "鱼群数量",
+          "type": "float",
+          "min": 6,
+          "max": 20,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 12
+        },
+        {
+          "key": "speed",
+          "label": "游泳速度",
+          "type": "float",
+          "min": 30,
+          "max": 130,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 70
+        },
+        {
+          "key": "target",
+          "label": "拍摄目标",
+          "type": "float",
+          "min": 4,
+          "max": 16,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 8
+        }
+      ]
+    },
+    {
+      "slug": "glass-orbit",
+      "templateId": "original.glass_orbit",
+      "name": "琉璃天平 · GLASS ORBIT",
+      "category": "物理",
+      "keywords": [
+        "琉璃",
+        "玻璃",
+        "叠塔",
+        "叠高",
+        "平衡",
+        "高塔",
+        "堆叠"
+      ],
+      "hook": "对准下一次落点，把彩色玻璃叠向高空。",
+      "variations": [
+        {
+          "title": "稳稳落下",
+          "reason": "缓慢移动，缩小摆幅。",
+          "patch": {
+            "speed": 3,
+            "sway": 2,
+            "target": 7
+          }
+        },
+        {
+          "title": "高空偏摆",
+          "reason": "在大摆幅里找到重合瞬间。",
+          "patch": {
+            "speed": 7,
+            "sway": 6,
+            "target": 17
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "speed",
+          "label": "移动速度",
+          "type": "float",
+          "min": 2,
+          "max": 9,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 5
+        },
+        {
+          "key": "sway",
+          "label": "摆动幅度",
+          "type": "float",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 4
+        },
+        {
+          "key": "target",
+          "label": "目标层数",
+          "type": "float",
+          "min": 5,
+          "max": 22,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 12
+        }
+      ]
+    },
+    {
+      "slug": "pulse-garden",
+      "templateId": "original.pulse_garden",
+      "name": "律动花园 · PULSE GARDEN",
+      "category": "音游",
+      "keywords": [
+        "音游",
+        "音符",
+        "节奏",
+        "音乐",
+        "钢琴",
+        "节拍",
+        "舞曲",
+        "打歌"
+      ],
+      "hook": "跟着旋律落指，让花火在节拍中绽开。",
+      "variations": [
+        {
+          "title": "夜间慢拍",
+          "reason": "宽松判定，听清每一拍。",
+          "patch": {
+            "bpm": 82,
+            "windowMs": 260,
+            "target": 18
+          }
+        },
+        {
+          "title": "花火狂想",
+          "reason": "跟紧快速旋律，挑战精准击拍。",
+          "patch": {
+            "bpm": 140,
+            "windowMs": 115,
+            "target": 48
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "bpm",
+          "label": "节拍速度",
+          "type": "float",
+          "min": 70,
+          "max": 150,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 105
+        },
+        {
+          "key": "windowMs",
+          "label": "判定窗口",
+          "type": "float",
+          "min": 90,
+          "max": 300,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 170
+        },
+        {
+          "key": "target",
+          "label": "目标命中",
+          "type": "float",
+          "min": 12,
+          "max": 64,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 30
+        }
+      ]
+    },
+    {
+      "slug": "velvet-bloom",
+      "templateId": "original.velvet_bloom",
+      "name": "繁花宝匣 · VELVET BLOOM",
+      "category": "消除",
+      "keywords": [
+        "宝石",
+        "消除",
+        "连线",
+        "连消",
+        "拼花",
+        "三消",
+        "连锁"
+      ],
+      "hook": "沿同色宝石划出长链，解开彩窗花纹。",
+      "variations": [
+        {
+          "title": "珠光练习",
+          "reason": "两颗就能连，给自己更多步数。",
+          "patch": {
+            "moves": 28,
+            "chain": 2,
+            "target": 400
+          }
+        },
+        {
+          "title": "大师长链",
+          "reason": "仔细规划每一次连线。",
+          "patch": {
+            "moves": 18,
+            "chain": 4,
+            "target": 800
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "moves",
+          "label": "可用步数",
+          "type": "float",
+          "min": 10,
+          "max": 35,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 20
+        },
+        {
+          "key": "chain",
+          "label": "最短连线",
+          "type": "float",
+          "min": 2,
+          "max": 5,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 3
+        },
+        {
+          "key": "target",
+          "label": "目标分数",
+          "type": "float",
+          "min": 250,
+          "max": 1200,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 600
+        }
+      ]
+    },
+    {
+      "slug": "binary-tide",
+      "templateId": "original.binary_tide",
+      "name": "引力潮汐 · BINARY TIDE",
+      "category": "轨道",
+      "keywords": [
+        "万有引力",
+        "引力",
+        "双星",
+        "星门",
+        "轨道",
+        "行星",
+        "星球",
+        "探测器"
+      ],
+      "hook": "拖出一条绕过巨行星的弧线，把探测器送进星门。",
+      "variations": [
+        {
+          "title": "低重力航道",
+          "reason": "扩大星门，练习抛出弧线。",
+          "patch": {
+            "gravity": 55,
+            "radius": 62,
+            "target": 3
+          }
+        },
+        {
+          "title": "潮汐捕获",
+          "reason": "靠强引力绕行，穿越小型星门。",
+          "patch": {
+            "gravity": 155,
+            "radius": 30,
+            "target": 6
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "gravity",
+          "label": "引力强度",
+          "type": "float",
+          "min": 40,
+          "max": 180,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 100
+        },
+        {
+          "key": "radius",
+          "label": "星门半径",
+          "type": "float",
+          "min": 24,
+          "max": 68,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 42
+        },
+        {
+          "key": "target",
+          "label": "目标穿越",
+          "type": "float",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 4
+        }
+      ]
+    },
+    {
+      "slug": "sun-vault",
+      "templateId": "original.sun_vault",
+      "name": "日冕圣城 · SUN VAULT",
+      "category": "光路",
+      "keywords": [
+        "光路",
+        "铜镜",
+        "反射",
+        "古城",
+        "圣城",
+        "神殿",
+        "日冕",
+        "解谜"
+      ],
+      "hook": "转动古城的铜镜，让一束阳光抵达沉睡的神殿。",
+      "variations": [
+        {
+          "title": "遗迹巡游",
+          "reason": "开启更多提示，解开第一层。",
+          "patch": {
+            "moves": 36,
+            "target": 1,
+            "hints": 6
+          }
+        },
+        {
+          "title": "无声祭典",
+          "reason": "只凭光束判断反射方向。",
+          "patch": {
+            "moves": 20,
+            "target": 4,
+            "hints": 0
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "moves",
+          "label": "旋转次数",
+          "type": "float",
+          "min": 19,
+          "max": 44,
+          "step": 1,
+          "applyMode": "restart",
+          "default": 24
+        },
+        {
+          "key": "target",
+          "label": "遗迹层数",
+          "type": "float",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 3
+        },
+        {
+          "key": "hints",
+          "label": "提示次数",
+          "type": "float",
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 3
+        }
+      ]
+    },
+    {
+      "slug": "tea-atelier",
+      "templateId": "original.tea_atelier",
+      "name": "暮色茶寮 · TEA ATELIER",
+      "category": "经营",
+      "keywords": [
+        "奶茶",
+        "饮品",
+        "咖啡店",
+        "调饮",
+        "茶寮",
+        "果汁",
+        "餐厅",
+        "经营",
+        "饮料"
+      ],
+      "hook": "按订单调配一杯分层特饮，收好客人的每一颗星。",
+      "variations": [
+        {
+          "title": "午后小店",
+          "reason": "慢慢倒入，给每层留点余量。",
+          "patch": {
+            "flow": 50,
+            "tolerance": 24,
+            "target": 3
+          }
+        },
+        {
+          "title": "晚间高峰",
+          "reason": "加快出杯速度，精确对齐刻度。",
+          "patch": {
+            "flow": 115,
+            "tolerance": 9,
+            "target": 6
+          }
+        }
+      ],
+      "params": [
+        {
+          "key": "flow",
+          "label": "注入速度",
+          "type": "float",
+          "min": 40,
+          "max": 130,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 74
+        },
+        {
+          "key": "tolerance",
+          "label": "刻度容差",
+          "type": "float",
+          "min": 6,
+          "max": 28,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 14
+        },
+        {
+          "key": "target",
+          "label": "订单目标",
+          "type": "float",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "applyMode": "hot",
+          "default": 4
+        }
+      ]
+    }
+  ]
+}

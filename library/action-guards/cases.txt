@@ -1,0 +1,109 @@
+# group|utterance|prior tokens|expected active tokens|expected retired codes|required inactive classifications|gate
+必须|我要的动作必须是推箱子|-|+logic.sweep|-|-|ok
+必须|一定得自己踩踏板开路|-|+logic.switch|-|-|ok
+必须|过关后换旧牌是非有不可的|-|+deck.switch|-|-|ok
+必须|得有过弯，能不能加速再说|-|+drive.sweep|-|-|ask
+必须|非搭桥不可|-|+construct.sweep|-|-|ok
+必须|一定要有卡牌，别回收手牌|-|+deck -deck.sweep|-|-|ok
+必须|必须派人送货|-|+dispatch.sweep|-|-|ok
+必须|务必自己下潜采贝|-|+expedition.sweep|-|-|ok
+必须|没有组牌就不行|-|+deck.switch|-|-|ok
+必须|推箱子必须有，踩踏板也必须有|-|+logic.sweep +logic.switch|-|-|ask
+必须|必须多人同屏抢订单|-|-|-|-|ask
+必须|必须能按住跳得更高|-|+jump.pulse|-|-|ok
+禁止|先别做搭桥|-|-construct.sweep|-|-|ok
+禁止|推木箱这一段不要了|-|-logic.sweep|-|-|ok
+禁止|不要开车，改玩推箱子|-|-drive ?logic.sweep|-|-|ok
+禁止|别踩踏板但我想推箱子|-|-logic.switch ?logic.sweep|-|-|ok
+禁止|换牌就算了，回收手牌可以|-|-deck.switch ?deck.sweep|-|-|ok
+禁止|不许做竞速，也别做飞行|-|-drive -fly|-|-|ok
+禁止|禁止塔防，保留走格拦截|-|-tactics.pulse =tactics.switch|-|-|ok
+禁止|别加搭桥、推箱子和射门|-|-construct.sweep -logic.sweep -sport.sweep|-|-|ok
+禁止|不想跑酷，只要射门|-|-jump ?sport.sweep|-|-|ok
+禁止|去掉整理物品|-|-collect.switch|-|-|ok
+禁止|不能靠长按来控制，别给我默认改手感|-|-@hold|-|-|ok
+禁止|拒绝做自动寻路|-|-|-|-|ask
+背景|赛车只当背景，我要推箱子|-|?logic.sweep|-|background|ok
+背景|搭桥。刚才这个只是背景，玩家踩踏板|-|?logic.switch|construct.sweep|background|ok
+背景|过场在送货，我亲自开车|-|?drive|-|background|ok
+背景|别把拍照当玩法，只是画面参考|-|-aim|-|background|ok
+背景|“必须推箱”只是墙上写的字，我要打拍子|-|?pulse.pulse|-|background|ok
+背景|画风参考《推箱》，但我得搭桥|-|+construct.sweep|-|background|ok
+背景|主角在封面上射门，实际想玩网球回击|-|?sport.switch|-|background|ok
+背景|那个踩踏板的镜头就当布景|-|-|-|background|ok
+背景|说句台词：不要换牌。我要换牌|-|?deck.switch|-|background|ok
+背景|跳上平台只是在演示，操作还是搭桥|-|?construct.sweep|-|background|ok
+背景|画面要霓虹，玩法必须回收手牌|-|+deck.sweep|-|background|ok
+背景|灯光是环境，必须自己给矿场供电|-|+settle.switch|-|background|ok
+主体|队友负责送货，我来搭桥|-|?construct.sweep|-|other|ok
+主体|我踩踏板，朋友推箱子|-|?logic.switch|-|other|ok
+主体|让电脑去赛车，轮到我就送货|-|?dispatch.sweep|-|other|ok
+主体|NPC 自己开车过弯，玩家必须躲追兵|-|+survive.sweep|-|other|ok
+主体|旁边人在拍照，我自己要踢点球|-|?sport.sweep|-|other|ok
+主体|队友说别盖房，实际我要盖房子|-|?settle.sweep|-|other|ok
+主体|他必须去搭桥，我不要换牌|-|-deck.switch|-|other|ok
+主体|看主播在推箱子，踩踏板，我要做光路拼图|-|?circuit.sweep|-|other|ok
+主体|我让信使去送货，我只负责拍照|-|?aim|-|other|ok
+主体|我必须派信使送货|-|+dispatch.sweep|-|-|ok
+主体|其他人说：必须开车。我就想打拍子|-|?pulse.pulse|-|other|ok
+主体|朋友负责报价我来榨汁|-|?workshop.pulse|-|other|ok
+纠正|我想推箱子，啊说错了，踩踏板|-|?logic.switch|logic.sweep|-|ok
+纠正|要过弯，改成搭桥|-|?construct.sweep|drive.sweep|-|ok
+纠正|我刚说错了，改成做射门|-|?sport.sweep|-|-|ok
+纠正|先搭桥，再推箱子，刚说错了，换成送货|-|?construct.sweep >dispatch.sweep|logic.sweep|-|ask
+纠正|不要搭桥，哎我说反了，要搭桥|-|?construct.sweep|construct.sweep|-|ok
+纠正|别做推箱子，改成踩踏板|-|-logic.sweep ?logic.switch|-|-|ok
+纠正|我要射门，改做推箱子，最后改成换牌|-|?deck.switch|sport.sweep logic.sweep|-|ok
+纠正|把原来的搭桥换成围池|~construct.sweep|?construct.pulse|construct.sweep|-|ok
+纠正|说错了|-|-|-|-|ask
+纠正|必须保留推箱子，改成踩踏板|-|=logic.sweep ?logic.switch|-|-|ask
+纠正|本来想开车，现在改成下潜采贝|-|?expedition.sweep|-|history|ok
+纠正|先别做射门，我又改主意了，想玩射门|-|?sport.sweep|sport.sweep|-|ok
+继承|原玩法别动，换成夜景|~deck.pulse|~deck.pulse =deck.pulse|-|background|ok
+继承|接着用之前的操作|~logic.switch -drive|~logic.switch -drive =logic.switch|-|-|ok
+继承|保留玩法|-|-|-|-|ask
+继承|手感改成灵敏，别动玩法|~quest.switch|~quest.switch =quest.switch|-|background|ok
+继承|改成开车|~jump.sweep -drive|-drive ?drive|jump.sweep|-|ask
+继承|换成飞行|~drive.sweep =drive.sweep|~drive.sweep =drive.sweep ?fly|-|-|ask
+继承|保留推箱子，再加踩踏板|~logic.sweep|~logic.sweep =logic.sweep >logic.switch|-|-|ask
+继承|不要再推箱子|~logic.sweep|~logic.sweep -logic.sweep|-|-|ask
+继承|我只想改画面|~sport.switch +sport|~sport.switch +sport =sport.switch|-|background|ok
+继承|继续用上一版|~construct.pulse -deck|~construct.pulse -deck =construct.pulse|-|-|ok
+继承|别改成送货|~jump.switch|~jump.switch =jump.switch|-|-|ok
+继承|取消之前对搭桥的禁令，想搭桥|-construct.sweep -drive|-drive ?construct.sweep|construct.sweep|-|ok
+先后|先推箱子，再踩踏板|-|?logic.sweep >logic.switch|-|-|ask
+先后|先踩踏板然后搭桥|-|?logic.switch >construct.sweep|-|-|ask
+先后|保留换牌，之后再做射门|-|=deck.switch >sport.sweep|-|-|ask
+先后|再做个派人送货|~construct.sweep|~construct.sweep >dispatch.sweep|-|-|ask
+先后|我想先搭桥再送货|-|?construct.sweep >dispatch.sweep|-|-|ask
+先后|先推箱子，再推箱子|-|?logic.sweep >logic.sweep|-|-|ask
+先后|先采木再做板交货|-|?workshop.sweep|-|-|ok
+先后|回收手牌补能量再出牌|-|?deck.sweep|-|-|ok
+先后|先给水果报价，再搭桥|-|?workshop.switch >construct.sweep|-|-|ask
+先后|再做滑翔穿环|-|>fly.sweep|-|-|ask
+先后|再把背景改成蓝色|~fly.switch|~fly.switch|-|background|ok
+先后|做完这个再开车|-|>drive|-|-|ask
+牌与替换|把牌组里的旧牌换新牌|-|?deck.switch|-|-|ok
+牌与替换|过关的时候把这张卡换成新卡|-|?deck.switch|-|-|ok
+牌与替换|别把旧牌换成新牌|-|-deck.switch|-|-|ok
+牌与替换|必须把手里的牌换成新牌|-|+deck.switch|-|-|ok
+牌与替换|拿绳子换灯油|-|?story.pulse|-|-|ok
+牌与替换|把两件物品调换位置|-|?collect.switch|-|-|ok
+牌与替换|别换玩法，我说的是换牌|~deck.switch|~deck.switch =deck.switch ?deck.switch|-|-|ok
+牌与替换|把回收手牌改成替换旧牌|~deck.sweep|?deck.switch|deck.sweep|-|ok
+牌与替换|把新牌加入卡组或者替换旧牌|-|?deck.switch|-|-|ok
+牌与替换|想换个牌组玩法|-|-|-|-|ask
+牌与替换|不需要把牌全换掉，只换一张|-|-|-|-|ask
+牌与替换|不能换卡，只能回收手牌|-|-deck.switch +deck.sweep|-|-|ok
+冲突|必须开车，但禁止竞速|-|+drive -drive|-|-|ask
+冲突|我想射门。别做射门|-|?sport.sweep -sport.sweep|-|-|ask
+冲突|我不是不想推箱子|-|-|-|-|ask
+冲突|不要只做推箱子|-|-|-|-|ask
+冲突|想要开车还是想要滑翔我还没决定|-|-|-|-|ask
+冲突|你觉得要不要换牌？|-|-|-|-|ask
+冲突|也许可以送货|-|-|-|-|ask
+冲突|如果时间够再做搭桥|-|-|-|-|ask
+冲突|不能不搭桥|-|-|-|-|ask
+冲突|我不反对做推箱子|-|-|-|-|ask
+冲突|必须保留原玩法，但又别做搭桥|~construct.sweep|~construct.sweep =construct.sweep -construct.sweep|-|-|ask
+冲突|我要换牌，你别替我决定|-|?deck.switch|-|-|ask

@@ -1,0 +1,47 @@
+#cine .sportline{grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+#cine .sportline button:focus:not(:focus-visible){outline:none}
+#cine .sportline button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#cine .sportline button{gap:10px;min-height:78px}
+#cine .sportline b{font-size:15px}
+#cine .sportline i{display:none}
+#cine .sportline small{font-size:12px}
+#cine .act #join[hidden]{display:none}
+#cine.combined .act{grid-template-columns:1fr 1fr}
+#cine.combined .act #join{grid-column:1/-1;background:var(--lime);color:#0d1921;gap:17px}
+#cine.combined #join span{font-size:13px;border-left:1px solid #14221545;padding-left:16px;font-weight:600;font-variant-numeric:tabular-nums}
+#cine.combined #launch{background:#26394e;color:#fff;gap:9px}
+#cine.combined .act #change{padding-inline:6px}
+#cine .onair{max-width:84%}
+@media(min-width:871px) and (max-width:1120px){#cine .sportline img{width:34%}#cine .sportline button{padding:6px;gap:8px}#cine .sportline small{font-size:11px}#cine.combined #launch svg{display:none}}
+@media(max-width:870px){#cine .sportline{grid-template-columns:1fr 1fr;gap:9px}#cine .sportline button{min-height:62px}#cine .sportline button:first-child{grid-column:1/-1}#cine .sportline button:first-child img{width:24%;max-height:61px}#cine .sportline button:first-child i{display:block}#cine .act{grid-template-columns:1fr 1fr}}
+@media(max-width:570px){#cine .sportline button{gap:8px;min-height:56px}#cine .sportline b{font-size:14px}#cine .sportline small{font-size:11px}#cine .sportline button:first-child img{height:42px}#cine .act button{min-height:44px}#cine .intent p{font-size:12px}#cine .sportline{gap:7px;margin:10px 0}#cine .act{gap:8px}}
+@media(max-width:360px){#cine .sportline button{gap:6px}#cine .act button{font-size:13px}#cine .sportline b{font-size:13px}#cine .sportline button:not(:first-child) img{width:34%}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:520px){
+ #cine .hill{width:min(1160px,96vw);padding-top:8px}
+ #cine .mast{min-height:0;height:30px;border:none;margin:0 0 5px;gap:9px}
+ #cine .mast div{font-size:15px}#cine .mast div svg{height:21px}
+ #cine .mast b,#cine .mast span{font-size:11px}#cine .mast button{min-height:26px;padding:3px 8px}
+ #cine .headline,#cine .trailnote{display:none}
+ #cine .showcase{display:grid;grid-template-columns:minmax(0,1fr) clamp(212px,32%,320px);border-radius:13px}
+ #cine .film{display:flex;align-items:center;aspect-ratio:auto;width:100%;min-width:0;max-height:calc(100dvh - 108px)}
+ #cine .film video{width:100%;height:100%;object-fit:contain;max-height:calc(100dvh - 108px)}
+ #cine .briefing{padding:10px 12px;gap:8px}
+ #cine .intent small,#cine .intent p{display:none}
+ #cine .intent h2{font-size:19px;margin:0 0 5px}#cine .intent b{font-size:11px}
+ #cine .act{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #cine .act button,#cine.combined .act #change{min-height:39px;font-size:12px;padding:5px 4px;gap:4px}
+ #cine.combined #launch svg{display:none}
+ #cine.combined #join span{font-size:12px;padding-left:10px}
+ #cine .sportline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0 0}
+ #cine .sportline button,#cine .sportline button:first-child{grid-column:auto;min-height:42px;gap:6px;padding:3px 6px}
+ #cine .sportline button:first-child i,#cine .sportline small{display:none}
+ #cine .sportline img,#cine .sportline button:first-child img{height:34px;width:38%}
+ #cine .sportline b{font-size:12px;white-space:nowrap;margin:0}
+ #cine .onair{font-size:10px;padding:4px 8px;left:8px;top:8px}
+ #motion{min-width:55px;right:12px;padding:4px 8px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:650px){
+ #cine .sportline button,#cine .sportline button:first-child{justify-content:center;padding:2px 4px}
+ #cine .sportline button img{display:none}#cine .sportline button{min-height:39px}
+ #cine .briefing{padding:9px}#cine .intent b{font-size:10px}#cine .mast div{font-size:13px}
+}

@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="zh-CN" data-offline="true" data-target="3" data-difficulty="easy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#fbf5e3">
+<title>橘子山小铺 · 可改分享版</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>请用支持 JavaScript 的浏览器打开这个文件。</noscript>
+<script type="module">
+const modules=[function start(view,modules){
+  const [,emit,createHarvest,createArt,mountOrchard]=modules
+  const sheet=document.createElement('style')
+  sheet.textContent=view.css
+  document.head.append(sheet)
+  document.body.insertAdjacentHTML('afterbegin',view.body)
+
+  function save(config){
+    const {html,filename,label}=emit(config,view,modules)
+    const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
+    const link=document.createElement('a')
+    link.download=filename
+    link.href=url
+    document.body.append(link)
+    try{link.click()}finally{
+      link.remove()
+      setTimeout(()=>URL.revokeObjectURL(url),30000)
+    }
+    return label
+  }
+  mountOrchard(createHarvest,createArt,save)
+
+  // Reuse the orchard's own radio controls, rule hints, pause and cancel.
+  // Selecting "save only" never applies the draft to the running game.
+  const dialog=document.getElementById('popup')
+  document.addEventListener('click',()=>{
+    if(!dialog.open||!dialog.querySelector('[name=target]')||dialog.querySelector('#copy-choice'))return
+    const foot=dialog.querySelector('footer'),message=dialog.querySelector('#rule').nextElementSibling
+    const copy=document.createElement('button')
+    copy.type='button'
+    copy.id='copy-choice'
+    copy.className='primary'
+    message.setAttribute('role','status')
+    message.className='copy-info'
+    foot.className='copy-actions'
+    foot.querySelector('[data-cmd=apply]').classList.remove('primary')
+    function explain(){
+      message.textContent='另存不会重开当前局。新文件从零开始，收到的人也能改。'
+      copy.textContent='另存新文件 · '+dialog.querySelector('[name=target]:checked + span').textContent+' · '+
+        dialog.querySelector('[name=difficulty]:checked + span').textContent
+    }
+    for(const input of dialog.querySelectorAll('input'))input.addEventListener('change',explain)
+    copy.onclick=()=>{
+      try{
+        const label=save({target:Number(dialog.querySelector('[name=target]:checked').value),
+          difficulty:dialog.querySelector('[name=difficulty]:checked').value})
+        message.textContent='已请求下载「'+label+'」的 HTML。点取消可回到原局。'
+      }catch{message.textContent='无法生成文件，请检查选项或换用支持下载的浏览器。'}
+    }
+    foot.append(copy)
+    explain()
+  })
+},
+function emit({target=3,difficulty='easy'}={},view,modules){
+  const names={easy:'轻松',normal:'普通',hard:'挑战'}
+  if(![3,5,7].includes(target)||typeof difficulty!=='string'||!Object.hasOwn(names,difficulty))
+    throw new RangeError('请选择 3、5 或 7 瓶和有效的拉枝难度。')
+  const label=names[difficulty]+' · '+target+' 瓶'
+  const source=modules.map(fn=>Function.prototype.toString.call(fn)).join(',\n').replace(/\r\n?/g,'\n')
+  if(/<\/script/i.test(source))throw Error('组件无法安全写入离线文件')
+  const data=JSON.stringify(view).replaceAll('<','\\u003c')
+  const html=`<!doctype html>
+<html lang="zh-CN" data-offline="true" data-target="${target}" data-difficulty="${difficulty}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#fbf5e3">
+<title>橘子山小铺 · 可改分享版</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<noscript>请用支持 JavaScript 的浏览器打开这个文件。</noscript>
+\x3cscript type="module">
+const modules=[${source}]
+modules[0](${data},modules)
+<\/script>
+</body>
+</html>
+`
+  return {html,filename:'橘子山小铺-可改版-'+names[difficulty]+'-'+target+'瓶.html',label}
+},
+function createHarvest(config={}) {
+  const target=config.target??5
+  const difficulty=config.difficulty??'normal'
+  const strikes={easy:4,normal:3,hard:2}
+  if (![3,5,7].includes(target)) throw RangeError('交付目标须为 3、5 或 7 瓶')
+  if (typeof difficulty!=='string' || !Object.hasOwn(strikes,difficulty)) throw RangeError('未知的采收难度')
+  const maxFailures=strikes[difficulty]
+  const initialPress=config.press!==false
+  const reducedMotion=config.reducedMotion===true
+  const names={
+    pull:'按住拉枝，松手卸力，在 40% 到 75% 累计 0.9 秒。',
+    water:'给选中的地块浇水，每轮一次。',
+    advance:'换轮。浇过的幼苗会长一阶，留意成熟果实。',
+    harvest:'把选中地块上的成熟果实收入果袋。',
+    plant:'在空地或枯苗处补种，预浇的水可以保留。',
+    process:'用压榨器把两枚果实制成一瓶汁。',
+    deliver:'交付成品架上的一瓶汁，收入 8 币。',
+    sell:'回售袋中鲜果，每枚 3 币。',
+    expand:'花 10 币把果袋从 4 格扩到 7 格。',
+    buyPress:'花 6 币购入一件可反复使用的压榨器。'
+  }
+  const modes=Object.keys(names)
+  const plotModes=['water','harvest','plant']
+  const band=[0.4,0.75], danger=0.95, need=0.9, limit=0.25
+  const rate=0.8, release=1.2, eps=1e-10
+  const ms=s=>Math.round(s*1e6)/1000
+  const meter=()=>({phase:'idle',force:0,progress:0,overload:0})
+  const seedling=watered=>({state:'growing',stage:0,watered,dry:0,age:0,wetUntil:0,reason:null})
+  // Deliberate duplicate requirement. Reserve the sum before consuming anything.
+  const recipe=[['fruit',1],['press',1],['fruit',1]]
+  const required=new Map()
+  for (const [item,n] of recipe) required.set(item,(required.get(item)||0)+n)
+
+  let status,score,round,coins,capacity,fruit,juice,press,branches,plots
+  let mode,branch,plot,pull,failures,held,needsRelease,seq,last,hint,feedback,batch,crop
+
+  function reset() {
+    status='playing'
+    score=round=coins=failures=branch=plot=batch=crop=seq=0
+    capacity=4
+    fruit=[]
+    juice=null
+    press=initialPress
+    branches=Array.from({length:12},(_,i)=>'branch-'+(i+1))
+    plots=Array.from({length:3},()=>seedling(false))
+    mode='pull'
+    pull=meter()
+    held={}
+    needsRelease=false
+    feedback=last=null
+    hint=names.pull
+  }
+
+  function note(type,message,details={}) {
+    last={seq:++seq,type,...details}
+    hint=message
+    return type
+  }
+
+  function full() {
+    return note('full','果袋已满。请先回售或加工，果实仍留在原处。')
+  }
+
+  function store(id) {
+    if (fruit.length>=capacity) return full()
+    fruit.push(id)
+    if (!reducedMotion) feedback={id,age:0}
+    return note('collected',fruit.length===capacity?'果袋已满，请回售或加工。':'已入袋。选择下一枚果实再采收。',{id})
+  }
+
+  // Compute the exact portion of this step in each force range. Crossing a
+  // threshold halfway through a frame cannot buy an entire frame of progress.
+  function tension(dt,down,pressed) {
+    if (pressed && pull.phase!=='pulling') {
+      if (!branches[branch]) return note('empty','这枚果实已经采过，请左右换枝。')
+      if (fruit.length>=capacity) return full()
+      pull=meter()
+      pull.phase='pulling'
+    }
+    if (pull.phase!=='pulling') return null
+    const start=pull.force
+    const velocity=down?rate:-release
+    const end=Math.max(0,start+velocity*dt)
+    const crossing=value=>Math.max(0,Math.min(dt,(value-start)/velocity))
+    const low=crossing(band[0]), high=crossing(band[1])
+    const safe=Math.abs(high-low)
+    const hot=down?dt-crossing(danger):crossing(danger)
+    const success=pull.progress+safe>=need-eps
+    const failed=pull.overload+hot>=limit-eps
+    // On release the danger zone is crossed first. When pulling it is last.
+    if (failed && (!success || !down)) {
+      pull={...meter(),phase:'failed'}
+      failures++
+      if (failures>=maxFailures) {
+        status='lost'
+        return note('lost','连续拉得太紧，本轮结束。重开可再试。')
+      }
+      return note('overload','拉得太紧，进度已清零。松手后重新按下可再试，果实还在。')
+    }
+    if (success) {
+      const id=branches[branch]
+      const event=store(id)
+      if (event==='collected') {
+        branches[branch]=null
+        pull={...meter(),phase:'collected',progress:need}
+        failures=0
+      }
+      return event
+    }
+    pull.force=end
+    pull.progress+=safe
+    pull.overload=end>danger?pull.overload+hot:0
+    hint=end>band[1]?'松手卸力，超过 95% 持续 0.25 秒会失败。':
+      end<band[0]?'按住加力，进入 40% 到 75% 的采收区。':'力度合适，交替按住和松手保持。'
+    return null
+  }
+
+  function water() {
+    const p=plots[plot]
+    if (p.state==='ripe') return note('ripe','这格已成熟，请直接采收。')
+    if (p.state==='withered') return note('withered','这格已枯萎，请重新播种。')
+    if (p.watered || p.wetUntil===round+2) return note('wateredAlready','本轮已浇过，重复浇水不会加速。')
+    if (p.state==='empty') p.wetUntil=round+2
+    else p.watered=true
+    return note('watered',p.state==='empty'?'已预浇，本轮和下一轮播种均可用。':'已浇水，换轮时长一阶。',{plot})
+  }
+
+  function advance() {
+    round++
+    const ripened=[],withered=[]
+    for (const [index,p] of plots.entries()) {
+      if (p.state==='growing') {
+        if (p.watered) {
+          p.watered=false
+          p.dry=0
+          if (++p.stage===2) {
+            p.state='ripe'
+            ripened.push(index)
+          }
+        } else if (++p.dry>=2) p.reason='dry'
+      } else if (p.state==='ripe' && ++p.age>=2) p.reason='overripe'
+      if (p.reason && p.state!=='withered') {
+        p.state='withered'
+        withered.push(index)
+      }
+    }
+    return note('advanced',`第 ${round} 轮。新成熟 ${ripened.length} 格，枯萎 ${withered.length} 格。`,{ripened,withered})
+  }
+
+  function harvest() {
+    const p=plots[plot]
+    if (p.state!=='ripe') return note('notRipe',p.state==='growing'?'还没成熟，请浇水后换轮。':'这格没有成熟果实，请播种。')
+    const event=store('crop-'+(crop+1))
+    if (event==='collected') {
+      crop++
+      plots[plot]={...seedling(false),state:'empty'}
+    }
+    return event
+  }
+
+  function plant() {
+    const p=plots[plot]
+    if (p.state!=='empty' && p.state!=='withered') return note('occupied','地里已有作物。')
+    plots[plot]=seedling(round<p.wetUntil)
+    return note('planted',plots[plot].watered?'已播种，保留了预浇的水。':'已播种，本轮记得浇水。',{plot})
+  }
+
+  function processFruit() {
+    if (Number(press)<required.get('press')) return note('noPress','缺少压榨器，可花 6 币购入。')
+    const count=required.get('fruit')
+    if (fruit.length<count) return note('short','两枚果实才能压一瓶汁。')
+    if (juice) return note('rackFull','成品架已满，请先交付。原料已保留。')
+    const used=fruit.splice(0,count)
+    juice='juice-'+(++batch)
+    return note('processed','果汁已上架，压榨器可继续使用。',{id:juice,used})
+  }
+
+  function sell(id) {
+    const sold=id===undefined?[...fruit]:fruit.filter(item=>item===id)
+    if (!sold.length) return note('noFruit','这批果实已售出或不在袋中。')
+    fruit=fruit.filter(item=>!sold.includes(item))
+    const income=3*sold.length
+    coins+=income
+    return note('sold',`回售 ${sold.length} 枚，收入 ${income} 币。`,{sold,income})
+  }
+
+  function deliver(id) {
+    if (!juice || (id!==undefined && id!==juice)) return note('noJuice','成品架上没有这瓶果汁。')
+    const bottle=juice
+    juice=null
+    coins+=8
+    if (++score===target) status='won'
+    return note('delivered',status==='won'?'已完成全部交付。':`已交付 ${score} 瓶，收入 8 币。`,{id:bottle,income:8})
+  }
+
+  function execute(id) {
+    switch(mode) {
+      case 'plant': return plant()
+      case 'water': return water()
+      case 'advance': return advance()
+      case 'harvest': return harvest()
+      case 'process': return processFruit()
+      case 'sell': return sell(id)
+      case 'deliver': return deliver(id)
+      case 'expand':
+        if (capacity===7) return note('expandedAlready','果袋已经有 7 格。')
+        if (coins<10) return note('shortCoins','扩容需要 10 币。')
+        coins-=10
+        capacity=7
+        return note('expanded','果袋已扩到 7 格。')
+      case 'buyPress':
+        if (press) return note('owned','已经有压榨器了。')
+        if (coins<6) return note('shortCoins','购买压榨器需要 6 币。')
+        coins-=6
+        press=true
+        return note('bought','压榨器已就位。')
+    }
+  }
+
+  // Five-button input and explicit UI selections use the same press edge.
+  function step(dt,input={}) {
+    if (!Number.isFinite(dt) || dt<0) throw RangeError('dt 须为非负秒数')
+    if (status!=='playing') return null
+    if (input.blur===true || input.paused===true) {
+      held={}
+      needsRelease=true
+      return null
+    }
+    const keys={left:input.left===true,right:input.right===true,up:input.up===true,
+      down:input.down===true,action:input.action===true}
+    if (needsRelease) {
+      if (!Object.values(keys).some(Boolean)) needsRelease=false
+      return null
+    }
+    const edge=key=>keys[key] && !held[key]
+    const shift=Number(edge('right'))-Number(edge('left'))
+    const turn=Number(edge('down'))-Number(edge('up'))
+    const pressed=edge('action')
+    held=keys
+    if (feedback && (feedback.age+=dt)>=0.280-eps) feedback=null
+
+    const next=input.mode===undefined?modes[(modes.indexOf(mode)+turn+modes.length)%modes.length]:input.mode
+    if (!modes.includes(next)) return note('invalid','这个操作不可用。')
+    const count=next==='pull'?branches.length:plotModes.includes(next)?plots.length:0
+    const current=next==='pull'?branch:plot
+    const index=input.index===undefined?(count?(current+shift+count)%count:0):input.index
+    if (count && (!Number.isInteger(index) || index<0 || index>=count))
+      return note('invalid','请选择有效的果枝或地块。')
+    if (next!==mode || (count && index!==current)) {
+      pull=meter()
+      mode=next
+      if (next==='pull') branch=index
+      else if (count) plot=index
+      hint=names[mode]
+    }
+    if (mode==='pull') return tension(dt,keys.action,pressed)
+    return pressed?execute(input.id):null
+  }
+
+  function snapshot() {
+    const age=feedback?ms(feedback.age):0
+    return {
+      status,score,target,hint,round,coins,capacity,failures,maxFailures,
+      mode,modes:[...modes],branch,plot,needsRelease,
+      branches:[...branches],
+      tension:{phase:pull.phase,force:pull.force,progressMs:ms(pull.progress),overloadMs:ms(pull.overload),
+        band:[...band],goalMs:ms(need),danger,limitMs:ms(limit)},
+      plots:plots.map(p=>({
+        state:p.state,stage:p.stage,watered:p.watered,dryRounds:p.dry,ripeRounds:p.age,
+        moistureRounds:Math.max(0,p.wetUntil-round),reason:p.reason
+      })),
+      inventory:{fruit:[...fruit],juice,press},
+      feedback:feedback?{id:feedback.id,ageMs:age,flight:Math.min(1,age/280),
+        pulse:Math.max(0,age<60?0.25+0.75*age/60:(180-age)/120)}:null,
+      last:last?Object.fromEntries(Object.entries(last).map(([key,value])=>
+        [key,Array.isArray(value)?[...value]:value])):null
+    }
+  }
+
+  reset()
+  return {step,snapshot,reset}
+},
+function createArt(canvas) {
+  const W=1100,H=740, tau=2*Math.PI, sin=Math.sin, cos=Math.cos
+  const background=document.createElement('canvas')
+  canvas.width=background.width=W*1.5
+  canvas.height=background.height=H*1.5
+  let c=background.getContext('2d')
+  c.scale(1.5,1.5)
+  let seed=1251
+  const r=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+  const choose=a=>a[Math.floor(r()*a.length)]
+  const fruit=[[95,204,38],[253,147,35],[412,179,40],[560,183,35],[66,326,34],[224,268,41],[380,297,42],[520,301,36],[660,278,37],[154,408,42],[323,410,36],[487,424,40]]
+  const beds=[158,412,666]
+  const points=fruit.map(a=>a.slice())
+  function fill(color){c.fillStyle=color;c.fill()}
+  function path(d,color,line,width=2){
+    const p=new Path2D(d)
+    if(color){c.fillStyle=color;c.fill(p)}
+    if(line){c.strokeStyle=line;c.lineWidth=width;c.stroke(p)}
+  }
+  function stroke(x,y,u,v,color,w=2) {
+    c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=w;c.stroke()
+  }
+  function box(x,y,w,h,rad,color){
+    c.beginPath();c.roundRect(x,y,w,h,rad);fill(color)
+  }
+  function oval(x,y,a,b,color,angle=0) {
+    c.beginPath();c.ellipse(x,y,a,b,angle,0,tau);fill(color)
+  }
+  function shade(y,y2,...colors) {
+    const g=c.createLinearGradient(0,y,0,y2)
+    colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color))
+    return g
+  }
+  function at(x,y,scale,fn,angle=0) {
+    c.save();c.translate(x,y);c.scale(scale,scale);c.rotate(angle);fn();c.restore()
+  }
+  function leaf(x,y,len,angle,color,vein) {
+    at(x,y,len/36,()=>{
+      path('M0 0Q8-21 36-3Q20 16 0 0',color)
+      if(vein) path('M2-1Q19-4 29-3',null,vein,1.6)
+    },angle)
+  }
+  function cloud(x,y,k) {
+    at(x,y,k,()=>{
+      path('M0 0Q4-16 28-14Q33-31 53-27C63-67 123-63 126-26Q163-38 171-9Q206-10 209 0Z','#fff8df')
+      box(26,7,53,4,2,'#fffdf1');box(125,6,113,4,2,'#fff8df')
+    })
+  }
+  function flower(x,y,k) {
+    for(let i=0;i<5;i++) oval(x+cos(tau*i/5)*k*4,y+sin(tau*i/5)*k*4,k*3,k*3.6,'#fffee3',i)
+    oval(x,y,k*3,k*3,'#ffbe31')
+  }
+  function tuft(x,y,k) {
+    for(let i=0;i<4;i++) leaf(x,y,k*(7+10*r()),-2.9+r()*2.7,choose(['#8fb53a','#adc83e','#567f42','#b2cf58']))
+  }
+  function cottage(x,y,k,color){
+    at(x,y,k,()=>{
+      box(-29,-30,58,32,2,'#ffe8a7')
+      box(-18,-56,9,20,1,'#aa663d')
+      path('M-36-28L-6-59H13L36-28Z',color)
+      box(-16,-18,12,18,1,'#846345');box(6,-21,14,11,1,'#67a5a2')
+      stroke(13,-21,13,-10,'#fff8ca',2)
+    })
+  }
+  function windmill(t) {
+    at(919,259,1,()=>{
+      for(let i=0;i<4;i++) {
+        c.rotate(i?Math.PI/2:-.27+t*.28)
+        path('M10-3L79-8L88 8L12 4Z','#fff7d3','#ad6334',2)
+        stroke(5,-2,88,-8,'#9a552e',3)
+        for(let j=21;j<80;j+=13)stroke(j,-3,j+3,j*.088,'#d8ae70',1.6)
+      }
+      oval(0,0,9,9,'#9a552e');oval(1,-1,5,5,'#ffc65a')
+    })
+  }
+  function scenery() {
+    c.lineCap='round'
+    box(0,0,W,H,0,shade(0,430,'#71c9db','#b9e9dd','#fff4bc'))
+    const light=c.createRadialGradient(772,151,33,772,151,196)
+    light.addColorStop(0,'#fff5afaa');light.addColorStop(1,'#fff8ca00')
+    oval(772,151,198,198,light);oval(772,151,51,51,'#fff9cf')
+    cloud(790,115,.58);cloud(935,184,1.1);cloud(600,208,.83);cloud(683,66,.48)
+    for(const [x,y,k] of [[845,181,1],[872,153,.7],[834,145,.55]])
+      at(x,y,k,()=>path('M-9 0Q-4-2 0 3Q3-3 11-4',null,'#608a83',2.6))
+    path('M0 361Q315 165 554 351Q645 282 675 259Q711 223 770 287Q807 250 861 306Q1030 199 1110 215V656H0Z','#8fc7ae')
+    path('M498 371Q712 241 856 344Q1045 256 1100 292V610H498Z','#6cae88')
+    path('M0 346Q244 233 619 384Q893 300 1100 344V619H0Z','#b7ce63')
+    for(let i=0;i<27;i++){
+      const x=545+r()*600
+      oval(x,353+sin(x*.026)*11,18+r()*28,13+r()*23,choose(['#73a667','#8bbb62','#5f9e75']))
+    }
+    cottage(788,362,.74,'#cd6347');cottage(736,370,.56,'#f39554')
+    path('M879 356L895 257H940L958 356Z','#ffefbe')
+    path('M879 356L895 257H918L904 356Z','#ecc586')
+    path('M883 258L919 217L950 258Z','#c25836')
+    path('M909 252L919 217L950 258Z','#ee7f42')
+    box(908,322,16,34,8,'#935e41');box(918,283,10,15,3,'#49787c')
+    for(let i=0;i<16;i++){
+      const x=635+r()*515,y=355+r()*31
+      stroke(x,y,x,y-43,'#5b7543',4)
+      oval(x,y-39,9+r()*7,24+r()*22,choose(['#327260','#438766','#649953']))
+    }
+    path('M0 400Q462 377 656 395Q910 322 1110 372V642H0Z','#d8dd68')
+    for(let i=0;i<6;i++)path(`M${561+i*82} 442Q${710+i*58} 370 ${921+i*37} 356`,null,i%2?'#acc654':'#f8dd72',10)
+    path('M1100 371Q917 359 731 429T328 449H0V690H1100Z','#92bb4d')
+    path('M0 473Q408 417 775 487Q991 525 1100 462V740H0Z',shade(446,733,'#b1cd55','#cdd85b','#92bd49'))
+    path('M896 365Q620 425 678 474Q953 658 702 740H1100V632Q1008 557 767 477Q652 434 896 365','#f6d184')
+    for(let i=0;i<550;i++) {
+      const x=r()*1100,y=464+r()*282
+      oval(x,y,1+7*r(),.7+r()*1.8,choose(['#fff19670','#68873436','#f6c15e66']))
+    }
+    for(let i=0;i<13;i++) {
+      const x=565+i*48,y=465-30*sin(i*.4)
+      stroke(x,y-27,x+49,y-27-12*cos(i*.4),'#a87238',8)
+      stroke(x,y-29,x+49,y-29-12*cos(i*.4),'#ffebae',6)
+      box(x-6,y-53,13,61,5,'#c79759');box(x-7,y-54,10,59,4,'#fff1bd')
+    }
+    for(let i=0;i<58;i++) {
+      const x=r()*1100,y=474+r()*146
+      tuft(x,y,.75+r()*.48)
+      if (r()>.3) flower(x-2,y-12,.5+.7*r())
+    }
+  }
+  function tree() {
+    oval(305,565,285,41,'#456e373f',-.048)
+    oval(294,559,124,26,'#4356286a')
+    const wood=shade(315,585,'#593e2e','#925127','#ad6632')
+    path('M156 569Q243 540 244 475Q254 364 117 263L151 240Q230 309 263 326L284 139H369L340 320Q442 303 548 192L572 231Q501 341 377 388Q333 424 357 506Q370 552 431 564Q387 572 342 557Q313 598 289 578L260 553Q196 583 156 569',wood,'#693f29',6)
+    path('M299 560Q274 517 302 380L328 343L316 467Q300 542 348 565L309 570Z','#ca7836')
+    path('M201 557Q290 520 262 405M347 362Q418 326 478 272M335 447Q334 536 380 553',null,'#df9147',9)
+    path('M239 550Q298 491 270 377M323 365Q270 526 333 569M348 557Q314 504 351 404',null,'#754424',6)
+    oval(274,464,17,26,'#714022',.15);oval(277,467,11,18,'#9b5e2d',.15)
+    for (let i=0;i<40;i++)tuft(153+r()*295,550+r()*34,.9+r())
+    const crowns=[[-16,202,158],[105,156,141],[248,82,149],[406,58,126],[523,124,133],[610,216,108],[630,300,92],[530,346,106],[391,325,111],[248,336,113],[118,332,135],[-12,354,105],[309,227,142],[441,247,126]]
+    for(const [x,y,k] of crowns) oval(x,y+15,k+10,k*.93,'#216c42')
+    for(const [x,y,k] of crowns) {
+      for(let i=0;i<26;i++) {
+        const a=r()*tau,d=r()*k*.87,xx=x+cos(a)*d,yy=y+sin(a)*d*.82
+        oval(xx,yy,k*.39,k*.32,choose(['#388449','#428f42','#559b3a','#6fae3c']),a)
+      }
+      for(let i=0;i<72;i++) {
+        const a=r()*tau,d=Math.sqrt(r())*k,xx=x+cos(a)*d,yy=y+sin(a)*d*.78
+        const color=yy<y-10?choose(['#a5cb46','#97c746','#87b840','#c1d946']):choose(['#418941','#287440','#68ac37','#79b93b'])
+        leaf(xx,yy,13+29*r(),a*.45-2.6,color)
+      }
+    }
+    for(const [x,y,k] of fruit) {
+      path(`M${x-42} ${y-68} q34 6 41 ${k}`,null,'#694b27',6)
+      leaf(x-8,y-k,48,-2.9,'#29683b','#85b539')
+      leaf(x-8,y-k-6,56,-.44,'#589733','#b0d748')
+      flower(x+35,y-30,1)
+    }
+  }
+
+  function stall() {
+    oval(926,601,173,37,'#895b2d60')
+    for(const x of [808,1045]) {
+      box(x,405,15,166,6,'#815034');box(x+1,405,7,151,3,'#cf813e')
+    }
+    box(798,500,270,100,8,'#99502b')
+    for(let i=0;i<8;i++) {
+      const x=805+i*32
+      box(x,502,31,93,3,i%2?'#c57b36':'#d78c43')
+      stroke(x+6,518,x+8,563,'#f8b150',2)
+    }
+    box(780,493,300,20,9,'#783c2b')
+    box(778,489,302,14,7,'#ffbf67')
+    for(let i=0;i<11;i++) {
+      const left=774+28*i,top=817+20*i
+      path(`M${left} 427L${top} 374h21L${left+29} 427v7q-14 23-29 0Z`,i%2?'#fff4cf':'#ce5033','#99492d',1.8)
+      path(`M${left} 424L${top} 374h21L${left+29} 424Z`,i%2?'#fffde3':'#ff8051')
+    }
+    box(814,365,227,12,5,'#965432')
+    for(const [x,s] of [[852,.83],[1007,.74],[1031,.8]]) at(x,488,s,()=>bottle(0,0))
+    box(857,519,140,60,14,'#ffe7a6')
+    stroke(868,532,868,535,'#8f4f24',5);stroke(987,532,987,535,'#8f4f24',5)
+    at(925,549,.62,orange)
+    for(const x of [890,960])leaf(x,554,17,x<900?-2.6:-.54,'#48833e')
+    for(let i=0;i<10;i++)tuft(781+r()*298,593+r()*21,.8)
+  }
+  function bottle(x,y) {
+    at(x,y,1,()=>{
+      path('M-13-6V-31Q-13-37-6-40V-56H6V-40Q13-37 13-31V-6Q12 0 7 0H-7Q-13 0-13-6','#fed354','#8c472c',2)
+      box(-11,-28,22,25,4,'#f8921a')
+      box(-12,-26,24,16,2,'#fff4cd')
+      oval(0,-18,6,6,'#f27a12');box(-8,-59,16,7,2,'#bb4a30')
+      stroke(-9,-30,-9,-12,'#fff8b2',2)
+    })
+  }
+  function keeper(t,ready) {
+    at(928,477+sin(t*2)*1.5,1,()=>{
+      for (const s of [-1,1]) {
+        oval(s*19,-22,11,25,'#fff3d7',s*.23);oval(s*20,-24,6,16,'#ffb395',s*.23)
+      }
+      oval(0,-3,37,24,'#fff5db')
+      for(const s of [-1,1]){
+        oval(s*14,-6,3,sin(t*1.78)>.994?.6:4,'#482f1d')
+        oval(s*24,0,6,3,'#fbac80');oval(s*18,16,8,6,'#fff6dd')
+      }
+      path('M-6 0Q-4 5 0 1Q4 5 6 0',null,'#53392a',1.5)
+      oval(0,-2,2.5,1.8,'#cf805b')
+      if (ready) at(-33,27,.9,()=>bottle(0,0))
+    })
+  }
+  function orange() {
+    oval(1,4,41,40,'#a84f18')
+    const g=c.createRadialGradient(-13,-19,3,0,0,42)
+    g.addColorStop(0,'#ffed84');g.addColorStop(.27,'#ffcd37');g.addColorStop(.71,'#ff9220');g.addColorStop(1,'#ed5b12')
+    oval(0,0,40,39,g)
+    path('M-30-13Q-26-25-14-26',null,'#fff5aa',5)
+    for(const [x,y] of [[10,22],[18,24],[5,29],[24,16],[25,8],[-11,29]])oval(x,y,1.45,1.6,'#c15d204e')
+    path('M-13-36Q0-29 15-36L5-29L-9-30Z','#798028')
+    leaf(0,-34,39,-.54,'#2e833f','#9eca48')
+    leaf(1,-34,27,-2.67,'#82bd34','#d2e74e')
+  }
+  function planter(x,i,p) {
+    at(x,650,1,()=>{
+      oval(0,43,122,18,'#493c205c')
+      path('M-114-6L-99 42Q0 53 99 42L114-6Z','#a55329','#804421',4)
+      path('M-108 4L-103 19H103L108 4Z','#dc8941')
+      path('M-114-6L-91-47H91L114-6Z','#91522d','#f2b966',8)
+      path('M-99-12L-86-39H86L99-12Z',p.watered||p.moistureRounds?'#5a3727':'#9b5929')
+      for(let j=0;j<12;j++)oval(-86+j*15,-17-(j*17%20),4,2,'#f7bb704f')
+      if (p.state!=='empty') for(const a of [-55,0,55]){
+        const size=p.state==='withered'?.6:p.stage===0?.73:1.07
+        const dry=p.state==='withered'
+        at(a,-21,size,()=>{
+          stroke(0,0,1,-36,dry?'#775027':'#3c6f23',5)
+          leaf(0,-11,37,dry?-.04:-.65,dry?'#b28737':'#579a2c','#b3d742')
+          leaf(0,-17,34,dry?-3.3:-2.59,dry?'#b3852b':'#8db733','#d9ed65')
+          if (!dry && p.stage===1)flower(2,-37,1.5)
+          if (!dry && p.stage===2)at(0,-32,.52,orange)
+        })
+      }
+      box(-119,-9,238,15,5,'#edaa54')
+      box(-19,3,38,34,7,'#ffe6aa')
+      c.font='bold 25px system-ui';c.fillStyle='#84482c';c.textAlign='center'
+      c.fillText(i+1,0,29)
+    })
+  }
+  scenery();tree();stall()
+  for(let i=0;i<90;i++){
+    const x=r()*1100,y=670+r()*86
+    tuft(x,y,1.5)
+    if(i%2===0)flower(x+6,y-13,1.3*r()+.6)
+  }
+  for(let i=0;i<18000;i++)oval(r()*W,r()*H,.52+r(),.5,i%2?'#fffaed16':'#6337130e')
+  c=canvas.getContext('2d')
+  c.scale(1.5,1.5)
+  c.lineCap='round'
+  function draw(s,selected,t) {
+    c.drawImage(background,0,0,W,H)
+    windmill(t)
+    keeper(t,!!s.inventory.juice)
+    beds.forEach((x,i)=>planter(x,i,s.plots[i]))
+    for(let i=0;i<fruit.length;i++) {
+      if(!s.branches[i]) continue
+      const [sx,sy,k]=fruit[i]
+      const current=i===selected
+      const power=current && s.mode==='pull'?s.tension.force:0
+      const x=sx+sin(t*1.65+i*3)*1.7+power*5
+      const y=sy+power*45
+      points[i]=[x,y,k]
+      stroke(sx-6,sy-k-16,x,y-k+8,'#704226',5)
+      oval(x+2,y+7,k+4,k+2,'#163d283e')
+      if(current){
+        const radius=k+12+sin(t*4)*2
+        c.beginPath();c.arc(x,y,radius,0,tau);c.strokeStyle='#4d3526a0';c.lineWidth=10;c.stroke()
+        c.strokeStyle='#fffbe0';c.lineWidth=6;c.stroke()
+        if(s.mode==='pull' && s.tension.progressMs){
+          c.beginPath();c.arc(x,y,radius,-Math.PI/2,tau*s.tension.progressMs/900-Math.PI/2)
+          c.strokeStyle='#36df91';c.lineWidth=8;c.stroke()
+        }
+        at(x,y-radius-13+sin(t*3)*3,1,()=>path('M-12-10H12L0 3Z','#fffde4','#fffde4',3))
+      }
+      at(x,y,k/40,orange,sin(t*1.6+i)*.04+power*.09)
+    }
+    for(let i=0;i<22;i++){
+      const x=(i*157+12*t)%1100,y=130+(i*87)%420+sin(t*1.8+i)*11
+      oval(x,y,1.9,1.9,'#fffeb1ab')
+    }
+  }
+  function hit(clientX,clientY) {
+    const rect=canvas.getBoundingClientRect(), x=W*(clientX-rect.x)/rect.width,y=H*(clientY-rect.y)/rect.height
+    if (y>=552 && y<707) {
+      const plot=beds.findIndex(cx=>Math.abs(cx-x)<120)
+      if(plot>=0) return {plot}
+    }
+    let closest=59,index=-1
+    for (const [i,[px,py]] of points.entries()) {
+      const d=Math.hypot(x-px,y-py)
+      if (d<closest) {closest=d;index=i}
+    }
+    return index>=0?{branch:index}:null
+  }
+  const origin=(plot,index)=>{
+    const [x,y]=plot?[beds[index],589]:points[index]
+    return {x:x/W,y:y/H}
+  }
+  return {draw,hit,origin}
+},
+function mountOrchard(createHarvest,createArt,savePage) {
+  const $=s=>document.querySelector(s)
+  const view=$('#view'),art=createArt(view),dialog=$('#popup'),pull=$('#pull')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const levels={easy:'轻松',normal:'普通',hard:'挑战'}
+  const initial=document.documentElement.dataset
+  let config={difficulty:initial.difficulty,target:Number(initial.target)}
+  let farm,s,current,down,owner,blocked,paused=false,lastFrame=0,acc=0,elapsed=0,toastTimer,origin=null
+  const tick=1/60
+  const ui={needle:$('#needle'),meter:$('#meter'),force:$('#force'),progress:$('#progress'),button:$('#pull span'),flight:$('#flight'),bag:$('#bag')}
+  const icon=key=>`<svg aria-hidden="true"><use href="#${key}"/></svg>`
+  const text=(node,value)=>{if(node.textContent!==value)node.textContent=value}
+  const notify=value=>{
+    clearTimeout(toastTimer)
+    $('#toast').hidden=false
+    $('#toast').textContent=value
+    toastTimer=setTimeout(()=>$('#toast').hidden=true,2600)
+  }
+  const beds=Array.from({length:3},(_,i)=>{
+    const button=document.createElement('button')
+    button.id='bed'+i
+    button.onclick=()=>usePlot(i)
+    $('#beds').append(button)
+    return button
+  })
+
+  function task() {
+    const n=s.inventory.fruit.length, bottled=!!s.inventory.juice
+    const phase=bottled?3:n>=2?2:1
+    text($('#stage'),(s.score===0?'首单':'第 '+Math.min(s.score+1,s.target)+' 单')+' · 第 '+phase+' 步')
+    text($('#level'),levels[config.difficulty])
+    let title,tip
+    if (bottled) {
+      title='把橘汁送出去'
+      tip='成品架只能放一瓶。点交付赚 8 币，订单进度加 1。'
+    } else if(n>=2) {
+      title=n===s.capacity?'果袋满啦':'开动压榨器'
+      tip='2 颗榨成 1 瓶，交付赚 8 币。回售会卖掉整袋，每颗 3 币，不算订单。'
+    } else if(current<0) {
+      title='去苗圃摘果'
+      tip='给幼苗浇水再换轮，重复两次就能采摘。空地和枯苗可免费补种。'
+    } else {
+      title=n===1?'再采一颗就能榨汁':s.score?'采两颗做下一瓶':'先采两颗橘子'
+      tip='按到绿区偏右松手，退回左侧再按。累计停留 0.9 秒就能摘下。'
+      if(s.tension.phase==='failed') {
+        title='松手，再试一次'
+        tip=`果子还在。别一直按，进绿区就松手。再连续过载 ${s.maxFailures-s.failures} 次会结束。`
+      }
+    }
+    text($('#task'),title)
+    text($('#tip'),tip)
+    text($('#fruit'),n+' / '+s.capacity)
+    text($('#coins'),String(s.coins))
+    text($('#score'),s.score+' / '+s.target)
+    $('#process').disabled=n<2 || bottled
+    $('#deliver').disabled=!bottled
+    $('#sell').disabled=n===0
+    $('#expand').disabled=s.capacity===7 || s.coins<10
+    $('#slots').innerHTML=Array.from({length:s.capacity},(_,i)=>'<i>'+(i<n?icon('orange'):'')+'</i>').join('')
+    $('#shelf').innerHTML=bottled?icon('bottle'):'待装瓶'
+    text($('#price'),n?'全卖得 '+3*n+' 币':'每颗 3 币')
+    text($('#cost'),s.capacity===7?'已升至 7 格':'10 币换 7 格')
+    text($('#round'),'第 '+s.round+' 轮')
+    s.plots.forEach((p,i)=>{
+      const b=beds[i]
+      const [picture,label]=p.state==='ripe'?['orange','采摘']:p.state!=='growing'?['leaf',p.state==='withered'?'补种':'播种']:
+        p.watered?['leaf','已浇']:['drop','浇水']
+      b.innerHTML=`<b>${i+1}</b>${icon(picture)}${label}`
+      b.dataset.state=p.state
+      b.disabled=p.watered
+      b.setAttribute('aria-label',`${i+1} 号地块，${label}，生长 ${p.stage} 阶`)
+    })
+  }
+
+  function gauge() {
+    const meter=s.tension
+    const power=meter.phase==='pulling'?meter.force:0
+    const pct=Math.min(100,Math.round(power*100))
+    ui.needle.style.left=pct+'%'
+    ui.meter.setAttribute('aria-valuenow',pct)
+    text(ui.force,'力度 '+Math.round(power*100)+'%')
+    text(ui.progress,'绿区累计 '+(Math.floor(meter.progressMs/100)/10).toFixed(1)+' / 0.9 秒')
+    const full=s.inventory.fruit.length>=s.capacity
+    pull.disabled=!down && (full||current<0)
+    pull.classList.toggle('down',down)
+    pull.classList.toggle('release',down && power>.62)
+    const label=down && blocked?'请松手':full?'果袋已满':current<0?'树上已采完':
+      down?(power>.62?'现在松手':power>=.4?'快到橙色就松手':'继续按住'):
+      power>0.59?'等指针回到绿区中间':meter.phase==='pulling'?'再按一下补力':'按住拉枝'
+    text(ui.button,label)
+    pull.setAttribute('aria-pressed',String(down))
+    const f=s.feedback
+    ui.bag.style.transform=f?'scale('+(1+f.pulse*.1)+')':''
+    ui.flight.hidden=!f||!origin
+    if(f && origin) {
+      const scene=view.getBoundingClientRect(),bag=ui.bag.getBoundingClientRect(),v=f.flight
+      const x=origin.x*scene.width*(1-v)+(bag.left-scene.left+24)*v
+      const y=origin.y*scene.height*(1-v)+(bag.top-scene.top+20)*v-60*Math.sin(Math.PI*v)
+      ui.flight.style.transform=`translate(${x-22}px,${y-22}px) scale(${1-.55*v})`
+    }
+  }
+
+  function selectNext(start,direction=1) {
+    for(let j=1;j<=s.branches.length;j++) {
+      const i=(start+j*direction+s.branches.length)%s.branches.length
+      if (s.branches[i]) return i
+    }
+    return -1
+  }
+
+  function sync(event,refresh=false) {
+    s=farm.snapshot()
+    if (event==='collected') {
+      const plot=s.mode==='harvest'
+      origin=art.origin(plot,plot?s.plot:s.branch)
+      if(!plot) current=selectNext(s.branch)
+    }
+    if (event) {
+      if (down && ['overload','lost','collected','empty','full'].includes(event)) blocked=true
+      const message=$('#message')
+      message.classList.toggle('warning',['overload','lost','full'].includes(event))
+      let info=s.hint
+      if (event==='advanced') {
+        const {ripened,withered}=s.last
+        info=ripened.length?'成熟了，点苗圃里的「采摘」入袋。':withered.length?'有苗枯萎，可以免费补种。':'换轮完成，给长出花的幼苗再浇一次水。'
+      }
+      if(event==='collected' && !s.branches.some(Boolean))info='树上的橘子采完了，苗圃还可以继续种。'
+      if(event==='processed') info='架上已有 1 瓶鲜橘汁，可交付。'
+      if(event==='sold' && s.coins>=10 && s.capacity===4) info=`回售得 ${s.last.income} 币，够扩充果袋了。`
+      text(message,info)
+    } else if(s.tension.phase==='pulling') {
+      const message=$('#message')
+      message.classList.remove('warning')
+      text(message,s.hint)
+    }
+    if(refresh||event) task()
+    gauge()
+    if(s.status!=='playing' && !dialog.open) finish()
+  }
+
+  function frame(now) {
+    if (!paused && !document.hidden && s.status==='playing') {
+      const delta=lastFrame?Math.min(.16,(now-lastFrame)/1000):0
+      acc+=delta
+      elapsed+=delta
+      let event=null
+      while(acc+1e-9>=tick) {
+        event=farm.step(tick,{action:down})||event
+        acc-=tick
+      }
+      if (event || s.feedback || s.tension.phase==='pulling' || down) sync(event)
+      if(!reduced || event || down || s.feedback || s.tension.phase==='pulling') paint()
+    }
+    lastFrame=now
+    requestAnimationFrame(frame)
+  }
+  function paint() {art.draw(s,current,reduced?0:elapsed)}
+  function begin(source,index=current) {
+    if(paused||down||s.status!=='playing'||pull.disabled||index<0)return
+    if(!s.branches[index]) {notify('这颗已摘下，请选另一颗橘子。');return}
+    current=index
+    down=true
+    owner=source
+    blocked=false
+    farm.step(0,{})
+    sync(farm.step(0,{mode:'pull',index,action:true}),true)
+    paint()
+  }
+  function end(source) {
+    if(!down || source!==owner)return
+    down=false
+    owner=null
+    farm.step(0,{})
+    sync(null)
+    paint()
+  }
+  function perform(mode,index) {
+    if(paused||down||s.status!=='playing')return
+    farm.step(0,{})
+    const event=farm.step(0,{mode,index,action:true})
+    farm.step(0,{})
+    sync(event,true)
+    paint()
+  }
+  function usePlot(i) {
+    const p=s.plots[i]
+    perform(p.state==='ripe'?'harvest':p.state==='growing'?'water':'plant',i)
+  }
+  function suspend() {
+    down=blocked=false
+    owner=null
+    farm.step(0,{paused:true})
+    acc=lastFrame=0
+    gauge()
+  }
+  function resume() {
+    farm.step(0,{})
+    lastFrame=0
+    gauge()
+  }
+  function start() {
+    farm=createHarvest({...config,reducedMotion:reduced})
+    current=0
+    down=blocked=false
+    owner=origin=null
+    lastFrame=acc=elapsed=0
+    sync(null,true)
+    $('#message').className=''
+    text($('#message'),`连续过载 ${s.maxFailures} 次会结束。拉枝成功就清零。`)
+    paint()
+  }
+
+  function popup(title,body,foot) {
+    paused=true
+    suspend()
+    dialog.innerHTML=`<h2 id="dialog-title">${title}</h2>${body}<footer>${foot}</footer>`
+    if (!dialog.open) dialog.showModal()
+  }
+  const button=(key,label,active=false)=>`<button data-cmd="${key}" class="${active?'primary':''}">${label}</button>`
+  function finish() {
+    const won=s.status==='won'
+    popup(won?'今天的订单送完啦':'拉枝太紧，歇一下',
+      `<p>这一局交付 ${s.score} / ${s.target} 瓶，余额 ${s.coins} 币。</p><p>${won?'可以换个目标，或把当前版本下载到本机。':'指针进绿区后松手，回落时再补力。也能通过浇水、换轮种出橘子。'}</p>`,
+      button('save','下载')+button('edit','改一版')+button('restart','再来一局',true))
+  }
+  function settings() {
+    const choices=(name,items,selected)=>`<div class="radios">${items.map(([value,label])=>
+      `<label><input type="radio" name="${name}" value="${value}" ${value===selected?'checked':''}><span>${label}</span></label>`).join('')}</div>`
+    popup('改一版',
+      `<fieldset><legend>订单目标</legend>${choices('target',[3,5,7].map(n=>[n,n+' 瓶']),config.target)}</fieldset>
+      <fieldset><legend>拉枝难度</legend>${choices('difficulty',Object.entries(levels),config.difficulty)}</fieldset>
+      <p id="rule"></p><p>应用后会从零开始，取消可继续当前一局。</p>`,
+      button('cancel','取消')+button('apply','应用并重开',true))
+    const read=()=>{
+      const target=Number($('[name=target]:checked').value)
+      const limit={easy:4,normal:3,hard:2}[$('[name=difficulty]:checked').value]
+      text($('#rule'),`需要 ${target*2} 颗橘子。连续过载 ${limit} 次结束。${target===7?'树上只有 12 颗，至少还需在苗圃收 2 颗。':''}`)
+    }
+    dialog.querySelectorAll('input').forEach(el=>el.onchange=read)
+    read()
+  }
+  function requestRestart() {
+    popup('重新开一局？','<p>本局的订单、果袋和余额会清零。难度和目标不变。</p>',button('cancel','继续本局')+button('restart','确认重开',true))
+  }
+  function help() {
+    popup('果园玩法',`<ol>
+      <li>按住拉枝或空格，指针到绿区中间就松手，退回绿区左侧再补力。多次经过绿区也能累计进度。</li>
+      <li>每两颗橘子榨一瓶汁。先交付腾出架子，再榨下一瓶。只有交付计入订单。</li>
+      <li>回售会卖掉整袋鲜果，每颗 3 币。攒够 10 币可将果袋从 4 格扩到 7 格。</li>
+      <li>每格浇水后换轮，两次成熟再点采摘。连续缺水或成熟未收两轮会枯萎，可免费补种。</li></ol>
+      <p>左右键选果，空格拉枝。J 榨汁，K 交付，S 回售，E 扩袋。数字 1 至 3 管理苗圃，N 换轮。</p>
+      <p>下载的 HTML 保留难度和目标，打开时从新的一局开始。</p>`,button('cancel','继续玩',true))
+  }
+  async function download() {
+    const msg=$('#download')
+    msg.disabled=true
+    try {await savePage({...config}); notify('已生成离线 HTML，打开即可从头玩。')}
+    catch {notify('生成失败，请检查本机文件是否齐全，再重试。')}
+    finally {msg.disabled=false}
+  }
+
+  dialog.oncancel=e=>{if(s.status!=='playing')e.preventDefault()}
+  dialog.onclose=()=>{paused=false;resume()}
+  dialog.onclick=e=>{
+    const cmd=e.target.closest('button')?.dataset.cmd
+    if(!cmd)return
+    if(cmd==='save')return download()
+    if(cmd==='edit')return settings()
+    if(cmd==='cancel' && s.status!=='playing')return finish()
+    if(cmd==='apply')config={target:Number($('[name=target]:checked').value),difficulty:$('[name=difficulty]:checked').value}
+    dialog.close()
+    if(cmd==='apply'||cmd==='restart')start()
+  }
+  $('#help').onclick=help
+  $('#restart').onclick=requestRestart
+  $('#settings').onclick=settings
+  $('#download').onclick=download
+  for(const key of ['advance','process','deliver','sell','expand'])$('#'+key).onclick=()=>perform(key)
+
+  function pointer(e) {
+    if(e.button!==0||!e.isPrimary||paused)return
+    const target=e.currentTarget
+    const hit=target===view?art.hit(e.clientX,e.clientY):{branch:current}
+    if (!hit) return
+    e.preventDefault()
+    if ('plot' in hit) return usePlot(hit.plot)
+    target.setPointerCapture(e.pointerId)
+    begin(e.pointerId,hit.branch)
+  }
+  for(const el of [view,pull]) {
+    el.addEventListener('pointerdown',pointer)
+    for(const name of ['pointerup','pointercancel','lostpointercapture']) el.addEventListener(name,e=>end(e.pointerId))
+    el.oncontextmenu=e=>e.preventDefault()
+  }
+  window.addEventListener('keydown',e=>{
+    if(paused||e.ctrlKey||e.metaKey||e.altKey||s.status!=='playing')return
+    if(e.code==='Space'||(e.key==='Enter' && e.target===pull)) {
+      e.preventDefault()
+      if(!e.repeat)begin('key')
+      return
+    }
+    if(e.repeat||down)return
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight') {
+      e.preventDefault()
+      current=selectNext(current,e.key==='ArrowLeft'?-1:1)
+      if(current>=0) {farm.step(0,{mode:'pull',index:current});sync(null,true);paint()}
+    } else if(['1','2','3'].includes(e.key)) usePlot(Number(e.key)-1)
+    else {
+      const key={j:'process',k:'deliver',s:'sell',e:'expand',n:'advance'}[e.key.toLowerCase()]
+      if(key && !$('#'+key).disabled)perform(key)
+    }
+  })
+  window.addEventListener('keyup',e=>{if(e.code==='Space'||e.key==='Enter')end('key')})
+  window.addEventListener('blur',suspend)
+  window.addEventListener('focus',resume)
+  document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume())
+  start()
+  requestAnimationFrame(frame)
+}]
+modules[0]({"body":"\u003csvg width=\"0\" height=\"0\" class=\"defs\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\n  \u003csymbol id=\"orange\" viewBox=\"0 0 48 48\">\n    \u003cpath d=\"M24 15Q20 5 13 5\" fill=\"none\" stroke=\"#584526\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    \u003cpath d=\"M23 13Q24 0 43 3Q40 17 23 13\" fill=\"#298058\"/>\n    \u003cpath d=\"M24 13Q43 8 44 27C46 49 5 53 4 28Q3 11 24 13Z\" fill=\"#ef761d\"/>\n    \u003cellipse cx=\"22\" cy=\"26\" rx=\"17\" ry=\"14\" fill=\"#ffa52c\"/>\n    \u003cpath d=\"M11 24Q13 19 17 19\" stroke=\"#fff1a5\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/>\n    \u003cpath d=\"M19 13Q25 20 30 13Z\" fill=\"#718732\"/>\n  \u003c/symbol>\n  \u003csymbol id=\"coin\" viewBox=\"0 0 48 48\">\n    \u003ccircle cx=\"24\" cy=\"25\" r=\"20\" fill=\"#e49224\"/>\u003ccircle cx=\"24\" cy=\"23\" r=\"18\" fill=\"#ffdc57\" stroke=\"#ffbe32\" stroke-width=\"3\"/>\n    \u003cpath d=\"m24 10 4 8 9 2-7 6 1 9-7-4-8 4 2-9-7-6 9-2Z\" fill=\"#d68c13\"/>\n  \u003c/symbol>\n  \u003csymbol id=\"bottle\" viewBox=\"0 0 48 48\">\n    \u003cpath d=\"M17 7H31V16Q38 21 38 27V40Q38 45 32 45H16Q10 45 10 40V27Q10 21 17 16Z\" fill=\"#ffffdf\" stroke=\"#486949\" stroke-width=\"2.5\"/>\n    \u003cpath d=\"M13 25H35V40Q35 42 31 42H17Q13 42 13 40Z\" fill=\"#ff9e0e\"/>\u003crect x=\"15\" y=\"3\" width=\"18\" height=\"7\" rx=\"2\" fill=\"#e06833\"/>\n    \u003cpath d=\"M10 28H38V37H10Z\" fill=\"#ffedb2\"/>\u003ccircle cx=\"24\" cy=\"32\" r=\"6\" fill=\"#ff811d\"/>\u003cpath d=\"M24 27Q25 21 31 23Q30 28 24 27\" fill=\"#388959\"/>\n  \u003c/symbol>\n  \u003csymbol id=\"bucket\" viewBox=\"0 0 48 48\">\n    \u003cpath d=\"M10 23Q23-12 38 23\" fill=\"none\" stroke=\"#8c5025\" stroke-width=\"4\"/>\n    \u003ccircle cx=\"15\" cy=\"22\" r=\"8\" fill=\"#ff8b20\"/>\u003ccircle cx=\"33\" cy=\"22\" r=\"8\" fill=\"#ef6f0f\"/>\u003ccircle cx=\"24\" cy=\"18\" r=\"9\" fill=\"#ffb232\"/>\n    \u003cpath d=\"M4 23H44L38 43H10Z\" fill=\"#c47a38\"/>\u003cpath d=\"M6 29H42M8 37H40\" stroke=\"#ffce7e\" stroke-width=\"3\"/>\u003crect x=\"2\" y=\"21\" width=\"44\" height=\"6\" rx=\"3\" fill=\"#96542b\"/>\n  \u003c/symbol>\n  \u003csymbol id=\"press\" viewBox=\"0 0 48 48\">\n    \u003cpath d=\"M8 16H40L34 43H14Z\" fill=\"#f9e6ad\" stroke=\"#a46023\" stroke-width=\"2.5\"/>\n    \u003cpath d=\"M12 24H37L33 41H15Z\" fill=\"#e58626\"/>\u003cpath d=\"M20 25V40M28 25V40\" stroke=\"#fff0a9\" stroke-width=\"3\"/>\n    \u003crect x=\"22\" y=\"3\" width=\"5\" height=\"18\" rx=\"2\" fill=\"#6c6d46\"/>\u003cpath d=\"M10 6H38\" stroke=\"#538158\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    \u003crect x=\"5\" y=\"16\" width=\"38\" height=\"6\" rx=\"3\" fill=\"#9a562c\"/>\u003crect x=\"10\" y=\"39\" width=\"28\" height=\"6\" rx=\"3\" fill=\"#9a562c\"/>\n  \u003c/symbol>\n  \u003csymbol id=\"drop\" viewBox=\"0 0 24 24\">\u003cpath d=\"M12 2C9 7 4 12 5 16a7 7 0 0 0 14 0C20 12 15 7 12 2\" fill=\"#4a97cd\"/>\u003cpath d=\"M8 15q0 3 3 3\" fill=\"none\" stroke=\"white\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\u003c/symbol>\n  \u003csymbol id=\"leaf\" viewBox=\"0 0 24 24\">\u003cpath d=\"M12 21V12Q4 14 2 5Q10 4 12 12Q13 1 23 2Q21 13 12 12\" stroke=\"#497c3d\" stroke-width=\"2\" fill=\"#83b957\"/>\u003c/symbol>\n  \u003csymbol id=\"sun\" viewBox=\"0 0 24 24\">\u003ccircle fill=\"#f4a61e\" cx=\"12\" cy=\"12\" r=\"6\"/>\u003cpath d=\"M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2\" stroke=\"#be7210\" stroke-width=\"2\"/>\u003c/symbol>\n  \u003csymbol id=\"arrow\" viewBox=\"0 0 24 24\">\u003cpath d=\"M3 12h17m-7-7 7 7-7 7\"/>\u003c/symbol>\n  \u003csymbol id=\"back\" viewBox=\"0 0 24 24\">\u003cpath d=\"M21 12H3m7 7-7-7 7-7\"/>\u003c/symbol>\n  \u003csymbol id=\"tune\" viewBox=\"0 0 24 24\">\u003cpath d=\"M3 7h4m4 0h10M3 17h10m4 0h4\"/>\u003ccircle cx=\"9\" cy=\"7\" r=\"2.5\"/>\u003ccircle cx=\"15\" cy=\"17\" r=\"2.5\"/>\u003c/symbol>\n  \u003csymbol id=\"reset\" viewBox=\"0 0 24 24\">\u003cpath d=\"M4 11A8 8 0 1 1 5 17M4 4v7h7\"/>\u003c/symbol>\n  \u003csymbol id=\"save\" viewBox=\"0 0 24 24\">\u003cpath d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"/>\u003c/symbol>\n  \u003csymbol id=\"hand\" viewBox=\"0 0 24 24\">\u003cpath d=\"M7 13V4a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v4-3a1.5 1.5 0 0 1 3 0v4-2a1.5 1.5 0 0 1 3 0v5q0 7-7 7-4 0-6-4l-3-5q-1-3 2-2Z\"/>\u003c/symbol>\n\u003c/defs>\u003c/svg>\n\u003cheader class=\"wrap\">\n  \u003cdiv class=\"wordmark\">\u003csvg aria-hidden=\"true\">\u003cuse href=\"#orange\"/>\u003c/svg>\u003ch1>橘子山小铺\u003c/h1>\u003c/div>\n  \u003cspan class=\"edition\">可改分享版\u003c/span>\n  \u003cdiv class=\"tools\">\n    \u003cbutton id=\"help\">玩法\u003c/button>\n    \u003cbutton id=\"restart\" aria-label=\"重开\">\u003csvg class=\"line\">\u003cuse href=\"#reset\"/>\u003c/svg>\u003cspan>重开\u003c/span>\u003c/button>\n    \u003cbutton id=\"settings\">\u003csvg class=\"line\">\u003cuse href=\"#tune\"/>\u003c/svg>改一版\u003c/button>\n    \u003cbutton id=\"download\">\u003csvg class=\"line\">\u003cuse href=\"#save\"/>\u003c/svg>下载\u003cspan>本版\u003c/span>\u003c/button>\n  \u003c/div>\n\u003c/header>\n\u003cmain class=\"wrap\">\n  \u003csection class=\"field\" aria-label=\"橘园与苗圃\">\n    \u003cdiv class=\"scene\">\n      \u003ccanvas id=\"view\" width=\"1100\" height=\"740\" tabindex=\"0\" aria-label=\"在树上点选橘子，按住或松开调整力度。也可用左右键选果，按空格拉枝。\">\u003c/canvas>\n      \u003cdiv class=\"stats\">\n        \u003cspan id=\"bag\">\u003csvg>\u003cuse href=\"#bucket\"/>\u003c/svg>果袋 \u003cb id=\"fruit\">0 / 4\u003c/b>\u003c/span>\n        \u003cspan>\u003csvg>\u003cuse href=\"#coin\"/>\u003c/svg>\u003cb id=\"coins\">0\u003c/b> 币\u003c/span>\n        \u003cspan>\u003csvg>\u003cuse href=\"#bottle\"/>\u003c/svg>交付 \u003cb id=\"score\">0 / 3\u003c/b>\u003c/span>\n      \u003c/div>\n      \u003csvg id=\"flight\" hidden aria-hidden=\"true\">\u003cuse href=\"#orange\"/>\u003c/svg>\n    \u003c/div>\n    \u003cdiv class=\"garden\">\n      \u003cdiv class=\"garden-label\">\u003cstrong>小苗圃\u003c/strong>\u003cspan id=\"round\">第 0 轮\u003c/span>\u003csmall>浇水后换轮，两轮成熟\u003c/small>\u003c/div>\n      \u003cdiv id=\"beds\">\u003c/div>\n      \u003cbutton id=\"advance\">\u003csvg>\u003cuse href=\"#sun\"/>\u003c/svg>换轮\u003c/button>\n    \u003c/div>\n  \u003c/section>\n  \u003caside class=\"shop\" aria-label=\"采收和经营\">\n    \u003cdiv class=\"instruction\">\n      \u003cdiv class=\"eyebrow\">\u003cb id=\"stage\">首单 · 第 1 步\u003c/b>\u003cspan id=\"level\">轻松\u003c/span>\u003c/div>\n      \u003ch2 id=\"task\">先采两颗橘子\u003c/h2>\n      \u003cp id=\"tip\">\u003c/p>\n    \u003c/div>\n    \u003cdiv class=\"harvest\">\n      \u003cdiv class=\"meter-row\">\u003cb id=\"force\">力度 0%\u003c/b>\u003cspan id=\"progress\">绿区累计 0.0 / 0.9 秒\u003c/span>\u003c/div>\n      \u003cdiv id=\"meter\" role=\"meter\" aria-label=\"采果力度\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\">\u003cdiv id=\"needle\">\u003c/div>\u003c/div>\n      \u003cdiv class=\"labels\">\u003cspan>加力\u003c/span>\u003cb>保持\u003c/b>\u003cspan>松手\u003c/span>\u003c/div>\n      \u003cbutton id=\"pull\">\u003csvg class=\"line\">\u003cuse href=\"#hand\"/>\u003c/svg>\u003cspan>按住拉枝\u003c/span>\u003ckbd>空格\u003c/kbd>\u003c/button>\n    \u003c/div>\n    \u003cdiv class=\"counter\">\n      \u003cbutton id=\"process\">\u003csvg>\u003cuse href=\"#press\"/>\u003c/svg>\u003cspan>榨汁\u003csmall>2 果制 1 瓶\u003c/small>\u003c/span>\u003c/button>\n      \u003cbutton id=\"deliver\">\u003csvg>\u003cuse href=\"#bottle\"/>\u003c/svg>\u003cspan>交付\u003csmall>1 瓶赚 8 币\u003c/small>\u003c/span>\u003c/button>\n    \u003c/div>\n    \u003cdiv class=\"market\">\n      \u003cbutton id=\"sell\">\u003cspan>回售鲜果\u003c/span>\u003csmall id=\"price\">每颗 3 币\u003c/small>\u003c/button>\n      \u003cbutton id=\"expand\">\u003cspan>扩充果袋\u003c/span>\u003csmall id=\"cost\">10 币换 7 格\u003c/small>\u003c/button>\n    \u003c/div>\n    \u003cdiv class=\"stock\" aria-hidden=\"true\">\u003cspan>果袋\u003c/span>\u003cdiv id=\"slots\">\u003c/div>\u003csvg class=\"line\">\u003cuse href=\"#arrow\"/>\u003c/svg>\u003cdiv id=\"shelf\">\u003c/div>\u003c/div>\n    \u003cdiv id=\"message\" role=\"status\" aria-live=\"polite\">\u003c/div>\n  \u003c/aside>\n\u003c/main>\n\u003cdialog id=\"popup\" aria-labelledby=\"dialog-title\">\u003c/dialog>\n\u003coutput id=\"toast\" hidden>\u003c/output>","css":":root {\n  --ink:#253f32; --green:#176345; --deep:#104931; --muted:#68715c; --line:#ded7b9;\n  --paper:#fffcf0; --gold:#fcb944; --cream:#fcf4df;\n  color-scheme:light; color:var(--ink); background:#faf1d9;\n  font:16px/1.45 \"Microsoft YaHei UI\",\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;\n  -webkit-font-smoothing:antialiased;\n}\n* {box-sizing:border-box}\nbody,h1,h2,p {margin:0}\nbody {min-height:100vh;padding-bottom:max(12px,env(safe-area-inset-bottom));background:radial-gradient(#b1924a19 .8px,transparent .9px) 0 0/13px 13px,linear-gradient(#fff8e7,#f6edce)}\n[hidden],.defs,html[data-offline] .online {display:none!important}\n:focus-visible {outline:3px solid #ad530d;outline-offset:3px}\nbutton,a {font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:44px;font-weight:700;-webkit-tap-highlight-color:transparent}\nbutton {border:1px solid transparent;background:none;border-radius:14px;padding:0 12px;user-select:none;transition:transform .13s,background .13s}\nbutton:disabled {cursor:default}\nbutton:active:not(:disabled) {transform:translateY(2px)}\nsvg {width:24px;height:24px;flex:none}\n.line {width:19px;height:19px;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none}\n.wrap {width:min(1320px,94vw);margin-inline:auto}\nheader,.tools,.wordmark,nav,.stats,.stats span,.garden,.market,.meter-row,.eyebrow,.labels {display:flex;align-items:center}\nheader {min-height:94px;gap:30px}\n.wordmark {gap:10px}\n.wordmark svg {width:46px;height:46px;transform:rotate(-13deg)}\nh1 {font-weight:900;font-size:clamp(22px,2vw,30px);letter-spacing:-1px;white-space:nowrap}\nnav {gap:19px;padding-left:26px;border-left:1px solid var(--line)}\nnav a,.tools button {font-size:14px}\n.tools {margin-left:auto;gap:5px}\n#settings {border-color:#c9c8a8;background:var(--paper)}\n#download,.primary {background:var(--green);color:white}\n#download {gap:0;padding-inline:17px;margin-left:4px}\n#download svg {margin-right:7px}\nmain {display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,29vw,394px);gap:22px}\n.field,.shop {min-width:0;box-shadow:0 3px #bea56634,0 16px 40px #594a140d;border:1px solid #ded4af;background:var(--paper);border-radius:28px;overflow:hidden}\n.field {display:flex;flex-direction:column}\n.scene {position:relative;flex:1;min-height:0;overflow:hidden;background:#aec860;isolation:isolate}\ncanvas {display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:pointer;user-select:none}\ncanvas:focus-visible {outline-offset:-5px}\n.stats {position:absolute;top:17px;left:16px;right:16px;pointer-events:none;gap:10px;font-weight:700;font-variant-numeric:tabular-nums}\n.stats span {background:#fff9e5f7;border:2px solid #fffdf3;box-shadow:0 3px 0 #63512b38,0 3px 14px #4b402333;padding:5px 13px 5px 7px;border-radius:40px;gap:5px}\n.stats svg {width:33px;height:33px}\n.stats span:last-child {margin-left:auto}\n#flight {position:absolute;width:44px;height:44px;pointer-events:none}\n.garden {padding:18px 20px;gap:12px;font-size:14px}\n.garden-label {margin-right:auto;white-space:nowrap}\n.garden-label strong {font-size:18px}\n.garden-label span {margin-left:9px;color:var(--muted)}\n.garden-label small {display:block;font-size:13px;margin-top:3px}\n#beds {display:flex;gap:8px}\n.garden button {min-height:52px;border-color:#dfd5ae;background:#fcf5df;border-radius:14px;gap:5px}\n.garden button:disabled {background:#eff3de;border-color:#e3e6c8;color:#586c4e}\n#beds b {font:700 13px system-ui;color:#69674b}\n#beds button[data-state=ripe] {background:#ffe09a}\n.garden #advance {background:#f9d475;border-color:#e6b849}\n#advance svg {width:22px}\n.shop {position:relative;padding:24px;display:flex;flex-direction:column;gap:17px}\n.shop::before {content:\"\";height:9px;position:absolute;inset:0 0 auto;background:repeating-linear-gradient(90deg,#f58949 0 23px,#ffe9b5 23px 46px)}\n.eyebrow,.meter-row,.labels {justify-content:space-between}\n.eyebrow {font-size:14px;color:var(--green);margin:6px 0 9px}\n#level {color:#805120;font-weight:650;font-size:13px;background:#faedc9;border-radius:8px;padding:4px 8px}\nh2 {font-size:clamp(23px,2vw,28px);line-height:1.28;font-weight:900;letter-spacing:-.6px}\n#tip {font-size:15px;line-height:1.6;min-height:3.2em;color:#4f624f;margin-top:8px;text-wrap:pretty}\n.harvest {padding-top:16px;border-top:1.5px dashed var(--line)}\n.meter-row {font-size:14px;font-variant-numeric:tabular-nums}\n#progress {color:#48644f;font-size:13px}\n#meter {height:18px;border-radius:8px;position:relative;margin:13px 5px 5px;background:linear-gradient(90deg,#f5d383 40%,#50b780 40% 75%,#f7ac58 75% 95%,#de5741 95%);box-shadow:inset 0 2px 3px #7140193d}\n#meter::before,#meter::after {content:\"\";position:absolute;top:0;height:100%;width:2px;background:#fff7dc}\n#meter::before {left:40%}\n#meter::after {left:75%}\n#needle {position:absolute;top:-7px;left:0;transform:translateX(-50%);width:11px;height:32px;border-radius:8px;background:#233d34;border:2px solid var(--paper);box-shadow:0 2px 3px #0003;z-index:1}\n.labels {font-size:12px;color:var(--muted);position:relative;height:20px}\n.labels b {position:absolute;left:57.5%;transform:translateX(-50%);color:var(--green)}\n#pull {width:100%;margin-top:14px;min-height:64px;background:var(--green);box-shadow:0 4px 0 #094630;color:white;border-radius:17px;font-size:20px;touch-action:none;-webkit-touch-callout:none;gap:9px}\n#pull svg {width:26px;height:26px}\n#pull.down {transform:translateY(3px);box-shadow:0 1px 0 #133a25;background:#104b36}\n#pull.release {background:#bd511f;box-shadow:0 1px 0 #853613}\n#pull:disabled {background:#d9e0cc;box-shadow:0 3px #bcc7a9;color:#415238}\nkbd {font:600 12px system-ui;display:inline-block;padding:2px 6px;border:1px solid #ffffff8c;border-radius:5px}\n.counter {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}\n.counter button,.market button {min-height:76px;font-size:17px;background:#ffefbf;border:1px solid #dfb55a;box-shadow:0 2px #ce964e;line-height:1.4}\n.counter button {text-align:left;gap:8px}\n.counter svg {width:39px;height:43px}\n.counter button:not(:disabled) {background:#ffd36a;color:#4a321a}\nsmall {display:block;font-weight:500;font-size:13px;color:var(--muted)}\n.counter small {font-size:12px;margin-top:2px;color:inherit}\n.counter button:disabled,.market button:disabled {color:#647059;background:#f6f2e3;border-color:#e5e0ca;box-shadow:none}\n.counter button:disabled svg {opacity:.7}\n.market {gap:9px}\n.market button {min-height:62px;font-size:14px;flex:1;flex-direction:column;gap:2px;border-color:#c5d0a0;background:#edf6d0;box-shadow:none}\n.market button:not(:disabled) small {color:var(--green)}\n#message {min-height:3em;display:grid;align-items:center;line-height:1.48;font-size:14px;color:#60694e;font-weight:550;margin-top:auto}\n#message.warning {color:#9e421d}\ndialog {color:var(--ink);border:1px solid #d6ccad;border-radius:24px;box-shadow:0 25px 90px #13352055;background:var(--paper);padding:28px;width:min(92vw,455px);max-height:90dvh}\ndialog::backdrop {background:#233b3499;backdrop-filter:blur(4px)}\ndialog h2 {margin-bottom:14px}\ndialog p,dialog li {font-size:15px;line-height:1.7}\ndialog p+p {margin-top:10px}\ndialog ol {padding-left:22px}\ndialog footer {display:flex;gap:8px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}\ndialog button {border-color:#ccd0b6}\ndialog fieldset {border:0;padding:0;margin:18px 0}\ndialog legend {font-weight:700;padding:0 0 9px}\n.radios {display:flex;gap:8px}\n.radios label {flex:1;position:relative;cursor:pointer}\n.radios span {display:block;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px 4px;font-weight:700}\n.radios input {position:absolute;opacity:0}\n.radios input:checked+span {background:#dff1d5;color:var(--green);border-color:var(--green)}\n.radios input:focus-visible+span {outline:3px solid #c9862f}\n#toast {position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;border-radius:15px;background:#1c4836;color:white;padding:12px 18px;font-weight:650;box-shadow:0 5px 24px #2b3c252f;pointer-events:none}\n@media(hover:hover){\n  button:enabled:hover {filter:brightness(.96)}\n  #help:hover,#restart:hover,nav a:hover {background:#f0e7ca}\n}\n@media(min-width:1100px) {\n  .scene {min-height:clamp(518px,42.7vw,615px)}\n}\n@media(max-width:1120px){\n  .wrap {width:96vw}\n  main {gap:14px}\n  .shop {padding:20px;gap:14px}\n  .garden {padding:14px 12px;gap:6px}\n  .garden button {padding-inline:7px}\n  .garden-label small {font-size:12px}\n  #beds {gap:5px}\n  header {gap:16px;min-height:80px}\n  nav {padding-left:12px;gap:10px}\n  .tools {gap:2px}\n  .tools button {padding-inline:9px}\n}\n@media(max-width:970px){\n  header {flex-wrap:wrap;gap:0 16px;padding-block:6px;justify-content:space-between}\n  main {grid-template-columns:1fr}\n  .wrap {width:min(720px,95vw)}\n  nav {border-left:none;padding-left:0}\n  .scene {aspect-ratio:1100/740}\n  .shop {gap:12px}\n  .market button {flex-direction:row;gap:7px}\n  #tip,#message {min-height:auto}\n  .tools {margin-right:0}\n  .tools button {font-size:13px}\n  .wordmark {gap:5px}\n  .wordmark svg {width:35px;height:35px}\n  h1 {font-size:21px}\n}\n@media(max-width:720px){\n  header {min-height:auto;gap:0;padding-block:3px}\n  .tools {width:100%;justify-content:space-between;margin-bottom:4px}\n  .tools button {min-height:40px}\n  #help,#restart {padding-inline:6px}\n  .tools svg {width:16px}\n  nav a {font-size:12px}\n  nav .line {width:15px}\n  main {gap:10px}\n  .shop,.field {border-radius:19px}\n  .stats {top:7px;left:6px;right:6px;gap:4px;font-size:12px}\n  .stats span {gap:3px;padding:3px 7px 3px 4px;border-width:1px}\n  .stats svg {width:21px;height:21px}\n  .garden {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px 9px 10px}\n  .garden-label {grid-column:1/-1;display:flex;gap:6px;align-items:center;font-size:12px;line-height:1.3;width:100%}\n  .garden-label small {margin-left:auto;font-size:11px}\n  .garden-label span {margin:0}\n  .garden-label strong {font-size:13px}\n  #beds {display:grid;grid-template-columns:repeat(3,1fr);gap:4px}\n  .garden button {padding-inline:4px;border-radius:10px;min-height:42px;font-size:13px;gap:2px}\n  .garden button svg,.garden #advance svg {width:17px}\n  #advance {min-width:61px}\n  .shop {padding:14px;gap:11px}\n  .shop::before {height:6px}\n  .instruction {display:grid;grid-template-columns:1fr auto;column-gap:5px;align-items:center}\n  .eyebrow {grid-area:1/2;gap:7px;font-size:12px;margin:0}\n  #level {font-size:11px;padding:3px 6px}\n  h2 {font-size:20px}\n  #tip {grid-column:1/-1;font-size:13px;margin-top:4px;line-height:1.48}\n  .harvest {padding-top:9px}\n  .meter-row {font-size:13px}\n  #progress {font-size:12px}\n  #meter {margin-top:9px;margin-bottom:4px;height:14px}\n  #needle {height:25px;top:-5px}\n  .labels {height:18px}\n  #pull {min-height:52px;font-size:18px;margin-top:7px}\n  #pull kbd {display:none}\n  .counter {margin-top:3px;gap:8px}\n  .counter button {min-height:59px;font-size:15px;gap:5px}\n  .counter svg {width:32px;height:36px}\n  .market {gap:6px}\n  .market button {flex-direction:column;gap:2px;min-height:48px;font-size:13px;line-height:1.25}\n  .market button small {font-size:12px}\n  #message {font-size:13px}\n  dialog {padding:20px}\n}\n@media(max-width:360px) {\n  .wordmark svg {width:27px}\n  h1 {font-size:17px}\n  nav {gap:6px}\n  nav a {gap:2px}\n  #download span {display:none}\n  .shop {padding:12px}\n  .instruction h2 {font-size:17px}\n  .eyebrow {font-size:11px}\n  .garden button svg {display:none}\n}\n@media(prefers-reduced-motion:reduce) {button {transition:none}}\n\n\n.stock,#slots,#shelf,.stock i {display:flex;align-items:center}\n.stock {margin-top:auto;gap:7px;font-size:13px;color:var(--muted);padding-top:15px;border-top:1.5px dashed var(--line)}\n.stock .line {margin-left:auto;width:17px}\n#slots {gap:4px}\n.stock i,#shelf {height:30px;min-width:27px;background:#f9eed5;border:1px solid #e3d6b3;border-radius:9px;justify-content:center}\n#shelf {font-size:12px;padding-inline:5px;min-width:52px}\n#shelf svg {height:29px;width:29px}\n#message {margin-top:0}\n#flight {display:block;top:0;left:0;pointer-events:none}\n@media(max-width:1320px) {\n  .stock i {min-width:22px}\n  .stock i svg {width:20px}\n  #slots {gap:3px}\n}\n@media(max-width:1120px) {\n  .stock {display:none}\n  #message {margin-top:auto}\n}\n@media(max-width:720px) {\n  #tip {min-height:2.96em}\n  .tools button {min-height:42px}\n  .shop {gap:9px;padding-bottom:11px}\n}\n@media(min-width:721px) and (max-width:970px) {\n  .tools {width:100%;justify-content:end;margin-top:-4px}\n}\n\n.edition{font-size:13px;font-weight:700;color:var(--green);background:#e5eed1;\nborder-radius:20px;padding:5px 12px;white-space:nowrap}\n.copy-actions{display:grid;grid-template-columns:1fr 1.65fr;gap:10px;margin-top:16px}\n#copy-choice{grid-column:1/-1;min-height:48px}\n.copy-info{color:#4f624f;font-size:14px}\n#popup .copy-actions button{min-width:0;padding-inline:5px}\n@media(max-width:720px){.edition{font-size:12px;padding:4px 9px;margin-left:auto}}\n@media(max-width:360px){.tools button{padding-inline:6px}#download{padding-inline:8px;margin-left:0}}\n"},modules)
+</script>
+</body>
+</html>

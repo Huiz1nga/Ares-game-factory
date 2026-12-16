@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>造场 · 玩法依据对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#182e30;font:16px/1.63 "Microsoft YaHei",system-ui,sans-serif}
+main{margin:auto;max-width:1200px;padding:32px clamp(16px,4vw,45px) 56px}
+header{border-top:4px solid #205448;padding-top:16px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,44px);line-height:1.3;margin:10px 0}h2{font-size:clamp(23px,3vw,32px);margin-top:6px}h3{font-size:19px;line-height:1.35;margin:14px 0 4px}
+a{color:#105f55;text-underline-offset:4px}a:hover{color:#963b15}a:focus-visible{outline:3px solid #ec872e;outline-offset:4px}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}nav a{font-size:15px;font-weight:700;padding:6px 12px;border:1px solid #a6b7ac;border-radius:8px;text-decoration:none}
+.kicker{color:#336b5d;font-weight:700}header p{max-width:840px;color:#3b5152}section{margin-top:36px;padding-top:21px;border-top:1px solid #97aaa0}
+aside,.grid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+aside{margin:15px 0;grid-template-columns:1fr 2fr 1.25fr;background:#184c44;color:#edfcf6;border-radius:12px;padding:18px 21px;font-size:14px}
+aside strong{display:block;font-size:13px;color:#aee2ce;margin-bottom:5px}
+article{background:#fff;border:1px solid #d9e1d8;padding:18px;display:flex;flex-direction:column;overflow-wrap:anywhere;border-radius:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}b{font-size:13px;color:#165445;background:#d8f1e6;padding:3px 9px;border-radius:6px}.ask b{color:#795014;background:#fff0cf}.exclude b{color:#9d3931;background:#ffe5e2}
+code,small,.tags{font-size:13px;color:#48625d}.tags{margin-bottom:12px}article p{font-size:14px;margin-bottom:10px}article strong{margin-right:8px}.limit{color:#824328}
+footer{margin-top:auto;padding-top:10px;border-top:1px solid #e1e8de;font-size:14px}footer small{display:block;margin-top:3px}
+@media(max-width:900px){aside{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){main{padding-top:16px}.grid{grid-template-columns:1fr}nav{gap:6px}nav a{font-size:14px;padding:6px}section{margin-top:25px}article{padding:16px}}
+</style>
+</head>
+<body><main>
+<header><small class="kicker">造场　／　第十五轮　·　内部只读预览　／　16 款</small>
+<h1>原作里的哪一步值得留下？</h1>
+<p>把正式说明、能借的动作和简化后的损失放在一起看。局部正例只支持继续追问，不能据此认定整套玩法可做。反例表示这条资料不足以证明对应关系。</p>
+<nav aria-label="按决策查看"><a href="#supply">01　库存和订单</a><a href="#clue">02　线索和改判</a><a href="#rhythm">03　缺口和拍点</a></nav>
+</header>
+<section id="supply">
+    <small class="kicker">01 ／ 局部正例 3　只证实一端 2　反例 1</small>
+    <h2>到货后，先做哪一单？</h2>
+    <p class="question">更在意货还没到时怎么备料，还是两张单争最后一份货时先交谁？</p>
+    <aside><div><strong>两项都要有依据</strong>补充库存 → 完成交付</div>
+      <div><strong>本机对照 · 工坊 · 果汁订单</strong>左右选工位，确认采果、加工。交单前上下切换大小单。只有一杯时，小单可交，大单会提示缺货。等果树恢复后才能再次采果。</div>
+      <div><strong>还不能承诺</strong>没有并行订单队列、供应商在途倒计时或插队惩罚。</div></aside>
+    <div class="grid"><article class="candidate" id="steam-2756770">
+    <div class="bar"><b>局部正例</b><code>steam-2756770</code></div>
+    <h3>酒馆经理模拟器</h3>
+    <div class="tags">补充库存 · 完成交付 · 服务有时限压力</div>
+    <p>及时订购饮品和烹饪材料，尽快备齐客桌所需，服务质量关系到经营。</p>
+    <p><strong>能支持</strong>先补料还是先供桌？看库存和已服务的桌数。</p>
+    <p class="limit"><strong>止于此</strong>不能推出货车时刻、排队权重或哪张桌必须先做。</p>
+    <footer><a href="https://store.steampowered.com/app/2756770/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">Serve your customers / Become a famous Tavern Master</small></footer>
+  </article>
+<article class="candidate" id="steam-2336220">
+    <div class="bar"><b>局部正例</b><code>steam-2336220</code></div>
+    <h3>杯杯倒满</h3>
+    <div class="tags">补充库存 · 完成交付</div>
+    <p>备货、接单、配饮并管理库存。频繁操作失误会增加压力。</p>
+    <p><strong>能支持</strong>先备原料再做指定饮品，看可用材料和已交饮品。</p>
+    <p class="limit"><strong>止于此</strong>失误压力不能折算成排队超时，不承诺供应延迟或联机分工。</p>
+    <footer><a href="https://store.steampowered.com/app/2336220/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · inventory and supply</small></footer>
+  </article>
+<article class="candidate" id="steam-2670630">
+    <div class="bar"><b>局部正例</b><code>steam-2670630</code></div>
+    <h3>超市模拟器</h3>
+    <div class="tags">补充库存 · 完成交付 · 拆箱入库</div>
+    <p>用电脑订货、拆箱、存放和上架，也要处理线上订单并备包交付。</p>
+    <p><strong>能支持</strong>收到货先上架还是先打包？看货品去向和交付状态。</p>
+    <p class="limit"><strong>止于此</strong>两种选择是设计追问，未证明两类订单争用同一库存或可限时插队。</p>
+    <footer><a href="https://store.steampowered.com/app/2670630/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · Order stock / online orders</small></footer>
+  </article>
+<article class="ask" id="steam-1599600">
+    <div class="bar"><b>只证实一端</b><code>steam-1599600</code></div>
+    <h3>速速上菜！</h3>
+    <div class="tags">完成交付 · 服务有时限压力</div>
+    <p>安排用餐、送单并照顾顾客耐心。</p>
+    <p><strong>能支持</strong>可问先服务谁，看送单和等待反馈。</p>
+    <p class="limit"><strong>止于此</strong>耐心证明有服务压力，不能单靠它证明采购到货或补货周期。</p>
+    <footer><a href="https://store.steampowered.com/app/1599600/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · front-of-house</small></footer>
+  </article>
+<article class="ask" id="steam-728880">
+    <div class="bar"><b>只证实一端</b><code>steam-728880</code></div>
+    <h3>胡闹厨房 2</h3>
+    <div class="tags">完成交付 · 服务有时限压力 · 先后次序固定</div>
+    <p>发行方专门说明 6-6 关要按顶部菜谱的出现顺序出菜，才能满足过关要求。</p>
+    <p><strong>能支持</strong>按单据先后做菜、交菜，看能否继续推进该关。</p>
+    <p class="limit"><strong>止于此</strong>这是规定次序，不能推出可以自由插单、按利润改序或全部关卡都按此规则。</p>
+    <footer><a href="https://support.team17.com/en/articles/319386-overcooked-2-all-you-can-eat-stuck-on-level-6-6" rel="noreferrer" target="_blank">Team17 支持页 ↗</a><small lang="en">How to receive stars in Level 6-6</small></footer>
+  </article>
+<article class="exclude" id="G4">
+    <div class="bar"><b>反例</b><code>G4</code></div>
+    <h3>饼干点击器</h3>
+    <div class="tags">只有相近题材或表现</div>
+    <p>积攒饼干，再投入生产以增加产量。</p>
+    <p><strong>能支持</strong>只能确认再投入与产出增长。</p>
+    <p class="limit"><strong>止于此</strong>产量增加没有说明顾客交付、库存分配或先后次序。</p>
+    <footer><a href="https://store.steampowered.com/app/1454400/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · Collect cookies</small></footer>
+  </article></div>
+  </section>
+<section id="clue">
+    <small class="kicker">02 ／ 局部正例 3　只证实一端 0　反例 1</small>
+    <h2>新线索会让你改选吗？</h2>
+    <p class="question">想根据新线索改答案，还是必须拿到物证才能出现新选项？</p>
+    <aside><div><strong>两项都要有依据</strong>主动获取信息 → 用信息改判</div>
+      <div><strong>本机对照 · 故事 · 印记选路</strong>左右选去处并确认，先看答复，再选改口或接受结果。改口会用掉机会。接受后才写入选择记录，误判会消耗灯油。</div>
+      <div><strong>还不能承诺</strong>线索和去处已给定。没有自由搜证或由物证解锁新去处。</div></aside>
+    <div class="grid"><article class="candidate" id="steam-2716400">
+    <div class="bar"><b>局部正例</b><code>steam-2716400</code></div>
+    <h3>The Rise of the Golden Idol</h3>
+    <div class="tags">主动获取信息 · 用信息改判 · 回看旧推断</div>
+    <p>点击现场收集信息，从观察与证言提取词条，判断人物与动机，章节末还能回看推断。</p>
+    <p><strong>能支持</strong>取到新词再核对原判断，看候选解释和重组后的答案。</p>
+    <p class="limit"><strong>止于此</strong>回看不等于能撤销剧情，也不能推出每条线索都会解锁新分支。</p>
+    <footer><a href="https://store.steampowered.com/app/2716400/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · key terms / past deductions</small></footer>
+  </article>
+<article class="candidate" id="steam-2637990">
+    <div class="bar"><b>局部正例</b><code>steam-2637990</code></div>
+    <h3>鸭鸭侦探：萨拉米香肠之谜</h3>
+    <div class="tags">主动获取信息 · 用信息改判</div>
+    <p>检查现场并访谈，用所得信息填补空白、定位嫌疑人。</p>
+    <p><strong>能支持</strong>先询问再填空，看哪项答案符合所得信息。</p>
+    <p class="limit"><strong>止于此</strong>不承诺答错能无限改口、原作案情或自由对话。</p>
+    <footer><a href="https://store.steampowered.com/app/2637990/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · Interview suspects</small></footer>
+  </article>
+<article class="candidate" id="steam-241260">
+    <div class="bar"><b>局部正例</b><code>steam-241260</code></div>
+    <h3>福尔摩斯：罪与罚</h3>
+    <div class="tags">主动获取信息 · 用信息改判</div>
+    <p>先选调查方向并询问，再据推断指认当事人。</p>
+    <p><strong>能支持</strong>比较新证词后再指认，看最终选择指向谁。</p>
+    <p class="limit"><strong>止于此</strong>没有证明输入线索前一定锁住选项，不能复现完整调查方法。</p>
+    <footer><a href="https://store.steampowered.com/app/241260/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · avenues of enquiry</small></footer>
+  </article>
+<article class="exclude" id="steam-1703340">
+    <div class="bar"><b>反例</b><code>steam-1703340</code></div>
+    <h3>史丹利的寓言：终极豪华版</h3>
+    <div class="tags">只有相近题材或表现</div>
+    <p>介绍强调作出选择、失去选择与探索新秘密。</p>
+    <p><strong>能支持</strong>能确认叙事分歧，不能确认取证后改判。</p>
+    <p class="limit"><strong>止于此</strong>选择、秘密同时出现，不足以证明前者受新证据影响。</p>
+    <footer><a href="https://store.steampowered.com/app/1703340/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · opening / What’s New</small></footer>
+  </article></div>
+  </section>
+<section id="rhythm">
+    <small class="kicker">03 ／ 局部正例 3　只证实一端 2　反例 1</small>
+    <h2>先找空位，还是先听拍？</h2>
+    <p class="question">想找安全方向、听拍决定时机，还是两件事必须同时做到？</p>
+    <aside><div><strong>两项都要有依据</strong>空间方向选择 → 动作跟拍</div>
+      <div><strong>本机对照 · 节奏 · 左右接拍</strong>看目标在哪边，在判定圈亮起时按对应方向。相同拍点换方向会错轨，方向正确但抢拍也会失误。可看连击和生命。</div>
+      <div><strong>还不能承诺</strong>方向键接音符，不移动角色。不能保证能听清拍点或模拟身体避障。</div></aside>
+    <div class="grid"><article class="candidate" id="steam-620980">
+    <div class="bar"><b>局部正例</b><code>steam-620980</code></div>
+    <h3>节奏光剑</h3>
+    <div class="tags">空间方向选择 · 动作跟拍 · 避开障碍</div>
+    <p>在节奏中完成动作，还要侧移或下蹲避开障碍。</p>
+    <p><strong>能支持</strong>看到障碍先选避让方向，跟拍完成另一项动作，看是否避开并接拍。</p>
+    <p class="limit"><strong>止于此</strong>此为 PlayStation 版机制说明。不能承诺 VR 身体追踪、独立双手或具体判定宽度。</p>
+    <footer><a href="https://www.playstation.com/en-us/games/beat-saber/" rel="noreferrer" target="_blank">PlayStation 商品页 ↗</a><small lang="en">What is Beat Saber? · obstacles</small></footer>
+  </article>
+<article class="candidate" id="east-muse-dash">
+    <div class="bar"><b>局部正例</b><code>east-muse-dash</code></div>
+    <h3>喵斯快跑</h3>
+    <div class="tags">空间方向选择 · 动作跟拍 · 避开障碍</div>
+    <p>跟随音乐处理空中与地面目标，同时留意障碍。</p>
+    <p><strong>能支持</strong>区分空中和地面输入，看目标是否接上、是否避开障碍。</p>
+    <p class="limit"><strong>止于此</strong>没有证明所有障碍都按拍判罚，也不支持自由移动找缝。</p>
+    <footer><a href="https://store.steampowered.com/app/774171/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">Gameplay</small></footer>
+  </article>
+<article class="candidate" id="steam-247080">
+    <div class="bar"><b>局部正例</b><code>steam-247080</code></div>
+    <h3>节奏地牢</h3>
+    <div class="tags">空间方向选择 · 动作跟拍</div>
+    <p>根据不断变化的地牢路径，踩拍移动。</p>
+    <p><strong>能支持</strong>先选移动方向，再按节拍走一步，看最终落点。</p>
+    <p class="limit"><strong>止于此</strong>有选路和踩拍依据，不能据此保证某条移动缺口的形状或持续时间。</p>
+    <footer><a href="https://store.steampowered.com/app/247080/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · Move on the beat</small></footer>
+  </article>
+<article class="ask" id="F7">
+    <div class="bar"><b>只证实一端</b><code>F7</code></div>
+    <h3>冰与火之舞</h3>
+    <div class="tags">动作跟拍 · 预读节奏</div>
+    <p>路线预告后续节律，每拍用一个键沿线前进。</p>
+    <p><strong>能支持</strong>看前方节奏变化，按拍前进，看能否继续沿线走。</p>
+    <p class="limit"><strong>止于此</strong>看见路线不代表可自由选方向或寻找避障缝隙。</p>
+    <footer><a href="https://store.steampowered.com/app/977950/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">Predict every moment / Press on every beat</small></footer>
+  </article>
+<article class="ask" id="steam-774181">
+    <div class="bar"><b>只证实一端</b><code>steam-774181</code></div>
+    <h3>节奏医生</h3>
+    <div class="tags">动作跟拍</div>
+    <p>数到第七拍时按下空格，成败与时机有关。</p>
+    <p><strong>能支持</strong>只支持数拍再按键，看时机反馈。</p>
+    <p class="limit"><strong>止于此</strong>没有证实还需要判断哪一边有缺口。</p>
+    <footer><a href="https://store.steampowered.com/app/774181/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · 7th beat</small></footer>
+  </article>
+<article class="exclude" id="phase4d-audiosurf">
+    <div class="bar"><b>反例</b><code>phase4d-audiosurf</code></div>
+    <h3>音乐冲浪</h3>
+    <div class="tags">只有相近题材或表现</div>
+    <p>音乐决定路线形态和速度，玩家通过同色块成组得分。</p>
+    <p><strong>能支持</strong>只支持随曲变化和同色成组。</p>
+    <p class="limit"><strong>止于此</strong>有音乐、有路线，不等于按拍过缺口，不能把同色得分当成节拍判定。</p>
+    <footer><a href="https://store.steampowered.com/app/12900/?l=english" rel="noreferrer" target="_blank">Steam 英文介绍 ↗</a><small lang="en">About This Game · shape / clustering</small></footer>
+  </article></div>
+  </section>
+<p>仅作内部资料核对。三项本机对照均指独立组件，不会换作品、改选项或更改评级。只有主动点击来源链接才会离开本地页面。</p>
+</main></body></html>

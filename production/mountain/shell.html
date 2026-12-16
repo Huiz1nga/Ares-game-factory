@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>一山四项 · 赛事工坊　|　造场</title>
+<style>@@styles@@</style>
+</head><body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="peaks" viewBox="0 0 40 28"><path d="M0 27 15 1h8L8 27Zm12 0L25 5l14 22h-9l-5-9-5.3 9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></symbol>
+<symbol id="restore-icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M12 18v3m-4 0h8"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+</defs></svg>
+<header><div class="nav">
+<div class="logo"><svg><use href="#peaks"/></svg>造场</div><div class="crumb">赛事工坊</div>
+<div class="tools"><button id="import">导入设置</button><button id="reset"><svg><use href="#restore-icon"/></svg>恢复原版</button></div>
+<input id="file" type="file" accept="application/json,.json" hidden>
+</div></header>
+<main>
+<section class="side">
+<div class="title"><small>ALPINE LINE　 /　 CREATOR</small><h1>造一场山地赛</h1></div>
+<div class="step"><h2><i>01</i> 选一项运动</h2><div class="sports" id="sports"></div></div>
+<div class="step"><h2><i>02</i> 选路线</h2><div id="routes" class="choices"></div><p class="hint" id="story"></p></div>
+<div class="step"><h2><i>03</i> 调整挑战</h2>
+<div class="row"><span>光照</span><div class="seg" id="light"></div></div>
+<div class="row"><span>难度</span><div class="seg" id="levels"></div></div>
+<details id="fine"><summary><svg><use href="#sliders"/></svg><span id="readout"></span><b>微调</b></summary>
+<div class="sliders">
+<label>起步速度<input type="range" min="12" max="36" id="speed"><output for="speed"></output></label>
+<label>基准门宽<input type="range" min="6" max="16" id="gateWidth"><output for="gateWidth"></output></label>
+<label id="targetRow">旗门总数<input type="range" min="4" max="24" id="target"><output for="target"></output></label>
+</div></details></div>
+<button id="make" class="cta" disabled><span>正在准备雪场</span><svg><use href="#arrow"/></svg></button>
+<small class="notice" id="applyNote">可反复调整，生成后从大厅重新出发。</small>
+</section>
+<section class="viewer" id="viewer">
+<div class="heading"><h2 id="name">燃雪山脊</h2>
+<div class="mode"><button id="wide" aria-label="横屏" aria-pressed="true" title="横屏"><svg><use href="#monitor"/></svg></button><button id="tall" aria-label="竖屏" aria-pressed="false" title="竖屏"><svg><use href="#phone"/></svg></button><button id="expand" aria-label="放大试玩" title="放大试玩"><svg><use href="#screen"/></svg></button></div></div>
+<div class="stage" id="stage"><div id="wait" role="status"><svg><use href="#peaks"/></svg><span>正在搭建雪场…</span></div></div>
+<div class="state"><span id="state" role="status" aria-live="polite">准备中</span><span id="keys">左右转向　·　空格做动作　·　P 暂停</span></div>
+<div class="summary">
+<div class="stats">
+<div><b id="distance"></b><span>线路长度</span></div>
+<div><b id="gates"></b><span id="gateLabel">检查点</span></div>
+<div><b id="secs"></b><span>预计用时</span></div>
+</div>
+<div class="exports"><button id="json" disabled title="保存六项设置，用于下次编辑">保存设置</button><button id="download" class="cta" disabled><svg><use href="#save"/></svg>导出游戏</button></div></div>
+<p class="fineprint" id="fileHint">导出一个可离线玩的 HTML 文件。保存设置后，可在这里重新导入。</p>
+<div id="result" hidden></div>
+</section>
+</main>
+<div id="toast" role="alert" hidden></div>
+<dialog id="confirm"><h2>结束本局并重新生成？</h2><p>当前挑战还没有结束。重新生成后，新设置将从大厅生效。</p><form method="dialog"><button value="cancel">继续这一局</button><button class="cta" value="apply">结束并生成</button></form></dialog>
+<script type="application/octet-stream" id="payload">@@engine@@</script>
+<script>@@logic@@
+const stills=@@posters@@
+@@ui@@</script>
+</body></html>

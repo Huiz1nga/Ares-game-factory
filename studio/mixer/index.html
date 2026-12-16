@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:,">
+  <title>随机三款 · 独立预览</title>
+  <link rel="stylesheet" href="../studio.css">
+  <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+  <main class="wrap">
+    <h1>随机三款 · 独立预览</h1>
+    <p>此页只显示回传内容，不会更新创作室草稿。</p>
+    <button type="button" class="primary" id="open">再试一次</button>
+    <output id="result"></output>
+  </main>
+  <dialog id="demo" aria-labelledby="title">
+    <div class="sheet-top"><h2 id="title">随机三款</h2><button type="button" class="soft" id="theme">切到浅色</button></div>
+    <div class="sheet-body" id="slot"></div>
+  </dialog>
+</body>
+</html>

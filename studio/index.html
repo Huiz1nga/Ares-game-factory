@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#091321">
+  <title>创作室 · 造场</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./atlas.css">
+  <link rel="stylesheet" href="./forge/atlas.css">
+  <link rel="stylesheet" href="./author.css">
+  <script type="module" src="./studio.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#stage">跳到创作内容</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="造场，返回首页" title="返回首页"><i class="emblem" aria-hidden="true"></i>造场</a>
+      <nav aria-label="创作导航">
+        <button data-do="create">创作室</button>
+        <button data-do="browse">游戏百科</button>
+        <a href="/studio/highlights/" class="clips">发现</a>
+      </nav>
+      <div class="tools">
+        <button data-do="shelf" title="我的作品" aria-label="我的作品"><span data-icon="folder"></span><span class="wide">我的作品</span></button>
+        <button data-do="theme"></button>
+      </div>
+    </div>
+  </header>
+  <main id="stage" tabindex="-1"><p class="wrap">正在打开创作室…</p></main>
+  <noscript>请启用浏览器的 JavaScript 后重新打开创作室。</noscript>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

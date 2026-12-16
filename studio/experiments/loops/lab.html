@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>造场 · 六次决策实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f0e8;color:#202e30;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1130px;margin:0 auto;padding:32px 24px 46px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.25;margin:7px 0;letter-spacing:-1px}h2{font-size:21px;margin:0}
+p{margin:0;color:#576761}strong{font-size:12px;letter-spacing:.16em;color:#a24225}
+button{padding:9px 16px;border:1px solid #1e3836;border-radius:7px;color:#143635;background:#fffdf8;font:inherit;cursor:pointer}
+button:hover{background:#d6e5dd}button:active{transform:translateY(1px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:15px}section{display:flex;flex-direction:column;background:#fffdf8;border:1px solid #dcd9ce;border-radius:14px;padding:19px 22px 18px;gap:8px;min-width:0}
+section p,small{font-size:14px;color:#536760}small{display:block}
+section:first-of-type,section:nth-of-type(2){border-top:4px solid #207566}
+h2 span{display:inline-block;color:#a24225;font:700 16px ui-monospace,monospace;margin-right:12px}
+label{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600;margin-top:4px}
+output{color:#aa4425;font:600 16px ui-monospace,monospace}
+select,input{font:inherit;max-width:100%;accent-color:#1b725e}
+input[type=range]{width:100%;cursor:pointer;height:22px;margin:0}select{padding:5px;background:#fffdf8;border:1px solid #9ca79c;border-radius:5px;color:#1a433d}
+.result{margin-top:auto;background:#153c38;padding:12px 14px;border-radius:8px;min-height:70px;color:#eef7ea;font-variant-numeric:tabular-nums}
+.result b{display:block;color:#f7cc85;font-size:17px}
+footer{margin-top:18px;color:#536760;font-size:13px}
+@media(max-width:740px){form{display:flex;flex-direction:column}main{padding:20px 14px}section{padding:16px}h2{font-size:20px}}
+</style></head><body>
+<main>
+<header><div><strong>造场　/　离线机制实验　·　G</strong><h1>同一组条件，换个决定</h1><p>先调月台，再看货车。其他四组可独立尝试。</p></div>
+<button type="button" id="restore">恢复初始值</button></header>
+<form id="controls" autocomplete="off">
+<section><h2><span>01</span>先给谁腾位置</h2>
+<p>月台开局已满，每分钟发一条指令。两次接收分别要在第 2、4 分钟内完成。</p>
+<label>指令顺序<select id="order"><option value="a">先接急件，再清场</option><option value="b">先清场，再接急件</option><option value="c">不下指令</option></select></label>
+<small id="timeline"></small><div class="result" id="first" aria-live="polite"></div></section>
+<section><h2><span>02</span>现在发车还是等满</h2>
+<p>用第 1 组首次清场时间发车。路程 2 分钟，车费 1 币。准时送急件得 5 币，常件第 3 分钟备好，7 分钟内送到得 2 币。</p>
+<label for="due">急件到期时间<output id="dueText"></output></label>
+<input id="due" type="range" min="3" max="7" value="3">
+<div class="result" id="second" aria-live="polite"></div></section>
+<section><h2><span>03</span>让球在哪儿落下</h2>
+<p>保持横速和下落速率不变。目标距离 6 格，允许误差为 0.30 格。</p>
+<label for="spin">旋转强度<output id="spinText"></output></label>
+<input id="spin" type="range" min="-100" max="100" step="5" value="0">
+<div class="result" id="third" aria-live="polite"></div></section>
+<section><h2><span>04</span>留出见面的时间</h2>
+<p>约在第 2 段。工作和见面各耗 2 点体力，休息恢复 3 点。目标是工作两次并如约见面。</p>
+<label>今日顺序<select id="plan"><option value="a">见面、工作、休息、工作</option><option value="b">工作、见面、休息、工作</option><option value="c">工作、工作、休息、见面</option></select></label>
+<small id="energy"></small><div class="result" id="fourth" aria-live="polite"></div></section>
+<section><h2><span>05</span>什么时候收住漂移</h2>
+<p>两秒一弯。出口目标 1.50 弧度，允许偏差 0.06。离漂才给奖励，全程能量上限 3.8。</p>
+<label for="steps">按住时间<output id="stepsText"></output></label>
+<input id="steps" type="range" min="0" max="120" value="30">
+<div class="result" id="fifth" aria-live="polite"></div></section>
+<section><h2><span>06</span>卡准长音尾拍</h2>
+<p>首尾各点一次。中间长音在 800 毫秒按下，尾拍为 1200 毫秒，前后各宽容 90 毫秒。</p>
+<label for="release">松开时刻<output id="releaseText"></output></label>
+<input id="release" type="range" min="1000" max="1400" value="1109">
+<div class="result" id="sixth" aria-live="polite"></div></section>
+</form>
+<footer>参数来自本地合成实验。比较结果只描述当前模型，未接入正式玩法。页面不采集数据，不发出网络请求。</footer>
+</main>
+<script src="./lab.js"></script></body></html>

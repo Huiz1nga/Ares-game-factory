@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>一局两景 · 造场构图册</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+<header><div class="mark"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M3 9H26V32H3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 3H37V26H14Z" fill="#a5eccb"/><path d="M14 22L21 12L26 18L31 9L37 22Z" fill="#163a40"/><circle cx="20" cy="8" r="2" fill="#163a40"/></svg><h1>一局两景</h1><span>造场构图册</span></div><a href="prototype.html">打开取色簿 ↗</a></header>
+<section class="toolbar" aria-label="场景设置">
+  <nav id="engines" aria-label="玩法"><button data-engine="expedition">潜湾归航</button><button data-engine="collect">檐下小集</button><button data-engine="story">夜渡信局</button><button data-engine="quest">浮岛寻星</button></nav>
+  <div class="filters">
+    <label>世界<select id="world"><option value="ink">水墨江山</option><option value="alpine">雪岭</option><option value="dusk">暖色沙海</option><option value="neon">夜色都市</option></select></label>
+    <label>玩法<select id="pattern"></select></label>
+    <label>画法<select id="look"><option value="">原画</option><option value="paper">印刷纸本</option><option value="deep">幽夜薄雾</option><option value="mono">黑白剪影</option></select></label>
+  </div>
+</section>
+<section class="gallery">
+  <div class="play">
+    <div class="bar"><h2><b id="tag">B</b><span id="playing">纸景</span><small>可试玩</small></h2><button id="swap">互换构图 ⇄</button></div>
+    <div id="mount"></div>
+    <div id="aid" hidden><span>辨识提示</span><strong></strong></div>
+  </div>
+  <div class="reference">
+    <div class="bar"><h2><b id="otherTag">A</b><span id="watching">现有构图</span><small>同步对照</small></h2><span id="frozen">同一局 · 同一帧</span></div>
+    <canvas id="other" width="960" height="540" aria-label="同步对照画面，只能观看"></canvas>
+    <section class="notes"><h3 id="location"></h3><p id="note"></p><p id="tip"></p></section>
+  </div>
+</section>
+<footer>本地试作 · 切换构图保留进度，改玩法、世界或画法会重新开局。场景中的装饰不参与判定。</footer>
+</main>
+<script>
+'use strict'
+/*BUNDLE*/
+</script>
+</body>
+</html>

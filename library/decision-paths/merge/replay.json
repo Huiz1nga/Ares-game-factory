@@ -1,0 +1,1177 @@
+[
+  {
+    "row": 472,
+    "reason": "already-first",
+    "offer": "quest.switch",
+    "position": 1,
+    "current": "jump.sweep",
+    "originalFirst": "quest.switch",
+    "proof": "operation.quest.switch",
+    "issue": "",
+    "source": "百科动作",
+    "witness": {
+      "field": "play",
+      "at": 0,
+      "size": 4,
+      "code": "quest.switch"
+    },
+    "visible": "邀请不同伙伴会改变跳跃、体力上限或恢复量。",
+    "demo": {
+      "key": "quest.switch",
+      "config": {
+        "engine": "quest",
+        "world": "ink",
+        "feel": "flow",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "deep",
+        "tempo": "think"
+      },
+      "frames": 4,
+      "a": {
+        "jump": 589,
+        "restore": 2,
+        "capacity": 5
+      },
+      "b": {
+        "jump": 546,
+        "restore": 3,
+        "capacity": 5
+      },
+      "left": [
+        [
+          1,
+          "left"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "right": [
+        [
+          1,
+          "right"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "idleScore": 0
+    }
+  },
+  {
+    "row": 823,
+    "reason": "already-first",
+    "offer": "dispatch.switch",
+    "position": 1,
+    "current": "settle.switch",
+    "originalFirst": "dispatch.switch",
+    "proof": "dispatch.switch",
+    "issue": "",
+    "source": "百科动作",
+    "witness": {
+      "code": "dispatch-switch",
+      "field": "summary",
+      "at": 0,
+      "size": 40
+    },
+    "visible": "分开备料能凑齐两种库存，只做一种会缺料。",
+    "demo": {
+      "key": "dispatch.switch",
+      "config": {
+        "engine": "dispatch",
+        "world": "neon",
+        "feel": "weight",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#082952",
+          "#732908",
+          "#f79408",
+          31,
+          35,
+          51,
+          15
+        ],
+        "tempo": "think"
+      },
+      "frames": 444,
+      "a": {
+        "stock": [
+          2,
+          2
+        ],
+        "order": [
+          1,
+          1
+        ],
+        "enough": true
+      },
+      "b": {
+        "stock": [
+          0,
+          3
+        ],
+        "order": [
+          1,
+          1
+        ],
+        "enough": false
+      },
+      "left": [
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "left"
+        ],
+        [
+          19,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          420,
+          ""
+        ]
+      ],
+      "right": [
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          20,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          420,
+          ""
+        ]
+      ],
+      "idleScore": 0
+    }
+  },
+  {
+    "row": 1139,
+    "reason": "already-first",
+    "offer": "tactics.pulse",
+    "position": 1,
+    "current": "idle.sweep",
+    "originalFirst": "tactics.pulse",
+    "proof": "actions.tower",
+    "issue": "",
+    "source": "原作介绍",
+    "witness": [
+      {
+        "code": "tower",
+        "at": 86,
+        "size": 12
+      }
+    ],
+    "sourceDigest": "249eb5c7105bd308f590e02641feb814a42a9627050db85c98e19a3ddd9cca21",
+    "visible": "选不同灯位会改变下一步能拦住几个目标。",
+    "demo": {
+      "key": "tactics.pulse",
+      "config": {
+        "engine": "tactics",
+        "world": "neon",
+        "feel": "weight",
+        "pattern": "pulse",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "pixel",
+        "tempo": "think"
+      },
+      "frames": 4,
+      "a": {
+        "cursor": 10,
+        "preview": 1,
+        "score": 1
+      },
+      "b": {
+        "cursor": 3,
+        "preview": 0,
+        "score": 0
+      },
+      "left": [
+        [
+          2,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "right": [
+        [
+          1,
+          "up"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "idleScore": 0
+    }
+  },
+  {
+    "row": 1644,
+    "reason": "already-first",
+    "offer": "deck.switch",
+    "position": 1,
+    "current": "pulse.pulse",
+    "originalFirst": "deck.switch",
+    "proof": "actions.deck",
+    "issue": "",
+    "source": "百科动作",
+    "witness": {
+      "code": "deck",
+      "field": "play",
+      "at": 3,
+      "size": 4
+    },
+    "visible": "选加牌会保留旧牌，选替换会移走旧牌。",
+    "demo": {
+      "key": "deck.switch",
+      "config": {
+        "engine": "deck",
+        "world": "dusk",
+        "feel": "snap",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#293110",
+          "#4a4a29",
+          "#7b734a",
+          32,
+          16,
+          34,
+          13
+        ],
+        "tempo": "quick"
+      },
+      "frames": 36,
+      "a": {
+        "phase": "play",
+        "deckSize": 6,
+        "swaps": 1,
+        "additions": 0,
+        "retainsOld": false
+      },
+      "b": {
+        "phase": "play",
+        "deckSize": 7,
+        "swaps": 0,
+        "additions": 1,
+        "retainsOld": true
+      },
+      "left": [
+        [
+          1,
+          "left"
+        ],
+        [
+          5,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          5,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          5,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "left"
+        ],
+        [
+          5,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "up"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "right": [
+        [
+          1,
+          "left"
+        ],
+        [
+          5,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          5,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          5,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "left"
+        ],
+        [
+          5,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "down"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "idleScore": 0
+    }
+  },
+  {
+    "row": 2191,
+    "reason": "offer",
+    "offer": "deck.switch",
+    "position": 2,
+    "current": "survive.pulse",
+    "originalFirst": "deck.pulse",
+    "proof": "actions.deck",
+    "issue": "",
+    "source": "原作介绍",
+    "witness": [
+      {
+        "code": "deck",
+        "at": 2002,
+        "size": 20
+      }
+    ],
+    "sourceDigest": "5b83df6812e8b0f2ab4b1e37f91486d49200c67d15bf25d987d4862c1d72510e",
+    "visible": "选加牌会保留旧牌，选替换会移走旧牌。",
+    "demo": {
+      "key": "deck.switch",
+      "config": {
+        "engine": "deck",
+        "world": "neon",
+        "feel": "flow",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "cosmos",
+        "grade": [
+          "#103163",
+          "#29396b",
+          "#294a84",
+          28,
+          31,
+          24,
+          -27
+        ],
+        "tempo": "watch"
+      },
+      "frames": 56,
+      "a": {
+        "phase": "play",
+        "deckSize": 6,
+        "swaps": 1,
+        "additions": 0,
+        "retainsOld": false
+      },
+      "b": {
+        "phase": "play",
+        "deckSize": 7,
+        "swaps": 0,
+        "additions": 1,
+        "retainsOld": true
+      },
+      "left": [
+        [
+          1,
+          "left"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "left"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "up"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "right": [
+        [
+          1,
+          "left"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "left"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "down"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "idleScore": 0
+    },
+    "originalFirstProof": "signals.deck.pulse",
+    "previousA": {
+      "phase": "play",
+      "score": 1,
+      "plays": 4,
+      "swaps": 0,
+      "additions": 0,
+      "deckSize": 6
+    },
+    "previousB": {
+      "phase": "play",
+      "score": 1,
+      "plays": 4,
+      "swaps": 0,
+      "additions": 0,
+      "deckSize": 6
+    }
+  },
+  {
+    "row": 2920,
+    "reason": "offer",
+    "offer": "tactics.pulse",
+    "position": 2,
+    "current": "survive.pulse",
+    "originalFirst": "tactics.sweep",
+    "proof": "zh.trap",
+    "issue": "",
+    "source": "原作中文介绍",
+    "witness": [
+      {
+        "code": "zh.trap",
+        "at": 461,
+        "size": 6
+      }
+    ],
+    "sourceDigest": "5b8efe2a4207cab8a8c044c21fd1252475ee62dc62dc28c3fbe9ff47b77c3497",
+    "visible": "选不同灯位会改变下一步能拦住几个目标。",
+    "demo": {
+      "key": "tactics.pulse",
+      "config": {
+        "engine": "tactics",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "deep",
+        "grade": [
+          "#080010",
+          "#211829",
+          "#524a6b",
+          16,
+          10,
+          33,
+          -5
+        ]
+      },
+      "frames": 4,
+      "a": {
+        "cursor": 10,
+        "preview": 1,
+        "score": 1
+      },
+      "b": {
+        "cursor": 3,
+        "preview": 0,
+        "score": 0
+      },
+      "left": [
+        [
+          2,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "right": [
+        [
+          1,
+          "up"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "idleScore": 0
+    },
+    "originalFirstProof": "store.deploy",
+    "previousA": {
+      "turn": 1,
+      "score": 1,
+      "commit": "claim",
+      "territory": 2,
+      "lamps": 0
+    },
+    "previousB": {
+      "turn": 0,
+      "score": 0,
+      "commit": null,
+      "territory": 1,
+      "lamps": 0
+    }
+  },
+  {
+    "row": 3022,
+    "reason": "already-first",
+    "offer": "dispatch.switch",
+    "position": 1,
+    "current": "settle.switch",
+    "originalFirst": "dispatch.switch",
+    "proof": "dispatch.switch",
+    "issue": "",
+    "source": "原作介绍",
+    "witness": [
+      {
+        "code": "dispatch-switch",
+        "at": 1896,
+        "size": 100
+      }
+    ],
+    "sourceDigest": "b1e7013797c3387dfb6902933248764c19a42718fb3eadc5ccf7ad112cf76550",
+    "visible": "分开备料能凑齐两种库存，只做一种会缺料。",
+    "demo": {
+      "key": "dispatch.switch",
+      "config": {
+        "engine": "dispatch",
+        "world": "dusk",
+        "feel": "flow",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "manga",
+        "grade": [
+          "#101010",
+          "#293152",
+          "#b5946b",
+          22,
+          13,
+          45,
+          -4
+        ],
+        "tempo": "think"
+      },
+      "frames": 444,
+      "a": {
+        "stock": [
+          2,
+          2
+        ],
+        "order": [
+          1,
+          1
+        ],
+        "enough": true
+      },
+      "b": {
+        "stock": [
+          0,
+          3
+        ],
+        "order": [
+          1,
+          1
+        ],
+        "enough": false
+      },
+      "left": [
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "left"
+        ],
+        [
+          19,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          420,
+          ""
+        ]
+      ],
+      "right": [
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          20,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          420,
+          ""
+        ]
+      ],
+      "idleScore": 0
+    }
+  },
+  {
+    "row": 3092,
+    "reason": "already-first",
+    "offer": "deck.switch",
+    "position": 1,
+    "current": "workshop.switch",
+    "originalFirst": "deck.switch",
+    "proof": "actions.deck",
+    "issue": "",
+    "source": "百科动作",
+    "witness": {
+      "code": "deck",
+      "field": "play",
+      "at": 4,
+      "size": 4
+    },
+    "visible": "选加牌会保留旧牌，选替换会移走旧牌。",
+    "demo": {
+      "key": "deck.switch",
+      "config": {
+        "engine": "deck",
+        "world": "neon",
+        "feel": "flow",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal",
+        "tempo": "steady"
+      },
+      "frames": 56,
+      "a": {
+        "phase": "play",
+        "deckSize": 6,
+        "swaps": 1,
+        "additions": 0,
+        "retainsOld": false
+      },
+      "b": {
+        "phase": "play",
+        "deckSize": 7,
+        "swaps": 0,
+        "additions": 1,
+        "retainsOld": true
+      },
+      "left": [
+        [
+          1,
+          "left"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "left"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "up"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "right": [
+        [
+          1,
+          "left"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "right"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "left"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "down"
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "action"
+        ],
+        [
+          1,
+          ""
+        ]
+      ],
+      "idleScore": 0
+    }
+  }
+]

@@ -1,0 +1,316 @@
+{
+  "synthetic": true,
+  "humanFeedback": false,
+  "config": {
+    "engine": "roster",
+    "pattern": "sweep",
+    "world": "alpine",
+    "feel": "flow",
+    "difficulty": "normal",
+    "target": 5,
+    "seed": 42
+  },
+  "definition": "L/R select, A play. Press one tick, release one tick. Clockwise = RA repeated at most 12 times, seeds 1..120.",
+  "planned": [
+    {
+      "k": "right",
+      "selected": 1,
+      "resting": -1,
+      "current": [
+        0,
+        1
+      ],
+      "next": [
+        0
+      ],
+      "event": "ready",
+      "needRescue": false,
+      "score": 0,
+      "hearts": 3,
+      "status": "playing"
+    },
+    {
+      "k": "action",
+      "selected": 1,
+      "resting": 1,
+      "current": [
+        0
+      ],
+      "next": [
+        1,
+        2
+      ],
+      "event": "point",
+      "needRescue": false,
+      "score": 1,
+      "hearts": 3,
+      "status": "playing"
+    },
+    {
+      "k": "left",
+      "selected": 0,
+      "resting": 1,
+      "current": [
+        0
+      ],
+      "next": [
+        1,
+        2
+      ],
+      "event": "point",
+      "needRescue": false,
+      "score": 1,
+      "hearts": 3,
+      "status": "playing"
+    },
+    {
+      "k": "action",
+      "selected": 0,
+      "resting": 0,
+      "current": [
+        1,
+        2
+      ],
+      "next": [
+        2
+      ],
+      "event": "point",
+      "needRescue": false,
+      "score": 2,
+      "hearts": 3,
+      "status": "playing"
+    }
+  ],
+  "recovery": [
+    {
+      "k": "action",
+      "selected": 0,
+      "resting": 0,
+      "current": [
+        0
+      ],
+      "next": [
+        1,
+        2
+      ],
+      "event": "point",
+      "needRescue": true,
+      "score": 1,
+      "hearts": 3,
+      "status": "playing"
+    },
+    {
+      "k": "action",
+      "selected": 0,
+      "resting": 0,
+      "current": [
+        0
+      ],
+      "next": [
+        1,
+        2
+      ],
+      "event": "rest",
+      "needRescue": true,
+      "score": 1,
+      "hearts": 3,
+      "status": "playing"
+    },
+    {
+      "k": "right",
+      "selected": 1,
+      "resting": 0,
+      "current": [
+        0
+      ],
+      "next": [
+        1,
+        2
+      ],
+      "event": "rest",
+      "needRescue": true,
+      "score": 1,
+      "hearts": 3,
+      "status": "playing"
+    },
+    {
+      "k": "action",
+      "selected": 1,
+      "resting": 1,
+      "current": [
+        0
+      ],
+      "next": [
+        1,
+        2
+      ],
+      "event": "rescue",
+      "needRescue": false,
+      "score": 1,
+      "hearts": 2,
+      "status": "playing"
+    },
+    {
+      "k": "left",
+      "selected": 0,
+      "resting": 1,
+      "current": [
+        0
+      ],
+      "next": [
+        1,
+        2
+      ],
+      "event": "rescue",
+      "needRescue": false,
+      "score": 1,
+      "hearts": 2,
+      "status": "playing"
+    },
+    {
+      "k": "action",
+      "selected": 0,
+      "resting": 0,
+      "current": [
+        1,
+        2
+      ],
+      "next": [
+        2
+      ],
+      "event": "point",
+      "needRescue": false,
+      "score": 2,
+      "hearts": 2,
+      "status": "playing"
+    }
+  ],
+  "records": [
+    {
+      "difficulty": "easy",
+      "target": 3,
+      "win": "RALALA",
+      "hearts": 4,
+      "loss": "ARARALARA",
+      "lossScore": 1,
+      "onlyScore": 1,
+      "clockwise": {
+        "seeds": 120,
+        "blindWins": 112,
+        "firstExample": 1
+      }
+    },
+    {
+      "difficulty": "easy",
+      "target": 5,
+      "win": "RALARARALA",
+      "hearts": 4,
+      "loss": "ARARALARA",
+      "lossScore": 1,
+      "onlyScore": 1,
+      "clockwise": {
+        "seeds": 120,
+        "blindWins": 74,
+        "firstExample": 2
+      }
+    },
+    {
+      "difficulty": "easy",
+      "target": 7,
+      "win": "RALARARARARARA",
+      "hearts": 4,
+      "loss": "ARARALARA",
+      "lossScore": 1,
+      "onlyScore": 1,
+      "clockwise": {
+        "seeds": 120,
+        "blindWins": 45,
+        "firstExample": 3
+      }
+    },
+    {
+      "difficulty": "normal",
+      "target": 3,
+      "win": "RALALA",
+      "hearts": 3,
+      "loss": "ARARALA",
+      "lossScore": 1,
+      "onlyScore": 1,
+      "clockwise": {
+        "seeds": 120,
+        "blindWins": 79,
+        "firstExample": 1
+      }
+    },
+    {
+      "difficulty": "normal",
+      "target": 5,
+      "win": "RALARARALA",
+      "hearts": 3,
+      "loss": "ARARALA",
+      "lossScore": 1,
+      "onlyScore": 1,
+      "clockwise": {
+        "seeds": 120,
+        "blindWins": 47,
+        "firstExample": 3
+      }
+    },
+    {
+      "difficulty": "normal",
+      "target": 7,
+      "win": "RALARARARARARA",
+      "hearts": 3,
+      "loss": "ARARALA",
+      "lossScore": 1,
+      "onlyScore": 1,
+      "clockwise": {
+        "seeds": 120,
+        "blindWins": 25,
+        "firstExample": 3
+      }
+    },
+    {
+      "difficulty": "hard",
+      "target": 3,
+      "win": "RALALA",
+      "hearts": 2,
+      "loss": "ARARA",
+      "lossScore": 1,
+      "onlyScore": 1,
+      "clockwise": {
+        "seeds": 120,
+        "blindWins": 40,
+        "firstExample": 5
+      }
+    },
+    {
+      "difficulty": "hard",
+      "target": 5,
+      "win": "RALARARALA",
+      "hearts": 2,
+      "loss": "ARARA",
+      "lossScore": 1,
+      "onlyScore": 1,
+      "clockwise": {
+        "seeds": 120,
+        "blindWins": 21,
+        "firstExample": 5
+      }
+    },
+    {
+      "difficulty": "hard",
+      "target": 7,
+      "win": "RALARARARARARA",
+      "hearts": 2,
+      "loss": "ARARA",
+      "lossScore": 1,
+      "onlyScore": 1,
+      "clockwise": {
+        "seeds": 120,
+        "blindWins": 12,
+        "firstExample": 3
+      }
+    }
+  ]
+}

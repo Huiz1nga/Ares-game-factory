@@ -1,0 +1,964 @@
+{
+  "version": "Chrome/159.0.8154.58",
+  "sources": {
+    "../../../../production/forge/deck/index.mjs": "b6e37a2a3c40a0f54727fdb033187f570a8975b6706a4a0e8dc102aa5326ecd4",
+    "../../../../production/forge/logic/index.mjs": "fb79d5325c4c71a308d42f2801357439bc17a4f0940bf5385abfb0c77792e414",
+    "../../../../production/forge/merge/index.mjs": "2d2700dafcfc000bbed88e13708967b348f517175e74f3f8bd81588809fdbcbc",
+    "../../../../production/forge/expedition/index.mjs": "cffdc848c4bf8d72015baa89d4f6a08e6f250a91256a6acd3464a9c3cc18d119",
+    "../../../../production/forge/traverse/index.mjs": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+    "../../../../production/forge/collect/index.mjs": "1d80b008698c48edb41a8541b4871c75d8a5e7be707dadb69b04f16d33065712",
+    "../../../../production/forge/tactics/index.mjs": "b4af3624af930f7f1b5a1c0e825236e8fb6da626cc5087d250601b6f9d280624",
+    "../../../../production/forge/circuit/index.mjs": "c85662ba7f0b7f5dd89a005aacffd821661c3e37ce295cf352356ed9226e61ea",
+    "../../../../production/forge/survive/index.mjs": "4ffb5a45dacbc1374a7953b9c6d75f6076181a74c5faa5a1ce6896eb6cab6d65",
+    "../../runtime.mjs": "9f4194ee3023d01e419beb8680283ee359bc65b57aa6f13e978746d2c1933681",
+    "../../finish.mjs": "f37dc16d1a7028523a201177305a0d3df76a03b83fd64ccab0e09633066d6f90",
+    "playerCss": "a451b340d2fbae69d8928a2e0060ca5d317b64e712bf7fc5d5196f90aa319761"
+  },
+  "scenes": [
+    {
+      "c": {
+        "engine": "deck",
+        "pattern": "sweep",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "左右选牌，确认出牌点灯"
+    },
+    {
+      "c": {
+        "engine": "deck",
+        "pattern": "switch",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "左右选牌，确认出牌点灯"
+    },
+    {
+      "c": {
+        "engine": "deck",
+        "pattern": "pulse",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "左右选牌，确认出牌点灯"
+    },
+    {
+      "c": {
+        "engine": "logic",
+        "pattern": "sweep",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "推蓝箱入金圈，卡住按撤销。"
+    },
+    {
+      "c": {
+        "engine": "logic",
+        "pattern": "switch",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "先踩 1 号，桥会交替开。"
+    },
+    {
+      "c": {
+        "engine": "logic",
+        "pattern": "pulse",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "滑到头才停，停在金圈上。"
+    },
+    {
+      "c": {
+        "engine": "merge",
+        "pattern": "sweep",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "交换相邻果，消掉青梨"
+    },
+    {
+      "c": {
+        "engine": "merge",
+        "pattern": "switch",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "合并同种同级，两个 2 合成皇冠"
+    },
+    {
+      "c": {
+        "engine": "merge",
+        "pattern": "pulse",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "选中桃子，沿相邻同种果连线"
+    },
+    {
+      "c": {
+        "engine": "expedition",
+        "pattern": "sweep",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "浅贝一珠，深贝两珠 · 采后回船"
+    },
+    {
+      "c": {
+        "engine": "expedition",
+        "pattern": "switch",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "采日和月，回灯船配一对"
+    },
+    {
+      "c": {
+        "engine": "expedition",
+        "pattern": "pulse",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "右边亮贝值两珠 · 采后回船"
+    },
+    {
+      "c": {
+        "engine": "traverse",
+        "pattern": "sweep",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 64"
+    },
+    {
+      "c": {
+        "engine": "traverse",
+        "pattern": "switch",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 64"
+    },
+    {
+      "c": {
+        "engine": "traverse",
+        "pattern": "pulse",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 64"
+    },
+    {
+      "c": {
+        "engine": "collect",
+        "pattern": "sweep",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "茶壶放在发光茶桌旁，别放斜角。"
+    },
+    {
+      "c": {
+        "engine": "collect",
+        "pattern": "switch",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "看底牌，选错位摆件交换。"
+    },
+    {
+      "c": {
+        "engine": "collect",
+        "pattern": "pulse",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "每列从下往上，选两件同款。"
+    },
+    {
+      "c": {
+        "engine": "tactics",
+        "pattern": "sweep",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "连青地摘花，可截断红藤。"
+    },
+    {
+      "c": {
+        "engine": "tactics",
+        "pattern": "switch",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "走两格内青点，拦红圈。"
+    },
+    {
+      "c": {
+        "engine": "tactics",
+        "pattern": "pulse",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "路边青点布灯，照亮邻格。"
+    },
+    {
+      "c": {
+        "engine": "circuit",
+        "pattern": "sweep",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "方向选格 · 顺时针转动接通星灯"
+    },
+    {
+      "c": {
+        "engine": "circuit",
+        "pattern": "switch",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "齿轮成对反转 · 选另一枚可反向"
+    },
+    {
+      "c": {
+        "engine": "circuit",
+        "pattern": "pulse",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "左右选列 · 金光接星，蓝光接月"
+    },
+    {
+      "c": {
+        "engine": "survive",
+        "pattern": "sweep",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "拿盾牌或双箭头，闪避能穿过追兵。"
+    },
+    {
+      "c": {
+        "engine": "survive",
+        "pattern": "switch",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "拿盾牌或双箭头，闪避能穿过追兵。"
+    },
+    {
+      "c": {
+        "engine": "survive",
+        "pattern": "pulse",
+        "look": "mono",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "hint": "拿盾牌或双箭头，闪避能穿过追兵。"
+    },
+    {
+      "c": {
+        "engine": "deck",
+        "pattern": "sweep",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "左右选牌，确认出牌点灯"
+    },
+    {
+      "c": {
+        "engine": "deck",
+        "pattern": "switch",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "左右选牌，确认出牌点灯"
+    },
+    {
+      "c": {
+        "engine": "deck",
+        "pattern": "pulse",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "左右选牌，确认出牌点灯"
+    },
+    {
+      "c": {
+        "engine": "logic",
+        "pattern": "sweep",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "推蓝箱入金圈，卡住按撤销。"
+    },
+    {
+      "c": {
+        "engine": "logic",
+        "pattern": "switch",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "先踩 1 号，桥会交替开。"
+    },
+    {
+      "c": {
+        "engine": "logic",
+        "pattern": "pulse",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "滑到头才停，停在金圈上。"
+    },
+    {
+      "c": {
+        "engine": "merge",
+        "pattern": "sweep",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "交换相邻果，消掉青梨"
+    },
+    {
+      "c": {
+        "engine": "merge",
+        "pattern": "switch",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "合并同种同级，两个 2 合成皇冠"
+    },
+    {
+      "c": {
+        "engine": "merge",
+        "pattern": "pulse",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "选中桃子，沿相邻同种果连线"
+    },
+    {
+      "c": {
+        "engine": "expedition",
+        "pattern": "sweep",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "浅贝一珠，深贝两珠 · 采后回船"
+    },
+    {
+      "c": {
+        "engine": "expedition",
+        "pattern": "switch",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "采日和月，回灯船配一对"
+    },
+    {
+      "c": {
+        "engine": "expedition",
+        "pattern": "pulse",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "右边亮贝值两珠 · 采后回船"
+    },
+    {
+      "c": {
+        "engine": "traverse",
+        "pattern": "sweep",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 64"
+    },
+    {
+      "c": {
+        "engine": "traverse",
+        "pattern": "switch",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 64"
+    },
+    {
+      "c": {
+        "engine": "traverse",
+        "pattern": "pulse",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 64"
+    },
+    {
+      "c": {
+        "engine": "collect",
+        "pattern": "sweep",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "茶壶放在发光茶桌旁，别放斜角。"
+    },
+    {
+      "c": {
+        "engine": "collect",
+        "pattern": "switch",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "看底牌，选错位摆件交换。"
+    },
+    {
+      "c": {
+        "engine": "collect",
+        "pattern": "pulse",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "每列从下往上，选两件同款。"
+    },
+    {
+      "c": {
+        "engine": "tactics",
+        "pattern": "sweep",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "连青地摘花，可截断红藤。"
+    },
+    {
+      "c": {
+        "engine": "tactics",
+        "pattern": "switch",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "走两格内青点，拦红圈。"
+    },
+    {
+      "c": {
+        "engine": "tactics",
+        "pattern": "pulse",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "路边青点布灯，照亮邻格。"
+    },
+    {
+      "c": {
+        "engine": "circuit",
+        "pattern": "sweep",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "方向选格 · 顺时针转动接通星灯"
+    },
+    {
+      "c": {
+        "engine": "circuit",
+        "pattern": "switch",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "齿轮成对反转 · 选另一枚可反向"
+    },
+    {
+      "c": {
+        "engine": "circuit",
+        "pattern": "pulse",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "左右选列 · 金光接星，蓝光接月"
+    },
+    {
+      "c": {
+        "engine": "survive",
+        "pattern": "sweep",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "拿盾牌或双箭头，闪避能穿过追兵。"
+    },
+    {
+      "c": {
+        "engine": "survive",
+        "pattern": "switch",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "拿盾牌或双箭头，闪避能穿过追兵。"
+    },
+    {
+      "c": {
+        "engine": "survive",
+        "pattern": "pulse",
+        "look": "deep",
+        "world": "neon",
+        "seed": 335,
+        "feel": "flow",
+        "target": 5,
+        "difficulty": "normal",
+        "grade": [
+          "#0c1d39",
+          "#3b4155",
+          "#cec4ac",
+          22,
+          8,
+          37,
+          -6
+        ]
+      },
+      "hint": "拿盾牌或双箭头，闪避能穿过追兵。"
+    }
+  ]
+}

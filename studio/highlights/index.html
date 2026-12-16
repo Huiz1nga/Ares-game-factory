@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1119">
+<title>发现 · 造场</title>
+<link rel="stylesheet" href="./feed.css"><link rel="stylesheet" href="./peek.css"><link rel="stylesheet" href="../forge/player.css">
+<script type="module" src="./feed.mjs"></script></head>
+<body>
+<header><nav>
+<a class="brand" href="/" aria-label="造场首页"><i aria-hidden="true"></i>造场</a>
+<a class="on" href="/studio/highlights/" aria-current="page">发现</a>
+<a href="/studio/#browse">游戏百科</a>
+<a id="decide" aria-label="这局你来破，打开交互放映室" href="./decide/">挑战<span> ↗</span></a>
+<a class="studio" href="/studio/forge/">三款造新游</a>
+<div class="grow"></div>
+<button id="mine" type="button">我的改版</button>
+<button id="theme" aria-label="切换明暗外观" title="切换明暗外观"></button>
+</nav></header>
+<main>
+<div class="top"><div class="tabs" id="genres" aria-label="内容筛选"><button data-kind="all">为你精选</button><button data-kind="drive">驾驶</button><button data-kind="jump">跳跃</button><button data-kind="fly">滑翔</button><button data-kind="survive">生存</button><button data-kind="traverse">探路</button><button data-kind="favorites">已收藏</button></div>
+<button type="button" id="show-genres" aria-controls="genres" aria-expanded="false">全部分类 ⌄</button><button id="find-clip" type="button" aria-haspopup="dialog" title="按片号或关键词找片段" aria-label="找片段"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>找片</button><a href="/studio/orchard/" id="orchard" hidden>经营果园 ↗</a></div>
+<section class="feature" id="feature" aria-label="精选实机片段" aria-busy="true" inert>
+<div class="film" id="film">
+<video id="media" playsinline muted loop preload="metadata" disablepictureinpicture aria-label="无声游戏回放"></video>
+<div class="ink"></div>
+<div class="flag"><i></i> 实机片段 · 自动回放</div>
+<button id="take" title="从当前画面继续玩">从这儿接手 ↗</button>
+<button id="favorite" title="收藏此片段" aria-label="收藏此片段"></button>
+<button class="restart" id="restart" hidden>播放片段</button>
+<div class="transport"><button id="toggle" aria-label="暂停片段"></button><span id="elapsed">0:00</span>
+<input id="scrub" type="range" min="0" max="1000" value="0" aria-label="回放进度">
+<span id="duration">0:00</span><button id="expand" title="全屏查看" aria-label="全屏查看"></button></div>
+</div>
+<div class="copy"><button id="byline" aria-haspopup="dialog"></button>
+<div class="copy-main"><span id="topic"></span><h1 id="caption">正在准备实机片段…</h1><p id="challenge"></p><button id="clutch" type="button" hidden>从险处接手 <b></b> ↗</button></div>
+<div id="features"></div>
+<div class="cta"><button class="main" id="play">马上试玩</button><a id="remix">做我的版本 ↗</a></div>
+<div class="next"><button id="prev" title="上一个" aria-label="上一个"></button><b id="position"></b><button id="next" title="下一个" aria-label="下一个"></button>
+<button id="continuous" aria-pressed="false">自动连播 <i></i></button></div>
+</div>
+</section>
+<button type="button" id="decision" aria-haspopup="dialog" hidden><span>同一局，两种走法</span><strong></strong><i>换我选 ↗</i></button>
+<section id="fast-edits" aria-label="用这局试个改法" hidden>
+<div><h2>我想这样改</h2><small>一次换一项，从头试一局</small></div><div id="edit-examples"></div>
+</section>
+<a id="quote-route" hidden href="/studio/orchard/decision17/play.html"><span>独立经营挑战 · 第一口价</span><strong>第一杯多收两币，下一单还接得住吗？</strong><b>试两种报价 ↗</b></a>
+<a id="price-route" hidden href="/studio/orchard/market16/play.html"><span>独立经营挑战 · 橘子山果铺</span><strong>每杯贵两块，今天还能卖几单？</strong><b>自己定个价 ↗</b></a>
+<a id="market-route" hidden href="/studio/orchard/queue-trial/"><span>独立经营挑战 · 橘子山午市</span><strong>第一步先备货，能多接一单吗？</strong><b>试试九步经营 ↗</b></a>
+<section class="more"><div class="row"><h2 id="more-title">接着刷</h2><a id="theatre" href="./tasting/">换一款会怎样？<span> 对照放映室</span> ↗</a><a href="./shorts/index.html" id="shorts">竖屏精选 ↗</a><small id="scope"></small></div><div id="grid"></div>
+<div class="empty" hidden><h2></h2><p></p><button class="main" id="go">看精选</button></div>
+</section>
+<section class="lab-links"><a href="/studio/experiments/workbench/">玩法实验室 · 同一局换个选择 ↗</a><a href="/studio/orchard/">橘子山小铺 · 玩经营 ↗</a><a href="/studio/forge/?mode=traverse">巡灯 · 玩第三人称探索 ↗</a><a href="/studio/forge/?mode=survive">追光 · 玩俯视生存 ↗</a></section>
+<footer><span>造场出品 · 精选均由团队用游戏内按键回放录制。</span><a href="/studio/forge/">从自己的想法开始 ↗</a></footer>
+</main>
+<dialog id="playbox"><div class="row"><h2 id="play-title"></h2><button id="retry-cut" type="button" hidden>重试这一刻</button><button aria-label="关闭试玩" class="close" data-close>×</button></div>
+<div id="stage"></div><div class="game-actions"><span id="goal"></span><div class="play-edits"><button id="pass-cut" type="button" hidden>带走这一刻 ↗</button><a id="from-cut" hidden>用推荐起点出题 ↗</a><button id="carry-play" type="button" hidden>带我的进度 ↗</button><a class="main" id="after">从头改版 ↗</a></div></div></dialog>
+<dialog id="crossroads" aria-labelledby="branch-title">
+<div class="row"><span class="round-tag">分岔时刻</span><button class="close" aria-label="关闭选择" data-close>×</button></div>
+<h2 id="branch-title"></h2><p id="branch-note" aria-live="polite"></p>
+<div class="branches"></div>
+<div class="branch-actions"><button type="button" id="repeat-path" hidden>再看一遍</button><button type="button" id="try-path" class="main">从这个时刻接手</button></div>
+</dialog>
+<dialog id="bio"><div class="row"><div id="who"></div><button class="close" aria-label="关闭栏目介绍" data-close>×</button></div><p></p><div id="other"></div></dialog>
+<dialog id="finder" aria-labelledby="find-title">
+<div class="row"><h2 id="find-title">找实机片段</h2><button type="button" class="close" data-close aria-label="关闭找片">×</button></div>
+<input type="search" id="find-text" aria-label="片号、玩法或关键词" placeholder="搜片号、玩法或关键词，比如 041、建城" enterkeyhint="search" maxlength="96" autocomplete="off" spellcheck="false">
+<div class="find-note"><span id="find-count" role="status"></span><button id="find-clear" type="button" hidden>清空搜索</button></div>
+<a id="find-lunch" hidden href="/studio/orchard/queue-trial/">另有独立试玩 · 橘子山午市 <span>备货与排队 ↗</span></a>
+<div id="find-list"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

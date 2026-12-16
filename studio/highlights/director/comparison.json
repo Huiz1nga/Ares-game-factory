@@ -1,0 +1,5418 @@
+{
+  "scope": "internal-synthetic",
+  "hz": 60,
+  "fps": 30,
+  "timelineSHA256": [
+    "1700cce9b57c30d71c1856fd466ad9d9e1ca6d7dd9e4a822d2c8d8110a09337b",
+    "8f1df056ad63751ce62410842201286227f0dda61c103bf7dccf6295ba956189"
+  ],
+  "stats": {
+    "total": 20,
+    "manualAccepted": 14,
+    "manualTerminal": 4,
+    "manualOverEight": 2,
+    "manualUnderOneSecondTail": 7,
+    "manualScoredAt64": 20,
+    "proposedFrames": 3195,
+    "minFeedbackTicks": 37,
+    "minTailTicks": 52,
+    "minHandoffRemainder": 142,
+    "minScoreGain": 1,
+    "order": [
+      "clip-13",
+      "clip-16",
+      "clip-07",
+      "clip-06",
+      "clip-05",
+      "clip-19",
+      "clip-14",
+      "clip-10",
+      "clip-09",
+      "clip-08",
+      "clip-17",
+      "clip-20",
+      "clip-01",
+      "clip-12",
+      "clip-15",
+      "clip-18",
+      "clip-03",
+      "clip-02",
+      "clip-04",
+      "clip-11"
+    ],
+    "adjacentBefore": [
+      [
+        "engine",
+        0
+      ],
+      [
+        "world",
+        0
+      ],
+      [
+        "author",
+        0
+      ]
+    ],
+    "adjacentAfter": [
+      [
+        "engine",
+        0
+      ],
+      [
+        "world",
+        0
+      ],
+      [
+        "author",
+        0
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "season": 1,
+      "id": "clip-01",
+      "engine": "drive",
+      "world": "neon",
+      "sourceSHA256": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+      "inputSHA256": "b3a3ebe827993b58d2b8b327a95b6ef21595d6c7b740b33a6b91407a02a10d83",
+      "manual": {
+        "cut": {
+          "firstTick": 70,
+          "lastTick": 470,
+          "frames": 201,
+          "stride": 2,
+          "seconds": 6.7,
+          "firstFrame": 35,
+          "lastFrame": 235,
+          "phase": 0
+        },
+        "startScore": 0,
+        "endScore": 2,
+        "endStatus": "playing",
+        "feedbackTicks": 71,
+        "tailTicks": 508,
+        "actions": 3,
+        "eligibleSeconds": 4.367,
+        "scoreAt64": 1,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 54.446,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-01",
+        "author": "copilot",
+        "world": "neon",
+        "pattern": "switch",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 3,
+          "net": 2,
+          "actions": 4,
+          "turns": 2,
+          "escapes": 0,
+          "feedbackTicks": 42,
+          "aftermathTicks": 358,
+          "tailTicks": 338,
+          "eligibleFrames": 171,
+          "eligibleSeconds": 5.7
+        },
+        "rating": 67.867,
+        "parts": {
+          "progress": 10,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 11.8,
+          "opening": 7.733,
+          "feedback": 8,
+          "room": 8,
+          "control": 17.133,
+          "pace": 5.2
+        },
+        "reasons": [
+          "片中 1 → 3 分",
+          "T406 跨入反向弯道",
+          "有效改向 2 次，脱险反馈 0 次",
+          "末次增分后 0.7 秒，片尾仍有 5.633 秒可操作轨迹",
+          "T498 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 309,
+            "kind": "boost",
+            "label": "加速抬升",
+            "weight": 1,
+            "from": 309
+          },
+          {
+            "tick": 399,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 399
+          },
+          {
+            "tick": 406,
+            "kind": "turn",
+            "label": "跨入反向弯道",
+            "weight": 2,
+            "from": 406
+          },
+          {
+            "tick": 598,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 598
+          },
+          {
+            "tick": 608,
+            "kind": "turn",
+            "label": "跨入反向弯道",
+            "weight": 2,
+            "from": 608
+          },
+          {
+            "tick": 609,
+            "kind": "boost",
+            "label": "加速抬升",
+            "weight": 1,
+            "from": 609
+          }
+        ],
+        "peak": {
+          "tick": 406,
+          "kind": "turn",
+          "label": "跨入反向弯道",
+          "weight": 2,
+          "from": 406
+        },
+        "engine": "drive",
+        "cut": {
+          "firstTick": 282,
+          "lastTick": 640,
+          "frames": 180,
+          "stride": 2,
+          "seconds": 6,
+          "firstFrame": 141,
+          "lastFrame": 320,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 108,
+          "tick": 498,
+          "seconds": 3.6,
+          "score": 2,
+          "remainingTicks": 480,
+          "afterSeconds": 2.367,
+          "nextInputTick": 499
+        },
+        "position": 13,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 1199,
+          "qualified": 1057,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 11,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 90,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 4,
+              "example": {
+                "firstTick": 6,
+                "lastTick": 214,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 3,
+                "lastFrame": 107,
+                "phase": 0
+              }
+            },
+            {
+              "code": "action",
+              "reason": "只有计分，没有可辨动作转折",
+              "count": 4,
+              "example": {
+                "firstTick": 18,
+                "lastTick": 196,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 9,
+                "lastFrame": 98,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 486,
+                "lastTick": 964,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 243,
+                "lastFrame": 482,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1056,
+              "example": {
+                "firstTick": 372,
+                "lastTick": 820,
+                "frames": 225,
+                "stride": 2,
+                "seconds": 7.5,
+                "firstFrame": 186,
+                "lastFrame": 410,
+                "phase": 0
+              },
+              "rating": 67.573
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 180,
+        "scoreGain": 2,
+        "nonScoreEvents": 4,
+        "branchTicks": 18,
+        "axis": "offset",
+        "left": -1.4321349243145796,
+        "right": 0.966952771901102,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-02",
+      "engine": "jump",
+      "world": "ink",
+      "sourceSHA256": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+      "inputSHA256": "5f42169f089b23698cafff4c590080ca3ac7dddaa49b68360687585cc141a8ad",
+      "manual": {
+        "cut": {
+          "firstTick": 30,
+          "lastTick": 288,
+          "frames": 130,
+          "stride": 2,
+          "seconds": 4.333333333333333,
+          "firstFrame": 15,
+          "lastFrame": 144,
+          "phase": 0
+        },
+        "startScore": 0,
+        "endScore": 5,
+        "endStatus": "won",
+        "feedbackTicks": 0,
+        "tailTicks": 0,
+        "actions": 12,
+        "eligibleSeconds": 1.933,
+        "scoreAt64": 3,
+        "idle45": {
+          "status": "playing",
+          "grounded": true
+        },
+        "ok": false,
+        "rating": null,
+        "issues": [
+          "片段包含终局或越过记录"
+        ]
+      },
+      "suggested": {
+        "id": "clip-02",
+        "author": "steps",
+        "world": "ink",
+        "pattern": "switch",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 0,
+          "endScore": 3,
+          "net": 3,
+          "actions": 10,
+          "turns": 3,
+          "escapes": 0,
+          "feedbackTicks": 38,
+          "aftermathTicks": 208,
+          "tailTicks": 79,
+          "eligibleFrames": 42,
+          "eligibleSeconds": 1.4
+        },
+        "rating": 63.222,
+        "parts": {
+          "progress": 12,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 16,
+          "opening": 7.022,
+          "feedback": 7.6,
+          "room": 8,
+          "control": 10.8,
+          "pace": 1.8
+        },
+        "reasons": [
+          "片中 0 → 3 分",
+          "T63 落到台上",
+          "有效改向 3 次，脱险反馈 0 次",
+          "末次增分后 0.633 秒，片尾仍有 1.317 秒可操作轨迹",
+          "T122 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 19,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 19
+          },
+          {
+            "tick": 51,
+            "kind": "score",
+            "label": "得分 0 → 1",
+            "weight": 0,
+            "from": 51
+          },
+          {
+            "tick": 63,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 63
+          },
+          {
+            "tick": 64,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 64
+          },
+          {
+            "tick": 77,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 77
+          },
+          {
+            "tick": 110,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 110
+          },
+          {
+            "tick": 121,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 121
+          },
+          {
+            "tick": 121,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 121
+          },
+          {
+            "tick": 135,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 135
+          },
+          {
+            "tick": 170,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 170
+          },
+          {
+            "tick": 180,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 180
+          },
+          {
+            "tick": 181,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 181
+          },
+          {
+            "tick": 195,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 195
+          }
+        ],
+        "peak": {
+          "tick": 63,
+          "kind": "land",
+          "label": "落到台上",
+          "weight": 2,
+          "from": 63
+        },
+        "engine": "jump",
+        "cut": {
+          "firstTick": 0,
+          "lastTick": 208,
+          "frames": 105,
+          "stride": 2,
+          "seconds": 3.5,
+          "firstFrame": 0,
+          "lastFrame": 104,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 61,
+          "tick": 122,
+          "seconds": 2.033333333333333,
+          "score": 2,
+          "remainingTicks": 165,
+          "afterSeconds": 1.433,
+          "nextInputTick": 123
+        },
+        "position": 18,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 46,
+          "qualified": 24,
+          "discarded": [
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 10,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 12,
+              "example": {
+                "firstTick": 6,
+                "lastTick": 274,
+                "frames": 135,
+                "stride": 2,
+                "seconds": 4.5,
+                "firstFrame": 3,
+                "lastFrame": 137,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 23,
+              "example": {
+                "firstTick": 6,
+                "lastTick": 214,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 3,
+                "lastFrame": 107,
+                "phase": 0
+              },
+              "rating": 62.99
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing",
+          "grounded": true
+        },
+        "sameStateFrames": 105,
+        "scoreGain": 3,
+        "nonScoreEvents": 10,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 206.73611111111134,
+        "right": 349.6555555555561,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-03",
+      "engine": "fly",
+      "world": "dusk",
+      "sourceSHA256": "6fb2cac567b878e9f17339966da161cab04a6c6868f9a01b4bb98a97d0f7e708",
+      "inputSHA256": "218726299e02d8bb4dca61910c4e05789dbed1b6721ca61454e858d06d0753be",
+      "manual": {
+        "cut": {
+          "firstTick": 150,
+          "lastTick": 548,
+          "frames": 200,
+          "stride": 2,
+          "seconds": 6.666666666666667,
+          "firstFrame": 75,
+          "lastFrame": 274,
+          "phase": 0
+        },
+        "startScore": 0,
+        "endScore": 2,
+        "endStatus": "playing",
+        "feedbackTicks": 197,
+        "tailTicks": 514,
+        "actions": 3,
+        "eligibleSeconds": 4.933,
+        "scoreAt64": 2,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 50.98,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-03",
+        "author": "tower",
+        "world": "dusk",
+        "pattern": "pulse",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 3,
+          "net": 2,
+          "actions": 2,
+          "turns": 1,
+          "escapes": 0,
+          "feedbackTicks": 43,
+          "aftermathTicks": 358,
+          "tailTicks": 386,
+          "eligibleFrames": 153,
+          "eligibleSeconds": 5.1
+        },
+        "rating": 62.267,
+        "parts": {
+          "progress": 10,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 7.4,
+          "opening": 7.733,
+          "feedback": 8,
+          "room": 8,
+          "control": 15.933,
+          "pace": 5.2
+        },
+        "reasons": [
+          "片中 1 → 3 分",
+          "T422 瞄准下一环",
+          "有效改向 1 次，脱险反馈 0 次",
+          "末次增分后 0.717 秒，片尾仍有 6.433 秒可操作轨迹",
+          "T534 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 351,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 351
+          },
+          {
+            "tick": 422,
+            "kind": "align",
+            "label": "瞄准下一环",
+            "weight": 2,
+            "from": 422
+          },
+          {
+            "tick": 633,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 633
+          },
+          {
+            "tick": 635,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 635
+          }
+        ],
+        "peak": {
+          "tick": 422,
+          "kind": "align",
+          "label": "瞄准下一环",
+          "weight": 2,
+          "from": 422
+        },
+        "engine": "fly",
+        "cut": {
+          "firstTick": 318,
+          "lastTick": 676,
+          "frames": 180,
+          "stride": 2,
+          "seconds": 6,
+          "firstFrame": 159,
+          "lastFrame": 338,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 108,
+          "tick": 534,
+          "seconds": 3.6,
+          "score": 2,
+          "remainingTicks": 528,
+          "afterSeconds": 2.367,
+          "nextInputTick": 634
+        },
+        "position": 17,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 1353,
+          "qualified": 1158,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 66,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 89,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 4,
+              "example": {
+                "firstTick": 12,
+                "lastTick": 220,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 6,
+                "lastFrame": 110,
+                "phase": 0
+              }
+            },
+            {
+              "code": "action",
+              "reason": "只有计分，没有可辨动作转折",
+              "count": 3,
+              "example": {
+                "firstTick": 426,
+                "lastTick": 634,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 213,
+                "lastFrame": 317,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 570,
+                "lastTick": 1048,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 285,
+                "lastFrame": 524,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1157,
+              "example": {
+                "firstTick": 324,
+                "lastTick": 682,
+                "frames": 180,
+                "stride": 2,
+                "seconds": 6,
+                "firstFrame": 162,
+                "lastFrame": 341,
+                "phase": 0
+              },
+              "rating": 62.267
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 180,
+        "scoreGain": 2,
+        "nonScoreEvents": 2,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": -15.18056452810462,
+        "right": -10.544463718120522,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-04",
+      "engine": "drive",
+      "world": "alpine",
+      "sourceSHA256": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+      "inputSHA256": "ef7844cddbf5d319077474a475e3b7ee5fbfd66277901d6da6586a72b18f44d0",
+      "manual": {
+        "cut": {
+          "firstTick": 94,
+          "lastTick": 480,
+          "frames": 194,
+          "stride": 2,
+          "seconds": 6.466666666666667,
+          "firstFrame": 47,
+          "lastFrame": 240,
+          "phase": 0
+        },
+        "startScore": 0,
+        "endScore": 2,
+        "endStatus": "playing",
+        "feedbackTicks": 81,
+        "tailTicks": 497,
+        "actions": 3,
+        "eligibleSeconds": 4.533,
+        "scoreAt64": 1,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 57.27,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-04",
+        "author": "release",
+        "world": "alpine",
+        "pattern": "switch",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 3,
+          "net": 2,
+          "actions": 4,
+          "turns": 2,
+          "escapes": 0,
+          "feedbackTicks": 43,
+          "aftermathTicks": 358,
+          "tailTicks": 337,
+          "eligibleFrames": 172,
+          "eligibleSeconds": 5.733
+        },
+        "rating": 67.933,
+        "parts": {
+          "progress": 10,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 11.8,
+          "opening": 7.733,
+          "feedback": 8,
+          "room": 8,
+          "control": 17.2,
+          "pace": 5.2
+        },
+        "reasons": [
+          "片中 1 → 3 分",
+          "T406 跨入反向弯道",
+          "有效改向 2 次，脱险反馈 0 次",
+          "末次增分后 0.717 秒，片尾仍有 5.617 秒可操作轨迹",
+          "T498 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 309,
+            "kind": "boost",
+            "label": "加速抬升",
+            "weight": 1,
+            "from": 309
+          },
+          {
+            "tick": 399,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 399
+          },
+          {
+            "tick": 406,
+            "kind": "turn",
+            "label": "跨入反向弯道",
+            "weight": 2,
+            "from": 406
+          },
+          {
+            "tick": 597,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 597
+          },
+          {
+            "tick": 607,
+            "kind": "turn",
+            "label": "跨入反向弯道",
+            "weight": 2,
+            "from": 607
+          },
+          {
+            "tick": 609,
+            "kind": "boost",
+            "label": "加速抬升",
+            "weight": 1,
+            "from": 609
+          }
+        ],
+        "peak": {
+          "tick": 406,
+          "kind": "turn",
+          "label": "跨入反向弯道",
+          "weight": 2,
+          "from": 406
+        },
+        "engine": "drive",
+        "cut": {
+          "firstTick": 282,
+          "lastTick": 640,
+          "frames": 180,
+          "stride": 2,
+          "seconds": 6,
+          "firstFrame": 141,
+          "lastFrame": 320,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 108,
+          "tick": 498,
+          "seconds": 3.6,
+          "score": 2,
+          "remainingTicks": 479,
+          "afterSeconds": 2.367,
+          "nextInputTick": 505
+        },
+        "position": 19,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 1199,
+          "qualified": 1056,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 12,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 90,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 4,
+              "example": {
+                "firstTick": 6,
+                "lastTick": 214,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 3,
+                "lastFrame": 107,
+                "phase": 0
+              }
+            },
+            {
+              "code": "action",
+              "reason": "只有计分，没有可辨动作转折",
+              "count": 4,
+              "example": {
+                "firstTick": 18,
+                "lastTick": 196,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 9,
+                "lastFrame": 98,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 486,
+                "lastTick": 964,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 243,
+                "lastFrame": 482,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1055,
+              "example": {
+                "firstTick": 372,
+                "lastTick": 820,
+                "frames": 225,
+                "stride": 2,
+                "seconds": 7.5,
+                "firstFrame": 186,
+                "lastFrame": 410,
+                "phase": 0
+              },
+              "rating": 67.773
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 180,
+        "scoreGain": 2,
+        "nonScoreEvents": 4,
+        "branchTicks": 18,
+        "axis": "offset",
+        "left": -1.3544157881516774,
+        "right": -0.5665830190599994,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-05",
+      "engine": "jump",
+      "world": "neon",
+      "sourceSHA256": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+      "inputSHA256": "2f8ff70489da65d70b42b4922bbfa925af58a4c47b712381256bd6f351f95403",
+      "manual": {
+        "cut": {
+          "firstTick": 26,
+          "lastTick": 278,
+          "frames": 127,
+          "stride": 2,
+          "seconds": 4.233333333333333,
+          "firstFrame": 13,
+          "lastFrame": 139,
+          "phase": 0
+        },
+        "startScore": 0,
+        "endScore": 5,
+        "endStatus": "won",
+        "feedbackTicks": 0,
+        "tailTicks": 0,
+        "actions": 8,
+        "eligibleSeconds": 1.733,
+        "scoreAt64": 3,
+        "idle45": {
+          "status": "lost",
+          "grounded": false
+        },
+        "ok": false,
+        "rating": null,
+        "issues": [
+          "片段包含终局或越过记录"
+        ]
+      },
+      "suggested": {
+        "id": "clip-05",
+        "author": "stars",
+        "world": "neon",
+        "pattern": "pulse",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 0,
+          "endScore": 3,
+          "net": 3,
+          "actions": 6,
+          "turns": 0,
+          "escapes": 0,
+          "feedbackTicks": 39,
+          "aftermathTicks": 178,
+          "tailTicks": 75,
+          "eligibleFrames": 38,
+          "eligibleSeconds": 1.267
+        },
+        "rating": 55.311,
+        "parts": {
+          "progress": 12,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 8,
+          "opening": 7.644,
+          "feedback": 7.8,
+          "room": 8,
+          "control": 11.067,
+          "pace": 0.8
+        },
+        "reasons": [
+          "片中 0 → 3 分",
+          "T57 落到台上",
+          "有效改向 0 次，脱险反馈 0 次",
+          "末次增分后 0.65 秒，片尾仍有 1.25 秒可操作轨迹",
+          "T118 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 50,
+            "kind": "score",
+            "label": "得分 0 → 1",
+            "weight": 0,
+            "from": 50
+          },
+          {
+            "tick": 57,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 57
+          },
+          {
+            "tick": 66,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 66
+          },
+          {
+            "tick": 114,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 114
+          },
+          {
+            "tick": 118,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 118
+          },
+          {
+            "tick": 128,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 128
+          },
+          {
+            "tick": 163,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 163
+          },
+          {
+            "tick": 171,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 171
+          },
+          {
+            "tick": 178,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 178
+          }
+        ],
+        "peak": {
+          "tick": 57,
+          "kind": "land",
+          "label": "落到台上",
+          "weight": 2,
+          "from": 57
+        },
+        "engine": "jump",
+        "cut": {
+          "firstTick": 24,
+          "lastTick": 202,
+          "frames": 90,
+          "stride": 2,
+          "seconds": 3,
+          "firstFrame": 12,
+          "lastFrame": 101,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 47,
+          "tick": 118,
+          "seconds": 1.5666666666666667,
+          "score": 2,
+          "remainingTicks": 159,
+          "afterSeconds": 1.4,
+          "nextInputTick": 119
+        },
+        "position": 5,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 38,
+          "qualified": 19,
+          "discarded": [
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 8,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 11,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 268,
+                "frames": 135,
+                "stride": 2,
+                "seconds": 4.5,
+                "firstFrame": 0,
+                "lastFrame": 134,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 18,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              },
+              "rating": 54.423
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing",
+          "grounded": true
+        },
+        "sameStateFrames": 90,
+        "scoreGain": 3,
+        "nonScoreEvents": 6,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 677.216666666667,
+        "right": 841.0166666666662,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-06",
+      "engine": "fly",
+      "world": "ink",
+      "sourceSHA256": "6fb2cac567b878e9f17339966da161cab04a6c6868f9a01b4bb98a97d0f7e708",
+      "inputSHA256": "4688c1d60cdcd057377a2a158987c3139303cf517f3c2c7dfc6a2d0c5093aefe",
+      "manual": {
+        "cut": {
+          "firstTick": 160,
+          "lastTick": 686,
+          "frames": 264,
+          "stride": 2,
+          "seconds": 8.8,
+          "firstFrame": 80,
+          "lastFrame": 343,
+          "phase": 0
+        },
+        "startScore": 0,
+        "endScore": 3,
+        "endStatus": "playing",
+        "feedbackTicks": 13,
+        "tailTicks": 452,
+        "actions": 3,
+        "eligibleSeconds": 7.033,
+        "scoreAt64": 2,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": false,
+        "rating": null,
+        "issues": [
+          "帧界、时长或采样间隔无效",
+          "最后一次增分后不足 0.30 秒展示"
+        ]
+      },
+      "suggested": {
+        "id": "clip-06",
+        "author": "scenery",
+        "world": "ink",
+        "pattern": "sweep",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 3,
+          "net": 2,
+          "actions": 3,
+          "turns": 1,
+          "escapes": 0,
+          "feedbackTicks": 57,
+          "aftermathTicks": 328,
+          "tailTicks": 408,
+          "eligibleFrames": 140,
+          "eligibleSeconds": 4.667
+        },
+        "rating": 63.637,
+        "parts": {
+          "progress": 10,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 8.1,
+          "opening": 7.822,
+          "feedback": 8,
+          "room": 8,
+          "control": 15.915,
+          "pace": 5.8
+        },
+        "reasons": [
+          "片中 1 → 3 分",
+          "T432 改向左侧",
+          "有效改向 1 次，脱险反馈 0 次",
+          "末次增分后 0.95 秒，片尾仍有 6.8 秒可操作轨迹",
+          "T600 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 430,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 430
+          },
+          {
+            "tick": 432,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 432
+          },
+          {
+            "tick": 446,
+            "kind": "align",
+            "label": "瞄准下一环",
+            "weight": 2,
+            "from": 446
+          },
+          {
+            "tick": 673,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 673
+          },
+          {
+            "tick": 726,
+            "kind": "align",
+            "label": "瞄准下一环",
+            "weight": 2,
+            "from": 726
+          }
+        ],
+        "peak": {
+          "tick": 432,
+          "kind": "turn",
+          "label": "改向左侧",
+          "weight": 2,
+          "from": 432
+        },
+        "engine": "fly",
+        "cut": {
+          "firstTick": 402,
+          "lastTick": 730,
+          "frames": 165,
+          "stride": 2,
+          "seconds": 5.5,
+          "firstFrame": 201,
+          "lastFrame": 365,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 99,
+          "tick": 600,
+          "seconds": 3.3,
+          "score": 2,
+          "remainingTicks": 538,
+          "afterSeconds": 2.167,
+          "nextInputTick": 674
+        },
+        "position": 4,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 1496,
+          "qualified": 1276,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 55,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 86,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 2,
+              "example": {
+                "firstTick": 12,
+                "lastTick": 220,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 6,
+                "lastFrame": 110,
+                "phase": 0
+              }
+            },
+            {
+              "code": "action",
+              "reason": "只有计分，没有可辨动作转折",
+              "count": 43,
+              "example": {
+                "firstTick": 36,
+                "lastTick": 214,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 18,
+                "lastFrame": 107,
+                "phase": 0
+              }
+            },
+            {
+              "code": "input",
+              "reason": "没有有效按键或场景动作",
+              "count": 1,
+              "example": {
+                "firstTick": 252,
+                "lastTick": 430,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 126,
+                "lastFrame": 215,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 648,
+                "lastTick": 1126,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 324,
+                "lastFrame": 563,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1275,
+              "example": {
+                "firstTick": 396,
+                "lastTick": 754,
+                "frames": 180,
+                "stride": 2,
+                "seconds": 6,
+                "firstFrame": 198,
+                "lastFrame": 377,
+                "phase": 0
+              },
+              "rating": 62.911
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 165,
+        "scoreGain": 2,
+        "nonScoreEvents": 3,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 8.666520064456256,
+        "right": 14.712639945217722,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-07",
+      "engine": "drive",
+      "world": "dusk",
+      "sourceSHA256": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+      "inputSHA256": "88b7794f9a7c8fde090d085ace1549ef02340208ce77ae3fd61e879c2c22923e",
+      "manual": {
+        "cut": {
+          "firstTick": 118,
+          "lastTick": 528,
+          "frames": 206,
+          "stride": 2,
+          "seconds": 6.866666666666666,
+          "firstFrame": 59,
+          "lastFrame": 264,
+          "phase": 0
+        },
+        "startScore": 0,
+        "endScore": 1,
+        "endStatus": "playing",
+        "feedbackTicks": 250,
+        "tailTicks": 820,
+        "actions": 2,
+        "eligibleSeconds": 4.033,
+        "scoreAt64": 1,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 36.64,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-07",
+        "author": "copilot",
+        "world": "dusk",
+        "pattern": "sweep",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 3,
+          "net": 2,
+          "actions": 3,
+          "turns": 2,
+          "escapes": 0,
+          "feedbackTicks": 40,
+          "aftermathTicks": 328,
+          "tailTicks": 492,
+          "eligibleFrames": 156,
+          "eligibleSeconds": 5.2
+        },
+        "rating": 67.534,
+        "parts": {
+          "progress": 10,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 11.1,
+          "opening": 7.556,
+          "feedback": 8,
+          "room": 8,
+          "control": 17.079,
+          "pace": 5.8
+        },
+        "reasons": [
+          "片中 1 → 3 分",
+          "T572 跨入反向弯道",
+          "有效改向 2 次，脱险反馈 0 次",
+          "末次增分后 0.667 秒，片尾仍有 8.2 秒可操作轨迹",
+          "T726 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 553,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 553
+          },
+          {
+            "tick": 572,
+            "kind": "turn",
+            "label": "跨入反向弯道",
+            "weight": 2,
+            "from": 572
+          },
+          {
+            "tick": 609,
+            "kind": "boost",
+            "label": "加速抬升",
+            "weight": 1,
+            "from": 609
+          },
+          {
+            "tick": 816,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 816
+          },
+          {
+            "tick": 836,
+            "kind": "turn",
+            "label": "跨入反向弯道",
+            "weight": 2,
+            "from": 836
+          }
+        ],
+        "peak": {
+          "tick": 572,
+          "kind": "turn",
+          "label": "跨入反向弯道",
+          "weight": 2,
+          "from": 572
+        },
+        "engine": "drive",
+        "cut": {
+          "firstTick": 528,
+          "lastTick": 856,
+          "frames": 165,
+          "stride": 2,
+          "seconds": 5.5,
+          "firstFrame": 264,
+          "lastFrame": 428,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 99,
+          "tick": 726,
+          "seconds": 3.3,
+          "score": 2,
+          "remainingTicks": 622,
+          "afterSeconds": 2.167,
+          "nextInputTick": 727
+        },
+        "position": 3,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 1881,
+          "qualified": 1568,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 154,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 15,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 298,
+                "frames": 150,
+                "stride": 2,
+                "seconds": 5,
+                "firstFrame": 0,
+                "lastFrame": 149,
+                "phase": 0
+              }
+            },
+            {
+              "code": "action",
+              "reason": "只有计分，没有可辨动作转折",
+              "count": 29,
+              "example": {
+                "firstTick": 12,
+                "lastTick": 280,
+                "frames": 135,
+                "stride": 2,
+                "seconds": 4.5,
+                "firstFrame": 6,
+                "lastFrame": 140,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 82,
+              "example": {
+                "firstTick": 78,
+                "lastTick": 556,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 39,
+                "lastFrame": 278,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 858,
+                "lastTick": 1336,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 429,
+                "lastFrame": 668,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1567,
+              "example": {
+                "firstTick": 786,
+                "lastTick": 1144,
+                "frames": 180,
+                "stride": 2,
+                "seconds": 6,
+                "firstFrame": 393,
+                "lastFrame": 572,
+                "phase": 0
+              },
+              "rating": 67.433
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 165,
+        "scoreGain": 2,
+        "nonScoreEvents": 3,
+        "branchTicks": 18,
+        "axis": "offset",
+        "left": -1.5775461102963972,
+        "right": -0.21866953476496506,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-08",
+      "engine": "jump",
+      "world": "alpine",
+      "sourceSHA256": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+      "inputSHA256": "b376c0793c2ae759ef24a4e930ac3f9b36cc930e3a1f088edf83e8e7be04f70b",
+      "manual": {
+        "cut": {
+          "firstTick": 33,
+          "lastTick": 333,
+          "frames": 151,
+          "stride": 2,
+          "seconds": 5.033333333333333,
+          "firstFrame": 16,
+          "lastFrame": 166,
+          "phase": 1
+        },
+        "startScore": 0,
+        "endScore": 5,
+        "endStatus": "won",
+        "feedbackTicks": 0,
+        "tailTicks": 0,
+        "actions": 8,
+        "eligibleSeconds": 2.2,
+        "scoreAt64": 3,
+        "idle45": {
+          "status": "playing",
+          "grounded": true
+        },
+        "ok": false,
+        "rating": null,
+        "issues": [
+          "片段包含终局或越过记录"
+        ]
+      },
+      "suggested": {
+        "id": "clip-08",
+        "author": "steps",
+        "world": "alpine",
+        "pattern": "sweep",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 0,
+          "endScore": 3,
+          "net": 3,
+          "actions": 6,
+          "turns": 0,
+          "escapes": 0,
+          "feedbackTicks": 59,
+          "aftermathTicks": 208,
+          "tailTicks": 88,
+          "eligibleFrames": 53,
+          "eligibleSeconds": 1.767
+        },
+        "rating": 57.502,
+        "parts": {
+          "progress": 12,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 8,
+          "opening": 7.644,
+          "feedback": 8,
+          "room": 8,
+          "control": 12.057,
+          "pace": 1.8
+        },
+        "reasons": [
+          "片中 0 → 3 分",
+          "T69 落到台上",
+          "有效改向 0 次，脱险反馈 0 次",
+          "末次增分后 0.983 秒，片尾仍有 1.467 秒可操作轨迹",
+          "T190 带 3 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 62,
+            "kind": "score",
+            "label": "得分 0 → 1",
+            "weight": 0,
+            "from": 62
+          },
+          {
+            "tick": 69,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 69
+          },
+          {
+            "tick": 77,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 77
+          },
+          {
+            "tick": 121,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 121
+          },
+          {
+            "tick": 128,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 128
+          },
+          {
+            "tick": 135,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 135
+          },
+          {
+            "tick": 185,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 185
+          },
+          {
+            "tick": 190,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 190
+          },
+          {
+            "tick": 202,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 202
+          }
+        ],
+        "peak": {
+          "tick": 69,
+          "kind": "land",
+          "label": "落到台上",
+          "weight": 2,
+          "from": 69
+        },
+        "engine": "jump",
+        "cut": {
+          "firstTick": 36,
+          "lastTick": 244,
+          "frames": 105,
+          "stride": 2,
+          "seconds": 3.5,
+          "firstFrame": 18,
+          "lastFrame": 122,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 77,
+          "tick": 190,
+          "seconds": 2.566666666666667,
+          "score": 3,
+          "remainingTicks": 142,
+          "afterSeconds": 0.9,
+          "nextInputTick": 191
+        },
+        "position": 10,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 81,
+          "qualified": 52,
+          "discarded": [
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 13,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 268,
+                "frames": 135,
+                "stride": 2,
+                "seconds": 4.5,
+                "firstFrame": 0,
+                "lastFrame": 134,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 16,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 328,
+                "frames": 165,
+                "stride": 2,
+                "seconds": 5.5,
+                "firstFrame": 0,
+                "lastFrame": 164,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 51,
+              "example": {
+                "firstTick": 30,
+                "lastTick": 238,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 15,
+                "lastFrame": 119,
+                "phase": 0
+              },
+              "rating": 57.337
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing",
+          "grounded": true
+        },
+        "sameStateFrames": 105,
+        "scoreGain": 3,
+        "nonScoreEvents": 6,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 1007.7444444444479,
+        "right": 1111.1166666666695,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-09",
+      "engine": "fly",
+      "world": "neon",
+      "sourceSHA256": "6fb2cac567b878e9f17339966da161cab04a6c6868f9a01b4bb98a97d0f7e708",
+      "inputSHA256": "da26341e370a24d9da2b74f9cc4dc40beb709673dfa382d42a5d499811b7cb33",
+      "manual": {
+        "cut": {
+          "firstTick": 144,
+          "lastTick": 542,
+          "frames": 200,
+          "stride": 2,
+          "seconds": 6.666666666666667,
+          "firstFrame": 72,
+          "lastFrame": 271,
+          "phase": 0
+        },
+        "startScore": 0,
+        "endScore": 2,
+        "endStatus": "playing",
+        "feedbackTicks": 104,
+        "tailTicks": 626,
+        "actions": 4,
+        "eligibleSeconds": 5.433,
+        "scoreAt64": 1,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 60.647,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-09",
+        "author": "tower",
+        "world": "neon",
+        "pattern": "switch",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 3,
+          "net": 2,
+          "actions": 4,
+          "turns": 2,
+          "escapes": 0,
+          "feedbackTicks": 79,
+          "aftermathTicks": 358,
+          "tailTicks": 402,
+          "eligibleFrames": 171,
+          "eligibleSeconds": 5.7
+        },
+        "rating": 68.133,
+        "parts": {
+          "progress": 10,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 11.8,
+          "opening": 8,
+          "feedback": 8,
+          "room": 8,
+          "control": 17.133,
+          "pace": 5.2
+        },
+        "reasons": [
+          "片中 1 → 3 分",
+          "T439 改向右侧",
+          "有效改向 2 次，脱险反馈 0 次",
+          "末次增分后 1.317 秒，片尾仍有 6.7 秒可操作轨迹",
+          "T624 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 438,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 438
+          },
+          {
+            "tick": 439,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 439
+          },
+          {
+            "tick": 509,
+            "kind": "align",
+            "label": "瞄准下一环",
+            "weight": 2,
+            "from": 509
+          },
+          {
+            "tick": 687,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 687
+          },
+          {
+            "tick": 688,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 688
+          },
+          {
+            "tick": 752,
+            "kind": "align",
+            "label": "瞄准下一环",
+            "weight": 2,
+            "from": 752
+          }
+        ],
+        "peak": {
+          "tick": 439,
+          "kind": "turn",
+          "label": "改向右侧",
+          "weight": 2,
+          "from": 439
+        },
+        "engine": "fly",
+        "cut": {
+          "firstTick": 408,
+          "lastTick": 766,
+          "frames": 180,
+          "stride": 2,
+          "seconds": 6,
+          "firstFrame": 204,
+          "lastFrame": 383,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 108,
+          "tick": 624,
+          "seconds": 3.6,
+          "score": 2,
+          "remainingTicks": 544,
+          "afterSeconds": 2.367,
+          "nextInputTick": 688
+        },
+        "position": 9,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 1551,
+          "qualified": 1341,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 73,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 100,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 4,
+              "example": {
+                "firstTick": 12,
+                "lastTick": 220,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 6,
+                "lastFrame": 110,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 678,
+                "lastTick": 1156,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 339,
+                "lastFrame": 578,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1340,
+              "example": {
+                "firstTick": 408,
+                "lastTick": 736,
+                "frames": 165,
+                "stride": 2,
+                "seconds": 5.5,
+                "firstFrame": 204,
+                "lastFrame": 368,
+                "phase": 0
+              },
+              "rating": 67.979
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 180,
+        "scoreGain": 2,
+        "nonScoreEvents": 4,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 7.176625922449756,
+        "right": 18.6299225275261,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-10",
+      "engine": "drive",
+      "world": "ink",
+      "sourceSHA256": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+      "inputSHA256": "7c0d8f4b8fbadef25c5732b58952d50af6809262bde40b353d940b3bc9316958",
+      "manual": {
+        "cut": {
+          "firstTick": 152,
+          "lastTick": 680,
+          "frames": 265,
+          "stride": 2,
+          "seconds": 8.833333333333334,
+          "firstFrame": 76,
+          "lastFrame": 340,
+          "phase": 0
+        },
+        "startScore": 0,
+        "endScore": 3,
+        "endStatus": "playing",
+        "feedbackTicks": 9,
+        "tailTicks": 460,
+        "actions": 4,
+        "eligibleSeconds": 8,
+        "scoreAt64": 2,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": false,
+        "rating": null,
+        "issues": [
+          "帧界、时长或采样间隔无效",
+          "最后一次增分后不足 0.30 秒展示"
+        ]
+      },
+      "suggested": {
+        "id": "clip-10",
+        "author": "scenery",
+        "world": "ink",
+        "pattern": "pulse",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 3,
+          "net": 2,
+          "actions": 3,
+          "turns": 2,
+          "escapes": 0,
+          "feedbackTicks": 83,
+          "aftermathTicks": 298,
+          "tailTicks": 386,
+          "eligibleFrames": 142,
+          "eligibleSeconds": 4.733
+        },
+        "rating": 66.604,
+        "parts": {
+          "progress": 10,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 11.1,
+          "opening": 7.911,
+          "feedback": 7.7,
+          "room": 8,
+          "control": 17.093,
+          "pace": 4.8
+        },
+        "reasons": [
+          "片中 1 → 3 分",
+          "T493 跨入反向弯道",
+          "有效改向 2 次，脱险反馈 0 次",
+          "末次增分后 1.383 秒，片尾仍有 6.433 秒可操作轨迹",
+          "T636 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 485,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 485
+          },
+          {
+            "tick": 493,
+            "kind": "turn",
+            "label": "跨入反向弯道",
+            "weight": 2,
+            "from": 493
+          },
+          {
+            "tick": 609,
+            "kind": "boost",
+            "label": "加速抬升",
+            "weight": 1,
+            "from": 609
+          },
+          {
+            "tick": 671,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 671
+          },
+          {
+            "tick": 689,
+            "kind": "turn",
+            "label": "跨入反向弯道",
+            "weight": 2,
+            "from": 689
+          }
+        ],
+        "peak": {
+          "tick": 493,
+          "kind": "turn",
+          "label": "跨入反向弯道",
+          "weight": 2,
+          "from": 493
+        },
+        "engine": "drive",
+        "cut": {
+          "firstTick": 456,
+          "lastTick": 754,
+          "frames": 150,
+          "stride": 2,
+          "seconds": 5,
+          "firstFrame": 228,
+          "lastFrame": 377,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 90,
+          "tick": 636,
+          "seconds": 3,
+          "score": 2,
+          "remainingTicks": 504,
+          "afterSeconds": 1.967,
+          "nextInputTick": 637
+        },
+        "position": 8,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 1496,
+          "qualified": 1240,
+          "discarded": [
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 100,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 3,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              }
+            },
+            {
+              "code": "action",
+              "reason": "只有计分，没有可辨动作转折",
+              "count": 3,
+              "example": {
+                "firstTick": 12,
+                "lastTick": 190,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 6,
+                "lastFrame": 95,
+                "phase": 0
+              }
+            },
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 117,
+              "example": {
+                "firstTick": 180,
+                "lastTick": 358,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 90,
+                "lastFrame": 179,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 648,
+                "lastTick": 1126,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 324,
+                "lastFrame": 563,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1239,
+              "example": {
+                "firstTick": 450,
+                "lastTick": 748,
+                "frames": 150,
+                "stride": 2,
+                "seconds": 5,
+                "firstFrame": 225,
+                "lastFrame": 374,
+                "phase": 0
+              },
+              "rating": 66.549
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 150,
+        "scoreGain": 2,
+        "nonScoreEvents": 3,
+        "branchTicks": 18,
+        "axis": "offset",
+        "left": -1.7868301206475634,
+        "right": -0.8759020859512661,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-11",
+      "engine": "jump",
+      "world": "dusk",
+      "sourceSHA256": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+      "inputSHA256": "292aa1267c7a2897efc0324e61c0524615e1afb2798a63e348192a70c673d757",
+      "manual": {
+        "cut": {
+          "firstTick": 27,
+          "lastTick": 231,
+          "frames": 103,
+          "stride": 2,
+          "seconds": 3.433333333333333,
+          "firstFrame": 13,
+          "lastFrame": 115,
+          "phase": 1
+        },
+        "startScore": 0,
+        "endScore": 5,
+        "endStatus": "won",
+        "feedbackTicks": 0,
+        "tailTicks": 0,
+        "actions": 12,
+        "eligibleSeconds": 1.2,
+        "scoreAt64": 3,
+        "idle45": {
+          "status": "playing",
+          "grounded": true
+        },
+        "ok": false,
+        "rating": null,
+        "issues": [
+          "片段包含终局或越过记录"
+        ]
+      },
+      "suggested": {
+        "id": "clip-11",
+        "author": "stars",
+        "world": "dusk",
+        "pattern": "switch",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 0,
+          "endScore": 3,
+          "net": 3,
+          "actions": 10,
+          "turns": 3,
+          "escapes": 0,
+          "feedbackTicks": 41,
+          "aftermathTicks": 178,
+          "tailTicks": 52,
+          "eligibleFrames": 28,
+          "eligibleSeconds": 0.933
+        },
+        "rating": 58.836,
+        "parts": {
+          "progress": 12,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 16,
+          "opening": 6.756,
+          "feedback": 8,
+          "room": 5.547,
+          "control": 9.733,
+          "pace": 0.8
+        },
+        "reasons": [
+          "片中 0 → 3 分",
+          "T53 改向左侧",
+          "有效改向 3 次，脱险反馈 0 次",
+          "末次增分后 0.683 秒，片尾仍有 0.867 秒可操作轨迹",
+          "T56 带 1 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 16,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 16
+          },
+          {
+            "tick": 45,
+            "kind": "score",
+            "label": "得分 0 → 1",
+            "weight": 0,
+            "from": 45
+          },
+          {
+            "tick": 53,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 53
+          },
+          {
+            "tick": 55,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 55
+          },
+          {
+            "tick": 62,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 62
+          },
+          {
+            "tick": 91,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 91
+          },
+          {
+            "tick": 97,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 97
+          },
+          {
+            "tick": 102,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 102
+          },
+          {
+            "tick": 106,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 106
+          },
+          {
+            "tick": 137,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 137
+          },
+          {
+            "tick": 143,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 143
+          },
+          {
+            "tick": 147,
+            "kind": "land",
+            "label": "落到台上",
+            "weight": 2,
+            "from": 147
+          },
+          {
+            "tick": 152,
+            "kind": "jump",
+            "label": "离台起跳",
+            "weight": 1,
+            "from": 152
+          }
+        ],
+        "peak": {
+          "tick": 53,
+          "kind": "turn",
+          "label": "改向左侧",
+          "weight": 2,
+          "from": 53
+        },
+        "engine": "jump",
+        "cut": {
+          "firstTick": 0,
+          "lastTick": 178,
+          "frames": 90,
+          "stride": 2,
+          "seconds": 3,
+          "firstFrame": 0,
+          "lastFrame": 89,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 28,
+          "tick": 56,
+          "seconds": 0.9333333333333333,
+          "score": 1,
+          "remainingTicks": 174,
+          "afterSeconds": 2.033,
+          "nextInputTick": 57
+        },
+        "position": 20,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 13,
+          "qualified": 4,
+          "discarded": [
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 3,
+              "example": {
+                "firstTick": 6,
+                "lastTick": 184,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 3,
+                "lastFrame": 92,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 6,
+              "example": {
+                "firstTick": 6,
+                "lastTick": 214,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 3,
+                "lastFrame": 107,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 3,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              },
+              "rating": 53.588
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing",
+          "grounded": true
+        },
+        "sameStateFrames": 90,
+        "scoreGain": 3,
+        "nonScoreEvents": 10,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 377.6666666666672,
+        "right": 540.2666666666677,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 1,
+      "id": "clip-12",
+      "engine": "fly",
+      "world": "alpine",
+      "sourceSHA256": "6fb2cac567b878e9f17339966da161cab04a6c6868f9a01b4bb98a97d0f7e708",
+      "inputSHA256": "8b105e0b14c7ee7a4dee4b4076f8a4f8866b172cc8f7bf2a21203ab0e89dd9c8",
+      "manual": {
+        "cut": {
+          "firstTick": 384,
+          "lastTick": 786,
+          "frames": 202,
+          "stride": 2,
+          "seconds": 6.733333333333333,
+          "firstFrame": 192,
+          "lastFrame": 393,
+          "phase": 0
+        },
+        "startScore": 1,
+        "endScore": 3,
+        "endStatus": "playing",
+        "feedbackTicks": 99,
+        "tailTicks": 382,
+        "actions": 4,
+        "eligibleSeconds": 6.433,
+        "scoreAt64": 2,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 62.694,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-12",
+        "author": "release",
+        "world": "alpine",
+        "pattern": "switch",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 3,
+          "net": 2,
+          "actions": 3,
+          "turns": 2,
+          "escapes": 0,
+          "feedbackTicks": 49,
+          "aftermathTicks": 328,
+          "tailTicks": 432,
+          "eligibleFrames": 156,
+          "eligibleSeconds": 5.2
+        },
+        "rating": 67.979,
+        "parts": {
+          "progress": 10,
+          "rescue": 0,
+          "sequence": 0,
+          "rhythm": 11.1,
+          "opening": 8,
+          "feedback": 8,
+          "room": 8,
+          "control": 17.079,
+          "pace": 5.8
+        },
+        "reasons": [
+          "片中 1 → 3 分",
+          "T440 改向右侧",
+          "有效改向 2 次，脱险反馈 0 次",
+          "末次增分后 0.817 秒，片尾仍有 7.2 秒可操作轨迹",
+          "T606 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 438,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 438
+          },
+          {
+            "tick": 440,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 440
+          },
+          {
+            "tick": 532,
+            "kind": "align",
+            "label": "瞄准下一环",
+            "weight": 2,
+            "from": 532
+          },
+          {
+            "tick": 687,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 687
+          },
+          {
+            "tick": 689,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 689
+          }
+        ],
+        "peak": {
+          "tick": 440,
+          "kind": "turn",
+          "label": "改向右侧",
+          "weight": 2,
+          "from": 440
+        },
+        "engine": "fly",
+        "cut": {
+          "firstTick": 408,
+          "lastTick": 736,
+          "frames": 165,
+          "stride": 2,
+          "seconds": 5.5,
+          "firstFrame": 204,
+          "lastFrame": 368,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 99,
+          "tick": 606,
+          "seconds": 3.3,
+          "score": 2,
+          "remainingTicks": 562,
+          "afterSeconds": 2.167,
+          "nextInputTick": 688
+        },
+        "position": 14,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 1551,
+          "qualified": 1341,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 73,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 100,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 4,
+              "example": {
+                "firstTick": 12,
+                "lastTick": 220,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 6,
+                "lastFrame": 110,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 678,
+                "lastTick": 1156,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 339,
+                "lastFrame": 578,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1340,
+              "example": {
+                "firstTick": 654,
+                "lastTick": 982,
+                "frames": 165,
+                "stride": 2,
+                "seconds": 5.5,
+                "firstFrame": 327,
+                "lastFrame": 491,
+                "phase": 0
+              },
+              "rating": 67.712
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 165,
+        "scoreGain": 2,
+        "nonScoreEvents": 3,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 9.589459846351495,
+        "right": 15.635579727112956,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 2,
+      "id": "clip-13",
+      "engine": "survive",
+      "world": "neon",
+      "sourceSHA256": "1ba8caef608aaa9a6777ba47f73928bb1cc81d7a6b27c5cad2e247d6636ca5c1",
+      "inputSHA256": "0ef8806283fdd31fabb2ef25fb48a43ecd620652303b0f81591f55cd68619ae4",
+      "manual": {
+        "cut": {
+          "firstTick": 284,
+          "lastTick": 592,
+          "frames": 155,
+          "stride": 2,
+          "seconds": 5.166666666666667,
+          "firstFrame": 142,
+          "lastFrame": 296,
+          "phase": 0
+        },
+        "startScore": 2,
+        "endScore": 4,
+        "endStatus": "playing",
+        "feedbackTicks": 32,
+        "tailTicks": 183,
+        "actions": 14,
+        "eligibleSeconds": 4.167,
+        "scoreAt64": 3,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 96.233,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-13",
+        "author": "chase",
+        "world": "neon",
+        "pattern": "switch",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 2,
+          "endScore": 4,
+          "net": 2,
+          "actions": 14,
+          "turns": 2,
+          "escapes": 7,
+          "feedbackTicks": 62,
+          "aftermathTicks": 61,
+          "tailTicks": 153,
+          "eligibleFrames": 150,
+          "eligibleSeconds": 5
+        },
+        "rating": 100.2,
+        "parts": {
+          "progress": 10,
+          "rescue": 24,
+          "sequence": 5,
+          "rhythm": 16,
+          "opening": 8,
+          "feedback": 8,
+          "room": 8,
+          "control": 16,
+          "pace": 5.2
+        },
+        "reasons": [
+          "片中 2 → 4 分",
+          "T461 护盾挡住追击",
+          "有效改向 2 次，脱险反馈 7 次",
+          "末次增分后 1.033 秒，片尾仍有 2.55 秒可操作轨迹",
+          "T480 带 3 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 294,
+            "kind": "dash",
+            "label": "发动闪避",
+            "weight": 1,
+            "from": 294
+          },
+          {
+            "tick": 295,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 295
+          },
+          {
+            "tick": 299,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 299
+          },
+          {
+            "tick": 392,
+            "kind": "warning",
+            "label": "出现预警线",
+            "weight": 1,
+            "from": 392
+          },
+          {
+            "tick": 401,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 401
+          },
+          {
+            "tick": 401,
+            "kind": "gold",
+            "label": "取得护盾",
+            "weight": 1,
+            "from": 401
+          },
+          {
+            "tick": 408,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 408
+          },
+          {
+            "tick": 431,
+            "kind": "dash",
+            "label": "发动闪避",
+            "weight": 1,
+            "from": 431
+          },
+          {
+            "tick": 433,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 433
+          },
+          {
+            "tick": 435,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 435
+          },
+          {
+            "tick": 443,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 443
+          },
+          {
+            "tick": 461,
+            "kind": "block",
+            "label": "护盾挡住追击",
+            "weight": 5,
+            "from": 461
+          },
+          {
+            "tick": 558,
+            "kind": "dash",
+            "label": "发动闪避",
+            "weight": 1,
+            "from": 558
+          },
+          {
+            "tick": 560,
+            "kind": "score",
+            "label": "得分 3 → 4",
+            "weight": 0,
+            "from": 560
+          },
+          {
+            "tick": 560,
+            "kind": "gold",
+            "label": "取得护盾",
+            "weight": 1,
+            "from": 560
+          },
+          {
+            "tick": 561,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 561
+          },
+          {
+            "tick": 575,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 575
+          },
+          {
+            "tick": 608,
+            "kind": "warning",
+            "label": "出现预警线",
+            "weight": 1,
+            "from": 608
+          }
+        ],
+        "peak": {
+          "tick": 461,
+          "kind": "block",
+          "label": "护盾挡住追击",
+          "weight": 5,
+          "from": 461
+        },
+        "engine": "survive",
+        "cut": {
+          "firstTick": 264,
+          "lastTick": 622,
+          "frames": 180,
+          "stride": 2,
+          "seconds": 6,
+          "firstFrame": 132,
+          "lastFrame": 311,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 108,
+          "tick": 480,
+          "seconds": 3.6,
+          "score": 3,
+          "remainingTicks": 295,
+          "afterSeconds": 2.367,
+          "nextInputTick": 481
+        },
+        "position": 1,
+        "orderReason": "合格片段中优先展示动作与反馈清楚的开场",
+        "review": {
+          "tested": 825,
+          "qualified": 621,
+          "discarded": [
+            {
+              "code": "aftermath",
+              "reason": "补给、脱险或受击后不足 0.30 秒展示",
+              "count": 103,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 65,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 238,
+                "frames": 120,
+                "stride": 2,
+                "seconds": 4,
+                "firstFrame": 0,
+                "lastFrame": 119,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 282,
+                "lastTick": 760,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 141,
+                "lastFrame": 380,
+                "phase": 0
+              }
+            },
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 3,
+              "example": {
+                "firstTick": 564,
+                "lastTick": 742,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 282,
+                "lastFrame": 371,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 620,
+              "example": {
+                "firstTick": 258,
+                "lastTick": 616,
+                "frames": 180,
+                "stride": 2,
+                "seconds": 6,
+                "firstFrame": 129,
+                "lastFrame": 308,
+                "phase": 0
+              },
+              "rating": 99.667
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 180,
+        "scoreGain": 2,
+        "nonScoreEvents": 16,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 461.6226985102096,
+        "right": 529.3291836242859,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 2,
+      "id": "clip-14",
+      "engine": "traverse",
+      "world": "dusk",
+      "sourceSHA256": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+      "inputSHA256": "2c8328b850c207c9ef52f44d9d09540f4c3bb271f989c29b869d3e101ab682c0",
+      "manual": {
+        "cut": {
+          "firstTick": 1160,
+          "lastTick": 1518,
+          "frames": 180,
+          "stride": 2,
+          "seconds": 6,
+          "firstFrame": 580,
+          "lastFrame": 759,
+          "phase": 0
+        },
+        "startScore": 3,
+        "endScore": 4,
+        "endStatus": "playing",
+        "feedbackTicks": 212,
+        "tailTicks": 150,
+        "actions": 5,
+        "eligibleSeconds": 3.567,
+        "scoreAt64": 4,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 81.189,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-14",
+        "author": "wick",
+        "world": "dusk",
+        "pattern": "sweep",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 3,
+          "endScore": 4,
+          "net": 1,
+          "actions": 5,
+          "turns": 2,
+          "escapes": 1,
+          "feedbackTicks": 192,
+          "aftermathTicks": 81,
+          "tailTicks": 170,
+          "eligibleFrames": 92,
+          "eligibleSeconds": 3.067
+        },
+        "rating": 84.235,
+        "parts": {
+          "progress": 5,
+          "rescue": 16,
+          "sequence": 0,
+          "rhythm": 16,
+          "opening": 6.844,
+          "feedback": 7.9,
+          "room": 8,
+          "control": 18.691,
+          "pace": 5.8
+        },
+        "reasons": [
+          "片中 3 → 4 分",
+          "T1417 低油补给 0.723 → 34.675",
+          "有效改向 2 次，脱险反馈 1 次",
+          "末次增分后 3.2 秒，片尾仍有 2.833 秒可操作轨迹",
+          "T1428 带 4 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 1213,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 1213
+          },
+          {
+            "tick": 1289,
+            "kind": "hold",
+            "label": "停步点灯",
+            "weight": 2,
+            "from": 1289
+          },
+          {
+            "tick": 1306,
+            "kind": "score",
+            "label": "得分 3 → 4",
+            "weight": 0,
+            "from": 1306
+          },
+          {
+            "tick": 1307,
+            "kind": "dash",
+            "label": "起步冲刺",
+            "weight": 1,
+            "from": 1307
+          },
+          {
+            "tick": 1417,
+            "kind": "recover",
+            "label": "低油补给 0.723 → 34.675",
+            "weight": 8,
+            "from": 1417
+          },
+          {
+            "tick": 1427,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 1427
+          }
+        ],
+        "peak": {
+          "tick": 1417,
+          "kind": "recover",
+          "label": "低油补给 0.723 → 34.675",
+          "weight": 8,
+          "from": 1417
+        },
+        "engine": "traverse",
+        "cut": {
+          "firstTick": 1170,
+          "lastTick": 1498,
+          "frames": 165,
+          "stride": 2,
+          "seconds": 5.5,
+          "firstFrame": 585,
+          "lastFrame": 749,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 129,
+          "tick": 1428,
+          "seconds": 4.3,
+          "score": 4,
+          "remainingTicks": 240,
+          "afterSeconds": 1.167,
+          "nextInputTick": 1429
+        },
+        "position": 7,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 2464,
+          "qualified": 1796,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 402,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 80,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 388,
+                "frames": 195,
+                "stride": 2,
+                "seconds": 6.5,
+                "firstFrame": 0,
+                "lastFrame": 194,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 120,
+              "example": {
+                "firstTick": 12,
+                "lastTick": 370,
+                "frames": 180,
+                "stride": 2,
+                "seconds": 6,
+                "firstFrame": 6,
+                "lastFrame": 185,
+                "phase": 0
+              }
+            },
+            {
+              "code": "aftermath",
+              "reason": "补给、脱险或受击后不足 0.30 秒展示",
+              "count": 33,
+              "example": {
+                "firstTick": 942,
+                "lastTick": 1420,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 471,
+                "lastFrame": 710,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 1176,
+                "lastTick": 1654,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 588,
+                "lastFrame": 827,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1795,
+              "example": {
+                "firstTick": 1176,
+                "lastTick": 1504,
+                "frames": 165,
+                "stride": 2,
+                "seconds": 5.5,
+                "firstFrame": 588,
+                "lastFrame": 752,
+                "phase": 0
+              },
+              "rating": 84.169
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 165,
+        "scoreGain": 1,
+        "nonScoreEvents": 5,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 2.293859608275256,
+        "right": 3.331359608275257,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 2,
+      "id": "clip-15",
+      "engine": "survive",
+      "world": "ink",
+      "sourceSHA256": "1ba8caef608aaa9a6777ba47f73928bb1cc81d7a6b27c5cad2e247d6636ca5c1",
+      "inputSHA256": "6e66d69328cd7e355f9eb21675ce8fc07765f6e24a179c6036303082b6d71fc3",
+      "manual": {
+        "cut": {
+          "firstTick": 30,
+          "lastTick": 294,
+          "frames": 133,
+          "stride": 2,
+          "seconds": 4.433333333333334,
+          "firstFrame": 15,
+          "lastFrame": 147,
+          "phase": 0
+        },
+        "startScore": 0,
+        "endScore": 4,
+        "endStatus": "playing",
+        "feedbackTicks": 69,
+        "tailTicks": 25,
+        "actions": 8,
+        "eligibleSeconds": 2.4,
+        "scoreAt64": 3,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 73.452,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-15",
+        "author": "chase",
+        "world": "ink",
+        "pattern": "pulse",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 0,
+          "endScore": 4,
+          "net": 4,
+          "actions": 8,
+          "turns": 2,
+          "escapes": 1,
+          "feedbackTicks": 37,
+          "aftermathTicks": 68,
+          "tailTicks": 57,
+          "eligibleFrames": 70,
+          "eligibleSeconds": 2.333
+        },
+        "rating": 77.924,
+        "parts": {
+          "progress": 12,
+          "rescue": 8,
+          "sequence": 5,
+          "rhythm": 16,
+          "opening": 7.644,
+          "feedback": 7.4,
+          "room": 6.08,
+          "control": 13,
+          "pace": 2.8
+        },
+        "reasons": [
+          "片中 0 → 4 分",
+          "T153 闪避穿过影兽",
+          "有效改向 2 次，脱险反馈 1 次",
+          "末次增分后 0.617 秒，片尾仍有 0.95 秒可操作轨迹",
+          "T168 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 58,
+            "kind": "score",
+            "label": "得分 0 → 1",
+            "weight": 0,
+            "from": 58
+          },
+          {
+            "tick": 58,
+            "kind": "wind",
+            "label": "提速生效",
+            "weight": 1,
+            "from": 58
+          },
+          {
+            "tick": 61,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 61
+          },
+          {
+            "tick": 91,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 91
+          },
+          {
+            "tick": 91,
+            "kind": "wind",
+            "label": "提速生效",
+            "weight": 1,
+            "from": 91
+          },
+          {
+            "tick": 142,
+            "kind": "warning",
+            "label": "出现预警线",
+            "weight": 1,
+            "from": 142
+          },
+          {
+            "tick": 151,
+            "kind": "dash",
+            "label": "发动闪避",
+            "weight": 1,
+            "from": 151
+          },
+          {
+            "tick": 153,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 153
+          },
+          {
+            "tick": 175,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 175
+          },
+          {
+            "tick": 175,
+            "kind": "wind",
+            "label": "提速生效",
+            "weight": 1,
+            "from": 175
+          },
+          {
+            "tick": 177,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 177
+          },
+          {
+            "tick": 194,
+            "kind": "hit",
+            "label": "受击后剩 2 心",
+            "weight": 0,
+            "from": 194
+          },
+          {
+            "tick": 225,
+            "kind": "score",
+            "label": "得分 3 → 4",
+            "weight": 0,
+            "from": 225
+          },
+          {
+            "tick": 225,
+            "kind": "wind",
+            "label": "提速生效",
+            "weight": 1,
+            "from": 225
+          }
+        ],
+        "peak": {
+          "tick": 153,
+          "kind": "dodge",
+          "label": "闪避穿过影兽",
+          "weight": 4,
+          "from": 153
+        },
+        "engine": "survive",
+        "cut": {
+          "firstTick": 24,
+          "lastTick": 262,
+          "frames": 120,
+          "stride": 2,
+          "seconds": 4,
+          "firstFrame": 12,
+          "lastFrame": 131,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 72,
+          "tick": 168,
+          "seconds": 2.4,
+          "score": 2,
+          "remainingTicks": 151,
+          "afterSeconds": 1.567,
+          "nextInputTick": 169
+        },
+        "position": 15,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 70,
+          "qualified": 29,
+          "discarded": [
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 10,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "aftermath",
+              "reason": "补给、脱险或受击后不足 0.30 秒展示",
+              "count": 16,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 15,
+              "example": {
+                "firstTick": 6,
+                "lastTick": 304,
+                "frames": 150,
+                "stride": 2,
+                "seconds": 5,
+                "firstFrame": 3,
+                "lastFrame": 152,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 28,
+              "example": {
+                "firstTick": 18,
+                "lastTick": 256,
+                "frames": 120,
+                "stride": 2,
+                "seconds": 4,
+                "firstFrame": 9,
+                "lastFrame": 128,
+                "phase": 0
+              },
+              "rating": 76.831
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 120,
+        "scoreGain": 4,
+        "nonScoreEvents": 9,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 175.37187385552545,
+        "right": 293.21885520304903,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 2,
+      "id": "clip-16",
+      "engine": "traverse",
+      "world": "alpine",
+      "sourceSHA256": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+      "inputSHA256": "d48e2bd6df626079a2f6686f2716322458edb355ac4d54b9c9479138311d6c13",
+      "manual": {
+        "cut": {
+          "firstTick": 820,
+          "lastTick": 1216,
+          "frames": 199,
+          "stride": 2,
+          "seconds": 6.633333333333334,
+          "firstFrame": 410,
+          "lastFrame": 608,
+          "phase": 0
+        },
+        "startScore": 2,
+        "endScore": 3,
+        "endStatus": "playing",
+        "feedbackTicks": 41,
+        "tailTicks": 669,
+        "actions": 7,
+        "eligibleSeconds": 5.1,
+        "scoreAt64": 2,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 85.559,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-16",
+        "author": "scenery",
+        "world": "alpine",
+        "pattern": "pulse",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 3,
+          "net": 2,
+          "actions": 9,
+          "turns": 3,
+          "escapes": 1,
+          "feedbackTicks": 41,
+          "aftermathTicks": 232,
+          "tailTicks": 669,
+          "eligibleFrames": 164,
+          "eligibleSeconds": 5.467
+        },
+        "rating": 89.689,
+        "parts": {
+          "progress": 10,
+          "rescue": 14,
+          "sequence": 5,
+          "rhythm": 16,
+          "opening": 7.289,
+          "feedback": 8,
+          "room": 8,
+          "control": 20.2,
+          "pace": 1.2
+        },
+        "reasons": [
+          "片中 1 → 3 分",
+          "T892 受阻后绕出",
+          "有效改向 3 次，脱险反馈 1 次",
+          "末次增分后 0.683 秒，片尾仍有 11.15 秒可操作轨迹",
+          "T966 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 760,
+            "kind": "hold",
+            "label": "停步点灯",
+            "weight": 2,
+            "from": 760
+          },
+          {
+            "tick": 777,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 777
+          },
+          {
+            "tick": 778,
+            "kind": "dash",
+            "label": "起步冲刺",
+            "weight": 1,
+            "from": 778
+          },
+          {
+            "tick": 868,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 868
+          },
+          {
+            "tick": 892,
+            "kind": "recover",
+            "label": "受阻后绕出",
+            "weight": 7,
+            "from": 849
+          },
+          {
+            "tick": 984,
+            "kind": "spring",
+            "label": "蓝泉补油",
+            "weight": 3,
+            "from": 984
+          },
+          {
+            "tick": 993,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 993
+          },
+          {
+            "tick": 1158,
+            "kind": "hold",
+            "label": "停步点灯",
+            "weight": 2,
+            "from": 1158
+          },
+          {
+            "tick": 1175,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 1175
+          },
+          {
+            "tick": 1176,
+            "kind": "dash",
+            "label": "起步冲刺",
+            "weight": 1,
+            "from": 1176
+          },
+          {
+            "tick": 1178,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 1178
+          }
+        ],
+        "peak": {
+          "tick": 892,
+          "kind": "recover",
+          "label": "受阻后绕出",
+          "weight": 7,
+          "from": 849
+        },
+        "engine": "traverse",
+        "cut": {
+          "firstTick": 738,
+          "lastTick": 1216,
+          "frames": 240,
+          "stride": 2,
+          "seconds": 8,
+          "firstFrame": 369,
+          "lastFrame": 608,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 114,
+          "tick": 966,
+          "seconds": 3.8,
+          "score": 2,
+          "remainingTicks": 919,
+          "afterSeconds": 4.167,
+          "nextInputTick": 967
+        },
+        "position": 2,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 2860,
+          "qualified": 1812,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 681,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 65,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 328,
+                "frames": 165,
+                "stride": 2,
+                "seconds": 5.5,
+                "firstFrame": 0,
+                "lastFrame": 164,
+                "phase": 0
+              }
+            },
+            {
+              "code": "aftermath",
+              "reason": "补给、脱险或受击后不足 0.30 秒展示",
+              "count": 155,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 478,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 0,
+                "lastFrame": 239,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 114,
+              "example": {
+                "firstTick": 12,
+                "lastTick": 310,
+                "frames": 150,
+                "stride": 2,
+                "seconds": 5,
+                "firstFrame": 6,
+                "lastFrame": 155,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 1392,
+                "lastTick": 1870,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 696,
+                "lastFrame": 935,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1811,
+              "example": {
+                "firstTick": 732,
+                "lastTick": 1210,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 366,
+                "lastFrame": 605,
+                "phase": 0
+              },
+              "rating": 89.372
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 240,
+        "scoreGain": 2,
+        "nonScoreEvents": 9,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 2.267131197198067,
+        "right": 3.4649436971980676,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 2,
+      "id": "clip-17",
+      "engine": "survive",
+      "world": "dusk",
+      "sourceSHA256": "1ba8caef608aaa9a6777ba47f73928bb1cc81d7a6b27c5cad2e247d6636ca5c1",
+      "inputSHA256": "3f288ae882c87e3abe9d0f694e1487bd3db2ff9d12d43775db8166581ba8ef8c",
+      "manual": {
+        "cut": {
+          "firstTick": 155,
+          "lastTick": 393,
+          "frames": 120,
+          "stride": 2,
+          "seconds": 4,
+          "firstFrame": 77,
+          "lastFrame": 196,
+          "phase": 1
+        },
+        "startScore": 1,
+        "endScore": 4,
+        "endStatus": "playing",
+        "feedbackTicks": 102,
+        "tailTicks": 31,
+        "actions": 9,
+        "eligibleSeconds": 2.867,
+        "scoreAt64": 4,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 93.618,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-17",
+        "author": "chase",
+        "world": "dusk",
+        "pattern": "sweep",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 0,
+          "endScore": 4,
+          "net": 4,
+          "actions": 11,
+          "turns": 2,
+          "escapes": 3,
+          "feedbackTicks": 79,
+          "aftermathTicks": 26,
+          "tailTicks": 54,
+          "eligibleFrames": 116,
+          "eligibleSeconds": 3.867
+        },
+        "rating": 96.107,
+        "parts": {
+          "progress": 12,
+          "rescue": 24,
+          "sequence": 5,
+          "rhythm": 16,
+          "opening": 7.911,
+          "feedback": 5.2,
+          "room": 5.76,
+          "control": 14.436,
+          "pace": 5.8
+        },
+        "reasons": [
+          "片中 0 → 4 分",
+          "T260 护盾挡住追击",
+          "有效改向 2 次，脱险反馈 3 次",
+          "末次增分后 1.317 秒，片尾仍有 0.9 秒可操作轨迹",
+          "T234 带 3 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 71,
+            "kind": "score",
+            "label": "得分 0 → 1",
+            "weight": 0,
+            "from": 71
+          },
+          {
+            "tick": 71,
+            "kind": "wind",
+            "label": "提速生效",
+            "weight": 1,
+            "from": 71
+          },
+          {
+            "tick": 85,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 85
+          },
+          {
+            "tick": 142,
+            "kind": "warning",
+            "label": "出现预警线",
+            "weight": 1,
+            "from": 142
+          },
+          {
+            "tick": 186,
+            "kind": "dash",
+            "label": "发动闪避",
+            "weight": 1,
+            "from": 186
+          },
+          {
+            "tick": 187,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 187
+          },
+          {
+            "tick": 187,
+            "kind": "gold",
+            "label": "取得护盾",
+            "weight": 1,
+            "from": 187
+          },
+          {
+            "tick": 188,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 188
+          },
+          {
+            "tick": 219,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 219
+          },
+          {
+            "tick": 219,
+            "kind": "gold",
+            "label": "取得护盾",
+            "weight": 1,
+            "from": 219
+          },
+          {
+            "tick": 229,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 229
+          },
+          {
+            "tick": 260,
+            "kind": "block",
+            "label": "护盾挡住追击",
+            "weight": 5,
+            "from": 260
+          },
+          {
+            "tick": 291,
+            "kind": "score",
+            "label": "得分 3 → 4",
+            "weight": 0,
+            "from": 291
+          },
+          {
+            "tick": 291,
+            "kind": "gold",
+            "label": "取得护盾",
+            "weight": 1,
+            "from": 291
+          },
+          {
+            "tick": 342,
+            "kind": "dash",
+            "label": "发动闪避",
+            "weight": 1,
+            "from": 342
+          },
+          {
+            "tick": 344,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 344
+          }
+        ],
+        "peak": {
+          "tick": 260,
+          "kind": "block",
+          "label": "护盾挡住追击",
+          "weight": 5,
+          "from": 260
+        },
+        "engine": "survive",
+        "cut": {
+          "firstTick": 42,
+          "lastTick": 370,
+          "frames": 165,
+          "stride": 2,
+          "seconds": 5.5,
+          "firstFrame": 21,
+          "lastFrame": 185,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 96,
+          "tick": 234,
+          "seconds": 3.2,
+          "score": 3,
+          "remainingTicks": 190,
+          "afterSeconds": 2.267,
+          "nextInputTick": 235
+        },
+        "position": 11,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 198,
+          "qualified": 119,
+          "discarded": [
+            {
+              "code": "aftermath",
+              "reason": "补给、脱险或受击后不足 0.30 秒展示",
+              "count": 30,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 268,
+                "frames": 135,
+                "stride": 2,
+                "seconds": 4.5,
+                "firstFrame": 0,
+                "lastFrame": 134,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 23,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 298,
+                "frames": 150,
+                "stride": 2,
+                "seconds": 5,
+                "firstFrame": 0,
+                "lastFrame": 149,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 26,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 418,
+                "frames": 210,
+                "stride": 2,
+                "seconds": 7,
+                "firstFrame": 0,
+                "lastFrame": 209,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 118,
+              "example": {
+                "firstTick": 114,
+                "lastTick": 382,
+                "frames": 135,
+                "stride": 2,
+                "seconds": 4.5,
+                "firstFrame": 57,
+                "lastFrame": 191,
+                "phase": 0
+              },
+              "rating": 96.036
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 165,
+        "scoreGain": 4,
+        "nonScoreEvents": 12,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 208.08040036083537,
+        "right": 263.6142655338867,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 2,
+      "id": "clip-18",
+      "engine": "traverse",
+      "world": "neon",
+      "sourceSHA256": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+      "inputSHA256": "b40b0c36fc9d173d1cde6f7a6dc9aa15a51540c9652d12b9c6b8c6c2e5d11f3f",
+      "manual": {
+        "cut": {
+          "firstTick": 610,
+          "lastTick": 1010,
+          "frames": 201,
+          "stride": 2,
+          "seconds": 6.7,
+          "firstFrame": 305,
+          "lastFrame": 505,
+          "phase": 0
+        },
+        "startScore": 1,
+        "endScore": 2,
+        "endStatus": "playing",
+        "feedbackTicks": 203,
+        "tailTicks": 811,
+        "actions": 5,
+        "eligibleSeconds": 5.567,
+        "scoreAt64": 2,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 76.07,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-18",
+        "author": "release",
+        "world": "neon",
+        "pattern": "switch",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 2,
+          "net": 1,
+          "actions": 6,
+          "turns": 2,
+          "escapes": 1,
+          "feedbackTicks": 79,
+          "aftermathTicks": 79,
+          "tailTicks": 935,
+          "eligibleFrames": 206,
+          "eligibleSeconds": 6.867
+        },
+        "rating": 84.322,
+        "parts": {
+          "progress": 5,
+          "rescue": 16,
+          "sequence": 0,
+          "rhythm": 16,
+          "opening": 7.822,
+          "feedback": 8,
+          "room": 8,
+          "control": 22.3,
+          "pace": 1.2
+        },
+        "reasons": [
+          "片中 1 → 2 分",
+          "T807 跑过灯站后折返点亮",
+          "有效改向 2 次，脱险反馈 1 次",
+          "末次增分后 1.317 秒，片尾仍有 15.583 秒可操作轨迹",
+          "T858 带 2 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 440,
+            "kind": "spring",
+            "label": "蓝泉补油",
+            "weight": 3,
+            "from": 440
+          },
+          {
+            "tick": 444,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 444
+          },
+          {
+            "tick": 790,
+            "kind": "hold",
+            "label": "停步点灯",
+            "weight": 2,
+            "from": 790
+          },
+          {
+            "tick": 807,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 807
+          },
+          {
+            "tick": 807,
+            "kind": "recover",
+            "label": "跑过灯站后折返点亮",
+            "weight": 8,
+            "from": 720
+          },
+          {
+            "tick": 808,
+            "kind": "dash",
+            "label": "起步冲刺",
+            "weight": 1,
+            "from": 808
+          },
+          {
+            "tick": 809,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 809
+          }
+        ],
+        "peak": {
+          "tick": 807,
+          "kind": "recover",
+          "label": "跑过灯站后折返点亮",
+          "weight": 8,
+          "from": 720
+        },
+        "engine": "traverse",
+        "cut": {
+          "firstTick": 408,
+          "lastTick": 886,
+          "frames": 240,
+          "stride": 2,
+          "seconds": 8,
+          "firstFrame": 204,
+          "lastFrame": 443,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 225,
+          "tick": 858,
+          "seconds": 7.5,
+          "score": 2,
+          "remainingTicks": 963,
+          "afterSeconds": 0.467,
+          "nextInputTick": 859
+        },
+        "position": 16,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 2750,
+          "qualified": 1807,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 591,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 65,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 358,
+                "frames": 180,
+                "stride": 2,
+                "seconds": 6,
+                "firstFrame": 0,
+                "lastFrame": 179,
+                "phase": 0
+              }
+            },
+            {
+              "code": "aftermath",
+              "reason": "补给、脱险或受击后不足 0.30 秒展示",
+              "count": 126,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 448,
+                "frames": 225,
+                "stride": 2,
+                "seconds": 7.5,
+                "firstFrame": 0,
+                "lastFrame": 224,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 117,
+              "example": {
+                "firstTick": 6,
+                "lastTick": 334,
+                "frames": 165,
+                "stride": 2,
+                "seconds": 5.5,
+                "firstFrame": 3,
+                "lastFrame": 167,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 1326,
+                "lastTick": 1804,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 663,
+                "lastFrame": 902,
+                "phase": 0
+              }
+            },
+            {
+              "code": "terminal",
+              "reason": "片段包含终局或越过记录",
+              "count": 11,
+              "example": {
+                "firstTick": 1344,
+                "lastTick": 1822,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 672,
+                "lastFrame": 911,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1806,
+              "example": {
+                "firstTick": 720,
+                "lastTick": 1198,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 360,
+                "lastFrame": 599,
+                "phase": 0
+              },
+              "rating": 84.294
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 240,
+        "scoreGain": 1,
+        "nonScoreEvents": 6,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": -0.5104910143993866,
+        "right": 0.9207195316837038,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 2,
+      "id": "clip-19",
+      "engine": "survive",
+      "world": "alpine",
+      "sourceSHA256": "1ba8caef608aaa9a6777ba47f73928bb1cc81d7a6b27c5cad2e247d6636ca5c1",
+      "inputSHA256": "dfaf35d990e2b87e2e774d0359b0a931676d849baa5d076b540e90b9dc44f139",
+      "manual": {
+        "cut": {
+          "firstTick": 152,
+          "lastTick": 398,
+          "frames": 124,
+          "stride": 2,
+          "seconds": 4.133333333333334,
+          "firstFrame": 76,
+          "lastFrame": 199,
+          "phase": 0
+        },
+        "startScore": 2,
+        "endScore": 4,
+        "endStatus": "playing",
+        "feedbackTicks": 69,
+        "tailTicks": 53,
+        "actions": 9,
+        "eligibleSeconds": 3.067,
+        "scoreAt64": 3,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 93.112,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-19",
+        "author": "chase",
+        "world": "alpine",
+        "pattern": "pulse",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 1,
+          "endScore": 4,
+          "net": 3,
+          "actions": 10,
+          "turns": 1,
+          "escapes": 4,
+          "feedbackTicks": 53,
+          "aftermathTicks": 42,
+          "tailTicks": 69,
+          "eligibleFrames": 113,
+          "eligibleSeconds": 3.767
+        },
+        "rating": 99.489,
+        "parts": {
+          "progress": 12,
+          "rescue": 24,
+          "sequence": 5,
+          "rhythm": 16,
+          "opening": 7.289,
+          "feedback": 8,
+          "room": 7.36,
+          "control": 15.04,
+          "pace": 4.8
+        },
+        "reasons": [
+          "片中 1 → 4 分",
+          "T251 护盾挡住追击",
+          "有效改向 1 次，脱险反馈 4 次",
+          "末次增分后 0.883 秒，片尾仍有 1.15 秒可操作轨迹",
+          "T264 带 3 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 122,
+            "kind": "score",
+            "label": "得分 1 → 2",
+            "weight": 0,
+            "from": 122
+          },
+          {
+            "tick": 122,
+            "kind": "wind",
+            "label": "提速生效",
+            "weight": 1,
+            "from": 122
+          },
+          {
+            "tick": 142,
+            "kind": "warning",
+            "label": "出现预警线",
+            "weight": 1,
+            "from": 142
+          },
+          {
+            "tick": 199,
+            "kind": "dash",
+            "label": "发动闪避",
+            "weight": 1,
+            "from": 199
+          },
+          {
+            "tick": 202,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 202
+          },
+          {
+            "tick": 246,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 246
+          },
+          {
+            "tick": 246,
+            "kind": "gold",
+            "label": "取得护盾",
+            "weight": 1,
+            "from": 246
+          },
+          {
+            "tick": 251,
+            "kind": "block",
+            "label": "护盾挡住追击",
+            "weight": 5,
+            "from": 251
+          },
+          {
+            "tick": 254,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 254
+          },
+          {
+            "tick": 328,
+            "kind": "warning",
+            "label": "出现预警线",
+            "weight": 1,
+            "from": 328
+          },
+          {
+            "tick": 329,
+            "kind": "score",
+            "label": "得分 3 → 4",
+            "weight": 0,
+            "from": 329
+          },
+          {
+            "tick": 329,
+            "kind": "wind",
+            "label": "提速生效",
+            "weight": 1,
+            "from": 329
+          },
+          {
+            "tick": 333,
+            "kind": "dash",
+            "label": "发动闪避",
+            "weight": 1,
+            "from": 333
+          },
+          {
+            "tick": 336,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 336
+          },
+          {
+            "tick": 340,
+            "kind": "dodge",
+            "label": "闪避穿过影兽",
+            "weight": 4,
+            "from": 340
+          }
+        ],
+        "peak": {
+          "tick": 251,
+          "kind": "block",
+          "label": "护盾挡住追击",
+          "weight": 5,
+          "from": 251
+        },
+        "engine": "survive",
+        "cut": {
+          "firstTick": 84,
+          "lastTick": 382,
+          "frames": 150,
+          "stride": 2,
+          "seconds": 5,
+          "firstFrame": 42,
+          "lastFrame": 191,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 90,
+          "tick": 264,
+          "seconds": 3,
+          "score": 3,
+          "remainingTicks": 187,
+          "afterSeconds": 1.967,
+          "nextInputTick": 265
+        },
+        "position": 6,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 235,
+          "qualified": 165,
+          "discarded": [
+            {
+              "code": "aftermath",
+              "reason": "补给、脱险或受击后不足 0.30 秒展示",
+              "count": 15,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 208,
+                "frames": 105,
+                "stride": 2,
+                "seconds": 3.5,
+                "firstFrame": 0,
+                "lastFrame": 104,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 28,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 448,
+                "frames": 225,
+                "stride": 2,
+                "seconds": 7.5,
+                "firstFrame": 0,
+                "lastFrame": 224,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 27,
+              "example": {
+                "firstTick": 6,
+                "lastTick": 334,
+                "frames": 165,
+                "stride": 2,
+                "seconds": 5.5,
+                "firstFrame": 3,
+                "lastFrame": 167,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 164,
+              "example": {
+                "firstTick": 90,
+                "lastTick": 388,
+                "frames": 150,
+                "stride": 2,
+                "seconds": 5,
+                "firstFrame": 45,
+                "lastFrame": 194,
+                "phase": 0
+              },
+              "rating": 99.382
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 150,
+        "scoreGain": 3,
+        "nonScoreEvents": 12,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 692.7077473331003,
+        "right": 764.8151539795915,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    },
+    {
+      "season": 2,
+      "id": "clip-20",
+      "engine": "traverse",
+      "world": "ink",
+      "sourceSHA256": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+      "inputSHA256": "21193091b7cfbf6fa43768ff2bbd141d63db51d2ed194ff0f6cd4bd9479fe062",
+      "manual": {
+        "cut": {
+          "firstTick": 816,
+          "lastTick": 1178,
+          "frames": 182,
+          "stride": 2,
+          "seconds": 6.066666666666666,
+          "firstFrame": 408,
+          "lastFrame": 589,
+          "phase": 0
+        },
+        "startScore": 2,
+        "endScore": 3,
+        "endStatus": "playing",
+        "feedbackTicks": 148,
+        "tailTicks": 550,
+        "actions": 7,
+        "eligibleSeconds": 4.967,
+        "scoreAt64": 3,
+        "idle45": {
+          "status": "playing"
+        },
+        "ok": true,
+        "rating": 69.445,
+        "issues": []
+      },
+      "suggested": {
+        "id": "clip-20",
+        "author": "wick",
+        "world": "ink",
+        "pattern": "switch",
+        "ok": true,
+        "reject": [],
+        "metrics": {
+          "startScore": 2,
+          "endScore": 3,
+          "net": 1,
+          "actions": 7,
+          "turns": 3,
+          "escapes": 0,
+          "feedbackTicks": 168,
+          "aftermathTicks": 47,
+          "tailTicks": 530,
+          "eligibleFrames": 147,
+          "eligibleSeconds": 4.9
+        },
+        "rating": 74.36,
+        "parts": {
+          "progress": 5,
+          "rescue": 0,
+          "sequence": 9,
+          "rhythm": 16,
+          "opening": 7.911,
+          "feedback": 8,
+          "room": 8,
+          "control": 15.249,
+          "pace": 5.2
+        },
+        "reasons": [
+          "片中 2 → 3 分",
+          "两次补给之间成功点灯",
+          "有效改向 3 次，脱险反馈 0 次",
+          "末次增分后 2.8 秒，片尾仍有 8.833 秒可操作轨迹",
+          "T1080 带 3 分接手，之后仍有按键输入"
+        ],
+        "events": [
+          {
+            "tick": 869,
+            "kind": "spring",
+            "label": "蓝泉补油",
+            "weight": 3,
+            "from": 869
+          },
+          {
+            "tick": 960,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 960
+          },
+          {
+            "tick": 1013,
+            "kind": "hold",
+            "label": "停步点灯",
+            "weight": 2,
+            "from": 1013
+          },
+          {
+            "tick": 1030,
+            "kind": "score",
+            "label": "得分 2 → 3",
+            "weight": 0,
+            "from": 1030
+          },
+          {
+            "tick": 1031,
+            "kind": "dash",
+            "label": "起步冲刺",
+            "weight": 1,
+            "from": 1031
+          },
+          {
+            "tick": 1073,
+            "kind": "turn",
+            "label": "改向右侧",
+            "weight": 2,
+            "from": 1073
+          },
+          {
+            "tick": 1151,
+            "kind": "spring",
+            "label": "蓝泉补油",
+            "weight": 3,
+            "from": 1151
+          },
+          {
+            "tick": 1158,
+            "kind": "turn",
+            "label": "改向左侧",
+            "weight": 2,
+            "from": 1158
+          }
+        ],
+        "peak": {
+          "tick": 869,
+          "kind": "spring",
+          "label": "蓝泉补油",
+          "weight": 3,
+          "from": 869
+        },
+        "engine": "traverse",
+        "cut": {
+          "firstTick": 840,
+          "lastTick": 1198,
+          "frames": 180,
+          "stride": 2,
+          "seconds": 6,
+          "firstFrame": 420,
+          "lastFrame": 599,
+          "phase": 0
+        },
+        "takeover": {
+          "frame": 120,
+          "tick": 1080,
+          "seconds": 4,
+          "score": 3,
+          "remainingTicks": 648,
+          "afterSeconds": 1.967,
+          "nextInputTick": 1081
+        },
+        "position": 12,
+        "orderReason": "切换玩法，切换场景，轮换栏目",
+        "review": {
+          "tested": 2574,
+          "qualified": 1759,
+          "discarded": [
+            {
+              "code": "score",
+              "reason": "片中没有净增分",
+              "count": 467,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 178,
+                "frames": 90,
+                "stride": 2,
+                "seconds": 3,
+                "firstFrame": 0,
+                "lastFrame": 89,
+                "phase": 0
+              }
+            },
+            {
+              "code": "feedback",
+              "reason": "最后一次增分后不足 0.30 秒展示",
+              "count": 118,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 358,
+                "frames": 180,
+                "stride": 2,
+                "seconds": 6,
+                "firstFrame": 0,
+                "lastFrame": 179,
+                "phase": 0
+              }
+            },
+            {
+              "code": "takeover",
+              "reason": "没有带分、可操作且能续打的片中交接点",
+              "count": 68,
+              "example": {
+                "firstTick": 0,
+                "lastTick": 388,
+                "frames": 195,
+                "stride": 2,
+                "seconds": 6.5,
+                "firstFrame": 0,
+                "lastFrame": 194,
+                "phase": 0
+              }
+            },
+            {
+              "code": "aftermath",
+              "reason": "补给、脱险或受击后不足 0.30 秒展示",
+              "count": 129,
+              "example": {
+                "firstTick": 12,
+                "lastTick": 460,
+                "frames": 225,
+                "stride": 2,
+                "seconds": 7.5,
+                "firstFrame": 6,
+                "lastFrame": 230,
+                "phase": 0
+              }
+            },
+            {
+              "code": "tail",
+              "reason": "片尾之后不足 0.30 秒有效轨迹",
+              "count": 33,
+              "example": {
+                "firstTick": 1236,
+                "lastTick": 1714,
+                "frames": 240,
+                "stride": 2,
+                "seconds": 8,
+                "firstFrame": 618,
+                "lastFrame": 857,
+                "phase": 0
+              }
+            },
+            {
+              "code": "rank",
+              "reason": "合格，但综合排序靠后",
+              "count": 1758,
+              "example": {
+                "firstTick": 834,
+                "lastTick": 1192,
+                "frames": 180,
+                "stride": 2,
+                "seconds": 6,
+                "firstFrame": 417,
+                "lastFrame": 596,
+                "phase": 0
+              },
+              "rating": 73.933
+            }
+          ]
+        }
+      },
+      "verification": {
+        "idle45": {
+          "status": "playing"
+        },
+        "sameStateFrames": 180,
+        "scoreGain": 1,
+        "nonScoreEvents": 7,
+        "branchTicks": 18,
+        "axis": "x",
+        "left": 3.6906141114685074,
+        "right": 4.8565516114685074,
+        "resumed": "won",
+        "reset": true,
+        "tailPlaying": true
+      }
+    }
+  ]
+}

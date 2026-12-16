@@ -1,0 +1,141 @@
+{
+  "stats": {
+    "change": {
+      "pass": 12,
+      "total": 14
+    },
+    "replace": {
+      "pass": 12,
+      "total": 12
+    },
+    "slots": {
+      "pass": 12,
+      "total": 13
+    },
+    "negative": {
+      "pass": 17,
+      "total": 18
+    },
+    "hold": {
+      "pass": 20,
+      "total": 21
+    },
+    "neutral": {
+      "pass": 30,
+      "total": 30
+    }
+  },
+  "errors": [
+    {
+      "raw": "本来想开温室，手感用平顺，后来还是选跑酷",
+      "why": [
+        "错留 开温室"
+      ],
+      "text": "本来想开温室，手感用平顺，后来还是选跑酷",
+      "discarded": [],
+      "avoid": [],
+      "roles": [
+        {
+          "kind": "keep",
+          "slot": 2,
+          "text": "平顺",
+          "start": 10,
+          "end": 12,
+          "source": "手感用平顺"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "raw": "先想布置书桌，后来改为整理书架，其余保留",
+      "why": [
+        "错留 布置书桌"
+      ],
+      "text": "先想布置书桌，后来改为整理书架",
+      "discarded": [],
+      "avoid": [],
+      "roles": [
+        {
+          "kind": "preserve",
+          "slot": null,
+          "text": "其余保留",
+          "start": 16,
+          "end": 20,
+          "source": "其余保留"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "raw": "把《别玩了》只当画面参考，玩法用开店",
+      "why": [
+        "遗漏 1.only=《别玩了》"
+      ],
+      "text": "画面把《别玩了》，玩法用开店",
+      "discarded": [],
+      "avoid": [],
+      "roles": [
+        {
+          "kind": "only",
+          "slot": 1,
+          "text": "把《别玩了》",
+          "start": 0,
+          "end": 6,
+          "source": "把《别玩了》只当画面参考"
+        },
+        {
+          "kind": "keep",
+          "slot": 0,
+          "text": "开店",
+          "start": 16,
+          "end": 18,
+          "source": "玩法用开店"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "raw": "别长按，也不区分左右",
+      "why": [
+        "全局排除不符",
+        "禁项进入正向 区分左右"
+      ],
+      "text": "也不区分左右",
+      "discarded": [],
+      "avoid": [
+        "长按"
+      ],
+      "roles": [
+        {
+          "kind": "avoid",
+          "slot": null,
+          "text": "长按",
+          "start": 1,
+          "end": 3,
+          "source": "别长按"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "raw": "《甲》仅借画面，也当作玩法参考",
+      "why": [
+        "应先问"
+      ],
+      "text": "画面参考《甲》，也当作玩法参考",
+      "discarded": [],
+      "avoid": [],
+      "roles": [
+        {
+          "kind": "only",
+          "slot": 1,
+          "text": "《甲》",
+          "start": 0,
+          "end": 3,
+          "source": "《甲》仅借画面"
+        }
+      ],
+      "unresolved": []
+    }
+  ]
+}

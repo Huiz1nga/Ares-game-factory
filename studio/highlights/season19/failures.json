@@ -1,0 +1,77 @@
+[
+  {
+    "test": "contrast.mjs",
+    "condition": "直接比较 Node 和 Chrome 的浮点快照摘要",
+    "id": "clip-107",
+    "error": "两路原始摘要不一致",
+    "observations": [
+      {
+        "cut": "main",
+        "hash": "a047f31cc0bb11f7859c705b5d8cc28f490000ad98bad87b005a63cdae6ac59d",
+        "nodeHash": "ec59c6ebfeff23f3cbdbefac0c5f481038f330145132c7fb36ea9b6dc6bd6815",
+        "offsets": {
+          "offset": 2.220446049250313e-16
+        }
+      },
+      {
+        "cut": "other",
+        "hash": "03f2d923ece5f4e0045806d1bbb9ba98b0e9a8332c40c4efcc8cca0ebaa8d439",
+        "nodeHash": "0be26a2d5064be42e7e2932e9bcead879844952955962ae208d899a2c2744f6f",
+        "offsets": {
+          "distance": 2.842170943040401e-14,
+          "speed": 3.552713678800501e-15,
+          "slip": 6.938893903907228e-18,
+          "lateralSpeed": 5.551115123125783e-17,
+          "curvature": 5.854691731421724e-18,
+          "nextGate": 2.842170943040401e-14
+        }
+      }
+    ],
+    "followup": "compare.mjs 对非整数连续量使用已有录制阈值 1e-12。整数和游戏判定严格相等。浏览器间保持原始摘要。"
+  },
+  {
+    "test": "editor.mjs",
+    "condition": "首次导出时的本地下载与对照生成",
+    "id": "clip-107",
+    "error": "HTML SHA-256 不同",
+    "actual": "692e875bbda86562737d5e2dbd6834fe580b3ff19c45ce19a353d5e81622b051",
+    "expected": "4799945ccaae644c1a835fa8424e6587d3f304ad2e2f167bd8f3dada5b461ec4",
+    "followup": "新进程同次生成对照已逐字节匹配三份 HTML。首次差异具体原因未证实，保留强制比较。"
+  },
+  {
+    "test": "hands.mjs --grouped",
+    "condition": "每三步绘制一次，只在采样点读取实际画布",
+    "error": "滑翔穿第二环后的反馈帧与直接绘制的像素存在差异",
+    "diff": [
+      {
+        "id": "clip-108",
+        "input": "touch",
+        "cut": "main",
+        "tick": 342,
+        "delta": {
+          "pixels": 3880,
+          "max": 33,
+          "total": 17525
+        },
+        "direct": "3d4d4e5f072db3a123f3db1cda8c020e99535ad1a2a779a33d0d26c6f453637a",
+        "frame": "6af2c69d4f2f60bf525e92fdf5ac8c775bb43baef383744bc2d0fcbfcbdde5f7",
+        "hash": "497fdbcf26569d9d727f2b0444ac2226727a54da0ec1f857fbfba2e09e92201c"
+      },
+      {
+        "id": "clip-108",
+        "input": "keyboard",
+        "cut": "main",
+        "tick": 342,
+        "delta": {
+          "pixels": 3880,
+          "max": 33,
+          "total": 17525
+        },
+        "direct": "3d4d4e5f072db3a123f3db1cda8c020e99535ad1a2a779a33d0d26c6f453637a",
+        "frame": "6af2c69d4f2f60bf525e92fdf5ac8c775bb43baef383744bc2d0fcbfcbdde5f7",
+        "hash": "497fdbcf26569d9d727f2b0444ac2226727a54da0ec1f857fbfba2e09e92201c"
+      }
+    ],
+    "followup": "重测每步绘制并逐次读取，六路画面一致。纯场景在不同绘制间隔下也与录制画面一致，无法仅凭间隔确定根因。"
+  }
+]

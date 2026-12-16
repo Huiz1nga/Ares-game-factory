@@ -1,0 +1,564 @@
+{
+  "base": {
+    "world": "ink",
+    "seed": 37,
+    "feel": "snap",
+    "target": 5,
+    "difficulty": "normal"
+  },
+  "dt": 0.016666666666666666,
+  "cases": [
+    {
+      "engine": "construct",
+      "pattern": "sweep",
+      "contrast": "礼屋待发时保留桥板 / 拆回一块后点同一码头",
+      "contract": {
+        "verb": "铺桥连通礼屋，选码头发货",
+        "choice": "留一条主桥还是拆掉从新码头出发？",
+        "cost": "拆桥能收回材料，也会取消待发",
+        "visible": "看哪些礼屋亮起，礼物沿哪条路送出",
+        "limit": "只有格子搭桥，没有自由建筑"
+      },
+      "A": {
+        "observed": {
+          "path": [
+            14,
+            15,
+            8
+          ],
+          "before": 3,
+          "pickup": 8,
+          "origins": [
+            14
+          ],
+          "ready": true,
+          "stock": 3,
+          "removed": 0,
+          "delivered": 1,
+          "docks": [
+            8
+          ],
+          "route": [
+            14,
+            15,
+            8
+          ],
+          "recovered": null
+        },
+        "frames": 69
+      },
+      "B": {
+        "observed": {
+          "path": [
+            14,
+            15,
+            8
+          ],
+          "before": 3,
+          "pickup": -1,
+          "origins": [],
+          "ready": false,
+          "stock": 4,
+          "removed": 1,
+          "delivered": 0,
+          "docks": [],
+          "route": [],
+          "recovered": {
+            "score": 1,
+            "lives": 3,
+            "route": [
+              14,
+              15,
+              8
+            ],
+            "tiles": [
+              15
+            ],
+            "area": 0
+          }
+        },
+        "frames": 117
+      }
+    },
+    {
+      "engine": "construct",
+      "pattern": "switch",
+      "contrast": "同样多铺一格，放在孤岛 / 接在图样边上",
+      "contract": {
+        "verb": "在花心旁造地，拼出目标岛形",
+        "choice": "先转着看图还是拆一格重铺？",
+        "cost": "多接一格会改变岛形，孤岛也要占用材料",
+        "visible": "看连成一片的草地与图样是否相同",
+        "limit": "图样可以旋转，不能翻面"
+      },
+      "A": {
+        "observed": {
+          "pin": 16,
+          "turns": 1,
+          "cells": [
+            16,
+            23,
+            9
+          ],
+          "extra": 0,
+          "stock": 2,
+          "connected": 3,
+          "ready": true,
+          "score": 1,
+          "lives": 3,
+          "recovered": null
+        },
+        "frames": 117
+      },
+      "B": {
+        "observed": {
+          "pin": 16,
+          "turns": 1,
+          "cells": [
+            16,
+            23,
+            9
+          ],
+          "extra": 17,
+          "stock": 2,
+          "connected": 4,
+          "ready": false,
+          "score": 0,
+          "lives": 2,
+          "recovered": {
+            "score": 1,
+            "lives": 2,
+            "route": [
+              16
+            ],
+            "tiles": [
+              23,
+              9
+            ],
+            "area": 0
+          }
+        },
+        "frames": 123
+      }
+    },
+    {
+      "engine": "construct",
+      "pattern": "pulse",
+      "contrast": "封住最后一个出水口 / 留一个缺口试送",
+      "contract": {
+        "verb": "用堤石把小池与外海隔开",
+        "choice": "贴着礁石围还是多放一格堤石？",
+        "cost": "靠礁石能省材料，也会挤掉池水面积",
+        "visible": "看出口箭头和水面格数，点花心交付",
+        "limit": "只有固定礁石和可改的堤岸"
+      },
+      "A": {
+        "observed": {
+          "water": [
+            16,
+            17,
+            10
+          ],
+          "walls": [
+            15,
+            23,
+            9,
+            18,
+            24,
+            3
+          ],
+          "rockCount": 1,
+          "pin": 16,
+          "exit": 15,
+          "quota": 3,
+          "stock": 3,
+          "open": false,
+          "area": 3,
+          "ready": true,
+          "score": 1,
+          "lives": 3,
+          "recovered": null
+        },
+        "frames": 171
+      },
+      "B": {
+        "observed": {
+          "water": [
+            16,
+            17,
+            10
+          ],
+          "walls": [
+            15,
+            23,
+            9,
+            18,
+            24,
+            3
+          ],
+          "rockCount": 1,
+          "pin": 16,
+          "exit": 15,
+          "quota": 3,
+          "stock": 4,
+          "open": true,
+          "area": 27,
+          "ready": false,
+          "score": 0,
+          "lives": 2,
+          "recovered": {
+            "score": 1,
+            "lives": 2,
+            "route": [
+              16
+            ],
+            "tiles": [
+              23,
+              9,
+              18,
+              24,
+              3,
+              15
+            ],
+            "area": 3
+          }
+        },
+        "frames": 183
+      }
+    },
+    {
+      "engine": "expedition",
+      "pattern": "sweep",
+      "contrast": "先带浅贝扩包 / 直接带深贝回船",
+      "contract": {
+        "verb": "下潜取贝，回灯船停稳卸货",
+        "choice": "先取浅贝扩包还是直接取深贝？",
+        "cost": "深贝占两格，带重物耗氧更快",
+        "visible": "看背包和氧气，回船卸下才计分",
+        "limit": "缺氧会被救回，身上的货会掉回原处"
+      },
+      "A": {
+        "observed": {
+          "items": [
+            {
+              "id": 0,
+              "kind": "pearl",
+              "mass": 1,
+              "value": 1,
+              "cost": 0
+            }
+          ],
+          "wait": 0,
+          "rate": 1.17,
+          "load": 1,
+          "preScore": 0,
+          "preDock": 47,
+          "points": 1,
+          "stock": {
+            "sun": 0,
+            "moon": 0
+          },
+          "saved": 1,
+          "returns": 1,
+          "capacity": [
+            2,
+            3
+          ],
+          "maxAir": [
+            7.3,
+            8.9
+          ],
+          "dives": 1,
+          "pried": 0,
+          "openPicks": 0,
+          "oxygen": 1.2715,
+          "bankTick": 135
+        },
+        "frames": 135
+      },
+      "B": {
+        "observed": {
+          "items": [
+            {
+              "id": 7,
+              "kind": "amber",
+              "mass": 2,
+              "value": 2,
+              "cost": 0.55
+            }
+          ],
+          "wait": 0,
+          "rate": 1.34,
+          "load": 2,
+          "preScore": 0,
+          "preDock": 47,
+          "points": 2,
+          "stock": {
+            "sun": 0,
+            "moon": 0
+          },
+          "saved": 1,
+          "returns": 1,
+          "capacity": [
+            2,
+            3
+          ],
+          "maxAir": [
+            7.3,
+            8.9
+          ],
+          "dives": 1,
+          "pried": 0,
+          "openPicks": 0,
+          "oxygen": 3.4127406358736327,
+          "bankTick": 201
+        },
+        "frames": 201
+      }
+    },
+    {
+      "engine": "expedition",
+      "pattern": "switch",
+      "contrast": "一趟带齐日月 / 同一首贝单独入库",
+      "contract": {
+        "verb": "带日贝与月贝回船配成一对",
+        "choice": "先存一种还是一趟带齐两色？",
+        "cost": "单色可以入库，没配上暂时不得分",
+        "visible": "看船上的日月数量和配成几对",
+        "limit": "本局寄存，不能留到下一局"
+      },
+      "A": {
+        "observed": {
+          "items": [
+            {
+              "id": 0,
+              "kind": "moon",
+              "mass": 1,
+              "value": 1,
+              "cost": 0
+            },
+            {
+              "id": 1,
+              "kind": "sun",
+              "mass": 1,
+              "value": 1,
+              "cost": 0
+            }
+          ],
+          "wait": 0,
+          "rate": null,
+          "load": 2,
+          "preScore": 0,
+          "preDock": 47,
+          "points": 1,
+          "stock": {
+            "sun": 0,
+            "moon": 0
+          },
+          "saved": 2,
+          "returns": 1,
+          "capacity": [
+            2,
+            3
+          ],
+          "maxAir": [
+            7.3,
+            8.9
+          ],
+          "dives": 1,
+          "pried": 0,
+          "openPicks": 0,
+          "oxygen": 4.391166666666684,
+          "bankTick": 279
+        },
+        "frames": 279
+      },
+      "B": {
+        "observed": {
+          "items": [
+            {
+              "id": 0,
+              "kind": "moon",
+              "mass": 1,
+              "value": 1,
+              "cost": 0
+            }
+          ],
+          "wait": 0,
+          "rate": null,
+          "load": 1,
+          "preScore": 0,
+          "preDock": 47,
+          "points": 0,
+          "stock": {
+            "sun": 0,
+            "moon": 1
+          },
+          "saved": 1,
+          "returns": 1,
+          "capacity": [
+            2,
+            3
+          ],
+          "maxAir": [
+            7.3,
+            8.9
+          ],
+          "dives": 1,
+          "pried": 0,
+          "openPicks": 0,
+          "oxygen": 1.2715,
+          "bankTick": 135
+        },
+        "frames": 135
+      }
+    },
+    {
+      "engine": "expedition",
+      "pattern": "pulse",
+      "contrast": "在同一闭贝旁等亮再采 / 立即撬开",
+      "contract": {
+        "verb": "趁潮采珠，亮贝能拿两珠",
+        "choice": "原地等换潮还是先撬开闭贝？",
+        "cost": "等潮也耗氧，强开只得一珠且更耗氧",
+        "visible": "看潮钟、贝的亮暗和返船后的分数",
+        "limit": "潮流会推着人走，不能改变潮向"
+      },
+      "A": {
+        "observed": {
+          "items": [
+            {
+              "id": 4,
+              "kind": "shell",
+              "mass": 1,
+              "value": 2,
+              "cost": 0
+            }
+          ],
+          "wait": 164,
+          "rate": null,
+          "load": 1,
+          "preScore": 0,
+          "preDock": 47,
+          "points": 2,
+          "stock": {
+            "sun": 0,
+            "moon": 0
+          },
+          "saved": 1,
+          "returns": 1,
+          "capacity": [
+            1,
+            2
+          ],
+          "maxAir": [
+            7.3,
+            8.9
+          ],
+          "dives": 1,
+          "pried": 0,
+          "openPicks": 1,
+          "oxygen": 4.060499999999988,
+          "bankTick": 303
+        },
+        "frames": 303
+      },
+      "B": {
+        "observed": {
+          "items": [
+            {
+              "id": 4,
+              "kind": "shell",
+              "mass": 1,
+              "value": 1,
+              "cost": 2
+            }
+          ],
+          "wait": 0,
+          "rate": null,
+          "load": 1,
+          "preScore": 0,
+          "preDock": 47,
+          "points": 1,
+          "stock": {
+            "sun": 0,
+            "moon": 0
+          },
+          "saved": 1,
+          "returns": 1,
+          "capacity": [
+            1,
+            2
+          ],
+          "maxAir": [
+            7.3,
+            8.9
+          ],
+          "dives": 1,
+          "pried": 1,
+          "openPicks": 0,
+          "oxygen": 3.327166666666661,
+          "bankTick": 139
+        },
+        "frames": 139
+      }
+    }
+  ],
+  "sameInput": {
+    "first": {
+      "sweep": {
+        "score": 0,
+        "placed": 1,
+        "stock": 3,
+        "material": "桥板"
+      },
+      "switch": {
+        "score": 0,
+        "placed": 1,
+        "stock": 4,
+        "material": "草地"
+      },
+      "pulse": {
+        "score": 0,
+        "placed": 1,
+        "stock": 8,
+        "material": "堤石"
+      }
+    },
+    "haul": {
+      "sweep": {
+        "score": 1,
+        "returns": 1,
+        "saved": 1,
+        "stock": {
+          "sun": 0,
+          "moon": 0
+        },
+        "load": 0,
+        "upgraded": true
+      },
+      "switch": {
+        "score": 0,
+        "returns": 1,
+        "saved": 1,
+        "stock": {
+          "sun": 0,
+          "moon": 1
+        },
+        "load": 0,
+        "upgraded": true
+      },
+      "pulse": {
+        "score": 2,
+        "returns": 1,
+        "saved": 1,
+        "stock": {
+          "sun": 0,
+          "moon": 0
+        },
+        "load": 0,
+        "upgraded": true
+      }
+    }
+  }
+}

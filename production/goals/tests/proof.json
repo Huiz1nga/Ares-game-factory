@@ -1,0 +1,1352 @@
+{
+  "synthetic": true,
+  "normal": {
+    "world": "ink",
+    "feel": "flow",
+    "seed": 715,
+    "target": 5,
+    "difficulty": "normal"
+  },
+  "seeds": [
+    715,
+    2143,
+    3572,
+    5000,
+    6428,
+    7857,
+    9285
+  ],
+  "cases": {
+    "workshop.sweep": {
+      "spec": {
+        "title": "整车出货",
+        "description": "交付至少 2 个大单。攒两块木板，在发货处按 ↑ 选大单。扩建后别忘了备料。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "交付至少 2 个大单"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 446,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "交付至少 1 个大单",
+              "progress": "大单 1/1",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 348
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 771,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "交付至少 2 个大单",
+              "progress": "大单 2/2",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 603
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 976,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "交付至少 3 个大单",
+              "progress": "大单 3/3",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 766
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 0,
+        "missed": 7,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 0,
+          "advancedWon": 0,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 7
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "lost",
+        "score": 5,
+        "goal": {
+          "summary": "交付至少 2 个大单",
+          "progress": "大单 0/2",
+          "complete": false,
+          "baseStatus": "won"
+        }
+      }
+    },
+    "workshop.switch": {
+      "spec": {
+        "title": "看价开店",
+        "description": "至少 2 次以 7 币成交。看客人预算，按 ↑ 报 7，按 ↓ 报 4。添炉奖励不计入报价。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "至少 2 次以 7 币成交"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 259,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "至少 1 次以 7 币成交",
+              "progress": "高价成交 1/1",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 202
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 448,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "至少 2 次以 7 币成交",
+              "progress": "高价成交 2/2",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 349
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 637,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "至少 3 次以 7 币成交",
+              "progress": "高价成交 3/3",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 496
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 7,
+        "missed": 0,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 0,
+          "advancedWon": 0,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 7
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "lost",
+        "score": 5,
+        "goal": {
+          "summary": "至少 2 次以 7 币成交",
+          "progress": "高价成交 0/2",
+          "complete": false,
+          "baseStatus": "won"
+        }
+      }
+    },
+    "workshop.pulse": {
+      "spec": {
+        "title": "丰收账本",
+        "description": "累计销售额达到 35 币。攒两份果汁按 ↑ 接大单，或早升精酿多拿奖励。花钱不扣销售额。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "累计销售额达到 35 币"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 750,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "累计销售额达到 21 币",
+              "progress": "销售额 32/21",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 701
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 1566,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "累计销售额达到 35 币",
+              "progress": "销售额 63/35",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 1239
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 2128,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "累计销售额达到 49 币",
+              "progress": "销售额 92/49",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 1777
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 1,
+        "missed": 6,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 0,
+          "advancedWon": 0,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 7
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "lost",
+        "score": 5,
+        "goal": {
+          "summary": "累计销售额达到 35 币",
+          "progress": "销售额 31/35",
+          "complete": false,
+          "baseStatus": "won"
+        }
+      }
+    },
+    "deck.sweep": {
+      "spec": {
+        "title": "满能放光",
+        "description": "满能打出耗能牌 3 次。用绿牌或 ↓ 回收攒到 5 能量，再出左上角费用大于 0 的牌。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "满能打出耗能牌 3 次"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 469,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "满能打出耗能牌 2 次",
+              "progress": "满能加成 2/2",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 264
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 603,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "满能打出耗能牌 3 次",
+              "progress": "满能加成 3/3",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 375
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 830,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "满能打出耗能牌 4 次",
+              "progress": "满能加成 4/4",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 488
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 0,
+        "missed": 7,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 1,
+          "missed": 6,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 1,
+          "missed": 6,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 5,
+          "advancedWon": 0,
+          "missed": 5,
+          "baseLost": 0,
+          "playing": 2
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "won",
+        "score": 5,
+        "goal": {
+          "summary": "满能打出耗能牌 3 次",
+          "progress": "满能加成 3/3",
+          "complete": true,
+          "baseStatus": "won"
+        }
+      }
+    },
+    "deck.switch": {
+      "spec": {
+        "title": "牌组换新",
+        "description": "加牌至少 2 次，且替换至少 1 次。选新牌时按 ↓ 加牌，按 ↑ 换旧牌。找不到旧牌时会改为加牌。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "加牌至少 2 次，且替换至少 1 次"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 578,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "加牌至少 1 次，且替换至少 1 次",
+              "progress": "加牌 1/1 · 替换 1/1",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 284
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 785,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "加牌至少 2 次，且替换至少 1 次",
+              "progress": "加牌 2/2 · 替换 2/1",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 447
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 1055,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "加牌至少 3 次，且替换至少 1 次",
+              "progress": "加牌 3/3 · 替换 3/1",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 589
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 0,
+        "missed": 7,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 1,
+          "missed": 6,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 1,
+          "missed": 6,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 6,
+          "advancedWon": 0,
+          "missed": 6,
+          "baseLost": 0,
+          "playing": 1
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "lost",
+        "score": 5,
+        "goal": {
+          "summary": "加牌至少 2 次，且替换至少 1 次",
+          "progress": "加牌 0/2 · 替换 4/1",
+          "complete": false,
+          "baseStatus": "won"
+        }
+      }
+    },
+    "deck.pulse": {
+      "spec": {
+        "title": "三色连锁",
+        "description": "完成 2 组绿蓝红连锁。先留足能量，按绿、蓝、红连续出牌。回收会中断连锁。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "完成 2 组绿蓝红连锁"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 413,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "完成 1 组绿蓝红连锁",
+              "progress": "完整连锁 2/1",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 172
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 712,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "完成 2 组绿蓝红连锁",
+              "progress": "完整连锁 3/2",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 506
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 919,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "完成 3 组绿蓝红连锁",
+              "progress": "完整连锁 4/3",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 626
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 6,
+        "missed": 1,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 1,
+          "missed": 6,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 5,
+          "advancedWon": 0,
+          "missed": 5,
+          "baseLost": 0,
+          "playing": 2
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "lost",
+        "score": 5,
+        "goal": {
+          "summary": "完成 2 组绿蓝红连锁",
+          "progress": "完整连锁 0/2",
+          "complete": false,
+          "baseStatus": "won"
+        }
+      }
+    },
+    "idle.sweep": {
+      "spec": {
+        "title": "双产不空转",
+        "description": "让双产额外炼出 2 颗晶石。留 8 币开双产。先建楼或扩仓，熔炼时空出两格才多得一颗。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "让双产额外炼出 2 颗晶石"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 1141,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "让双产额外炼出 1 颗晶石",
+              "progress": "额外晶石 3/1",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 1043
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 1809,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "让双产额外炼出 2 颗晶石",
+              "progress": "额外晶石 8/2",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 1653
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 2751,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "让双产额外炼出 3 颗晶石",
+              "progress": "额外晶石 15/3",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 2494
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 7,
+        "missed": 0,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "lost",
+        "score": 5,
+        "goal": {
+          "summary": "让双产额外炼出 2 颗晶石",
+          "progress": "额外晶石 0/2",
+          "complete": false,
+          "baseStatus": "won"
+        }
+      }
+    },
+    "idle.switch": {
+      "spec": {
+        "title": "择价出售",
+        "description": "卖出至少 2 颗晶石，均价不低于 5 币。等报价达到 5 或 6 再卖。低价卖过也能用高价补回来，记得留晶建楼。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "卖出至少 2 颗晶石，均价不低于 5 币"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 1130,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "卖出至少 1 颗晶石，均价不低于 5 币",
+              "progress": "售 2/1 · 均价 6.00/5",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 952
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 2208,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "卖出至少 2 颗晶石，均价不低于 5 币",
+              "progress": "售 3/2 · 均价 6.00/5",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 1831
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 3385,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "卖出至少 3 颗晶石，均价不低于 5 币",
+              "progress": "售 5/3 · 均价 5.80/5",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 2880
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 5,
+        "missed": 2,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 0,
+          "advancedWon": 0,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 7
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 0,
+          "advancedWon": 0,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 7
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "lost",
+        "score": 5,
+        "goal": {
+          "summary": "卖出至少 2 颗晶石，均价不低于 5 币",
+          "progress": "售 20/2 · 均价 4.70/5",
+          "complete": false,
+          "baseStatus": "won"
+        }
+      }
+    },
+    "idle.pulse": {
+      "spec": {
+        "title": "蓄满再放",
+        "description": "至少爆发 2 次，平均每次消耗 ≥ 4.5 格。攒满 5 格再爆发，少蓄了可多做几次满蓄补回。未释放的蓄力不算。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "至少爆发 2 次，平均每次消耗 ≥ 4.5 格"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 685,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "至少爆发 1 次，平均每次消耗 ≥ 4.5 格",
+              "progress": "爆发 2/1 · 已用 10/9 格",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 572
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 1372,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "至少爆发 2 次，平均每次消耗 ≥ 4.5 格",
+              "progress": "爆发 4/2 · 已用 20/18 格",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 1051
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 2105,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "至少爆发 3 次，平均每次消耗 ≥ 4.5 格",
+              "progress": "爆发 6/3 · 已用 30/27 格",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 1625
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 7,
+        "missed": 0,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 0,
+          "advancedWon": 0,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 7
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "lost",
+        "score": 5,
+        "goal": {
+          "summary": "至少爆发 2 次，平均每次消耗 ≥ 4.5 格",
+          "progress": "爆发 5/2 · 已用 21/23 格",
+          "complete": false,
+          "baseStatus": "won"
+        }
+      }
+    },
+    "quest.switch": {
+      "spec": {
+        "title": "老搭档",
+        "description": "同一对伙伴一起到站 4 次。换过队也能接着累计。配队时重选老搭档，默契能让首颗星翻倍。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "同一对伙伴一起到站 4 次"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 1304,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "同一对伙伴一起到站 2 次",
+              "progress": "栗宝＋青豆 3/2",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 1043
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 2142,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "同一对伙伴一起到站 4 次",
+              "progress": "栗宝＋青豆 5/4",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 1700
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 2988,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "同一对伙伴一起到站 6 次",
+              "progress": "栗宝＋青豆 7/6",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 2393
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 7,
+        "missed": 0,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 7,
+          "advancedWon": 0,
+          "missed": 7,
+          "baseLost": 0,
+          "playing": 0
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "lost",
+        "score": 5,
+        "goal": {
+          "summary": "同一对伙伴一起到站 4 次",
+          "progress": "栗宝＋泡芙 2/4",
+          "complete": false,
+          "baseStatus": "won"
+        }
+      }
+    },
+    "story.sweep": {
+      "spec": {
+        "title": "接力送信",
+        "description": "首尾由不同伙伴带路，结局两人各留至少 2 心。看清每次选项的心和油。末幕换另一位带路，回信时可改口。",
+        "conditions": [
+          "完成原局 5 分目标",
+          "首尾由不同伙伴带路，结局两人各留至少 2 心"
+        ]
+      },
+      "targets": {
+        "3": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 276,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 3,
+            "goal": {
+              "summary": "首尾由不同伙伴带路，结局两人各留至少 2 心",
+              "progress": "已交接 · 柚 2 砚 4",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 222
+          }
+        },
+        "5": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 448,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 5,
+            "goal": {
+              "summary": "首尾由不同伙伴带路，结局两人各留至少 2 心",
+              "progress": "已交接 · 柚 2 砚 4",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 346
+          }
+        },
+        "7": {
+          "count": 63,
+          "baseWon": 63,
+          "advancedWon": 63,
+          "missed": 0,
+          "baseLost": 0,
+          "playing": 0,
+          "maxTicks": 620,
+          "example": {
+            "base": "won",
+            "status": "won",
+            "score": 7,
+            "goal": {
+              "summary": "首尾由不同伙伴带路，结局两人各留至少 2 心",
+              "progress": "已交接 · 柚 2 砚 3",
+              "complete": true,
+              "baseStatus": "won"
+            },
+            "frames": 494
+          }
+        }
+      },
+      "stock": {
+        "count": 7,
+        "baseWon": 7,
+        "advancedWon": 2,
+        "missed": 5,
+        "baseLost": 0,
+        "playing": 0
+      },
+      "fixed": {
+        "24": {
+          "count": 7,
+          "baseWon": 6,
+          "advancedWon": 1,
+          "missed": 5,
+          "baseLost": 1,
+          "playing": 0
+        },
+        "32": {
+          "count": 7,
+          "baseWon": 6,
+          "advancedWon": 1,
+          "missed": 5,
+          "baseLost": 1,
+          "playing": 0
+        },
+        "40": {
+          "count": 7,
+          "baseWon": 6,
+          "advancedWon": 1,
+          "missed": 5,
+          "baseLost": 1,
+          "playing": 0
+        }
+      },
+      "exceptions": [],
+      "blindExample": {
+        "base": "won",
+        "status": "lost",
+        "score": 5,
+        "goal": {
+          "summary": "首尾由不同伙伴带路，结局两人各留至少 2 心",
+          "progress": "首尾同伴相同 · 柚 4 砚 4",
+          "complete": false,
+          "baseStatus": "won"
+        }
+      }
+    }
+  }
+}

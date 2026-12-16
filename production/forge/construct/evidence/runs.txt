@@ -1,0 +1,12 @@
+node tests/matrix.mjs
+sweep 324 wins, longest seconds 15.35 blind trials 486 blind wins 0 events gift won
+switch 324 wins, longest seconds 18.4 blind trials 486 blind wins 0 events gift won
+pulse 324 wins, longest seconds 22 blind trials 486 blind wins 0 events gift won
+node tests/blind.mjs --long
+sweep score [0,1,2,3] [ 1800, 0, 0, 0 ] first blind win null
+switch score [0,1,2,3] [ 1767, 33, 0, 0 ] first blind win null
+pulse score [0,1,2,3] [ 1800, 0, 0, 0 ] first blind win null
+node tests/seeds.mjs --all
+sweep 29997 opening boards 29997 unique among them 4387 ms cumulative
+switch 29997 opening boards 28385 unique among them 11106 ms cumulative
+pulse 29997 opening boards 27035 unique among them 18329 ms cumulative

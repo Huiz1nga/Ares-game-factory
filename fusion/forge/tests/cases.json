@@ -1,0 +1,54 @@
+{
+  "synthetic": true,
+  "humanEvidence": false,
+  "scope": "仅验证档案到场景配置和文案的编排，不替代运行时试玩。",
+  "intent": "第一款决定怎样操作和关卡如何排列，第二款决定场景，第三款决定输入响应。未确认任何调换。",
+  "checks": [
+    "只改作品名、档案编号或链接不改变关卡。",
+    "换画面来源不改玩法、关卡节奏与操控。",
+    "档案未支持玩法时，第一行必须拦截，第二、三行仍能分别提供画面与操控。",
+    "手感与默认一致要明确显示，不能宣称有差异。",
+    "重复档案、非法配置或缺少关键信息时不得交付部分配置。"
+  ],
+  "rows": [
+    {
+      "id": "sample-turn",
+      "title": "盘山邮差",
+      "engine": "drive",
+      "world": "alpine",
+      "feel": "weight",
+      "pattern": "switch",
+      "play": "在连弯间反向修正",
+      "art": "冷色山脊",
+      "touch": "宽幅转向",
+      "limit": "没有开放道路和自由选车。",
+      "source": "内部合成 A"
+    },
+    {
+      "id": "sample-city",
+      "title": "雨夜长街",
+      "engine": null,
+      "world": "neon",
+      "feel": "snap",
+      "pattern": "pulse",
+      "play": "经营街边小店",
+      "art": "夜里明暗交错的楼群",
+      "touch": "短按即响应",
+      "limit": "不包含经营和交易系统。",
+      "source": "内部合成 B"
+    },
+    {
+      "id": "sample-glide",
+      "title": "风的弧线",
+      "engine": "fly",
+      "world": "ink",
+      "feel": "flow",
+      "pattern": "sweep",
+      "play": "自由滑翔穿门",
+      "art": "留白的远山",
+      "touch": "小幅连续修正",
+      "limit": "不提供自由探索地图。",
+      "source": "内部合成 C"
+    }
+  ]
+}

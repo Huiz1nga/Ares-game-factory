@@ -1,0 +1,2268 @@
+{
+  "time": "2026-12-15T01:28:23.044Z",
+  "versions": {
+    "actions.mjs": "8b747d1dc027c68fe2010fd6448d7bdfb2ba75062dc53ed43d2ffb7ffb791ea2",
+    "index.mjs": "c710f067637885057224389b8e513ea057dc35e03621eb47c5633f85993c97c8",
+    "trial.mjs": "ea4a2706977780534c73050b9f6f91da0efd980647961ac97debafa1b719a758",
+    "probe.mjs": "379890fb82edd1e9ea2a037b657740de0a82fe2b0db1f03d50526c00b64a5685",
+    "../../fusion/weave/components.mjs": "c9487a8c67b7fcd645536d493703bc91b82543988b2fda4a7925032cee49aab4",
+    "../../production/variants/guest/index.mjs": "aea8363ee6fc3ba8f6651d3411ce90d0e4b88689999d341f7d8475b46e9dd726",
+    "../../production/variants/budget/index.mjs": "1d4c37a848119ea7549c430ae449afb4329a4bc84d30c8d17248e01480f5f816",
+    "../../production/variants/aftermath/index.mjs": "028defd1e63e0964ebe704ef351a491ab96420a6a705cdb85d230ef892f9b680",
+    "../../production/forge/drive/index.mjs": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+    "../../production/forge/jump/index.mjs": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+    "../../production/forge/fly/index.mjs": "6fb2cac567b878e9f17339966da161cab04a6c6868f9a01b4bb98a97d0f7e708",
+    "../../production/forge/traverse/index.mjs": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+    "../../production/forge/survive/index.mjs": "4ffb5a45dacbc1374a7953b9c6d75f6076181a74c5faa5a1ce6896eb6cab6d65",
+    "../../production/forge/circuit/index.mjs": "c85662ba7f0b7f5dd89a005aacffd821661c3e37ce295cf352356ed9226e61ea",
+    "../../production/forge/story/index.mjs": "3ad8291665c0d7a6d5a412a80aac20a9162fe35abbeb801de6df69e314b66098",
+    "../../production/forge/workshop/index.mjs": "4ffee72011ba4eecbdd131546436fc904fae47862c1bf9ed3435772f2e6fd807",
+    "../../production/forge/tactics/index.mjs": "b4af3624af930f7f1b5a1c0e825236e8fb6da626cc5087d250601b6f9d280624",
+    "../../production/forge/deck/index.mjs": "b6e37a2a3c40a0f54727fdb033187f570a8975b6706a4a0e8dc102aa5326ecd4",
+    "../../production/forge/collect/index.mjs": "1d80b008698c48edb41a8541b4871c75d8a5e7be707dadb69b04f16d33065712",
+    "../../production/forge/duel/index.mjs": "93efe9423a7ee2bdc1bc737eb1d6a771ba3396eda7d7393470acdc2ceb0335c8",
+    "../../production/forge/pulse/index.mjs": "10fae0fb4687670f863ff4486d40a88b833078871dd454f1d94ab007c1df82f1",
+    "../../production/forge/stealth/index.mjs": "a9545c91aa7f2c319a2382fd5e0d6d67946e475e473be7407c374918db30a4ba",
+    "../../production/forge/quest/index.mjs": "dd295e598103a42a9b678082b1fd2959dfc6111bb8bdec1d7119963f0c41c60c",
+    "../../production/forge/idle/index.mjs": "89e4dcd4a9b281e12d655673fa3a39a7b8e4cc30b762afe9b54d5b1227559547",
+    "../../production/forge/sport/index.mjs": "44c20579443cb9c08fb1ef7b63f3d3c9b45b89a127a7066a2044282df0848b00",
+    "../../production/forge/merge/index.mjs": "2d2700dafcfc000bbed88e13708967b348f517175e74f3f8bd81588809fdbcbc",
+    "../../production/forge/settle/index.mjs": "5c523c0c85706aacccd11e760517303de32b556fe0ac21b3db12454be5f37b6f",
+    "../../production/forge/logic/index.mjs": "fb79d5325c4c71a308d42f2801357439bc17a4f0940bf5385abfb0c77792e414",
+    "../../production/forge/dispatch/index.mjs": "5848718919bc407166791e3173acfa7841d5b10267d89e36eaea7e1527c2ef45",
+    "../../production/forge/construct/index.mjs": "f68db46d7c0a15dd6f60a51b21622ada58fe13bcab6584827fa128753317d936",
+    "../../production/forge/expedition/index.mjs": "cffdc848c4bf8d72015baa89d4f6a08e6f250a91256a6acd3464a9c3cc18d119",
+    "../../production/forge/deduce/index.mjs": "f51e8b11f836f4edb24c73b9c0ce407b58b1ef52e3b4cbed0c6a82ee9dced329",
+    "../../production/forge/aim/index.mjs": "49b7b1413b61084718085ed7e97b453de1617696b9fff72907f7c114f2f977d5",
+    "../../production/forge/relay/index.mjs": "4cb05f10b216b6530bea0e7907578cbc2b0bd9d7edf12eae77966f6d9ba62b41"
+  },
+  "entries": [
+    {
+      "code": "drive.sweep",
+      "engine": "drive",
+      "pattern": "sweep",
+      "text": "沿长弯过门",
+      "domain": "行驶线路",
+      "candidate": false,
+      "observe": [
+        "offset",
+        "nextGate"
+      ],
+      "hint": "前方左弯，左右转向，松手回正。按住动作键加速",
+      "visible": []
+    },
+    {
+      "code": "drive.switch",
+      "engine": "drive",
+      "pattern": "switch",
+      "text": "在连续反弯里换向",
+      "domain": "行驶线路",
+      "candidate": false,
+      "observe": [
+        "steering",
+        "curvature"
+      ],
+      "hint": "前方左弯，左右转向，松手回正。按住动作键加速",
+      "visible": []
+    },
+    {
+      "code": "drive.pulse",
+      "engine": "drive",
+      "pattern": "pulse",
+      "text": "按弯道间距调整加速",
+      "domain": "行驶线路",
+      "candidate": false,
+      "observe": [
+        "speed",
+        "boost"
+      ],
+      "hint": "前方左弯，左右转向，松手回正。按住动作键加速",
+      "visible": []
+    },
+    {
+      "code": "jump.sweep",
+      "engine": "jump",
+      "pattern": "sweep",
+      "text": "往前跳台摘星",
+      "domain": "平台落点",
+      "candidate": false,
+      "observe": [
+        "x",
+        "landings"
+      ],
+      "hint": "向右助跑，按住跳跃跨过缺口，收集星印。",
+      "visible": []
+    },
+    {
+      "code": "jump.switch",
+      "engine": "jump",
+      "pattern": "switch",
+      "text": "折返跳到上一层",
+      "domain": "平台落点",
+      "candidate": false,
+      "observe": [
+        "lastPlatform",
+        "nextX"
+      ],
+      "hint": "向右助跑，按住跳跃跨过缺口，收集星印。",
+      "visible": []
+    },
+    {
+      "code": "jump.pulse",
+      "engine": "jump",
+      "pattern": "pulse",
+      "text": "改变跳高跨不同间距",
+      "domain": "平台落点",
+      "candidate": false,
+      "observe": [
+        "vy",
+        "jumpKind"
+      ],
+      "hint": "向右助跑，按住跳跃跨过缺口，收集星印。",
+      "visible": []
+    },
+    {
+      "code": "fly.sweep",
+      "engine": "fly",
+      "pattern": "sweep",
+      "text": "调高度穿弧形航门",
+      "domain": "飞行航线",
+      "candidate": false,
+      "observe": [
+        "dy",
+        "gateIndex"
+      ],
+      "hint": "向左上飞，让白点进入金环。",
+      "visible": []
+    },
+    {
+      "code": "fly.switch",
+      "engine": "fly",
+      "pattern": "switch",
+      "text": "换方向再调高度",
+      "domain": "飞行航线",
+      "candidate": false,
+      "observe": [
+        "dx",
+        "dy"
+      ],
+      "hint": "向左上飞，让白点进入金环。",
+      "visible": []
+    },
+    {
+      "code": "fly.pulse",
+      "engine": "fly",
+      "pattern": "pulse",
+      "text": "按门距加速",
+      "domain": "飞行航线",
+      "candidate": false,
+      "observe": [
+        "distance",
+        "boost"
+      ],
+      "hint": "向左上飞，让白点进入金环。",
+      "visible": []
+    },
+    {
+      "code": "traverse.sweep",
+      "engine": "traverse",
+      "pattern": "sweep",
+      "text": "找路停步补给",
+      "domain": "行程燃料",
+      "candidate": false,
+      "observe": [
+        "fuel",
+        "visited"
+      ],
+      "hint": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+      "visible": []
+    },
+    {
+      "code": "traverse.switch",
+      "engine": "traverse",
+      "pattern": "switch",
+      "text": "绕路到泉边补油",
+      "domain": "行程燃料",
+      "candidate": false,
+      "observe": [
+        "springs",
+        "charging"
+      ],
+      "hint": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+      "visible": []
+    },
+    {
+      "code": "traverse.pulse",
+      "engine": "traverse",
+      "pattern": "pulse",
+      "text": "选近路或冲刺",
+      "domain": "行程燃料",
+      "candidate": false,
+      "observe": [
+        "branches",
+        "spent"
+      ],
+      "hint": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+      "visible": []
+    },
+    {
+      "code": "survive.sweep",
+      "engine": "survive",
+      "pattern": "sweep",
+      "text": "走位避开追兵拾盾",
+      "domain": "移动和补给",
+      "candidate": false,
+      "observe": [
+        "shield",
+        "dodges"
+      ],
+      "hint": "拿盾牌或双箭头，闪避能穿过追兵。",
+      "visible": []
+    },
+    {
+      "code": "survive.switch",
+      "engine": "survive",
+      "pattern": "switch",
+      "text": "在两种补给间取舍",
+      "domain": "移动和补给",
+      "candidate": false,
+      "observe": [
+        "cores",
+        "speed"
+      ],
+      "hint": "拿盾牌或双箭头，闪避能穿过追兵。",
+      "visible": []
+    },
+    {
+      "code": "survive.pulse",
+      "engine": "survive",
+      "pattern": "pulse",
+      "text": "躲开成对的增援",
+      "domain": "移动和补给",
+      "candidate": false,
+      "observe": [
+        "foes",
+        "hp"
+      ],
+      "hint": "拿盾牌或双箭头，闪避能穿过追兵。",
+      "visible": []
+    },
+    {
+      "code": "circuit.sweep",
+      "engine": "circuit",
+      "pattern": "sweep",
+      "text": "旋转单块接通光路",
+      "domain": "光路棋盘",
+      "candidate": false,
+      "observe": [
+        "cursor",
+        "tiles"
+      ],
+      "hint": "方向选格 · 顺时针转动接通星灯",
+      "visible": []
+    },
+    {
+      "code": "circuit.switch",
+      "engine": "circuit",
+      "pattern": "switch",
+      "text": "转动相连的齿轮",
+      "domain": "光路棋盘",
+      "candidate": false,
+      "observe": [
+        "moves",
+        "tiles"
+      ],
+      "hint": "齿轮成对反转 · 选另一枚可反向",
+      "visible": []
+    },
+    {
+      "code": "circuit.pulse",
+      "engine": "circuit",
+      "pattern": "pulse",
+      "text": "移动整列接两条线",
+      "domain": "光路棋盘",
+      "candidate": false,
+      "observe": [
+        "remaining",
+        "tiles"
+      ],
+      "hint": "左右选列 · 金光接星，蓝光接月",
+      "visible": []
+    },
+    {
+      "code": "story.sweep",
+      "engine": "story",
+      "pattern": "sweep",
+      "text": "决定帮谁再回信确认",
+      "domain": "回信与旅途",
+      "candidate": false,
+      "observe": [
+        "people",
+        "memory"
+      ],
+      "hint": "左右选，心别归零",
+      "visible": [
+        "guest"
+      ]
+    },
+    {
+      "code": "story.switch",
+      "engine": "story",
+      "pattern": "switch",
+      "text": "核对线索选择方向",
+      "domain": "回信与旅途",
+      "candidate": false,
+      "observe": [
+        "clues",
+        "verdict"
+      ],
+      "hint": "左右选，错路费油",
+      "visible": []
+    },
+    {
+      "code": "story.pulse",
+      "engine": "story",
+      "pattern": "pulse",
+      "text": "选择回应并承担物资消耗",
+      "domain": "回信与旅途",
+      "candidate": false,
+      "observe": [
+        "options",
+        "stock"
+      ],
+      "hint": "左右选，物资别透支",
+      "visible": []
+    },
+    {
+      "code": "workshop.sweep",
+      "engine": "workshop",
+      "pattern": "sweep",
+      "text": "伐木加工后建仓",
+      "domain": "作坊库存",
+      "candidate": false,
+      "observe": [
+        "raw",
+        "level"
+      ],
+      "hint": "确认伐木，左右换工位",
+      "visible": []
+    },
+    {
+      "code": "workshop.switch",
+      "engine": "workshop",
+      "pattern": "switch",
+      "text": "给做好的货报价出售",
+      "domain": "作坊库存",
+      "candidate": false,
+      "observe": [
+        "order",
+        "coins"
+      ],
+      "hint": "确认进2袋，左右换工位",
+      "visible": [
+        "aftermath"
+      ]
+    },
+    {
+      "code": "workshop.pulse",
+      "engine": "workshop",
+      "pattern": "pulse",
+      "text": "采果榨汁后交订单",
+      "domain": "作坊库存",
+      "candidate": false,
+      "observe": [
+        "batches",
+        "shipped"
+      ],
+      "hint": "确认采果，左右换工位",
+      "visible": [
+        "guest",
+        "budget"
+      ]
+    },
+    {
+      "code": "tactics.sweep",
+      "engine": "tactics",
+      "pattern": "sweep",
+      "text": "占空地或摘花",
+      "domain": "回合地图",
+      "candidate": false,
+      "observe": [
+        "land",
+        "buds"
+      ],
+      "hint": "连青地摘花，可截断红藤。",
+      "visible": [
+        "aftermath"
+      ]
+    },
+    {
+      "code": "tactics.switch",
+      "engine": "tactics",
+      "pattern": "switch",
+      "text": "预判下一步再走格拦截",
+      "domain": "回合地图",
+      "candidate": false,
+      "observe": [
+        "unit",
+        "intent"
+      ],
+      "hint": "走两格内青点，拦红圈。",
+      "visible": []
+    },
+    {
+      "code": "tactics.pulse",
+      "engine": "tactics",
+      "pattern": "pulse",
+      "text": "在路边放灯守住种子",
+      "domain": "回合地图",
+      "candidate": false,
+      "observe": [
+        "lamps",
+        "life"
+      ],
+      "hint": "路边青点布灯，照亮邻格。",
+      "visible": []
+    },
+    {
+      "code": "deck.sweep",
+      "engine": "deck",
+      "pattern": "sweep",
+      "text": "回收一张牌换能量",
+      "domain": "牌库和能量",
+      "candidate": false,
+      "observe": [
+        "energy",
+        "recovered"
+      ],
+      "hint": "左右选牌，确认出牌点灯",
+      "visible": [
+        "aftermath"
+      ]
+    },
+    {
+      "code": "deck.switch",
+      "engine": "deck",
+      "pattern": "switch",
+      "text": "决定加牌或换掉旧牌",
+      "domain": "牌库和能量",
+      "candidate": false,
+      "observe": [
+        "offers",
+        "swaps"
+      ],
+      "hint": "左右选牌，确认出牌点灯",
+      "visible": [
+        "aftermath"
+      ]
+    },
+    {
+      "code": "deck.pulse",
+      "engine": "deck",
+      "pattern": "pulse",
+      "text": "按出牌顺序连锁",
+      "domain": "牌库和能量",
+      "candidate": false,
+      "observe": [
+        "chain",
+        "plays"
+      ],
+      "hint": "左右选牌，确认出牌点灯",
+      "visible": [
+        "aftermath"
+      ]
+    },
+    {
+      "code": "collect.sweep",
+      "engine": "collect",
+      "pattern": "sweep",
+      "text": "把一件物品放在指定对象旁边",
+      "domain": "物件位置",
+      "candidate": false,
+      "observe": [
+        "board",
+        "request"
+      ],
+      "hint": "茶壶放在发光茶桌旁，别放斜角。",
+      "visible": []
+    },
+    {
+      "code": "collect.switch",
+      "engine": "collect",
+      "pattern": "switch",
+      "text": "调换错放的物品",
+      "domain": "物件位置",
+      "candidate": false,
+      "observe": [
+        "board",
+        "loose"
+      ],
+      "hint": "看底牌，选错位摆件交换。",
+      "visible": []
+    },
+    {
+      "code": "collect.pulse",
+      "engine": "collect",
+      "pattern": "pulse",
+      "text": "找到相同物件配成一对",
+      "domain": "物件位置",
+      "candidate": false,
+      "observe": [
+        "selected",
+        "done"
+      ],
+      "hint": "每列从下往上，选两件同款。",
+      "visible": []
+    },
+    {
+      "code": "duel.sweep",
+      "engine": "duel",
+      "pattern": "sweep",
+      "text": "连续闪避积攒回弹",
+      "domain": "反应窗口",
+      "candidate": false,
+      "observe": [
+        "charge",
+        "dodges"
+      ],
+      "hint": "连跳亮台蓄能",
+      "visible": []
+    },
+    {
+      "code": "duel.switch",
+      "engine": "duel",
+      "pattern": "switch",
+      "text": "按预兆换向闪避",
+      "domain": "反应窗口",
+      "candidate": false,
+      "observe": [
+        "lane",
+        "aim"
+      ],
+      "hint": "左右跳到亮台",
+      "visible": []
+    },
+    {
+      "code": "duel.pulse",
+      "engine": "duel",
+      "pattern": "pulse",
+      "text": "等到时机弹回能量",
+      "domain": "反应窗口",
+      "candidate": false,
+      "observe": [
+        "canReturn",
+        "beatOffset"
+      ],
+      "hint": "左右跳到亮台",
+      "visible": []
+    },
+    {
+      "code": "pulse.sweep",
+      "engine": "pulse",
+      "pattern": "sweep",
+      "text": "按住长音再松开",
+      "domain": "音符轨道",
+      "candidate": false,
+      "observe": [
+        "holding",
+        "hits"
+      ],
+      "hint": "头到按住，尾到松开",
+      "visible": []
+    },
+    {
+      "code": "pulse.switch",
+      "engine": "pulse",
+      "pattern": "switch",
+      "text": "分别接左右两轨",
+      "domain": "音符轨道",
+      "candidate": false,
+      "observe": [
+        "next",
+        "lastKey"
+      ],
+      "hint": "箭头进圈，按对应左右键",
+      "visible": []
+    },
+    {
+      "code": "pulse.pulse",
+      "engine": "pulse",
+      "pattern": "pulse",
+      "text": "跟单轨拍点轻点",
+      "domain": "音符轨道",
+      "candidate": false,
+      "observe": [
+        "next",
+        "lastDelta"
+      ],
+      "hint": "音符进圈，点按一下",
+      "visible": []
+    },
+    {
+      "code": "stealth.sweep",
+      "engine": "stealth",
+      "pattern": "sweep",
+      "text": "避开移动亮格投信",
+      "domain": "投信路线",
+      "candidate": false,
+      "observe": [
+        "position",
+        "mail"
+      ],
+      "hint": "绕开屋脊，避开亮格去投信",
+      "visible": []
+    },
+    {
+      "code": "stealth.switch",
+      "engine": "stealth",
+      "pattern": "switch",
+      "text": "在暗处停住盖印",
+      "domain": "投信路线",
+      "candidate": false,
+      "observe": [
+        "pads",
+        "canPost"
+      ],
+      "hint": "在两枚青色爪印上停步",
+      "visible": []
+    },
+    {
+      "code": "stealth.pulse",
+      "engine": "stealth",
+      "pattern": "pulse",
+      "text": "等灯灭再过屋脊",
+      "domain": "投信路线",
+      "candidate": false,
+      "observe": [
+        "lamps",
+        "exposed"
+      ],
+      "hint": "等灯暗了再走，途中可停步",
+      "visible": []
+    },
+    {
+      "code": "quest.sweep",
+      "engine": "quest",
+      "pattern": "sweep",
+      "text": "接委托再起跳收集",
+      "domain": "远征队",
+      "candidate": false,
+      "observe": [
+        "mission",
+        "stars"
+      ],
+      "hint": "左右选，确认出发",
+      "visible": []
+    },
+    {
+      "code": "quest.switch",
+      "engine": "quest",
+      "pattern": "switch",
+      "text": "出发前选旅伴",
+      "domain": "远征队",
+      "candidate": false,
+      "observe": [
+        "team",
+        "skills"
+      ],
+      "hint": "左右选，确认邀请",
+      "visible": []
+    },
+    {
+      "code": "quest.pulse",
+      "engine": "quest",
+      "pattern": "pulse",
+      "text": "训练或恢复体力",
+      "domain": "远征队",
+      "candidate": false,
+      "observe": [
+        "experience",
+        "stamina"
+      ],
+      "hint": "左右选，确认出发",
+      "visible": []
+    },
+    {
+      "code": "idle.sweep",
+      "engine": "idle",
+      "pattern": "sweep",
+      "text": "升级产线自动生产",
+      "domain": "生产和投资",
+      "candidate": false,
+      "observe": [
+        "mineRate",
+        "forgeRate"
+      ],
+      "hint": "自动采炼，建楼得分",
+      "visible": []
+    },
+    {
+      "code": "idle.switch",
+      "engine": "idle",
+      "pattern": "switch",
+      "text": "卖出产品再投资升级炉子",
+      "domain": "生产和投资",
+      "candidate": false,
+      "observe": [
+        "sold",
+        "furnace"
+      ],
+      "hint": "自动采炼，建楼得分",
+      "visible": []
+    },
+    {
+      "code": "idle.pulse",
+      "engine": "idle",
+      "pattern": "pulse",
+      "text": "积蓄连锁后扩建",
+      "domain": "生产和投资",
+      "candidate": false,
+      "observe": [
+        "charge",
+        "chain"
+      ],
+      "hint": "连按蓄力，向右爆发",
+      "visible": []
+    },
+    {
+      "code": "sport.sweep",
+      "engine": "sport",
+      "pattern": "sweep",
+      "text": "瞄准并蓄力射门",
+      "domain": "球路",
+      "candidate": false,
+      "observe": [
+        "aim",
+        "power"
+      ],
+      "hint": "向右瞄球门亮圈，按住到绿区松开。",
+      "visible": []
+    },
+    {
+      "code": "sport.switch",
+      "engine": "sport",
+      "pattern": "switch",
+      "text": "移动到落点回球",
+      "domain": "球路",
+      "candidate": false,
+      "observe": [
+        "receive",
+        "player"
+      ],
+      "hint": "向右跑到圈，变绿时击球。",
+      "visible": []
+    },
+    {
+      "code": "sport.pulse",
+      "engine": "sport",
+      "pattern": "pulse",
+      "text": "调力度让球入洞",
+      "domain": "球路",
+      "candidate": false,
+      "observe": [
+        "distance",
+        "hole"
+      ],
+      "hint": "向右瞄旗杆，按住到绿区松开。",
+      "visible": []
+    },
+    {
+      "code": "merge.sweep",
+      "engine": "merge",
+      "pattern": "sweep",
+      "text": "交换相邻果子凑成三枚",
+      "domain": "消除棋盘",
+      "candidate": false,
+      "observe": [
+        "board",
+        "cleared"
+      ],
+      "hint": "交换相邻果，消掉柠檬",
+      "visible": []
+    },
+    {
+      "code": "merge.switch",
+      "engine": "merge",
+      "pattern": "switch",
+      "text": "合并同级果子",
+      "domain": "消除棋盘",
+      "candidate": false,
+      "observe": [
+        "board",
+        "destination"
+      ],
+      "hint": "合并同种同级，两个 2 合成皇冠",
+      "visible": []
+    },
+    {
+      "code": "merge.pulse",
+      "engine": "merge",
+      "pattern": "pulse",
+      "text": "连起同类满足指定请求",
+      "domain": "消除棋盘",
+      "candidate": false,
+      "observe": [
+        "wanted",
+        "earned"
+      ],
+      "hint": "选中青梨，沿相邻同种果连线",
+      "visible": []
+    },
+    {
+      "code": "settle.sweep",
+      "engine": "settle",
+      "pattern": "sweep",
+      "text": "选地建公园和住宅吸引居民",
+      "domain": "城市地块",
+      "candidate": false,
+      "observe": [
+        "tiles",
+        "population"
+      ],
+      "hint": "方向键选地，确认挑建筑",
+      "visible": [
+        "guest",
+        "budget"
+      ]
+    },
+    {
+      "code": "settle.switch",
+      "engine": "settle",
+      "pattern": "switch",
+      "text": "连通基地的生产设施",
+      "domain": "城市地块",
+      "candidate": false,
+      "observe": [
+        "networks",
+        "output"
+      ],
+      "hint": "方向键选地，确认挑建筑",
+      "visible": []
+    },
+    {
+      "code": "settle.pulse",
+      "engine": "settle",
+      "pattern": "pulse",
+      "text": "搭配住宅景观连成街区",
+      "domain": "城市地块",
+      "candidate": false,
+      "observe": [
+        "homes",
+        "streets"
+      ],
+      "hint": "方向键选地，确认挑建筑",
+      "visible": []
+    },
+    {
+      "code": "logic.sweep",
+      "engine": "logic",
+      "pattern": "sweep",
+      "text": "绕到箱子后面推入目标",
+      "domain": "机关棋盘",
+      "candidate": false,
+      "observe": [
+        "boxes",
+        "goals"
+      ],
+      "hint": "推蓝箱入金圈，卡住按撤销。",
+      "visible": []
+    },
+    {
+      "code": "logic.switch",
+      "engine": "logic",
+      "pattern": "switch",
+      "text": "按顺序踩踏板改变通路",
+      "domain": "机关棋盘",
+      "candidate": false,
+      "observe": [
+        "lit",
+        "closed"
+      ],
+      "hint": "先踩 1 号，桥会交替开。",
+      "visible": []
+    },
+    {
+      "code": "logic.pulse",
+      "engine": "logic",
+      "pattern": "pulse",
+      "text": "预判滑行到哪里停下",
+      "domain": "机关棋盘",
+      "candidate": false,
+      "observe": [
+        "player",
+        "current"
+      ],
+      "hint": "滑到头才停，停在金圈上。",
+      "visible": []
+    },
+    {
+      "code": "dispatch.sweep",
+      "engine": "dispatch",
+      "pattern": "sweep",
+      "text": "两艇合运或分头送货",
+      "domain": "两名信使",
+      "candidate": false,
+      "observe": [
+        "crew",
+        "assistTicks"
+      ],
+      "hint": "云桥重件要两艇合抬",
+      "visible": []
+    },
+    {
+      "code": "dispatch.switch",
+      "engine": "dispatch",
+      "pattern": "switch",
+      "text": "在备料和装箱间改派",
+      "domain": "两名信使",
+      "candidate": false,
+      "observe": [
+        "stock",
+        "transfers"
+      ],
+      "hint": "先派到果园和纸坊",
+      "visible": [
+        "budget"
+      ]
+    },
+    {
+      "code": "dispatch.pulse",
+      "engine": "dispatch",
+      "pattern": "pulse",
+      "text": "看预告提前派船",
+      "domain": "两名信使",
+      "candidate": false,
+      "observe": [
+        "upcoming",
+        "crew"
+      ],
+      "hint": "云桥开窗时要正好1艇",
+      "visible": []
+    },
+    {
+      "code": "construct.sweep",
+      "engine": "construct",
+      "pattern": "sweep",
+      "text": "搭桥连接发货点",
+      "domain": "海岛地块",
+      "candidate": false,
+      "observe": [
+        "connected",
+        "docks"
+      ],
+      "hint": "用桥板把邮局和礼屋连起来",
+      "visible": []
+    },
+    {
+      "code": "construct.switch",
+      "engine": "construct",
+      "pattern": "switch",
+      "text": "按轮廓搭拆岛形",
+      "domain": "海岛地块",
+      "candidate": false,
+      "observe": [
+        "shape",
+        "built"
+      ],
+      "hint": "照图拼草地，蝴蝶结对准花心",
+      "visible": []
+    },
+    {
+      "code": "construct.pulse",
+      "engine": "construct",
+      "pattern": "pulse",
+      "text": "筑堤隔出水池",
+      "domain": "海岛地块",
+      "candidate": false,
+      "observe": [
+        "openSea",
+        "water"
+      ],
+      "hint": "围住花，池水共3格，花也算",
+      "visible": []
+    },
+    {
+      "code": "expedition.sweep",
+      "engine": "expedition",
+      "pattern": "sweep",
+      "text": "留足氧气带货返回",
+      "domain": "返航背包",
+      "candidate": false,
+      "observe": [
+        "air",
+        "cargo"
+      ],
+      "hint": "浅贝一珠，深贝两珠 · 采后回船",
+      "visible": [
+        "aftermath"
+      ]
+    },
+    {
+      "code": "expedition.switch",
+      "engine": "expedition",
+      "pattern": "switch",
+      "text": "两种贝一起交回或寄存",
+      "domain": "返航背包",
+      "candidate": false,
+      "observe": [
+        "stock",
+        "load"
+      ],
+      "hint": "采日和月，回灯船配一对",
+      "visible": []
+    },
+    {
+      "code": "expedition.pulse",
+      "engine": "expedition",
+      "pattern": "pulse",
+      "text": "赶潮采贝或花氧气撬壳",
+      "domain": "返航背包",
+      "candidate": false,
+      "observe": [
+        "openSide",
+        "pried"
+      ],
+      "hint": "左边亮贝值两珠 · 采后回船",
+      "visible": []
+    },
+    {
+      "code": "deduce.sweep",
+      "engine": "deduce",
+      "pattern": "sweep",
+      "text": "对时后核对车程",
+      "domain": "线索与排除",
+      "candidate": false,
+      "observe": [
+        "clue",
+        "proof"
+      ],
+      "hint": "左右选 · 上下换步 · 确认",
+      "visible": []
+    },
+    {
+      "code": "deduce.switch",
+      "engine": "deduce",
+      "pattern": "switch",
+      "text": "比对图案和条纹",
+      "domain": "线索与排除",
+      "candidate": false,
+      "observe": [
+        "notes",
+        "proof"
+      ],
+      "hint": "左右选 · 上下换步 · 确认",
+      "visible": []
+    },
+    {
+      "code": "deduce.pulse",
+      "engine": "deduce",
+      "pattern": "pulse",
+      "text": "对照两条线的换乘记录",
+      "domain": "线索与排除",
+      "candidate": false,
+      "observe": [
+        "notes",
+        "options"
+      ],
+      "hint": "左右选 · 上下换步 · 确认",
+      "visible": []
+    },
+    {
+      "code": "aim.sweep",
+      "engine": "aim",
+      "pattern": "sweep",
+      "text": "跟随轨迹抓拍",
+      "domain": "观察与拍摄",
+      "candidate": false,
+      "observe": [
+        "subject",
+        "captured"
+      ],
+      "hint": "方向追踪金鸟，绿环亮时拍",
+      "visible": []
+    },
+    {
+      "code": "aim.switch",
+      "engine": "aim",
+      "pattern": "switch",
+      "text": "等目标露出再拍",
+      "domain": "观察与拍摄",
+      "candidate": false,
+      "observe": [
+        "visible",
+        "focus"
+      ],
+      "hint": "对准小精灵，避开叶片拍摄",
+      "visible": []
+    },
+    {
+      "code": "aim.pulse",
+      "engine": "aim",
+      "pattern": "pulse",
+      "text": "按顺序连拍光点",
+      "domain": "观察与拍摄",
+      "candidate": false,
+      "observe": [
+        "points",
+        "streak"
+      ],
+      "hint": "对准金色 1 号星，按序连线",
+      "visible": []
+    },
+    {
+      "code": "relay.sweep",
+      "engine": "relay",
+      "pattern": "sweep",
+      "text": "换人后让另一位过桥",
+      "domain": "双人轮流候选",
+      "candidate": true,
+      "observe": [
+        "actors",
+        "plates",
+        "open",
+        "latched"
+      ],
+      "hint": "走到发光踏板，帮阿栗开桥",
+      "visible": []
+    },
+    {
+      "code": "relay.switch",
+      "engine": "relay",
+      "pattern": "switch",
+      "text": "到同一渡口交灯并付路费",
+      "domain": "双人轮流候选",
+      "candidate": true,
+      "observe": [
+        "canPass",
+        "handed",
+        "energy"
+      ],
+      "hint": "两人走到同一渡口。数字是路费，留钱回亭",
+      "visible": []
+    },
+    {
+      "code": "relay.pulse",
+      "engine": "relay",
+      "pattern": "pulse",
+      "text": "两人轮流合拍划桨",
+      "domain": "双人轮流候选",
+      "candidate": true,
+      "observe": [
+        "landing",
+        "streak",
+        "rest"
+      ],
+      "hint": "团团来划，白箭头进绿区就按，金心能回体",
+      "visible": []
+    }
+  ],
+  "count": {
+    "same": 78,
+    "stages": 5982,
+    "rebuild": 18,
+    "rule": 2,
+    "reorder": 3,
+    "candidate": 1
+  },
+  "variants": {
+    "guest": [
+      "story.sweep",
+      "workshop.pulse",
+      "settle.sweep"
+    ],
+    "aftermath": [
+      "workshop.switch",
+      "tactics.sweep",
+      "deck.sweep",
+      "deck.switch",
+      "deck.pulse",
+      "expedition.sweep"
+    ],
+    "budget": [
+      "workshop.pulse",
+      "settle.sweep",
+      "dispatch.switch"
+    ]
+  },
+  "matrix": "c3a73ac7cde0aa2232e9a2e833505edd942ed816c1ca32e705884343ceb61c86",
+  "examples": [
+    {
+      "id": "reinvest",
+      "options": {
+        "world": "alpine",
+        "difficulty": "normal",
+        "target": 5,
+        "feel": "flow",
+        "seed": 128
+      },
+      "millisecondsPerKey": 400,
+      "a": {
+        "tape": {
+          "prior": "ARARDALARDARRARARDAR",
+          "common": "A",
+          "finish": "RRARDARRARARDA"
+        },
+        "variant": {
+          "before": {
+            "status": "playing",
+            "score": 3,
+            "station": "添炉",
+            "quoted": 4,
+            "cash": 9,
+            "raw": 1,
+            "stock": 0,
+            "upgrade": 6,
+            "level": 0,
+            "baseEligible": true,
+            "balance": 2,
+            "blocked": 0
+          },
+          "middle": [],
+          "after": {
+            "status": "playing",
+            "score": 3,
+            "station": "添炉",
+            "quoted": 4,
+            "cash": 3,
+            "raw": 1,
+            "stock": 0,
+            "upgrade": 6,
+            "level": 1,
+            "baseEligible": false,
+            "balance": 0,
+            "blocked": 0
+          },
+          "final": {
+            "status": "won",
+            "score": 5,
+            "station": "出售",
+            "quoted": 4,
+            "cash": 11,
+            "raw": 0,
+            "stock": 1,
+            "upgrade": 6,
+            "level": 1,
+            "baseEligible": false,
+            "balance": 2,
+            "blocked": 0
+          }
+        },
+        "ordinary": {
+          "before": {
+            "status": "playing",
+            "score": 3,
+            "station": "添炉",
+            "quoted": 4,
+            "cash": 9,
+            "raw": 1,
+            "stock": 0,
+            "upgrade": 6,
+            "level": 0,
+            "baseEligible": true,
+            "balance": null,
+            "blocked": 0
+          },
+          "middle": [],
+          "after": {
+            "status": "playing",
+            "score": 3,
+            "station": "添炉",
+            "quoted": 4,
+            "cash": 3,
+            "raw": 1,
+            "stock": 0,
+            "upgrade": 6,
+            "level": 1,
+            "baseEligible": false,
+            "balance": null,
+            "blocked": 0
+          },
+          "final": {
+            "status": "won",
+            "score": 5,
+            "station": "出售",
+            "quoted": 4,
+            "cash": 11,
+            "raw": 0,
+            "stock": 1,
+            "upgrade": 6,
+            "level": 1,
+            "baseEligible": false,
+            "balance": null,
+            "blocked": 0
+          }
+        }
+      },
+      "b": {
+        "tape": {
+          "prior": "ARARDALARDARRARARUAR",
+          "common": "A",
+          "finish": "RRARDARRARARDA"
+        },
+        "variant": {
+          "before": {
+            "status": "playing",
+            "score": 3,
+            "station": "添炉",
+            "quoted": 4,
+            "cash": 12,
+            "raw": 1,
+            "stock": 0,
+            "upgrade": 6,
+            "level": 0,
+            "baseEligible": true,
+            "balance": 1,
+            "blocked": 0
+          },
+          "middle": [],
+          "after": {
+            "status": "playing",
+            "score": 3,
+            "station": "添炉",
+            "quoted": 4,
+            "cash": 12,
+            "raw": 1,
+            "stock": 0,
+            "upgrade": 6,
+            "level": 0,
+            "baseEligible": true,
+            "balance": 1,
+            "blocked": 1
+          },
+          "final": {
+            "status": "won",
+            "score": 5,
+            "station": "出售",
+            "quoted": 4,
+            "cash": 16,
+            "raw": 1,
+            "stock": 0,
+            "upgrade": 6,
+            "level": 0,
+            "baseEligible": true,
+            "balance": 2,
+            "blocked": 1
+          }
+        },
+        "ordinary": {
+          "before": {
+            "status": "playing",
+            "score": 3,
+            "station": "添炉",
+            "quoted": 4,
+            "cash": 12,
+            "raw": 1,
+            "stock": 0,
+            "upgrade": 6,
+            "level": 0,
+            "baseEligible": true,
+            "balance": null,
+            "blocked": 0
+          },
+          "middle": [],
+          "after": {
+            "status": "playing",
+            "score": 3,
+            "station": "添炉",
+            "quoted": 4,
+            "cash": 6,
+            "raw": 1,
+            "stock": 0,
+            "upgrade": 6,
+            "level": 1,
+            "baseEligible": false,
+            "balance": null,
+            "blocked": 0
+          },
+          "final": {
+            "status": "won",
+            "score": 5,
+            "station": "出售",
+            "quoted": 4,
+            "cash": 14,
+            "raw": 0,
+            "stock": 1,
+            "upgrade": 6,
+            "level": 1,
+            "baseEligible": false,
+            "balance": null,
+            "blocked": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "neighbor",
+      "options": {
+        "world": "alpine",
+        "difficulty": "normal",
+        "target": 5,
+        "feel": "flow",
+        "seed": 128
+      },
+      "millisecondsPerKey": 400,
+      "a": {
+        "tape": {
+          "prior": "..LAUAUAUARAUA",
+          "common": "RDAUALAUARUAA",
+          "finish": "",
+          "plan": {
+            "water": 2,
+            "first": 6,
+            "next": 8,
+            "one": 1,
+            "both": 7,
+            "other": 3
+          }
+        },
+        "variant": {
+          "before": {
+            "status": "playing",
+            "score": 2,
+            "layout": "rock,home,water,empty,empty,empty,park,empty,empty,empty,rock,empty,empty,empty,empty",
+            "people": 2,
+            "money": 14,
+            "cursor": 2,
+            "limit": 7,
+            "spent": 3,
+            "original": "playing"
+          },
+          "middle": [
+            {
+              "status": "playing",
+              "score": 2,
+              "layout": "rock,home,water,empty,empty,empty,park,empty,park,empty,rock,empty,empty,empty,empty",
+              "people": 2,
+              "money": 13,
+              "cursor": 8,
+              "limit": 7,
+              "spent": 4,
+              "original": "playing"
+            },
+            {
+              "status": "playing",
+              "score": 4,
+              "layout": "rock,home,water,empty,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+              "people": 4,
+              "money": 11,
+              "cursor": 7,
+              "limit": 7,
+              "spent": 5,
+              "original": "playing"
+            },
+            {
+              "status": "won",
+              "score": 5,
+              "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+              "people": 6,
+              "money": 9,
+              "cursor": 3,
+              "limit": 7,
+              "spent": 6,
+              "original": "won"
+            }
+          ],
+          "after": {
+            "status": "won",
+            "score": 5,
+            "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+            "people": 6,
+            "money": 9,
+            "cursor": 3,
+            "limit": 7,
+            "spent": 6,
+            "original": "won"
+          },
+          "final": {
+            "status": "won",
+            "score": 5,
+            "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+            "people": 6,
+            "money": 9,
+            "cursor": 3,
+            "limit": 7,
+            "spent": 6,
+            "original": "won"
+          }
+        },
+        "ordinary": {
+          "before": {
+            "status": "playing",
+            "score": 2,
+            "layout": "rock,home,water,empty,empty,empty,park,empty,empty,empty,rock,empty,empty,empty,empty",
+            "people": 2,
+            "money": 14,
+            "cursor": 2,
+            "limit": null,
+            "spent": null,
+            "original": "playing"
+          },
+          "middle": [
+            {
+              "status": "playing",
+              "score": 2,
+              "layout": "rock,home,water,empty,empty,empty,park,empty,park,empty,rock,empty,empty,empty,empty",
+              "people": 2,
+              "money": 13,
+              "cursor": 8,
+              "limit": null,
+              "spent": null,
+              "original": "playing"
+            },
+            {
+              "status": "playing",
+              "score": 4,
+              "layout": "rock,home,water,empty,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+              "people": 4,
+              "money": 11,
+              "cursor": 7,
+              "limit": null,
+              "spent": null,
+              "original": "playing"
+            },
+            {
+              "status": "won",
+              "score": 5,
+              "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+              "people": 6,
+              "money": 9,
+              "cursor": 3,
+              "limit": null,
+              "spent": null,
+              "original": "won"
+            }
+          ],
+          "after": {
+            "status": "won",
+            "score": 5,
+            "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+            "people": 6,
+            "money": 9,
+            "cursor": 3,
+            "limit": null,
+            "spent": null,
+            "original": "won"
+          },
+          "final": {
+            "status": "won",
+            "score": 5,
+            "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+            "people": 6,
+            "money": 9,
+            "cursor": 3,
+            "limit": null,
+            "spent": null,
+            "original": "won"
+          }
+        }
+      },
+      "b": {
+        "tape": {
+          "prior": "LUADADADARUADA",
+          "common": "RDAUALAUARUAA",
+          "finish": "",
+          "plan": {
+            "water": 2,
+            "first": 6,
+            "next": 8,
+            "one": 1,
+            "both": 7,
+            "other": 3
+          }
+        },
+        "variant": {
+          "before": {
+            "status": "playing",
+            "score": 2,
+            "layout": "rock,home,water,empty,empty,empty,park,empty,empty,empty,rock,empty,empty,empty,empty",
+            "people": 2,
+            "money": 14,
+            "cursor": 2,
+            "limit": 7,
+            "spent": 5,
+            "original": "playing"
+          },
+          "middle": [
+            {
+              "status": "playing",
+              "score": 2,
+              "layout": "rock,home,water,empty,empty,empty,park,empty,park,empty,rock,empty,empty,empty,empty",
+              "people": 2,
+              "money": 13,
+              "cursor": 8,
+              "limit": 7,
+              "spent": 6,
+              "original": "playing"
+            },
+            {
+              "status": "playing",
+              "score": 4,
+              "layout": "rock,home,water,empty,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+              "people": 4,
+              "money": 11,
+              "cursor": 7,
+              "limit": 7,
+              "spent": 7,
+              "original": "playing"
+            },
+            {
+              "status": "lost",
+              "score": 5,
+              "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+              "people": 6,
+              "money": 9,
+              "cursor": 3,
+              "limit": 7,
+              "spent": 8,
+              "original": "won"
+            }
+          ],
+          "after": {
+            "status": "lost",
+            "score": 5,
+            "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+            "people": 6,
+            "money": 9,
+            "cursor": 3,
+            "limit": 7,
+            "spent": 8,
+            "original": "won"
+          },
+          "final": {
+            "status": "lost",
+            "score": 5,
+            "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+            "people": 6,
+            "money": 9,
+            "cursor": 3,
+            "limit": 7,
+            "spent": 8,
+            "original": "won"
+          }
+        },
+        "ordinary": {
+          "before": {
+            "status": "playing",
+            "score": 2,
+            "layout": "rock,home,water,empty,empty,empty,park,empty,empty,empty,rock,empty,empty,empty,empty",
+            "people": 2,
+            "money": 14,
+            "cursor": 2,
+            "limit": null,
+            "spent": null,
+            "original": "playing"
+          },
+          "middle": [
+            {
+              "status": "playing",
+              "score": 2,
+              "layout": "rock,home,water,empty,empty,empty,park,empty,park,empty,rock,empty,empty,empty,empty",
+              "people": 2,
+              "money": 13,
+              "cursor": 8,
+              "limit": null,
+              "spent": null,
+              "original": "playing"
+            },
+            {
+              "status": "playing",
+              "score": 4,
+              "layout": "rock,home,water,empty,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+              "people": 4,
+              "money": 11,
+              "cursor": 7,
+              "limit": null,
+              "spent": null,
+              "original": "playing"
+            },
+            {
+              "status": "won",
+              "score": 5,
+              "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+              "people": 6,
+              "money": 9,
+              "cursor": 3,
+              "limit": null,
+              "spent": null,
+              "original": "won"
+            }
+          ],
+          "after": {
+            "status": "won",
+            "score": 5,
+            "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+            "people": 6,
+            "money": 9,
+            "cursor": 3,
+            "limit": null,
+            "spent": null,
+            "original": "won"
+          },
+          "final": {
+            "status": "won",
+            "score": 5,
+            "layout": "rock,home,water,home,empty,empty,park,home,park,empty,rock,empty,empty,empty,empty",
+            "people": 6,
+            "money": 9,
+            "cursor": 3,
+            "limit": null,
+            "spent": null,
+            "original": "won"
+          }
+        }
+      }
+    },
+    {
+      "id": "bridge",
+      "options": {
+        "world": "alpine",
+        "difficulty": "normal",
+        "target": 5,
+        "feel": "flow",
+        "seed": 128
+      },
+      "millisecondsPerKey": 400,
+      "a": {
+        "tape": {
+          "prior": "R",
+          "common": "ARR",
+          "finish": "RRARRRRAR..RRARRRARRRARR..LLALLLLALLLAL..LLALLLLALLLAL..LLALLLALLLALL.."
+        },
+        "variant": {
+          "before": {
+            "status": "playing",
+            "score": 0,
+            "active": 1,
+            "positions": [
+              0,
+              1
+            ],
+            "plates": [
+              4,
+              1
+            ],
+            "gates": [
+              2,
+              4
+            ],
+            "open": [
+              true,
+              false
+            ],
+            "latched": [
+              false,
+              false
+            ],
+            "bumps": 0,
+            "steps": 1,
+            "energy": 16
+          },
+          "middle": [],
+          "after": {
+            "status": "playing",
+            "score": 0,
+            "active": 0,
+            "positions": [
+              2,
+              1
+            ],
+            "plates": [
+              4,
+              1
+            ],
+            "gates": [
+              2,
+              4
+            ],
+            "open": [
+              true,
+              false
+            ],
+            "latched": [
+              true,
+              false
+            ],
+            "bumps": 0,
+            "steps": 3,
+            "energy": 14
+          },
+          "final": {
+            "status": "won",
+            "score": 5,
+            "active": 1,
+            "positions": [
+              0,
+              0
+            ],
+            "plates": [
+              3,
+              2
+            ],
+            "gates": [
+              2,
+              4
+            ],
+            "open": [
+              true,
+              true
+            ],
+            "latched": [
+              true,
+              true
+            ],
+            "bumps": 0,
+            "steps": 10,
+            "energy": 7
+          }
+        }
+      },
+      "b": {
+        "tape": {
+          "prior": ".",
+          "common": "ARR",
+          "finish": "ARARRRARRRRAR..RRARRRARRRARR..LLALLLLALLLAL..LLALLLLALLLAL..LLALLLALLLALL.."
+        },
+        "variant": {
+          "before": {
+            "status": "playing",
+            "score": 0,
+            "active": 1,
+            "positions": [
+              0,
+              0
+            ],
+            "plates": [
+              4,
+              1
+            ],
+            "gates": [
+              2,
+              4
+            ],
+            "open": [
+              false,
+              false
+            ],
+            "latched": [
+              false,
+              false
+            ],
+            "bumps": 0,
+            "steps": 0,
+            "energy": 17
+          },
+          "middle": [],
+          "after": {
+            "status": "playing",
+            "score": 0,
+            "active": 0,
+            "positions": [
+              1,
+              0
+            ],
+            "plates": [
+              4,
+              1
+            ],
+            "gates": [
+              2,
+              4
+            ],
+            "open": [
+              false,
+              false
+            ],
+            "latched": [
+              false,
+              false
+            ],
+            "bumps": 1,
+            "steps": 1,
+            "energy": 15
+          },
+          "final": {
+            "status": "won",
+            "score": 5,
+            "active": 1,
+            "positions": [
+              0,
+              0
+            ],
+            "plates": [
+              3,
+              2
+            ],
+            "gates": [
+              2,
+              4
+            ],
+            "open": [
+              true,
+              true
+            ],
+            "latched": [
+              true,
+              true
+            ],
+            "bumps": 1,
+            "steps": 10,
+            "energy": 7
+          }
+        }
+      }
+    }
+  ],
+  "donors": {
+    "idle.switch": {
+      "tape": ".............RRALA",
+      "crystals": [
+        0,
+        1
+      ],
+      "sold": 1,
+      "level": 1,
+      "coins": [
+        5,
+        6,
+        13,
+        10
+      ],
+      "capacity": [
+        2,
+        4
+      ]
+    },
+    "collect.sweep": {
+      "request": {
+        "at": 6,
+        "kind": "tea"
+      },
+      "near": {
+        "at": 5,
+        "tape": "RRUA",
+        "score": 1,
+        "hp": 2
+      },
+      "far": {
+        "at": 0,
+        "tape": "LLLUA",
+        "score": 0,
+        "hp": 1
+      }
+    },
+    "logic.switch": {
+      "tape": "DDD",
+      "current": [
+        32,
+        18
+      ],
+      "closed": [
+        13,
+        31
+      ],
+      "score": 1
+    }
+  },
+  "negative": {
+    "pair": "rebuild",
+    "card": [
+      1,
+      2
+    ],
+    "bakery": [
+      1,
+      1
+    ],
+    "bakeryAllFieldsUnchanged": true
+  },
+  "selected": [
+    {
+      "world": "ink",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "snap",
+      "seed": 200,
+      "traces": "9062c5345b5ed9ff46e09cb45831cb6743860fd21179224751f534a1f8abbdbe"
+    },
+    {
+      "world": "ink",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "snap",
+      "seed": 657,
+      "traces": "d58aeee42269b60cec01cfcf7c69ea5173480f4f3372a657861fd1375ff3f15b"
+    },
+    {
+      "world": "ink",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "snap",
+      "seed": 1114,
+      "traces": "7b0b6ff8e8d1da48c152dc18d521643a950b14bb59bfc4381f2e710606293f25"
+    },
+    {
+      "world": "ink",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "flow",
+      "seed": 1571,
+      "traces": "64fe39844092a63c2823d4cbdeda3da0bcb24d171d70ecb2c230f7fe81c4006c"
+    },
+    {
+      "world": "ink",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "flow",
+      "seed": 2028,
+      "traces": "3f0bc433cdfe167ab82a752e56afb55f3fa749be85998b2c48a4459b8268f04b"
+    },
+    {
+      "world": "ink",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "flow",
+      "seed": 2485,
+      "traces": "cbf8df3bfd5f522c371fcc4c5385421d57c105e14cbc8766cd16aadb630bcf96"
+    },
+    {
+      "world": "ink",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "weight",
+      "seed": 2942,
+      "traces": "6988d848e37ebffec737983ea0850fbde5b5b472950aa092738ba502f28a7bfe"
+    },
+    {
+      "world": "ink",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "weight",
+      "seed": 3399,
+      "traces": "94d5110e53f6d5dc01fcee4520ecd21f590d71f2ddd844d0b4d874c5caf73eec"
+    },
+    {
+      "world": "ink",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "weight",
+      "seed": 3856,
+      "traces": "d0b00da8821169102b9c45ca98b88bcecfab195cf0f6bd168bbea7b3ad6a565d"
+    },
+    {
+      "world": "dusk",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "snap",
+      "seed": 4313,
+      "traces": "276568d5205f83488404bf431df95a3015538551bd6884d461e17c7da1b09b19"
+    },
+    {
+      "world": "dusk",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "snap",
+      "seed": 4770,
+      "traces": "05267c2c630dc9b494626560a7540d61bfcd82f1dcbccba03ccd88b77895291b"
+    },
+    {
+      "world": "dusk",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "snap",
+      "seed": 5227,
+      "traces": "9eb627fcd7bc7049492a4d4bb20b120e32ad3b90c9f475b2060bb78b8f8e1d80"
+    },
+    {
+      "world": "dusk",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "flow",
+      "seed": 5684,
+      "traces": "3e8f49f30886354827b4052e0c318fb192e40ef65a972e41ffbc25de0b7cb7c9"
+    },
+    {
+      "world": "dusk",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "flow",
+      "seed": 6141,
+      "traces": "d16af87136b9473663f880a30e5b246e7f313ec874a32c2334e36f8802f66021"
+    },
+    {
+      "world": "dusk",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "flow",
+      "seed": 6598,
+      "traces": "f92c4df852f903d4f958e40b4d251d9dfda8780229fcd38f3a21ed4d724f8831"
+    },
+    {
+      "world": "dusk",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "weight",
+      "seed": 7055,
+      "traces": "11803796a5e3261329629babb1a6df8daab793463eeecd77e479ced8804b210f"
+    },
+    {
+      "world": "dusk",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "weight",
+      "seed": 7512,
+      "traces": "0befddeb4a5dee539cd4b2a13a5aee9df188ce44cb9fa4d1f7440b64a4ce849d"
+    },
+    {
+      "world": "dusk",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "weight",
+      "seed": 7969,
+      "traces": "5cf58e8f34ecc8bd0cb2432baaa5da6a116e49fa2802652e94ed5051b0bb5eae"
+    },
+    {
+      "world": "alpine",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "snap",
+      "seed": 8426,
+      "traces": "e4ecd75d9af8902c159321e4a2417873107e30b512191afbd2a0f1028a61a2e2"
+    },
+    {
+      "world": "alpine",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "snap",
+      "seed": 8883,
+      "traces": "808460beb27a95287917d9801fd0832f63ff6ecd0621cc983e136996b1e15112"
+    },
+    {
+      "world": "alpine",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "snap",
+      "seed": 9340,
+      "traces": "8cc256741aec61435e680f9a075fd954c23d0a9e9096d64d488be056e208975e"
+    },
+    {
+      "world": "alpine",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "flow",
+      "seed": 9797,
+      "traces": "3e2a761f154aa0cb63b7c69c98e51a2cc5b88372e9afd5b3cd8c8fd19a301901"
+    },
+    {
+      "world": "alpine",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "flow",
+      "seed": 255,
+      "traces": "fbb48d94be3615d7e1192afd4bd1b1dd0ee26bd4fca12811f103254322ab9d26"
+    },
+    {
+      "world": "alpine",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "flow",
+      "seed": 712,
+      "traces": "f433c04f13735da71e419a3e553a5e4c7fa589bb85ca64d383167856dbc0242c"
+    },
+    {
+      "world": "alpine",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "weight",
+      "seed": 1169,
+      "traces": "1748eb2abb9cc6ecdf4c627ead1703cec91679d5473aa8376ca1df50b2fb8dbb"
+    },
+    {
+      "world": "alpine",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "weight",
+      "seed": 1626,
+      "traces": "789c66de14d797aadf8844ee84bcb6f016d42eaf4160bbb4df368b1d95a33e79"
+    },
+    {
+      "world": "alpine",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "weight",
+      "seed": 2083,
+      "traces": "8dd0e57a2f521aece982d82a66ad03d2d45546925bcb01c2c6a0739d205d68dc"
+    },
+    {
+      "world": "neon",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "snap",
+      "seed": 2540,
+      "traces": "1fcaa36cc2de6db55cf9c10fee826cfc259b3fbe871bc17d9933c7f8f22f545e"
+    },
+    {
+      "world": "neon",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "snap",
+      "seed": 2997,
+      "traces": "9cafb995edd3b4282b2a42e378cc3e214c40557dd32a88935cf93262a635b8e1"
+    },
+    {
+      "world": "neon",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "snap",
+      "seed": 3454,
+      "traces": "f1db0193c28db0813f720178a803e52f5573ba5b7aba9c1cbbc39944b90f2354"
+    },
+    {
+      "world": "neon",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "flow",
+      "seed": 3911,
+      "traces": "8841e2f61ec29d41069428555c24d43bec7883d9aeba33abc9560cf23507e733"
+    },
+    {
+      "world": "neon",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "flow",
+      "seed": 4368,
+      "traces": "e93089e7d4f443250c3e688c866f5845e49862bb65bb0a87b4a2ca6c1560d3be"
+    },
+    {
+      "world": "neon",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "flow",
+      "seed": 4825,
+      "traces": "8c0878824c63ff77b71460ee93f5e35bfba36512f658ae3937fd129e0b25ad24"
+    },
+    {
+      "world": "neon",
+      "difficulty": "easy",
+      "target": 5,
+      "feel": "weight",
+      "seed": 5282,
+      "traces": "79385fc6f7cf5e8b05b2fa80dfc264e18836b71fcc69c955c180677c6a23ec7e"
+    },
+    {
+      "world": "neon",
+      "difficulty": "normal",
+      "target": 5,
+      "feel": "weight",
+      "seed": 5739,
+      "traces": "b4f5e915adfe91d49dd7096a729b371ed659a33aacf390dfb7c29b856ac18ee9"
+    },
+    {
+      "world": "neon",
+      "difficulty": "hard",
+      "target": 5,
+      "feel": "weight",
+      "seed": 6196,
+      "traces": "eab535a405c637dcc89cea304407292d0c61223f441afa0385153a4fbe741ac2"
+    }
+  ]
+}

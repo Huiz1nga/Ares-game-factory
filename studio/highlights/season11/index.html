@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>这一步，你选哪边？ · 造场出品</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#212544;font:16px/1.5 "Microsoft YaHei",sans-serif}
+header{background:#212544;color:#fff8de}header div,main{margin:auto;max-width:1160px;padding:20px 30px}
+header div,.bar,section,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header strong{font-size:23px}header small{color:#ffd07e;font-weight:bold}header b{background:#fbd373;color:#14383b;border-radius:5px;margin-right:12px;padding:5px 9px;font-size:15px;vertical-align:middle}
+h1{font-size:clamp(21px,3vw,32px);line-height:1.26;margin:8px 0 12px;letter-spacing:-.03em}
+h2{font-size:17px;margin:0 0 5px}p{margin:0}small{font-size:14px}.muted{color:#516566}.line{justify-content:start;font-size:14px;font-weight:bold;color:#266560}
+#no{background:#be471d;color:white;border-radius:5px;padding:2px 8px}
+button{font:inherit;font-weight:700;border:1px solid #b6c9be;color:#163d39;background:#fffdf7;cursor:pointer;min-height:44px;border-radius:10px;padding:7px 14px;transition:background .15s}
+button:focus-visible{outline:3px solid #c75a26;outline-offset:2px}button:hover{background:#fff2bd}button:disabled{opacity:.55;cursor:default}
+.primary{background:#ffcb67;border-color:#dfa937;color:#202d26}.primary:hover{background:#ffd875}
+section{align-items:stretch;gap:22px}.media{flex:1;min-width:0}.screen{background:#132c33;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+video,canvas{display:block;width:100%;height:100%;object-fit:contain}
+[hidden]{display:none!important}.bar{padding:10px 0;font-size:15px}.bar b{white-space:nowrap;color:#10604b}#clock{padding:4px 9px;font-size:14px;white-space:nowrap;min-height:40px}
+aside{flex:0 0 305px;display:flex;flex-direction:column;gap:12px;padding:19px;background:#fffdf7;border:1px solid #d9daca;border-radius:16px}
+.actions{display:grid;gap:9px}.actions button{width:100%}.fork{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.fork button{font-size:14px;padding:8px 3px}aside hr{border:0;border-top:1px dashed #b6c9be;margin:2px 0}
+#note{font-size:15px;min-height:44px;color:#275a51}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+nav button{padding:6px;text-align:left;font-size:14px;border:2px solid transparent;overflow:hidden}
+nav button[aria-current=true]{border-color:#c4491f;background:#ffe4d1}
+nav img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:6px;margin-bottom:7px;background:#123d40}
+nav span{display:flex;justify-content:space-between;gap:6px;padding:0 3px}
+.pad{display:grid;grid-template-columns:repeat(4,1fr) 1.5fr;gap:7px;margin-top:5px}
+.pad button{touch-action:none;user-select:none;min-height:55px;font-size:22px;padding:5px;border-radius:13px}
+.pad button.held{background:#174d44;color:#fcf8de}
+.pad button:last-child{font-size:17px}.foot a{color:#00634b;font-weight:bold}.foot{margin-top:17px;font-size:14px;color:#536363}
+@media(max-width:860px){section{display:block}aside{margin-top:12px;gap:8px}nav{grid-template-columns:repeat(3,1fr)}.actions{grid-template-columns:1fr 1fr}.bar{font-size:14px}}
+@media(max-width:570px){header div,main{padding:12px}header strong{font-size:18px}header b{font-size:12px;padding:4px;margin-right:6px}header small{font-size:12px}h1{font-size:21px}
+aside{padding:12px;margin-top:4px}.screen{border-radius:10px}.line{font-size:13px}.bar{padding:8px 1px;gap:5px}.bar b{font-size:13px}
+nav{gap:5px;margin-top:12px}nav button{font-size:12px;padding:3px}.pad{margin-bottom:9px}.actions button{padding:7px 3px;font-size:15px}#note{font-size:14px;min-height:24px}}
+.bar{flex-wrap:wrap}#hint{flex:1;min-width:125px;line-height:1.4}#state{color:#343458}.primary{color:#261b07}button:active{transform:translateY(1px)}
+button.held{box-shadow:inset 0 0 0 2px #efbb4d}header small{letter-spacing:.04em}
+@media(max-width:570px){#type{white-space:nowrap}.line{gap:6px;flex-wrap:wrap}header small{font-size:11px}header div{gap:4px}#hint{font-size:12px}.fork button{font-size:13px}}
+
+#keys{display:grid;gap:5px;font-size:13px;font-weight:700;margin:3px 0}
+#keys div{display:flex;align-items:center;gap:6px;color:#515976}
+#keys b{color:#212544;min-width:2em}
+#keys kbd{font:inherit;min-width:2em;padding:3px 6px;text-align:center;border-radius:6px;color:#174d44;background:#e1ede6}
+#keys .omit{background:#ffe2ce;color:#8d3319}
+#keys .hit{background:#ffdb82;color:#2e2735}
+#keys .active kbd.past{box-shadow:inset 0 -3px 0 #257657}
+#keys .active kbd.omit.past{box-shadow:inset 0 -3px 0 #ba5026}
+#keys .active b{color:#007361}
+#carry{background:#194c42;color:white}
+#main[aria-pressed=true],#other[aria-pressed=true]{border-color:#155341;box-shadow:0 0 0 1px #155341}
+#other[aria-pressed=true]{border-color:#ba5026;box-shadow:0 0 0 1px #ba5026}
+main{max-width:1260px}section{gap:18px}aside{gap:10px}#note{min-height:3em}
+@media(max-width:570px){#note{min-height:0}#keys kbd{padding:2px 5px;min-width:1.8em}#keys div{gap:4px}aside{gap:6px}}
+
+#keys div{flex-wrap:wrap;gap:4px}
+#keys kbd{padding:2px 4px;min-width:20px}
+#keys .active kbd.now{outline:2px solid #163d39}
+#keys{line-height:1.3;font-size:12px}
+#note{margin-top:2px}
+#continue{font-size:13px}
+header{background:#143a3d}#no{background:#116752}
+nav button[aria-current=true]{border-color:#116752;background:#d9edda}
+@media (max-width:570px){header strong{font-size:16px}aside{gap:8px}#keys kbd{padding:3px 4px}header div{padding:14px 12px}}
+nav{max-width:790px;margin:15px auto}nav span{justify-content:center}header{background:#132b46}
+#clock{white-space:nowrap}#note{color:#174b49}
+@media(max-width:570px){header strong{font-size:15px}header div{padding:11px 9px}header small{font-size:12px}.pad button{min-height:52px}}
+</style></head><body>
+<header><div><strong><b>造场出品</b>这一步，你选哪边？</strong><small>第十一季</small></div></header>
+<main>
+<div class="line"><span id="no"></span><span id="author"></span><span id="type"></span></div>
+<h1 id="caption"></h1>
+<section><div class="media">
+<div class="screen"><video controls muted playsinline preload="metadata" aria-label="原速短片"></video><canvas width="960" height="540" aria-label="独立实机" hidden></canvas></div>
+<div class="bar"><b id="state"></b><span id="hint"></span><button id="clock" hidden>继续计时</button></div>
+<div class="pad" hidden aria-label="实机控制">
+<button data-bit="1">←</button><button data-bit="2">→</button><button data-bit="4">↑</button><button data-bit="8">↓</button><button class="primary" data-bit="16">确认</button>
+</div></div>
+<aside><div><h2>这步你来</h2><p id="challenge"></p></div>
+<div class="actions"><button class="primary" id="try">从这步接手</button><button id="now">从当前画面接手</button></div>
+<p id="note"></p>
+<hr><h2>同一刻，两种选法</h2>
+<div class="fork"><button id="main"></button><button id="other"></button></div>
+<div id="keys" aria-label="两条路的按键对比"></div>
+<button id="carry" hidden>顺着这条路玩</button>
+<div class="fork"><button id="back">回看短片</button><button id="reset">从头试玩</button></div>
+</aside></section>
+<nav aria-label="三段实机"></nav>
+<p class="foot"><a id="recipe" download>下载工作台配方</a> · 在工作台点「导入配方」，从开局改版。<br>方向键移动，空格对应右侧动作键。接手后首次操作开始计时。两条路从同一刻演示，彩色块标出按键差异。长按和等候的时长以秒计，提前结束即停。实机由造场编辑部按键脚本演示，使用造场原创规则与画面。本地试片不写入工作台历史。</p>
+</main><script src="./scenes.js"></script><script src="./player.js"></script></body></html>

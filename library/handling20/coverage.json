@@ -1,0 +1,1507 @@
+{
+  "stats": {
+    "catalog": 3341,
+    "apps": 2994,
+    "rawEn": 2979,
+    "rawZh": 2979,
+    "verifiedEn": 2932,
+    "verifiedZh": 2934,
+    "pairedName": 21,
+    "covered": 2934,
+    "rawRelations": 25,
+    "blocked": 0,
+    "conflicts": 0,
+    "bilingual": 9,
+    "direct": 3,
+    "ask": 13,
+    "types": {
+      "follow": 1,
+      "balance": 4,
+      "gentle": 3,
+      "direct": 2,
+      "cursor": 2,
+      "reverse": 1,
+      "rudder": 1,
+      "lift": 1,
+      "edge": 1
+    },
+    "used": {
+      "schinese": 12,
+      "english": 4
+    },
+    "selected": 16,
+    "indexHash": "12efa7a263bf054391da9b10ab9d0a89171984fdee925aaa6528ef27edf13c51"
+  },
+  "counts": {
+    "games": 3341,
+    "missingC": 667,
+    "onlyC": 286,
+    "proposals": 16,
+    "inGap": 10,
+    "onlyCProposed": 9,
+    "compatibleBefore": 6,
+    "toReview": 2,
+    "onlyCompare": 4,
+    "guardAsk": 16,
+    "hostConfirm": 16,
+    "hostAccept": 0,
+    "newAcceptedNow": 0
+  },
+  "trials": {
+    "setups": 24,
+    "relations": 11,
+    "pairs": 432,
+    "tracking": {
+      "same": 19,
+      "different": 29
+    },
+    "easyRescue": 8,
+    "reverseOff": 16
+  },
+  "cases": {
+    "follow-hard": {
+      "settings": {
+        "world": "alpine",
+        "seed": 29,
+        "difficulty": "hard",
+        "target": 7
+      },
+      "scene": "aim.sweep",
+      "runs": [
+        {
+          "kind": "track",
+          "reference": "flow",
+          "ticks": 63,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "aligned": 15,
+              "ready": 62,
+              "score": 1,
+              "missed": 0
+            },
+            {
+              "feel": "snap",
+              "aligned": 10,
+              "ready": null,
+              "score": 0,
+              "missed": 1
+            }
+          ]
+        },
+        {
+          "kind": "track",
+          "reference": "snap",
+          "ticks": 57,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "aligned": 10,
+              "ready": null,
+              "score": 0,
+              "missed": 1
+            },
+            {
+              "feel": "snap",
+              "aligned": 15,
+              "ready": 56,
+              "score": 1,
+              "missed": 0
+            }
+          ]
+        }
+      ]
+    },
+    "follow": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "aim.sweep",
+      "runs": [
+        {
+          "kind": "track",
+          "reference": "flow",
+          "ticks": 31,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "aligned": 12,
+              "ready": 30,
+              "score": 1,
+              "missed": 0
+            },
+            {
+              "feel": "snap",
+              "aligned": 15,
+              "ready": 27,
+              "score": 1,
+              "missed": 0
+            }
+          ]
+        },
+        {
+          "kind": "track",
+          "reference": "snap",
+          "ticks": 28,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "aligned": 10,
+              "ready": null,
+              "score": 0,
+              "missed": 1
+            },
+            {
+              "feel": "snap",
+              "aligned": 12,
+              "ready": 27,
+              "score": 1,
+              "missed": 0
+            }
+          ]
+        }
+      ]
+    },
+    "reverse": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "jump.pulse",
+      "runs": [
+        {
+          "kind": "reverse",
+          "n": 18,
+          "ticks": 42,
+          "outcomes": [
+            {
+              "feel": "weight",
+              "initialSpeed": 19.5,
+              "beforeReverse": 319,
+              "framesToNonpositive": 17,
+              "travel": 95.7,
+              "grounded": true
+            },
+            {
+              "feel": "flow",
+              "initialSpeed": 37.667,
+              "beforeReverse": 306,
+              "framesToNonpositive": 9,
+              "travel": 91.8,
+              "grounded": true
+            }
+          ]
+        },
+        {
+          "kind": "reverse",
+          "n": 21,
+          "ticks": 45,
+          "outcomes": [
+            {
+              "feel": "weight",
+              "initialSpeed": 19.5,
+              "beforeReverse": 319,
+              "framesToNonpositive": 18,
+              "travel": 112.108,
+              "grounded": false
+            },
+            {
+              "feel": "flow",
+              "initialSpeed": 37.667,
+              "beforeReverse": 306,
+              "framesToNonpositive": 9,
+              "travel": 107.1,
+              "grounded": true
+            }
+          ]
+        }
+      ]
+    },
+    "rudder": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "drive.sweep",
+      "runs": [
+        {
+          "kind": "release",
+          "n": 10,
+          "ticks": 34,
+          "outcomes": [
+            {
+              "feel": "weight",
+              "peak": 0.556,
+              "afterRelease": 0.242
+            },
+            {
+              "feel": "snap",
+              "peak": 0.914,
+              "afterRelease": 0.081
+            }
+          ]
+        }
+      ]
+    },
+    "height": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "jump.sweep",
+      "runs": [
+        {
+          "kind": "hold",
+          "n": 2,
+          "ticks": 36,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "height": 51
+            },
+            {
+              "feel": "snap",
+              "height": 51.594
+            }
+          ]
+        },
+        {
+          "kind": "hold",
+          "n": 36,
+          "ticks": 36,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "height": 142.633
+            },
+            {
+              "feel": "snap",
+              "height": 140.266
+            }
+          ]
+        }
+      ]
+    },
+    "lift": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "sport.pulse",
+      "runs": [
+        {
+          "kind": "hold",
+          "n": 16,
+          "ticks": 17,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "power": 0.181,
+              "shots": 1
+            },
+            {
+              "feel": "snap",
+              "power": 0.229,
+              "shots": 1
+            }
+          ]
+        },
+        {
+          "kind": "hold",
+          "n": 17,
+          "ticks": 17,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "power": 0.193,
+              "shots": 0
+            },
+            {
+              "feel": "snap",
+              "power": 0.244,
+              "shots": 0
+            }
+          ]
+        }
+      ]
+    },
+    "gentle": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "drive.sweep",
+      "runs": [
+        {
+          "kind": "release",
+          "n": 10,
+          "ticks": 34,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "peak": 0.683,
+              "afterRelease": 0.192
+            },
+            {
+              "feel": "snap",
+              "peak": 0.914,
+              "afterRelease": 0.081
+            }
+          ]
+        }
+      ]
+    },
+    "direct": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "survive.switch",
+      "runs": [
+        {
+          "kind": "reverse",
+          "n": 10,
+          "ticks": 34,
+          "outcomes": [
+            {
+              "feel": "snap",
+              "initialSpeed": 73.579,
+              "beforeReverse": 185.74,
+              "framesToNonpositive": 2,
+              "travel": 27.046,
+              "grounded": null
+            },
+            {
+              "feel": "flow",
+              "initialSpeed": 23.122,
+              "beforeReverse": 128.96,
+              "framesToNonpositive": 4,
+              "travel": 17.093,
+              "grounded": null
+            }
+          ]
+        }
+      ]
+    },
+    "cursor": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "aim.sweep",
+      "runs": [
+        {
+          "kind": "track",
+          "reference": "flow",
+          "ticks": 31,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "aligned": 12,
+              "ready": 30,
+              "score": 1,
+              "missed": 0
+            },
+            {
+              "feel": "snap",
+              "aligned": 15,
+              "ready": 27,
+              "score": 1,
+              "missed": 0
+            }
+          ]
+        },
+        {
+          "kind": "track",
+          "reference": "snap",
+          "ticks": 28,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "aligned": 10,
+              "ready": null,
+              "score": 0,
+              "missed": 1
+            },
+            {
+              "feel": "snap",
+              "aligned": 12,
+              "ready": 27,
+              "score": 1,
+              "missed": 0
+            }
+          ]
+        }
+      ]
+    },
+    "balance": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "jump.switch",
+      "runs": [
+        {
+          "kind": "reverse",
+          "n": 18,
+          "ticks": 42,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "initialSpeed": 37.667,
+              "beforeReverse": 306,
+              "framesToNonpositive": 9,
+              "travel": 91.8,
+              "grounded": true
+            },
+            {
+              "feel": "snap",
+              "initialSpeed": 73,
+              "beforeReverse": 332,
+              "framesToNonpositive": 5,
+              "travel": 99.6,
+              "grounded": true
+            }
+          ]
+        },
+        {
+          "kind": "reverse",
+          "n": 23,
+          "ticks": 47,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "initialSpeed": 37.667,
+              "beforeReverse": 306,
+              "framesToNonpositive": 9,
+              "travel": 117.3,
+              "grounded": true
+            },
+            {
+              "feel": "snap",
+              "initialSpeed": 73,
+              "beforeReverse": 332,
+              "framesToNonpositive": 6,
+              "travel": 130.05,
+              "grounded": false
+            }
+          ]
+        }
+      ]
+    },
+    "edge": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "jump.pulse",
+      "runs": [
+        {
+          "kind": "reverse",
+          "n": 18,
+          "ticks": 42,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "initialSpeed": 37.667,
+              "beforeReverse": 306,
+              "framesToNonpositive": 9,
+              "travel": 91.8,
+              "grounded": true
+            },
+            {
+              "feel": "snap",
+              "initialSpeed": 73,
+              "beforeReverse": 332,
+              "framesToNonpositive": 5,
+              "travel": 99.6,
+              "grounded": true
+            }
+          ]
+        },
+        {
+          "kind": "reverse",
+          "n": 21,
+          "ticks": 45,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "initialSpeed": 37.667,
+              "beforeReverse": 306,
+              "framesToNonpositive": 9,
+              "travel": 107.1,
+              "grounded": true
+            },
+            {
+              "feel": "snap",
+              "initialSpeed": 73,
+              "beforeReverse": 332,
+              "framesToNonpositive": 6,
+              "travel": 118.983,
+              "grounded": false
+            }
+          ]
+        }
+      ]
+    },
+    "redirect": {
+      "settings": {
+        "world": "neon",
+        "seed": 47,
+        "difficulty": "normal",
+        "target": 3
+      },
+      "scene": "jump.sweep",
+      "runs": [
+        {
+          "kind": "reverse",
+          "n": 10,
+          "ticks": 34,
+          "outcomes": [
+            {
+              "feel": "flow",
+              "initialSpeed": 28.167,
+              "beforeReverse": 281.667,
+              "framesToNonpositive": 10,
+              "travel": 46.944,
+              "grounded": false
+            },
+            {
+              "feel": "snap",
+              "initialSpeed": 53,
+              "beforeReverse": 332,
+              "framesToNonpositive": 7,
+              "travel": 55.333,
+              "grounded": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "steam-714010",
+      "stamp": "3k08sy-9a9ry6",
+      "title": "Aimlabs",
+      "rule": "zh.control20.follow.c31e98fa95d9",
+      "appid": 714010,
+      "url": "https://store.steampowered.com/app/714010/?l=schinese",
+      "locale": "schinese",
+      "digest": "c31e98fa95d9a0ebb63428d4c6805a44105a80f89e4a5efb505cbd05b95f0e90",
+      "nameCheck": "same",
+      "fragment": "c3bcd0500258d010597ae559e905ae108c133b6808650f4e11cdf8e8205c246a",
+      "type": "follow",
+      "at": 437,
+      "size": 17,
+      "words": [
+        "训练项目",
+        "跟枪",
+        "甩枪",
+        "目标切换"
+      ],
+      "also": [
+        {
+          "locale": "english",
+          "hash": "9045f4cea0c8438b9a7fe081cf30204bf04551bea2e9065e662e9073308e3879",
+          "fragment": "71d08fe4af2ac8cd67197406f7ae1b648f40cc7fc583859cb5f883a426035505",
+          "type": "follow",
+          "at": 1162,
+          "size": 76,
+          "words": [
+            "training tasks",
+            "tracking",
+            "flicking",
+            "target switching"
+          ]
+        }
+      ],
+      "controls": {
+        "scene": "aim.sweep",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "strong",
+        "relation": "跟随移动目标并修正位置",
+        "limit": "只试追踪修正。没有自动锁定，拍照判定和响应快慢由本局提供。"
+      },
+      "before": {
+        "gap": true,
+        "only": true,
+        "first": "aim.sweep",
+        "firstPass": true,
+        "matchingIndex": 0,
+        "matchingPass": true,
+        "cApproved": 0
+      },
+      "prior": "pass",
+      "withTerms": "pass",
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "unmeasured",
+      "group": "可送审",
+      "question": "平顺地追金鸟，在框内稳住再拍。想试平顺还是灵敏？"
+    },
+    {
+      "id": "steam-2744880",
+      "stamp": "150xn8r-3gi61j",
+      "title": "Climber Animals: Together",
+      "rule": "zh.control20.balance.4dfe1c3ab934",
+      "appid": 2744880,
+      "url": "https://store.steampowered.com/app/2744880/?l=schinese",
+      "locale": "schinese",
+      "digest": "4dfe1c3ab93460310fd11401d7ac9fa4ac3063d9cf0c8490594167ff6643f11e",
+      "nameCheck": "same",
+      "fragment": "62956137d06787481622b6ff8f020c98abb6905e30160b8bc2eb06caefb20099",
+      "type": "balance",
+      "at": 574,
+      "size": 10,
+      "words": [
+        "旋转",
+        "杆",
+        "保持",
+        "平衡"
+      ],
+      "also": [
+        {
+          "locale": "english",
+          "hash": "881335792f058ccdc3c300cdd9c188309cc9d511167ce7389e6b490bb5b3279c",
+          "fragment": "4c09901cd68be434542851d1e84fc9c70502ad86069769dbab51d388bd41c2ae",
+          "type": "balance",
+          "at": 1654,
+          "size": 35,
+          "words": [
+            "balance",
+            "spinning",
+            "poles"
+          ]
+        }
+      ],
+      "controls": {
+        "scene": "jump.switch",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "移动时要顾及平衡，避免失稳",
+        "limit": "只比较左右微调，没有搬运物、队友牵引或平衡模拟。"
+      },
+      "before": {
+        "gap": false,
+        "only": false,
+        "first": "jump.pulse",
+        "firstPass": true,
+        "matchingIndex": -1,
+        "matchingPass": false,
+        "cApproved": 1
+      },
+      "prior": "confirm",
+      "withTerms": null,
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "physics-without-momentum",
+      "group": "已有依据",
+      "question": null
+    },
+    {
+      "id": "steam-4009490",
+      "stamp": "1wmx97o-k8199s",
+      "title": "极地车旅",
+      "rule": "zh.control20.gentle.17ee0425bbe4",
+      "appid": 4009490,
+      "url": "https://store.steampowered.com/app/4009490/?l=schinese",
+      "locale": "schinese",
+      "digest": "17ee0425bbe4871aba9ccb9c84f69b0d8372911ea24a9116f25da61ac123b3e0",
+      "nameCheck": "same",
+      "fragment": "f2f5bd06318ce0fe9baec6ea7e85fbb27f34b77657e629bfb8fb329182d8c287",
+      "type": "gentle",
+      "at": 546,
+      "size": 13,
+      "words": [
+        "急转弯",
+        "货物",
+        "撒满"
+      ],
+      "also": [
+        {
+          "locale": "english",
+          "hash": "f11ba8b3dbaf286e37b90f333af3ab345e55092b248809524ac26a34ae6d0260",
+          "fragment": "47ed2d7ba017b72584f43d8c69a7ea8b13de3851cd87f13144c456ddbd35346e",
+          "type": "gentle",
+          "at": 1539,
+          "size": 40,
+          "words": [
+            "tight",
+            "turn",
+            "spread",
+            "haul"
+          ]
+        }
+      ],
+      "controls": {
+        "scene": "drive.sweep",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "转弯过急可能甩掉载荷",
+        "limit": "只借平缓过弯的想法，本局没有载荷，不能据此认定原车有惯性。"
+      },
+      "before": {
+        "gap": true,
+        "only": true,
+        "first": "drive.sweep",
+        "firstPass": true,
+        "matchingIndex": 0,
+        "matchingPass": true,
+        "cApproved": 0
+      },
+      "prior": "confirm",
+      "withTerms": "confirm",
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "physics-without-momentum",
+      "group": "仅供试选",
+      "question": "相同短按下，比较轻转和快转。想试平顺还是灵敏？"
+    },
+    {
+      "id": "steam-339340",
+      "stamp": "eyb3v9-l5sylo",
+      "title": "Resident Evil 0",
+      "rule": "en.control20.direct.4d9a9f5ce907",
+      "appid": 339340,
+      "url": "https://store.steampowered.com/app/339340/?l=english",
+      "locale": "english",
+      "digest": "4d9a9f5ce907e44b23d41bf33f6e1a1aa24d8cfb79f72d49734b55824ee18d2d",
+      "nameCheck": "same",
+      "fragment": "54b159869b0d4003df4f10f49ef6e8c7a44451ea474d63fcbeba0691325419c7",
+      "type": "direct",
+      "at": 2353,
+      "size": 53,
+      "words": [
+        "moves",
+        "direction",
+        "analogue stick"
+      ],
+      "also": [],
+      "controls": {
+        "scene": "survive.switch",
+        "feel": "snap",
+        "other": "flow",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "角色按摇杆所指方向移动",
+        "limit": "只能确认移动方向。本局用方向键，原作转身速度未知。"
+      },
+      "before": {
+        "gap": true,
+        "only": true,
+        "first": "story.switch",
+        "firstPass": true,
+        "matchingIndex": 3,
+        "matchingPass": false,
+        "cApproved": 0
+      },
+      "prior": "pass",
+      "withTerms": "pass",
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "unmeasured",
+      "group": "仅备选",
+      "question": null
+    },
+    {
+      "id": "steam-304240",
+      "stamp": "1cpf58m-1alv7oi",
+      "title": "Resident Evil",
+      "rule": "zh.control20.direct.fc2d1540dde2",
+      "appid": 304240,
+      "url": "https://store.steampowered.com/app/304240/?l=schinese",
+      "locale": "schinese",
+      "digest": "fc2d1540dde2f8b56d38ee40f67ec98b116cd288cf99d41043769e265548d3d3",
+      "nameCheck": "same",
+      "fragment": "252be5644c7dbe4d236316a385d95be7c355fa2003623f41f0c6b8feddcf6834",
+      "type": "direct",
+      "at": 488,
+      "size": 25,
+      "words": [
+        "按下",
+        "Analog Stick",
+        "方向",
+        "移动"
+      ],
+      "also": [
+        {
+          "locale": "english",
+          "hash": "0d95b9269c3874d4fafa050c483718ebb273ba1967f745ac4349d8b72bb14503",
+          "fragment": "ee05c7790bc92772c95a8e8d17c9cd6bfb09f620fb530fa48821d69d8d79ff4f",
+          "type": "direct",
+          "at": 1652,
+          "size": 55,
+          "words": [
+            "push",
+            "analog stick",
+            "move",
+            "direction"
+          ]
+        }
+      ],
+      "controls": {
+        "scene": "survive.switch",
+        "feel": "snap",
+        "other": "flow",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "角色按摇杆所指方向移动",
+        "limit": "只能确认移动方向。本局用方向键，原作转身速度未知。"
+      },
+      "before": {
+        "gap": true,
+        "only": true,
+        "first": "aim.sweep",
+        "firstPass": true,
+        "matchingIndex": 2,
+        "matchingPass": false,
+        "cApproved": 0
+      },
+      "prior": "pass",
+      "withTerms": "pass",
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "unmeasured",
+      "group": "仅备选",
+      "question": null
+    },
+    {
+      "id": "steam-3065870",
+      "stamp": "1616iqg-lzfjnz",
+      "title": "Varthos - Heir to the Throne",
+      "rule": "zh.control20.cursor.411dabd69a52",
+      "appid": 3065870,
+      "url": "https://store.steampowered.com/app/3065870/?l=schinese",
+      "locale": "schinese",
+      "digest": "411dabd69a527dac65fc5e09d6769cccdb8917b1fa58f58e5061d5897cf1e363",
+      "nameCheck": "same",
+      "fragment": "db2c71279f7915418c63ff5a327b69698cca9edadf900aeb71ce0dfde1fc02d2",
+      "type": "cursor",
+      "at": 502,
+      "size": 25,
+      "words": [
+        "WASD",
+        "移动",
+        "鼠标",
+        "精确瞄准"
+      ],
+      "also": [
+        {
+          "locale": "english",
+          "hash": "58ec7ac886dd0a81a634f6d70fc679f3a90ba8dcf14ffe9b1e0db057606e5854",
+          "fragment": "16ba868b087ca8ed6f22ebf78e84ad577865371498be2d81c6060054dc2f6c99",
+          "type": "cursor",
+          "at": 1526,
+          "size": 58,
+          "words": [
+            "WASD",
+            "movement",
+            "precise aiming",
+            "mouse"
+          ]
+        }
+      ],
+      "controls": {
+        "scene": "aim.sweep",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "手动移动光标对准目标",
+        "limit": "手动瞄准不能说明响应速度。这里用方向控制拍摄，不沿用原输入设备。"
+      },
+      "before": {
+        "gap": true,
+        "only": true,
+        "first": "survive.pulse",
+        "firstPass": true,
+        "matchingIndex": -1,
+        "matchingPass": false,
+        "cApproved": 0
+      },
+      "prior": "pass",
+      "withTerms": null,
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "unmeasured",
+      "group": "无对应分支",
+      "question": null
+    },
+    {
+      "id": "steam-5037200",
+      "stamp": "dg643k-1yoqg8m",
+      "title": "just volleyball",
+      "rule": "en.control20.cursor.0954b65f080e",
+      "appid": 5037200,
+      "url": "https://store.steampowered.com/app/5037200/?l=english",
+      "locale": "english",
+      "digest": "0954b65f080e9e8df43dc2a1c918a1efef79ca9e4d44c11ee3bd7952f634c811",
+      "nameCheck": "same",
+      "fragment": "12d47359e270df40caa678ccaa23ff29a7fdfc696d0fb1e3f17178bdcb5eb83b",
+      "type": "cursor",
+      "at": 421,
+      "size": 59,
+      "words": [
+        "cursor",
+        "aiming",
+        "manual",
+        "movement"
+      ],
+      "also": [],
+      "controls": {
+        "scene": "aim.sweep",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "手动移动光标对准目标",
+        "limit": "手动瞄准不能说明响应速度。这里用方向控制拍摄，不沿用原输入设备。"
+      },
+      "before": {
+        "gap": true,
+        "only": false,
+        "first": "",
+        "firstPass": false,
+        "matchingIndex": -1,
+        "matchingPass": false,
+        "cApproved": 0
+      },
+      "prior": "pass",
+      "withTerms": null,
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "unmeasured",
+      "group": "另缺前项",
+      "question": null
+    },
+    {
+      "id": "steam-4082750",
+      "stamp": "1b9mvkq-1c12enl",
+      "title": "圆木骑士 / Log Riders",
+      "rule": "zh.control20.reverse.62f44a93612d",
+      "appid": 4082750,
+      "url": "https://store.steampowered.com/app/4082750/?l=schinese",
+      "locale": "schinese",
+      "digest": "62f44a93612dfc9fc4699c9d3b80b4fc270f54703f0b35da2d7ab4349776ee26",
+      "nameCheck": "same",
+      "fragment": "ff818e19d2a9d706f9f87f1171dee582ab5575933f325abe89b03540f61740ec",
+      "type": "reverse",
+      "at": 145,
+      "size": 56,
+      "words": [
+        "控制",
+        "前后移动",
+        "同一方向",
+        "滚动",
+        "快",
+        "平衡"
+      ],
+      "also": [
+        {
+          "locale": "english",
+          "hash": "da043381e60be7905d939cecba5133efdf8114bebf19014bbdb4a83c1631dd67",
+          "fragment": "f961d9e43ac6746905c7b4039351d14df9ffd5b1a10cdc56e837bcd473c77b40",
+          "type": "reverse",
+          "at": 533,
+          "size": 233,
+          "words": [
+            "move",
+            "forward and backward",
+            "same direction",
+            "speed",
+            "balance"
+          ]
+        }
+      ],
+      "controls": {
+        "scene": "jump.pulse",
+        "feel": "weight",
+        "other": "flow",
+        "tempo": "steady",
+        "level": "strong",
+        "relation": "能前后移动，同向太久会失衡",
+        "limit": "只借控制速度和反向修正。没有双人配重或滚动物体，制动距离由本局设定。"
+      },
+      "before": {
+        "gap": true,
+        "only": true,
+        "first": "jump.pulse",
+        "firstPass": true,
+        "matchingIndex": 0,
+        "matchingPass": true,
+        "cApproved": 0
+      },
+      "prior": "confirm",
+      "withTerms": "pass",
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "physics-without-momentum",
+      "group": "可送审",
+      "question": "向右加速后提早按左，收在台边之前。想试偏重还是平顺？"
+    },
+    {
+      "id": "steam-3553350",
+      "stamp": "jvdgt3-166pnrb",
+      "title": "双人抬棺",
+      "rule": "zh.control20.balance.800206793d18",
+      "appid": 3553350,
+      "url": "https://store.steampowered.com/app/3553350/?l=schinese",
+      "locale": "schinese",
+      "digest": "800206793d18834da77e0dafb86529687160744a6d88d6031a9a730ed3be5a21",
+      "nameCheck": "same",
+      "fragment": "38e3f66ea25a48687ac9b4c80ab3d2a168e163e69f16c4d5c7201871f0bb27fc",
+      "type": "balance",
+      "at": 568,
+      "size": 31,
+      "words": [
+        "倾斜",
+        "调整",
+        "角度",
+        "翻出去"
+      ],
+      "also": [
+        {
+          "locale": "english",
+          "hash": "cd9e2c9f8326578bf9915f1aa133953e91f67a484c8f9fbdcd60136797f475bb",
+          "fragment": "93fb07bf7cb7398d41207522d103adc22d49c5d26657376fa97d4b9e3129edcf",
+          "type": "balance",
+          "at": 1615,
+          "size": 69,
+          "words": [
+            "Tilt",
+            "balance",
+            "coffin",
+            "tumbling"
+          ]
+        }
+      ],
+      "controls": {
+        "scene": "jump.switch",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "移动时要顾及平衡，避免失稳",
+        "limit": "只比较左右微调，没有搬运物、队友牵引或平衡模拟。"
+      },
+      "before": {
+        "gap": false,
+        "only": false,
+        "first": "jump.sweep",
+        "firstPass": true,
+        "matchingIndex": -1,
+        "matchingPass": false,
+        "cApproved": 3
+      },
+      "prior": "confirm",
+      "withTerms": null,
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "physics-without-momentum",
+      "group": "已有依据",
+      "question": null
+    },
+    {
+      "id": "steam-5455960",
+      "stamp": "1ocvni3-1cd9f0u",
+      "title": "Round and Round Inc.",
+      "rule": "en.control20.gentle.201b23c46984",
+      "appid": 5455960,
+      "url": "https://store.steampowered.com/app/5455960/?l=english",
+      "locale": "english",
+      "digest": "201b23c46984e08d31ebad684d27b821b89d004a991e0e0eb36abfc8829801f7",
+      "nameCheck": "same",
+      "fragment": "3ecf935880f63cc60047bb4be48bd57eef9853977e701b3589d802441568f891",
+      "type": "gentle",
+      "at": 1027,
+      "size": 34,
+      "words": [
+        "Turn",
+        "too hard",
+        "people",
+        "flying"
+      ],
+      "also": [],
+      "controls": {
+        "scene": "drive.sweep",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "转弯过急可能甩掉载荷",
+        "limit": "只借平缓过弯的想法，本局没有载荷，不能据此认定原车有惯性。"
+      },
+      "before": {
+        "gap": false,
+        "only": false,
+        "first": "idle.sweep",
+        "firstPass": true,
+        "matchingIndex": -1,
+        "matchingPass": false,
+        "cApproved": 1
+      },
+      "prior": "pass",
+      "withTerms": null,
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "unmeasured",
+      "group": "已有依据",
+      "question": null
+    },
+    {
+      "id": "steam-5074470",
+      "stamp": "1759p4e-17i70xf",
+      "title": "星海余烬：联合舰队",
+      "rule": "zh.control20.rudder.e4611fc24e70",
+      "appid": 5074470,
+      "url": "https://store.steampowered.com/app/5074470/?l=schinese",
+      "locale": "schinese",
+      "digest": "e4611fc24e70bfdc8903159e8b17f17f4f853f266833b7567204378ba52fb43c",
+      "nameCheck": "same",
+      "fragment": "fbcf33271f04d51c364bcf2bb200f91fedfec9f739ee0e60472db54e41962646",
+      "type": "rudder",
+      "at": 129,
+      "size": 11,
+      "words": [
+        "加速",
+        "时间",
+        "转向",
+        "预判"
+      ],
+      "also": [],
+      "controls": {
+        "scene": "drive.sweep",
+        "feel": "weight",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "strong",
+        "relation": "转向需要留出提前量",
+        "limit": "只试转向余量，提前量不能说明原作的阻力或回正速度。"
+      },
+      "before": {
+        "gap": false,
+        "only": false,
+        "first": "aim.sweep",
+        "firstPass": true,
+        "matchingIndex": -1,
+        "matchingPass": false,
+        "cApproved": 2
+      },
+      "prior": "pass",
+      "withTerms": null,
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "unmeasured",
+      "group": "已有依据",
+      "question": null
+    },
+    {
+      "id": "steam-4776500",
+      "stamp": "n62x78-c289bl",
+      "title": "一起搬家吧！Carry On Together",
+      "rule": "zh.control20.gentle.82584a75dfaa",
+      "appid": 4776500,
+      "url": "https://store.steampowered.com/app/4776500/?l=schinese",
+      "locale": "schinese",
+      "digest": "82584a75dfaa354653dd4915fec1bdbad04b15740a4827b3be88cb95d7031a8d",
+      "nameCheck": "same",
+      "fragment": "553d629992852bcc4f1eba5223877b83d896c79e26ea401b899b059dbd974e0f",
+      "type": "gentle",
+      "at": 397,
+      "size": 14,
+      "words": [
+        "急转弯",
+        "货物",
+        "飞出去"
+      ],
+      "also": [
+        {
+          "locale": "english",
+          "hash": "ba821647d2038792520903bef81ee720f4119760d35afb3bcf62c22d6e1e4917",
+          "fragment": "7e5f12a0a0e5beeac75da49ed3093db8cff6d83c6aa332db73476ee02177748e",
+          "type": "gentle",
+          "at": 1042,
+          "size": 40,
+          "words": [
+            "sharp",
+            "turn",
+            "cargo",
+            "flies"
+          ]
+        }
+      ],
+      "controls": {
+        "scene": "drive.sweep",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "转弯过急可能甩掉载荷",
+        "limit": "只借平缓过弯的想法，本局没有载荷，不能据此认定原车有惯性。"
+      },
+      "before": {
+        "gap": false,
+        "only": false,
+        "first": "quest.sweep",
+        "firstPass": false,
+        "matchingIndex": 1,
+        "matchingPass": false,
+        "cApproved": 1
+      },
+      "prior": "confirm",
+      "withTerms": "confirm",
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "physics-without-momentum",
+      "group": "已有依据",
+      "question": null
+    },
+    {
+      "id": "steam-1061090",
+      "stamp": "lqst2s-1nweyu",
+      "title": "跳跃之王",
+      "rule": "zh.control20.lift.0845f8397f10",
+      "appid": 1061090,
+      "url": "https://store.steampowered.com/app/1061090/?l=schinese",
+      "locale": "schinese",
+      "digest": "0845f8397f104b62269fa207f3e451699c0021832fbaa7fac418e4ecf3d74294",
+      "nameCheck": "same",
+      "fragment": "2383d284d1c2c5b5826a3dc465ab2ff45d122b88c047d3acd95117f84065c6ca",
+      "type": "lift",
+      "at": 271,
+      "size": 21,
+      "words": [
+        "按住",
+        "蓄力",
+        "松开",
+        "跳起"
+      ],
+      "also": [
+        {
+          "locale": "english",
+          "hash": "af7e1267889574bd8a4e755529c85b1745db5e14516934d5f2f6ba040de8d065",
+          "fragment": "3ec737b7bc030302bdbe6fd0a34e5e4824aab1dc0130f16f8e7c46715e324f7a",
+          "type": "lift",
+          "at": 873,
+          "size": 34,
+          "words": [
+            "Hold",
+            "charge",
+            "release",
+            "leap"
+          ]
+        }
+      ],
+      "controls": {
+        "scene": "sport.pulse",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "按住积蓄力度，松开触发",
+        "limit": "只试按住和松开的顺序，动作换成出球。本局的跳跃按下就起跳。"
+      },
+      "before": {
+        "gap": false,
+        "only": false,
+        "first": "jump.pulse",
+        "firstPass": true,
+        "matchingIndex": -1,
+        "matchingPass": false,
+        "cApproved": 1
+      },
+      "prior": "pass",
+      "withTerms": null,
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "unmeasured",
+      "group": "已有依据",
+      "question": null
+    },
+    {
+      "id": "steam-4286040",
+      "stamp": "j70oiq-6vogt8",
+      "title": "Unicycle Together",
+      "rule": "zh.control20.balance.b6b4d7c0a368",
+      "appid": 4286040,
+      "url": "https://store.steampowered.com/app/4286040/?l=schinese",
+      "locale": "schinese",
+      "digest": "b6b4d7c0a368cb0708f73ed298248627070645efb4e2e9e91888aa47742aec4d",
+      "nameCheck": "same",
+      "fragment": "db89a07867762296a3546fea9a918467a1b8a7fe36d2157ba9817617f96c5171",
+      "type": "balance",
+      "at": 268,
+      "size": 20,
+      "words": [
+        "独轮车",
+        "保持",
+        "平衡",
+        "扔给"
+      ],
+      "also": [],
+      "controls": {
+        "scene": "jump.switch",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "移动时要顾及平衡，避免失稳",
+        "limit": "只比较左右微调，没有搬运物、队友牵引或平衡模拟。"
+      },
+      "before": {
+        "gap": true,
+        "only": true,
+        "first": "jump.switch",
+        "firstPass": true,
+        "matchingIndex": 0,
+        "matchingPass": true,
+        "cApproved": 0
+      },
+      "prior": "pass",
+      "withTerms": "pass",
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "unmeasured",
+      "group": "仅供试选",
+      "question": "试试平缓微调，在平台边缘停稳。想试平顺还是灵敏？"
+    },
+    {
+      "id": "steam-3883760",
+      "stamp": "xeggp-1hg6fru",
+      "title": "Stretcher Together",
+      "rule": "zh.control20.balance.378032c322cd",
+      "appid": 3883760,
+      "url": "https://store.steampowered.com/app/3883760/?l=schinese",
+      "locale": "schinese",
+      "digest": "378032c322cd665484c8d6018b15713ebe306d442aa945e4cccae8fdd926dd78",
+      "nameCheck": "same",
+      "fragment": "afbad68d73e6201dab7babcfeef47739ffa2a5dbd404af0913d44833c3f47ec3",
+      "type": "balance",
+      "at": 148,
+      "size": 23,
+      "words": [
+        "保持",
+        "担架",
+        "平衡",
+        "折返"
+      ],
+      "also": [],
+      "controls": {
+        "scene": "jump.switch",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "移动时要顾及平衡，避免失稳",
+        "limit": "只比较左右微调，没有搬运物、队友牵引或平衡模拟。"
+      },
+      "before": {
+        "gap": true,
+        "only": true,
+        "first": "jump.switch",
+        "firstPass": true,
+        "matchingIndex": 0,
+        "matchingPass": true,
+        "cApproved": 0
+      },
+      "prior": "confirm",
+      "withTerms": "pass",
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "physics-without-momentum",
+      "group": "仅供试选",
+      "question": "试试平缓微调，在平台边缘停稳。想试平顺还是灵敏？"
+    },
+    {
+      "id": "steam-2000770",
+      "stamp": "zcl36w-k3q7uk",
+      "title": "Ballance",
+      "rule": "en.control20.edge.493f170c36ba",
+      "appid": 2000770,
+      "url": "https://store.steampowered.com/app/2000770/?l=english",
+      "locale": "english",
+      "digest": "493f170c36bac9b7f0e1160079d3650e1f3f846dbdee56ce964e725cb9388f98",
+      "nameCheck": "same",
+      "fragment": "90b6f8ad911ee685d2c5b47b3c520ce6105cc0bfa6a46172cb120929c7d3603f",
+      "type": "edge",
+      "at": 961,
+      "size": 75,
+      "words": [
+        "Navigate",
+        "platforms",
+        "ramps",
+        "falling off"
+      ],
+      "also": [],
+      "controls": {
+        "scene": "jump.pulse",
+        "feel": "flow",
+        "other": "snap",
+        "tempo": "steady",
+        "level": "partial",
+        "relation": "通过斜坡和平台时要避免掉下",
+        "limit": "只借别掉下去的目标，本局没有斜坡或重心模拟，不能推断原作惯性。"
+      },
+      "before": {
+        "gap": true,
+        "only": true,
+        "first": "jump.pulse",
+        "firstPass": true,
+        "matchingIndex": 0,
+        "matchingPass": true,
+        "cApproved": 0
+      },
+      "prior": "confirm",
+      "withTerms": "confirm",
+      "guard": "ask",
+      "guardCode": "prior-confirm",
+      "official": "confirm",
+      "issue": "physics-without-momentum",
+      "group": "仅供试选",
+      "question": "试着靠短按调整离台边的距离。想试平顺还是灵敏？"
+    }
+  ]
+}

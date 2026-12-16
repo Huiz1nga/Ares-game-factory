@@ -1,0 +1,5328 @@
+{
+  "start": "2026-12-15T01:01:44.442Z",
+  "end": "2026-12-15T01:01:45.084Z",
+  "stats": {
+    "total": 5400,
+    "actual": 5400,
+    "maxChars": [
+      17,
+      16,
+      18
+    ],
+    "group": 75,
+    "routes": 150,
+    "changedOrHiddenRoutes": 142,
+    "staticRoutes": [
+      "circuit.sweep:B",
+      "circuit.switch:B",
+      "circuit.pulse:B",
+      "tactics.sweep:B",
+      "tactics.switch:B",
+      "tactics.pulse:B",
+      "aim.sweep:B",
+      "aim.pulse:B"
+    ],
+    "sameOpening": [
+      "jump.sweep",
+      "jump.switch",
+      "jump.pulse",
+      "workshop.sweep",
+      "idle.sweep",
+      "idle.switch",
+      "idle.pulse",
+      "dispatch.switch"
+    ],
+    "changed": 58,
+    "neverChangedOrHidden": []
+  },
+  "source": {
+    "index.mjs": "97a8beaee4738ea2e53dbcedd9061da52b7ba1bc1310b2b183936e4f536d8856",
+    "probe.mjs": "2ea1ce32526bf65eaaacb2efb511ab2fa727f46cc21c100475d0a3cb97fbb408",
+    "../runtime.mjs": "b7df30931875f420bda2d60686c3f287c10ae49894421fae95586c7c21c473be",
+    "../finish.mjs": "5610ba7a7f63566eacc0e4a33b7483ee2f9dbd71100fe5edcd227ea09702d37b",
+    "../../../production/goals/index.mjs": "8e65f048c57c02a77efc1046b1abc02267c212501280506e988636e25b2fa72d",
+    "../../../checks/phase6/first-decision/index.mjs": "23dbe0d8b02d026f079e5f0d12351e48bc00915a4d54545147d5a9705c0af54b",
+    "../../../checks/phase6/first-decision/facts.mjs": "26af97d055fce32c20704d24d1f60fcb163929ff6ae0763cde1a5464b12fd463",
+    "../../../checks/phase6/first-decision/takes.mjs": "c1961d7487e44b953042ac3051ae672a722fc03147e6b7c2d220d310bacda59f",
+    "../../../checks/phase6/first-decision/group.json": "2a8dd6b8cc654ae0012ff311c97f9270fb83be998e32ea072a832ed0b1f15cf6",
+    "../../../checks/phase6/first-decision/observations.json": "520f4e41141a86b58bceba6a18e4c5224262cc441cdc596a1c4e263ee62e88f2",
+    "../../../production/forge/drive/index.mjs": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+    "../../../production/forge/jump/index.mjs": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+    "../../../production/forge/fly/index.mjs": "6fb2cac567b878e9f17339966da161cab04a6c6868f9a01b4bb98a97d0f7e708",
+    "../../../production/forge/traverse/index.mjs": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+    "../../../production/forge/survive/index.mjs": "4ffb5a45dacbc1374a7953b9c6d75f6076181a74c5faa5a1ce6896eb6cab6d65",
+    "../../../production/forge/circuit/index.mjs": "c85662ba7f0b7f5dd89a005aacffd821661c3e37ce295cf352356ed9226e61ea",
+    "../../../production/forge/story/index.mjs": "3ad8291665c0d7a6d5a412a80aac20a9162fe35abbeb801de6df69e314b66098",
+    "../../../production/forge/workshop/index.mjs": "4ffee72011ba4eecbdd131546436fc904fae47862c1bf9ed3435772f2e6fd807",
+    "../../../production/forge/tactics/index.mjs": "b4af3624af930f7f1b5a1c0e825236e8fb6da626cc5087d250601b6f9d280624",
+    "../../../production/forge/deck/index.mjs": "b6e37a2a3c40a0f54727fdb033187f570a8975b6706a4a0e8dc102aa5326ecd4",
+    "../../../production/forge/collect/index.mjs": "1d80b008698c48edb41a8541b4871c75d8a5e7be707dadb69b04f16d33065712",
+    "../../../production/forge/duel/index.mjs": "93efe9423a7ee2bdc1bc737eb1d6a771ba3396eda7d7393470acdc2ceb0335c8",
+    "../../../production/forge/pulse/index.mjs": "10fae0fb4687670f863ff4486d40a88b833078871dd454f1d94ab007c1df82f1",
+    "../../../production/forge/stealth/index.mjs": "a9545c91aa7f2c319a2382fd5e0d6d67946e475e473be7407c374918db30a4ba",
+    "../../../production/forge/quest/index.mjs": "dd295e598103a42a9b678082b1fd2959dfc6111bb8bdec1d7119963f0c41c60c",
+    "../../../production/forge/idle/index.mjs": "89e4dcd4a9b281e12d655673fa3a39a7b8e4cc30b762afe9b54d5b1227559547",
+    "../../../production/forge/sport/index.mjs": "44c20579443cb9c08fb1ef7b63f3d3c9b45b89a127a7066a2044282df0848b00",
+    "../../../production/forge/merge/index.mjs": "2d2700dafcfc000bbed88e13708967b348f517175e74f3f8bd81588809fdbcbc",
+    "../../../production/forge/settle/index.mjs": "5c523c0c85706aacccd11e760517303de32b556fe0ac21b3db12454be5f37b6f",
+    "../../../production/forge/logic/index.mjs": "fb79d5325c4c71a308d42f2801357439bc17a4f0940bf5385abfb0c77792e414",
+    "../../../production/forge/dispatch/index.mjs": "5848718919bc407166791e3173acfa7841d5b10267d89e36eaea7e1527c2ef45",
+    "../../../production/forge/construct/index.mjs": "f68db46d7c0a15dd6f60a51b21622ada58fe13bcab6584827fa128753317d936",
+    "../../../production/forge/expedition/index.mjs": "cffdc848c4bf8d72015baa89d4f6a08e6f250a91256a6acd3464a9c3cc18d119",
+    "../../../production/forge/deduce/index.mjs": "f51e8b11f836f4edb24c73b9c0ce407b58b1ef52e3b4cbed0c6a82ee9dced329",
+    "../../../production/forge/aim/index.mjs": "49b7b1413b61084718085ed7e97b453de1617696b9fff72907f7c114f2f977d5"
+  },
+  "groupSha": "2a8dd6b8cc654ae0012ff311c97f9270fb83be998e32ea072a832ed0b1f15cf6",
+  "seeds": [
+    1,
+    2,
+    7,
+    89,
+    233,
+    1469,
+    7811,
+    9999
+  ],
+  "levels": [
+    "easy",
+    "normal",
+    "hard"
+  ],
+  "targets": [
+    3,
+    5,
+    7
+  ],
+  "omissions": [],
+  "rows": [
+    {
+      "key": "drive.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "前方左弯，先怎么过？",
+        "check": "轻点左转，松开回正，沿路过门",
+        "limit": "当前时速72，先别急着加速"
+      },
+      "seen": 6,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "前方左弯，先怎么过？",
+              "check": "轻点左转，松开回正，沿路过门",
+              "limit": "当前时速73，先别急着加速"
+            }
+          },
+          "hidden": 300
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "前方左弯，先怎么过？",
+              "check": "轻点左转，松开回正，沿路过门",
+              "limit": "当前时速73，先别急着加速"
+            }
+          },
+          "hidden": 256
+        }
+      ],
+      "actions": [
+        "分段回正",
+        "不碰方向"
+      ],
+      "ends": [
+        "通过 1 道门",
+        "驶离道路 · 0 分"
+      ]
+    },
+    {
+      "key": "drive.switch",
+      "kind": "原序默认",
+      "first": {
+        "question": "前方左弯，先怎么过？",
+        "check": "轻点左转，松开回正，沿路过门",
+        "limit": "当前时速72，先别急着加速"
+      },
+      "seen": 6,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "前方左弯，先怎么过？",
+              "check": "轻点左转，松开回正，沿路过门",
+              "limit": "当前时速73，先别急着加速"
+            }
+          },
+          "hidden": 223
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "前方左弯，先怎么过？",
+              "check": "轻点左转，松开回正，沿路过门",
+              "limit": "当前时速73，先别急着加速"
+            }
+          },
+          "hidden": 211
+        }
+      ],
+      "actions": [
+        "分段回正",
+        "不碰方向"
+      ],
+      "ends": [
+        "通过 1 道门",
+        "驶离道路 · 0 分"
+      ]
+    },
+    {
+      "key": "drive.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "前方左弯，先怎么过？",
+        "check": "轻点左转，松开回正，沿路过门",
+        "limit": "当前时速72，先别急着加速"
+      },
+      "seen": 6,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "前方左弯，先怎么过？",
+              "check": "轻点左转，松开回正，沿路过门",
+              "limit": "当前时速73，先别急着加速"
+            }
+          },
+          "hidden": 209
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "前方左弯，先怎么过？",
+              "check": "轻点左转，松开回正，沿路过门",
+              "limit": "当前时速73，先别急着加速"
+            }
+          },
+          "hidden": 202
+        }
+      ],
+      "actions": [
+        "分段回正",
+        "不碰方向"
+      ],
+      "ends": [
+        "通过 1 道门",
+        "驶离道路 · 0 分"
+      ]
+    },
+    {
+      "key": "jump.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "下一座台在右上方，何时起跳？",
+        "check": "往右助跑，离开平台前按住跳",
+        "limit": "摘星后还要落稳，跑过头会掉下去"
+      },
+      "seen": 1,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "正往右跑，准备起跳吗？",
+              "check": "看脚下边缘，按住跳跃",
+              "limit": "落稳前还能用左右修正"
+            }
+          },
+          "hidden": 21
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "正往右跑，准备起跳吗？",
+              "check": "看脚下边缘，按住跳跃",
+              "limit": "落稳前还能用左右修正"
+            }
+          },
+          "hidden": 28
+        }
+      ],
+      "actions": [
+        "助跑后长按跳",
+        "跑到边缘不跳"
+      ],
+      "ends": [
+        "摘星 1 · 落台 1 次",
+        "掉下平台"
+      ]
+    },
+    {
+      "key": "jump.switch",
+      "kind": "原序默认",
+      "first": {
+        "question": "下一座台在右上方，何时起跳？",
+        "check": "往右助跑，离开平台前按住跳",
+        "limit": "摘星后还要落稳，跑过头会掉下去"
+      },
+      "seen": 1,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "正往右跑，准备起跳吗？",
+              "check": "看脚下边缘，按住跳跃",
+              "limit": "落稳前还能用左右修正"
+            }
+          },
+          "hidden": 21
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "正往右跑，准备起跳吗？",
+              "check": "看脚下边缘，按住跳跃",
+              "limit": "落稳前还能用左右修正"
+            }
+          },
+          "hidden": 30
+        }
+      ],
+      "actions": [
+        "助跑后长按跳",
+        "跑到边缘不跳"
+      ],
+      "ends": [
+        "摘星 1 · 落台 1 次",
+        "掉下平台"
+      ]
+    },
+    {
+      "key": "jump.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "下一座台在右上方，何时起跳？",
+        "check": "往右助跑，离开平台前按住跳",
+        "limit": "摘星后还要落稳，跑过头会掉下去"
+      },
+      "seen": 1,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "正往右跑，准备起跳吗？",
+              "check": "看脚下边缘，按住跳跃",
+              "limit": "落稳前还能用左右修正"
+            }
+          },
+          "hidden": 21
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "正往右跑，准备起跳吗？",
+              "check": "看脚下边缘，按住跳跃",
+              "limit": "落稳前还能用左右修正"
+            }
+          },
+          "hidden": 28
+        }
+      ],
+      "actions": [
+        "助跑后长按跳",
+        "跑到边缘不跳"
+      ],
+      "ends": [
+        "摘星 1 · 落台 1 次",
+        "掉下平台"
+      ]
+    },
+    {
+      "key": "fly.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "金环偏右上，先往哪修？",
+        "check": "往右上飞，让白点进环后松手",
+        "limit": "穿过才计分，提速会缩短调整时间"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 32,
+            "q": {
+              "question": "白点进环了，能稳住吗？",
+              "check": "松开方向，看是否穿过金环",
+              "limit": "对准不等于已经穿过"
+            }
+          },
+          "hidden": 274
+        },
+        {
+          "changed": {
+            "frame": 305,
+            "q": {
+              "question": "金环偏右下，先往哪修？",
+              "check": "往右下飞，让白点进环后松手",
+              "limit": "穿过才计分，提速会缩短调整时间"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "斜向右上",
+        "直飞"
+      ],
+      "ends": [
+        "穿过 1 环 · 漏掉 0 环",
+        "穿过 0 环 · 漏掉 1 环"
+      ]
+    },
+    {
+      "key": "fly.switch",
+      "kind": "自定",
+      "first": {
+        "question": "金环偏右上，先往哪修？",
+        "check": "往右上飞，让白点进环后松手",
+        "limit": "穿过才计分，提速会缩短调整时间"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 37,
+            "q": {
+              "question": "白点进环了，能稳住吗？",
+              "check": "松开方向，看是否穿过金环",
+              "limit": "对准不等于已经穿过"
+            }
+          },
+          "hidden": 274
+        },
+        {
+          "changed": {
+            "frame": 305,
+            "q": {
+              "question": "金环偏左下，先往哪修？",
+              "check": "往左下飞，让白点进环后松手",
+              "limit": "穿过才计分，提速会缩短调整时间"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "斜向右上",
+        "直飞"
+      ],
+      "ends": [
+        "穿过 1 环 · 漏掉 0 环",
+        "穿过 0 环 · 漏掉 1 环"
+      ]
+    },
+    {
+      "key": "fly.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "金环偏右上，先往哪修？",
+        "check": "往右上飞，让白点进环后松手",
+        "limit": "穿过才计分，提速会缩短调整时间"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 44,
+            "q": {
+              "question": "白点进环了，能稳住吗？",
+              "check": "松开方向，看是否穿过金环",
+              "limit": "对准不等于已经穿过"
+            }
+          },
+          "hidden": 274
+        },
+        {
+          "changed": {
+            "frame": 305,
+            "q": {
+              "question": "金环偏右下，先往哪修？",
+              "check": "往右下飞，让白点进环后松手",
+              "limit": "穿过才计分，提速会缩短调整时间"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "斜向右上",
+        "直飞"
+      ],
+      "ends": [
+        "穿过 1 环 · 漏掉 0 环",
+        "穿过 0 环 · 漏掉 1 环"
+      ]
+    },
+    {
+      "key": "traverse.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "走左边蓝泉，还是右边近路？",
+        "check": "按↑前进，绕石到金灯旁松手",
+        "limit": "蓝泉补油，近路更短，停稳点灯"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 137
+        },
+        {
+          "changed": null,
+          "hidden": 165
+        }
+      ],
+      "actions": [
+        "绕向蓝泉",
+        "贴右侧走"
+      ],
+      "ends": [
+        "补给 1 次 · 余油 64.6",
+        "补给 0 次 · 余油 56.4"
+      ]
+    },
+    {
+      "key": "traverse.switch",
+      "kind": "自定",
+      "first": {
+        "question": "走左边蓝泉，还是右边近路？",
+        "check": "按↑前进，绕石到金灯旁松手",
+        "limit": "蓝泉补油，近路更短，停稳点灯"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 137
+        },
+        {
+          "changed": null,
+          "hidden": 165
+        }
+      ],
+      "actions": [
+        "绕向蓝泉",
+        "贴右侧走"
+      ],
+      "ends": [
+        "补给 1 次 · 余油 64.6",
+        "补给 0 次 · 余油 56.4"
+      ]
+    },
+    {
+      "key": "traverse.pulse",
+      "kind": "原序默认",
+      "first": {
+        "question": "走左边蓝泉，还是右边近路？",
+        "check": "按↑前进，绕石到金灯旁松手",
+        "limit": "蓝泉补油，近路更短，停稳点灯"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 115
+        },
+        {
+          "changed": null,
+          "hidden": 137
+        }
+      ],
+      "actions": [
+        "绕向蓝泉",
+        "贴右侧走"
+      ],
+      "ends": [
+        "补给 1 次 · 余油 63.2",
+        "补给 0 次 · 余油 56.4"
+      ]
+    },
+    {
+      "key": "survive.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "拿右偏上的盾，还是左偏下的双箭头？",
+        "check": "方向键靠近得分，每次只能拿一个",
+        "limit": "盾挡一次，箭头提速，按闪避躲追兵"
+      },
+      "seen": 4,
+      "flags": [
+        {
+          "changed": {
+            "frame": 9,
+            "q": {
+              "question": "拿右的盾，还是左偏下的双箭头？",
+              "check": "方向键靠近得分，每次只能拿一个",
+              "limit": "盾挡一次，箭头提速，按闪避躲追兵"
+            }
+          },
+          "hidden": 61
+        },
+        {
+          "changed": {
+            "frame": 7,
+            "q": {
+              "question": "拿右偏上的盾，还是左的双箭头？",
+              "check": "方向键靠近得分，每次只能拿一个",
+              "limit": "盾挡一次，箭头提速，按闪避躲追兵"
+            }
+          },
+          "hidden": 60
+        }
+      ],
+      "actions": [
+        "右侧护盾",
+        "左侧提速"
+      ],
+      "ends": [
+        "护盾 1 · 提速 0 · 生命 3",
+        "护盾 0 · 提速 1 · 生命 2"
+      ]
+    },
+    {
+      "key": "survive.switch",
+      "kind": "原序默认",
+      "first": {
+        "question": "拿右偏上的盾，还是左偏下的双箭头？",
+        "check": "方向键靠近得分，每次只能拿一个",
+        "limit": "盾挡一次，箭头提速，按闪避躲追兵"
+      },
+      "seen": 4,
+      "flags": [
+        {
+          "changed": {
+            "frame": 9,
+            "q": {
+              "question": "拿右的盾，还是左偏下的双箭头？",
+              "check": "方向键靠近得分，每次只能拿一个",
+              "limit": "盾挡一次，箭头提速，按闪避躲追兵"
+            }
+          },
+          "hidden": 61
+        },
+        {
+          "changed": {
+            "frame": 7,
+            "q": {
+              "question": "拿右偏上的盾，还是左的双箭头？",
+              "check": "方向键靠近得分，每次只能拿一个",
+              "limit": "盾挡一次，箭头提速，按闪避躲追兵"
+            }
+          },
+          "hidden": 60
+        }
+      ],
+      "actions": [
+        "右侧护盾",
+        "左侧提速"
+      ],
+      "ends": [
+        "护盾 1 · 提速 0 · 生命 3",
+        "护盾 0 · 提速 1 · 生命 2"
+      ]
+    },
+    {
+      "key": "survive.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "拿右偏上的盾，还是左偏下的双箭头？",
+        "check": "方向键靠近得分，每次只能拿一个",
+        "limit": "盾挡一次，箭头提速，按闪避躲追兵"
+      },
+      "seen": 4,
+      "flags": [
+        {
+          "changed": {
+            "frame": 9,
+            "q": {
+              "question": "拿右的盾，还是左偏下的双箭头？",
+              "check": "方向键靠近得分，每次只能拿一个",
+              "limit": "盾挡一次，箭头提速，按闪避躲追兵"
+            }
+          },
+          "hidden": 61
+        },
+        {
+          "changed": {
+            "frame": 7,
+            "q": {
+              "question": "拿右偏上的盾，还是左的双箭头？",
+              "check": "方向键靠近得分，每次只能拿一个",
+              "limit": "盾挡一次，箭头提速，按闪避躲追兵"
+            }
+          },
+          "hidden": 60
+        }
+      ],
+      "actions": [
+        "右侧护盾",
+        "左侧提速"
+      ],
+      "ends": [
+        "护盾 1 · 提速 0 · 生命 3",
+        "护盾 0 · 提速 1 · 生命 2"
+      ]
+    },
+    {
+      "key": "circuit.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "要点亮星灯，先转哪一格？",
+        "check": "方向选格，按「转动」顺时针转",
+        "limit": "还剩15步，接到灯才计分"
+      },
+      "seen": 11,
+      "flags": [
+        {
+          "changed": {
+            "frame": 18,
+            "q": {
+              "question": "要点亮星灯，先转哪一格？",
+              "check": "方向选格，按「转动」顺时针转",
+              "limit": "还剩14步，接到灯才计分"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": null,
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "转动一次",
+        "先观察"
+      ],
+      "ends": [
+        "改动 1 格 · 用了 1 步",
+        "改动 0 格 · 用了 0 步"
+      ]
+    },
+    {
+      "key": "circuit.switch",
+      "kind": "自定",
+      "first": {
+        "question": "接通星灯，先转哪枚齿轮？",
+        "check": "选格按「转动」，另一枚会反向转",
+        "limit": "转一次用一步，还剩14步"
+      },
+      "seen": 11,
+      "flags": [
+        {
+          "changed": {
+            "frame": 18,
+            "q": {
+              "question": "接通星灯，先转哪枚齿轮？",
+              "check": "选格按「转动」，另一枚会反向转",
+              "limit": "转一次用一步，还剩13步"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": null,
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "转动一次",
+        "先观察"
+      ],
+      "ends": [
+        "改动 2 格 · 用了 1 步",
+        "改动 0 格 · 用了 0 步"
+      ]
+    },
+    {
+      "key": "circuit.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "要接通两色灯，先移哪一列？",
+        "check": "左右选列，按「移列」往下移一格",
+        "limit": "最下格回到顶端，还剩10步"
+      },
+      "seen": 10,
+      "flags": [
+        {
+          "changed": {
+            "frame": 18,
+            "q": {
+              "question": "要接通两色灯，先移哪一列？",
+              "check": "左右选列，按「移列」往下移一格",
+              "limit": "最下格回到顶端，还剩9步"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": null,
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "下移一列",
+        "先观察"
+      ],
+      "ends": [
+        "改动 3 格 · 用了 1 步",
+        "改动 0 格 · 用了 0 步"
+      ]
+    },
+    {
+      "key": "story.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "照小砚的图，还是照阿柚的信？",
+        "check": "照小砚的图后剩3份油",
+        "limit": "左右选，确认看回信，别让爱心归零"
+      },
+      "seen": 8,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 41
+        },
+        {
+          "changed": {
+            "frame": 27,
+            "q": {
+              "question": "照小砚的图，还是照阿柚的信？",
+              "check": "照阿柚的信后剩1份油",
+              "limit": "左右选，确认看回信，别让爱心归零"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "照小砚的图",
+        "照阿柚的信"
+      ],
+      "ends": [
+        "油 3 · 绳 0 · 柚 1 · 砚 3",
+        "油 1 · 绳 0 · 柚 3 · 砚 2"
+      ]
+    },
+    {
+      "key": "story.switch",
+      "kind": "同款可选",
+      "first": {
+        "question": "要找荷印，去茶亭还是去渡口？",
+        "check": "左右选，确认后看回信",
+        "limit": "走错会费油，当前有1份油"
+      },
+      "seen": 36,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 41
+        },
+        {
+          "changed": null,
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "去茶亭",
+        "去渡口"
+      ],
+      "ends": [
+        "油 0 · 绳 0 · 柚 2 · 砚 1",
+        "油 1 · 绳 0 · 柚 3 · 砚 2"
+      ]
+    },
+    {
+      "key": "story.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "放绳捞油，还是点灯找绳？",
+        "check": "放绳捞油后剩4油1绳",
+        "limit": "左右选，确认看回信，物资别透支"
+      },
+      "seen": 6,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 41
+        },
+        {
+          "changed": {
+            "frame": 27,
+            "q": {
+              "question": "放绳捞油，还是点灯找绳？",
+              "check": "点灯找绳后剩1油4绳",
+              "limit": "左右选，确认看回信，物资别透支"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "放绳捞油",
+        "点灯找绳"
+      ],
+      "ends": [
+        "油 4 · 绳 1 · 柚 2 · 砚 3",
+        "油 1 · 绳 4 · 柚 3 · 砚 2"
+      ]
+    },
+    {
+      "key": "workshop.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "首单木板，怎么备料？",
+        "check": "选伐木按确认，得2份木料",
+        "limit": "左右换工位，2份木料锯板后发货"
+      },
+      "seen": 1,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "有2份木料，锯板还是建仓？",
+              "check": "左右选工位，按确认花材料",
+              "limit": "建仓花2木5币，能多囤货"
+            }
+          },
+          "hidden": 23
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "有2份木料，锯板还是建仓？",
+              "check": "左右选工位，按确认花材料",
+              "limit": "建仓花2木5币，能多囤货"
+            }
+          },
+          "hidden": 23
+        }
+      ],
+      "actions": [
+        "加工一批",
+        "先留原料"
+      ],
+      "ends": [
+        "木料 0 · 木板 1",
+        "木料 2 · 木板 0"
+      ]
+    },
+    {
+      "key": "workshop.switch",
+      "kind": "自定",
+      "first": {
+        "question": "首单蛋糕，花5币进货吗？",
+        "check": "选进货按确认，得2袋面粉",
+        "limit": "左右换到烤糕，出售别超预算"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "有2份面粉，先烤糕吗？",
+              "check": "左右选工位，按确认加工",
+              "limit": "1份面粉做1份蛋糕，再去出售"
+            }
+          },
+          "hidden": 23
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "有2份面粉，先烤糕吗？",
+              "check": "左右选工位，按确认加工",
+              "limit": "1份面粉做1份蛋糕，再去出售"
+            }
+          },
+          "hidden": 23
+        }
+      ],
+      "actions": [
+        "加工一批",
+        "先留原料"
+      ],
+      "ends": [
+        "面粉 1 · 蛋糕 1",
+        "面粉 2 · 蛋糕 0"
+      ]
+    },
+    {
+      "key": "workshop.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "首单果汁，怎么备料？",
+        "check": "选采果按确认，得2份苹果",
+        "limit": "左右换工位，2份苹果榨汁后交单"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "有2份苹果，先榨汁吗？",
+              "check": "左右选工位，按确认加工",
+              "limit": "2份苹果做1份果汁，再去交单"
+            }
+          },
+          "hidden": 23
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "有2份苹果，先榨汁吗？",
+              "check": "左右选工位，按确认加工",
+              "limit": "2份苹果做1份果汁，再去交单"
+            }
+          },
+          "hidden": 23
+        }
+      ],
+      "actions": [
+        "加工一批",
+        "先留原料"
+      ],
+      "ends": [
+        "苹果 0 · 果汁 1",
+        "苹果 2 · 果汁 0"
+      ]
+    },
+    {
+      "key": "tactics.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "往哪边铺地能摘花？",
+        "check": "选青地旁的格子，确认铺地",
+        "limit": "确认会过一回合，还剩2心"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 1
+        },
+        {
+          "changed": null,
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "扩一格",
+        "暂不行动"
+      ],
+      "ends": [
+        "1 分 · 2 格领地",
+        "0 分 · 1 格领地"
+      ]
+    },
+    {
+      "key": "tactics.switch",
+      "kind": "原序默认",
+      "first": {
+        "question": "能在2格内拦住影兽吗？",
+        "check": "看红圈，方向选青点，确认拦截",
+        "limit": "原地确认也会过一回合"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 31
+        },
+        {
+          "changed": null,
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "走到预告格",
+        "只走一格"
+      ],
+      "ends": [
+        "1 分 · 已拦 1 次",
+        "0 分 · 已拦 0 次"
+      ]
+    },
+    {
+      "key": "tactics.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "影兽走1步，灯放哪？",
+        "check": "选路边青点，按确认布灯",
+        "limit": "灯照相邻路格，能亮2回合"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 1
+        },
+        {
+          "changed": null,
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "放一盏灯",
+        "暂不行动"
+      ],
+      "ends": [
+        "1 分 · 1 盏灯",
+        "0 分 · 0 盏灯"
+      ]
+    },
+    {
+      "key": "deck.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "有2能量，先出苔鹿吗？",
+        "check": "确认出牌不加灯光，余4能量",
+        "limit": "左右换牌，↓回收能量"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 13,
+            "q": {
+              "question": "有2能量，先出潮鲸吗？",
+              "check": "确认出牌加2灯光，余1能量",
+              "limit": "左右换牌，↓回收能量"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 13,
+            "q": {
+              "question": "有2能量，先出潮鲸吗？",
+              "check": "确认出牌加2灯光，余1能量",
+              "limit": "左右换牌，↓回收能量"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "回收最左的牌",
+        "打出最左的牌"
+      ],
+      "ends": [
+        "能量 3 · 灯光 0",
+        "能量 2 · 灯光 3"
+      ]
+    },
+    {
+      "key": "deck.switch",
+      "kind": "自定",
+      "first": {
+        "question": "有2能量，先出苔鹿吗？",
+        "check": "确认出牌不加灯光，余4能量",
+        "limit": "打够灯光后才能选新牌"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 13,
+            "q": {
+              "question": "有2能量，先出潮鲸吗？",
+              "check": "确认出牌加2灯光，余1能量",
+              "limit": "打够灯光后才能选新牌"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 13,
+            "q": {
+              "question": "有2能量，先出潮鲸吗？",
+              "check": "确认出牌加2灯光，余1能量",
+              "limit": "打够灯光后才能选新牌"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "回收最左的牌",
+        "打出最左的牌"
+      ],
+      "ends": [
+        "能量 3 · 灯光 0",
+        "能量 0 · 灯光 3"
+      ]
+    },
+    {
+      "key": "deck.pulse",
+      "kind": "原序默认",
+      "first": {
+        "question": "有2能量，先出苔鹿吗？",
+        "check": "确认出牌不加灯光，余4能量",
+        "limit": "绿接蓝再接红，回收会断连"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 13,
+            "q": {
+              "question": "有2能量，先出潮鲸吗？",
+              "check": "确认出牌加2灯光，余1能量",
+              "limit": "绿接蓝再接红，回收会断连"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 13,
+            "q": {
+              "question": "有2能量，先出潮鲸吗？",
+              "check": "确认出牌加2灯光，余1能量",
+              "limit": "绿接蓝再接红，回收会断连"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "回收最左的牌",
+        "打出最左的牌"
+      ],
+      "ends": [
+        "能量 3 · 灯光 0",
+        "能量 0 · 灯光 3"
+      ]
+    },
+    {
+      "key": "collect.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "台灯放在发光扶椅哪边？",
+        "check": "在它上下左右的空格确认",
+        "limit": "斜角不算相邻"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 25
+        },
+        {
+          "changed": null,
+          "hidden": 23
+        }
+      ],
+      "actions": [
+        "放相邻格",
+        "偏开一格"
+      ],
+      "ends": [
+        "1 分 · 剩 2 颗心",
+        "0 分 · 剩 1 颗心"
+      ]
+    },
+    {
+      "key": "collect.switch",
+      "kind": "原序默认",
+      "first": {
+        "question": "台灯该回哪一列？",
+        "check": "对照底牌，依次确认两个错件交换",
+        "limit": "整列都对才得分，已归位的不能换"
+      },
+      "seen": 7,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 67
+        },
+        {
+          "changed": {
+            "frame": 45,
+            "q": {
+              "question": "星球该回哪一列？",
+              "check": "对照底牌，依次确认两个错件交换",
+              "limit": "整列都对才得分，已归位的不能换"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "交换回原列",
+        "交换到错列"
+      ],
+      "ends": [
+        "1 分 · 剩 2 颗心",
+        "0 分 · 剩 1 颗心"
+      ]
+    },
+    {
+      "key": "collect.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "先收哪对相同的摆件？",
+        "check": "分别选两件同款，按确认收起",
+        "limit": "只拿每列最下方，配错扣一颗心"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "哪件能和星球配对？",
+              "check": "分别选两件同款，按确认收起",
+              "limit": "只拿每列最下方，配错扣一颗心"
+            }
+          },
+          "hidden": 110
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "哪件能和星球配对？",
+              "check": "分别选两件同款，按确认收起",
+              "limit": "只拿每列最下方，配错扣一颗心"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "选两个地球仪",
+        "选不同款"
+      ],
+      "ends": [
+        "1 分 · 剩 2 颗心",
+        "0 分 · 剩 1 颗心"
+      ]
+    },
+    {
+      "key": "duel.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "亮台在左边，何时换台？",
+        "check": "点左或右跳一格，落稳才算",
+        "limit": "蓄满2次再看回弹圈"
+      },
+      "seen": 4,
+      "flags": [
+        {
+          "changed": {
+            "frame": 23,
+            "q": {
+              "question": "已站上亮台，要再跳吗？",
+              "check": "先站稳，留意下个提示",
+              "limit": "亮台判定后再看回弹圈"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 23,
+            "q": {
+              "question": "已站上亮台，要再跳吗？",
+              "check": "先站稳，留意下个提示",
+              "limit": "亮台判定后再看回弹圈"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "亮圈按回弹",
+        "错过时机"
+      ],
+      "ends": [
+        "1 分 · 剩 3 颗心",
+        "0 分 · 剩 2 颗心"
+      ]
+    },
+    {
+      "key": "duel.switch",
+      "kind": "自定",
+      "first": {
+        "question": "亮台在左边，何时换台？",
+        "check": "点左或右跳一格，落稳才算",
+        "limit": "落稳后还要对准回弹方向"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 23,
+            "q": {
+              "question": "已站上亮台，要再跳吗？",
+              "check": "先站稳，留意下个提示",
+              "limit": "亮台判定后再看回弹圈"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 23,
+            "q": {
+              "question": "已站上亮台，要再跳吗？",
+              "check": "先站稳，留意下个提示",
+              "limit": "亮台判定后再看回弹圈"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "亮圈按回弹",
+        "错过时机"
+      ],
+      "ends": [
+        "1 分 · 剩 3 颗心",
+        "0 分 · 剩 2 颗心"
+      ]
+    },
+    {
+      "key": "duel.pulse",
+      "kind": "原序默认",
+      "first": {
+        "question": "亮台在右边，何时换台？",
+        "check": "点左或右跳一格，落稳才算",
+        "limit": "回弹要等圈亮，别提前按"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 23,
+            "q": {
+              "question": "已站上亮台，要再跳吗？",
+              "check": "先站稳，留意下个提示",
+              "limit": "亮台判定后再看回弹圈"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 23,
+            "q": {
+              "question": "已站上亮台，要再跳吗？",
+              "check": "先站稳，留意下个提示",
+              "limit": "亮台判定后再看回弹圈"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "亮圈按回弹",
+        "错过时机"
+      ],
+      "ends": [
+        "1 分 · 剩 3 颗心",
+        "0 分 · 剩 2 颗心"
+      ]
+    },
+    {
+      "key": "pulse.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "长音要按住多久？",
+        "check": "等进圈再按住打拍，尾环到圈松手",
+        "limit": "再中2个得一分，还剩3心"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 136,
+            "q": {
+              "question": "长音要按住多久？",
+              "check": "现在按住打拍，尾环到圈松手",
+              "limit": "再中2个得一分，还剩3心"
+            }
+          },
+          "hidden": null
+        },
+        {
+          "changed": {
+            "frame": 136,
+            "q": {
+              "question": "长音要按住多久？",
+              "check": "现在按住打拍，尾环到圈松手",
+              "limit": "再中2个得一分，还剩3心"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "按到尾端",
+        "只点一下"
+      ],
+      "ends": [
+        "命中 1 · 失误 0",
+        "命中 0 · 失误 1"
+      ]
+    },
+    {
+      "key": "pulse.switch",
+      "kind": "自定",
+      "first": {
+        "question": "下个箭头朝左，何时按？",
+        "check": "等进圈再点左键，留意命中",
+        "limit": "再中3个得一分，还剩3心"
+      },
+      "seen": 6,
+      "flags": [
+        {
+          "changed": {
+            "frame": 136,
+            "q": {
+              "question": "下个箭头朝左，何时按？",
+              "check": "现在点左键，留意命中",
+              "limit": "再中3个得一分，还剩3心"
+            }
+          },
+          "hidden": null
+        },
+        {
+          "changed": {
+            "frame": 136,
+            "q": {
+              "question": "下个箭头朝左，何时按？",
+              "check": "现在点左键，留意命中",
+              "limit": "再中3个得一分，还剩3心"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "按对应侧",
+        "按反方向"
+      ],
+      "ends": [
+        "命中 1 · 失误 0",
+        "命中 0 · 失误 1"
+      ]
+    },
+    {
+      "key": "pulse.pulse",
+      "kind": "原序默认",
+      "first": {
+        "question": "这一拍什么时候点？",
+        "check": "等进圈再轻点打拍一次",
+        "limit": "再中3个得一分，还剩3心"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 136,
+            "q": {
+              "question": "音符到圈了，现在点吗？",
+              "check": "现在轻点打拍一次",
+              "limit": "再中3个得一分，还剩3心"
+            }
+          },
+          "hidden": null
+        },
+        {
+          "changed": {
+            "frame": 129,
+            "q": {
+              "question": "这一拍什么时候点？",
+              "check": "等进圈再轻点打拍一次",
+              "limit": "再中3个得一分，还剩2心"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "到圈轻点",
+        "提早按"
+      ],
+      "ends": [
+        "命中 1 · 失误 0",
+        "命中 0 · 失误 1"
+      ]
+    },
+    {
+      "key": "stealth.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "屋脊挡路，走上沿还是下沿？",
+        "check": "先向上或向下，再看灯光绕行",
+        "limit": "还剩3颗心，避开亮格"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 2
+        },
+        {
+          "changed": {
+            "frame": 165,
+            "q": {
+              "question": "屋脊挡路，走上沿还是下沿？",
+              "check": "先向上或向下，再看灯光绕行",
+              "limit": "还剩2颗心，避开亮格"
+            }
+          },
+          "hidden": 2
+        }
+      ],
+      "actions": [
+        "从屋顶上沿绕",
+        "提前闯进亮区"
+      ],
+      "ends": [
+        "剩 3 颗心",
+        "剩 2 颗心"
+      ]
+    },
+    {
+      "key": "stealth.switch",
+      "kind": "自定",
+      "first": {
+        "question": "怎么到右上的青色爪印？",
+        "check": "避开亮格，走到爪印停下盖章",
+        "limit": "还差2枚，别直接投信"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 15,
+            "q": {
+              "question": "怎么到右的青色爪印？",
+              "check": "避开亮格，走到爪印停下盖章",
+              "limit": "还差2枚，别直接投信"
+            }
+          },
+          "hidden": 2
+        },
+        {
+          "changed": null,
+          "hidden": 2
+        }
+      ],
+      "actions": [
+        "从屋顶上沿绕",
+        "提前闯进亮区"
+      ],
+      "ends": [
+        "剩 3 颗心 · 盖印 1",
+        "剩 2 颗心 · 盖印 0"
+      ]
+    },
+    {
+      "key": "stealth.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "前面的灯还亮着，要等吗？",
+        "check": "灯暗再向右走，途中可松手停步",
+        "limit": "还剩3颗心，灯会再亮"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 105,
+            "q": {
+              "question": "前面的灯暗了，要过去吗？",
+              "check": "向右移动，留意下一轮灯光",
+              "limit": "还剩3颗心，灯会再亮"
+            }
+          },
+          "hidden": 70
+        },
+        {
+          "changed": {
+            "frame": 86,
+            "q": {
+              "question": "前面的灯还亮着，要等吗？",
+              "check": "灯暗再向右走，途中可松手停步",
+              "limit": "还剩2颗心，灯会再亮"
+            }
+          },
+          "hidden": 2
+        }
+      ],
+      "actions": [
+        "等它熄灭",
+        "提前闯进亮区"
+      ],
+      "ends": [
+        "剩 3 颗心",
+        "剩 1 颗心"
+      ]
+    },
+    {
+      "key": "quest.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "果园采收，还是追星快递？",
+        "check": "当前这单要1星2果",
+        "limit": "左右选，按「行动」出发，跳起摘星"
+      },
+      "seen": 6,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 25
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "果园采收，还是追星快递？",
+              "check": "当前这单要3星0果",
+              "limit": "左右选，按「行动」出发，跳起摘星"
+            }
+          },
+          "hidden": 23
+        }
+      ],
+      "actions": [
+        "果园采收",
+        "追星快递"
+      ],
+      "ends": [
+        "目标 1 星 2 果",
+        "目标 3 星 0 果"
+      ]
+    },
+    {
+      "key": "quest.switch",
+      "kind": "原序默认",
+      "first": {
+        "question": "邀请绒绒，还是邀请泡芙？",
+        "check": "左右看特长，按「行动」邀请入队",
+        "limit": "这一站只邀请一位"
+      },
+      "seen": 5,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 25
+        },
+        {
+          "changed": null,
+          "hidden": 23
+        }
+      ],
+      "actions": [
+        "邀请绒绒",
+        "邀请泡芙"
+      ],
+      "ends": [
+        "体力上限高 · 体力 6",
+        "跳得更高 · 体力 5"
+      ]
+    },
+    {
+      "key": "quest.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "花2经验学双收，还是野炊？",
+        "check": "左右选，按「行动」出发，野炊免费",
+        "limit": "体力已满，野炊不会再加体力"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 25
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "花2经验学双收，还是野炊？",
+              "check": "选双收后余0经验",
+              "limit": "体力已满，野炊不会再加体力"
+            }
+          },
+          "hidden": 23
+        }
+      ],
+      "actions": [
+        "野炊补给",
+        "学双收术"
+      ],
+      "ends": [
+        "经验 2 · 体力 5",
+        "经验 0 · 体力 5"
+      ]
+    },
+    {
+      "key": "idle.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "有5币，先升矿还是升炉？",
+        "check": "左右选，按确认花3币升级",
+        "limit": "双产还差3币，攒晶建楼得分"
+      },
+      "seen": 1,
+      "flags": [
+        {
+          "changed": {
+            "frame": 15,
+            "q": {
+              "question": "还剩2币，先等租金吗？",
+              "check": "看余额和下一笔产出",
+              "limit": "现在不能升级，等选项亮起"
+            }
+          },
+          "hidden": null
+        },
+        {
+          "changed": {
+            "frame": 15,
+            "q": {
+              "question": "还剩2币，先等租金吗？",
+              "check": "看余额和下一笔产出",
+              "limit": "现在不能升级，等选项亮起"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "升矿",
+        "升炉"
+      ],
+      "ends": [
+        "矿场 1 · 炉 0 · 矿石 2",
+        "矿场 0 · 炉 1 · 矿石 1"
+      ]
+    },
+    {
+      "key": "idle.switch",
+      "kind": "自定",
+      "first": {
+        "question": "有5币，先升矿还是升炉？",
+        "check": "左右选，按确认花3币升级",
+        "limit": "卖晶能换币，建楼也要晶石"
+      },
+      "seen": 1,
+      "flags": [
+        {
+          "changed": {
+            "frame": 15,
+            "q": {
+              "question": "还剩2币，先等租金吗？",
+              "check": "看余额和下一笔产出",
+              "limit": "现在不能升级，等选项亮起"
+            }
+          },
+          "hidden": null
+        },
+        {
+          "changed": {
+            "frame": 15,
+            "q": {
+              "question": "还剩2币，先等租金吗？",
+              "check": "看余额和下一笔产出",
+              "limit": "现在不能升级，等选项亮起"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "升矿",
+        "升炉"
+      ],
+      "ends": [
+        "矿场 1 · 炉 0 · 矿石 2",
+        "矿场 0 · 炉 1 · 矿石 1"
+      ]
+    },
+    {
+      "key": "idle.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "蓄力0/5，先攒几格？",
+        "check": "选蓄力，反复点确认",
+        "limit": "至少两格可爆发，攒晶建楼得分"
+      },
+      "seen": 1,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "蓄力1/5，先攒几格？",
+              "check": "选蓄力，反复点确认",
+              "limit": "至少两格可爆发，攒晶建楼得分"
+            }
+          },
+          "hidden": 28
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "蓄力1/5，先攒几格？",
+              "check": "选蓄力，反复点确认",
+              "limit": "至少两格可爆发，攒晶建楼得分"
+            }
+          },
+          "hidden": 28
+        }
+      ],
+      "actions": [
+        "放出加速",
+        "保留蓄力"
+      ],
+      "ends": [
+        "爆发 1 次 · 蓄力 0",
+        "爆发 0 次 · 蓄力 2"
+      ]
+    },
+    {
+      "key": "sport.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "球门亮圈在左边，先瞄准吗？",
+        "check": "左右对准，按住蓄力到绿区松开",
+        "limit": "力度不够可能过不了人墙"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 33,
+            "q": {
+              "question": "瞄准球门亮圈了，何时松手？",
+              "check": "按住蓄力，指针到绿区再松",
+              "limit": "力度不够可能过不了人墙"
+            }
+          },
+          "hidden": 28
+        },
+        {
+          "changed": {
+            "frame": 33,
+            "q": {
+              "question": "瞄准球门亮圈了，何时松手？",
+              "check": "按住蓄力，指针到绿区再松",
+              "limit": "力度不够可能过不了人墙"
+            }
+          },
+          "hidden": 28
+        }
+      ],
+      "actions": [
+        "绿区松手",
+        "提前松手"
+      ],
+      "ends": [
+        "1 分 · 剩 3 颗心",
+        "0 分 · 剩 2 颗心"
+      ]
+    },
+    {
+      "key": "sport.switch",
+      "kind": "原序默认",
+      "first": {
+        "question": "接球圈在左边，怎么接？",
+        "check": "左右跑进圈，脚下变绿按回击",
+        "limit": "留意两侧空当，提前挥拍会失手"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 34,
+            "q": {
+              "question": "到接球圈了，何时挥拍？",
+              "check": "左右跑进圈，脚下变绿按回击",
+              "limit": "留意两侧空当，提前挥拍会失手"
+            }
+          },
+          "hidden": 297
+        },
+        {
+          "changed": {
+            "frame": 34,
+            "q": {
+              "question": "到接球圈了，何时挥拍？",
+              "check": "左右跑进圈，脚下变绿按回击",
+              "limit": "留意两侧空当，提前挥拍会失手"
+            }
+          },
+          "hidden": 168
+        }
+      ],
+      "actions": [
+        "等球到位再反打",
+        "提前反打"
+      ],
+      "ends": [
+        "1 分 · 剩 3 颗心",
+        "0 分 · 剩 2 颗心"
+      ]
+    },
+    {
+      "key": "sport.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "旗杆在左边，先瞄准吗？",
+        "check": "左右对准，按住蓄力到绿区松开",
+        "limit": "提前松手，球可能停在洞前"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 49,
+            "q": {
+              "question": "瞄准旗杆了，何时松手？",
+              "check": "按住蓄力，指针到绿区再松",
+              "limit": "提前松手，球可能停在洞前"
+            }
+          },
+          "hidden": 41
+        },
+        {
+          "changed": {
+            "frame": 49,
+            "q": {
+              "question": "瞄准旗杆了，何时松手？",
+              "check": "按住蓄力，指针到绿区再松",
+              "limit": "提前松手，球可能停在洞前"
+            }
+          },
+          "hidden": 41
+        }
+      ],
+      "actions": [
+        "绿区松手",
+        "提前松手"
+      ],
+      "ends": [
+        "1 分 · 剩 3 颗心",
+        "0 分 · 剩 2 颗心"
+      ]
+    },
+    {
+      "key": "merge.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "换哪两格能消掉青梨？",
+        "check": "先后确认相邻两格，横竖凑三枚",
+        "limit": "没凑成会退回，还剩8步"
+      },
+      "seen": 28,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 1
+        },
+        {
+          "changed": null,
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "和右边交换",
+        "和上面交换"
+      ],
+      "ends": [
+        "消去 4 枚 · 1 分",
+        "消去 0 枚 · 0 分"
+      ]
+    },
+    {
+      "key": "merge.switch",
+      "kind": "自定",
+      "first": {
+        "question": "这枚一级果能跟谁合？",
+        "check": "依次确认相邻的同种同级果",
+        "limit": "第二格升级，合皇冠得分，还剩13步"
+      },
+      "seen": 9,
+      "flags": [
+        {
+          "changed": {
+            "frame": 131,
+            "q": {
+              "question": "这枚二级果能跟谁合？",
+              "check": "依次确认相邻的同种同级果",
+              "limit": "第二格升级，合皇冠得分，还剩12步"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 71,
+            "q": {
+              "question": "这枚旁边没有同级同款，换哪枚？",
+              "check": "上下左右找同种同级果，分别确认",
+              "limit": "还剩13步"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "和左边合并",
+        "和右边合并"
+      ],
+      "ends": [
+        "合并用步 1 · 改动 2 格",
+        "合并用步 0 · 改动 0 格"
+      ]
+    },
+    {
+      "key": "merge.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "哪串青梨能连到三枚？",
+        "check": "确认起点，方向连同种，再确认",
+        "limit": "只走上下左右，还剩8步"
+      },
+      "seen": 24,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 1
+        },
+        {
+          "changed": null,
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "连三枚",
+        "连两枚"
+      ],
+      "ends": [
+        "消去 3 枚 · 1 分",
+        "消去 0 枚 · 0 分"
+      ]
+    },
+    {
+      "key": "settle.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "水塔、住宅、公园，先建哪座？",
+        "check": "确认后上下选，再确认才花材料",
+        "limit": "现有19份，住宅挨水塔才有人住"
+      },
+      "seen": 9,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "花2份材料建水塔吗？",
+              "check": "确认后余17份材料",
+              "limit": "住宅挨水塔才有人住"
+            }
+          },
+          "hidden": 47
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "花2份材料建水塔吗？",
+              "check": "确认后余17份材料",
+              "limit": "住宅挨水塔才有人住"
+            }
+          },
+          "hidden": 45
+        }
+      ],
+      "actions": [
+        "水塔",
+        "住宅"
+      ],
+      "ends": [
+        "水塔 · 剩余 17",
+        "住宅 · 剩余 17"
+      ]
+    },
+    {
+      "key": "settle.switch",
+      "kind": "自定",
+      "first": {
+        "question": "风塔、矿场、工坊，先建哪座？",
+        "check": "确认后上下选，再确认才花材料",
+        "limit": "现有23份，矿场和工坊要连上电网"
+      },
+      "seen": 9,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "花3份材料建风塔吗？",
+              "check": "确认后余20份材料",
+              "limit": "矿场和工坊要连上电网"
+            }
+          },
+          "hidden": 47
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "花3份材料建风塔吗？",
+              "check": "确认后余20份材料",
+              "limit": "矿场和工坊要连上电网"
+            }
+          },
+          "hidden": 45
+        }
+      ],
+      "actions": [
+        "风塔",
+        "矿场"
+      ],
+      "ends": [
+        "风塔 · 剩余 20",
+        "矿场 · 剩余 21"
+      ]
+    },
+    {
+      "key": "settle.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "花树、住宅、池塘，先建哪座？",
+        "check": "确认后上下选，再确认才花材料",
+        "limit": "现有19份，住宅左右种树或上下挖池塘"
+      },
+      "seen": 9,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "花1份材料建花树吗？",
+              "check": "确认后余18份材料",
+              "limit": "住宅左右种树或上下挖池塘"
+            }
+          },
+          "hidden": 47
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "花1份材料建花树吗？",
+              "check": "确认后余18份材料",
+              "limit": "住宅左右种树或上下挖池塘"
+            }
+          },
+          "hidden": 45
+        }
+      ],
+      "actions": [
+        "树木",
+        "住宅"
+      ],
+      "ends": [
+        "树木 · 剩余 18",
+        "住宅 · 剩余 17"
+      ]
+    },
+    {
+      "key": "logic.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "把箱子推进金圈，先往哪走？",
+        "check": "走到箱子背后，按方向键推箱",
+        "limit": "剩34步，走错可轻按撤销"
+      },
+      "seen": 31,
+      "flags": [
+        {
+          "changed": {
+            "frame": 11,
+            "q": {
+              "question": "把箱子推进金圈，先往哪走？",
+              "check": "走到箱子背后，按方向键推箱",
+              "limit": "剩33步，走错可轻按撤销"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 11,
+            "q": {
+              "question": "把箱子推进金圈，先往哪走？",
+              "check": "走到箱子背后，按方向键推箱",
+              "limit": "剩33步，走错可轻按撤销"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "向左推一格",
+        "停在箱子旁"
+      ],
+      "ends": [
+        "推离原位 1 箱",
+        "推离原位 0 箱"
+      ]
+    },
+    {
+      "key": "logic.switch",
+      "kind": "自定",
+      "first": {
+        "question": "怎么走到1号踏板？",
+        "check": "方向键依次踩踏板，桥会交替开合",
+        "limit": "剩36步，走错可轻按撤销"
+      },
+      "seen": 37,
+      "flags": [
+        {
+          "changed": {
+            "frame": 11,
+            "q": {
+              "question": "怎么走到1号踏板？",
+              "check": "方向键依次踩踏板，桥会交替开合",
+              "limit": "剩35步，走错可轻按撤销"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 11,
+            "q": {
+              "question": "怎么走到1号踏板？",
+              "check": "方向键依次踩踏板，桥会交替开合",
+              "limit": "剩35步，走错可轻按撤销"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "连续向左",
+        "左后折返"
+      ],
+      "ends": [
+        "点亮 1 处 · 1 分",
+        "点亮 0 处 · 0 分"
+      ]
+    },
+    {
+      "key": "logic.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "往哪滑能停在金圈上？",
+        "check": "方向键滑到头才停，经过不算",
+        "limit": "剩18步，走错可轻按撤销"
+      },
+      "seen": 18,
+      "flags": [
+        {
+          "changed": {
+            "frame": 13,
+            "q": {
+              "question": "往哪滑能停在金圈上？",
+              "check": "方向键滑到头才停，经过不算",
+              "limit": "剩17步，走错可轻按撤销"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 13,
+            "q": {
+              "question": "往哪滑能停在金圈上？",
+              "check": "方向键滑到头才停，经过不算",
+              "limit": "剩17步，走错可轻按撤销"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "下、右、上",
+        "下、右、左"
+      ],
+      "ends": [
+        "点亮 1 处 · 1 分",
+        "点亮 0 处 · 0 分"
+      ]
+    },
+    {
+      "key": "dispatch.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "最急的西港要2艇，怎么派？",
+        "check": "左右选岛，点「派艇」派一艘",
+        "limit": "艇数正好才搬货，超时扣心"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 46,
+            "q": {
+              "question": "西港的2艇都到了吗？",
+              "check": "已到0艇，在途2艇",
+              "limit": "艇数正好才搬货，超时扣心"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 46,
+            "q": {
+              "question": "西港还缺1艇，哪艘能调？",
+              "check": "已到0艇，在途1艇，先看别处的派单",
+              "limit": "没有闲艇，改派也要时间"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "两艇都去西港",
+        "分一艇去云桥"
+      ],
+      "ends": [
+        "1 分 · 误单 0 · 剩 2 颗心",
+        "1 分 · 误单 1 · 剩 1 颗心"
+      ]
+    },
+    {
+      "key": "dispatch.switch",
+      "kind": "自定",
+      "first": {
+        "question": "还缺1果1纸，先派去哪？",
+        "check": "左右选果园或纸坊，点「派艇」",
+        "limit": "空闲2艇，两样备齐再装箱"
+      },
+      "seen": 1,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "还缺1果1纸，再派去哪？",
+              "check": "左右选果园或纸坊，点「派艇」",
+              "limit": "空闲1艇，两样备齐再装箱"
+            }
+          },
+          "hidden": 16
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "还缺1果1纸，再派去哪？",
+              "check": "左右选果园或纸坊，点「派艇」",
+              "limit": "空闲1艇，两样备齐再装箱"
+            }
+          },
+          "hidden": 31
+        }
+      ],
+      "actions": [
+        "两地各派一艇",
+        "两艇都去纸坊"
+      ],
+      "ends": [
+        "果 1 · 纸 1",
+        "果 0 · 纸 2"
+      ]
+    },
+    {
+      "key": "dispatch.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "本班西港要2艇，怎么派？",
+        "check": "左右选岛，点「派艇」派一艘",
+        "limit": "到点只数已到的艇，多或少都扣心"
+      },
+      "seen": 5,
+      "flags": [
+        {
+          "changed": {
+            "frame": 46,
+            "q": {
+              "question": "西港的2艇都到了吗？",
+              "check": "已到0艇，在途2艇",
+              "limit": "到点只数已到的艇，多或少都扣心"
+            }
+          },
+          "hidden": 1
+        },
+        {
+          "changed": {
+            "frame": 46,
+            "q": {
+              "question": "西港还缺1艇，哪艘能调？",
+              "check": "已到0艇，在途1艇，先看别处的派单",
+              "limit": "没有闲艇，改派也要时间"
+            }
+          },
+          "hidden": 1
+        }
+      ],
+      "actions": [
+        "两艇都去西港",
+        "分一艇去云桥"
+      ],
+      "ends": [
+        "1 分 · 误单 0 · 剩 2 颗心",
+        "0 分 · 误单 1 · 剩 1 颗心"
+      ]
+    },
+    {
+      "key": "construct.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "有4块桥板，先往哪搭？",
+        "check": "按「搭拆」铺一格，把邮局连到礼屋",
+        "limit": "同格再按可拆回，连通后还要送礼"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "要拆回这块桥板吗？",
+              "check": "原格确认，库存加一",
+              "limit": "拆除会改变已经搭好的形状"
+            }
+          },
+          "hidden": null
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "要拆回这块桥板吗？",
+              "check": "原格确认，库存加一",
+              "limit": "拆除会改变已经搭好的形状"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "留在第一格",
+        "同格再按拆回"
+      ],
+      "ends": [
+        "已铺 1 格 · 余料 3",
+        "已铺 0 格 · 余料 4"
+      ]
+    },
+    {
+      "key": "construct.switch",
+      "kind": "自定",
+      "first": {
+        "question": "图案共4格，先铺哪边？",
+        "check": "按「搭拆」铺草地，照图拼出形状",
+        "limit": "还剩5块草地，花心也算一格"
+      },
+      "seen": 5,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "要拆回这块草地吗？",
+              "check": "原格确认，库存加一",
+              "limit": "拆除会改变已经搭好的形状"
+            }
+          },
+          "hidden": null
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "要拆回这块草地吗？",
+              "check": "原格确认，库存加一",
+              "limit": "拆除会改变已经搭好的形状"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "留在第一格",
+        "同格再按拆回"
+      ],
+      "ends": [
+        "已铺 1 格 · 余料 4",
+        "已铺 0 格 · 余料 5"
+      ]
+    },
+    {
+      "key": "construct.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "怎么围出3格池水？",
+        "check": "按「搭拆」放堤石，把花围在里面",
+        "limit": "还剩9块堤石，花也算一格"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "要拆回这块堤石吗？",
+              "check": "原格确认，库存加一",
+              "limit": "拆除会改变已经搭好的形状"
+            }
+          },
+          "hidden": null
+        },
+        {
+          "changed": {
+            "frame": 1,
+            "q": {
+              "question": "要拆回这块堤石吗？",
+              "check": "原格确认，库存加一",
+              "limit": "拆除会改变已经搭好的形状"
+            }
+          },
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "留在第一格",
+        "同格再按拆回"
+      ],
+      "ends": [
+        "已铺 1 格 · 余料 8",
+        "已铺 0 格 · 余料 9"
+      ]
+    },
+    {
+      "key": "expedition.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "先取浅贝1珠，还是深贝2珠？",
+        "check": "游近按采集，回船停稳才入账",
+        "limit": "氧气7.3秒，深贝占2格且耗氧"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 24
+        },
+        {
+          "changed": null,
+          "hidden": 24
+        }
+      ],
+      "actions": [
+        "靠近后采贝",
+        "只从旁边经过"
+      ],
+      "ends": [
+        "已装 1 格 · 携带 1 枚",
+        "已装 0 格 · 携带 0 枚"
+      ]
+    },
+    {
+      "key": "expedition.switch",
+      "kind": "自定",
+      "first": {
+        "question": "先找左边月贝，还是右边日贝？",
+        "check": "游近按采集，回船停稳卸货",
+        "limit": "日月各一枚配对，可分次带回"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 24
+        },
+        {
+          "changed": null,
+          "hidden": 24
+        }
+      ],
+      "actions": [
+        "靠近后采贝",
+        "只从旁边经过"
+      ],
+      "ends": [
+        "已装 1 格 · 携带 1 枚",
+        "已装 0 格 · 携带 0 枚"
+      ]
+    },
+    {
+      "key": "expedition.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "现在左边亮着，要去吗？",
+        "check": "趁亮按采集值2珠，回船停稳",
+        "limit": "亮边会换，采暗贝少赚又耗氧"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 24
+        },
+        {
+          "changed": null,
+          "hidden": 24
+        }
+      ],
+      "actions": [
+        "靠近后采贝",
+        "只从旁边经过"
+      ],
+      "ends": [
+        "已装 1 格 · 携带 1 枚",
+        "已装 0 格 · 携带 0 枚"
+      ]
+    },
+    {
+      "key": "deduce.sweep",
+      "kind": "自定",
+      "first": {
+        "question": "站钟慢5分，哪班车不合适？",
+        "check": "先校时，左右选车按「核对」划掉",
+        "limit": "早开或要等超过5分都不行"
+      },
+      "seen": 8,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 15
+        },
+        {
+          "changed": null,
+          "hidden": 15
+        }
+      ],
+      "actions": [
+        "竹里",
+        "向右换票再核对"
+      ],
+      "ends": [
+        "已核对 0 条 · 余 2 心",
+        "已核对 1 条 · 余 3 心"
+      ]
+    },
+    {
+      "key": "deduce.switch",
+      "kind": "原序默认",
+      "first": {
+        "question": "要找星或月形扣，划掉哪站？",
+        "check": "左右选，按「核对」排除不符的站",
+        "limit": "这一步只看扣子，纹数留到下一步"
+      },
+      "seen": 11,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 15
+        },
+        {
+          "changed": null,
+          "hidden": 15
+        }
+      ],
+      "actions": [
+        "鹤汀",
+        "向右换票再核对"
+      ],
+      "ends": [
+        "已核对 1 条 · 余 3 心",
+        "已核对 0 条 · 余 2 心"
+      ]
+    },
+    {
+      "key": "deduce.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "从花桥坐海线到哪站？",
+        "check": "左右选站，按「核对」查这一段",
+        "limit": "从起点出发，先核对第一段"
+      },
+      "seen": 44,
+      "flags": [
+        {
+          "changed": null,
+          "hidden": 15
+        },
+        {
+          "changed": null,
+          "hidden": 15
+        }
+      ],
+      "actions": [
+        "竹里",
+        "向右换票再核对"
+      ],
+      "ends": [
+        "已核对 1 条 · 余 3 心",
+        "已核对 0 条 · 余 2 心"
+      ]
+    },
+    {
+      "key": "aim.sweep",
+      "kind": "原序默认",
+      "first": {
+        "question": "金鸟在左上，往哪追？",
+        "check": "方向键瞄准，绿环亮按「拍摄」",
+        "limit": "追稳后再拍，拍空会记失误"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 47,
+            "q": {
+              "question": "已经对上金鸟，等绿环吗？",
+              "check": "方向键瞄准，绿环亮按「拍摄」",
+              "limit": "追稳后再拍，拍空会记失误"
+            }
+          },
+          "hidden": 81
+        },
+        {
+          "changed": null,
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "对准才拍",
+        "原地拍"
+      ],
+      "ends": [
+        "拍到 1 次 · 拍空 0 次",
+        "拍到 0 次 · 拍空 1 次"
+      ]
+    },
+    {
+      "key": "aim.switch",
+      "kind": "自定",
+      "first": {
+        "question": "小精灵在左下，往哪追？",
+        "check": "方向键瞄准，绿环亮按「拍摄」",
+        "limit": "叶片遮住时先等一等"
+      },
+      "seen": 3,
+      "flags": [
+        {
+          "changed": {
+            "frame": 18,
+            "q": {
+              "question": "小精灵在左上，往哪追？",
+              "check": "方向键瞄准，绿环亮按「拍摄」",
+              "limit": "叶片遮住时先等一等"
+            }
+          },
+          "hidden": 19
+        },
+        {
+          "changed": {
+            "frame": 175,
+            "q": {
+              "question": "小精灵在左上，往哪追？",
+              "check": "方向键瞄准，绿环亮按「拍摄」",
+              "limit": "叶片遮住时先等一等"
+            }
+          },
+          "hidden": 46
+        }
+      ],
+      "actions": [
+        "对准才拍",
+        "原地拍"
+      ],
+      "ends": [
+        "拍到 1 次 · 拍空 0 次",
+        "拍到 0 次 · 拍空 1 次"
+      ]
+    },
+    {
+      "key": "aim.pulse",
+      "kind": "自定",
+      "first": {
+        "question": "1号星在右上，往哪追？",
+        "check": "方向键瞄准，绿环亮按「拍摄」",
+        "limit": "要按编号连星"
+      },
+      "seen": 2,
+      "flags": [
+        {
+          "changed": {
+            "frame": 26,
+            "q": {
+              "question": "对准1号星了，现在拍吗？",
+              "check": "按拍摄，看是否命中",
+              "limit": "要按编号连星"
+            }
+          },
+          "hidden": 29
+        },
+        {
+          "changed": null,
+          "hidden": null
+        }
+      ],
+      "actions": [
+        "对准才拍",
+        "原地拍"
+      ],
+      "ends": [
+        "拍到 1 次 · 拍空 0 次",
+        "拍到 0 次 · 拍空 1 次"
+      ]
+    }
+  ],
+  "shows": [
+    {
+      "name": "dispatch.pulse",
+      "c": {
+        "engine": "dispatch",
+        "world": "dusk",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 7348,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#4a3929",
+          "#ad7331",
+          "#f7efd6",
+          48,
+          19,
+          69,
+          19
+        ]
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 6.1
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 11.05
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": -1,
+                "eta": 0,
+                "x": 418,
+                "y": 397,
+                "mode": "idle"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 2,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "本班西港要2艇，怎么派？",
+            "check": "左右选岛，点「派艇」派一艘",
+            "limit": "到点只数已到的艇，多或少都扣心"
+          }
+        },
+        {
+          "input": "l",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 6.083333333333333
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 11.033333333333333
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": -1,
+                "eta": 0,
+                "x": 418,
+                "y": 397,
+                "mode": "idle"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 2,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 20,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 5.75
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 10.7
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": -1,
+                "eta": 0,
+                "x": 418,
+                "y": 397,
+                "mode": "idle"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 2,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "本班西港要2艇，怎么派？",
+            "check": "左右选岛，点「派艇」派一艘",
+            "limit": "到点只数已到的艇，多或少都扣心"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 5.733333333333333
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 10.683333333333334
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": 0,
+                "eta": 40,
+                "x": 403.1106484235574,
+                "y": 392.5806172811102,
+                "mode": "flight"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 1,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "本班西港要2艇，怎么派？",
+            "check": "左右选岛，点「派艇」派一艘",
+            "limit": "到点只数已到的艇，多或少都扣心"
+          }
+        },
+        {
+          "input": "",
+          "n": 20,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 5.4
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 10.35
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": 0,
+                "eta": 20,
+                "x": 182.52766210588933,
+                "y": 332.39193262423544,
+                "mode": "flight"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 1,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "本班西港要2艇，怎么派？",
+            "check": "左右选岛，点「派艇」派一艘",
+            "limit": "到点只数已到的艇，多或少都扣心"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 5.383333333333334
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 10.333333333333334
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": 0,
+                "eta": 19,
+                "x": 175.35871505056514,
+                "y": 331.3321101593395,
+                "mode": "flight"
+              },
+              {
+                "id": 1,
+                "line": 0,
+                "eta": 40,
+                "x": 525.7614515169541,
+                "y": 392.5806172811102,
+                "mode": "flight"
+              }
+            ],
+            "available": 0,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "西港的2艇都到了吗？",
+            "check": "已到0艇，在途2艇",
+            "limit": "到点只数已到的艇，多或少都扣心"
+          }
+        },
+        {
+          "input": "",
+          "n": 80,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 4.05
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 9
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": 0,
+                "eta": 0,
+                "x": 109,
+                "y": 345,
+                "mode": "docked"
+              },
+              {
+                "id": 1,
+                "line": 0,
+                "eta": 0,
+                "x": 205,
+                "y": 345,
+                "mode": "docked"
+              }
+            ],
+            "available": 0,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "西港的2艇都到了吗？",
+            "check": "已到2艇，在途0艇",
+            "limit": "到点只数已到的艇，多或少都扣心"
+          }
+        },
+        {
+          "input": "",
+          "n": 280,
+          "score": 1,
+          "fields": {
+            "window": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 4.333333333333333
+            },
+            "upcoming": {
+              "id": 1,
+              "need": 2,
+              "due": 931,
+              "remaining": 8.8
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": 0,
+                "eta": 0,
+                "x": 109,
+                "y": 345,
+                "mode": "docked"
+              },
+              {
+                "id": 1,
+                "line": 0,
+                "eta": 0,
+                "x": 205,
+                "y": 345,
+                "mode": "docked"
+              }
+            ],
+            "available": 0,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": null
+        }
+      ]
+    },
+    {
+      "name": "dispatch.pulse",
+      "c": {
+        "engine": "dispatch",
+        "world": "dusk",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 7348,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#4a3929",
+          "#ad7331",
+          "#f7efd6",
+          48,
+          19,
+          69,
+          19
+        ]
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 6.1
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 11.05
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": -1,
+                "eta": 0,
+                "x": 418,
+                "y": 397,
+                "mode": "idle"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 2,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "本班西港要2艇，怎么派？",
+            "check": "左右选岛，点「派艇」派一艘",
+            "limit": "到点只数已到的艇，多或少都扣心"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 6.083333333333333
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 11.033333333333333
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": 1,
+                "eta": 40,
+                "x": 418.6745984533016,
+                "y": 391.71327641257955,
+                "mode": "flight"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 1,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "西港还差2艇，先派闲艇吗？",
+            "check": "闲艇只剩1艘，还要调艇或等返港",
+            "limit": "到点只数已到的艇，多或少都扣心"
+          }
+        },
+        {
+          "input": "",
+          "n": 18,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 5.783333333333333
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 10.733333333333333
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": 1,
+                "eta": 22,
+                "x": 427.96906603212375,
+                "y": 322.31961759538945,
+                "mode": "flight"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 1,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "西港还差2艇，先派闲艇吗？",
+            "check": "闲艇只剩1艘，还要调艇或等返港",
+            "limit": "到点只数已到的艇，多或少都扣心"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 5.766666666666667
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 10.716666666666667
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": 1,
+                "eta": 21,
+                "x": 428.32718619869127,
+                "y": 320.3824144802735,
+                "mode": "flight"
+              },
+              {
+                "id": 1,
+                "line": 1,
+                "eta": 40,
+                "x": 541.3254015466983,
+                "y": 391.71327641257955,
+                "mode": "flight"
+              }
+            ],
+            "available": 0,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "西港还缺2艇，哪艘能调？",
+            "check": "已到0艇，在途0艇，先看别处的派单",
+            "limit": "没有闲艇，改派也要时间"
+          }
+        },
+        {
+          "input": "",
+          "n": 20,
+          "score": 0,
+          "fields": {
+            "window": {
+              "id": 0,
+              "need": 2,
+              "due": 366,
+              "remaining": 5.433333333333334
+            },
+            "upcoming": {
+              "id": 2,
+              "need": 1,
+              "due": 663,
+              "remaining": 10.383333333333333
+            },
+            "crew": [
+              {
+                "id": 0,
+                "line": 1,
+                "eta": 1,
+                "x": 431.9916716240333,
+                "y": 325.12791055892103,
+                "mode": "flight"
+              },
+              {
+                "id": 1,
+                "line": 1,
+                "eta": 20,
+                "x": 531.3313503866746,
+                "y": 318.6750974071028,
+                "mode": "flight"
+              }
+            ],
+            "available": 0,
+            "order": null,
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "西港还缺2艇，哪艘能调？",
+            "check": "已到0艇，在途0艇，先看别处的派单",
+            "limit": "没有闲艇，改派也要时间"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dispatch.switch",
+      "c": {
+        "engine": "dispatch",
+        "world": "dusk",
+        "feel": "snap",
+        "pattern": "switch",
+        "seed": 7348,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#4a3929",
+          "#ad7331",
+          "#f7efd6",
+          48,
+          19,
+          69,
+          19
+        ]
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "window": null,
+            "upcoming": null,
+            "crew": [
+              {
+                "id": 0,
+                "line": -1,
+                "eta": 0,
+                "x": 418,
+                "y": 397,
+                "mode": "idle"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 2,
+            "order": [
+              1,
+              1
+            ],
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "还缺1果1纸，先派去哪？",
+            "check": "左右选果园或纸坊，点「派艇」",
+            "limit": "空闲2艇，两样备齐再装箱"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "window": null,
+            "upcoming": null,
+            "crew": [
+              {
+                "id": 0,
+                "line": 1,
+                "eta": 40,
+                "x": 418.6745984533016,
+                "y": 391.71327641257955,
+                "mode": "flight"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 1,
+            "order": [
+              1,
+              1
+            ],
+            "stock": [
+              0,
+              0
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "还缺1果1纸，再派去哪？",
+            "check": "左右选果园或纸坊，点「派艇」",
+            "limit": "空闲1艇，两样备齐再装箱"
+          }
+        },
+        {
+          "input": "",
+          "n": 190,
+          "score": 0,
+          "fields": {
+            "window": null,
+            "upcoming": null,
+            "crew": [
+              {
+                "id": 0,
+                "line": 1,
+                "eta": 0,
+                "x": 432,
+                "y": 327,
+                "mode": "docked"
+              },
+              {
+                "id": 1,
+                "line": -1,
+                "eta": 0,
+                "x": 542,
+                "y": 397,
+                "mode": "idle"
+              }
+            ],
+            "available": 1,
+            "order": [
+              1,
+              1
+            ],
+            "stock": [
+              0,
+              1
+            ],
+            "misses": 0
+          },
+          "prompt": {
+            "question": "还缺1果0纸，再派去哪？",
+            "check": "左右选果园或纸坊，点「派艇」",
+            "limit": "空闲1艇，两样备齐再装箱"
+          }
+        }
+      ]
+    },
+    {
+      "name": "idle.sweep",
+      "c": {
+        "engine": "idle",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "sweep",
+        "seed": 7128,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#292939",
+          "#39424a",
+          "#525a6b",
+          29,
+          10,
+          29,
+          -4
+        ],
+        "tempo": "quick"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "coins": 5,
+            "available": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "charge": 0,
+            "crystals": 0,
+            "quarry": 0,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": {
+            "question": "有5币，先升矿还是升炉？",
+            "check": "左右选，按确认花3币升级",
+            "limit": "双产还差3币，攒晶建楼得分"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "coins": 2,
+            "available": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "charge": 0,
+            "crystals": 0,
+            "quarry": 1,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": {
+            "question": "还剩2币，先等租金吗？",
+            "check": "看余额和下一笔产出",
+            "limit": "现在不能升级，等选项亮起"
+          }
+        },
+        {
+          "input": "",
+          "n": 20,
+          "score": 0,
+          "fields": {
+            "coins": 2,
+            "available": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "charge": 0,
+            "crystals": 0,
+            "quarry": 1,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": {
+            "question": "还剩2币，先等租金吗？",
+            "check": "看余额和下一笔产出",
+            "limit": "现在不能升级，等选项亮起"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "coins": 2,
+            "available": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "charge": 0,
+            "crystals": 0,
+            "quarry": 1,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": {
+            "question": "还剩2币，先等租金吗？",
+            "check": "看余额和下一笔产出",
+            "limit": "现在不能升级，等选项亮起"
+          }
+        },
+        {
+          "input": "",
+          "n": 205,
+          "score": 0,
+          "fields": {
+            "coins": 3,
+            "available": [
+              false,
+              true,
+              false,
+              false
+            ],
+            "charge": 0,
+            "crystals": 0,
+            "quarry": 1,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": {
+            "question": "花3币升炉吗？",
+            "check": "选升炉确认，看设备等级",
+            "limit": "双产还差5币，攒晶建楼得分"
+          }
+        }
+      ]
+    },
+    {
+      "name": "idle.pulse",
+      "c": {
+        "engine": "idle",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 7128,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#292939",
+          "#39424a",
+          "#525a6b",
+          29,
+          10,
+          29,
+          -4
+        ],
+        "tempo": "quick"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "coins": 5,
+            "available": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "charge": 0,
+            "crystals": 0,
+            "quarry": 0,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": {
+            "question": "蓄力0/5，先攒几格？",
+            "check": "选蓄力，反复点确认",
+            "limit": "至少两格可爆发，攒晶建楼得分"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "coins": 5,
+            "available": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "charge": 1,
+            "crystals": 0,
+            "quarry": 0,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": {
+            "question": "蓄力1/5，先攒几格？",
+            "check": "选蓄力，反复点确认",
+            "limit": "至少两格可爆发，攒晶建楼得分"
+          }
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "coins": 5,
+            "available": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "charge": 1,
+            "crystals": 0,
+            "quarry": 0,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": {
+            "question": "蓄力1/5，先攒几格？",
+            "check": "选蓄力，反复点确认",
+            "limit": "至少两格可爆发，攒晶建楼得分"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "coins": 5,
+            "available": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "charge": 2,
+            "crystals": 0,
+            "quarry": 0,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": {
+            "question": "已攒2格，现在爆发吗？",
+            "check": "选爆发确认，看加速持续多久",
+            "limit": "爆发会用掉蓄力"
+          }
+        },
+        {
+          "input": "r",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "coins": 5,
+            "available": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "charge": 2,
+            "crystals": 0,
+            "quarry": 0,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "coins": 5,
+            "available": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "charge": 2,
+            "crystals": 0,
+            "quarry": 0,
+            "furnace": 0,
+            "burst": 0
+          },
+          "prompt": {
+            "question": "已攒2格，现在爆发吗？",
+            "check": "选爆发确认，看加速持续多久",
+            "limit": "爆发会用掉蓄力"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "coins": 5,
+            "available": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "charge": 0,
+            "crystals": 0,
+            "quarry": 0,
+            "furnace": 0,
+            "burst": 2.34
+          },
+          "prompt": {
+            "question": "蓄力0/5，先攒几格？",
+            "check": "选蓄力，反复点确认",
+            "limit": "至少两格可爆发，攒晶建楼得分"
+          }
+        }
+      ]
+    },
+    {
+      "name": "workshop.switch",
+      "c": {
+        "engine": "workshop",
+        "world": "ink",
+        "feel": "flow",
+        "pattern": "switch",
+        "seed": 3283,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#000000",
+          "#000800",
+          "#102118",
+          8,
+          4,
+          16,
+          -1
+        ],
+        "tempo": "watch"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "station": "进货",
+            "coins": 5,
+            "available": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "raw": 0,
+            "goods": 0,
+            "restock": 5
+          },
+          "prompt": {
+            "question": "首单蛋糕，花5币进货吗？",
+            "check": "选进货按确认，得2袋面粉",
+            "limit": "左右换到烤糕，出售别超预算"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "station": "进货",
+            "coins": 0,
+            "available": [
+              false,
+              true,
+              false,
+              false
+            ],
+            "raw": 2,
+            "goods": 0,
+            "restock": 3
+          },
+          "prompt": {
+            "question": "有2份面粉，先烤糕吗？",
+            "check": "左右选工位，按确认加工",
+            "limit": "1份面粉做1份蛋糕，再去出售"
+          }
+        },
+        {
+          "input": "r",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "station": "烤糕",
+            "coins": 0,
+            "available": [
+              false,
+              true,
+              false,
+              false
+            ],
+            "raw": 2,
+            "goods": 0,
+            "restock": 3
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "station": "烤糕",
+            "coins": 0,
+            "available": [
+              false,
+              true,
+              false,
+              false
+            ],
+            "raw": 2,
+            "goods": 0,
+            "restock": 3
+          },
+          "prompt": {
+            "question": "有2份面粉，先烤糕吗？",
+            "check": "左右选工位，按确认加工",
+            "limit": "1份面粉做1份蛋糕，再去出售"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "station": "烤糕",
+            "coins": 0,
+            "available": [
+              false,
+              true,
+              true,
+              false
+            ],
+            "raw": 1,
+            "goods": 1,
+            "restock": 3
+          },
+          "prompt": {
+            "question": "客人预算4币，报多少？",
+            "check": "选出售，上下调价，再确认",
+            "limit": "报价超预算，换客会扣时间"
+          }
+        }
+      ]
+    },
+    {
+      "name": "story.sweep",
+      "c": {
+        "engine": "story",
+        "world": "ink",
+        "feel": "weight",
+        "pattern": "sweep",
+        "seed": 9572,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#101010",
+          "#312929",
+          "#6b4a31",
+          22,
+          10,
+          37,
+          9
+        ],
+        "tempo": "think"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "phase": "choice",
+            "selected": 0,
+            "confirming": false,
+            "stock": {
+              "oil": 2,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "committed": {
+              "oil": 2,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": {
+            "question": "照小砚的图，还是照阿柚的信？",
+            "check": "照小砚的图后剩3份油",
+            "limit": "左右选，确认看回信，别让爱心归零"
+          }
+        },
+        {
+          "input": "r",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "phase": "choice",
+            "selected": 1,
+            "confirming": false,
+            "stock": {
+              "oil": 2,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "committed": {
+              "oil": 2,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "phase": "choice",
+            "selected": 1,
+            "confirming": false,
+            "stock": {
+              "oil": 2,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "committed": {
+              "oil": 2,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": {
+            "question": "照小砚的图，还是照阿柚的信？",
+            "check": "照阿柚的信后剩1份油",
+            "limit": "左右选，确认看回信，别让爱心归零"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "phase": "choice",
+            "selected": 1,
+            "confirming": true,
+            "stock": {
+              "oil": 2,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "committed": {
+              "oil": 2,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "phase": "reply",
+            "selected": 1,
+            "confirming": false,
+            "stock": {
+              "fox": 3,
+              "owl": 2,
+              "oil": 1,
+              "rope": 0
+            },
+            "committed": {
+              "oil": 2,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": null
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "phase": "reply",
+            "selected": 1,
+            "confirming": true,
+            "stock": {
+              "fox": 3,
+              "owl": 2,
+              "oil": 1,
+              "rope": 0
+            },
+            "committed": {
+              "oil": 2,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 1,
+          "fields": {
+            "phase": "choice",
+            "selected": 0,
+            "confirming": false,
+            "stock": {
+              "fox": 3,
+              "owl": 2,
+              "oil": 1,
+              "rope": 0
+            },
+            "committed": {
+              "fox": 3,
+              "owl": 2,
+              "oil": 1,
+              "rope": 0
+            },
+            "verdict": null
+          },
+          "prompt": null
+        }
+      ]
+    },
+    {
+      "name": "story.pulse",
+      "c": {
+        "engine": "story",
+        "world": "ink",
+        "feel": "weight",
+        "pattern": "pulse",
+        "seed": 9572,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#101010",
+          "#312929",
+          "#6b4a31",
+          22,
+          10,
+          37,
+          9
+        ],
+        "tempo": "think"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "phase": "choice",
+            "selected": 0,
+            "confirming": false,
+            "stock": {
+              "oil": 3,
+              "rope": 3,
+              "fox": 2,
+              "owl": 2
+            },
+            "committed": {
+              "oil": 3,
+              "rope": 3,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": {
+            "question": "放绳捞油，还是点灯找绳？",
+            "check": "放绳捞油后剩4油1绳",
+            "limit": "左右选，确认看回信，物资别透支"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "phase": "choice",
+            "selected": 0,
+            "confirming": true,
+            "stock": {
+              "oil": 3,
+              "rope": 3,
+              "fox": 2,
+              "owl": 2
+            },
+            "committed": {
+              "oil": 3,
+              "rope": 3,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "phase": "reply",
+            "selected": 1,
+            "confirming": false,
+            "stock": {
+              "fox": 2,
+              "owl": 3,
+              "oil": 4,
+              "rope": 1
+            },
+            "committed": {
+              "oil": 3,
+              "rope": 3,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": null
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "phase": "reply",
+            "selected": 1,
+            "confirming": true,
+            "stock": {
+              "fox": 2,
+              "owl": 3,
+              "oil": 4,
+              "rope": 1
+            },
+            "committed": {
+              "oil": 3,
+              "rope": 3,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 1,
+          "fields": {
+            "phase": "choice",
+            "selected": 0,
+            "confirming": false,
+            "stock": {
+              "fox": 2,
+              "owl": 3,
+              "oil": 4,
+              "rope": 1
+            },
+            "committed": {
+              "fox": 2,
+              "owl": 3,
+              "oil": 4,
+              "rope": 1
+            },
+            "verdict": null
+          },
+          "prompt": null
+        }
+      ]
+    },
+    {
+      "name": "story.switch",
+      "c": {
+        "engine": "story",
+        "world": "ink",
+        "feel": "weight",
+        "pattern": "switch",
+        "seed": 9572,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#101010",
+          "#312929",
+          "#6b4a31",
+          22,
+          10,
+          37,
+          9
+        ],
+        "tempo": "think"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "phase": "choice",
+            "selected": 0,
+            "confirming": false,
+            "stock": {
+              "oil": 1,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "committed": {
+              "oil": 1,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": {
+            "question": "要找荷印，去茶亭还是去渡口？",
+            "check": "左右选，确认后看回信",
+            "limit": "走错会费油，当前有1份油"
+          }
+        },
+        {
+          "input": "r",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "phase": "choice",
+            "selected": 1,
+            "confirming": false,
+            "stock": {
+              "oil": 1,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "committed": {
+              "oil": 1,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "phase": "choice",
+            "selected": 1,
+            "confirming": false,
+            "stock": {
+              "oil": 1,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "committed": {
+              "oil": 1,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": {
+            "question": "要找荷印，去茶亭还是去渡口？",
+            "check": "左右选，确认后看回信",
+            "limit": "走错会费油，当前有1份油"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "phase": "choice",
+            "selected": 1,
+            "confirming": true,
+            "stock": {
+              "oil": 1,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "committed": {
+              "oil": 1,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": null
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "phase": "reply",
+            "selected": 1,
+            "confirming": false,
+            "stock": {
+              "fox": 3,
+              "owl": 2,
+              "oil": 1,
+              "rope": 0
+            },
+            "committed": {
+              "oil": 1,
+              "rope": 0,
+              "fox": 2,
+              "owl": 2
+            },
+            "verdict": true
+          },
+          "prompt": null
+        }
+      ]
+    },
+    {
+      "name": "deck.pulse",
+      "c": {
+        "engine": "deck",
+        "world": "neon",
+        "feel": "flow",
+        "pattern": "pulse",
+        "seed": 5660,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "cosmos",
+        "grade": [
+          "#000000",
+          "#080000",
+          "#313129",
+          8,
+          4,
+          25,
+          0
+        ],
+        "tempo": "watch"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "energy": 2,
+            "light": 0,
+            "selected": 2,
+            "resting": -1,
+            "recycle": false,
+            "chain": 0
+          },
+          "prompt": {
+            "question": "有2能量，先出苔鹿吗？",
+            "check": "确认出牌不加灯光，余4能量",
+            "limit": "绿接蓝再接红，回收会断连"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "energy": 4,
+            "light": 0,
+            "selected": 2,
+            "resting": 2,
+            "recycle": false,
+            "chain": 1
+          },
+          "prompt": null
+        },
+        {
+          "input": "l",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "energy": 4,
+            "light": 0,
+            "selected": 1,
+            "resting": 2,
+            "recycle": false,
+            "chain": 1
+          },
+          "prompt": null
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "energy": 4,
+            "light": 0,
+            "selected": 1,
+            "resting": 2,
+            "recycle": false,
+            "chain": 1
+          },
+          "prompt": {
+            "question": "有4能量，先出潮鲸吗？",
+            "check": "确认出牌加3灯光，余3能量",
+            "limit": "绿接蓝再接红，回收会断连"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "energy": 3,
+            "light": 3,
+            "selected": 1,
+            "resting": 1,
+            "recycle": false,
+            "chain": 2
+          },
+          "prompt": null
+        }
+      ]
+    },
+    {
+      "name": "quest.pulse",
+      "c": {
+        "engine": "quest",
+        "world": "dusk",
+        "feel": "flow",
+        "pattern": "pulse",
+        "seed": 3028,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#cebdad",
+          "#efe7ce",
+          "#f7efde",
+          82,
+          15,
+          28,
+          14
+        ],
+        "tempo": "watch"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "phase": "supply",
+            "selected": 0,
+            "stamina": 5,
+            "maxStamina": 5,
+            "experience": 2
+          },
+          "prompt": {
+            "question": "花2经验学双收，还是野炊？",
+            "check": "左右选，按「行动」出发，野炊免费",
+            "limit": "体力已满，野炊不会再加体力"
+          }
+        },
+        {
+          "input": "r",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "phase": "supply",
+            "selected": 1,
+            "stamina": 5,
+            "maxStamina": 5,
+            "experience": 2
+          },
+          "prompt": {
+            "question": "花2经验学双收，还是野炊？",
+            "check": "选双收后余0经验",
+            "limit": "体力已满，野炊不会再加体力"
+          }
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "phase": "supply",
+            "selected": 1,
+            "stamina": 5,
+            "maxStamina": 5,
+            "experience": 2
+          },
+          "prompt": {
+            "question": "花2经验学双收，还是野炊？",
+            "check": "选双收后余0经验",
+            "limit": "体力已满，野炊不会再加体力"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "phase": "run",
+            "selected": 0,
+            "stamina": 5,
+            "maxStamina": 5,
+            "experience": 0
+          },
+          "prompt": null
+        }
+      ]
+    },
+    {
+      "name": "jump.switch",
+      "c": {
+        "engine": "jump",
+        "world": "neon",
+        "feel": "weight",
+        "pattern": "switch",
+        "seed": 4720,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "pixel",
+        "grade": [
+          "#101010",
+          "#312931",
+          "#adadad",
+          30,
+          7,
+          63,
+          2
+        ],
+        "tempo": "think"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "platform": 0,
+            "grounded": true,
+            "x": 236,
+            "vx": 0
+          },
+          "prompt": {
+            "question": "下一座台在右上方，何时起跳？",
+            "check": "往右助跑，离开平台前按住跳",
+            "limit": "摘星后还要落稳，跑过头会掉下去"
+          }
+        },
+        {
+          "input": "r",
+          "n": 18,
+          "score": 0,
+          "fields": {
+            "platform": 0,
+            "grounded": true,
+            "x": 290.8333333333333,
+            "vx": 319
+          },
+          "prompt": {
+            "question": "正往右跑，准备起跳吗？",
+            "check": "看脚下边缘，按住跳跃",
+            "limit": "落稳前还能用左右修正"
+          }
+        },
+        {
+          "input": "ra",
+          "n": 5,
+          "score": 0,
+          "fields": {
+            "platform": -1,
+            "grounded": false,
+            "x": 317.41666666666663,
+            "vx": 319
+          },
+          "prompt": null
+        }
+      ]
+    },
+    {
+      "name": "stealth.pulse",
+      "c": {
+        "engine": "stealth",
+        "world": "ink",
+        "feel": "flow",
+        "pattern": "pulse",
+        "seed": 4951,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#101010",
+          "#313129",
+          "#6b7b8c",
+          25,
+          12,
+          40,
+          2
+        ],
+        "tempo": "relaxed"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "current": "safe",
+            "lamps": [
+              {
+                "column": 2,
+                "side": -1,
+                "y": 4.85,
+                "width": 0.378,
+                "x": 2,
+                "openFor": 0,
+                "remaining": 86,
+                "state": "lit",
+                "active": true
+              },
+              {
+                "column": 6,
+                "side": 1,
+                "y": -0.85,
+                "width": 0.378,
+                "x": 6,
+                "openFor": 84,
+                "remaining": 84,
+                "state": "dark",
+                "active": false
+              }
+            ]
+          },
+          "prompt": {
+            "question": "前面的灯还亮着，要等吗？",
+            "check": "灯暗再向右走，途中可松手停步",
+            "limit": "还剩3颗心，灯会再亮"
+          }
+        },
+        {
+          "input": "",
+          "n": 85,
+          "score": 0,
+          "fields": {
+            "current": "safe",
+            "lamps": [
+              {
+                "column": 2,
+                "side": -1,
+                "y": 4.85,
+                "width": 0.378,
+                "x": 2,
+                "openFor": 0,
+                "remaining": 1,
+                "state": "lit",
+                "active": true
+              },
+              {
+                "column": 6,
+                "side": 1,
+                "y": -0.85,
+                "width": 0.378,
+                "x": 6,
+                "openFor": 0,
+                "remaining": 88,
+                "state": "lit",
+                "active": true
+              }
+            ]
+          },
+          "prompt": {
+            "question": "前面的灯还亮着，要等吗？",
+            "check": "灯暗再向右走，途中可松手停步",
+            "limit": "还剩3颗心，灯会再亮"
+          }
+        },
+        {
+          "input": "",
+          "n": 10,
+          "score": 0,
+          "fields": {
+            "current": "safe",
+            "lamps": [
+              {
+                "column": 2,
+                "side": -1,
+                "y": 4.85,
+                "width": 0.378,
+                "x": 2,
+                "openFor": 104,
+                "remaining": 104,
+                "state": "dark",
+                "active": false
+              },
+              {
+                "column": 6,
+                "side": 1,
+                "y": -0.85,
+                "width": 0.378,
+                "x": 6,
+                "openFor": 0,
+                "remaining": 78,
+                "state": "lit",
+                "active": true
+              }
+            ]
+          },
+          "prompt": {
+            "question": "前面的灯暗了，要过去吗？",
+            "check": "向右移动，留意下一轮灯光",
+            "limit": "还剩3颗心，灯会再亮"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pulse.sweep",
+      "c": {
+        "engine": "pulse",
+        "world": "ink",
+        "feel": "flow",
+        "pattern": "sweep",
+        "seed": 2334,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#181808",
+          "#313110",
+          "#5a5229",
+          23,
+          13,
+          30,
+          13
+        ],
+        "tempo": "think"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "next": {
+              "id": 0,
+              "start": 144,
+              "end": 198,
+              "key": "action",
+              "ticksUntil": 144,
+              "releaseInTicks": 198
+            },
+            "holding": false,
+            "hits": 0
+          },
+          "prompt": {
+            "question": "长音要按住多久？",
+            "check": "等进圈再按住打拍，尾环到圈松手",
+            "limit": "再中2个得一分，还剩3心"
+          }
+        },
+        {
+          "input": "",
+          "n": 143,
+          "score": 0,
+          "fields": {
+            "next": {
+              "id": 0,
+              "start": 144,
+              "end": 198,
+              "key": "action",
+              "ticksUntil": 1,
+              "releaseInTicks": 55
+            },
+            "holding": false,
+            "hits": 0
+          },
+          "prompt": {
+            "question": "长音要按住多久？",
+            "check": "现在按住打拍，尾环到圈松手",
+            "limit": "再中2个得一分，还剩3心"
+          }
+        },
+        {
+          "input": "a",
+          "n": 54,
+          "score": 0,
+          "fields": {
+            "next": {
+              "id": 0,
+              "start": 144,
+              "end": 198,
+              "key": "action",
+              "ticksUntil": -53,
+              "releaseInTicks": 1
+            },
+            "holding": true,
+            "hits": 0
+          },
+          "prompt": {
+            "question": "长音还按着，何时松？",
+            "check": "看尾环，到圈时松手",
+            "limit": "再中2个得一分，还剩3心"
+          }
+        },
+        {
+          "input": "",
+          "n": 2,
+          "score": 0,
+          "fields": {
+            "next": {
+              "id": 1,
+              "start": 234,
+              "end": 306,
+              "key": "action",
+              "ticksUntil": 35,
+              "releaseInTicks": 107
+            },
+            "holding": false,
+            "hits": 1
+          },
+          "prompt": {
+            "question": "长音要按住多久？",
+            "check": "等进圈再按住打拍，尾环到圈松手",
+            "limit": "再中1个得一分，还剩3心"
+          }
+        }
+      ]
+    },
+    {
+      "name": "construct.sweep",
+      "c": {
+        "engine": "construct",
+        "world": "ink",
+        "feel": "flow",
+        "pattern": "sweep",
+        "seed": 8268,
+        "target": 5,
+        "difficulty": "normal",
+        "look": "spectrum",
+        "grade": [
+          "#313931",
+          "#4a524a",
+          "#949494",
+          35,
+          6,
+          36,
+          0
+        ],
+        "tempo": "watch"
+      },
+      "trace": [
+        {
+          "input": "",
+          "n": 0,
+          "score": 0,
+          "fields": {
+            "stock": 4,
+            "selected": 15,
+            "built": []
+          },
+          "prompt": {
+            "question": "有4块桥板，先往哪搭？",
+            "check": "按「搭拆」铺一格，把邮局连到礼屋",
+            "limit": "同格再按可拆回，连通后还要送礼"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "stock": 3,
+            "selected": 15,
+            "built": [
+              15
+            ]
+          },
+          "prompt": {
+            "question": "要拆回这块桥板吗？",
+            "check": "原格确认，库存加一",
+            "limit": "拆除会改变已经搭好的形状"
+          }
+        },
+        {
+          "input": "",
+          "n": 22,
+          "score": 0,
+          "fields": {
+            "stock": 3,
+            "selected": 15,
+            "built": [
+              15
+            ]
+          },
+          "prompt": {
+            "question": "要拆回这块桥板吗？",
+            "check": "原格确认，库存加一",
+            "limit": "拆除会改变已经搭好的形状"
+          }
+        },
+        {
+          "input": "a",
+          "n": 1,
+          "score": 0,
+          "fields": {
+            "stock": 4,
+            "selected": 15,
+            "built": []
+          },
+          "prompt": {
+            "question": "有4块桥板，先往哪搭？",
+            "check": "按「搭拆」铺一格，把邮局连到礼屋",
+            "limit": "同格再按可拆回，连通后还要送礼"
+          }
+        }
+      ]
+    }
+  ]
+}

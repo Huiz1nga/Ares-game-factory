@@ -1,0 +1,3272 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>留一手 · 双局实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b141f;color:#f7f6ec;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1500px;margin:auto;padding:3vh 3vw 48px}header,nav,.status,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,34px);letter-spacing:.03em}
+h2{font-size:19px}small{display:block;color:#93cec4;font-weight:bold;letter-spacing:.12em}p{color:#c1cddb}
+button,select{background:#203448;color:#fff;border-radius:10px;border:1px solid #516781;font:inherit;font-weight:600;padding:9px 15px;cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{border-color:#65dbce}button:focus-visible,select:focus-visible{outline:3px solid #ffce73}button:disabled{opacity:.5;cursor:default}
+#commit,.active{background:#68edd2;color:#072723;border-color:#68edd2}
+.rule{padding:16px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{background:#142738;min-width:0;border-radius:16px;border:1px solid #324857;overflow:hidden}
+.status{padding:11px 16px;justify-content:space-between}.left h2{color:#81eed3}.right h2{color:#ffd28a}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}article p{padding:11px 16px;min-height:49px}
+nav{margin-top:16px}#what{margin:14px 0 6px;font-size:19px;font-weight:bold}#result{min-height:3.3em;color:#e1cd9f}
+footer{border-top:1px solid #314557;padding-top:16px}footer button{min-width:48px;user-select:none;touch-action:none}
+#pad{display:flex;gap:6px;flex-wrap:wrap}#pad button{padding:10px 12px}#guide{margin:12px 0}
+@media(max-width:790px){main{padding:12px}.grid{grid-template-columns:1fr;gap:10px}article p,.status{padding:6px 10px;min-height:0}button,select{padding:8px 10px;font-size:15px}h2{font-size:16px}.rule{padding:8px 0}#what{font-size:16px}}
+</style>
+<main>
+<header><div><small>造场　/　双局实验台</small><h1>留一手</h1></div>
+<select id="branch" aria-label="选择玩法"></select></header>
+<div class="rule"><p id="rules"></p><p id="explain"></p></div>
+<div class="grid">
+<article class="left"><div class="status"><h2 id="left"></h2><span id="a"></span></div><canvas id="one" width="960" height="540" aria-label="甲的游戏"></canvas><p id="p"></p></article>
+<article class="right"><div class="status"><h2 id="right"></h2><span id="b"></span></div><canvas id="two" width="960" height="540" aria-label="乙的游戏"></canvas><p id="q"></p></article>
+</div>
+<nav><button id="commit">两边一起确认</button><button id="rewind">重看前一步</button><button id="again">回到确认前</button><button id="ordinary">对照普通局</button></nav>
+<div id="what"></div><p id="result" aria-live="polite"></p>
+<footer><button id="take">接手乙局</button><button id="fresh">从头玩乙局</button><div id="pad">
+<button data-m="1">←</button><button data-m="4">↑</button><button data-m="8">↓</button><button data-m="2">→</button><button data-m="16">确认</button>
+</div></footer>
+<p id="guide"></p>
+<p>键盘方向键移动，空格确认。也可按住上方按键。两个画面均由同一款本地游戏实时绘制。重看时慢放，接手时按正常速度运行。</p>
+</main>
+<script>
+const factories={deck:(()=>{
+// 星灯渡。每个实例拥有自己的牌组、弃牌堆和洗牌序列。
+function createScene(config){
+  const {engine,world,feel,pattern,difficulty,seed,target}=config||{}
+  if(engine!=='deck'||!['ink','dusk','neon','alpine'].includes(world)||
+    !['flow','snap','weight'].includes(feel)||!['pulse','switch','sweep'].includes(pattern)||
+    !['easy','normal','hard'].includes(difficulty)||![3,5,7].includes(target)||
+    !Number.isInteger(seed)||seed<1||seed>9999)throw new TypeError('牌组配置有误')
+  const {PI,min,max,sin,cos,floor,ceil}=Math, tau=2*PI
+  const combo=pattern==='pulse',forge=pattern==='switch',cycle=pattern==='sweep'
+  const [travel,initialDelay,repeat]=({flow:[9,23,14],snap:[4,14,8],weight:[16,31,21]})[feel]
+  const [initialEnergy,baseLight,seconds]=({
+    easy:[3,5,28+15*target],normal:[2,6,18+11*target],hard:[1,7,12+8*target]
+  })[difficulty]
+  const cap=5
+  // 牌名、花色、消耗、回能、灯光。前六张是本局的起始牌。
+  const types=[
+    ['苔鹿',0,0,2,0],['露芽',0,0,1,1],
+    ['潮鲸',1,1,0,2],['月贝',1,0,0,1],
+    ['日隼',2,2,0,3],['星焰',2,3,0,5],
+    ['森冠',0,0,3,1],['白鲲',1,1,0,4],['金羽',2,2,0,6]
+  ].map(([name,suit,cost,gain,light],kind)=>({kind,name,suit,cost,gain,light,rare:kind>=6}))
+  function hash(n){
+    let x=seed+Math.imul(n+1,0x9e3779b9)
+    x=Math.imul(x^(x>>>16),0x7feb352d)
+    x=Math.imul(x^(x>>>15),0x846ca68b)
+    return (x^(x>>>16))>>>0
+  }
+  function shuffled(list,salt){
+    for(let i=list.length-1;i>0;i--){
+      const j=hash(i+salt)%(i+1),temp=list[j]
+      list[j]=list[i];list[i]=temp
+    }
+    return list
+  }
+  let s
+  function fresh(kind){return {...types[kind],id:++s.uid}}
+  function reset(){
+    s={status:'playing',time:0,remaining:seconds,phase:'play',selected:1,score:0,light:0,
+      energy:initialEnergy,chain:0,chains:0,refunds:0,bursts:0,bonus:0,generated:0,
+      uid:0,hand:[],pile:[],discard:[],offers:[],recycle:false,add:false,
+      resting:-1,denied:0,
+      plays:0,spent:0,recovered:0,shuffles:0,additions:0,swaps:0,
+      event:'',serial:0,age:10,last:null,overflow:0,arrow:0,held:0,
+      down:false,up:false,action:false,move:0,pending:false,loc:1,start:1}
+    const originals=types.slice(0,6).map(v=>fresh(v.kind))
+    s.hand=shuffled([originals[0],originals[2],originals[4]],10)
+    s.pile=shuffled([originals[1],originals[3],originals[5]],20)
+    s.selected=s.loc=s.start=s.hand.findIndex(card=>card.suit===0)
+  }
+  reset()
+  const need=()=>baseLight+(difficulty==='easy'?0:hash(300+min(s.score,target-1))%2)
+  function drawOne(){
+    if(!s.pile.length){
+      s.pile=shuffled(s.discard,50+ ++s.shuffles*17)
+      s.discard=[]
+    }
+    return s.pile.shift()
+  }
+  function projection(card,force=s.recycle){
+    const {suit,cost,gain,light}=card
+    if(force||cost>s.energy){
+      return {recycle:true,cost:0,gain:min(1,cap-s.energy),light:0,bonus:0,chain:0,refund:0}
+    }
+    let chain=0,bonus=0,refund=0
+    if(combo){
+      if(suit===0)chain=1
+      if(suit===1&&s.chain===1){chain=2;bonus=1}
+      if(suit===2&&s.chain===2){chain=3;bonus=3}
+    }
+    if(cycle&&cost>0){
+      if(s.energy===cap)bonus=3
+      if(s.energy===cost)refund=2
+    }
+    return {recycle:false,cost,gain:min(gain,cap-s.energy+cost),light:light+bonus,bonus,chain,refund}
+  }
+  function offerList(){
+    const deck=[...s.hand,...s.pile,...s.discard]
+    const options=[6,7,8].map(kind=>{
+      const card=types[kind]
+      const old=deck.find(v=>v.kind===card.suit*2)||deck.find(v=>v.kind===card.suit*2+1)
+      return {...card,replace:old?{id:old.id,name:old.name}:null}
+    })
+    return shuffled(options,410+s.score*7)
+  }
+  function record(event,card,details){
+    s.event=event;s.age=0;s.serial++
+    s.last={event,id:card.id,kind:card.kind,name:card.name,slot:s.selected,...details}
+  }
+  function choose(){
+    const pick=s.offers[s.selected],newCard=fresh(pick.kind)
+    const remove=s.add?null:pick.replace
+    const slot=remove?s.hand.findIndex(card=>card.id===remove.id):-1
+    // 换走手中的卡就原位入手。其余情况让新牌立即上手，被挤出的牌放回抽牌堆底。
+    if(slot<0){
+      if(remove){
+        s.pile=s.pile.filter(card=>card.id!==remove.id)
+        s.discard=s.discard.filter(card=>card.id!==remove.id)
+      }
+      s.pile.push(s.hand[s.selected])
+      s.hand[s.selected]=newCard
+    }else{
+      s.selected=slot;s.hand[slot]=newCard
+    }
+    if(remove)s.swaps++
+    else s.additions++
+    s.start=s.loc=s.selected
+    s.offers=[];s.add=false;s.phase='play';s.resting=-1
+    record(remove?'swap':'add',newCard,{removedId:remove?.id??null,removed:remove?.name??null})
+  }
+  function use(){
+    if(s.phase==='draft'){choose();return}
+    const i=s.selected
+    // 补入的牌先留在这一格明示。只有消耗另一张手牌，才会使上次补入的牌可用。
+    if(s.resting===i){s.denied++;return}
+    const card=s.hand[i],p=projection(card)
+    s.energy+=p.gain+p.refund-p.cost
+    s.spent+=p.cost;s.recovered+=p.gain+p.refund
+    s.light+=p.light;s.generated+=p.light;s.bonus+=p.bonus
+    if(p.chain===3)s.chains++
+    if(p.refund)s.refunds++
+    if(cycle&&p.bonus)s.bursts++
+    s.chain=p.chain===3?0:p.chain
+    s.plays++;s.recycle=false
+    const goal=need()
+    const lit=s.light>=goal
+    if(lit){
+      s.light-=goal;s.score++
+      // 一张牌最多点亮一盏，溢出部分最多储存到下一盏还差一点。
+      const excess=max(0,s.light-need()+1)
+      s.overflow+=excess;s.light-=excess
+    }
+    // 抽牌先于弃置，保证刚打出的牌不会在同一手回到原位。
+    s.hand[i]=drawOne()
+    s.resting=difficulty==='easy'?-1:i
+    s.discard.push(card)
+    record(p.recycle?'recycle':lit?'lit':'play',card,{...p,goal,lit,drawn:s.hand[i].id})
+    if(s.score>=target){s.status='won';return}
+    if(lit&&(forge||s.score%2===0)){
+      s.phase='draft';s.resting=-1;s.offers=offerList()
+    }
+  }
+  function step(dt,input={}){
+    if(s.status!=='playing'||!Number.isFinite(dt)||dt<=0)return
+    s.time+=dt;s.age+=dt;s.remaining=max(0,seconds-s.time)
+    if(s.remaining<1e-8){
+      s.remaining=0;s.status='lost';s.pending=false;s.event='closed';s.serial++;s.age=0
+      s.last={event:'closed'};return
+    }
+    const dx=Number(!!input.right)-Number(!!input.left)
+    if(dx!==s.arrow){s.held=0;s.arrow=dx}
+    if(dx){
+      const n=s.held++
+      if(n===0||n>=initialDelay&&(n-initialDelay)%repeat===0){
+        s.start=s.loc;s.selected=(s.selected+dx+3)%3;s.move=travel;s.pending=false
+      }
+    }
+    if(!!input.up!==!!input.down&&((input.down&&!s.down)||(input.up&&!s.up))){
+      if(s.phase==='draft')s.add=!!input.down
+      else s.recycle=!!input.down
+    }
+    s.up=!!input.up;s.down=!!input.down
+    if(s.move>0){
+      s.move--
+      const t=1-s.move/travel
+      const ease=feel==='weight'?t*t*(3-2*t):1-(1-t)**2
+      s.loc=s.start+(s.selected-s.start)*ease
+    }
+    if(input.action&&!s.action)s.pending=true
+    s.action=!!input.action
+    if(!s.move&&s.pending){s.pending=false;use()}
+  }
+  function hint(){
+    if(s.status==='won')return '星灯全亮了'
+    if(s.status==='lost')return '天亮了，还差'+(target-s.score)+'盏'
+    if(s.phase==='draft'){
+      const old=s.offers[s.selected].replace
+      if(!old)return '同色已升级，确认加牌'
+      return s.add?'确认加牌，↑改为替换':'确认换走'+old.name+'，↓改为加牌'
+    }
+    if(s.resting===s.selected){
+      if(s.last?.refund&&s.age<1.1)return '已返2能量，左右换牌'
+      if(s.event==='lit'&&s.age<1.1)return '已点亮，左右换牌'
+      return '左右换牌，另出一张后解锁'
+    }
+    const card=s.hand[s.selected],p=projection(card)
+    if(s.recycle)return '确认回收换能，↑恢复出牌'
+    if(s.age<.85&&s.last?.slot===s.selected&&s.last.refund)return '刚好用完，已返还2能量'
+    if(p.recycle)return '能量不足，确认回收换能'
+    if(!s.plays)return '左右选牌，确认出牌点灯'
+    if(s.age<1&&s.last?.slot===s.selected){
+      if(s.event==='swap')return s.last.name+'已替换'+s.last.removed
+      if(s.event==='add')return s.last.name+'已加入牌组'
+      if(s.event==='lit')return '点亮一盏，余光留给下一盏'
+    }
+    if(p.bonus)return '灯光已含'+p.bonus+'点奖励'
+    if(p.refund)return '用尽能量，返还2点'
+    if(combo&&s.chain)return s.chain===1?'接蓝牌多得1灯光':'接红牌多得3灯光'
+    if(cycle&&s.energy===cap)return '能量已满，耗能牌多3灯光'
+    return '左上是耗能，↓可回收换能'
+  }
+  function snapshot(){
+    const {status,phase,time,score,remaining,energy,light,generated,selected,move,pending,
+      chain,chains,bonus,refunds,bursts,serial,age,plays,spent,recovered,shuffles,swaps,additions,event}=s
+    const hand=s.hand.map((card,i)=>({...card,playable:i!==s.resting,
+      preview:i===s.resting?{cost:0,gain:0,light:0,bonus:0,refund:0,chain:0,recycle:false,blocked:true}:projection(card)}))
+    const offers=s.offers.map(card=>({...card,replace:card.replace&&{...card.replace}}))
+    return {status,score,target,hint:hint(),phase,pattern,world,feel,difficulty,seed,time,remaining,seconds,
+      energy,cap,initialEnergy,light,need:need(),overflow:s.overflow,generated,spent,recovered,chain,chains,bonus,refunds,bursts,
+      selected,move,pending,travel,repeat,initialDelay,plays,serial,event,age,last:s.last&&{...s.last},
+      recycle:s.recycle,add:s.add,resting:s.resting,denied:s.denied,hand,offers,shuffles,swaps,additions,
+      deckSize:s.hand.length+s.pile.length+s.discard.length,
+      drawPile:s.pile.map(c=>({...c})),discard:s.discard.map(c=>({...c}))}
+  }
+
+  let c,back
+  const ice=world==='alpine',hot=world==='dusk',city=world==='neon'
+  const paper='#fff5cf',dark='#0d1830',gold='#ffce67'
+  const X=i=>199+i*281
+  const palettes=[
+    ['#083c3d','#147558','#56dfa4','#bcff9e','#efef92'],
+    ['#102964','#2951bb','#52ceff','#a4f4ff','#d0d9ff'],
+    ['#711c42','#be304b','#ff773c','#ffb563','#ffef9e']
+  ]
+  function tint(y,h,...colors){
+    const g=c.createLinearGradient(0,y,0,y+h)
+    colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v))
+    return g
+  }
+  function fill(f,b,w=2){
+    if(f){c.fillStyle=f;c.fill()}
+    if(b){c.lineWidth=w;c.strokeStyle=b;c.stroke()}
+  }
+  function box(f,x,y,w,h,r=0,b,z){
+    if(!r&&!b){c.fillStyle=f;c.fillRect(x,y,w,h);return}
+    c.beginPath();c.roundRect(x,y,w,h,r);fill(f,b,z)
+  }
+  function dot(f,x,y,r,h=r,b,w){
+    c.beginPath();c.ellipse(x,y,r,h,0,0,tau);fill(f,b,w)
+  }
+  function path(...p){
+    c.beginPath();c.moveTo(p[0],p[1])
+    for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1])
+  }
+  function poly(f,...p){path(...p);c.closePath();fill(f)}
+  function line(f,w,...p){path(...p);fill(null,f,w)}
+  function arc(f,w,x,y,r,a,b){c.beginPath();c.arc(x,y,r,a,b);fill(null,f,w)}
+  function curve(f,w,a,b,x,y,u,v){
+    c.beginPath();c.moveTo(a,b);c.quadraticCurveTo(x,y,u,v);fill(null,f,w)
+  }
+  function group(x,y,k,r,fn){
+    c.save();c.translate(x,y);c.scale(k,k);c.rotate(r);fn();c.restore()
+  }
+  function label(value,x,y,size,f=paper,width=245){
+    c.font='bold '+size+'px "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif'
+    c.textAlign='center';c.textBaseline='middle';c.fillStyle=f
+    c.fillText(String(value),x,y,width)
+  }
+  function twinkle(x,y,r,f=paper){
+    poly(f,x,y-r,x+r*.22,y-r*.23,x+r*.82,y,x+r*.22,y+r*.23,x,y+r,x-r*.22,y+r*.23,x-r*.82,y,x-r*.22,y-r*.23)
+  }
+  function gem(x,y,k,f){
+    poly(f,x-k,y,x,y-k*1.38,x+k,y,x,y+k*1.38)
+    poly('#ffffff80',x-k,y,x,y-k*1.38,x,y)
+    poly('#32093444',x+k,y,x,y+k*1.38,x,y)
+  }
+  function glow(x,y,r,f){
+    const g=c.createRadialGradient(x,y,0,x,y,r)
+    g.addColorStop(0,f);g.addColorStop(1,f.slice(0,7)+'00');dot(g,x,y,r)
+  }
+  function bolt(x,y,k=1){
+    group(x,y,k,0,()=>{
+      poly('#70daff',-2,-19,13,-19,4,-3,14,-3,-8,21,-3,4,-13,4)
+      poly('#e5fbff',-1,-19,6,-19,-2,-1,10,-1,-7,17,-2,3,-10,3)
+    })
+  }
+  function lantern(x,y,k){
+    group(x,y,k,0,()=>{
+      line(gold,3,0,-26,0,25)
+      poly('#fea630',-16,-10,0,-22,16,-10,16,10,0,22,-16,10)
+      poly('#fff1ad',0,-17,11,-8,11,9,0,17,-11,9,-11,-8)
+      twinkle(0,0,11,'#ff9125')
+      line('#f37323',3,-11,-17,11,-17);line('#f37323',3,-11,17,11,17)
+    })
+  }
+  function fir(x,y,k,col){
+    group(x,y,k,0,()=>{
+      box(col,-4,-64,8,64)
+      for(let i=0;i<3;i++){
+        const a=37-i*7,b=-12-24*i
+        poly(col,-a,b,0,b-56,a,b)
+        poly('#c3e5ffba',-a*.75,b-13,0,b-56,a*.65,b-18,4,b-29,-6,b-21,-7,b-31)
+      }
+    })
+  }
+  const rnd=i=>(hash(5200+i)%10000)/10000
+  function worldArt(){
+    const sky=ice?['#182454','#4f7bb9','#deebec','#3b5482']:
+      hot?['#542759','#e76b54','#ffcd72','#923d48']:
+      city?['#171343','#60229b','#fc55a2','#381255']:['#194660','#578786','#ebebca','#1c5256']
+    box(tint(0,330,...sky),0,0,960,540)
+    const sx=city?736:hot?656:ice?358:243,sy=96
+    glow(sx,sy,180,hot?'#ffe27bd3':'#f4eff875')
+    dot(hot?'#fff5c2':city?'#fda0c3':ice?'#eef9ff':'#ffd9a4',sx,sy,52)
+    dot(null,sx,sy,64,64,'#ffecaf88',1.8)
+    if(ice){
+      for(let j=0;j<3;j++){
+        c.beginPath();c.moveTo(-10,j*24)
+        c.bezierCurveTo(295,146,639,-127,971,76+20*j)
+        c.lineTo(970,113+26*j)
+        c.bezierCurveTo(632,-61,333,181,-10,13+j*37)
+        fill(j%2?'#4aead946':'#9effbc28')
+      }
+      for(let i=0;i<10;i++){
+        const x=i*118-64,y=56+100*rnd(i+8)
+        poly('#335287',x-141,282,x,y,x+142,282)
+        poly('#6e91c7',x,y,x+142,282,x+8,248,x+21,210)
+        poly('#d9effb',x-76,y+(282-y)*.54,x,y,x+70,y+(282-y)*.5,x+13,y+52,x+19,y+82,x-13,y+35,x-26,y+79,x-34,y+65)
+      }
+      for(let i=0;i<45;i++)fir(i*23,301+rnd(i+52)*22,.6+rnd(i+117)*.93,'#152e53')
+    }else if(hot){
+      for(let i=0;i<7;i++){
+        const x=i*177,y=93+68*rnd(i+113)
+        poly('#b3494d',x-81,310,x-3,y,x+147,310)
+        poly('#ffab54',x-81,310,x-3,y,x+12,310)
+        poly('#ffe78e',x-10,y+22,x-3,y,x+16,y+22)
+      }
+      for(let i=0;i<7;i++)dot(i%2?'#ffb15a':'#e47643',i*179,287,215,60+51*rnd(i+29))
+      for(const x of [55,921]){
+        box('#742f3e',x-16,115,32,214)
+        box('#9a4c44',x-16,115,11,214)
+        for(let i=0;i<4;i++)box(i%2?'#ffc965':'#733440',x-21,109+i*9,42,10,3)
+        poly('#853b41',x-20,108,x,64,x+20,108)
+        gem(x,94,6,gold)
+      }
+    }else if(city){
+      for(let i=0;i<6;i++)box('#8d41ae',sx-51,sy+4+8*i,102,2+i*.7)
+      for(let i=0;i<23;i++){
+        const x=i*46-12,y=47+floor(rnd(191+i)*146),w=32+rnd(i+85)*31
+        const edge=i%3?'#23f9ec':'#ff84dd'
+        box('#281e59',x,y,w,340)
+        line(edge,2,x,y,x+w,y,x+w,y+119)
+        box('#c047e8',x+8,y-19,3,19)
+        for(let j=0;j<14;j++)if(rnd(i*28+j)>.32)box(edge,x+6,y+9+j*14,w*.58,3)
+      }
+      for(const edge of ['#f96de9','#79f8ff']){
+        const r=edge==='#f96de9'?459:449
+        arc(edge,4,480,414,r,PI,tau)
+      }
+    }else{
+      for(let j=0;j<3;j++)for(let i=0;i<10;i++){
+        const x=121*i-130+48*j,y=55+47*j+72*rnd(32*j+i)
+        c.beginPath();c.moveTo(x-128,310)
+        c.bezierCurveTo(x-29,211,x-77,y+12,x-6,y)
+        c.bezierCurveTo(x+48,y-10,x+26,207,x+113,310)
+        fill(tint(y,142,['#316169','#244a52','#153947'][j],'#bed5c1'))
+      }
+      const x=824
+      line(dark,5,x,47,x,118)
+      for(let i=0;i<4;i++){
+        const w=29+i*9,y=75+29*i
+        box('#103447',x-w*.62,y,w*1.24,32)
+        poly('#103447',x-w,y-5,x-14,y-4,x,y-19,x+12,y-4,x+w,y-5,x+w-7,y+6,x-w+8,y+6)
+        box('#ffcb82',x-4,y+7,8,11,1)
+      }
+      for(let i=0;i<11;i++){
+        const x=72+i*38,y=46+35*sin(i*.37)
+        curve('#0a3844',2.4,x-12,y-7,x-2,y-9,x,y)
+        curve('#0a3844',2.4,x,y,x+5,y-10,x+13,y-6)
+      }
+    }
+    box(tint(155,195,'#11122e00','#1416329e','#0c1027ee'),0,155,960,385)
+    for(let i=0;i<81;i++)twinkle(rnd(620+i)*960,rnd(860+i)*139,1+2*rnd(440+i),'#ffe688ac')
+    dot('#090f2688',480,462,761,169,'#e7be7259',3)
+    for(let i=0;i<5;i++)dot(null,480,462,705-i*51,153-i*7,'#f9d78a27',2)
+    for(let i=0;i<42;i++)line('#eccd8a24',1,480,462,480+690*cos(i*tau/42),462+152*sin(i*tau/42))
+  }
+  function background(){
+    if(!back&&typeof OffscreenCanvas==='function'){
+      const off=new OffscreenCanvas(960,540),ctx=off.getContext('2d')
+      if(ctx){
+        const main=c;c=ctx;c.lineCap='round';c.lineJoin='round'
+        try{worldArt();back=off}finally{c=main}
+      }
+    }
+    if(back)c.drawImage(back,0,0)
+    else worldArt()
+    for(let i=0;i<26;i++){
+      const x=rnd(i+711)*960+12*sin(s.time*.74+i),y=(rnd(i+912)*530+s.time*(ice?17:-11)+5290)%529
+      if(ice)dot('#efffffad',x,y,1.2+(i%3))
+      else if(hot&&i%4===1)lantern(x,y,.34)
+      else if(city)line('#77eaff8c',1.6,x,y,x+10,y-7)
+      else twinkle(x,y,2+2*sin(s.time*2.4+i),'#fff7c4')
+    }
+  }
+  // 六幅主图与三张进阶牌共用切面、星光和金箔边线。
+  function deer(rare){
+    const fur=rare?'#fff4cb':'#fbbb65'
+    for(const side of [-1,1]){
+      c.save();c.scale(side,1)
+      line('#583324',9,14,-12,42,-39,55,-74)
+      line('#ffe59e',5,14,-12,42,-39,55,-74)
+      line('#ffedb2',5,43,-41,33,-62,33,-82)
+      line('#ffedb2',5,48,-52,69,-56,82,-70)
+      line('#ffedb2',4,34,-65,19,-74)
+      for(const [x,y] of [[33,-82],[56,-76],[82,-70],[19,-74]])twinkle(x,y,rare?9:6)
+      poly(fur,23,-14,66,-29,59,-5,31,9)
+      poly('#b67550',29,-10,57,-21,48,-4,35,3)
+      c.restore()
+    }
+    poly('#995642',-17,17,-48,76,46,76,18,15)
+    poly(fur,0,11,-34,67,29,72,19,20)
+    poly(fur,-35,-17,-7,-33,12,-31,36,-12,30,22,8,49,-9,49,-33,19)
+    poly('#fff0cb',0,6,15,-11,34,-11,29,21,8,50,-7,50,-28,26,-35,-12,-16,-10)
+    poly('#c88048',-17,-16,13,-17,0,15)
+    for(const side of [-1,1]){
+      dot(dark,side*19,7,4.8,7)
+      dot('#fff',side*19-1,5,1.5)
+      dot('#f79768',side*23,18,6,3)
+    }
+    poly('#402b32',-9,31,0,25,9,31,0,37)
+    gem(0,-23,10,rare?'#38fff2':'#1b936a')
+    if(rare)poly(gold,-29,-43,-23,-68,-11,-55,0,-79,12,-55,24,-68,29,-43)
+  }
+  function sprout(){
+    const sway=3*sin(s.time*1.8)
+    for(const [x,y,k,r] of [[-14,2,1,-.74],[9,-14,1.12,.8],[6,14,.62,1.1]]){
+      group(x,y,k,r+sway*.019,()=>{
+        poly('#dfff92',0,0,-28,-28,-21,-64,0,-84,25,-58,29,-30)
+        poly('#51c889',0,0,-26,-30,-18,-61,0,-84)
+        poly('#8edd54',0,0,5,-58,21,-36)
+        line(paper,3,0,0,0,-63)
+        line(paper,2,-16,-48,0,-31,17,-51)
+      })
+    }
+    curve('#fbffd9',6,-8,48,-14,4,13,-35)
+    poly('#bd7035',-51,33,50,33,28,73,-26,73)
+    box('#ffcb61',-57,20,114,20,8,'#873e25',3)
+    gem(0,34,12,'#3eeec7')
+    twinkle(-58,-45,12);twinkle(50,-69,9)
+  }
+  function whale(rare){
+    const body=rare?'#e2fbff':'#7edbf7'
+    group(-2,0,1,-.14,()=>{
+      poly(body,28,2,62,2,85,-34,95,-32,77,12,48,24)
+      poly(body,82,-29,58,-34,49,-61,72,-55,86,-43,108,-66,103,-42,90,-29)
+      c.beginPath();c.moveTo(-95,-8)
+      c.bezierCurveTo(-99,-61,-9,-65,30,-24)
+      c.quadraticCurveTo(49,-5,78,-5)
+      c.bezierCurveTo(60,44,-42,68,-86,25)
+      c.quadraticCurveTo(-98,11,-95,-8)
+      fill(body,dark,3)
+      c.beginPath();c.moveTo(-95,0)
+      c.quadraticCurveTo(-22,35,61,8);c.quadraticCurveTo(31,48,-39,46)
+      c.quadraticCurveTo(-89,40,-95,0);fill('#fffae3')
+      for(let i=0;i<5;i++)curve('#80bcd2',1.6,-79+i*10,10+i*2,-78+i*12,24+i*3,-67+i*13,32+i*3)
+      dot('#102248',-55,-11,6.5);dot('#fff',-57,-14,2.3)
+      dot('#f8adb9',-52,1,8,4)
+      poly(rare?'#ffce79':'#3982d4',-17,1,9,-3,44,42,10,33)
+      poly(rare?'#fff8d5':'#64befd',-17,1,17,28,44,42,10,33)
+      for(let i=0;i<5;i++)twinkle(-31+i*14,-22+1.2*i*i,6-i*.54,rare?'#598fe8':'#e4ffff')
+      for(let i=0;i<4;i++)dot(null,-66+i*19,-61-8*sin(s.time+i*2),3+i%2*3,3+i%2*3,'#caffff',2)
+      if(rare)gem(-12,-46,16,gold)
+    })
+  }
+  function shell(){
+    for(let i=-3;i<=3;i++){
+      group(0,38,1,i*.34,()=>{
+        dot(i%2?'#9bbeff':'#a9f3ff',0,-54,21,52,'#214d9c',2)
+        poly('#4074c3',-14,-71,0,-16,8,-72,0,-36)
+      })
+    }
+    dot('#38578f',0,39,81,26,paper,4)
+    dot('#c984d8',0,9,32,32,'#f8f0ff',3)
+    dot('#ebebff',-3,2,29);dot('#fff',-11,-10,12)
+    twinkle(-24,-21,15)
+    for(let i=-3;i<=3;i++)gem(i*18,63-1.4*i*i,6,gold)
+  }
+  function bird(rare){
+    const plume=rare?'#fff0a1':'#ffb138'
+    for(const side of [-1,1]){
+      c.save();c.scale(side,1)
+      const rise=6*sin(s.time*2)
+      for(let i=0;i<4;i++){
+        const x=104-i*6,y=-79+26*i+rise
+        poly(i%2?'#ff6531':plume,4,26,34,-33+i*9,x,y,x-13,y+28,25,32+i*4)
+        line('#fff3c9',2,32,3+i*8,x-4,y+5)
+      }
+      poly('#ff832e',0,18,43,70,8,56)
+      c.restore()
+    }
+    poly('#ec5c2a',-24,0,-18,30,0,70,23,32,25,-13)
+    poly(paper,-16,8,13,3,0,44)
+    poly(rare?gold:paper,-23,-29,-3,-44,18,-38,32,-17,16,10,-3,16,-25,2)
+    poly('#fff8c7',-5,-40,7,-69,5,-39,37,-58,17,-31)
+    poly('#ffb93c',-41,-13,-14,-25,-18,-4)
+    dot(dark,-9,-21,5);dot('#fff',-10,-23,1.5)
+    gem(0,23,10,'#d74d39')
+    if(rare){gem(0,-65,12,paper);gem(63,-44,9,paper);gem(-63,-44,9,paper)}
+  }
+  function spark(){
+    for(let i=0;i<4;i++)group(0,-14,1,PI/4+i*PI/2,()=>gem(0,-51,13,'#ffac57'))
+    group(0,-14,1,s.time*.28,()=>{
+      twinkle(0,0,78,'#ffb632');twinkle(0,0,60,'#fffbd3')
+      gem(0,0,20,'#ff693e')
+    })
+    line(gold,6,-34,31,0,49,34,31)
+    line(paper,4,-31,43,0,60,31,43)
+    gem(0,60,9,gold)
+  }
+  function portrait(card){
+    const [deep,mid,lite,shine]=palettes[card.suit]
+    box(tint(-139,226,deep,mid,deep),-124,-143,248,284)
+    const bright=card.rare?gold:shine
+    dot(lite+'57',0,-42,89)
+    dot(null,0,-42,97,97,bright+'9a',2)
+    for(let j=0;j<18;j++){
+      const a=j*PI/9-.4
+      poly(bright+'33',0,-42,143*cos(a),-42+143*sin(a),132*cos(a+.079),-42+132*sin(a+.079))
+    }
+    glow(0,-42,92,lite+'a2')
+    for(let i=0;i<15;i++){
+      const a=i*2.35,r=70+26*rnd(743+i*7)
+      twinkle(r*cos(a),-39+sin(a)*r,2.9+2*sin(i+s.time*1.6),paper)
+    }
+    group(0,-34+2*sin(s.time*1.6+card.kind),1,0,()=>{
+      if(card.kind===1)sprout()
+      else if(card.kind===3)shell()
+      else if(card.kind===5)spark()
+      else if(card.suit===0)deer(card.rare)
+      else if(card.suit===1)whale(card.rare)
+      else bird(card.rare)
+    })
+    for(const d of [-1,1]){
+      c.save();c.scale(d,1)
+      for(let i=0;i<5;i++){
+        const x=65+i*14,h=i*i*3
+        if(!card.suit)poly(i%2?mid:'#389a67',x-18,52,x-29,10-h,x+3,27-h,x+14,10-h,x+20,51)
+        else if(card.suit===1)dot(i%2?'#386cc3':'#4d8ae1',x+12,55-h*.36,34,29)
+        else poly(i%2?mid:'#fb803b',x-23,53,x-20,28,x-13,34-h,x-3,5-h,x+19,49)
+      }
+      line('#ffc97aa6',2,48,41,98,10,113,-21)
+      c.restore()
+    }
+    box(tint(9,60,deep+'00',deep),-124,9,248,61)
+    box(deep,-124,69,248,90)
+  }
+  function face(card,index){
+    const draft=s.phase==='draft',p=draft?card:projection(card)
+    const selected=s.selected===index,intensity=max(0,1-Math.abs(s.loc-index))
+    const [deep,mid,lite,shine]=palettes[card.suit]
+    const turn=s.last?.slot===index||draft?max(0,1-s.age/.38):0
+    const y=332-intensity*17+sin(s.time*1.9+index*1.4)*1.7+15*turn
+    const size=1+.039*intensity-.09*turn
+    const sleeping=index===s.resting
+    const edge=selected?gold:card.rare?'#fee395':shine
+    group(X(index),y,size,(index-1)*.041*(1-intensity),()=>{
+      if(selected){
+        glow(0,4,203,'#ffbe47ce')
+        box(gold,-131,-148,262,296,24,dark,3)
+      }
+      box('#070e22b0',-127,-131,254,286,22)
+      box(tint(-141,289,selected?'#fff4a9':edge,selected?'#ffa52b':mid,edge),-126,-143,252,286,21,dark,4)
+      box(deep,-119,-136,238,272,16,selected?'#fffae1':paper,2.2)
+      c.save();c.beginPath();c.roundRect(-116,-133,232,266,14);c.clip()
+      portrait(card)
+      c.restore()
+      line(edge,2,-90,79,90,79)
+      for(const d of [-1,1]){
+        line(edge,1.7,d*66,54,d*86,54,d*108,38,d*108,-40)
+        gem(d*67,54,5,edge)
+        line(edge,2,d*88,127,d*109,108,d*109,86)
+        gem(d*108,79,4,edge)
+      }
+      // 金色选框与上提动画独立于牌色，低能量时仍能辨认原来的牌。
+      if(selected){
+        line('#fff4c6',4,-50,-142,50,-142)
+        poly('#ffdb69',-24,-143,0,-117,24,-143)
+        line(dark,4,-9,-139,0,-129,9,-139)
+      }
+      box('#0c2343',-113,-130,74,49,14,'#86e3ff',2)
+      bolt(-94,-106,.82);label(card.cost,-63,-106,34,'#e1fcff')
+      if(card.rare&&!p.bonus&&!p.refund){
+        dot('#833d25',87,-104,21,21,gold,3)
+        twinkle(87,-104,18,gold)
+      }else if(!draft&&(p.bonus||p.refund)){
+        box('#ffdf83',45,-129,67,45,13,dark,2)
+        label('+'+(p.bonus||p.refund),78,-106,29,dark)
+      }
+      label(card.name,0,55,34,card.rare?'#ffdf81':'#fffae7')
+      const energy=p.gain+(p.refund||0)
+      if(sleeping){
+        box('#0a112c79',-116,-133,232,207,13)
+        box('#1c2644',-87,-38,174,54,17,'#9bb7e2',2)
+        label('暂时锁定',0,-10,32,'#daeaff')
+        box(selected?gold:'#1a2840',-100,82,200,47,11)
+        label(selected?'← 换牌 →':'下轮可用',0,105,32,selected?dark:'#adc3dd')
+      }else if(selected&&!p.recycle){
+        box('#ffdc83',-100,81,200,47,11)
+        if(energy&&p.light){
+          dot('#195778',-74,104,19);bolt(-74,104,.69)
+          label('+'+energy,-36,104,32,dark)
+          dot('#773619',20,104,19);lantern(20,104,.61)
+          label('+'+p.light,62,104,32,dark)
+        }else label(card.gain&&!p.light?(energy?'回能 +'+energy:'能量已满'):'灯光 +'+p.light,0,104,33,dark)
+      }else if(p.recycle){
+        box('#382544',-101,82,202,46,10)
+        label('回收 +'+energy,0,105,34,'#ffdfa9')
+      }else if(energy&&p.light){
+        bolt(-73,105,.77);label('+'+energy,-36,104,32,'#c1f5ff')
+        lantern(20,105,.69);label('+'+p.light,62,104,32,'#ffe090')
+      }else if(card.gain&&!p.light)label(energy?'回能 +'+energy:'能量已满',0,104,34,'#baf7ff')
+      else label('灯光 +'+p.light,0,104,34,p.bonus?'#ffe574':'#fff2cf')
+    })
+  }
+  function status(){
+    const moment=s.age<.65&&s.last?.lit
+    const pulse=moment?sin(PI*s.age/.65):0
+    const f=s.age<.45?sin(PI*s.age/.45):0
+    const edge='#fff0b4a1'
+    box('#0b203aee',49,94,248,58,25,edge,2)
+    bolt(80,123,1.04+f*.15)
+    label('能量',141,123,31,'#a8edff')
+    label(s.energy+'/'+cap,235,123,38)
+    if(s.phase==='draft'){
+      box(tint(94,58,'#fff4c4','#ffcb64'),314,94,343,58,25,dark,3)
+      twinkle(351,123,16,'#b25826');twinkle(617,123,16,'#b25826')
+      label('选一张升级',486,123,35,dark)
+    }else{
+      box('#211a36f5',314,94,343,58,25,edge,2)
+      lantern(347,123,.85+pulse*.25)
+      label('灯光',407,123,31,'#ffe18b')
+      label(s.light+'/'+need(),493,123,36)
+      for(let j=0;j<need();j++){
+        const h=100/need()
+        box(j<s.light?'#ffcc49':'#5b5266',545+j*h,113,h-3,20,4)
+      }
+    }
+    box('#151a33eb',679,94,231,58,25,edge,2)
+    const timeColor=s.remaining<=11?'#ff9c86':'#fff8d6'
+    dot(null,721,123,18,18,timeColor,3)
+    line(timeColor,4,721,111,721,124,731,129)
+    label(ceil(s.remaining)+' 秒',814,123,35,timeColor,140)
+    if(pulse)glow(485,121,100,'#ffdc743b')
+  }
+  function band(){
+    const draft=s.phase==='draft'
+    const choice=draft?s.offers[s.selected]:null,card=s.hand[s.selected]
+    const p=projection(card)
+    const prompt=draft?(s.add||!choice.replace?'加牌入手 · 牌组 +1':'换走'+choice.replace.name+' · 新牌入手'):
+      s.resting===s.selected&&combo&&s.chain?(s.chain===1?'接蓝牌 · 已含 +1':'接红牌 · 已含 +3'):
+      s.resting===s.selected?'先出另一张 · 再用'+card.name:
+      s.recycle||p.recycle?'回收'+card.name+' · 能量 +'+p.gain:
+      combo?(s.chain===1?'接蓝牌 · 已含 +1':s.chain===2?'接红牌 · 已含 +3':'绿 → 蓝 → 红 · 连锁'):
+      forge?'每亮一盏 · 选牌升级':s.energy===cap?'耗能牌 · 已含 +3':'满能加光 · 用尽返能'
+    box('#0b122bdd',0,482,960,58)
+    line('#baa885ac',1.6,0,483,960,483)
+    for(const side of [-1,1]){
+      const x=side<0?41:793
+      for(let j=2;j>=0;j--)box('#192844',x+j*4,498-j*2,23,32,4,'#ded3bd',2)
+      gem(x+11,514,6,gold)
+      label((side<0?'抽 ':'弃 ')+(side<0?s.pile.length:s.discard.length),x+86,512,32,'#e3eaff')
+      twinkle(480+side*261,511,9,draft?gold:'#84d6f9')
+    }
+    label(prompt,480,510,33,draft?'#ffdb78':'#fcf7ef',480)
+  }
+  function board(){
+    status()
+    const cards=s.phase==='draft'?s.offers:s.hand
+    for(let i=0;i<3;i++)if(i!==s.selected)face(cards[i],i)
+    face(cards[s.selected],s.selected)
+    if(s.last&&s.last.event!=='closed'&&s.age<.55){
+      const u=s.age/.55,from=X(s.last.slot),to=s.last.light?489:173
+      c.save();c.globalAlpha=1-u
+      for(let j=0;j<12;j++){
+        const a=j*2.4+u*2,spread=sin(u*PI)*(17+6*j)
+        twinkle(from+(to-from)*u+spread*cos(a),257-136*u+spread*sin(a)-35*sin(u*PI),
+          4+9*sin(u*PI),j%2?gold:'#fffce3')
+      }
+      if(s.last.lit){
+        arc(gold,4,480,125,34+108*u,0,tau)
+        for(let j=0;j<11;j++)twinkle(310+j*33,136-70*u-13*sin(j),8)
+      }
+      c.restore()
+    }
+    band()
+  }
+  function draw(ctx){
+    c=ctx;c.save()
+    try{
+      c.beginPath();c.rect(0,0,960,540);c.clip()
+      c.lineCap='round';c.lineJoin='round'
+      background()
+      board()
+    }finally{c.restore();c=null}
+  }
+  return {step,draw,snapshot,reset}
+}
+
+return {createScene}})().createScene,
+workshop:(()=>{
+// 风车集。所有经济变化由一次确认触发。时间只影响收市、果树再生与动画。
+function createScene(config) {
+  const {engine,world,feel,pattern,difficulty,seed,target}=config||{}
+  if(engine!=='workshop'||!['alpine','dusk','ink','neon'].includes(world)||
+    !['weight','flow','snap'].includes(feel)||!['pulse','switch','sweep'].includes(pattern)||
+    !['normal','easy','hard'].includes(difficulty)||![3,5,7].includes(target)||
+    !Number.isInteger(seed)||seed<1||seed>9999) throw new TypeError('工坊配置有误')
+  const {min,max,sin,cos,PI,floor,ceil}=Math, tau=2*PI
+  const orchard=pattern==='pulse',shop=pattern==='switch',base=pattern==='sweep'
+  const names=orchard?['采果','榨汁','交单','精酿']:shop?['进货','烤糕','出售','添炉']:['伐木','锯板','发货','建仓']
+  const rawName=shop?'面粉':base?'木料':'苹果',goodName=shop?'蛋糕':base?'木板':'果汁'
+  const [travel,repeatDelay,repeatGap]={flow:[11,23,15],snap:[5,15,9],weight:[18,32,24]}[feel]
+  const seconds={easy:35+20*target,normal:24+13*target,hard:8+8*target}[difficulty]
+  const initial=5, price=base?5:6, maxLevel=base?2:1, recipe=shop?1:2
+  const pads=[130,362,598,830]
+  function roll(i) {
+    let n=seed+Math.imul(0x9e3779b9,i+1)
+    n=Math.imul(n^(n>>>16),0x7feb352d)
+    n=Math.imul(n^(n>>>15),0x846ca68b)
+    return (n^(n>>>16))>>>0
+  }
+  let s
+  function reset(){
+    s={status:'playing',score:0,time:0,remaining:seconds,coins:initial,raw:0,goods:0,level:0,
+      premium:false,spent:0,invested:0,bonus:0,revenue:0,picked:0,produced:0,shipped:0,
+      batches:0,rejected:0,penalty:0,regrow:0,
+      selected:0,x:pads[0],from:pads[0],move:0,dir:0,held:0,press:false,pending:false,
+      event:'',serial:0,age:10,at:0,amount:0,error:''}
+  }
+  reset()
+  const levelMax=()=>s.level===maxLevel
+  const rawLimit=()=>base?4+2*s.level:6
+  const goodLimit=()=>base?2+s.level:4
+  const gated=()=>base&&s.level<2&&s.score>=2+2*s.level
+  const restock=()=>shop?3+roll(70+s.batches)%3:0
+  const crop=()=>orchard?(s.batches===0?2+roll(51)%2:1+roll(51+s.batches)%3):base?2+s.level:2
+  const batch=()=>s.level===maxLevel?2:1
+  const upgradeName=()=>base&&s.level>=1?'建厂':names[3]
+  function order(){
+    const ticket=s.score+s.rejected
+    const budget=shop?(((ticket+roll(17))%2)?7:4):null
+    const units=s.premium&&!shop?2:1
+    const low=shop?4:4+roll(30+ticket)%2
+    const high=shop?7:low*2+1+roll(90+ticket)%2
+    const listed=s.premium?high:low,extra=2*s.level*units
+    return {units,listed,budget,low,high,extra,reward:listed+extra,
+      accepted:!shop||listed<=budget,blocked:gated(),premium:s.premium}
+  }
+  function blocked(i){
+    if(i===0){
+      if(s.raw>=rawLimit())return '原料已满，去加工'
+      if(shop&&rawLimit()-s.raw<crop())return '进货要两格，先烤糕'
+      if(s.coins<restock())return '钱不够，先卖现货'
+      if(s.regrow>0)return '果树再生中，稍等一下'
+    }else if(i===1){
+      if(s.goods===goodLimit())return '成品已满，先交单'
+      if(s.raw<recipe)return '还缺'+(recipe-s.raw)+'份'+rawName+'，去'+names[0]
+    }else if(i===2){
+      if(gated())return '先到右边'+upgradeName()+'再发货'
+      if(s.goods<order().units)return '还缺'+(order().units-s.goods)+'份'+goodName+'，去'+names[1]
+    }else{
+      if(levelMax())return s.bonus<s.invested?'已升满，还差'+(s.invested-s.bonus)+'币回本':'已满级且已回本'
+      if(s.coins<price)return '还缺'+(price-s.coins)+'币，先交单'
+      if(base&&s.raw<2)return '扩建还缺'+(2-s.raw)+'木，先伐木'
+      if(shop&&!s.raw&&!s.goods&&s.coins-price<restock())return '留够进货钱，先进货'
+    }
+    return ''
+  }
+  function recommend(){
+    if(gated())return s.raw>=2?3:0
+    if(s.goods>=order().units)return 2
+    return s.raw>=recipe?1:0
+  }
+  function hint(){
+    if(s.status==='won')return '订单完成，结余'+s.coins+'币'
+    if(s.status==='lost')return '收市了，还差'+(target-s.score)+'单'
+    if(s.error&&s.age<1.45)return s.error
+    if(s.pending)return '到位后'+(s.selected===3?upgradeName():names[s.selected])
+    if(s.age<1.28&&s.at===s.selected){
+      if(s.event==='expanded')return (base?'产能提升':'一次最多两份')+'，每件多赚'+(2*s.level)+'币'
+      if(s.event==='sold'&&!s.premium&&!s.invested)return '到账'+s.amount+'币，'+(s.coins>=price?'可去'+upgradeName():'接着备货')
+      if(s.event==='sold'&&!s.premium&&s.invested){
+        const gap=s.invested-s.bonus
+        return '到账'+s.amount+'币，'+(gap>0?'升级还差'+gap+'币回本':'升级已回本')
+      }
+    }
+    if(gated())return s.raw<2?'先伐木，再'+upgradeName()+'解锁订单':'耗2木、5币'+upgradeName()+'解锁订单'
+    const o=order()
+    if(s.selected===3)return levelMax()?(s.bonus<s.invested?'每件多赚'+(2*s.level)+'，还差'+(s.invested-s.bonus)+'币回本':'已回本，多赚'+(s.bonus-s.invested)+'币'):
+      (base?'耗2木，':'一次最多两份，')+'每件多赚2币'
+    if(s.selected===2){
+      if(shop)return '上限'+o.budget+'，↑报7 ↓报4'+(s.level?'，另奖2币':'')
+      return (s.premium?'↓接小单':'↑接大单')+'，交'+o.units+'份得'+o.reward+'币'
+    }
+    if(shop&&s.selected===0&&!s.raw&&!s.goods&&s.serial)return '进2袋面粉，花'+restock()+'币'
+    if(s.selected===1&&s.raw>=recipe)return recipe+'份'+rawName+'做1份'+goodName
+    if(!s.serial&&s.selected===0)return shop?'确认进2袋，左右换工位':'确认'+names[0]+'，左右换工位'
+    if(recommend()===2)return '货已备好，去'+names[2]+(shop?'，留意预算':s.premium?'，↓接小单':'，↑接大单')
+    if(recommend()===1)return '原料够了，去'+names[1]
+    if(s.regrow>0)return '果树再生，等'+ceil(s.regrow)+'秒可采'
+    return '去'+names[0]+'，凑齐'+recipe+'份再加工'
+  }
+  function mark(event,n=0,error=''){
+    s.event=event;s.at=s.selected;s.age=0;s.amount=n;s.serial++;s.error=error
+  }
+  function execute(){
+    const i=s.selected,reason=blocked(i)
+    if(reason){mark('blocked',0,reason);return}
+    if(i===0){
+      const n=min(crop(),rawLimit()-s.raw),cost=restock()
+      s.coins-=cost;s.spent+=cost;s.batches++;s.picked+=n;s.raw+=n
+      if(orchard)s.regrow=1.95
+      mark(shop?'bought':'collected',n)
+    }else if(i===1){
+      const n=min(batch(),floor(s.raw/recipe),goodLimit()-s.goods)
+      s.raw-=recipe*n;s.goods+=n;s.produced+=n;mark('made',n)
+    }else if(i===2){
+      const o=order()
+      if(!o.accepted){
+        s.premium=false;s.rejected++;s.penalty+=4;s.remaining=max(0,s.remaining-4)
+        mark('rejected',0,'报价太高，换客扣4秒')
+        if(!s.remaining)s.status='lost'
+        return
+      }
+      s.goods-=o.units;s.shipped+=o.units;s.score++
+      s.revenue+=o.reward;s.bonus+=o.extra;s.coins+=o.reward;s.premium=false
+      mark('sold',o.reward)
+      if(s.score===target)s.status='won'
+    }else{
+      s.coins-=price;s.invested+=price;s.level++
+      if(base)s.raw-=2
+      mark('expanded',price)
+    }
+  }
+  function step(dt,input={}){
+    if(s.status!=='playing'||!Number.isFinite(dt)||dt<=0)return
+    s.time+=dt;s.age+=dt
+    s.remaining=max(0,seconds-s.time-s.penalty)
+    if(s.remaining<1e-8){
+      s.status='lost';s.pending=false;s.remaining=0;mark('closed');return
+    }
+    s.regrow=max(0,s.regrow-dt)
+    if(s.regrow<1e-8)s.regrow=0
+    const dir=Number(!!input.right)-Number(!!input.left)
+    if(dir!==s.dir){s.held=0;s.dir=dir}
+    if(dir){
+      const n=s.held++
+      if(!n||(n>=repeatDelay&&(n-repeatDelay)%repeatGap===0)){
+        s.selected=(s.selected+dir+4)%4
+        s.pending=false;s.from=s.x;s.move=travel;s.error=''
+      }
+    }
+    if(!!input.up!==!!input.down&&s.premium!==!!input.up){
+      s.premium=!!input.up;s.error=''
+    }
+    if(s.move>0){
+      s.move--
+      const u=1-s.move/travel
+      const t=feel==='weight'?u*u*(3-2*u):1-(1-u)**2
+      s.x=s.from+(pads[s.selected]-s.from)*t
+    }
+    if(input.action&&!s.press)s.pending=true
+    s.press=!!input.action
+    if(!s.move&&s.pending){s.pending=false;execute()}
+  }
+  function snapshot(){
+    const {status,score,time,remaining,coins,raw,goods,level,spent,invested,bonus,revenue,picked,
+      produced,shipped,batches,rejected,penalty,regrow,selected,x,move,pending,event,serial,amount,age}=s
+    return {status,score,target,hint:hint(),pattern,world,feel,difficulty,seed,time,remaining,seconds,
+      selected,x,move,pending,travel,repeatDelay,repeatGap,event,serial,amount,age,error:s.error,
+      station:selected===3?upgradeName():names[selected],recommended:recommend(),order:order(),raw,rawName,goods,goodName,
+      rawLimit:rawLimit(),goodLimit:goodLimit(),recipe,batch:batch(),crop:crop(),regrow,restock:restock(),
+      level,maxLevel,upgrade:{name:upgradeName(),price,wood:base?2:0,available:!blocked(3),
+        invested,bonus,balance:bonus-invested,paidBack:invested>0&&bonus>=invested},
+      coins,revenue,spent,profit:coins-initial,picked,batches,produced,shipped,rejected,penalty,
+      available:[0,1,2,3].map(i=>!blocked(i))}
+  }
+
+  // 背景、建筑和道具都是几何绘制。装饰采用独立序号，绘制次数不影响订单。
+  let c,backdrop
+  const ice=world==='alpine',night=world==='neon',mist=world==='ink',desert=world==='dusk'
+  const ink='#233742',cream='#fff4cf',wood='#78412f',pine='#155455',gold='#ffba27'
+  const decor=i=>(roll(i+5300)%10000)/10000
+  function paint(fill,stroke,w=3){
+    if(fill){c.fillStyle=fill;c.fill()}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}
+  }
+  function group(x,y,k,rot,fn){
+    c.save();c.translate(x,y);c.scale(k,k);c.rotate(rot);fn();c.restore()
+  }
+  function grad(y,h,...colors){
+    const g=c.createLinearGradient(0,y,0,y+h)
+    colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v))
+    return g
+  }
+  function box(f,x,y,w,h,r=0,edge,b){
+    if(!r&&!edge){c.fillStyle=f;c.fillRect(x,y,w,h);return}
+    c.beginPath();c.roundRect(x,y,w,h,r);paint(f,edge,b)
+  }
+  function circle(f,x,y,r,t=r,edge,w){
+    c.beginPath();c.ellipse(x,y,r,t,0,0,tau);paint(f,edge,w)
+  }
+  function poly(f,...pts){
+    c.beginPath();c.moveTo(pts[0],pts[1])
+    for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1])
+    c.closePath();paint(f)
+  }
+  function line(f,w,...pts){
+    c.beginPath();c.moveTo(pts[0],pts[1])
+    for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1])
+    paint(null,f,w)
+  }
+  function curve(f,w,x,y,u,v,a,b){
+    c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(u,v,a,b);paint(null,f,w)
+  }
+  function label(value,x,y,size=34,color=ink,width=216){
+    c.font='900 '+size+'px "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif'
+    c.fillStyle=color;c.textAlign='center';c.textBaseline='middle'
+    c.fillText(String(value),x,y,width)
+  }
+  function star(x,y,r,f=cream){
+    poly(f,x,y-r,x+r*.23,y-r*.23,x+r*.78,y,x+r*.23,y+r*.23,x,y+r,x-r*.23,y+r*.23,x-r*.78,y,x-r*.23,y-r*.23)
+  }
+  function conifer(x,y,k,f,snow=false){
+    group(x,y,k,0,()=>{
+      box(f,-4,-50,8,50)
+      for(let i=0;i<3;i++){
+        const w=32-i*5,h=-14-24*i
+        poly(f,-w,h,-w*.25,h-28,0,h-47,w*.64,h-14,w,h)
+        if(snow)poly('#fffdf3',-w*.94,h-5,0,h-49,w*.85,h-6,6,h-16,-3,h-11,-9,h-15)
+      }
+    })
+  }
+  function cloud(x,y,k){
+    group(x,y,k,0,()=>{
+      for(const [a,b,r] of [[-53,-12,18],[-24,-18,28],[8,-25,38],[42,-11,22],[63,-5,12]])
+        circle('#fffbea',a,b,r,r*.73)
+      box('#fffbea',-88,-10,171,13,7)
+      box('#fffbea',-135,-7,37,7,4)
+    })
+  }
+  function sky(){
+    const colors=ice?['#378ad1','#87e6f2','#fff8cc']:mist?['#6f9fad','#e1e6d7','#fff3d7']:
+      night?['#121943','#6334a7','#f881ad']:['#e96c4c','#ffbc68','#fff0a7']
+    box(grad(0,251,...colors),0,0,960,540)
+    const sx=night?710:mist?265:ice?505:685,sy=mist?97:89
+    if(night){
+      for(let i=0;i<90;i++)star(decor(i)*960,decor(100+i)*159,1+decor(i*3)*3,'#fffbd8')
+    }
+    for(let i=3;i>0;i--)circle(night?'#fb79ce15':'#fff8b52e',sx,sy,51+i*22)
+    circle(mist?'#f07558':night?'#ffcf92':'#fff8c7',sx,sy,51)
+    if(night)for(let i=0;i<4;i++)box('#a951ab',sx-51,sy+6+11*i,102,1+1.4*i)
+    if(!night){
+      c.save();c.globalAlpha=mist?.47:.79
+      cloud(108,78,.79);cloud(395,52,.66);cloud(874,88,1.12);cloud(616,102,.43)
+      c.restore()
+    }
+    if(ice){
+      for(let i=0;i<11;i++){
+        const x=i*108-35,y=124-70*decor(321+i)
+        poly('#9abacc',x-165,246,x,y,x+166,246)
+        poly('#fffef9',x-105,y+115,x,y,x+92,y+102,x+4,y+56,x-12,y+74,x-21,y+56)
+      }
+      for(const [x,y,w] of [[88,82,149],[276,47,162],[455,99,150],[787,54,180],[925,109,170]]){
+        poly('#4876a2',x-w,238,x,y,x+w,243)
+        poly('#83b7d1',x-w,238,x,y,x-12,143,x+15,173,x-10,240)
+        poly('#f7fcfc',x-w*.66,y+(238-y)*.66,x,y,x+w*.54,y+(238-y)*.54,
+          x+15,y+42,x+27,y+64,x-4,y+43,x-19,y+76,x-21,y+49)
+        poly('#d4eff4',x,y,x+w*.54,y+(238-y)*.54,x+15,y+42,x+27,y+64,x-4,y+43)
+      }
+      for(let i=0;i<38;i++)conifer(i*27,260+12*sin(i),.55+decor(254+i)*.56,'#316284',true)
+    }else if(desert){
+      for(let tier=0;tier<2;tier++)for(let i=0;i<10;i++){
+        const x=i*127-82*tier,y=85+44*tier+decor(412+i+tier*9)*74,k=41+decor(13+i)*34
+        poly(tier?'#b3644d':'#ce7b52',x-k*1.7,270,x-k,y+68,x-k*.68,y,x+k*.6,y,x+k,y+93,x+k*1.9,270)
+        poly(tier?'#d88651':'#e99356',x-k*1.7,270,x-k,y+68,x-k*.68,y,x+k*.12,y,x+16,270)
+        line('#ffc771',6,x-k*.7,y,x+k*.6,y)
+        line('#ffbc65',3,x-k*.67,y+16,x-k*.3,y+16)
+      }
+      for(let i=0;i<6;i++)circle(i%2?'#eca14b':'#ffca67',i*190,261+i*3,235,52)
+    }else if(mist){
+      for(let tier=0;tier<3;tier++)for(let i=0;i<9;i++){
+        const x=i*138+tier*28-75,y=45+tier*47+decor(123+tier*8+i)*68
+        c.beginPath();c.moveTo(x-138,284)
+        c.bezierCurveTo(x-32,227,x-66,y+9,x-8,y)
+        c.bezierCurveTo(x+36,y-19,x+11,151,x+135,284)
+        paint(grad(y,146,['#79959e','#527987','#295061'][tier],'#e9e8d5'))
+        for(let j=0;j<6;j++)line('#f7f3d12f',2,x+j*4-47,y+35,x+j*4-63,y+102)
+      }
+      for(let i=0;i<3;i++){
+        const y=108+31*i,w=30+8*i,x=746
+        box('#284855',x-w*.52,y-12,w*1.04,35)
+        poly('#162c38',x-w,y-8,x-15,y-6,x,y-23,x+15,y-6,x+w,y-8,x+w-10,y+3,x-w+10,y+3)
+        box('#efc384',x-4,y+5,8,12)
+      }
+      line(ink,4,746,84,746,104)
+      curve('#315664',10,351,254,456,136,557,254)
+      curve('#315664',3,351,239,456,121,557,239)
+    }else{
+      for(let j=0;j<2;j++)for(let i=0;i<19;i++){
+        const x=i*58-j*21,y=47+63*j+133*decor(i*7+12*j),w=38+30*decor(i+240)
+        const edge=i%2?'#f9a2e9':'#54f4ed'
+        box(j?'#191c4f':'#483988',x,y,w,250)
+        box(edge,x,y,w,3)
+        if(i%3===0){box(edge,x+6,y-20,3,20);circle('#ff6ef0',x+7,y-21,3)}
+        for(let b=0;b<9;b++){
+          if(decor(i*35+b)>.35)box(edge,x+6,y+13+b*15,w*.48,4)
+          box('#9c82ee',x+w-11,y+13+b*15,4,7)
+        }
+      }
+      curve('#252557',17,-24,113,500,253,991,102)
+      curve('#51fcff',4,-24,105,500,245,991,94)
+    }
+    const water=ice?['#589eaf','#94ecec']:mist?['#75a49e','#d8dfc3']:night?['#602497','#312875']:['#1da3a0','#89e1b1']
+    box(grad(232,76,...water),0,232,960,308)
+    for(let i=0;i<65;i++)box(night?i%3?'#7c68c7':'#ff79cc':'#fffbc482',decor(725+i)*960,233+decor(834+i)*54,7+32*decor(415+i),2,1)
+    if(desert){
+      for(const [x,y] of [[39,178],[940,163],[684,216]]){
+        curve('#7f4634',9,x-21,292,x-37,y+59,x,y)
+        for(let j=0;j<7;j++)group(x,y,1,j*.58-3.1,()=>poly('#327151',0,0,27,-32,65,-26,84,-7,39,-19))
+      }
+    }
+    if(mist)for(let i=0;i<3;i++){
+      const x=i?949-i*16:5
+      line('#1b5046',11,x,282,x-11,54+i*28)
+      for(let j=0;j<11;j++)group(x-11,68+17*j,1,j%2?2.7:.33,()=>poly('#23574c',0,0,24,-19,58,-20,20,-7))
+    }
+    box(ice?'#a5c3d3':night?'#252544':'#674139',0,298,960,242)
+    for(let i=0;i<18;i++){
+      const x=i*58
+      box(night?'#372c63':ice?'#7792a0':'#ae7245',x,244,13,62,4)
+      box(ice?'#f9fdff':night?'#95fdff':'#ecb774',x-2,241,17,9,4)
+    }
+    box(night?'#7451b5':'#855441',0,260,960,11)
+    box(night?'#7cfff4':cream,0,260,960,3)
+    box(grad(282,130,...(night?['#866bbd','#453777']:ice?['#e7fbff','#90b6c5']:['#ffda88','#b67446'])),0,282,960,130)
+    for(let i=0;i<29;i++)line('#5e302638',3,61+i*31,282,-104+i*42,415)
+    for(let i=0;i<4;i++)box('#74484430',0,305+i*34,960,3)
+  }
+  function panorama(){
+    if(!backdrop&&typeof OffscreenCanvas==='function'){
+      const off=new OffscreenCanvas(960,540),g=off.getContext('2d')
+      if(g){
+        const prev=c;c=g;c.lineCap='round';c.lineJoin='round'
+        try{sky();backdrop=off}finally{c=prev}
+      }
+    }
+    if(backdrop)c.drawImage(backdrop,0,0)
+    else sky()
+    if(ice){
+      curve(ink,3,-60,54,460,156,990,7)
+      for(let i=0;i<3;i++){
+        const t=(s.time*.034+.34*i+.42)%1
+        const x=(1-t)**2*(-60)+2*(1-t)*t*460+t*t*990,y=(1-t)**2*54+2*(1-t)*t*156+t*t*7
+        line(ink,4,x,y,x,y+17)
+        box('#f95241',x-21,y+15,44,35,9,ink,3)
+        box('#b3f3f0',x-16,y+21,32,14,5)
+        line(ink,3,x,y+21,x,y+35)
+      }
+    }else if(night){
+      const x=1050-s.time*62%1250
+      group(x,156-((x-490)**2)*.00025,.74,(490-x)*.00051,()=>{
+        box('#c2c9ff',-88,-22,175,28,14,ink)
+        for(let i=0;i<7;i++)box('#453583',-74+22*i,-16,17,12,4)
+        box('#ff78fa',-74,-3,147,4,1)
+      })
+    }else for(let i=0;i<4;i++){
+      const x=230+(s.time*17+i*57)%650,y=79+19*sin(i*2)+3*sin(s.time+i)
+      const dy=10*sin(3*s.time+i)
+      curve('#374551',3,x-18,y-dy,x-8,y-8,x,y+4)
+      curve('#374551',3,x,y+4,x+7,y-8,x+18,y-dy)
+    }
+  }
+  // 所有材料、货架和底部账本使用同一组图形。
+  function icon(what,x,y,k=1,rot=0){
+    group(x,y,k,rot,()=>{
+      if(what==='coin'){
+        circle('#d4711e',0,2,21,21,'#874022',2.4)
+        circle('#ffec88',0,-1,20,20)
+        circle('#ffb225',0,-1,15,15,'#df7816',2)
+        star(0,-1,12,'#fff9c6')
+      }else if(what==='clock'){
+        box('#ffd479',-6,-25,12,8,2)
+        circle(cream,0,1,19,19,'#ee972f',4)
+        line(ink,4,0,-10,0,2,8,6)
+      }else if(what==='raw'){
+        if(base){
+          poly('#b95a28',-17,-9,6,-19,20,5,-5,19)
+          line('#f6a654',6,-15,-7,7,-17)
+          line('#77402e',4,-2,13,17,4)
+          circle('#ffd693',-10,5,12,14,wood,3)
+          circle(null,-10,5,6,8,'#c67e3a',3)
+        }else if(shop){
+          box('#ffedb0',-17,-12,34,31,8,wood,2.5)
+          poly('#f7bc6b',-11,-9,-18,-20,15,-20,10,-9)
+          line(wood,4,-13,-10,12,-10)
+          circle('#ef8050',0,4,10)
+          line(cream,2,0,-4,0,11,-5,6,0,9,5,2)
+        }else{
+          circle('#d93832',-6,3,13,16,'#7b302a',2)
+          circle('#d93832',6,3,13,16,'#7b302a',2)
+          circle('#ff5240',-5,1,13,14)
+          circle('#ff6950',6,0,11,11)
+          line(wood,4,0,-9,-3,-19)
+          poly('#83dd49',0,-13,6,-23,21,-23,13,-15)
+          circle('#fffad7',-9,-5,4,3)
+        }
+      }else if(what==='goods'){
+        if(shop){
+          box('#bc5e35',-21,-6,42,24,5,wood)
+          box('#ff9d82',-20,2,40,9,2)
+          box(cream,-21,-11,42,13,6)
+          circle('#fff4e2',-11,-8,9);circle('#fff4e2',4,-9,10)
+          circle('#ea4352',3,-17,7)
+          line('#36743b',3,4,-21,9,-26)
+        }else if(base){
+          for(let j=0;j<3;j++) {
+            const y=8-j*11
+            box('#f7b355',-21,y,42,11,2,wood,2.6)
+            box('#ffde8e',-18,y+2,12,7,1)
+            line('#bb5f2d',2,-2,y+4,13,y+4)
+          }
+          box('#37716f',6,-16,7,38,1)
+        }else{
+          box('#ffd064',-8,-19,16,22,5,'#843d1e',2)
+          box('#f58922',-14,-9,28,30,7,'#843d1e',2.5)
+          box('#ffebc5',-14,-2,28,14,1)
+          circle('#fb5934',0,4,6)
+          box('#ef4733',-10,-23,20,8,2,wood,2)
+          line('#fff4be',3,-8,-6,-8,13)
+        }
+      }
+    })
+  }
+  function wheel(x,y,r,angle){
+    group(x,y,r/40,angle,()=>{
+      for(let i=0;i<10;i++)group(0,0,1,i*tau/10,()=>box('#704535',-6,-43,12,19,3))
+      circle('#e69232',0,0,36,36,wood,5)
+      circle('#633c35',0,0,25)
+      for(let i=0;i<6;i++)group(0,0,1,i*tau/6,()=>box('#ffbc57',-4,-27,8,25))
+      circle('#ffdf82',0,0,9,9,wood,2)
+    })
+  }
+  function crate(x,y,w,h){
+    box('#8b492e',x-w/2,y-h,w,h,6,wood,4)
+    for(let j=0;j<2;j++)box(j?'#c0703c':'#ee9b43',x-w/2+3,y-h+j*h/2+2,w-6,h/2-4,2)
+    for(const a of [-1,1]){
+      box('#ffbd63',x+a*(w/2-10)-6,y-h,12,h,2)
+      circle(wood,x+a*(w/2-10),y-h+6,2.5)
+    }
+  }
+  function supply(){
+    if(orchard){
+      line(wood,35,103,299,103,197)
+      line('#a5613c',15,99,296,98,200)
+      line(wood,15,98,232,57,191,140,204,165,160)
+      group(110,169,1,s.age<.36&&s.event==='collected'?.055*sin(s.age*40):.017*sin(s.time*2),()=>{
+        for(const [x,y,r] of [[-40,15,55],[48,8,53],[0,-16,70],[1,31,41]]){
+          circle('#1c5347',x,y+7,r)
+          circle('#34824b',x,y,r)
+          circle('#68af42',x-4,y-13,r*.9)
+          circle('#a6cf46',x-8,y-28,r*.63,r*.49)
+        }
+        for(let i=0;i<26;i++)group(decor(1011+i)*139-66,decor(1064+i)*88-50,1,i,()=>circle(i%2?'#519140':'#a2d951',0,0,10,5))
+        const m=1-s.regrow/1.95
+        for(const [x,y] of [[-58,-7],[2,-45],[51,-9],[-12,6],[27,25],[-43,35]])
+          icon('raw',x,y,.16+.76*m)
+        if(s.regrow>0){
+          box(ink,-70,6,140,20,9)
+          box('#aff064',-66,10,max(3,m*132),12,6)
+        }
+      })
+      crate(95,304,112,45)
+      if(!s.regrow)for(let i=-1;i<=1;i++)icon('raw',95+i*28,253,.78,i*.16)
+    }else if(shop){
+      box('#fff5cd',56,159,103,129,17,wood,5)
+      poly('#db6e3f',33,168,106,87,181,168)
+      line(wood,6,33,168,106,87,181,168)
+      for(let j=0;j<4;j++)group(106,163,1,s.time*.78+j*PI/2,()=>{
+        box(wood,-3,-93,7,93)
+        box(cream,0,-92,23,65,2,'#945237',3)
+        for(let i=0;i<4;i++)box('#dda054',1,-38-i*14,20,3)
+      })
+      circle('#f9b12d',106,163,16,16,wood,5)
+      icon('raw',64,259,1.48,-.22);icon('raw',112,257,1.64,.18)
+      crate(95,309,146,37)
+    }else{
+      conifer(76,265,1.65,'#26634d',ice)
+      conifer(144,272,1.25,'#38784c',ice)
+      conifer(121,245,1.6,'#1a5944',ice)
+      for(const [x,y] of [[57,279],[102,279],[147,279],[80,236],[124,236],[98,198]])
+        icon('raw',x,y,1.58,.08)
+      line('#ddb36b',8,55,265,89,218,101,213,148,256)
+    }
+  }
+  function plant(){
+    const active=s.at===1&&s.event==='made'&&s.age<.65
+    const u=active?sin(PI*s.age/.65):0
+    group(344,301,1,0,()=>{
+      box(wood,14,-190,31,94,6)
+      box('#bb6342',18,-190,18,93,4)
+      box(wood,7,-192,44,17,5)
+      box('#e88c48',8,-191,41,8,3)
+      for(let j=0;j<3;j++){
+        const v=(s.time*.56+j/3)%1
+        circle('#fffdeaa6',30+v*18*sin(s.time*1.7+j),-198-61*v,7+v*14)
+      }
+      box('#724530',-94,-38,182,42,8,wood,5)
+      box('#be7341',-96,-38,192,14,4)
+      const fill=s.level?'#14786c':night?'#0f6677':'#246277'
+      if(base){
+        box(fill,-81,-158,136,115,14,ink,5)
+        for(let j=0;j<3;j++)box('#358696',-77,-150+j*17,116,8,3)
+        wheel(-5,-67,58,s.time*.36+u*6)
+        box('#da8644',-90,-49,170,17,3,wood)
+        if(s.level===2)wheel(68,-116,32,-s.time*.72-u*6)
+      }else{
+        box(fill,-77,-147+u*8,149,112-u*8,22,ink,6)
+        box('#56aa99',-71,-147+u*8,18,94-u*8,8)
+        box('#f5a843',-88,-164+u*8,169,26,9,wood,5)
+        box('#ffe082',-83,-161+u*8,156,7,4)
+        if(shop){
+          box(wood,-60,-115,97,68,30,ink)
+          box(grad(-108,56,'#fe5836','#ffdc51'),-52,-108,80,54,18)
+          icon('goods',-10,-80,1.07,0)
+        }else{
+          box('#48372f',-56,-115,90,76,10,ink)
+          box('#9e9b7b',-18,-130,20,32+u*35,2)
+          box('#ffc459',-47,-107+u*27,77,18,3,wood)
+          icon('raw',-8,-62,.92-.31*u)
+        }
+        wheel(59,-89,35,s.time*.35+u*5)
+        if(s.level)wheel(-69,-119,27,-s.time*.48-u*6)
+      }
+      if(s.level){
+        line('#e4a831',6,-73,-154,-73,-205)
+        poly('#fc4658',-71,-206,-19,-193,-71,-177)
+        star(-55,-192,9)
+      }
+      for(let i=0;i<min(4,s.goods);i++)icon('goods',-63+30*i,-8,.76)
+    })
+  }
+  function face(x,y,k,chef){
+    group(x,y,k,0,()=>{
+      const fur=chef?'#fff3d8':(s.score+s.rejected)%2?'#ee9751':'#ffc97d'
+      for(const d of [-1,1]){
+        if(chef){
+          poly(wood,d*34,0,d*31,-44,d*6,-23)
+          poly(fur,d*31,-6,d*28,-37,d*6,-18)
+          poly('#f39e86',d*27,-16,d*26,-30,d*15,-18)
+        }else{
+          circle(fur,d*25,-23,14,14,wood,4)
+          circle('#c67451',d*25,-23,7)
+        }
+      }
+      circle(fur,0,0,36,29,wood,3)
+      if(chef){
+        poly('#ef9550',-10,-26,2,-29,-3,-12)
+        poly('#ef9550',4,-28,17,-25,8,-13)
+      }
+      circle('#fff5db',0,10,17,11)
+      for(const d of [-1,1]){
+        circle('#fc9584',d*24,9,7,4)
+        circle(ink,d*15,0,4,s.time%3.1>3?1:6)
+        if(s.time%3.1<=3)circle('#ffffff',d*15-1,-2,1.5)
+        curve(ink,2,0,10,d*5,15,d*8,10)
+      }
+      circle(ink,0,6,4,3)
+    })
+  }
+  function stall(){
+    for(const a of [-1,1])box(wood,578+a*75-5,209,11,97,4)
+    box('#96502c',494,255,168,49,7,wood,4)
+    for(let j=0;j<9;j++)box(j%2?'#ffb34b':'#ffca72',498+j*18,259,17,41,3)
+    const bump=s.at===2&&s.age<.5?12*sin(tau*s.age):0
+    face(578,239-2*sin(s.time*2)-bump,.94,false)
+    box('#9d5737',484,257,189,17,6,wood,4)
+    box('#ffdd83',484,256,189,7,4)
+    for(let j=0;j<7;j++){
+      const x=475+j*29.5,y=512+j*19,f=j%2?'#fff5ce':night?'#fb458d':'#ef5143'
+      poly(f,x,198,x+30,198,y+20,160,y,160)
+      box(f,x,193,30,18,7)
+    }
+    line(wood,4,513,159,643,159)
+    const o=order(),yy=125+2*sin(s.time*2.7)
+    group(593,yy,1,0,()=>{
+      poly(ink,-19,19,-2,44,14,19)
+      box(o.blocked?'#ffcf98':cream,-105,-31,210,62,20,ink,4)
+      poly(o.blocked?'#ffcf98':cream,-15,22,-2,37,8,22)
+      if(o.blocked)label('先'+upgradeName(),0,0,35)
+      else if(shop){
+        label('预算',-58,0,31);icon('coin',7,0,.83);label(o.budget,59,0,39,o.accepted?ink:'#b4361c')
+      }else{
+        icon('goods',-77,0,.85)
+        label('×'+o.units,-34,0,32)
+        icon('coin',20,0,.76);label('+'+o.reward,65,0,33,'#167153')
+      }
+    })
+  }
+  function building(){
+    const ready=s.level>0
+    const pop=s.event==='expanded'&&s.age<.65?1+.09*sin(s.age*PI/.65):1
+    group(810,302,pop,0,()=>{
+      if(!ready){
+        for(const x of [-70,54]){
+          box('#965334',x,-127,17,126,4,wood,3)
+          box('#f2b864',x+2,-125,6,122,2)
+        }
+        line(wood,15,-52,-84,52,-13)
+        line('#ffbf70',9,-52,-84,52,-13)
+        for(let i=0;i<2;i++)box('#eca65b',-84,-122+34*i,170,24,4,wood,4)
+        for(let i=0;i<2;i++)crate(-43+i*70,2,71,47)
+        circle(pine,0,-106,36,36,cream,5)
+        line(cream,10,0,-124,0,-88);line(cream,10,-18,-106,18,-106)
+        if(base){icon('raw',-42,-42,.87);label('2',-5,-46,32,cream)}
+      }else{
+        box(wood,-77,-120,147,121,8)
+        for(let i=0;i<8;i++) box(i%2?'#e7a24d':'#fbc06a',-72+i*17,-116,16,110)
+        box('#92502d',-33,-72,66,72,4,wood,4)
+        line('#fac681',5,-29,-67,28,-6)
+        if(s.level===2){
+          box('#1a6570',-86,-176,159,64,7,ink,4)
+          for(let i=-1;i<2;i++)box('#ffe790',i*43-19,-158,30,29,5,ink)
+        }
+        const ry=s.level===2?-177:-118
+        line(wood,6,0,ry,0,ry-70)
+        poly('#ee4c35',0,ry-69,47,ry-55,0,ry-40)
+        poly(wood,-104,ry+16,-6,ry-46,97,ry+16)
+        poly('#377777',-99,ry+9,-6,ry-48,92,ry+9)
+        line('#74c5a6',6,-99,ry+9,-6,ry-48,92,ry+9)
+        if(shop)icon('goods',-4,-82,1.2)
+        else wheel(0,-88,32,-s.time*.57)
+        for(let i=0;i<s.level;i++)crate(-57+i*63,4,62,32)
+      }
+    })
+  }
+  function courier(){
+    const motion=sin(PI*s.move/travel)
+    const hit=s.age<.35&&s.at===s.selected?sin(PI*s.age/.35):0
+    const x=s.x+55, y=302-26*motion-7*hit+2*sin(s.time*3)
+    circle('#44261a65',x,343,49-11*motion,10)
+    group(x,y,1.03,(s.selected%2?1:-1)*motion*.16,()=>{
+      curve(wood,15,14,25,52,41,46,11)
+      curve('#fa953f',10,14,25,52,41,46,11)
+      for(const d of [-1,1])circle(ink,d*14,33+motion*d*6,12,9)
+      box('#0a8a82',-27,-6,54,41,15,ink,4)
+      box('#fff0be',-12,8,24,20,7)
+      for(const d of [-1,1])circle(cream,d*25,13-12*hit,9,10,wood,2)
+      box('#ff5940',-26,-5,52,14,4)
+      face(0,-19,1,true)
+      if(s.raw||s.goods)icon(s.goods?'goods':'raw',0,16,.55)
+    })
+    const py=227-6*sin(s.time*4)-22*motion
+    poly(ink,x-21,py-4,x+21,py-4,x,py+18)
+    poly(gold,x-17,py-2,x+17,py-2,x,py+14)
+  }
+  function effects(){
+    const a=s.age
+    if(a>=.8||!s.event||s.event==='closed')return
+    const x=pads[s.at],fail=s.event==='blocked'||s.event==='rejected'
+    if(!fail)for(let j=0;j<9;j++){
+      const t=j*tau/9,r=33+66*a
+      star(x+r*cos(t),273+r*sin(t)-a*76,8*(1-a),j%2?'#fff':'#ffdc42')
+    }
+    if(s.event==='collected'||s.event==='bought'||s.event==='made'||s.event==='sold'){
+      const kind=s.at===0?'raw':s.at===1?'goods':'coin'
+      const u=min(1,a/.52),dest=s.at===0?535:s.at===1?767:300
+      if(u<1)icon(kind,x+(dest-x)*u,252+231*u-133*sin(PI*u),1.26,-.5+u)
+    }
+    if(s.at!==2||fail||s.event==='sold'){
+      group(x,(s.at===2?199:132)-29*a,1,0,()=>{
+        c.globalAlpha=min(1,(.8-a)*4)
+        box(fail?'#b43629':pine,-57,-26,114,52,19,cream,3)
+        label(fail?(s.event==='rejected'?'−4秒':'!'):s.event==='expanded'?'升级':'+'+s.amount,0,0,31,'#fff')
+      })
+    }
+  }
+  function yard(){
+    for(const x of pads)circle('#57372845',x-13,306,99,13)
+    circle('#fff3a681',s.x,324,104,24)
+    circle(null,s.x,324,105,24,cream,4)
+    supply();plant();stall();building()
+    for(let i=0;i<4;i++)if(ice)circle('#f1fbff',pads[i]-63,307,44,7)
+    courier()
+    effects()
+  }
+  function counters(){
+    box('#6e3e2e',0,363,960,177)
+    box('#fbd58a',0,358,960,9)
+    box('#945231',0,367,960,78)
+    const o=order()
+    for(let i=0;i<4;i++){
+      const selected=s.selected===i,x=pads[i],y=selected?389:397
+      const available=!blocked(i),next=recommend()===i
+      const bg=selected?(s.pending?'#ffdb76':'#ffca3f'):available?'#fff4d7':'#e2caa6'
+      const color=selected||available?ink:'#705347'
+      const labelName=i===3?(levelMax()?(s.bonus>=s.invested?'已回本':'已升级'):upgradeName()):names[i]
+      box(wood,x-110,y-32,220,78,17,wood,4)
+      box(bg,x-110,y-36,220,72,17,selected?cream:wood,selected?5:3)
+      box(selected?'#ffe985':'#ffffff62',x-98,y-31,196,5,3)
+      if(selected)poly(bg,x-16,y-34,x,y-49,x+16,y-34)
+      if(next&&!selected&&s.status==='playing'){
+        circle('#086657',x-94,y-28,14,14,cream,3)
+        line('#e6ffe0',4,x-99,y-28,x-95,y-24,x-88,y-32)
+      }
+      if(i===0){
+        label(labelName,x-51,y,36,color)
+        if(s.regrow>0){icon('clock',x+15,y,.73);label(ceil(s.regrow),x+60,y,34,color)}
+        else if(shop){icon('coin',x+13,y,.78);label('−'+restock(),x+61,y,32,color)}
+        else label('+'+min(crop(),rawLimit()-s.raw),x+49,y,37,color)
+      }else if(i===1){
+        label(labelName,x-49,y,36,color)
+        icon('raw',x+17,y,.8)
+        label('×'+recipe,x+64,y,31,color)
+      }else if(i===2&&shop){
+        label(labelName,x-51,y,36,color)
+        icon('coin',x+16,y,.77)
+        label(''+o.listed,x+61,y,36,o.accepted?color:'#aa3021')
+      }else if(i===2){
+        label(o.blocked?'待扩建':o.premium?'交大单':labelName,x,y,36,color)
+      }else if(levelMax())label(labelName,x,y,36,color)
+      else{
+        label(labelName,x-51,y,36,color)
+        icon('coin',x+13,y,.78)
+        label('−'+price,x+62,y,32,color)
+      }
+    }
+    box(grad(441,95,'#163e46','#102b3b'),0,441,960,99)
+    box('#f9bf62',0,441,960,4)
+    const stats=[['clock',ceil(s.remaining)+'秒'],['coin',s.coins],['raw',s.raw+'/'+rawLimit()],['goods',s.goods+'/'+goodLimit()]]
+    for(let i=0;i<4;i++){
+      const x=120+i*240,hit=s.event!=='blocked'&&s.event!=='rejected'&&s.age<.34&&(i===1&&s.at>=2||i===2&&s.at===0||i===3&&s.at===1)
+      if(i)box('#fcf3db40',x-120,462,3,55,2)
+      icon(stats[i][0],x-60,491,1.23+(hit?.2*sin(PI*s.age/.34):0))
+      label(stats[i][1],x+24,491,42,i===0&&s.remaining<11?'#ff8870':i===1?'#ffdf76':'#fffbed',130)
+    }
+  }
+  function draw(ctx){
+    c=ctx
+    c.save()
+    try{
+      c.beginPath();c.rect(0,0,960,540);c.clip()
+      c.lineCap='round';c.lineJoin='round'
+      panorama()
+      yard()
+      counters()
+    }finally{c.restore();c=null}
+  }
+  return {step,draw,snapshot,reset}
+}
+
+return {createScene}})().createScene,
+tactics:(()=>{
+// 守芽 · 一次确认推进一回合。格号从左上往右逐行 0..34。
+function createScene(config){
+  const {engine,world,feel,pattern,difficulty,seed,target}=config||{}
+  if(engine!=='tactics'||!['alpine','dusk','neon','ink'].includes(world)||
+    !['flow','snap','weight'].includes(feel)||!['sweep','switch','pulse'].includes(pattern)||
+    !['easy','normal','hard'].includes(difficulty)||!Number.isInteger(seed)||seed<1||seed>9999||
+    ![3,5,7].includes(target))throw new TypeError('棋盘配置有误')
+  const {min,max,abs,PI,cos,sin,floor}=Math,TAU=2*PI
+  const W=7,H=5,cells=Array.from({length:W*H},(_,i)=>i)
+  const id=(x,y)=>W*y+x,X=i=>i%W,Y=i=>floor(i/W)
+  const dist=(a,b)=>abs(X(a)-X(b))+abs(Y(a)-Y(b))
+  const adj=cells.map(i=>cells.filter(j=>dist(i,j)===1))
+  const walk=pattern==='switch',road=pattern==='pulse',grow=pattern==='sweep'
+  const snow=world==='alpine',sand=world==='dusk',ink=world==='ink',city=world==='neon'
+  const easy=difficulty==='easy',hard=difficulty==='hard'
+  const hearts=easy?3:hard?1:2,steps=easy?3:2,lightLife=easy?3:2,rest=easy?1:hard?3:2
+  const stride=road&&hard?2:1
+  const [delay,repeat,glide]=({flow:[17,8,6],snap:[11,5,3],weight:[24,12,10]})[feel]
+  function random(k){
+    let n=Math.imul(seed,0x9e3779b1)^Math.imul(k,0x85ebca6b)
+    return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}
+  }
+  const rng=random(231),flipX=rng()<.5,flipY=rng()<.5
+  const reflect=(x,y)=>id(flipX?6-x:x,flipY?4-y:y)
+  const mirror=nums=>nums.map(k=>reflect(X(k),Y(k)))
+  const roads=[
+    [0,1,2,9,16,17,18,25,32,33,34],
+    [7,8,15,22,23,24,17,10,11,12,19,26,27],
+    [28,21,14,7,8,9,16,23,30,31,32,25,18,11,12,13],
+    [7,8,9,16,23,24,25,18,11,4,5,6,13,20]
+  ]
+  const path=road?mirror(roads[floor(rng()*roads.length)]):[]
+  // 红藤根到种子的顺序。任一已伸出的节被夺回，后半段都随之退去。
+  const root=grow?mirror(hard?[20,19,18,17,16,15,14]:easy?
+    [20,19,12,5,4,3,10,17,16,15,14]:[20,19,12,11,10,17,16,15,14]):[]
+  const home=walk?17:road?path.at(-1):root.at(-1)
+  const flowers=grow?mirror([15,rng()<.5?8:9,rng()<.5?22:23,
+    rng()<.5?2:3,rng()<.5?30:31,rng()<.5?11:12,rng()<.5?25:26].slice(0,target)):[]
+  const pads=road?cells.filter(i=>!path.includes(i)&&adj[i].some(j=>path.includes(j)&&j!==home)):[]
+  const entries=[0,6,28,34,1,5,29,33,7,13,21,27]
+  let s
+  function deploy(){
+    const serial=s.next++,r=random(291+serial*173)
+    let route,at=0
+    if(walk){
+      const pool=serial===1?entries.slice(0,4):entries
+      const offset=floor(r()*pool.length)
+      let start=pool[offset]
+      for(let j=0;j<pool.length;j++){
+        const k=pool[(offset+j)%pool.length]
+        if(s.enemies.every(e=>dist(e.route[e.at],k)>1)){start=k;break}
+      }
+      let x=X(start),y=Y(start)
+      route=[start]
+      while(x!==3||y!==2){
+        if(y===2||(x!==3&&r()<.55))x+=Math.sign(3-x)
+        else y+=Math.sign(2-y)
+        route.push(id(x,y))
+      }
+      if(!serial)at=route.length-4
+    }else{
+      route=path
+      if(!serial)at=easy?2:4
+    }
+    s.enemies.push({serial,route,at,from:route[at],via:null})
+  }
+  function reset(){
+    s={tick:0,time:0,turn:0,age:1,status:'playing',score:0,hp:hearts,lost:0,
+      unit:walk?home:null,front:0,land:[home],buds:flowers.slice(),cut:0,denied:0,faded:0,
+      next:0,enemies:[],lamps:[],cool:[],action:false,held:0,dir:'',valid:true,notice:0,
+      last:null,fx:[],cx:0,cy:0,slide:1}
+    if(!grow){
+      deploy()
+      if(!easy)deploy()
+    }
+    s.cursor=walk?home:grow?flowers[0]:pads.find(i=>adj[i].includes(path[s.enemies[0].at+1]))??pads[0]
+    s.cx=X(s.cursor);s.cy=Y(s.cursor)
+  }
+  reset()
+  const occupied=k=>s.lamps.some(o=>o.cell===k)||s.cool.some(o=>o.cell===k)
+  function available(k){
+    if(walk)return dist(k,s.unit)<=steps&&k!==home
+    if(road)return pads.includes(k)&&!occupied(k)
+    return !s.land.includes(k)&&k!==root[0]&&adj[k].some(n=>s.land.includes(n))
+  }
+  function future(e){
+    return e.route.slice(e.at+1,e.at+1+stride)
+  }
+  function predict(k){
+    if(!available(k))return 0
+    if(grow)return Number(s.buds.includes(k))
+    return s.enemies.filter(e=>future(e).some(n=>n!==home&&(walk?k===n:adj[k].includes(n)))).length
+  }
+  function effect(cell,kind,from=cell,via=null){s.fx.push({cell,kind,from,via})}
+  function earn(cell){
+    if(s.score>=target)return
+    s.score++;s.last.earned++;effect(cell,'bloom')
+  }
+  function breach(){
+    if(!s.hp)return
+    s.hp--;s.lost++;s.last.damage++;effect(home,'hurt')
+  }
+  function advanceFoes(){
+    // 逐格结算，困难模式的两步也会逐一触发灯光。
+    const survivors=[]
+    for(const e of s.enemies){
+      const start=e.route[e.at]
+      e.from=start;e.via=null
+      const old=e.at
+      let done=false
+      for(const k of future(e)){
+        e.at++
+        if(e.at-old>1)e.via=e.route[old+1]
+        if(k===home){
+          breach();done=true;break
+        }
+        const lamp=road?s.lamps.find(p=>adj[p.cell].includes(k)):null
+        if(walk?s.unit===k:lamp){
+          if(lamp){effect(k,'ray',lamp.cell);s.last.lit.push(lamp.cell)}
+          effect(k,'lift',start,e.via);earn(k);done=true;break
+        }
+      }
+      if(!done)survivors.push(e)
+      if(!s.hp||s.score>=target)break
+    }
+    s.enemies=survivors
+    if(road){
+      s.cool=s.cool.filter(o=>--o.ttl>0)
+      s.lamps=s.lamps.filter(o=>{
+        if(--o.ttl>0)return true
+        s.cool.push({cell:o.cell,ttl:rest});return false
+      })
+    }
+    if(s.hp&&s.score<target){
+      const spawn=walk?s.turn%(easy?3:2)===0:!easy||s.turn%2===0
+      if(spawn||!s.enemies.length)deploy()
+    }
+  }
+  function expand(k,wait){
+    const danger=root[s.front+1]
+    if(!wait){
+      s.land.push(k)
+      if(s.buds.includes(k)){
+        s.buds=s.buds.filter(b=>b!==k)
+        earn(k)
+        if(s.score===target)return
+      }
+      const branch=root.indexOf(k)
+      if(branch>0&&branch<=s.front){
+        const n=s.front-branch+1
+        s.cut+=n;s.last.cut=n
+        for(let j=branch;j<=s.front;j++)effect(root[j],'break')
+        s.front=branch-1
+        return
+      }
+      if(k===danger){
+        s.denied++;s.last.denied=true;effect(k,'break')
+        return
+      }
+    }
+    if(danger===home){
+      breach();s.front=0
+    }else{
+      effect(danger,'thorn',root[s.front]);s.front++
+      if(s.land.includes(danger)){
+        const before=s.land.filter(v=>v!==danger),live=[home]
+        for(const i of live)for(const j of adj[i])if(before.includes(j)&&!live.includes(j))live.push(j)
+        s.last.faded=s.land.length-live.length;s.faded+=s.last.faded
+        for(const i of s.land)if(!live.includes(i))effect(i,'fade')
+        s.land=live
+      }
+    }
+  }
+  function commit(){
+    const k=s.cursor,wait=walk?k===s.unit:k===home
+    if(!wait&&!available(k)){s.valid=false;s.notice=.7;return}
+    s.turn++;s.age=0;s.fx=[];s.valid=true;s.notice=0
+    s.last={turn:s.turn,cell:k,kind:wait?'wait':walk?'move':road?'light':'claim',
+      from:s.unit,earned:0,damage:0,cut:0,denied:false,faded:0,lit:[]}
+    if(grow)expand(k,wait)
+    else{
+      if(!wait){
+        if(walk)s.unit=k
+        else s.lamps.push({cell:k,ttl:lightLife})
+        effect(k,'place')
+      }
+      advanceFoes()
+    }
+    if(!s.hp)s.status='lost'
+    else if(s.score>=target)s.status='won'
+    if(s.status!=='playing')s.age=.26
+  }
+  function step(dt,input={}){
+    if(s.status!=='playing'||!Number.isFinite(dt)||dt<=0)return
+    s.tick++;s.time+=dt;s.age+=dt;s.notice=max(0,s.notice-dt)
+    let dx=Number(!!input.right)-Number(!!input.left),dy=Number(!!input.down)-Number(!!input.up)
+    if(dx&&dy)dy=0
+    const dir=dx?dx>0?'right':'left':dy?dy>0?'down':'up':''
+    if(s.dir!==dir){s.dir=dir;s.held=0}
+    if(dir){
+      if(!s.held||(s.held>=delay&&(s.held-delay)%repeat===0)){
+        const x=X(s.cursor)+dx,y=Y(s.cursor)+dy
+        if(x>=0&&x<W&&y>=0&&y<H){
+          s.cursor=id(x,y);s.slide=0;s.valid=true;s.notice=0
+        }
+      }
+      s.held++
+    }
+    s.slide=min(1,s.slide+1/glide)
+    const move=1-(1-s.slide)**2
+    s.cx+=(X(s.cursor)-s.cx)*move;s.cy+=(Y(s.cursor)-s.cy)*move
+    if(input.action&&!s.action){
+      s.cx=X(s.cursor);s.cy=Y(s.cursor);s.slide=1
+      commit()
+    }
+    s.action=!!input.action
+  }
+  function hint(){
+    if(s.status==='lost')return '种子失守，再试一次。'
+    if(s.status==='won')return grow?'花园点亮了！':'种子守住了！'
+    const k=s.cursor
+    if(!s.valid&&s.notice)return walk?'选青点，不能走进种子。':road?'只能在路边青点布灯。':'选与青地相邻的格子。'
+    if(s.age<.6&&s.last?.damage)return '种子受损，留意红圈！'
+    if(s.age<.6&&s.last?.cut)return '红藤断了，继续摘花。'
+    if(walk){
+      if(predict(k))return '站到红圈，确认拦截。'
+      if(k===s.unit&&s.turn)return '走青点拦红圈，原地可等。'
+      return easy?'走三格内青点，拦红圈。':'走两格内青点，拦红圈。'
+    }
+    if(k===home)return '种子上确认可等一回合。'
+    if(road){
+      if(s.cool.some(o=>o.cell===k))return '灰格恢复中，换个青点。'
+      if(s.lamps.some(o=>o.cell===k))return '灯仍在亮，移到下个青点。'
+      return hard?'路边布灯照邻格，影走两步。':'路边青点布灯，照亮邻格。'
+    }
+    if(root.slice(1,s.front+1).includes(k)&&available(k))return '夺回紫格，切断后段红藤。'
+    if(available(k)&&k===root[s.front+1])return '抢红圈能挡住这次蔓延。'
+    return '连青地摘花，可截断红藤。'
+  }
+  function snapshot(){
+    const {status,tick,time,score,hp,turn,cursor,unit,held,dir,land,buds,cut,denied,faded,lost}=s
+    return {status,score,target,hint:hint(),pattern,tick,time,turn,hp,maxHp:hearts,lost,
+      cols:W,rows:H,home,cursor,unit,range:walk?steps:0,held,dir,repeatDelay:delay,repeatEvery:repeat,
+      legal:cells.filter(available),waitCell:walk?unit:home,preview:predict(cursor),
+      foes:s.enemies.map(e=>({id:e.serial,cell:e.route[e.at],next:future(e),remaining:e.route.length-1-e.at})),
+      path:path.slice(),stride,lamps:s.lamps.map(o=>({...o})),cool:s.cool.map(o=>({...o})),
+      life:road?lightLife:0,rest:road?rest:0,lit:road?cells.filter(k=>path.includes(k)&&k!==home&&s.lamps.some(o=>adj[o.cell].includes(k))):[],
+      land:grow?land.slice():[],buds:buds.slice(),shadow:root.slice(0,s.front+1),
+      vinePath:root.slice(),intent:grow?root[s.front+1]:null,cut,denied,faded,
+      last:s.last?{...s.last,lit:s.last.lit.slice()}:null}
+  }
+
+
+  // 浮岛棋盘。缓存地貌、光照和棋盘底座，动态图层只从回合与时间读值。
+  let c,backdrop
+  const navy='#162039',mint='#2ce7ce',gold='#ffbd3e',red='#ff415e'
+  const px=(x,y)=>480+(x-3)*(92+1.8*y),py=y=>132+y*78
+  const cx=i=>px(X(i),Y(i)),cy=i=>py(Y(i))
+  function grad(x,y,u,v,...colors){
+    const g=c.createLinearGradient(x,y,u,v)
+    colors.forEach((z,i)=>g.addColorStop(i/(colors.length-1),z))
+    return g
+  }
+  function paint(fill,edge,t=1){
+    if(fill){c.fillStyle=fill;c.fill()}
+    if(edge){c.strokeStyle=edge;c.lineWidth=t;c.stroke()}
+  }
+  function trace(a){
+    c.beginPath();c.moveTo(a[0],a[1])
+    for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1])
+  }
+  function poly(f,...a){trace(a);c.closePath();paint(f)}
+  function line(z,t,...a){trace(a);paint(null,z,t)}
+  function rect(z,x,y,w,h){c.fillStyle=z;c.fillRect(x,y,w,h)}
+  function dot(z,x,y,w,h=w,a=0,edge=null,t=1){
+    c.beginPath();c.ellipse(x,y,w,h,a,0,TAU);paint(z,edge,t)
+  }
+  function arc(z,t,x,y,r,a=0,b=TAU){
+    c.beginPath();c.arc(x,y,r,a,b);paint(null,z,t)
+  }
+  function glow(z,x,y,r,p=1){
+    const g=c.createRadialGradient(x,y,0,x,y,r)
+    g.addColorStop(0,z);g.addColorStop(1,z+'00')
+    c.save();c.globalAlpha*=p;rect(g,x-r,y-r,r*2,r*2);c.restore()
+  }
+  function star(z,x,y,r){
+    poly(z,x,y-r,x+r*.25,y-r*.22,x+r*.85,y,x+r*.25,y+r*.22,x,y+r,x-r*.25,y+r*.22,x-r*.85,y,x-r*.25,y-r*.22)
+  }
+  function pine(x,y,scale,r){
+    c.save();c.translate(x,y);c.scale(scale,scale)
+    poly('#543e47',-6,0,0,-101,5,0)
+    for(let i=0;i<5;i++){
+      const h=-19-i*20,w=42-i*6
+      poly('#163653',-w,h+7,-4,h-50,6,h-47,w,h+1,9,h-2,-2,h+6,-11,h+2)
+      poly('#357691',-w,h+2,1,h-49,3,h-8,-12,h-1,-13,h-7)
+      poly('#afd5e6',-w,h,1,h-52,w,h-3,6,h-12,-8,h-4,-11,h-9)
+      poly('#fffae9',-w,h,1,h-52,w*.64,h-17,2,h-25,-12,h-12,-8,h-18)
+      for(let j=0;j<8;j++)dot('#ffffffbf',r()*w*1.7-.85*w,h-10-r()*7,1+r()*2,.8)
+    }
+    c.restore()
+  }
+  function spire(x,y,w,h,r){
+    c.save();c.translate(x,y)
+    const stone=grad(0,-h,0,6,'#ffb455','#c85242','#692940')
+    poly('#672841',-w,0,-.7*w,-h*.4,-w*.53,-h*.93,.32*w,-h,.77*w,-h*.72,w,0)
+    poly(stone,-w,0,-.7*w,-h*.4,-w*.53,-h*.93,-.18*w,-h*.84,.14*w,-h*.68,.04*w,0)
+    poly('#ffcb7e',-.53*w,-.93*h,w*.32,-h,.56*w,-h*.84,-.27*w,-h*.81)
+    for(let j=0;j<8;j++){
+      const t=-h*(.1+.7*r())
+      line('#ffc97977',1+r()*4,-w*(.6+(t+h)/h*.31),t,-.14*w,t+4,.58*w,t-3)
+    }
+    c.restore()
+  }
+  function bamboo(x,y,scale,sign,r){
+    c.save();c.translate(x,y);c.scale(sign*scale,scale)
+    for(let j=0;j<3;j++){
+      const u=j*19,v=-190+r()*89
+      line('#133d3be8',5,u,0,u+13,v*.49,u+15,v)
+      for(let i=0;i<6;i++){
+        const h=v*(i+1)/6
+        line('#13342d',7,u+8,h,u+15,h)
+        const dx=i%2?1:-1
+        line('#153c39',1.4,u+11,h,u+44*dx,h-18)
+        for(let k=0;k<5;k++){
+          const a=u+dx*(23+4*k),b=h-9-k*2
+          dot(k%2?'#12372e':'#276354',a+dx*9,b+k*5-13,14+r()*8,2+r()*2,dx*(-.78+k*.41))
+        }
+      }
+    }
+    c.restore()
+  }
+  function temple(x,y,w){
+    for(let i=0;i<4;i++){
+      const a=w*(1-.14*i),b=y-w*i*.6
+      rect('#233438',x-a*.51,b-w*.59,a*1.02,w*.65)
+      for(let k=-1;k<=1;k++)rect('#f8c076',x+a*k*.31-1.5,b-w*.36,3,w*.22)
+      poly('#152f35',x-a,b-w*.48,x-a*1.15,b-w*.75,x-a*.66,b-w*.64,x,b-w*1.01,x+a*.66,b-w*.64,x+a*1.15,b-w*.75,x+a,b-w*.48)
+    }
+    line('#142f2f',2,x,y-2.7*w,x,y-3.5*w)
+  }
+  function tower(x,y,w,h,r){
+    const lamp=r()>.5?'#ff6494':'#5ce7fc'
+    rect('#151a38',x,y,w,h)
+    poly('#32355c',x,y,x+6,y-6,x+w+7,y-6,x+w,y)
+    poly('#342247',x+w,y,x+w+7,y-6,x+w+7,y+h,x+w,y+h)
+    rect(lamp,x+2,y,w-4,1.8)
+    if(r()>.65){line('#9081ad',1,x+w*.7,y-4,x+w*.7,y-31);dot(lamp,x+w*.7,y-31,2)}
+    for(let j=9;j<h;j+=9)for(let i=6;i<w-4;i+=7){
+      rect(r()<.34?lamp+'c7':'#292e56',x+i,y+j,3.5,3)
+    }
+    if(w>45){rect(lamp,x+3,y+12,2.6,h*.42);glow(lamp,x+3,y+17,24,.55)}
+  }
+  function worldArt(){
+    const r=random(712)
+    const colors=city?['#16183e','#993877','#fb8260','#241944']:sand?['#bd475a','#ff9663','#ffda79','#b34249']:
+      snow?['#287cb0','#89cde3','#ffedbf','#6886b3']:['#bac6b8','#e9dfc6','#fdf6d9','#879889']
+    rect(grad(0,0,0,425,...colors),0,0,960,540)
+    if(ink)for(let i=0;i<18500;i++)rect(r()>.4?'#41433719':'#ffffff32',r()*960,r()*540,.6+r()*2,r()*2)
+    const sunX=city||ink?842:106,sunY=city?132:ink?81:sand?110:75
+    glow(ink?'#ffb987':'#ffd979',sunX,sunY,city?155:198,ink?.66:.87)
+    dot(ink?'#cd4738':city?'#fff289':'#fff8cf',sunX,sunY,ink?41:city?75:sand?65:44)
+    if(city){
+      for(let i=0;i<8;i++)rect('#b24274',sunX-74,sunY+i*8,151,1+i*.65)
+      for(let i=0;i<130;i++)dot('#f5ffffab',r()*950,r()*130,.35+r())
+      for(let x=-6;x<980;x+=28){
+        const top=70+r()*135
+        rect('#532759b8',x,top,34,360)
+        for(let j=0;j<8;j++)rect('#ffa0b16c',x+5,top+9+j*8,18,1)
+      }
+      for(let i=-35;i<960;i+=44)tower(i,135+r()*139,35+r()*23,410,r)
+      for(const x of [55,913]){
+        const h=x===55?63:153
+        poly('#382052',x-28,340,x-3,h,x+4,h,x+21,340)
+        for(let j=0;j<3;j++){
+          dot('#251339',x,h+56+j*12,22+j*7,8)
+          dot('#7bfeff',x,h+54+j*12,19+j*7,3)
+        }
+        glow('#42f2f1',x,h+78,68,.42);dot('#ff5379',x,h,3)
+      }
+      for(let x=-28;x<960;x+=72)tower(x,362+137*r(),57+21*r(),203,r)
+    }else{
+      for(let layer=0;layer<3;layer++){
+        for(let i=-100;i<1120;i+=68){
+          const h=35+r()*120+layer*73,x=i+24*r(),w=80+r()*51
+          if(sand){
+            const tint=['#e9774a85','#b1413eaa','#842b45b8'][layer]
+            poly(tint,x-w,h+169,x-w*.43,h+83,x-w*.28,h,x+w*.22,h-7,x+w*.42,h+62,x+w,h+195)
+            line('#ffac6388',2,x-w*.32,h+19,x+w*.26,h+11)
+          }else{
+            const tint=(snow?['#739bbb97','#527b9ccd','#356085']:['#7185846b','#465f63a1','#263e42af'])[layer]
+            const ridge=[x-w,h+166]
+            for(let j=-22;j<=22;j++){
+              const a=j/22,u=x+w*a,v=h+155*(ink?Math.pow(abs(a),1.8):abs(a))+(r()-.5)*14+sin(j*.88)*4
+              ridge.push(u,v)
+            }
+            poly(tint,...ridge,x+w,h+229,x-w,h+229)
+            if(snow){
+              poly('#f1fcffdb',x-w*.54,h+90,x,h-6,x+w*.52,h+83,x+w*.21,h+53,x+w*.15,h+65,x,h+34,x-w*.31,h+66,x-w*.2,h+42)
+              poly('#b2dbe990',x,h,x+w*.9,h+152,x+w*.6,h+134,x+w*.1,h+47)
+            }else for(let j=0;j<22;j++){
+              const t=r()-.5
+              line('#f5f8dc40',.5+r()*3,x+t*w,h+abs(t)*98+9,x+t*w-14,h+122+r()*56)
+            }
+          }
+        }
+        const y=124+layer*84
+        rect(grad(0,y-40,0,y+62,'#ffedc500',sand?'#ffcd7c85':ink?'#f6f2ddc9':'#ebfbff9c'),0,y-40,960,106)
+      }
+      if(ink){
+        temple(77,245,27)
+        for(let j=0;j<5;j++){
+          const x=638+j*24,y=59-j*6
+          line('#354145',2,x,y-4,x+8,y,x+15,y-7)
+        }
+      }
+      if(sand)for(const x of [10,115,862,936])spire(x,422,44+r()*51,160+128*r(),r)
+      if(!sand)for(let i=0;i<120;i++)dot(ink?'#f9f8e275':'#f7fff591',r()*960,110+r()*297,r()*90,1+r()*4)
+      rect(grad(0,320,0,538,'#26374800',ink?'#344e47':snow?'#386689':'#803242'),0,310,960,230)
+      for(let j=0;j<31;j++){
+        const x=r()*960,y=340+208*r(),w=32+r()*75
+        poly(ink?'#435653':snow?'#2e5174':'#8d373c',x-w,y+120,x-w*.7,y,x+w*.3,y-20,x+w,y+30,x+w,y+110)
+        poly(ink?'#869383':snow?'#d9f2fa':'#ed9853',x-w*.7,y,x+w*.3,y-20,x+w,y+30,x+w*.18,y)
+      }
+      for(const j of [0,1]){
+        const sign=j?-1:1,x=j?959:0
+        if(snow)for(let i=0;i<6;i++)pine(x+sign*(10+r()*92),367+36*i,.55+r()*.9,r)
+        if(ink)bamboo(x,550,1.46,sign,r)
+        if(sand)for(let i=0;i<6;i++){
+          const u=x+sign*(i*17),v=482+r()*57
+          for(let k=0;k<11;k++){
+            const a=k*PI/10
+            poly(k%2?'#204047':'#316365',u,v,u+cos(a)*70,v-sin(a)*63,u+cos(a+.22)*33,v-sin(a+.22)*30)
+          }
+        }
+      }
+    }
+  }
+  function baseShape(inset,lift){
+    const x=138+inset,y=79+inset+lift,b=498-inset+lift
+    trace([x,y+21,x+20,y,940-x,y,960-x,y+21,980-x,b-20,960-x,b,x,b,x-20,b-20])
+    c.closePath()
+  }
+  function tile(x,y,w,h,r=10){
+    c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,r)
+  }
+  function board(){
+    const r=random(151)
+    const edge=city?'#86baff':snow?'#b9ebff':sand?'#ffd885':'#eadbaf'
+    const face=city?'#202344':snow?'#21445e':ink?'#28474a':'#704134'
+    const base=city?'#0a1029':snow?'#112f45':ink?'#112b2c':'#4c2731'
+    const plain=city?['#384273','#283055','#1b2047']:snow?['#afd5e7','#87b8d1','#719ebc']:
+      ink?['#cad2b9','#acbaa9','#8ea095']:['#ffcf88','#e6a058','#cb7545']
+    dot('#0c14385a',480,491,382,36)
+    for(const y of [19,11,6,0]){
+      baseShape(0,y)
+      paint(y===0?face:y===11?edge:base,y?base:edge,y?3:4)
+    }
+    baseShape(7,0);paint(base,edge+'99',1.4)
+    for(let i=0;i<12;i++){
+      const x=168+i*56.7
+      line(face,2.3,x,500,x+5,517)
+      star(edge,x+27,508,4)
+    }
+    for(const i of cells){
+      const x=cx(i),y=cy(i),w=87+1.8*Y(i)
+      tile(x,y+6,w,71);paint(face)
+      tile(x,y+4,w,71);paint(plain[2])
+      tile(x,y,w,71)
+      paint(grad(x-40,y-30,x+34,y+34,...plain),edge+'97',1.7)
+      if(city){
+        line('#668acf83',1.7,x-w/2+5,y-15,x-w/2+5,y-27,x-17,y-27)
+        line('#89acfb77',2,x+17,y+28,x+w/2-6,y+28,x+w/2-6,y+18)
+        for(let j=0;j<3;j++)rect('#7cc7ff6c',x-32+j*5,y+26,3,2)
+      }else{
+        for(let j=0;j<15;j++){
+          const b=x+(r()-.5)*66,h=y+(r()-.5)*52
+          if(snow)line('#ebffff5e',r()*1.7,b,h,b+r()*9-5,h+r()*5)
+          else dot(ink?'#19393523':'#81282830',b,h,.6+2*r(),.4+r(),r())
+        }
+        if(snow&&r()<.6)poly('#ffffff34',x-34,y-31,x-8,y-31,x-24,y+28,x-39,y+28)
+        if(ink&&r()<.57)dot(null,x+3,y,24,7,-.14,'#fff1cd55',1)
+        if(sand)line('#ffe5a659',1.7,x-35,y-21,x-26,y-26,x+22,y-26)
+      }
+    }
+    for(const i of [0,1])for(const j of [0,1]){
+      const x=i?822+j*20:138-j*20,y=j?480:99
+      dot(base,x,y,11,11,0,edge,2)
+      star(edge,x,y,7)
+    }
+  }
+  function setting(){
+    if(!backdrop){
+      const surface=typeof OffscreenCanvas==='function'?new OffscreenCanvas(960,540):c.canvas.ownerDocument.createElement('canvas')
+      surface.width=960;surface.height=540
+      const out=c
+      try{
+        c=surface.getContext('2d');c.lineJoin='round';c.lineCap='round'
+        worldArt();board()
+        backdrop=typeof surface.transferToImageBitmap==='function'?surface.transferToImageBitmap():surface
+      }finally{c=out}
+    }
+    c.drawImage(backdrop,0,0)
+    const r=random(41)
+    for(let i=0;i<59;i++){
+      const x=(i%2?850:0)+107*r()+sin(s.time*.6+i)*14
+      const y=(r()*540+s.time*(10+r()*18)*(city?-1:1)%540+540)%540
+      if(ink)dot('#a73c32cc',x,y,4,1.8,s.time+i)
+      else if(city)line('#55ffff80',2,x,y,x,y+8)
+      else if(snow)dot('#ffffffcf',x,y,1+r()*2)
+      else star('#fff2b580',x,y,1+r()*4)
+    }
+  }
+
+  function tint(k,z,edge,t=2){
+    tile(cx(k),cy(k),83+1.8*Y(k),67,9)
+    paint(z,edge,t)
+  }
+  function between(a,b,z,w){
+    line(z,w,cx(a),cy(a),cx(b),cy(b))
+  }
+  function chevron(a,b,z,u=.5,size=8){
+    const dx=cx(b)-cx(a),dy=cy(b)-cy(a)
+    c.save();c.translate(cx(a)+dx*u,cy(a)+dy*u);c.rotate(Math.atan2(dy,dx))
+    line(z,size*.62,-size*.58,-size,size*.5,0,-size*.58,size)
+    c.restore()
+  }
+  function lanternPath(){
+    for(const k of path)tint(k,'#483546','#ba8a69',1.7)
+    for(let j=1;j<path.length;j++){
+      const a=path[j-1],b=path[j]
+      between(a,b,'#513143',37);between(a,b,'#ca9564',32);between(a,b,'#7a5050',25)
+    }
+    for(const k of path){
+      const j=path.indexOf(k)
+      if(j)chevron(path[j-1],k,'#ffd18a',.56,8)
+      dot('#f1ba7f',cx(k),cy(k),6)
+      if(s.lamps.some(o=>adj[o.cell].includes(k))&&k!==home){
+        tint(k,'#ffc33a70','#ffce68',3);glow('#ffdc46',cx(k),cy(k),44,.7)
+      }
+    }
+    const a=path[0]
+    arc('#a282d9',5,cx(a),cy(a),24)
+    for(const o of s.cool){
+      tint(o.cell,'#22364986','#334253')
+      dot('#253246',cx(o.cell),cy(o.cell),16)
+      arc('#c9d4e7',4,cx(o.cell),cy(o.cell),12,-PI/2,-PI/2+TAU*o.ttl/rest)
+    }
+    if(available(s.cursor))for(const k of adj[s.cursor]){
+      if(!path.includes(k)||k===home)continue
+      tint(k,'#ffed964c','#fff4bc',3.2)
+    }
+  }
+  function gardenPath(){
+    for(const k of s.land)tint(k,'#0d887e','#8bf7d5')
+    for(const k of s.land){
+      const x=cx(k),y=cy(k)
+      for(const j of adj[k])if(s.land.includes(j)&&k>j)between(j,k,'#3ac9aa',13)
+      if(k===home)continue
+      dot('#97f9c3',x-6,y-2,11,5,.54)
+      dot('#e1ffe2',x+6,y-5,11,5,-.68)
+      line('#8afab3',3,x,y+7,x,y-1)
+    }
+    c.save();c.setLineDash([4,10])
+    for(let j=s.front+1;j<root.length;j++){
+      between(root[j-1],root[j],'#45204c9e',7)
+      between(root[j-1],root[j],'#ff7295',3)
+    }
+    c.restore()
+    for(let j=0;j<=s.front;j++){
+      const k=root[j]
+      tint(k,'#592754','#c15081')
+      if(j){
+        const p=root[j-1]
+        between(p,k,'#3c193f',21);between(p,k,'#ca3863',11);between(p,k,'#ff7887',3)
+        c.save();c.translate((cx(p)+cx(k))/2,(cy(p)+cy(k))/2)
+        c.rotate(Math.atan2(cy(k)-cy(p),cx(k)-cx(p)))
+        for(const h of [1,-1])poly('#ff5d75',h*15,0,h*17,h*17,h*5,h*3)
+        c.restore()
+      }
+      if(j>0&&!s.buds.includes(k))star('#f684a6',cx(k),cy(k),12)
+    }
+  }
+  function shadow(x,y,n,scale=1){
+    c.save();c.translate(x,y)
+    const t=s.time*3+n,h=sin(t)*2.5
+    c.scale(scale,scale)
+    dot('#1619347a',0,16,26,8)
+    c.translate(0,-3+h)
+    for(const d of [-1,1]){
+      c.save();c.scale(d,1)
+      const u=sin(2*t)*4
+      poly('#341937',12,-2,16,-18,32,-28+u,28,-8,36,-10,28,3,14,9)
+      poly('#ac3673',13,-7,29,-23+u,21,-1)
+      poly('#fc6777',19,-10,29,-23+u,23,-10)
+      c.restore()
+    }
+    c.beginPath();c.moveTo(-24,3)
+    c.bezierCurveTo(-24,-29,24,-30,24,1)
+    c.quadraticCurveTo(26,11,23,19)
+    c.quadraticCurveTo(14,12,11,20)
+    c.quadraticCurveTo(3,25,-2,18)
+    c.quadraticCurveTo(-12,24,-16,16)
+    c.lineTo(-23,19);c.closePath()
+    paint(grad(0,-28,0,23,'#d44786','#622050','#1a1330'),'#301535',3)
+    dot('#210e33',0,3,20,12)
+    for(const d of [-1,1]){
+      glow('#ff244d',d*9,3,13,.9)
+      dot('#ffb5a2',d*9,3,7,4.7,-d*.42)
+      dot('#fff9d9',d*8,3,4,3,-d*.36)
+    }
+    star('#ff627f',0,-13,7)
+    c.restore()
+  }
+  function bloom(k){
+    const x=cx(k),y=cy(k)-1+sin(s.time*3+k)*2
+    glow('#ffdc4c',x,y,40,.65)
+    dot('#28755b',x-16,y+15,16,7,.6,navy,2.5)
+    dot('#5dc376',x+16,y+15,16,7,-.6,navy,2.5)
+    for(let j=0;j<2;j++)for(let i=0;i<6;i++){
+      const a=PI*i/3+s.time*.22
+      dot(j?gold:'#6c361e',x+cos(a)*12,y+sin(a)*12,j?10:12.5)
+    }
+    dot('#fff384',x,y,13,13,0,'#d4692e',2.6)
+    star('#ffffff',x,y,12)
+  }
+  function seedling(k){
+    const x=cx(k),y=cy(k),t=s.time*2
+    c.save();c.translate(x,y)
+    dot('#112b4285',0,19,30,10)
+    dot('#ffb347',0,11,29,14,0,'#72452a',3)
+    dot('#ffed91',0,8,25,11)
+    glow('#fff273',0,-3,48,.86)
+    c.translate(0,-6+sin(t)*2)
+    for(const d of [-1,1]){
+      dot('#16745b',d*11,-22,16,8,-d*.61,navy,2.5)
+      dot('#81f294',d*12,-24,13,5,-d*.58)
+    }
+    c.beginPath();c.moveTo(0,-19)
+    c.bezierCurveTo(34,-3,22,21,0,21);c.bezierCurveTo(-24,21,-31,-5,0,-19)
+    paint(grad(0,-20,0,21,'#f5ffce','#b6eb68','#6ecc7c'),'#11504e',3.1)
+    for(const d of [-1,1])dot('#103742',d*8,3,2.6,4.5)
+    line('#165649',1.8,-3,7,0,9,3,7)
+    dot('#ffffff',-6,-8,5,2.6,-.64)
+    c.restore()
+  }
+  function life(){
+    const x=cx(home),y=cy(home)+27
+    tile(x,y,hearts*19+13,21,10)
+    paint('#15243a','#ffda95',1.5)
+    for(let j=0;j<hearts;j++){
+      const u=x+19*(j-(hearts-1)/2)
+      c.beginPath();c.moveTo(u,y+6.7)
+      c.bezierCurveTo(u-15,y-3,u-5,y-11,u,y-4)
+      c.bezierCurveTo(u+5,y-11,u+15,y-3,u,y+6.7)
+      paint(j<s.hp?'#ff5167':'#566075',j<s.hp?'#ffded2':null,1)
+    }
+  }
+  function guardian(x,y){
+    c.save();c.translate(x,y)
+    dot('#0e284967',0,20,29,10)
+    const t=s.time*3
+    c.translate(0,sin(t)*2-5)
+    for(const d of [-1,1]){
+      c.save();c.scale(d,1)
+      poly('#123352',5,-8,24,-12,38,-16+sin(t*2)*5,33,5,24,13,18,13)
+      poly('#84eadd',9,-6,24,-10,35,-12+sin(t*2)*5,28,4,14,9)
+      dot('#ffb143',d*10,22,7,4,0,'#3a2f3d',2)
+      c.restore()
+    }
+    dot(grad(0,-20,0,20,'#33efdc','#1289ae','#3e48a5'),0,1,25,23,0,'#0f2d49',3)
+    poly('#074662',-26,-4,-27,-28,-8,-17,5,-16,27,-28,26,-2)
+    poly('#8af6e4',-24,-5,-24,-22,-8,-15,9,-15,24,-22,24,-5)
+    dot('#fafbdc',0,8,14,12)
+    for(const d of [-1,1]){
+      dot('#fff9dc',d*10,-1,13,15)
+      dot('#152944',d*10,-1,7.5,8.5)
+      dot('#42caff',d*10,2,5,4)
+      dot('#ffffff',d*10-2,-4,3)
+    }
+    poly('#ff9a32',0,11,-6,4,0,1,6,4)
+    poly('#ec8731',-13,-15,-16,-26,-6,-22,0,-32,6,-22,16,-26,13,-15)
+    poly('#ffe37d',-12,-17,-14,-23,-6,-20,0,-30,6,-20,14,-23,12,-17)
+    star('#fffaf1',0,-20,5)
+    c.restore()
+  }
+  function lamp(o){
+    const x=cx(o.cell),y=cy(o.cell)
+    glow('#ffed58',x,y,42,.85)
+    dot('#32262f73',x,y+19,26,7)
+    tile(x,y-1,33,38,10)
+    paint(grad(x-18,y,x+18,y,'#ff923d','#fff78d','#ff9d32'),'#713a2e',3)
+    poly(navy,x-25,y-14,x,y-30,x+25,y-14,x+15,y-10,x-15,y-10)
+    poly('#2fa994',x-20,y-15,x,y-27,x+20,y-15,x,y-18)
+    dot(gold,x,y-29,4)
+    star('#ffffff',x,y+2,14)
+    line(navy,6,x-19,y+16,x+19,y+16)
+    for(let j=0;j<o.ttl;j++)dot('#ffef70',x+12*(j-(o.ttl-1)*.5),y+24,5,5,0,navy,2.2)
+  }
+  function targetMark(k){
+    const x=cx(k),y=cy(k),p=sin(s.time*5)
+    tint(k,'#ef36534e','#ba2740',2.5)
+    arc('#6a2339',9,x,y,23+p*2)
+    arc('#ff5161',6,x,y,23+p*2)
+    arc('#ffefba',1.6,x,y,19+p*2)
+    for(let j=0;j<4;j++){
+      const a=j*PI/2
+      line('#ffe6ba',3,x+cos(a)*17,y+sin(a)*17,x+cos(a)*27,y+sin(a)*27)
+    }
+  }
+  function tell(a,b){
+    const dx=cx(b)-cx(a),dy=cy(b)-cy(a),d=Math.hypot(dx,dy)
+    c.save();c.translate(cx(a),cy(a));c.rotate(Math.atan2(dy,dx))
+    line('#822139',9,17,0,d-17,0)
+    line('#ff4e5e',5,17,0,d-17,0)
+    const t=29+((s.time*1.4)%1)*(d-53)
+    line('#fff0cf',4,t-5,-7,t+2,0,t-5,7)
+    poly('#7c243b',d-27,-11,d-8,0,d-27,11)
+    poly('#ff4c52',d-25,-7,d-13,0,d-25,7)
+    c.restore()
+  }
+  function marker(){
+    const u=s.notice>0?sin(s.notice*50)*3:0
+    const x=px(s.cx,s.cy)+u,y=py(s.cy)
+    const edge=!s.valid&&s.notice?red:'#fffce5'
+    const w=42+s.cy*.95,h=34
+    for(const dx of [-1,1])for(const dy of [-1,1]){
+      const a=x+dx*w,b=y+dy*h
+      for(const [thickness,color] of [[10,navy],[6,edge]])line(color,thickness,a-dx*15,b,a,b,a,b-dy*15)
+    }
+    const yy=y-h-3+sin(s.time*4)*2
+    trace([x-12,yy-7,x+12,yy-7,x,yy+5]);c.closePath();paint(gold,navy,2.5)
+  }
+  function along(from,via,to,f){
+    const split=via!==null
+    const a=split&&f>.5?via:from,b=split&&f<=.5?via:to
+    const u=split?(f>.5?2*f-1:2*f):f
+    return [cx(a)*(1-u)+cx(b)*u,cy(a)*(1-u)+cy(b)*u]
+  }
+  function actors(){
+    if(road)lanternPath()
+    if(grow)gardenPath()
+    for(const i of cells){
+      if(!available(i))continue
+      const x=cx(i),y=cy(i)
+      if(i===s.cursor)tint(i,'#ffed8063','#ffce50',3)
+      if(i===s.unit)continue
+      const filled=grow&&(s.buds.includes(i)||root.slice(1,s.front+1).includes(i))
+      if(filled)tint(i,'#3fe9c133','#79ffdb',3)
+      else{
+        dot('#0e484a',x,y,10)
+        dot('#66ffce',x,y,7)
+        dot('#effff2',x-1,y-2,3)
+      }
+    }
+    if(grow){
+      const k=root[s.front+1]
+      targetMark(k);tell(root[s.front],k)
+      shadow(cx(root[0]),cy(root[0]),1)
+      for(const i of s.buds)bloom(i)
+    }else{
+      for(const e of s.enemies){
+        let prev=e.route[e.at]
+        for(const k of future(e)){targetMark(k);tell(prev,k);prev=k}
+      }
+      if(road)for(const l of s.lamps)lamp(l)
+    }
+    if(walk)for(const e of s.enemies){
+      const k=future(e)[0]
+      if(available(k)&&s.unit!==k){dot('#0c4346',cx(k),cy(k),10);dot('#5effcf',cx(k),cy(k),7)}
+    }
+    if(!walk||s.unit!==home)seedling(home)
+    const u=min(1,s.age/.24),f=1-(1-u)**3
+    for(const e of s.enemies){
+      const [x,y]=along(e.from,e.via,e.route[e.at],f)
+      shadow(x,y-10*sin(u*PI),e.serial)
+    }
+    if(walk){
+      const start=s.last?.from??s.unit
+      const x=cx(start)*(1-f)+cx(s.unit)*f
+      const y=cy(start)*(1-f)+cy(s.unit)*f-24*sin(u*PI)
+      guardian(x,y)
+    }
+    life()
+    marker()
+  }
+  function effects(){
+    if(s.age>=.57)return
+    const t=s.age/.57,a=Math.sqrt(t)
+    for(const f of s.fx){
+      const x=cx(f.cell),y=cy(f.cell)
+      c.save();c.globalAlpha=1-t
+      if(f.kind==='lift'){
+        const v=min(1,t*3)
+        const [u,w]=along(f.from,f.via,f.cell,v)
+        shadow(u,w-46*t,0,1-a*.89)
+      }else if(f.kind==='ray'){
+        between(f.from,f.cell,'#ffb832',11);between(f.from,f.cell,'#fffac6',5)
+      }else if(f.kind==='thorn'){
+        between(f.from,f.cell,'#ff788a',8)
+      }else{
+        const z=f.kind==='hurt'||f.kind==='fade'?red:f.kind==='bloom'?gold:mint
+        glow(z,x,y,61,.7)
+        arc(z,4,x,y,12+43*a)
+        for(let i=0;i<13;i++){
+          const b=i*TAU/13+t,r=(36+i%3*14)*a
+          star(i%2?z:'#ffffff',x+cos(b)*r,y+sin(b)*r-22*t,7-4*t)
+        }
+      }
+      c.restore()
+    }
+  }
+  function draw(ctx){
+    c=ctx;c.save()
+    try{
+      c.beginPath();c.rect(0,0,960,540);c.clip()
+      c.lineCap='round';c.lineJoin='round';c.globalAlpha=1
+      setting();actors();effects()
+    }finally{c.restore();c=null}
+  }
+  return {step,draw,reset,snapshot}
+}
+
+return {createScene}})().createScene,
+expedition:(()=>{
+// 潜湾归航。行囊里的东西要送到灯船才会入账。逻辑固定每秒 60 步。
+function createScene(config){
+  const {engine,world,feel,pattern,difficulty,seed,target}=config||{}
+  const tier=['easy','normal','hard'].indexOf(difficulty),f=['snap','flow','weight'].indexOf(feel)
+  const pairs=pattern==='switch',tide=pattern==='pulse',haul=pattern==='sweep'
+  if(engine!=='expedition'||!['alpine','ink','neon','dusk'].includes(world)||tier<0||f<0||
+    !(pairs||tide||haul)||!Number.isInteger(seed)||seed<1||seed>9999||![3,5,7].includes(target))
+    throw new TypeError('潜湾归航配置有误')
+  const {cos,sin,PI,hypot,min,max,abs,round,floor,ceil}=Math,tau=PI*2
+  const clamp=(v,a,b)=>min(b,max(a,v)),dist=(a,b)=>hypot(a.x-b.x,a.y-b.y)
+  function hash(n){
+    let x=seed^Math.imul(n+1,0x9e3779b9)
+    x=Math.imul(x^(x>>>16),0x7feb352d)
+    x=Math.imul(x^(x>>>15),0x846ca68b)
+    return ((x^(x>>>16))>>>0)/4294967296
+  }
+  const unloadFrames=48
+  const home={x:480,y:148,r:56},bounds={left:32,right:928,top:143,bottom:438}
+  const reach=49,response=[.36,.18,.085][f],speed=[212,194,181][f],brake=[.48,.24,.115][f]
+  const tank=[8.6,7.3,6.4][tier],period=[255,215,179][tier],pry=[1.6,2,2.4][tier]
+  const seconds=[19,15,11][tier]+target*(pairs?[12,10,8]:[9,7,6])[tier]
+  const reefs=[-1,1].map((sign,i)=>({x:480+sign*176,y:297+round(15*hash(503+i)),r:65}))
+  const swing=hash(501)>.5?1:-1
+  function field(roundNo){
+    const sites=[]
+    const offset=roundNo*33
+    const colors=[0,1].map(j=>hash(offset+12+j)<.5?0:1)
+    for(const side of [-1,1]){
+      for(const [i,[dx,y]] of [[183,193],[368,223],[310,404],[83,391]].entries()){
+        const id=sites.length,deep=i>=2
+        const flip=Number((i===1||i===2)?colors[1]:colors[0])^Number(side===1)^Number(deep)
+        const kind=pairs?(flip?'sun':'moon'):tide?'shell':deep?'amber':'pearl'
+        sites.push({id,side,kind,deep,x:480+side*(dx+round(hash(offset+id*2+15)*36-18)),
+          y:y+round(hash(offset+id*2+16)*26-13),state:'ready'})
+      }
+    }
+    return sites
+  }
+  let s
+  function reset(){
+    s={status:'playing',tick:0,score:0,held:0,x:home.x,y:home.y,vx:0,vy:0,face:1,
+      air:tank,dock:0,spent:0,airUsed:0,atCamp:true,upgraded:false,sites:field(0),round:0,
+      cargo:[],stock:{sun:0,moon:0},vents:[66,894].map(x=>({x,y:328,r:43,used:false})),
+      rescues:0,saved:0,dropped:0,returns:0,bubbles:0,dives:0,collisions:0,touching:false,
+      openPicks:0,pried:0,history:[],event:'ready',message:'',serial:0,last:-100,
+      marker:null,trail:[],flash:0}
+  }
+  reset()
+  const cap=()=>Number(s.upgraded)+(tide?1:2)
+  const maxAir=()=>tank+(s.upgraded?1.6:0)
+  const load=()=>s.cargo.reduce((n,a)=>n+a.mass,0)
+  const left=()=>max(0,seconds-s.spent-s.tick/60)
+  const open=()=>swing*(floor(s.tick/period)%2?-1:1)
+  const windowLeft=()=>(period-s.tick%period)/60
+  function item(p){
+    const shut=tide&&p.side!==open()
+    return {mass:haul&&p.deep?2:1,value:haul&&p.deep||tide&&!shut?2:1,cost:shut?pry:haul&&p.deep?.55:0,shut}
+  }
+  function nearest(){
+    let best=null,r=reach
+    for(const p of s.sites)if(p.state==='ready'){
+      const d=dist(s,p)
+      if(d<=r){best=p;r=d}
+    }
+    return best
+  }
+  function message(event,text,point=null){
+    s.event=event;s.serial++;s.last=s.tick;s.message=text
+    s.marker=point?{x:point.x,y:point.y}:null
+  }
+  function collect(){
+    const p=nearest()
+    if(!p){message('far',s.atCamp?'游到发光的贝边再采':'靠近贝壳，亮圈内按采集');return}
+    const {mass,value,cost,shut}=item(p)
+    if(load()+mass>cap()){message('full','背包放不下，回船卸货');return}
+    s.air-=cost;s.airUsed+=cost
+    if(tide){if(shut)s.pried++;else s.openPicks++}
+    p.state='carried'
+    s.cargo.push({id:p.id,kind:p.kind,mass,value,cost})
+    const label=pairs?(p.kind==='sun'?'日':'月')+'贝':shut?'撬贝 −'+pry+' 秒氧':value+' 珠'
+    message('pick',label+(load()===cap()?' · 回灯船':' · 可再采'),p)
+  }
+  function newDive(){
+    s.atCamp=true;s.air=maxAir();s.vents.forEach(v=>v.used=false)
+  }
+  function deliver(){
+    const first=!s.upgraded
+    let points=0
+    for(const c of s.cargo){
+      s.sites[c.id].state='spent'
+      if(pairs)s.stock[c.kind]++
+      else points+=c.value
+    }
+    if(pairs){
+      points=min(s.stock.sun,s.stock.moon)
+      s.stock.sun-=points;s.stock.moon-=points
+    }
+    s.history.push({tick:s.tick,air:s.air,points,items:s.cargo.map(c=>c.kind)})
+    s.dock=0;s.saved+=s.cargo.length;s.cargo=[];s.returns++;s.upgraded=true;s.flash=55
+    s.score=min(target,s.score+points)
+    const text=points?'入库 +'+points:'已寄存，去找'+(s.stock.sun?'月':'日')+'贝'
+    if(s.score===target)s.status='won'
+    else if(s.sites.every(p=>p.state==='spent'))s.sites=field(++s.round)
+    newDive()
+    message('bank',text+(first?' · 扩包增氧':''),home)
+  }
+  function rescue(){
+    s.rescues++;s.spent+=4;s.dropped+=s.cargo.length
+    for(const c of s.cargo)s.sites[c.id].state='ready'
+    s.cargo=[];s.x=home.x;s.y=home.y;s.vx=s.vy=0;s.trail=[]
+    newDive()
+    message('rescue','缺氧救回 · 货落原处，扣 4 秒')
+  }
+  const rate=()=>1+.17*load()+.28*clamp((s.y-265)/137,0,1)
+  const drift=()=>tide?open()*[25,38,50][tier]*clamp((s.y-207)/87,0,1):0
+  function move(input){
+    const x=Number(!!input.right)-Number(!!input.left),y=Number(!!input.down)-Number(!!input.up)
+    const pace=speed/(1+load()*.085),factor=pace/max(1,hypot(x,y))
+    s.vx+=(x*factor+drift()-s.vx)*(x?response:brake)
+    s.vy+=(y*factor-s.vy)*(y?response:brake)
+    if(x)s.face=x
+    s.x+=s.vx/60;s.y+=s.vy/60
+    let hit=false
+    for(const p of reefs){
+      const d=dist(s,p)
+      if(d>=p.r)continue
+      const nx=(s.x-p.x)/d,ny=(s.y-p.y)/d
+      const inside=min(0,s.vx*nx+s.vy*ny)
+      s.x=p.x+nx*p.r;s.y=p.y+ny*p.r;s.vx-=inside*nx;s.vy-=inside*ny
+      hit=true
+    }
+    if(hit&&!s.touching)s.collisions++
+    s.touching=hit
+    const bx=clamp(s.x,bounds.left,bounds.right),by=clamp(s.y,bounds.top,bounds.bottom)
+    if(bx!==s.x)s.vx=0
+    if(by!==s.y)s.vy=0
+    s.x=bx;s.y=by
+    if(s.tick%4===0){
+      s.trail.push({x:s.x,y:s.y})
+      if(s.trail.length>11)s.trail.shift()
+    }
+  }
+  function step(dt,input={}){
+    if(s.status!=='playing'||!(dt>0))return
+    const held=(input.left?1:0)|(input.right?2:0)|(input.up?4:0)|(input.down?8:0)|(input.action?16:0)
+    const tap=(held&16)&&!(s.held&16)
+    s.held=held;s.tick++;if(s.flash)s.flash--
+    move(input)
+    if(dist(s,home)<=home.r){
+      if(!s.atCamp){
+        if(!s.cargo.length)message('refill','氧气已补满')
+        newDive()
+      }
+      // 擦过锚圈能补氧。吊篮需连续停靠，离开仍带着原货。
+      if(s.cargo.length&&++s.dock>=unloadFrames)deliver()
+    }else{
+      if(s.atCamp){s.atCamp=false;s.dives++;s.dock=0}
+      const burn=rate()/60
+      s.air-=burn;s.airUsed+=burn
+      for(const v of s.vents)if(!v.used&&dist(s,v)<=v.r){
+        v.used=true;s.air=min(maxAir(),s.air+3);s.bubbles++
+        message('bubble','气泉补氧，回船后再生',v)
+      }
+      if(tap)collect()
+      if(s.air<=0)rescue()
+    }
+    if(!left()&&s.status==='playing')s.status='lost'
+  }
+  const direction=()=>open()===1?'右':'左'
+  function hint(){
+    if(s.status==='won')return '收获已送达 · 共返船 '+s.returns+' 次'
+    if(s.status==='lost')return '天黑收船 · 下次早点返航'
+    if(s.dock)return '停在船边卸货 · 等金环合拢'
+    if(!s.atCamp&&s.air<2.6)return '氧少！回灯船或找两侧气泉'
+    if(s.tick-s.last<75)return s.message
+    if(load()===cap())return '满包了，游回上方灯船'
+    const p=nearest()
+    if(p){
+      const a=item(p)
+      return load()+a.mass>cap()?'这颗要两格，先回船':a.shut?'等亮起，或耗 '+pry+' 秒氧撬开':'按采集，再游回上方灯船'
+    }
+    if(s.touching)return '绕过礁柱，走中间或两侧'
+    if(pairs){
+      const sun=s.stock.sun+s.cargo.filter(c=>c.kind==='sun').length
+      const moon=s.stock.moon+s.cargo.filter(c=>c.kind==='moon').length
+      return sun===moon?sun?'已配对，游回灯船':'采日和月，回灯船配一对':'去找'+(sun>moon?'月':'日')+'贝，可先回船寄存'
+    }
+    if(tide)return direction()+'边亮贝值两珠 · 采后回船'
+    return s.cargo.length?'继续采或回船，别耗光氧气':'浅贝一珠，深贝两珠 · 采后回船'
+  }
+  function snapshot(){
+    const p=nearest()
+    return {engine,world,feel,pattern,difficulty,seed,target,status:s.status,score:s.score,hint:hint(),
+      tick:s.tick,held:s.held,x:s.x,y:s.y,vx:s.vx,vy:s.vy,atCamp:s.atCamp,dock:s.dock,unloadFrames,home:{...home},reach,
+      bounds:{...bounds},speed,response,brake,remaining:left(),seconds,air:s.air,maxAir:maxAir(),airRate:rate(),
+      airUsed:s.airUsed,capacity:cap(),load:load(),upgraded:s.upgraded,stock:{...s.stock},current:drift(),
+      openSide:tide?open():0,window:tide?windowLeft():0,period:tide?period/60:0,near:p?.id??-1,
+      reefs:reefs.map(p=>({...p})),vents:s.vents.map(p=>({...p})),cargo:s.cargo.map(a=>({...a})),
+      sites:s.sites.map(p=>({...p,...item(p)})),round:s.round,dives:s.dives,returns:s.returns,
+      rescues:s.rescues,penalty:s.spent,bubbles:s.bubbles,collisions:s.collisions,saved:s.saved,
+      dropped:s.dropped,openPicks:s.openPicks,pried:s.pried,event:s.event,serial:s.serial,message:s.message,
+      history:s.history.map(a=>({...a,items:[...a.items]}))}
+  }
+  return {step,draw,snapshot,reset}
+
+  function draw(ctx){
+    const c=ctx,t=s.tick/60,ink=world==='ink',city=world==='neon',sand=world==='dusk',ice=world==='alpine'
+    const stops=ice?['#678acf','#fff5ea','#54d7e2','#216999','#12305e','#b6f6ff','#507ea6']:
+      city?['#190f52','#ff789c','#3875b0','#222168','#100d38','#ff69ab','#674794']:
+      ink?['#79aca4','#fff4c9','#49bfb5','#176170','#0a3348','#c1eb9a','#488678']:
+      ['#ee6465','#ffe89a','#21c4cd','#156088','#132c50','#fcb876','#b46451']
+    const [sky,sun,sea,mid,deep,top,stone]=stops
+    function blend(x,y,b,h,...colors){
+      const g=c.createLinearGradient(x,y,b,h)
+      colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g
+    }
+    const rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)}
+    function box(x,y,w,h,r,k){c.fillStyle=k;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+    function oval(x,y,w,h,k,a=0,border=null,n=1){
+      c.fillStyle=k;c.beginPath();c.ellipse(x,y,w,h,a,0,tau);c.fill()
+      if(border){c.strokeStyle=border;c.lineWidth=n;c.stroke()}
+    }
+    function glow(x,y,r,k){
+      const g=c.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,k);g.addColorStop(1,k.slice(0,7)+'00')
+      rect(x-r,y-r,r*2,r*2,g)
+    }
+    function path(k,pts,width=0){
+      c.beginPath();c.moveTo(pts[0],pts[1])
+      for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1])
+      if(width){c.strokeStyle=k;c.lineWidth=width;c.stroke()}
+      else{c.closePath();c.fillStyle=k;c.fill()}
+    }
+    function txt(x,y,str,size,color='#ffffff',align='center'){
+      c.fillStyle=color;c.textAlign=align;c.textBaseline='middle'
+      c.font='800 '+size+'px "Microsoft YaHei",system-ui,sans-serif'
+      c.fillText(str,x,y)
+    }
+    function place(x,y,a=0,z=1){c.save();c.translate(x,y);c.rotate(a);c.scale(z,z)}
+    function arc(x,y,r,k,width,end=1){
+      c.beginPath();c.arc(x,y,r,-PI/2,tau*end-PI/2);c.strokeStyle=k;c.lineWidth=width;c.stroke()
+    }
+    function sprig(x,y,h,k){
+      path(k,[x,y,x+1,y-h],h*.07)
+      for(let i=0;i<4;i++){
+        const a=y-h+i*h*.175,w=h*(.12+i*.043)
+        path(k,[x,a,x-w,a+h*.39,x,a+h*.32,x+w,a+h*.39])
+      }
+    }
+    c.save();c.lineCap='round';c.lineJoin='round'
+    rect(0,0,960,125,blend(0,0,0,120,sky,sun))
+    const light=ink?210:ice?592:city?318:298
+    glow(light,60,108,'#fffbc69a');oval(light,60,35,35,ink?'#f47955':'#fff6bd')
+    if(city||ice)for(let i=0;i<33;i++)oval(960*hash(810+i),hash(851+i)*86,1,1,'#ffffff99')
+    if(ice){
+      for(const a of [0,26]){
+        const k=a?'#5180a9':'#95b3d0'
+        for(let i=0;i<8;i++){
+          const x=i*148-23+a*3,h=35+hash(i+617+a)*(a?48:76),y=123-h
+          path(k,[x-117,122,x-60,y+h*.56,x,y,x+88,122])
+          path('#e2fbff',[x-64,y+h*.59,x,y,x+86,122,x+12,y+h*.37,x+4,y+h*.56,x-12,y+h*.35])
+          path('#ffffff',[x,y,x+4,y+h*.56,x-12,y+h*.35,x-36,y+h*.41])
+        }
+      }
+      for(let i=0;i<47;i++)sprig(i*22-3,122,10+hash(937+i)*36,'#254570')
+    }else if(ink){
+      for(const a of [0,1]){
+        for(let i=0;i<11;i++){
+          const x=110*i+43*a,h=(30+hash(640+i+16*a)*79)*(a?.7:1)
+          const k=blend(0,120-h,0,121,a?'#316763':'#64918a','#ccdfbe')
+          c.fillStyle=k;c.beginPath();c.moveTo(x-80,122)
+          c.bezierCurveTo(x-15,118,x-45,121-h,x-5,121-h)
+          c.bezierCurveTo(x+28,121-h,x+30,119,x+80,122);c.fill()
+          for(let j=0;j<4;j++)oval(x-4+j*4,120-h-j%2*4,7,3,'#3158568a')
+        }
+      }
+      for(const x of [120,730]){
+        path('#274947',[x-58,125,x-12,95,x+23,104,x+57,124])
+        for(let i=0;i<3;i++){
+          const y=64+13*i,w=15+i*5
+          rect(x-w/2,y,w,18,'#1a484f')
+          path('#153e46',[x,y-9,x+w*.75,y,x+w,y-2,x+w*.75,y+4,x-w*.76,y+4,x-w,y-2,x-w*.76,y])
+          rect(x-3,y+5,6,5,'#ffd67f')
+        }
+      }
+      for(let i=0;i<3;i++)path('#305661',[284+i*24,51+i%2*11,291+i*24,54+i%2*11,299+i*24,49+i%2*11],1.8)
+    }else if(sand){
+      for(let i=0;i<6;i++){
+        const x=183*i+48,h=28+65*hash(i+703)
+        path('#c86854',[x-100,123,x-37,105,x-27,117-h,x+29,117-h,x+36,104,x+88,123])
+        path('#974060',[x-37,105,x-27,117-h,x-3,117-h,x-5,107,x+18,123,x-57,123])
+        rect(x-31,117-h,64,6,'#f5935a')
+      }
+      for(let i=0;i<5;i++)oval(243*i,125,164,29,i%2?'#ffb75a':'#e98642',i%2?.06:-.08)
+      for(const x of [94,668,718]){
+        path('#702849',[x,127,x,96,x+5,74],5)
+        for(let i=-2;i<3;i++)oval(x+6+i*9,75+abs(i)*4,16,4,'#702849',i*.26)
+      }
+    }else{
+      for(let i=0;i<35;i++){
+        const x=31*i,h=21+hash(i+900)*83,y=120-h
+        rect(x,y,32,h+4,i%2?'#672968':'#352b67')
+        if(i%4===0)rect(x+12,y-18,3,22,'#281747')
+        const neon=i%3?'#ffc8a5':'#67fadb'
+        rect(x+5,y+3,23,3,neon)
+        for(let j=0;j<6&&j*12<h-20;j++)rect(x+5,y+12+j*12,13,3,'#fd8ab5')
+      }
+      rect(0,92,960,10,'#21164c')
+      rect(0,92,960,2,'#84fcfd')
+      for(let i=0;i<12;i++)rect(i*88,98,8,25,'#191a48')
+      const train=(t*90+90)%1300-100
+      for(let i=0;i<4;i++){box(train+54*i,79,52,12,4,'#271951');rect(train+54*i+4,82,43,4,'#ffc669')}
+    }
+    rect(0,118,960,422,blend(0,118,0,468,sea,mid,deep))
+    for(let i=0;i<11;i++){
+      const x=93*i+sin(i+t*.4)*10
+      path(i%2?'#b5fbff0d':'#e3ffff14',[x,120,x+hash(40+i)*59+15,120,x-74,469,x-151,469])
+    }
+    for(let i=0;i<78;i++){
+      const x=hash(84+i)*955,y=118+hash(170+i)*35
+      rect(x+sin(i+t*1.8)*7,y,11+29*hash(243+i),2,'#d5fcff65')
+    }
+    rect(0,116,960,4,'#cdfff7')
+    // 水下剪影和前景分层，礁柱的亮边对应真实障碍。
+    for(let i=0;i<14;i++){
+      const x=i*78,y=268+hash(250+i)*169
+      if(city){
+        rect(x,y,60,470-y,'#120f4580')
+        for(let j=0;j<7;j++)rect(x+9,y+13*j+7,33,4,'#ad84ff40')
+      }else path('#082c4d46',[x-75,470,x-34,y+40,x,y,x+24,y+11,x+88,470])
+    }
+    for(let i=0;i<32;i++){
+      const x=(hash(750+i)*1040+t*(i%2?24:12))%1040-40,y=171+264*hash(350+i)+7*cos(t+i)
+      const a=i%5===0?1.2:.75
+      oval(x,y,9*a,4*a,'#04254872')
+      path('#04254872',[x-6*a,y,x-14*a,y-5*a,x-13*a,y+5*a])
+    }
+    for(let i=0;i<80;i++){
+      const x=hash(367+i)*950+6*sin(t+i),y=469-(t*12+hash(480+i)*350)%350
+      oval(x,y,1.5,1.5,'#f0fffaaa')
+    }
+    if(tide){
+      const dir=open()
+      for(let i=0;i<10;i++){
+        const x=(i*113+dir*t*75+12000)%1120-80,y=265+(i%3)*40+sin(t*2+i)*6
+        path('#c7fff389',[x-25*dir,y,x+9*dir,y],3)
+        path('#c7fff3ab',[x,y-8,x+10*dir,y,x,y+8],3)
+      }
+    }
+
+    function coral(x,y,z,k){
+      place(x,y,0,z)
+      path(k,[-1,1,-4,-15,2,-23,2,-43],5)
+      path(k,[0,-24,-13,-31,-15,-43],4)
+      path(k,[-4,-13,11,-23,12,-35],4)
+      path(k,[10,-23,22,-27,22,-36],4)
+      for(const [a,b] of [[2,-43],[-15,-43],[12,-35],[22,-36]])oval(a,b,3,3,'#ffd297')
+      c.restore()
+    }
+    for(let i=0;i<32;i++){
+      const x=i*32,y=454+15*sin(i*2.3)
+      if(i%3===0)coral(x,y+16,.6+hash(670+i)*.4,i%2?'#f07471':'#65bca7')
+      path(deep,[x-25,477,x-20,y+6,x+3,y-4,x+20,y+4,x+35,477])
+      path(stone,[x-20,y+6,x+3,y-4,x+19,y+4,x-2,y])
+      for(let j=0;j<3;j++)oval(x+j*7,y+10,3,3,j%2?'#578ea9':'#32677a')
+    }
+    for(const side of [-1,1]){
+      place(side===1?0:960,0);c.scale(side,1)
+      for(let i=0;i<10;i++){
+        const y=170+i*35
+        path(deep,[0,y-32,22+18*hash(601+i),y,12,y+36,0,y+42])
+        path(stone,[0,y-32,22+18*hash(601+i),y,15,y,0,y-17])
+      }
+      coral(24,257,.86,'#f78071');coral(22,435,1.2,'#f5b360')
+      c.restore()
+    }
+    for(const p of reefs){
+      place(p.x,p.y)
+      oval(4,8,56,59,'#0620337a')
+      if(ice){
+        path('#225584',[-46,4,-37,-26,-8,-56,14,-28,38,-39,48,16,14,54,-21,36])
+        path('#61cced',[-45,4,-37,-26,-8,-56,1,-4,-11,24,-32,-7])
+        path('#e7fbfb',[-37,-26,-8,-56,-21,2])
+        path('#4881d1',[-11,23,14,-28,38,-39,14,54])
+        path('#c4fff5',[4,-11,14,-28,38,-39,22,-4])
+      }else if(city){
+        path('#151233',[-48,17,-48,-24,-19,-48,30,-48,49,-17,47,19,22,47,-27,47])
+        path('#7956ab',[-48,17,-48,-24,-19,-48,30,-48,43,-24,-21,-24,-21,39])
+        path('#44edea',[-45,-18,-24,-35,36,-35],4)
+        path('#e986cf',[-15,26,25,26,42,5],4)
+        for(let i=0;i<3;i++)rect(-8+i*13,-11,6,22,'#9286ff')
+      }else{
+        path(deep,[-50,-18,-36,-38,30,-39,51,-18,40,23,12,52,-21,42,-39,24])
+        path(stone,[-50,-18,-36,-38,29,-39,44,-23,14,-11,-12,20,-27,37])
+        path('#09234082',[-24,1,15,-14,40,-18,26,29,3,42,6,11])
+        path(top,[-50,-18,-36,-38,30,-39,44,-23,14,-27,-28,-16])
+        path('#fff4bc',[-45,-25,-36,-38,25,-39,2,-36])
+        if(sand){
+          path('#b67264',[-40,8,-12,1,18,4,42,-7,40,3,11,9,-33,14])
+          coral(4,-33,.68,'#fe8e79')
+        }else{
+          coral(-10,-35,.65,'#76dab5')
+          for(let i=0;i<5;i++)oval(14+i*5,-41,4,12,'#9bc89c',i*.32)
+        }
+      }
+      c.restore()
+    }
+    // 气泉。一次潜水内只能各用一次。
+    for(const p of s.vents){
+      place(p.x,p.y)
+      if(!p.used){
+        glow(0,0,54,'#20eddfb0')
+        for(let j=0;j<9;j++){
+          const u=(j*.21+t*.45)%1
+          oval(15*sin(j+u*5),30-u*91,4+j%4,4+j%4,'#7cecf955',0,'#c4ffff91',1.5)
+        }
+        oval(0,0,25,25,'#116779',0,'#8dfdff',3)
+        rect(-14,-4,28,8,'#bdfbfa');rect(-4,-14,8,28,'#bdfbfa')
+      }
+      oval(0,29,23,9,'#255264',0,p.used?'#56829a':'#84e7ed',3)
+      c.restore()
+    }
+    // 灯船和锚点。水面上方留给外壳的计分与操作提示。
+    glow(480,150,82,'#fff19784')
+    place(480,118+sin(t*2)*2,.015*sin(t*2))
+    path('#ffd16a',[0,-19,0,-93],5)
+    path('#f75b43',[1,-93,40,-85,23,-78,1,-76])
+    path('#64344b',[-67,-12,-57,-37,38,-37,52,-14])
+    rect(-49,-49,75,37,'#ae5840');rect(-54,-52,85,6,'#ffd68e')
+    for(let j=0;j<3;j++)box(-42+22*j,-43,16,23,3,'#fff795')
+    path('#663442',[-65,-52,-50,-67,23,-67,36,-52])
+    path('#f68656',[-65,-52,-50,-67,23,-67,36,-52,10,-57,-48,-57])
+    rect(47,-56,9,48,'#503045');rect(39,-53,25,5,'#533642')
+    rect(42,-47,20,18,'#fffca6');glow(52,-38,42,'#ffda5fbf')
+    path('#72343f',[-89,-20,94,-20,57,4,-64,4])
+    path('#d47a45',[-89,-20,78,-20,56,-6,-74,-6])
+    path('#ffe393',[-86,-20,91,-20],5)
+    for(let j=0;j<4;j++)oval(-53+j*30,-11,4,4,'#693346')
+    arc(56,-10,11,'#e95e39',6);arc(56,-10,11,'#ffffff',5,.23)
+    c.restore()
+    for(let i=0;i<3;i++){
+      const a=(t*.6+i/3)%1
+      oval(480,148,home.r*a,35*a,'#ffffed05',0,'rgba(255,244,154,'+(1-a)+')',3)
+    }
+    if(!s.atCamp){
+      arc(480,148,home.r-4,'#fff6bc87',2)
+      box(446,130,68,34,12,'#15314ad9')
+      txt(480,147,'回船',25,'#ffef9e')
+    }
+    if(s.dock){
+      arc(480,148,home.r,'#144154bf',8)
+      arc(480,148,home.r,'#fff084',8,s.dock/unloadFrames)
+      path('#ffe497',[480,112,s.x,s.y-13],3)
+    }
+    if(s.flash){
+      for(let j=0;j<15;j++){
+        const u=1-s.flash/55
+        oval(480+cos(j*5)*u*112,141+sin(j*5)*u*74-u*46,4*(1-u),4*(1-u),'#fff7a3')
+      }
+    }
+    function badge(kind,x,y,r){
+      const a=kind==='sun'
+      oval(x,y,r,r,a?'#ffcf50':'#9ae6ff',0,'#fff5c7',2)
+      if(a){
+        for(let i=0;i<8;i++)path('#9c452c',[x+cos(i*PI/4)*r*.58,y+sin(i*PI/4)*r*.58,x+cos(i*PI/4)*r*.8,y+sin(i*PI/4)*r*.8],2)
+        oval(x,y,r*.4,r*.4,'#a94625')
+      }else{
+        oval(x,y,r*.68,r*.68,'#2755a5')
+        oval(x+r*.29,y-r*.21,r*.55,r*.55,'#9ae6ff')
+      }
+    }
+    for(const p of s.sites){
+      const a=item(p),active=p.state==='ready'
+      place(p.x,p.y+sin(2*t+p.id)*2)
+      oval(0,24,34,9,'#06213978')
+      const k=a.shut?'#638699':pairs?(p.kind==='moon'?'#78bdfa':'#ffba38'):a.value===2?'#ffb740':'#f7bdb7'
+      if(active&&!a.shut)glow(0,-3,60,k+'bc')
+      if(active){
+        if(dist(s,p)<=reach)arc(0,0,42,load()+a.mass>cap()?'#ff8d74':'#aeffe3',5)
+        if(!a.shut){
+          for(let i=-3;i<=3;i++){
+            const w=i*.39
+            oval(sin(w)*20,4-cos(w)*19,8,21,k,w,'#623d5b',1.4)
+            oval(sin(w)*23,4-cos(w)*23,2,12,'#fff3c291',w)
+          }
+        }
+      }
+      path(active?'#713b5d':'#3b5871',[-31,5,31,5,24,21,11,27,-9,27,-24,20])
+      path(active?k:'#538592',[-31,5,31,5,16,17,-14,17])
+      path(active?'#fff1b2':'#618b98',[-31,5,-15,7,0,5,16,7,31,5],3)
+      if(active){
+        if(pairs)badge(p.kind,0,-6,21)
+        else{
+          oval(0,-5,21,21,a.shut?'#2b526f':a.value===2?'#ffe37a':'#fff4df',0,a.shut?'#9cb4c4':'#fffcdd',3)
+          txt(0,-6,String(a.value),29,a.shut?'#cfdfeb':'#6e3441')
+        }
+      }
+      c.restore()
+    }
+    // 浮潜小狸。转身时尾巴、灯、脚蹼和耳朵随速度偏转。
+    s.trail.forEach((p,i)=>{
+      const a=i/s.trail.length
+      oval(p.x-23*s.face,p.y-14*(1-a)+8*sin(i*8+t*5),1+a*3,1+a*3,'#d7ffff3d',0,'#baffff9c',1)
+    })
+    const loaded=load(),safe=s.air>=2.6,low=safe?'#89fae9':'#ff8d72'
+    glow(s.x,s.y,76,'#aaf9ed80')
+    place(s.x,s.y+1.8*cos(t*3),s.vy/920*s.face)
+    c.scale(s.face,1)
+    const kick=sin(t*(hypot(s.vx,s.vy)>15?14:4))
+    path('#532a3e',[-19,7,-38,10+6*kick,-44,-1+6*kick],14)
+    path('#ff9950',[-19,7,-38,10+6*kick,-44,-1+6*kick],9)
+    oval(-17,24,16,6,'#ed6448',-.1+kick*.5,'#402441',3)
+    oval(14,23,16,6,'#fd8552',.27-kick*.5,'#402441',3)
+    box(-29,-5,17,27,6,'#553553');box(-26,-3,12,22,4,'#6dd3cb')
+    oval(-2,13,20,16,'#e78c36',0,'#452342',3)
+    path('#dd4732',[-15,14,-33,18,-36,25,-13,20])
+    oval(3,13,19,10,'#ffcc59')
+    oval(3,-6,30,28,'#fff2b9',0,'#372344',4)
+    oval(3,-6,26,24,blend(0,-31,0,23,'#dffffe','#4699c2','#325276'))
+    for(const side of [-1,1]){
+      const x=3+side*15
+      path('#6b3341',[x-10,-10,x+side*5,-26,x+9,-7])
+      path('#ff9954',[x-7,-9,x+side*4,-23,x+7,-8])
+    }
+    oval(4,-4,23,18,'#ff9e5b')
+    oval(6,1,20,13,'#fff8d5')
+    for(const x of [-4,16]){
+      oval(x,-5,3.6,5,'#341f36');oval(x+.8,-7,1.4,1.4,'#ffffff')
+      oval(x,2,4,2.6,'#f08d6f')
+    }
+    path('#5a2939',[3,-1,10,-1,6,3])
+    path('#5a2939',[2,4,6,3,9,5,13,3],1.7)
+    oval(-11,-22,10,3.1,'#ffffffc7',-.6)
+    oval(29,13,9,6,'#fff4ba',-.54,'#7b3b43',2)
+    glow(36,6,29,'#fff7ae89')
+    c.restore()
+    if(!s.atCamp&&!safe)arc(s.x,s.y,38,low,4,s.air/maxAir())
+    if(s.tick-s.last<34&&s.marker){
+      const u=(s.tick-s.last)/34
+      arc(s.marker.x,s.marker.y,26+30*u,'rgba(255,249,175,'+(1-u)+')',3)
+    }
+    if(loaded&&!s.dock){
+      place(clamp(s.x,65,895),s.y<190?s.y+47:s.y-52)
+      box(-10-13*loaded,-14,20+26*loaded,28,14,'#0b253ee6')
+      if(pairs)s.cargo.forEach((p,i)=>badge(p.kind,26*i-13*(loaded-1),0,10))
+      else txt(0,0,'+'+s.cargo.reduce((n,p)=>n+p.value,0),23,'#ffe083')
+      c.restore()
+    }
+    rect(0,468,960,72,'#071d31');rect(0,467,960,3,'#8bddcc')
+    arc(36,503,17,'#ffddac',4);path('#ffddac',[36,492,36,503,45,508],3)
+    txt(66,504,ceil(left())+'秒',28,left()<10?'#ff866b':'#fff8e9','left')
+    txt(173,503,'氧',27,low)
+    box(200,488,143,30,15,'#20445a')
+    box(200,488,143*s.air/maxAir(),30,15,low)
+    box(245,488,54,30,10,'#0b2944')
+    txt(272,503,s.air.toFixed(1),24,'#ffffff')
+    txt(392,503,'包',27,'#ffda9a')
+    for(let i=0;i<cap();i++){
+      const x=419+i*34
+      box(x,488,28,31,6,'#315166')
+      if(i<loaded){
+        if(pairs)badge(s.cargo[i].kind,x+14,503,12)
+        else box(x+2,490,24,27,4,'#ffd372')
+      }
+    }
+    if(pairs){
+      txt(601,503,'船存',27)
+      badge('sun',683,504,17);txt(721,504,''+s.stock.sun,30,'#ffd67d')
+      badge('moon',792,504,17);txt(830,504,''+s.stock.moon,30,'#a5e5ff')
+      txt(899,503,'配对',24,'#bbe1e1')
+    }else if(tide){
+      txt(632,503,direction()+'开贝',28,'#ffd980')
+      const sign=open()
+      path('#b4f8ff',[746-sign*27,503,746+sign*26,503,746+sign*14,492],4)
+      path('#b4f8ff',[746+sign*26,503,746+sign*14,514],4)
+      txt(862,503,windowLeft().toFixed(1)+' 秒',29)
+    }else{
+      txt(736,504,s.upgraded?'已扩包 · 氧上限 +1.6':'带货返船 · 扩包增氧',26,'#ffe7b8')
+    }
+    c.restore()
+  }
+}
+
+return {createScene}})().createScene}
+const api=(()=>{
+// 离线导出时保留本文件整个闭包。除已确认的动作外，余额不随时间变化。
+function aftermathFor(config){
+  const {engine,pattern,target=5}=config||{}
+  if(![3,5,7].includes(target)||!['sweep','switch','pulse'].includes(pattern))return null
+  let title,description,tip
+  if(engine==='deck'){
+    title='留牌换新'
+    description='回收一张牌攒 1 格。打出费用至少 2 的重牌花 1 格，换掉旧牌花 2 格。'
+    tip='↓ 回收，↑ 恢复出牌。选新牌时 ↓ 直接加牌免费，↑ 换牌。'
+  }else if(engine==='workshop'&&pattern==='switch'){
+    title='熟客与新炉'
+    description='按 4 币成交攒 1 格。报 7 币花 1 格，客人拒绝也照扣。添炉花 2 格。'
+    tip='↓ 报 4 币，↑ 报 7 币。想早添炉，第一位客人即使肯出高价也可让利。'
+  }else if(engine==='tactics'&&pattern==='sweep'){
+    title='铺地再开花'
+    description='占下无花地或在种子上等一回合攒 1 格，摘花消耗 1 格。'
+    tip='相邻两朵花都想摘，先铺一格。等候也会让红藤生长。'
+  }else if(engine==='expedition'&&pattern==='sweep'){
+    title='下一潜的行囊'
+    description='浅贝每交一颗攒 1 格，碰到可用气泉也攒 1 格。采深贝花 1 格，丢货不退。'
+    tip='浅贝带回船卸完才算。两侧的气泉绕路可取，仍要留够回程氧气。'
+  }else return null
+  return {key:engine+'.'+pattern,title,description,tip,initial:1,capacity:2,
+    conditions:['完成原局 '+target+' 分目标','储备起始 1 格，最多 2 格。'+description]}
+}
+
+// 方向和确认同帧时，原棋盘先移光标再确认。长按跨格遵守原延迟和重复间隔。
+function nextCell(s,input){
+  const x=Number(!!input.right)-Number(!!input.left)
+  const y=x?0:Number(!!input.down)-Number(!!input.up)
+  const dir=x?(x>0?'right':'left'):y?(y>0?'down':'up'):''
+  const n=s.dir===dir?s.held:0
+  if(n&&(n<s.repeatDelay||(n-s.repeatDelay)%s.repeatEvery))return s.cursor
+  const col=s.cursor%s.cols+x,row=Math.floor(s.cursor/s.cols)+y
+  return col>=0&&col<s.cols&&row>=0&&row<s.rows?row*s.cols+col:s.cursor
+}
+
+function wrapAftermath(factory){
+  return function createAftermath(config){
+    if(config?.challenge!=='aftermath')return factory(config)
+    const rule=aftermathFor(config)
+    if(!rule)throw new RangeError('此玩法没有留一手规则')
+    const {challenge,...core}=config
+    const scene=factory(core),deck=core.engine==='deck',shop=core.engine==='workshop',
+      board=core.engine==='tactics',dive=core.engine==='expedition'
+    const header=deck?'回收 +1　重牌 −1　换牌 −2':shop?'卖 4 +1　报 7 −1　添炉 −2':
+      board?'铺地或等候 +1　摘花 −1':'交浅贝或碰气泉 +1　采深贝 −1'
+    let balance,earned,spent,waste,blocked,last,flash,frame
+    let held,up,down,mute,dir,repeat,queue
+    const journal=[]
+    function init(){
+      balance=rule.initial
+      earned=spent=waste=blocked=flash=frame=dir=repeat=0
+      held=up=down=mute=false
+      journal.length=0;queue=-1
+      last=null
+    }
+    init()
+    function reset(){scene.reset();init()}
+    function settle(name,amount){
+      const change=Math.min(rule.capacity-balance,amount)
+      if(change<0){
+        if(balance+change<0)throw new Error('储备动作与公开快照不一致')
+        spent-=change
+      }else{
+        earned+=change
+        waste+=amount-change
+      }
+      balance+=change
+      last={frame,name,delta:change,denied:false,balance}
+      flash=40
+    }
+    function deny(name,cost,help){
+      blocked++
+      last={frame,name,cost,delta:0,denied:true,balance,help}
+      flash=78
+    }
+    function costly(s,slot,recycle){
+      const c=s.hand[slot]
+      return c.playable&&!recycle&&c.cost>=2&&s.energy>=c.cost
+    }
+    // 不接管工位与手牌的确认队列。只在落位的这一帧检查实际选中的操作。
+    function confirm(s,input,tap,dt){
+      const axis=Number(!!input.right)-Number(!!input.left)
+      if(axis!==dir){dir=axis;repeat=0}
+      const delay=deck?s.initialDelay:s.repeatDelay,gap=deck?s.repeat:s.repeatGap
+      const n=axis?repeat++:0
+      const moving=axis&&(!n||n>=delay&&(n-delay)%gap===0)
+      if(!(s.pending||tap)||moving||s.move>1||s.remaining<=dt+1e-8)return true
+      const change=!!input.up!==!!input.down&&(!deck||input.down&&!down||input.up&&!up)
+      const i=s.selected
+      if(deck){
+        const draft=s.phase==='draft'
+        const alt=change?!!input.down:draft?s.add:s.recycle
+        if(draft&&!alt&&s.offers[i].replace&&balance<2){
+          deny('换牌',2,'按 ↓ 改为加牌，不花储备')
+          return false
+        }
+        if(!draft&&!balance&&costly(s,i,alt)){
+          deny('出重牌',1,'按 ↓ 回收一张，或出低费牌')
+          return false
+        }
+      }else if(s.available[i]){
+        if(i===2&&!balance&&(change?!!input.up:s.order.premium)){
+          deny('报 7 币',1,'按 ↓ 改报 4 币，卖出再攒')
+          return false
+        }
+        if(i===3&&balance<2){
+          deny('添炉',2,'先按 4 币卖蛋糕，攒满再来')
+          return false
+        }
+      }
+      return true
+    }
+    // 仅限有收市时间的两个组件。预约落位时若被拒，去掉未结算的确认，
+    // 再用本局公开按键重建，不改变方向、模式切换或实际经过的帧数。
+    function cancelQueue(){
+      scene.reset()
+      for(let i=0;i<journal.length;i+=2){
+        if(i>=queue)journal[i]&=15
+        const m=journal[i]
+        scene.step(journal[i+1],{left:!!(m&1),right:!!(m&2),up:!!(m&4),down:!!(m&8),action:!!(m&16)})
+      }
+      queue=-1
+    }
+    function step(dt,input={}){
+      if(!(dt>0&&Number.isFinite(dt)))return
+      const s=scene.snapshot()
+      if(s.status!=='playing')return
+      frame++
+      if(flash)flash--
+      if(last?.denied&&(input.left||input.right||input.up||input.down)&&!input.action)flash=0
+      const tap=!!input.action&&!held
+      if(!input.action)mute=false
+      let fire=!!input.action&&!mute,blockedDepth=false
+      if(deck||shop){
+        if(!confirm(s,input,tap,dt)){
+          if(s.pending)cancelQueue()
+          fire=false
+        }
+        journal.push((input.left?1:0)|(input.right?2:0)|(input.up?4:0)|(input.down?8:0)|(fire?16:0),dt)
+      }
+      else if(board&&tap&&!balance){
+        const cell=nextCell(s,input)
+        if(s.legal.includes(cell)&&s.buds.includes(cell)){
+          fire=false
+          deny('摘花',1,'改铺空地，或在种子上等一回合')
+        }
+      }else if(dive&&tap&&!balance&&s.load+2<=s.capacity){
+        // 潜湾先移动再采集。深浅贝的采集区互不相交，岸礁位移至多再加一个步长。
+        // 仅在深贝可能触及的区域拦键，用实际移动后的 near 确定是否有拦截。
+        blockedDepth=s.sites.some(p=>p.deep&&p.state==='ready'&&Math.hypot(p.x-s.x,p.y-s.y)<=s.reach+s.speed/30)
+        if(blockedDepth)fire=false
+      }
+      held=!!input.action;up=!!input.up;down=!!input.down;mute=held&&!fire
+      scene.step(dt,{...input,action:fire})
+      const t=scene.snapshot()
+      if(deck||shop){
+        if(t.pending&&queue<0)queue=journal.length-2
+        if(!t.pending)queue=-1
+      }
+      if(deck&&s.serial!==t.serial){
+        if(t.event==='recycle')settle('回收',1)
+        else if(t.event==='swap')settle('换牌',-2)
+        else if(t.last?.cost>=2)settle('出重牌',-1)
+      }else if(shop&&t.serial!==s.serial){
+        if(t.event==='sold'){
+          if(t.amount-2*t.level===4)settle('平价成交',1)
+          else settle('高价成交',-1)
+        }else if(t.event==='rejected')settle('报价被拒',-1)
+        else if(t.event==='expanded')settle('添炉',-2)
+      }else if(board&&t.turn!==s.turn){
+        if(t.last.earned)settle('摘花',-1)
+        else settle(t.last.kind==='wait'?'等待':'铺地',1)
+      }else if(dive){
+        if(blockedDepth&&t.sites[t.near]?.deep)deny('采深贝',1,'先交浅贝，或游去两侧气泉')
+        if(t.returns>s.returns&&s.cargo.some(c=>c.kind==='pearl'))
+          settle('交浅贝',s.cargo.filter(c=>c.kind==='pearl').length)
+        if(t.bubbles>s.bubbles)settle('气泉',1)
+        // 当帧缺氧获救时，采集已扣过额外氧气，货物直接落回原位。
+        if(t.cargo.length>s.cargo.length&&t.cargo.at(-1).kind==='amber'||
+           t.rescues>s.rescues&&t.dropped-s.dropped>s.cargo.length&&t.airUsed-s.airUsed>.5)
+          settle('采深贝',-1)
+      }
+    }
+    function locks(s){
+      if(deck){
+        if(s.phase==='draft')return balance<2?s.offers.flatMap((o,i)=>o.replace?[i]:[]):[]
+        return balance?[]:s.hand.flatMap((_,i)=>costly(s,i,false)?[i]:[])
+      }
+      if(shop)return [...(!balance?[2]:[]),...(balance<2&&!s.level?[3]:[])]
+      if(board)return balance?[]:s.legal.filter(k=>s.buds.includes(k))
+      return balance?[]:s.sites.filter(p=>p.deep&&p.state==='ready').map(p=>p.id)
+    }
+    function explain(s,locked){
+      if(s.status!=='playing')return header
+      if(last?.denied&&flash)return last.name+'还差 '+(last.cost-balance)+' 格 · '+last.help
+      if(deck){
+        if(s.phase==='draft')return s.add||!s.offers[s.selected].replace?'加牌免费 · 有旧牌时可按 ↑ 换牌，需 2 格':
+          locked.includes(s.selected)?'换牌需 2 格 · 按 ↓ 加牌免费':'换牌 −2 · 按 ↓ 可改为免费加牌'
+        if(s.hand[s.selected].playable&&s.hand[s.selected].preview.recycle)return '回收 +1 · 这张牌不再出牌点灯'
+        if(!balance)return '重牌暂锁 · 按 ↓ 回收一张，攒 1 格'
+      }
+      if(shop&&s.selected===3&&!s.level)return '添炉需 2 格和 6 币 · 按 4 币卖出攒 1 格'
+      if(shop&&s.selected===2)return balance?'↓ 卖 4 币攒 1 格 · ↑ 报 7 币花 1 格，被拒也扣':'报 7 暂锁 · 按 ↓ 卖 4 币攒 1 格'
+      if(board&&!balance)return '摘花暂锁 · 铺空地或在种子上等一回合'
+      if(dive&&!balance)return '深贝暂锁 · 浅贝回船卸货或碰气泉攒 1 格'
+      return header
+    }
+    function snapshot(){
+      const s=scene.snapshot(),locked=locks(s),hint=explain(s,locked)
+      const info={title:rule.title,balance,capacity:rule.capacity,earned,spent,waste,blocked,
+        last:last&&{...last},locked,pending:!!s.pending,notice:hint,baseHint:s.hint}
+      const progress='储备 '+balance+'/'+rule.capacity
+      const goal={summary:rule.title,progress,complete:s.status==='won',baseStatus:s.status}
+      const denied=flash&&last?.denied&&s.status==='playing'
+      return {...s,hint:denied?hint:s.hint,aftermath:info,goal}
+    }
+    function draw(c){
+      scene.draw(c)
+      const s=snapshot(),info=s.aftermath
+      const alert=flash&&last?.denied&&s.status==='playing'
+      const tone=alert?'#ffc08e':balance?'#72f6d4':'#ffe19a'
+      c.save()
+      try{
+        c.globalAlpha=1
+        c.fillStyle=alert?'#451d27f5':'#0b1c31f3'
+        c.beginPath()
+        if(c.roundRect)c.roundRect(125,12,710,50,16)
+        else c.rect(125,12,710,50)
+        c.fill()
+        c.lineWidth=2;c.strokeStyle=tone;c.stroke()
+        c.fillStyle=tone;c.font='bold 22px system-ui, sans-serif'
+        c.textBaseline='middle';c.textAlign='left'
+        c.fillText('储备',144,37)
+        for(let i=0;i<2;i++){
+          const x=213+i*31
+          c.beginPath();c.moveTo(x,22);c.lineTo(x+12,37);c.lineTo(x,52);c.lineTo(x-12,37);c.closePath()
+          if(i<balance){c.fillStyle=tone;c.fill()}else c.stroke()
+        }
+        c.fillStyle=alert?'#fff2e8':'#fffbee'
+        c.fillText(info.notice,274,37,544)
+        // 仅标记被限制的动作，回收、加牌和低价交易仍保留。
+        if((board||dive)&&s.status==='playing'){
+          for(const id of info.locked){
+            const x=board?480+(id%s.cols-3)*(92+1.8*Math.floor(id/s.cols)):s.sites[id].x
+            const y=board?132+Math.floor(id/s.cols)*78:s.sites[id].y
+            c.fillStyle='#461c28';c.strokeStyle='#ffce75';c.lineWidth=2
+            c.beginPath();c.arc(x+21,y-17,12,0,Math.PI*2);c.fill();c.stroke()
+            c.lineWidth=3;c.beginPath();c.moveTo(x+15,y-17);c.lineTo(x+27,y-17);c.stroke()
+          }
+        }
+      }finally{c.restore()}
+    }
+    return {...scene,step,snapshot,reset,draw}
+  }
+}
+
+return {aftermathFor,wrapAftermath}})()
+function keys(m){
+  return {left:!!(m&1),right:!!(m&2),up:!!(m&4),down:!!(m&8),action:!!(m&16)}
+}
+const paired=[{"config":{"engine":"deck","pattern":"sweep","seed":24,"world":"ink","difficulty":"easy","feel":"flow","target":5,"challenge":"aftermath"},"captions":["先回收红牌","先打出红牌","再出绿牌，回到原来的位置打出新红牌。","两边能量都够。右边没有储备，只能先出低费牌或回收。"],"prefixFrames":16,"common":[[2,1],[0,13],[20,1],[0,1],[1,1],[0,13],[20,1],[0,1]],"paths":[{"prior":[[1,1],[0,13],[24,1],[0,1]],"before":{"balance":2,"spent":0,"blocked":0,"delta":1,"score":0,"plays":2,"energy":5,"phase":"play"},"after":{"balance":1,"spent":1,"blocked":0,"delta":-1,"score":1,"plays":3,"energy":2,"phase":"play"},"plain":{"score":1,"plays":3,"energy":2,"phase":"play"}},{"prior":[[1,1],[0,13],[20,1],[0,1]],"before":{"balance":0,"spent":1,"blocked":0,"delta":-1,"score":0,"plays":2,"energy":3,"phase":"play"},"after":{"balance":0,"spent":1,"blocked":1,"delta":0,"score":0,"plays":2,"energy":3,"phase":"play"},"plain":{"score":1,"plays":3,"energy":2,"phase":"play"}}]},{"config":{"engine":"deck","pattern":"switch","seed":24,"world":"ink","difficulty":"easy","feel":"flow","target":5,"challenge":"aftermath"},"captions":["先回收红牌","先打出红牌","再出绿牌，回到原来的位置打出新红牌。","两边能量都够。右边没有储备，只能先出低费牌或回收。"],"prefixFrames":16,"common":[[2,1],[0,13],[20,1],[0,1],[1,1],[0,13],[20,1],[0,1]],"paths":[{"prior":[[1,1],[0,13],[24,1],[0,1]],"before":{"balance":2,"spent":0,"blocked":0,"delta":1,"score":0,"plays":2,"energy":5,"phase":"play"},"after":{"balance":1,"spent":1,"blocked":0,"delta":-1,"score":1,"plays":3,"energy":2,"phase":"draft"},"plain":{"score":1,"plays":3,"energy":2,"phase":"draft"}},{"prior":[[1,1],[0,13],[20,1],[0,1]],"before":{"balance":0,"spent":1,"blocked":0,"delta":-1,"score":0,"plays":2,"energy":3,"phase":"play"},"after":{"balance":0,"spent":1,"blocked":1,"delta":0,"score":0,"plays":2,"energy":3,"phase":"play"},"plain":{"score":1,"plays":3,"energy":0,"phase":"draft"}}]},{"config":{"engine":"deck","pattern":"pulse","seed":24,"world":"ink","difficulty":"easy","feel":"flow","target":5,"challenge":"aftermath"},"captions":["先回收红牌","先打出红牌","再出绿牌，回到原来的位置打出新红牌。","两边能量都够。右边没有储备，只能先出低费牌或回收。"],"prefixFrames":16,"common":[[2,1],[0,13],[20,1],[0,1],[1,1],[0,13],[20,1],[0,1]],"paths":[{"prior":[[1,1],[0,13],[24,1],[0,1]],"before":{"balance":2,"spent":0,"blocked":0,"delta":1,"score":0,"plays":2,"energy":5,"phase":"play"},"after":{"balance":1,"spent":1,"blocked":0,"delta":-1,"score":1,"plays":3,"energy":2,"phase":"play"},"plain":{"score":1,"plays":3,"energy":2,"phase":"play"}},{"prior":[[1,1],[0,13],[20,1],[0,1]],"before":{"balance":0,"spent":1,"blocked":0,"delta":-1,"score":0,"plays":2,"energy":3,"phase":"play"},"after":{"balance":0,"spent":1,"blocked":1,"delta":0,"score":0,"plays":2,"energy":3,"phase":"play"},"plain":{"score":1,"plays":3,"energy":0,"phase":"play"}}]},{"config":{"engine":"workshop","pattern":"switch","seed":24,"world":"ink","difficulty":"easy","feel":"flow","target":5,"challenge":"aftermath"},"captions":["第一单让利卖 4 币","第一单卖 7 币","移动到添炉位置，确认添炉。","两边都有钱和余料。高价成交赚得多，下一手却添不了炉。"],"prefixFrames":34,"common":[[2,1],[0,13],[16,1],[0,1]],"paths":[{"prior":[[16,1],[0,1],[2,1],[0,13],[16,1],[0,1],[2,1],[0,13],[24,1],[0,1]],"before":{"balance":2,"spent":0,"blocked":0,"delta":1,"score":1,"coins":6,"level":0,"raw":1},"after":{"balance":0,"spent":2,"blocked":0,"delta":-2,"score":1,"coins":0,"level":1,"raw":1},"plain":{"score":1,"coins":0,"level":1,"raw":1}},{"prior":[[16,1],[0,1],[2,1],[0,13],[16,1],[0,1],[2,1],[0,13],[20,1],[0,1]],"before":{"balance":0,"spent":1,"blocked":0,"delta":-1,"score":1,"coins":9,"level":0,"raw":1},"after":{"balance":0,"spent":1,"blocked":1,"delta":0,"score":1,"coins":9,"level":0,"raw":1},"plain":{"score":1,"coins":3,"level":1,"raw":1}}]},{"config":{"engine":"tactics","pattern":"sweep","seed":24,"world":"ink","difficulty":"easy","feel":"flow","target":5,"challenge":"aftermath"},"captions":["先往旁边铺一格","直接摘第一朵花","挪到相邻的第二朵花，确认摘花。","两格花都够得着。右边要另铺一格或等一回合，红藤也会趁机生长。"],"prefixFrames":12,"common":[[4,1],[0,1],[16,1],[0,1]],"paths":[{"prior":[[2,1],[0,1],[4,1],[0,1],[16,1],[0,1],[1,1],[0,1],[8,1],[0,1],[16,1],[0,1]],"before":{"balance":1,"spent":1,"blocked":0,"delta":-1,"score":1,"turn":2,"buds":4},"after":{"balance":0,"spent":2,"blocked":0,"delta":-1,"score":2,"turn":3,"buds":3},"plain":{"score":2,"turn":3,"buds":3}},{"prior":[[16,1],[0,11]],"before":{"balance":0,"spent":1,"blocked":0,"delta":-1,"score":1,"turn":1,"buds":4},"after":{"balance":0,"spent":1,"blocked":1,"delta":0,"score":1,"turn":1,"buds":4},"plain":{"score":2,"turn":2,"buds":3}}]},{"config":{"engine":"expedition","pattern":"sweep","seed":24,"world":"ink","difficulty":"easy","feel":"flow","target":5,"challenge":"aftermath"},"captions":["带回浅贝攒一格","直接取深贝","从船边游向另一侧的深贝，确认采集。","右边先入账两珠，但还要回去交浅贝或绕去气泉，氧气继续消耗。"],"prefixFrames":238,"common":[[10,36],[8,43],[16,1],[0,1]],"paths":[{"prior":[[9,21],[1,40],[16,1],[6,21],[2,44],[0,111]],"before":{"balance":2,"spent":0,"blocked":0,"delta":1,"score":1,"load":0,"air":9.2,"near":7},"after":{"balance":1,"spent":1,"blocked":0,"delta":-1,"score":1,"load":2,"air":8.61,"near":-1},"plain":{"score":1,"load":2,"air":8.61,"near":-1}},{"prior":[[9,30],[8,50],[16,1],[6,32],[4,60],[0,65]],"before":{"balance":0,"spent":1,"blocked":0,"delta":-1,"score":2,"load":0,"air":9.18,"near":7},"after":{"balance":0,"spent":1,"blocked":1,"delta":0,"score":2,"load":0,"air":9.14,"near":7},"plain":{"score":2,"load":2,"air":8.59,"near":-1}}]}]
+const labels=['卡组 · 能量','卡组 · 换牌','卡组 · 连锁','开店 · 报价','棋盘 · 铺地','潜水 · 采集']
+const $=n=>document.getElementById(n)
+const branch=$('branch'),ctx=[$('one').getContext('2d'),$('two').getContext('2d')]
+const controls=Array.from(document.querySelectorAll('[data-m]'))
+labels.forEach((title,i)=>branch.add(new Option(title,i)))
+branch.value='3'
+let demo,scenes,tapes,cursor,stop,mode='',plain=false,last=0,debt=0
+const active=new Map()
+let taps=0
+const expand=tape=>tape.flatMap(([mask,n])=>Array(n).fill(mask))
+function build(){
+ const {challenge,...bare}=demo.config
+ const create=factories[bare.engine]
+ return plain?create(bare):api.wrapAftermath(create)(demo.config)
+}
+function show(){
+ for(let i=0;i<2;i++){
+  const s=scenes[i].snapshot()
+  scenes[i].draw(ctx[i])
+  $(i?'b':'a').textContent=(plain?'普通局':'储备 '+s.aftermath.balance+'/2')+'　进度 '+s.score+'/'+s.target
+  const stats=demo.config.engine==='deck'?'能量 '+s.energy+' · 已用 '+s.plays+' 张':
+    demo.config.engine==='workshop'?s.coins+' 币 · '+(s.level?'已添炉':'未添炉'):
+    demo.config.engine==='tactics'?'第 '+s.turn+' 回合 · 剩 '+s.buds.length+' 朵':
+    '载重 '+s.load+'/'+s.capacity+' · 氧气 '+s.air.toFixed(1)
+  $(i?'q':'p').textContent=stats+'　'+s.hint
+ }
+}
+function switchMode(next){
+ mode=next;debt=last=0;active.clear();taps=0
+ $('take').className=next==='play'?'active':''
+ $('commit').disabled=next!=='ready'
+ $('ordinary').textContent=plain?'返回留一手':'对照普通局'
+ $('take').disabled=next==='play'||next==='finished'
+ controls.forEach(b=>b.disabled=next!=='play')
+ $('result').textContent=next==='ready'?'两局已停在同一次确认之前。先看储备，再一起按。':
+   next==='replay'?'从同一起点开始。前一手不同，后半段按键完全相同。':
+   next==='play'?'乙局由你操控，甲局保持不动。':
+   next==='finished'?'乙局结束，可从头再来。':
+   plain?'普通局两边都能执行这一步。切回留一手，对比同一串按键。':demo.captions[3]
+}
+function setup(fromStart){
+ demo=paired[+branch.value]
+ const rule=api.aftermathFor(demo.config)
+ $('rules').textContent=plain?'普通局对照 · 不消耗储备，保留原有费用和路线。':rule.conditions[1]
+ $('explain').textContent='同一起点 · 种子 '+demo.config.seed+' · 目标 '+demo.config.target+' · '+labels[+branch.value]
+ $('guide').textContent=plain?'当前为普通局。':rule.tip
+ $('left').textContent='甲　'+demo.captions[0];$('right').textContent='乙　'+demo.captions[1]
+ $('what').textContent=demo.captions[2]
+ scenes=[build(),build()]
+ tapes=demo.paths.map(p=>expand([...p.prior,...demo.common]))
+ stop=tapes[0].length-2
+ cursor=0
+ if(!fromStart)while(cursor<stop)stepPair()
+ switchMode(fromStart?'replay':'ready')
+ show()
+}
+function stepPair(){
+ scenes.forEach((s,i)=>s.step(1/60,keys(tapes[i][cursor])))
+ cursor++
+}
+$('commit').onclick=()=>{
+ if(mode!=='ready')return
+ stepPair();stepPair()
+ switchMode('done');show()
+}
+$('ordinary').onclick=()=>{plain=!plain;setup(false)}
+$('again').onclick=()=>setup(false)
+$('rewind').onclick=()=>setup(true)
+branch.onchange=()=>setup(false)
+$('take').onclick=()=>switchMode('play')
+$('fresh').onclick=()=>{setup(false);scenes[1].reset();$('right').textContent='乙　从头试玩';switchMode('play');show()}
+const bindings={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8,Space:16}
+addEventListener('keydown',e=>{
+ if(mode!=='play'||!bindings[e.code]||e.target===branch)return
+ e.preventDefault();active.set(e.code,bindings[e.code]);if(!e.repeat)taps|=bindings[e.code]
+})
+addEventListener('keyup',e=>active.delete(e.code))
+controls.forEach(button=>{
+ button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);active.set(e.pointerId,+button.dataset.m);taps|=+button.dataset.m}
+ button.onlostpointercapture=button.onpointercancel=button.onpointerup=e=>active.delete(e.pointerId)
+})
+addEventListener('blur',()=>{active.clear();taps=last=0})
+function loop(now){
+ if(mode==='replay'||mode==='play'){
+  const slow=mode==='replay'?(stop<50?10:3):1
+  debt+=last?Math.min(100,now-last):0;last=now
+  const step=1000*slow/60
+  let change=false
+  while(debt>=step){
+   debt-=step;change=true
+   if(mode==='replay'){
+    stepPair()
+    if(cursor===stop){switchMode('ready');break}
+   }else{
+    const m=[...active.values()].reduce((m,n)=>m|n,taps);taps=0
+    scenes[1].step(1/60,keys(m))
+    if(scenes[1].snapshot().status!=='playing'){switchMode('finished');break}
+   }
+  }
+  if(change)show()
+ }
+ requestAnimationFrame(loop)
+}
+setup(false)
+requestAnimationFrame(loop)
+</script>
+</html>

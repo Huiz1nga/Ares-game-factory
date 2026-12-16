@@ -1,0 +1,28 @@
+{
+  "kind": "local-test-observations",
+  "browser": "Chrome/159.0.8154.58",
+  "humanEvidence": false,
+  "observations": [
+    {
+      "stage": "workbench initial canvas",
+      "clip": "clip-86",
+      "actual": "a1ad1e8716945aae463e31afaf3d368f6b82c327cc76214c17f7862fe1015152",
+      "referenceWithoutReducedMotion": "b7dc4777e60dbe3dd38d1d80fa1c8736d4a26c78b51f0ff09923b5f5398e552e",
+      "cause": "工作台遵循减少动态效果，第一版参照未同步此设置。静帧设置下应与同设置绘制的水车逐像素匹配。"
+    },
+    {
+      "stage": "sequential touch replay",
+      "order": [
+        "clip-88",
+        "clip-87",
+        "clip-86"
+      ],
+      "button": "#clutch",
+      "clip": "clip-86",
+      "observed": "同一模拟会话连续导航，第三个页面接手停留在 0 分。第二次检查右键没有 data-held，测试期间未捕获 pointerdown。",
+      "observedFrame": "fc42c0a5b54ce6d73ca2ae0b74dd75dd6275f336f65aa29a764ed429fee9eac1",
+      "expectedFrame": "ca7f04c21362b2f104b5b09e21296876aa484bcf69ecdb78de7fda7244f6c597",
+      "scope": "同一无头目标切换浏览器触屏模拟且替换测试时钟。保留失败，另按独立空白页和同一发现页真实换片检查。"
+    }
+  ]
+}

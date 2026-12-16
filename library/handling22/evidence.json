@@ -1,0 +1,522 @@
+{
+  "bundle": {
+    "catalog": 3341,
+    "pages": 3,
+    "candidates": 2,
+    "omitted": [
+      "autosync"
+    ]
+  },
+  "trial": {
+    "stats": {
+      "catalog": 3341,
+      "missingBefore": 667,
+      "onlyCBefore": 286,
+      "missingAfter": 665,
+      "onlyCAfter": 284,
+      "isolatedPass": 2,
+      "isolatedGain": 2,
+      "rawPass": 0,
+      "changed": 2,
+      "offTarget": 0,
+      "lost": 0
+    },
+    "proposed": [
+      {
+        "id": "console-metroid-dread",
+        "product": "密特罗德 生存恐惧",
+        "source": "https://metroid.nintendo.com/dread/news/metroid-dread-report-vol-11/",
+        "scene": "survive.switch",
+        "match": true,
+        "before": [
+          {
+            "key": "flow.watch",
+            "status": "confirm",
+            "issue": "exploration-without-observation"
+          },
+          {
+            "key": "snap.strike",
+            "status": "confirm",
+            "issue": "action-without-pause"
+          }
+        ],
+        "raw": {
+          "decision": "confirm",
+          "issue": "unmeasured",
+          "basis": "联想",
+          "note": "这里只按玩法节奏推演，未测量原作输入参数"
+        },
+        "isolated": {
+          "decision": "pass",
+          "issue": "",
+          "basis": "官方操作说明",
+          "note": ""
+        },
+        "key": "snap.steady",
+        "chosenFirst": true,
+        "priorGap": true,
+        "ab": true
+      },
+      {
+        "id": "jp-wo-long",
+        "product": "卧龙：苍天陨落",
+        "source": "https://news.xbox.com/en-us/podcast/wo-long-fallen-dynasty-halo-infinite-season-3-pinball-fx/",
+        "scene": "duel.pulse",
+        "match": true,
+        "before": [
+          {
+            "key": "snap.quick",
+            "status": "confirm",
+            "issue": "speed-by-genre"
+          }
+        ],
+        "raw": {
+          "decision": "confirm",
+          "issue": "unmeasured",
+          "basis": "联想",
+          "note": "这里只按玩法节奏推演，未测量原作输入参数"
+        },
+        "isolated": {
+          "decision": "pass",
+          "issue": "",
+          "basis": "官方操作说明",
+          "note": ""
+        },
+        "key": "snap.steady",
+        "chosenFirst": true,
+        "priorGap": true,
+        "ab": true
+      }
+    ],
+    "host": {
+      "catalog": "bc614ce69b81b251cb6fda711b8d0ef8b2af19aed8498384a7adc153bf9f186b",
+      "evidence": "bc757f75c0a2267f96ff3d36aed4d828e85db5b19cf62aae075ffa7f6a3e8a8d",
+      "original": "8366e045de0108f6ae89ae0a8f5adcce2aac05152c7e661f3a7a7f424c3a30dc"
+    }
+  },
+  "replay": {
+    "stats": {
+      "setups": 24,
+      "dashChangedFromFlow": 24,
+      "beforePickupEqual": 24,
+      "afterPickupDifferent": 24,
+      "steadyOnly": 15,
+      "quickOnly": 22,
+      "both": 11,
+      "tooEarly": 24
+    },
+    "examples": [
+      {
+        "cfg": {
+          "seed": 39,
+          "difficulty": "easy",
+          "target": 7,
+          "world": "dusk"
+        },
+        "dash": {
+          "right": 114.56,
+          "previousFlow": 99.552,
+          "noAction": 29.499,
+          "wrongOrderDown": 114.983,
+          "rapidPressDashes": 1,
+          "sameAsStrikeBeforePickup": true,
+          "pickupFrame": 32,
+          "normalAfter": 186.865,
+          "afterStrike": 171.281,
+          "collect": [
+            2,
+            18,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "timing": {
+          "direction": 2,
+          "n": 275,
+          "pressFrame": 194,
+          "oldPressFrame": 174,
+          "currentScript": [
+            {
+              "score": 1,
+              "misses": 0,
+              "delta": -2,
+              "why": ""
+            },
+            {
+              "score": 1,
+              "misses": 0,
+              "delta": 21,
+              "why": ""
+            }
+          ],
+          "oldScript": [
+            {
+              "score": 1,
+              "misses": 0,
+              "delta": -19,
+              "why": ""
+            },
+            {
+              "score": 1,
+              "misses": 0,
+              "delta": -2,
+              "why": ""
+            }
+          ],
+          "early": [
+            {
+              "score": 0,
+              "misses": 1,
+              "delta": null,
+              "why": "late"
+            },
+            {
+              "score": 0,
+              "misses": 1,
+              "delta": null,
+              "why": "late"
+            }
+          ]
+        }
+      },
+      {
+        "cfg": {
+          "seed": 39,
+          "difficulty": "normal",
+          "target": 7,
+          "world": "dusk"
+        },
+        "dash": {
+          "right": 114.56,
+          "previousFlow": 99.552,
+          "noAction": 29.499,
+          "wrongOrderDown": 114.983,
+          "rapidPressDashes": 1,
+          "sameAsStrikeBeforePickup": true,
+          "pickupFrame": 32,
+          "normalAfter": 186.865,
+          "afterStrike": 171.281,
+          "collect": [
+            2,
+            18,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "timing": {
+          "direction": 2,
+          "n": 275,
+          "pressFrame": 159,
+          "oldPressFrame": 143,
+          "currentScript": [
+            {
+              "score": 1,
+              "misses": 0,
+              "delta": -2,
+              "why": ""
+            },
+            {
+              "score": 1,
+              "misses": 0,
+              "delta": 16,
+              "why": ""
+            }
+          ],
+          "oldScript": [
+            {
+              "score": 0,
+              "misses": 1,
+              "delta": null,
+              "why": "early"
+            },
+            {
+              "score": 1,
+              "misses": 0,
+              "delta": -1,
+              "why": ""
+            }
+          ],
+          "early": [
+            {
+              "score": 0,
+              "misses": 1,
+              "delta": null,
+              "why": "late"
+            },
+            {
+              "score": 0,
+              "misses": 1,
+              "delta": null,
+              "why": "late"
+            }
+          ]
+        }
+      },
+      {
+        "cfg": {
+          "seed": 39,
+          "difficulty": "hard",
+          "target": 7,
+          "world": "dusk"
+        },
+        "dash": {
+          "right": 114.56,
+          "previousFlow": 99.552,
+          "noAction": 29.499,
+          "wrongOrderDown": 114.983,
+          "rapidPressDashes": 1,
+          "sameAsStrikeBeforePickup": true,
+          "pickupFrame": 32,
+          "normalAfter": 186.865,
+          "afterStrike": 171.281,
+          "collect": [
+            2,
+            18,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "timing": {
+          "direction": 2,
+          "n": 275,
+          "pressFrame": 124,
+          "oldPressFrame": 111,
+          "currentScript": [
+            {
+              "score": 1,
+              "misses": 0,
+              "delta": -2,
+              "why": ""
+            },
+            {
+              "score": 1,
+              "misses": 0,
+              "delta": 12,
+              "why": ""
+            }
+          ],
+          "oldScript": [
+            {
+              "score": 0,
+              "misses": 1,
+              "delta": null,
+              "why": "early"
+            },
+            {
+              "score": 1,
+              "misses": 0,
+              "delta": -2,
+              "why": ""
+            }
+          ],
+          "early": [
+            {
+              "score": 0,
+              "misses": 1,
+              "delta": null,
+              "why": "late"
+            },
+            {
+              "score": 0,
+              "misses": 1,
+              "delta": null,
+              "why": "late"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

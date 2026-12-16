@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>画面取色簿 · 造场</title>
+<style>
+*{box-sizing:border-box}
+body{color-scheme:dark;margin:0;background:#0b121a;color:#f0f4fa;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1012px;padding:0 16px 20px;margin:auto}
+header,nav,h1,label{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;margin:20px 0 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;font-weight:680}
+h1:before{content:"";width:24px;height:24px;border-radius:7px;background:linear-gradient(105deg,#67dcf1 34%,#faf1bf 34% 64%,#f79e6c 64%)}
+label,footer{color:#afbed2;font-size:13px}
+select{font:14px system-ui,"Microsoft YaHei",sans-serif;color:#eef4ff;background:#1a2634;padding:8px;border:1px solid #354352;border-radius:10px;cursor:pointer;min-height:40px}
+footer{margin:12px}
+@media(max-width:700px){header{align-items:stretch;flex-direction:column;margin:10px 0}h1{font-size:18px}nav{gap:7px}main{padding:0 9px 12px}label{display:block}label:first-child{flex:1}select{display:block;width:100%;margin-top:2px}}
+</style>
+<main>
+<header>
+<h1>画面取色簿</h1>
+<nav><label>画面来源<select id="case"></select></label><label>同一玩法<select id="game"><option value="jump">平台跳跃</option><option value="story">故事选择</option><option value="collect">收集</option></select></label></nav>
+</header>
+<div id="mount"></div>
+<footer>本地演示 · 同种子 467 · 仅展示造场的实绘首帧。作品名用于指明来源，无原作图片。「来源记录失配」是人为改动取色记录的反例。</footer>
+</main>
+<script>
+'use strict'
+/*BUNDLE*/
+const select=document.querySelector('#case'),game=document.querySelector('#game')
+for(const q of data.cases)select.add(new Option(q.label,q.key))
+function paint(canvas,config,valid){
+  if(!valid())return
+  const scene=decorate(games[config.engine])(config)
+  const stage=document.createElement('canvas')
+  stage.width=960;stage.height=540
+  scene.draw(stage.getContext('2d'))
+  const ctx=canvas.getContext('2d')
+  ctx.imageSmoothingQuality='high'
+  ctx.drawImage(stage,0,0,canvas.width,canvas.height)
+  canvas.hidden=false
+}
+const args=()=>({...data.games[game.value][select.value],resolve:id=>data.proof[id],paint})
+const book=mountLookbook(document.querySelector('#mount'),args())
+select.onchange=game.onchange=()=>book.update(args())
+</script>
+</html>

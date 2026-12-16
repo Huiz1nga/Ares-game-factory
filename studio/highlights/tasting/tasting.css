@@ -1,0 +1,127 @@
+:root{color-scheme:dark;--ink:#eff4f0;--muted:#a4b2b5;--acid:#cbfd84;--edge:#2e393c;--base:#0e1519;--coral:#ffb18d;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--base)}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{margin:auto;width:min(94%,1340px)}
+button,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--acid)}
+button{background:none;border:none;padding:.54em .78em;white-space:nowrap;border-radius:6px}
+button:hover,a:hover{color:var(--acid);background:#253233}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+header,nav,.lead,.head,.keys,.transport,aside,header b{display:flex;align-items:center}
+header{padding:24px 0 18px;gap:15px;border-bottom:1px solid var(--edge)}
+header b{letter-spacing:.08em;font-size:18px;gap:11px}
+header i{width:23px;height:19px;transform:skew(-13deg);background:linear-gradient(90deg,var(--acid) 43%,transparent 43% 57%,var(--ink) 57%)}
+header span{color:var(--muted);padding-left:15px;border-left:1px solid var(--edge)}
+header small,.meta{margin-left:auto;font-size:13px;color:var(--muted)}
+nav{gap:5px;padding:16px 2px 10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+nav [aria-pressed=true]{background:#263831;color:var(--acid);font-weight:650}
+.lead{align-items:end;gap:16px;margin:14px 0 22px}
+#kind{color:var(--acid);font-size:13px;letter-spacing:.04em}
+h1{font-size:clamp(25px,3vw,40px);line-height:1.28;letter-spacing:.02em;margin:7px 0}
+#effect{color:#d1dddf;font-size:16px}
+.pair,.recipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{background:#192327;border-radius:9px;overflow:hidden}
+article,.recipes section{--mark:var(--acid)}
+article+article,.recipes section+section{--mark:var(--coral)}
+.head{padding:9px 14px;gap:7px;font-size:16px}
+.head strong{margin-right:auto}
+.letter{font-size:14px;color:var(--mark);padding-right:5px}
+.swatch{width:19px;height:19px;border:1px solid #ffffff40;border-radius:50%}
+video{display:block;width:100%;aspect-ratio:16 / 9;background:#070c0e}
+.keys{gap:5px;padding:10px 14px;font-size:13px;font-variant-numeric:tabular-nums}
+kbd{font:600 14px/1.7 system-ui,sans-serif;text-align:center;min-width:30px;padding:0 .52em;border:1px solid #516064;border-bottom-width:2px;border-radius:5px;color:#bcc7c8;background:#233034}
+.held{background:var(--mark);color:#132120;border-color:var(--mark)}
+.rate{margin-left:auto;color:var(--muted)}
+.score{color:var(--mark);font-size:16px;margin-left:8px}
+.transport{gap:8px;padding:14px 0;border-bottom:1px solid var(--edge);font-size:14px}
+#play{background:var(--acid);color:#122121;font-weight:700;min-width:94px}
+#play:hover{background:#efffc4}
+input{flex:1;min-width:80px}
+output{font-variant-numeric:tabular-nums;text-align:right;min-width:128px;color:#c7d6d8}
+#hero{border:1px solid #495a60;margin-left:6px}
+#note{margin:20px 0 12px;color:#c5d1d1}
+#error{color:var(--coral)}
+.recipes{padding:8px 0 22px}
+h2{font-size:15px;color:var(--mark);margin-bottom:6px}
+.recipes section>div{display:flex;gap:12px;padding:4px 0;align-items:baseline;color:#aab7bb}
+.recipes .swap{color:var(--ink);font-weight:600}
+.swap small{color:var(--mark)}
+.recipes small{flex-shrink:0}
+aside{gap:16px;margin-top:10px}
+a{font-size:14px;text-decoration:none;color:#d3e2df;border-bottom:1px solid #637879;padding-block:4px}
+footer{padding:16px 0 36px;color:var(--muted);font-size:13px;border-top:1px solid var(--edge)}
+@media(max-width:1030px){
+  nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+  .meta{display:none}
+  .keys{padding:7px;gap:3px}
+  kbd{font-size:12px;min-width:22px}
+  .score{font-size:14px}
+  .rate{font-size:12px}
+}
+@media(max-width:740px){
+  header{padding:10px 0;gap:9px}
+  header b{font-size:15px}
+  header span{font-size:13px;padding-left:9px}
+  header small{font-size:11px}
+  nav{padding:7px 0 4px;font-size:13px}
+  .lead{margin:8px 0 11px}
+  h1{margin:4px 0;font-size:22px}
+  #effect{font-size:14px}
+  #kind{font-size:12px}
+  .pair,.recipes{grid-template-columns:minmax(0,1fr);gap:10px}
+  .head{font-size:14px;padding:5px 9px}
+  .swatch{width:15px;height:15px}
+  .transport{position:sticky;bottom:0;background:var(--base);padding:8px 0 calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,auto);gap:6px}
+  .transport input{grid-column:1 / 3;grid-row:2}
+  output{grid-column:3 / 5;grid-row:2}
+  #hero{grid-row:1;grid-column:4}
+  .keys{padding:5px 8px}
+  #note{margin-top:14px;font-size:14px}
+  .recipes{gap:22px}
+  .recipes section>div{font-size:14px}
+}
+@media(max-width:375px){
+  .transport button{padding:6px}
+  #play{min-width:70px}
+  .rate{font-size:11px}
+  .score{margin-left:3px}
+  kbd{padding:0 .4em}
+}
+
+.head{padding:7px 12px;gap:6px;min-height:47px}
+.head strong{margin-right:3px;font-size:15px}
+.subtitle{font-size:14px;color:#d8e4e3;flex:1;text-align:center}
+.create,.return-link{border:0;border-radius:5px;padding:5px 10px;white-space:nowrap;font-size:14px;font-weight:650}
+.create{color:#0e191c;background:var(--mark)}
+.create:hover,.create:focus-visible{background:#fff;color:#142121}
+.return-link{background:#213033;color:var(--acid)}
+.changed{color:var(--coral);font-size:12px}
+@media(max-width:1110px){
+  .head .swatch{width:13px;height:13px}
+  .head{padding:6px 8px;gap:4px}
+  .head .letter{padding-right:0}
+  .subtitle{font-size:13px}
+  .create{font-size:13px;padding:5px 8px}
+}
+@media(min-width:741px) and (max-width:980px),(max-width:450px){
+  .head{min-height:37px;padding:3px 7px}
+  .head strong{font-size:13px}
+  .head:has(.create) .swatch{display:none}
+  .subtitle{font-size:12px}
+  .create{font-size:12px;padding:6px}
+  .return-link{font-size:12px}
+}
+@media(max-width:375px){
+  .head:has(.create) strong{display:none}
+  .head .swatch{width:10px;height:10px}
+  .return-link{padding-inline:5px}
+}
+
+
+@media(max-width:740px){
+  .lead{margin:5px 0}
+  #effect{font-size:13px}
+  .transport{gap:3px;padding:6px 0}
+  .transport button{padding-block:5px}
+  nav{padding-block:4px 1px}
+}

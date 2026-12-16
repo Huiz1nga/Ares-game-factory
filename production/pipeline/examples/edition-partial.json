@@ -1,0 +1,109 @@
+{
+  "format": "zaochang/reference-brief/1",
+  "intent": "目标 5 个，允许重试。",
+  "sourceCount": 3,
+  "references": [
+    {
+      "gameId": "lore-warhammer-quest",
+      "title": "战锤任务",
+      "year": 2013,
+      "source": "https://store.steampowered.com/app/326670/",
+      "momentId": "lore-warhammer-quest-idea-grid",
+      "aspect": "play",
+      "label": "在方格上规划移动和收集",
+      "priority": "must",
+      "mapping": "grid",
+      "scope": "prototype-option"
+    },
+    {
+      "gameId": "F1",
+      "title": "极品飞车 热度",
+      "year": 2019,
+      "source": "https://store.steampowered.com/app/1222680/Need_for_Speed_Heat/",
+      "momentId": "F1-neon",
+      "aspect": "art",
+      "label": "夜色里的霓虹灯带",
+      "priority": "must",
+      "mapping": "neon",
+      "scope": "prototype-option"
+    },
+    {
+      "gameId": "A2",
+      "title": "地铁跑酷",
+      "year": 2012,
+      "source": "https://subwaysurfers.com/",
+      "momentId": "A2-long",
+      "aspect": "rule",
+      "label": "多坚持几个目标",
+      "priority": "exclude",
+      "mapping": "long",
+      "scope": "prototype-option"
+    },
+    {
+      "gameId": "lore-warhammer-quest",
+      "title": "战锤任务",
+      "year": 2013,
+      "source": "https://store.steampowered.com/app/326670/",
+      "momentId": "lore-warhammer-quest-play-17dywni",
+      "aspect": "play",
+      "label": "探索房间",
+      "priority": "prefer",
+      "mapping": null,
+      "scope": "design-only"
+    }
+  ],
+  "picks": [
+    {
+      "gameId": "lore-warhammer-quest",
+      "momentId": "lore-warhammer-quest-idea-grid",
+      "priority": "must"
+    },
+    {
+      "gameId": "F1",
+      "momentId": "F1-neon",
+      "priority": "must"
+    },
+    {
+      "gameId": "A2",
+      "momentId": "A2-long",
+      "priority": "exclude"
+    },
+    {
+      "gameId": "lore-warhammer-quest",
+      "momentId": "lore-warhammer-quest-play-17dywni",
+      "priority": "prefer"
+    }
+  ],
+  "prototype": {
+    "engine": "grid",
+    "params": {
+      "palette": "neon",
+      "pace": "calm",
+      "forgiving": true,
+      "target": 5
+    },
+    "applied": [
+      "《战锤任务》「在方格上规划移动和收集」（必须） → 走方格、解谜收集。去掉后要先选玩法。",
+      "《极品飞车 热度》「夜色里的霓虹灯带」（必须） → 霓虹配色。去掉后改为暮色配色。",
+      "原话「允许重试」 → 失误后可以再试。",
+      "原话「目标 5 个」 → 目标 5 个。",
+      "《地铁跑酷》「多坚持几个目标」（不要） → 排除“目标 7 个”，选用“目标 5 个”。去掉后仍有相同依据。"
+    ],
+    "conflicts": [],
+    "questions": [],
+    "gaps": [
+      "《战锤任务》「探索房间」（想要），这个时刻只供研究，还没有可试玩的规则。"
+    ]
+  },
+  "note": "仅记录参考方向和玩法参数。未附带原作素材或相关使用许可。",
+  "synthetic": true,
+  "partial": {
+    "accepted": true,
+    "omitted": [
+      {
+        "gameId": "lore-warhammer-quest",
+        "momentId": "lore-warhammer-quest-play-17dywni"
+      }
+    ]
+  }
+}

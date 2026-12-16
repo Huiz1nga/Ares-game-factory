@@ -1,0 +1,79 @@
+顺序	来源组	与抽查重合	逐项判读	说明
+1	hold	是	~dispatch.sweep(团队分路竞技 MOBA) | ~tactics.pulse(团队分路竞技 MOBA)	分路可改成派送或守点，缺亲自控线
+2	dev	否	~dispatch.sweep(分路发育) | ~tactics.pulse(分路发育)	分派和守线只借团队分路，缺推塔对抗
+3	dev	否	~survive.sweep(生存淘汰) | ~survive.pulse(生存淘汰)	借躲避与生存压力，原有淘汰赛消失
+4	dev	否	~drive.switch(载具追逐) | ~drive.pulse(载具追逐)	只练追逐中的转向和加速，没有追车
+5	dev	否	~dispatch.sweep(指挥小队) | -dispatch.pulse(指挥小队)	指挥可借分派人手，风向预报没有根据
+6	dev	否	~survive.sweep(生存淘汰) | ~survive.pulse(生存淘汰)	改成单人避险，需要先放弃竞技
+7	dev	否	~survive.sweep(生存淘汰) | ~survive.pulse(生存淘汰)	两项都只取威胁下行动，缺回归和夺金
+8	dev	否	~drive.switch(载具追逐) | ~drive.pulse(载具追逐)	能问转向与加速，阵营追捕都丢失
+9	dev	否	+drive.sweep(挑战圈速) | +drive.switch(挑战圈速) | +drive.pulse(挑战圈速)	圈速挑战可拆成不同过弯决策
+10	dev	否	~logic.sweep(神话动作与机关闯关) | ~logic.switch(神话动作与机关闯关) | -circuit.switch(神话动作与机关闯关)	移动机关可以另做，齿轮未见且缺摆荡
+11	dev	否	+story.switch(打听传闻) | ~deduce.switch(打听传闻)	传闻可引导选路，核对证据要另作设定
+12	dev	否	+duel.pulse(按时机输入) | ~duel.sweep(按时机输入)	卡时机直接，蓄力须接受新约束
+13	dev	否	~tactics.sweep(占地涂色)	只借占地，实时涂色改成逐回合扩张
+14	dev	否	~tactics.sweep(涂地占领) | +jump.sweep(蹬墙跃升)	可问占地与跳跃，但不能蹬墙
+15	hold	否	+dispatch.sweep(微观世界即时调度) | ~dispatch.pulse(微观世界即时调度)	调度赶时限直接，预派取代救援
+16	hold	否	~story.switch(寻访线索) | ~deduce.switch(寻访线索)	可问线索用途，无回忆关卡
+17	dev	否	~dispatch.sweep(分路协作) | -tactics.pulse(分路协作)	分路可以委派，得分推进没说守线
+18	hold	否	~expedition.sweep(云海打捞) | -expedition.pulse(云海打捞)	打捞能改成采物带回，随潮汐变化无依据
+19	dev	否	~quest.switch(职业互换)	中途换职业只能改为事先挑特长
+20	dev	否	~expedition.sweep(打捞宝物) | -expedition.pulse(打捞宝物)	航行打捞可改带回，指挥风不能改潮水
+21	dev	否	~dispatch.sweep(护送物资) | ~expedition.sweep(团队撤离)	只借送达或撤离决策，护送合作丢失
+22	dev	否	~quest.switch(职业选择)	可问只取职业特长，双摇杆控制丢失
+23	dev	否	+dispatch.sweep(舰队调度) | ~dispatch.pulse(舰队调度)	舰队调度可问改派，风向预告另加
+24	dev	否	~quest.pulse(召唤兽培养)	保留成长取舍，不含门派搭配和召唤兽
+25	dev	否	+survive.sweep(生化追逃) | ~survive.pulse(生化追逃)	躲追兵直接，增援需另设计
+26	hold	否	~dispatch.sweep(分路配合) | ~tactics.pulse(分路配合)	分路和守线可改成单人，缺抢资源
+27	dev	否	~dispatch.sweep(分路发育) | ~tactics.pulse(分路发育)	分路可改为选线，不能实际游走
+28	dev	否	+quest.pulse(能力培养)	培养和学习成立，不保留日程制
+29	dev	否	~quest.switch(职业切换)	只能选同行特长，无法临场切换职业
+30	dev	否	~story.sweep(解锁约会)	约会解锁改成好感短篇
+31	dev	否	+tactics.pulse(基地攻防) | ~dispatch.sweep(分路控线)	基地防线可借，委派信使属于改写
+32	dev	否	+deck.sweep(手牌管理) | ~deck.pulse(手牌管理)	手牌分配成立，花色连锁要另选
+33	hold	是	+tactics.sweep(节点占领)	占节点可以保留地块拓展
+34	dev	否	+story.switch(问路探索) | +quest.pulse(技能练习)	传闻找路和学习技能两条都有动作
+35	dev	否	+quest.pulse(职业养成)	职业练级可借经验换能力
+36	dev	否	~quest.pulse(天赋选择)	天赋选择缩成学本领，缺共享等级
+37	dev	否	~quest.pulse(熟练度成长)	熟练度成长改成花费经验
+38	dev	否	~quest.switch(职业切换)	保留选特长，舍弃转职
+39	dev	否	~deck.switch(卡牌收集) | -deck.pulse(卡牌收集)	收集可以问要不要加进牌组，未提连锁
+40	dev	否	~quest.switch(双职业搭配)	职业搭配借搭档特长，缺条件指令
+41	dev	否	-quest.switch(切换阵型)	阵型切换不是选同行特长
+42	dev	否	~story.sweep(日常交友)	交友可问关系变化，无日程
+43	dev	否	~quest.switch(职业转换)	职业转换只能改选出发搭档
+44	dev	否	+construct.sweep(共建道路) | ~dispatch.sweep(长途配送)	共建道路可借搭桥，长途运输改为派送
+45	dev	否	~quest.pulse(时空旅行怪物养成)	只借培养，未保留进化或克制
+46	dev	否	+drive.sweep(模拟赛车与拉力竞速) | +drive.switch(模拟赛车与拉力竞速) | +drive.pulse(模拟赛车与拉力竞速)	能问转向和车速，不能保留拉力模拟
+47	hold	是	~dispatch.sweep(分路推进) | -tactics.pulse(分路推进)	分路配合可改单人调度，救援不是守点
+48	hold	否	~idle.sweep(挂机游戏) | -idle.pulse(挂机游戏)	放置可借等待，连按增产不同于打字交互
+49	dev	否	+settle.sweep(殖民模拟) | +settle.switch(殖民模拟)	殖民聚落可问安置或供能
+50	hold	否	~idle.sweep(挂机游戏) | ~idle.pulse(挂机游戏)	只借等待产出与主动加速，需舍弃陪伴
+51	hold	否	~dispatch.sweep(交通运输) | -fly.sweep(飞行)	交通调度尚可，管交通不能推出亲自飞行
+52	dev	否	~sport.pulse(斯诺克)	可借球的角度力度，不做台球碰撞
+53	dev	否	~idle.sweep(挂机游戏) | ~idle.pulse(挂机游戏)	挂机节奏可以借，音乐与桌面陪伴均不保留
+54	dev	否	+idle.sweep(增量) | +idle.pulse(增量)	增量和自动产出都明确
+55	dev	否	~jump.sweep(2D 平台) | ~jump.switch(2D 平台) | ~jump.pulse(2D 平台)	平台动作可问，须先放弃多人对抗
+56	dev	否	-idle.sweep(采矿) | -idle.switch(采矿)	采矿动作不足以支持自动生产和矿价交易
+57	hold	是	~idle.sweep(挂机游戏) | ~idle.pulse(挂机游戏)	仅在愿意将陪伴改成产出时可问
+58	hold	是	~quest.sweep(收集马拉松) | -expedition.sweep(收集马拉松)	收集目标可借，未说要返程
+59	dev	否	~quest.sweep(收集马拉松) | -expedition.sweep(收集马拉松)	目标收集可借，未说要负重返程
+60	dev	否	-story.switch(调查) | ~deduce.switch(调查)	调查可改比对线索，未说选路
+61	dev	否	+idle.sweep(挂机游戏) | +idle.pulse(挂机游戏)	挂机增量可问强化或手动提速
+62	dev	否	~idle.sweep(挂机游戏) | ~idle.pulse(挂机游戏)	只保留放置，需另取产出目标
+63	dev	否	~sport.pulse(斯诺克)	借球路控制改为推杆，失去碰撞规则
+64	dev	否	+idle.sweep(自动化)	有自动化和挂机，自动产出可问
+65	dev	否	~idle.sweep(挂机游戏) | ~idle.pulse(挂机游戏)	挂机可改产出，失去收集和陪伴
+66	hold	是	~idle.sweep(挂机游戏) | ~idle.pulse(挂机游戏)	可改为放置决策，缺角色自定义
+67	dev	否	~idle.sweep(挂机游戏) | ~idle.pulse(挂机游戏)	必须愿意只借挂机，不能垂钓或养宠
+68	dev	否	~drive.switch(竞速) | ~drive.pulse(竞速)	将竞速改开车，缺任意载具和沙盒
+69	dev	否	+idle.sweep(挂机游戏) | ~idle.pulse(挂机游戏)	挂机经营可问自动投入，加速需另设定
+70	dev	否	~drive.switch(竞速) | ~drive.pulse(竞速)	竞速借过弯，舍弃聚会对战
+71	hold	否	~idle.sweep(增量) | -idle.pulse(增量)	增量可借，功能键连按不能替代打字
+72	dev	否	~quest.switch(自走棋) | +idle.sweep(挂机游戏)	选成员是改写，挂机产出可借
+73	hold	是	+story.sweep(自选历险体验) | ~story.pulse(自选历险体验)	用好感决定结局直接，物资选择属改编
+74	dev	否	~story.sweep(自选历险体验) | ~story.pulse(自选历险体验)	自选历险可变分支，政治管理没保留
+75	hold	否	+settle.sweep(殖民模拟) | +settle.switch(殖民模拟)	殖民模拟可问安置住房或设施通电
+76	dev	否	~merge.sweep(插入消除) | -merge.pulse(插入消除)	只能保留同色消除，不能插入发射或拖线
+77	dev	否	+deduce.switch(比对证件) | -deduce.pulse(比对证件)	核对证件直接，不能推出追查换乘
+78	dev	否	+deduce.switch(比对变化) | +story.switch(对话探索)	比对和对话指向不同动作，时间循环不保留

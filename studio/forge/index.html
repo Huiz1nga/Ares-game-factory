@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e141d">
+<title>三款造新游 · 造场</title>
+<link rel="stylesheet" href="./forge.css"><link rel="stylesheet" href="./player.css">
+<script type="module" src="./app.mjs"></script></head>
+<body>
+<header><nav><a class="brand" href="/"><i aria-hidden="true"></i>造场</a><a href="/studio/highlights/">发现</a><a href="/studio/#browse">游戏百科</a><a aria-current="page" href="/studio/forge/">三款造新游</a><a class="classic" href="/studio/">经典创作室</a><button id="theme" disabled data-boot aria-label="切换外观">纸白</button></nav></header>
+<main>
+<div class="lead"><div><h1>三款灵感，一局新游戏</h1><p>只选喜欢的三款，或亲自指定玩法、画面和手感。</p><a class="start-choices" href="/studio/highlights/decide/">看实机，做选择 ↗</a><button id="receive" type="button" disabled data-boot>打开朋友的版本 <span aria-hidden="true">↗</span></button></div>
+<div class="tools"><button id="free-pick" class="primary" disabled>只挑三款</button><button id="guide" disabled data-boot>按分工挑选</button><button id="idea" disabled data-boot>写一句想法</button><button id="random" disabled data-boot><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>随机畅玩</button><button id="blind" disabled data-boot title="在完整百科中等概率抽三款，按原顺序使用">全库盲抽</button></div></div>
+<section id="sample-panel" hidden aria-label="独立试作">
+<a href="/studio/highlights/tasting/">← 对照放映室</a><span>在本标签页单独试做，原有草稿不变。离开前可存配方。</span><a href="/studio/forge/">回到我的工作台 ↗</a></section>
+<section id="remix-panel" hidden aria-label="从实机片段改版">
+<div class="origin"><a id="source-back">← 返回原片</a><strong id="edit-label">做我的版本</strong><span id="change" aria-live="polite"></span></div>
+<div class="shortcuts"><div id="looks"></div><div class="finish"><button id="original">还原原版</button><button id="keep">保存改版</button><small id="share-start" hidden></small><button id="portable" aria-describedby="share-start" class="primary">导出分享版 ↓</button></div></div>
+<div id="target-share" hidden><label><input type="checkbox" id="goal-ticket" autocomplete="off"><span id="target-pair"></span></label><small>只附一个原目标数字，其他设置沿用新版。</small></div>
+<div id="note-share" hidden><label><input type="checkbox" id="note-ticket" autocomplete="off"><span id="note-fields"></span></label><small>朋友打开就能看到改前和改后的设置，只附这一次。</small></div>
+<p id="transmit">导出 HTML 发给朋友，打开就能玩和改。想让朋友中途接手，可在试玩区留一步。</p></section>
+<div id="notice" role="status" hidden></div>
+<div class="workspace">
+<section class="preview">
+<div class="preview-title"><span id="active">实景预览</span><h2 id="name">正在准备场景…</h2><span id="badge"></span></div>
+<div id="decision-lab" hidden></div>
+<div id="player"></div>
+<div id="scope" hidden></div>
+<div id="consult" hidden></div>
+<div class="bottom"><div class="history"><button id="undo" disabled>撤销</button><button id="redo" disabled>恢复</button><button id="read" disabled data-boot>导入配方或分享版</button><input id="file" type="file" accept=".json,.html,.htm" hidden></div>
+<div class="exports"><button id="json" disabled>存配方</button><button id="html" title="仅试玩，下载后不含编辑功能" disabled>仅试玩版 ↓</button></div></div>
+<div class="more" hidden id="more"><button id="rehearse-more" type="button" hidden>试别的玩法</button><button id="composition" type="button" hidden>换个背景</button><button id="compare">对比两版</button><button id="sheet">下载制作单 ↓</button><a id="try-lunch" hidden target="_blank" rel="noopener">独立试玩 · 九步备货 ↗</a><a id="try-market" hidden target="_blank" rel="noopener">独立试玩 · 定价与客流 ↗</a><a id="try-decision" hidden target="_blank" rel="noopener">独立试玩 · 第一口价 ↗</a><a id="try-practice" hidden target="_blank" rel="noopener">独立试玩 ↗</a><a id="try-lab" href="/studio/experiments/workbench/" target="_blank" rel="noopener">玩法实验室 ↗</a></div>
+<details id="reference-tools" hidden><summary>看看三款参考在这局里起了什么作用</summary><div id="reference-inspector"></div></details>
+<div id="explain"></div>
+</section>
+<aside>
+<div class="aside-title"><h2>参考组合</h2><button id="arrange" disabled>帮我分工 ⇄</button><small id="total"></small></div>
+<div id="roles"></div>
+<div class="edit">
+<fieldset><legend>难度</legend><div class="group" id="difficulty"><button data-value="easy">轻松</button><button data-value="normal">标准</button><button data-value="hard">挑战</button></div></fieldset>
+<fieldset><legend>目标</legend><div class="group" id="target"><button data-value="3">3 分</button><button data-value="5">5 分</button><button data-value="7">7 分</button></div></fieldset>
+<div id="challenge-option" hidden><button id="challenge" aria-pressed="false"></button><p></p>
+<details id="goal-advice" hidden><summary>要不要加这个挑战？</summary><ul>
+<li><b>普通局</b><span></span></li><li><b>加挑战</b><span></span></li>
+<li><b>第一步</b><span></span></li><li><b>小窍门</b><span></span></li>
+</ul></details></div>
+<button id="route" disabled>换条路线</button></div>
+<p class="sub" id="save-state"></p>
+</aside></div>
+<section class="starters"><h2>换一种玩法</h2><div id="examples"><button data-preset="drive"><em>01</em>弯道驾驶<span>↗</span></button><button data-preset="jump"><em>02</em>平台跳跃<span>↗</span></button><button data-preset="fly"><em>03</em>自由滑翔<span>↗</span></button><button data-preset="traverse"><em>04</em>山野探路<span>↗</span></button><button data-preset="survive"><em>05</em>俯视生存<span>↗</span></button><a href="/studio/orchard/">经营果园 ↗</a></div></section>
+<footer>站内参考仅用于提取特征。下载的游戏不包含原作封面、名称、角色和素材。<a href="/studio/#browse">查看完整百科 ↗</a></footer>
+</main>
+<dialog id="pairing" aria-labelledby="pairing-title">
+  <div class="heading"><h2 id="pairing-title" tabindex="-1" autofocus>只挑三款，造场帮你分工</h2>
+    <button data-close aria-label="取消，保留原稿">×</button></div>
+  <div class="mix-body">
+    <div class="mix-subhead"><span id="mix-subhead"></span><button id="mix-draw">盲抽三款</button></div>
+    <div id="mix-slots"></div>
+    <div class="mix-search">
+      <div class="mix-input"><input id="mix-q" type="search" aria-label="搜索整个游戏百科" placeholder="搜作品、系列、英文名或别名" autocomplete="off"><button id="mix-cancel">取消替换</button></div>
+      <div id="mix-hits" role="status"></div>
+      <div id="mix-list"></div>
+    </div>
+    <div id="mix-preview" hidden>
+      <div id="mix-pins" aria-label="保留原分工"></div>
+      <div class="mix-overview"><b id="mix-result" role="status"></b><span id="mix-count"></span></div>
+      <p id="mix-play-message" role="status" hidden></p>
+      <button type="button" id="mix-route" hidden></button>
+      <div class="mix-grid">
+        <div id="mix-picture"><div id="mix-scene"></div><p id="mix-title"></p><div id="mix-decision" hidden><b></b><small></small></div></div>
+        <div id="mix-roles"></div>
+      </div>
+      <p id="mix-reason"></p>
+      <p id="mix-warn" hidden></p>
+    </div>
+  </div>
+  <div id="mix-fit" hidden></div>
+  <div id="fit-actions" hidden></div>
+  <div class="mix-accept" hidden>
+    <div id="mix-arrows"><button id="mix-prev" aria-label="上一个分工">‹</button><button id="mix-next">下一个分工</button></div>
+    <button id="mix-first">看原顺序</button>
+    <button class="primary" id="mix-adopt"></button>
+  </div>
+</dialog>
+<dialog id="art-choices" aria-labelledby="art-heading">
+  <div class="art-top"><h2 id="art-heading">比较两种背景</h2><button type="button" id="art-cancel" aria-label="取消并保留原版">×</button></div>
+  <div id="art-slot"></div>
+  <p>两张图来自相同的局面。只改背景，不改规则和手感。确认后会重新开局，可撤销。</p>
+</dialog>
+<dialog id="compare-dialog" aria-labelledby="compare-title" aria-describedby="compare-note">
+  <div class="cmp-tools">
+    <h2 id="compare-title" tabindex="-1" autofocus>对比两版</h2>
+    <div class="group"><button data-compare-slot="2">换手感</button><button data-compare-slot="1">换画面</button></div>
+    <label><b>B</b><select aria-label="选择 B 版的参考"></select></label>
+    <button data-close aria-label="关闭对照，保留原局">×</button>
+  </div>
+  <div class="cmp-body">
+    <div class="cmp-guide"><button data-board-step hidden>一步慢放</button>
+    <details class="cmp-help">
+      <summary><span data-direction></span><b>参数</b></summary>
+      <div><p data-note="0"></p><p data-note="1"></p><p data-limits></p></div>
+    </details></div>
+    <div data-duet></div>
+  </div>
+  <div class="cmp-end">
+    <progress aria-label="对照进度" max="100" value="0"></progress>
+    <button data-toggle>播放</button>
+    <p role="status" data-observation></p>
+    <button data-adopt aria-describedby="compare-note">采用 B</button>
+    <p id="compare-note">关闭保留原局 · 采用会重新开局 · 撤销只恢复配方</p>
+  </div>
+</dialog>
+<dialog id="choose" aria-labelledby="choose-title"><div class="heading"><h2 id="choose-title" tabindex="-1">挑选参考</h2><button data-close aria-label="关闭">×</button></div>
+<div id="step-info" hidden><button id="prior" hidden>← 上一步</button><span id="picked"></span></div>
+<input type="search" id="query" placeholder="搜游戏名、题材、风景或手感" aria-label="搜索参考">
+<div id="filters"></div><p id="found"></p><div id="swap" hidden><p></p><button class="primary" id="confirm-swap">确认互换</button> <button id="cancel-swap">取消</button></div><div id="list"></div></dialog>
+<dialog id="trait" aria-labelledby="trait-title"><div class="heading"><h2 tabindex="-1" id="trait-title">选择特征</h2><button data-close aria-label="关闭">×</button></div>
+<p id="trait-intro"></p><div id="trait-list"></div></dialog>
+<dialog id="brief" aria-labelledby="brief-title"><div class="heading"><h2 id="brief-title">写一句想法</h2><button data-close aria-label="关闭">×</button></div>
+<div class="wish-body">
+<label class="wish-edit" hidden><input type="checkbox" id="edit-current"><span>只改当前版本 <b id="edit-target"></b><small>没提到的设置和三款参考保持不变，可点名换参考。</small></span></label>
+<textarea id="words" aria-label="你的游戏想法" maxlength="1200" placeholder="比如，玩法参考《杀戮尖塔》，画面像《空洞骑士》，手感借《光遇》，轻松些。"></textarea>
+<div class="actions"><button id="local" class="primary">匹配三款参考</button><button id="ai" disabled hidden>用模型建议</button></div>
+<p id="ai-note">本地匹配只识别部分玩法、画面和手感关键词。</p>
+<div id="suggestion" aria-live="polite" tabindex="-1"></div></div>
+<div class="wish-foot"><div id="wish-back" hidden></div><button id="apply" class="primary" hidden>确认这三款</button></div></dialog>
+<dialog id="return-desk" aria-labelledby="return-title">
+<div class="receive-bar"><strong id="return-title">朋友的版本</strong><span id="return-hint" role="status"></span>
+<button id="return-copy" class="primary" disabled type="button">用三款改版</button><button id="return-close" type="button" data-close>返回原稿</button></div><div id="return-stage"></div>
+</dialog>
+<dialog id="return-review" aria-labelledby="return-heading"><h2 id="return-heading">用这局另开一份草稿</h2>
+<p id="copy-description"></p>
+<div class="copy-choices" aria-label="选参考名单">
+<button type="button" id="copy-related">同类灵感</button><button type="button" id="copy-open">工作台三款</button>
+<button type="button" id="copy-file">从配方取三款</button><input id="copy-json" type="file" accept=".json,application/json" hidden>
+</div>
+<ol id="copy-sources"></ol>
+<p id="copy-status" role="status" hidden></p>
+<p>分享版没附原作者的名单。三项先沿用单局设置，换参考后才提取对应特征。原稿保留。</p>
+<label id="copy-resume" hidden><input type="checkbox" id="copy-place" autocomplete="off"> <b id="copy-score"></b></label>
+<p id="copy-policy"></p>
+<div class="actions"><button type="button" data-close>回到单局</button><button type="button" id="confirm-return" class="primary">保留设置并另开</button></div>
+</dialog>
+</body></html>

@@ -1,0 +1,1165 @@
+{
+  "source": "3a628da2092abe150ee29cef6a7dc3034af2940dc2c4440332e73fe7089b229e",
+  "base": "3ef249ca51b677c2021471a3c484b6a901ca66ecefcafce70da3a810ec0703f5",
+  "phrases": "08328f6ed22ad2968c6a01752b74e62048f2bd3deb35ac5fba53e295d4e36057",
+  "require": {
+    "exact": 20,
+    "family": 1,
+    "ask": 51,
+    "unresolved-or-different": 3
+  },
+  "forbid": {
+    "exact": 18,
+    "family": 1,
+    "ask": 53,
+    "unresolved-or-different": 3
+  },
+  "rows": [
+    {
+      "code": "drive.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "drive.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "drive.switch",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "drive.switch"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "drive.switch",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "drive.switch"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "drive.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "drive.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "jump.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "jump.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "jump.switch",
+      "kind": "require",
+      "verdict": "unresolved-or-different",
+      "actual": [
+        "jump.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "jump.switch",
+      "kind": "forbid",
+      "verdict": "unresolved-or-different",
+      "actual": [
+        "jump.sweep"
+      ],
+      "check": "ask"
+    },
+    {
+      "code": "jump.pulse",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "jump.pulse"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "jump.pulse",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "jump.pulse"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "fly.sweep",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "fly.sweep"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "fly.sweep",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "fly.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "fly.switch",
+      "kind": "require",
+      "verdict": "unresolved-or-different",
+      "actual": [
+        "fly.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "fly.switch",
+      "kind": "forbid",
+      "verdict": "unresolved-or-different",
+      "actual": [
+        "fly.sweep"
+      ],
+      "check": "ask"
+    },
+    {
+      "code": "fly.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "fly.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "traverse.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "traverse.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "traverse.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "traverse.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "traverse.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "traverse.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "survive.sweep",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "survive.sweep"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "survive.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [
+        "survive.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "survive.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "survive.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "survive.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "survive.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "aim.sweep",
+      "kind": "require",
+      "verdict": "family",
+      "actual": [
+        "aim"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "aim.sweep",
+      "kind": "forbid",
+      "verdict": "family",
+      "actual": [
+        "aim"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "aim.switch",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "aim.switch"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "aim.switch",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "aim.switch"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "aim.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "aim.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "duel.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "duel.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "duel.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "duel.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "duel.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "duel.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "pulse.sweep",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "pulse.sweep"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "pulse.sweep",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "pulse.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "pulse.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "pulse.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "pulse.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "pulse.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "stealth.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "stealth.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "stealth.switch",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "stealth.switch"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "stealth.switch",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "stealth.switch"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "stealth.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "stealth.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "story.sweep",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "story.sweep"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "story.sweep",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "story.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "story.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "story.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "story.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "story.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "workshop.sweep",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "workshop.sweep"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "workshop.sweep",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "workshop.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "workshop.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "workshop.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "workshop.pulse",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "workshop.pulse"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "workshop.pulse",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "workshop.pulse"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "quest.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [
+        "quest.sweep"
+      ],
+      "check": "ask"
+    },
+    {
+      "code": "quest.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [
+        "quest.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "quest.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "quest.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "quest.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "quest.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "tactics.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "tactics.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "tactics.switch",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "tactics.switch"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "tactics.switch",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "tactics.switch"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "tactics.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "tactics.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "idle.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "idle.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "idle.switch",
+      "kind": "require",
+      "verdict": "unresolved-or-different",
+      "actual": [],
+      "check": "review"
+    },
+    {
+      "code": "idle.switch",
+      "kind": "forbid",
+      "verdict": "unresolved-or-different",
+      "actual": [],
+      "check": "review"
+    },
+    {
+      "code": "idle.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "idle.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "logic.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "logic.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "logic.switch",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "logic.switch"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "logic.switch",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "logic.switch"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "logic.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "logic.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "circuit.sweep",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "circuit.sweep"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "circuit.sweep",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "circuit.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "circuit.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "circuit.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "circuit.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "circuit.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "deck.sweep",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "deck.sweep"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "deck.sweep",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "deck.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "deck.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "deck.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "deck.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "deck.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "sport.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "sport.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "sport.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "sport.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "sport.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "sport.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "collect.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "collect.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "collect.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "collect.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "collect.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "collect.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "merge.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "merge.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "merge.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "merge.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "merge.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "merge.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "settle.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "settle.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "settle.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "settle.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "settle.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "settle.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "dispatch.sweep",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "dispatch.sweep"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "dispatch.sweep",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "dispatch.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "dispatch.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "dispatch.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "dispatch.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "dispatch.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "deduce.sweep",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "deduce.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "deduce.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "deduce.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "deduce.pulse",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "deduce.pulse"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "deduce.pulse",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "deduce.pulse"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "construct.sweep",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "construct.sweep"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "construct.sweep",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "construct.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "construct.switch",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "construct.switch",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "construct.pulse",
+      "kind": "require",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "construct.pulse",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [],
+      "check": "ask"
+    },
+    {
+      "code": "expedition.sweep",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "expedition.sweep"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "expedition.sweep",
+      "kind": "forbid",
+      "verdict": "ask",
+      "actual": [
+        "expedition.sweep"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "expedition.switch",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "expedition.switch"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "expedition.switch",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "expedition.switch"
+      ],
+      "check": "block"
+    },
+    {
+      "code": "expedition.pulse",
+      "kind": "require",
+      "verdict": "exact",
+      "actual": [
+        "expedition.pulse"
+      ],
+      "check": "review"
+    },
+    {
+      "code": "expedition.pulse",
+      "kind": "forbid",
+      "verdict": "exact",
+      "actual": [
+        "expedition.pulse"
+      ],
+      "check": "block"
+    }
+  ]
+}

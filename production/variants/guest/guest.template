@@ -1,0 +1,149 @@
+// 只在访客明确启用时挂载。预览可只给引擎与分支，创建场景仍需完整的原生配置。
+function guestSpec(c,full=false){
+  if(!c||typeof c!=='object'||Array.isArray(c))return null
+  const {engine,pattern,target=5,seed,world,difficulty,feel}=c
+  if(![3,5,7].includes(target)||full&&c.target===undefined||
+    (full||seed!==undefined)&&(!Number.isInteger(seed)||seed<1||seed>9999)||
+    (full||world!==undefined)&&!['alpine','ink','dusk','neon'].includes(world)||
+    (full||feel!==undefined)&&!['snap','flow','weight'].includes(feel)||
+    (full||difficulty!==undefined)&&!['easy','normal','hard'].includes(difficulty))return null
+  if(engine==='story'&&pattern==='sweep')return {
+    title:'送信连选券',summary:'连选同伴花 1 券',
+    description:'开局有 1 张券。连选同一人花 1 张，换人补满。回信确认才记账。没券时，若换人会失败而原路安全，原路免券。'
+  }
+  const town=engine==='settle'&&pattern==='sweep'
+  if(!town&&!(engine==='workshop'&&pattern==='pulse'))return null
+  const {title,limit}=guestLayers.budgetFor({engine,pattern,target})
+  const summary=limit+' 格内'+(town?'建成小城':'完成交单')
+  const help=town?
+    '先建水塔和公园，再在两者之间建住宅。住宅紧挨已有公园花 1 格，否则 3 格。其他建筑和拆除各 1 格，改建按新建筑收费。':
+    '榨汁每次 2 格，精酿和交单各 1 格，采果免费。先交一杯再花 6 币升级。攒四份果榨两杯，分两单交。'
+  return {title,summary,description:summary+'。'+help}
+}
+export function guestFor(config){
+  const rule=guestSpec(config)
+  if(!rule)return null
+  const {title,description,summary}=rule
+  const extra=config.engine==='story'?summary+'，换人补满。缺券时唯一安全选项免券':summary
+  return {title,description,conditions:['完成原局 '+(config.target??5)+' 分目标',extra]}
+}
+
+// 以下仅整理展示。花费仍由原账本记录，预览和改口不产生费用。
+function guestBudgetView(s,town,rule){
+  const b=s.budget,action=b.next,remaining='余 '+b.left+' 格'
+  let hint=s.hint,progress=remaining
+  const paid=b.last
+  if(b.over){
+    progress='超出 '+b.over+' 格 · 重来可重置'
+    hint=b.baseStatus==='won'?'原局完成，超出 '+b.over+' 格 · 重来再试':
+      b.baseStatus==='lost'?'时间到，预算也超出 '+b.over+' 格':
+      '已超支，继续可完成原局，重来才能过关'
+  }else if(b.baseStatus==='lost'){
+    progress+=' · 已超时'
+  }else if(b.complete){
+    progress+=' · 预算达成'
+  }else{
+    const next=action&&action.label+' '+action.cost+' 格'
+    const more=action&&action.cost-b.left
+    if(town){
+      if(!b.left){
+        hint='预算用完，重来后先建公园再建住宅'
+        progress='余 0 格 · 已不能再建'
+      }else if(more>0){
+        progress+=' · '+action.label+'需 '+action.cost+' 格'
+        hint='确认会超出 '+more+' 格，换建筑或向左退回'
+      }else if(action){
+        progress+=' · '+next
+        if(action.code==='remove')hint='拆除退材料，花 1 格预算'
+        if(action.code==='home')hint='这里没有相邻公园，住宅花 3 格'
+        if(action.code==='near'&&!s.tiles.some((v,i)=>v==='water'&&
+          Math.abs(i%s.cols-s.cursor%s.cols)+Math.abs(Math.floor(i/s.cols)-Math.floor(s.cursor/s.cols))===1))
+          hint='紧邻公园，住宅还需相邻水塔'
+      }else{
+        progress+=paid?' · 刚花 '+paid.cost+' 格':' · 园边住宅 1 格'
+        if(s.phase==='map'&&!paid&&s.tiles[s.cursor]!=='rock')hint='选地后确认，水塔和公园放斜对角'
+      }
+    }else{
+      // 忽略时间，用一次交一杯算最省开支。若还没钱升级，必须先单榨一杯。
+      const due=s.target-s.score,missing=Math.max(0,due-s.goods)
+      const first=Number(missing>0&&!s.goods&&s.coins<s.upgrade.price)
+      const cost=due+(s.level?2*Math.ceil(missing/2):
+        Math.min(2*missing,1+2*(first+Math.ceil((missing-first)/2))))
+      const double=Math.min(due,2)*s.recipe
+      if(cost>b.left){
+        progress+=' · 至少还需 '+cost+' 格'
+        hint='预算已不够交完，重来时交首单后升级'
+      }else{
+        progress+=' · '+(s.selected===3&&s.level?'精酿已升级':action.cost?next:'采果免费')
+        if(!s.pending&&!(s.error&&s.age<1.45)){
+          if(s.order.premium)hint='按 ↓ 换小单，一杯也能交一单'
+          else if(s.goods)hint='到交单处确认，每单交一杯'
+          else if(!s.level&&due>1&&s.upgrade.available)hint='去精酿，花 6 币升级后能一次榨两杯'
+          else if(!s.level&&due===1)hint=s.raw>=s.recipe?'只差一单，直接榨汁交单':'只差一单，凑两份果再榨汁'
+          else if(!s.serial)hint='先确认采果，凑两份榨汁交首单'
+          else if(s.level&&s.raw<double)hint=s.regrow>0&&s.selected===0?
+            '等果树再生，凑满 '+double+' 份再榨':'继续采果，攒 '+double+' 份再开机'
+          else if(s.level)hint=due===1?'最后一杯，榨汁再交单':'开机一次榨两杯，分两单交'
+        }
+      }
+    }
+  }
+  return {...s,hint,goal:{summary:rule.summary,progress,complete:b.complete,baseStatus:b.baseStatus}}
+}
+
+function guestStoryView(s,rule){
+  const k=s.consequence
+  const ticket='余 '+k.balance+' 券'
+  let hint=s.hint,progress=ticket
+  if(s.status!=='playing'){
+    progress+=s.status==='won'?' · 已送达':' · 送信中断'
+  }else if(s.phase==='choice'){
+    const i=s.selected,other=1-i,side=i?'左':'右'
+    const entry=k.entries[i],risk=s.options[i].warning,both=risk&&s.options[other].warning
+    const waived=k.entries.find(e=>e.mercy)
+    if(both){
+      progress+=' · 两边都有风险'
+      hint='两条路都会失败，重来时留油并照顾两人'
+    }else if(!entry.allowed){
+      progress+=' · 选'+k.entries[other].name+'补券'
+      hint='缺券，选'+side+'边的'+k.entries[other].name+'再确认'
+    }else if(waived){
+      progress+=' · '+waived.name+'救急免券'
+      if(!s.confirming)hint=risk?'这条有险，选'+side+'边可免券':entry.name+'是安全选择，本次免券'
+    }else{
+      progress+=' · '+(!k.last?'换人补满':entry.label)
+      if(!s.confirming&&!s.cancelled&&!risk&&!k.last)hint='左右选人，确认看后果，保住两人的心'
+    }
+  }else if(s.phase==='reply'){
+    const p=k.preview
+    progress+=' · '+(!s.selected&&s.revisions?'改口不扣券':p.cost?'继续花 1 券':p.gain?'继续补 1 券':p.mercy?'救急免券':'继续不扣券')
+    if(!s.confirming&&s.ending&&!s.ending.won)hint=s.revisions?'收下结局会失败，向左可改口':'改口已用完，即将结束本局'
+  }
+  return {...s,hint,goal:{summary:rule.summary,progress,complete:s.status==='won',baseStatus:s.status}}
+}
+
+export function wrapGuest(createScene){
+  if(typeof createScene!=='function')throw TypeError('换个规矩需要场景工厂')
+  return function createGuest(config){
+    if(config?.challenge!=='guest')return createScene(config)
+    const {challenge,...base}=config
+    const rule=guestSpec(base,true)
+    if(!rule||Array.isArray(config))throw RangeError('换个规矩仅支持先园后宅、合批榨汁和送信连选券，请检查配置')
+    const story=base.engine==='story',town=base.engine==='settle'
+    const raw=createScene(base)
+    if(!['step','draw','snapshot','reset'].every(k=>typeof raw?.[k]==='function'))
+      throw TypeError('场景缺少操作、绘制、快照或重开接口')
+    const original=raw.snapshot()
+    if(original.target!==base.target||original.goal||original.budget||original.consequence||
+       story&&(!original.committed||!original.people||original.phase!=='choice'))
+      throw Error('需要匹配的原始场景，请勿叠加挑战')
+    const get=()=>raw
+    const layer=story?guestLayers.withConsequence(get)(base):
+      guestLayers.wrapBudget(get)({...base,challenge:'budget'})
+    const view=story?s=>guestStoryView(s,rule):s=>guestBudgetView(s,town,rule)
+    return {...raw,...layer,
+      ...(typeof raw.audio==='function'?{audio:(...args)=>raw.audio(...args)}:{}),
+      snapshot(){return view(layer.snapshot())}
+    }
+  }
+}

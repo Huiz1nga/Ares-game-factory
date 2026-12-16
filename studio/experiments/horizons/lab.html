@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'self'">
+<title>渡口试验所 · 六种小局</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2e8;color:#132f34;font:16px/1.65 system-ui,"Microsoft YaHei UI",sans-serif}
+main{max-width:1050px;margin:auto;padding:36px 24px}
+header,nav,.pair,.meter,.tail,.storyline{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-bottom:1px solid #b0c3b8;padding-bottom:15px}
+mark{padding:3px 11px;background:#e6deca;color:#304244;border-radius:7px;font-size:13px}
+h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:.08em}
+h1:before{content:'◒ ';color:#d26431}
+nav{margin:22px 0;flex-wrap:wrap;gap:6px}
+button,select,input{font:inherit}
+button,select{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid #c0cabb;color:inherit;background:#fcfbf4;padding:7px 14px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f77438;outline-offset:2px}
+nav button{flex:1;white-space:nowrap;font-size:15px;font-weight:650}
+nav button[aria-pressed=true],button:active{background:#104b46;color:#fff;border-color:#104b46}
+section{display:grid;grid-template-columns:46fr 54fr;gap:0;border-radius:24px;overflow:hidden;background:#fffdf5;box-shadow:0 8px 42px #3246250e}
+article,aside{padding:32px}
+article>p{line-height:1.75;margin:10px 0 16px;color:#436164}
+h2{font-size:26px;line-height:1.25}
+label{display:flex;align-items:center;gap:10px;margin:12px 0;justify-content:space-between;flex-wrap:wrap}
+select{max-width:100%;background:#f5f5ed;font-weight:600}
+input[type=range]{accent-color:#087466;min-width:100%;margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:#087466}
+#controls label>span{font-weight:650}
+#reset{margin-top:16px;border-radius:30px}
+aside{background:#123d43;color:#ecf6ed;display:flex;flex-direction:column;justify-content:center}
+aside h2{color:#ffe38c;font-size:29px;margin:8px 0}
+#graph{margin:26px 0;min-height:112px}
+.meter{margin:15px 0}
+.meter span{flex:0 0 69px;font-size:14px}
+.meter i{display:block;flex:1;background:#36575a;height:12px;border-radius:9px;position:relative}
+.meter b{height:12px;background:#6ed9ac;display:block;border-radius:9px}
+.meter em{font-style:normal;width:72px;text-align:right;color:#ffd77b}
+.storyline{flex-wrap:wrap;gap:7px}
+.storyline span{background:#20545a;border-radius:10px;padding:6px 12px;font-weight:600}
+#compare{padding-top:16px;border-top:1px solid #41706f;color:#ffe391}
+.tail{align-items:start;justify-content:space-between;margin-top:23px;font-size:14px;color:#476361;flex-wrap:wrap}
+.tail p{flex:2;min-width:210px}.tail small{flex:1;min-width:184px}
+#pulse{touch-action:none;user-select:none;background:#ffdc7b;border-color:#d2a636;font-weight:700;display:block;width:100%;margin-top:12px}
+#rail{display:block;position:relative;overflow:hidden;background:#d5e6df;height:18px;border-radius:6px; margin-top:16px}
+#rail:before,#rail:after{position:absolute;content:'';width:4px;height:100%;background:#1e7266;left:40%}#rail:after{left:73.33%}
+#pin{position:absolute;height:18px;width:8px;background:#f36c3a;left:0}
+@media(max-width:730px){body{font-size:15px;line-height:1.5}article>p{line-height:1.55;margin:6px 0 10px}label{gap:3px;margin:8px 0}nav{gap:4px}.meter{margin:8px 0}.tail p{min-width:250px}#reset{margin-top:6px}#compare{padding-top:8px}#graph{margin:10px 0}#pulse{margin-top:6px}#rail{margin-top:9px}main{padding:15px 10px}section{grid-template-columns:1fr}article,aside{padding:14px}h1{font-size:22px}h2,aside h2{font-size:22px}nav button{flex:1 0 29%;font-size:14px;padding:6px 4px}nav{margin:13px 0}#graph{margin:8px 0;min-height:42px}mark{font-size:12px}.tail{margin-top:16px}}
+</style>
+<main>
+<header><h1>渡口试验所</h1><mark>离线 · 六种小局</mark></header>
+<nav aria-label="切换试验"></nav>
+<section><article>
+<h2 id="title"></h2><p id="intro"></p><div id="controls"></div>
+<button id="reset">恢复初值</button>
+</article>
+<aside aria-live="polite"><span id="label"></span><h2 id="result"></h2><p id="reason"></p>
+<div id="graph"></div><p id="compare"></p></aside></section>
+<div class="tail"><p id="boundary"></p><small id="sources"></small></div>
+</main>
+<script src="./lab.js"></script></html>

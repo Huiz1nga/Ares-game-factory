@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>造场 · 双版试玩</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./audit.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 16 18 7l15 9-15 9zM3 22l15 9 15-9M3 10l15 9 15-9"/>
+      </svg>
+      <b>造场</b><span class="divider"></span>双版试玩
+    </div>
+    <div class="row"><a id="return" href="/">返回首页</a><div id="mode" role="status">本机运行</div></div>
+  </header>
+  <main id="app" tabindex="-1"><p class="note">正在准备试玩环境…</p></main>
+  <noscript>请在浏览器中启用脚本。</noscript>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

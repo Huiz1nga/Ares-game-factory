@@ -1,0 +1,17 @@
+// Auto-generated from verified public summaries. Only source linkage, concepts and numeric spans.
+export const references = new Map([
+[244450,["1q2ag0w","024ad1a6a002c8ca209213e9e9fb50c526f49e2c857bbe15c4c9aaa2e623653c",296,[["profile",2522,12],["progressPanel",2431,180]]]],
+[396900,["1femlwj","fe4104c979dc68ededb6a68c7b56234efae76acba3e58cfd395d12a2dbee3022",295,[["profile",1632,12]]]],
+[559650,["1okyu6z","07aeaa3f66a5a54e4233bf8c71622c3ea1734633cbf34cbd269d1c60dca35a05",136,[["account",2775,21]]]],
+[1206560,["ee1bps","9b4763fe36932728b44765e88cb8c105632c09f98ae9e99709052395d87ab110",292,[["cells",59,10]]]],
+[1274570,["1960bnc","23e787ea672abc25de38698c3d67fa7ac89a52f6b8ac9a0bdbf396fa4527a9ff",151,[["progressPanel",1714,180]]]],
+[2192620,["r89kp1","da70d80f24c1b05c500b9fc3b667f9b1cc01b39019440fd397a34c4800310885",297,[["noChoice",165,10]]]],
+[3174070,["1p0rkwu","33b0419b9b88985f244d13c3cf66f417b2162dc200ec3af609e445fd49d54772",176,[["account",1181,10],["progressPanel",1750,180]]]],
+[3328490,["180ily3","33fd80ec4d84e8387739c01a4d637d5e6e6066c1ef77432518fc9aa43513caaf",198,[["ground",40,14],["schedule",116,21]]]],
+[3533730,["1jgo56g","e9d2eb3641090f84bd39e99236df9c50f063446ce0d197345e28189c79239bb9",226,[["immediate",123,15]]]],
+[3673150,["5y2ie1","c078b93751a0a7404243080daf9a2d9dd15620a0d246905da2ea5c52d105d8a7",142,[["progressPanel",945,180]]]],
+[3959890,["1m3jdl5","e069b5234590ff9513a2a91ece63ad1d4fbaae3c9c90887f3efe176fba0bf095",226,[["immediate",31,9]]]],
+[5188230,["1npd5de","82446969582c348eda7b2dd2fedc394a42b29bd66fd08febb952e1b858cc2050",263,[["lock",96,10]]]],
+[5377410,["1or1qsk","b1d6526c9c53f33c69938f8e61ac726406110f41abbe8993074fffe9cb654dd7",275,[["anchored",90,25]]]],
+[5381450,["1nfki2n","b456c8c51628381315855c3f2923dd87c4eae91b3a58b1cde622931c081712f8",177,[["cells",11,11],["population",78,14]]]]
+])

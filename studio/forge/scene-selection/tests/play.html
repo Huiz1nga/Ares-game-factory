@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>山海剧场 · 一局两景</title>
+<style>
+/*STYLE*/
+*{box-sizing:border-box}
+body{margin:0;background:#111a22;color:#eef5f6;font:15px/1.55 system-ui,'Microsoft YaHei',sans-serif;color-scheme:dark}
+main{max-width:1580px;padding:18px;margin:auto}h1,h2,p{margin:0}
+header,nav{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:24px;letter-spacing:.1em;color:#ffddac}
+nav{gap:8px}
+nav select,nav button{border:1px solid #48616c;background:#1b303e;border-radius:10px;padding:8px;color:inherit;font:inherit;min-height:42px}
+nav button{color:#152c36;background:#a8ece0;font-weight:700;border:0;padding:8px 15px}
+h2{font-size:15px;margin:8px 0;color:#bee1de}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:13px}
+section>div{min-width:0}
+#other{display:block;width:100%;height:auto;border-radius:17px;aspect-ratio:16/9}
+p{color:#aec4cd;font-size:14px;margin-top:10px}
+@media(max-width:850px){
+ main{padding:10px}header,nav{gap:6px}h1{font-size:18px}
+ nav{justify-content:flex-start}nav select,nav button{font-size:13px;padding:4px 6px;min-height:38px}
+ section{grid-template-columns:1fr;margin-top:3px;gap:6px}
+ h2{margin:4px 1px;font-size:13px}
+ #other{border-radius:10px}
+ p{font-size:12px}
+}
+@media(max-width:380px){
+  header{display:block;position:relative}h1{height:40px}
+  nav button{position:absolute;top:0;right:0}nav select{flex:1;min-width:0}
+  #engine{flex:1.45}
+}
+</style>
+<main>
+<header>
+<h1>山海剧场</h1>
+<nav>
+<select id="engine" aria-label="玩法"><option value="quest">浮岛寻星</option><option value="story">夜渡信局</option></select>
+<select id="world" aria-label="场景"><option value="ink">水墨</option><option value="alpine">雪岭</option><option value="dusk">沙海</option><option value="neon">夜城</option></select>
+<select id="look" aria-label="画法"><option value="">原画</option><option value="mono">黑白</option><option value="paper">纸本</option><option value="deep">幽夜</option></select>
+<select id="pattern" aria-label="分支"><option value="sweep">顺行</option><option value="switch">折返</option><option value="pulse">疏密</option></select>
+<button id="swap">互换画面</button>
+</nav>
+</header>
+<section>
+<div><h2 id="first"></h2><div id="mount"></div></div>
+<div><h2 id="second"></h2><canvas id="other" width="960" height="540" aria-label="同步对照"></canvas></div>
+</section>
+<p>两幅画共用同一局。用第一幅的控件操作，互换画面保留进度。改下拉选项会重新开局。</p>
+</main>
+<script>
+'use strict'
+/*MODULES*/
+const $=q=>document.querySelector(q)
+function config(){
+  return {engine:$('#engine').value,world:$('#world').value,feel:'flow',seed:734,target:5,difficulty:'normal',
+    pattern:$('#pattern').value,...$('#look').value?{look:$('#look').value}:{}}
+}
+let player,side=true,did=false,last,other
+const dest=$('#other').getContext('2d',{alpha:false})
+function labels(){
+  const next=did?'B · '+other:'A · 未启用候选'
+  $('#first').textContent=(side?next:'A · 现版')+'　试玩'
+  $('#second').textContent=(side?'A · 现版':next)+'　同帧'
+  $('#swap').disabled=!did
+}
+function paired(c){
+  const selection=selectScene(c,{still:matchMedia('(prefers-reduced-motion:reduce)').matches})
+  other=selection?.summary
+  // Two local post-processing clocks, one logical state. Capture the raw scene
+  // before either decorator. Render without stepping on each side change.
+  let raw
+  const original=decorate(core=>(raw=games[c.engine](core)))(c)
+  const alternate=decorate(()=>({step(){},draw:ctx=>raw.draw(ctx),reset(){},snapshot:()=>raw.snapshot()}),
+    true,selection&&{drawScene(ctx,scene,t){did=selection.drawScene(ctx,scene,t)}})(c)
+  return {
+    step(dt,keys){original.step(dt,keys);alternate.step(dt,keys)},
+    reset(){original.reset();alternate.reset()},
+    snapshot:()=>raw.snapshot(),
+    draw(ctx){
+      const old=did
+      did=false;last=()=>{original.draw(side?dest:ctx);alternate.draw(side?ctx:dest)}
+      last()
+      if(old!==did)labels()
+    }
+  }
+}
+function start(){
+  const names=$('#engine').value==='quest'?['委托','搭档','整备']:['同舟','寻信','补给']
+  Array.from($('#pattern').options).forEach((o,i)=>o.textContent=names[i])
+  player?.destroy()
+  did=false;last=null
+  player=mountPlayer($('#mount'),paired,config())
+  labels()
+}
+for(const s of document.querySelectorAll('select'))s.onchange=start
+// Pointer swap should not move keyboard focus away from the active game.
+$('#swap').onmousedown=e=>e.preventDefault()
+$('#swap').onclick=()=>{if(did){side=!side;last();labels()}}
+start()
+</script></html>

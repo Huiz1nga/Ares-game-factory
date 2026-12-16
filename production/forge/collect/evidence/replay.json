@@ -1,0 +1,805 @@
+{
+  "synthetic": true,
+  "source": "1d80b008698c48edb41a8541b4871c75d8a5e7be707dadb69b04f16d33065712",
+  "fps": 60,
+  "matrix": {
+    "configurations": 972,
+    "won": 972,
+    "lostOnPurpose": 972,
+    "unchangedIdle": 972,
+    "unresolved": [],
+    "five": {
+      "sweep": {
+        "n": 108,
+        "fastest": 368,
+        "median": 424,
+        "slowest": 544,
+        "maxTaps": 20,
+        "under60": 108
+      },
+      "pulse": {
+        "n": 108,
+        "fastest": 592,
+        "median": 712,
+        "slowest": 820,
+        "maxTaps": 28,
+        "under60": 108
+      },
+      "switch": {
+        "n": 108,
+        "fastest": 480,
+        "median": 850,
+        "slowest": 1120,
+        "maxTaps": 38,
+        "under60": 108
+      }
+    }
+  },
+  "examples": [
+    {
+      "win": {
+        "config": {
+          "engine": "collect",
+          "world": "alpine",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "feel": "flow",
+          "seed": 29,
+          "target": 5
+        },
+        "keys": [
+          [
+            46,
+            "left"
+          ],
+          [
+            64,
+            "left"
+          ],
+          [
+            82,
+            "action"
+          ],
+          [
+            124,
+            "right"
+          ],
+          [
+            142,
+            "right"
+          ],
+          [
+            160,
+            "right"
+          ],
+          [
+            178,
+            "right"
+          ],
+          [
+            196,
+            "up"
+          ],
+          [
+            214,
+            "action"
+          ],
+          [
+            256,
+            "down"
+          ],
+          [
+            274,
+            "action"
+          ],
+          [
+            316,
+            "left"
+          ],
+          [
+            334,
+            "action"
+          ],
+          [
+            376,
+            "left"
+          ],
+          [
+            394,
+            "up"
+          ],
+          [
+            412,
+            "action"
+          ]
+        ],
+        "turns": [
+          {
+            "frame": 82,
+            "cell": 8,
+            "event": "place",
+            "hp": 2,
+            "score": 1
+          },
+          {
+            "frame": 214,
+            "cell": 5,
+            "event": "place",
+            "hp": 2,
+            "score": 2
+          },
+          {
+            "frame": 274,
+            "cell": 12,
+            "event": "place",
+            "hp": 2,
+            "score": 3
+          },
+          {
+            "frame": 334,
+            "cell": 11,
+            "event": "place",
+            "hp": 2,
+            "score": 4
+          },
+          {
+            "frame": 412,
+            "cell": 3,
+            "event": "place",
+            "hp": 2,
+            "score": 5
+          }
+        ],
+        "status": "won",
+        "hp": 2,
+        "score": 5,
+        "tick": 412
+      },
+      "fail": {
+        "config": {
+          "engine": "collect",
+          "world": "alpine",
+          "pattern": "sweep",
+          "difficulty": "normal",
+          "feel": "flow",
+          "seed": 29,
+          "target": 5
+        },
+        "keys": [
+          [
+            46,
+            "action"
+          ],
+          [
+            88,
+            "up"
+          ],
+          [
+            106,
+            "action"
+          ]
+        ],
+        "turns": [
+          {
+            "frame": 46,
+            "cell": 10,
+            "event": "miss",
+            "hp": 1,
+            "score": 0
+          },
+          {
+            "frame": 106,
+            "cell": 3,
+            "event": "miss",
+            "hp": 0,
+            "score": 0
+          }
+        ],
+        "status": "lost",
+        "hp": 0,
+        "score": 0,
+        "tick": 106
+      },
+      "idle": {
+        "status": "playing",
+        "score": 0,
+        "turn": 0,
+        "hp": 2
+      }
+    },
+    {
+      "win": {
+        "config": {
+          "engine": "collect",
+          "world": "alpine",
+          "pattern": "pulse",
+          "difficulty": "normal",
+          "feel": "flow",
+          "seed": 29,
+          "target": 5
+        },
+        "keys": [
+          [
+            46,
+            "action"
+          ],
+          [
+            88,
+            "left"
+          ],
+          [
+            106,
+            "action"
+          ],
+          [
+            148,
+            "left"
+          ],
+          [
+            166,
+            "action"
+          ],
+          [
+            208,
+            "left"
+          ],
+          [
+            226,
+            "left"
+          ],
+          [
+            244,
+            "action"
+          ],
+          [
+            286,
+            "up"
+          ],
+          [
+            304,
+            "action"
+          ],
+          [
+            346,
+            "right"
+          ],
+          [
+            364,
+            "right"
+          ],
+          [
+            382,
+            "action"
+          ],
+          [
+            424,
+            "right"
+          ],
+          [
+            442,
+            "right"
+          ],
+          [
+            460,
+            "action"
+          ],
+          [
+            502,
+            "left"
+          ],
+          [
+            520,
+            "left"
+          ],
+          [
+            538,
+            "left"
+          ],
+          [
+            556,
+            "down"
+          ],
+          [
+            574,
+            "action"
+          ],
+          [
+            616,
+            "up"
+          ],
+          [
+            634,
+            "action"
+          ],
+          [
+            676,
+            "right"
+          ],
+          [
+            694,
+            "right"
+          ],
+          [
+            712,
+            "action"
+          ]
+        ],
+        "turns": [
+          {
+            "frame": 46,
+            "cell": 9,
+            "event": "pick",
+            "hp": 2,
+            "score": 0
+          },
+          {
+            "frame": 106,
+            "cell": 8,
+            "event": "pair",
+            "hp": 2,
+            "score": 1
+          },
+          {
+            "frame": 166,
+            "cell": 7,
+            "event": "pick",
+            "hp": 2,
+            "score": 1
+          },
+          {
+            "frame": 244,
+            "cell": 5,
+            "event": "pair",
+            "hp": 2,
+            "score": 2
+          },
+          {
+            "frame": 304,
+            "cell": 0,
+            "event": "pick",
+            "hp": 2,
+            "score": 2
+          },
+          {
+            "frame": 382,
+            "cell": 2,
+            "event": "pair",
+            "hp": 2,
+            "score": 3
+          },
+          {
+            "frame": 460,
+            "cell": 4,
+            "event": "pick",
+            "hp": 2,
+            "score": 3
+          },
+          {
+            "frame": 574,
+            "cell": 6,
+            "event": "pair",
+            "hp": 2,
+            "score": 4
+          },
+          {
+            "frame": 634,
+            "cell": 1,
+            "event": "pick",
+            "hp": 2,
+            "score": 4
+          },
+          {
+            "frame": 712,
+            "cell": 3,
+            "event": "pair",
+            "hp": 2,
+            "score": 5
+          }
+        ],
+        "status": "won",
+        "hp": 2,
+        "score": 5,
+        "tick": 712
+      },
+      "fail": {
+        "config": {
+          "engine": "collect",
+          "world": "alpine",
+          "pattern": "pulse",
+          "difficulty": "normal",
+          "feel": "flow",
+          "seed": 29,
+          "target": 5
+        },
+        "keys": [
+          [
+            46,
+            "left"
+          ],
+          [
+            64,
+            "action"
+          ],
+          [
+            106,
+            "left"
+          ],
+          [
+            124,
+            "action"
+          ],
+          [
+            166,
+            "action"
+          ],
+          [
+            208,
+            "left"
+          ],
+          [
+            226,
+            "action"
+          ]
+        ],
+        "turns": [
+          {
+            "frame": 64,
+            "cell": 8,
+            "event": "pick",
+            "hp": 2,
+            "score": 0
+          },
+          {
+            "frame": 124,
+            "cell": 7,
+            "event": "miss",
+            "hp": 1,
+            "score": 0
+          },
+          {
+            "frame": 166,
+            "cell": 7,
+            "event": "pick",
+            "hp": 1,
+            "score": 0
+          },
+          {
+            "frame": 226,
+            "cell": 6,
+            "event": "miss",
+            "hp": 0,
+            "score": 0
+          }
+        ],
+        "status": "lost",
+        "hp": 0,
+        "score": 0,
+        "tick": 226
+      },
+      "idle": {
+        "status": "playing",
+        "score": 0,
+        "turn": 0,
+        "hp": 2
+      }
+    },
+    {
+      "win": {
+        "config": {
+          "engine": "collect",
+          "world": "alpine",
+          "pattern": "switch",
+          "difficulty": "normal",
+          "feel": "flow",
+          "seed": 29,
+          "target": 5
+        },
+        "keys": [
+          [
+            46,
+            "action"
+          ],
+          [
+            88,
+            "right"
+          ],
+          [
+            106,
+            "action"
+          ],
+          [
+            148,
+            "down"
+          ],
+          [
+            166,
+            "action"
+          ],
+          [
+            208,
+            "right"
+          ],
+          [
+            226,
+            "action"
+          ],
+          [
+            268,
+            "left"
+          ],
+          [
+            286,
+            "action"
+          ],
+          [
+            328,
+            "left"
+          ],
+          [
+            346,
+            "action"
+          ],
+          [
+            388,
+            "left"
+          ],
+          [
+            406,
+            "action"
+          ],
+          [
+            448,
+            "right"
+          ],
+          [
+            466,
+            "up"
+          ],
+          [
+            484,
+            "action"
+          ],
+          [
+            526,
+            "right"
+          ],
+          [
+            544,
+            "right"
+          ],
+          [
+            562,
+            "action"
+          ],
+          [
+            604,
+            "left"
+          ],
+          [
+            622,
+            "left"
+          ],
+          [
+            640,
+            "left"
+          ],
+          [
+            658,
+            "down"
+          ],
+          [
+            676,
+            "action"
+          ],
+          [
+            718,
+            "right"
+          ],
+          [
+            736,
+            "right"
+          ],
+          [
+            754,
+            "right"
+          ],
+          [
+            772,
+            "up"
+          ],
+          [
+            790,
+            "action"
+          ],
+          [
+            832,
+            "right"
+          ],
+          [
+            850,
+            "down"
+          ],
+          [
+            868,
+            "action"
+          ]
+        ],
+        "turns": [
+          {
+            "frame": 46,
+            "cell": 1,
+            "event": "pick",
+            "hp": 2,
+            "score": 0
+          },
+          {
+            "frame": 106,
+            "cell": 2,
+            "event": "swap",
+            "hp": 2,
+            "score": 0
+          },
+          {
+            "frame": 166,
+            "cell": 7,
+            "event": "pick",
+            "hp": 2,
+            "score": 0
+          },
+          {
+            "frame": 226,
+            "cell": 8,
+            "event": "swap",
+            "hp": 2,
+            "score": 0
+          },
+          {
+            "frame": 286,
+            "cell": 7,
+            "event": "pick",
+            "hp": 2,
+            "score": 0
+          },
+          {
+            "frame": 346,
+            "cell": 6,
+            "event": "swap",
+            "hp": 2,
+            "score": 1
+          },
+          {
+            "frame": 406,
+            "cell": 5,
+            "event": "pick",
+            "hp": 2,
+            "score": 1
+          },
+          {
+            "frame": 484,
+            "cell": 1,
+            "event": "swap",
+            "hp": 2,
+            "score": 2
+          },
+          {
+            "frame": 562,
+            "cell": 3,
+            "event": "pick",
+            "hp": 2,
+            "score": 2
+          },
+          {
+            "frame": 676,
+            "cell": 5,
+            "event": "swap",
+            "hp": 2,
+            "score": 3
+          },
+          {
+            "frame": 790,
+            "cell": 3,
+            "event": "pick",
+            "hp": 2,
+            "score": 3
+          },
+          {
+            "frame": 868,
+            "cell": 9,
+            "event": "swap",
+            "hp": 2,
+            "score": 5
+          }
+        ],
+        "status": "won",
+        "hp": 2,
+        "score": 5,
+        "tick": 868
+      },
+      "fail": {
+        "config": {
+          "engine": "collect",
+          "world": "alpine",
+          "pattern": "switch",
+          "difficulty": "normal",
+          "feel": "flow",
+          "seed": 29,
+          "target": 5
+        },
+        "keys": [
+          [
+            46,
+            "action"
+          ],
+          [
+            88,
+            "left"
+          ],
+          [
+            106,
+            "down"
+          ],
+          [
+            124,
+            "action"
+          ],
+          [
+            166,
+            "right"
+          ],
+          [
+            184,
+            "action"
+          ],
+          [
+            226,
+            "left"
+          ],
+          [
+            244,
+            "action"
+          ]
+        ],
+        "turns": [
+          {
+            "frame": 46,
+            "cell": 1,
+            "event": "pick",
+            "hp": 2,
+            "score": 0
+          },
+          {
+            "frame": 124,
+            "cell": 5,
+            "event": "miss",
+            "hp": 1,
+            "score": 0
+          },
+          {
+            "frame": 184,
+            "cell": 6,
+            "event": "pick",
+            "hp": 1,
+            "score": 0
+          },
+          {
+            "frame": 244,
+            "cell": 5,
+            "event": "miss",
+            "hp": 0,
+            "score": 0
+          }
+        ],
+        "status": "lost",
+        "hp": 0,
+        "score": 0,
+        "tick": 244
+      },
+      "idle": {
+        "status": "playing",
+        "score": 0,
+        "turn": 0,
+        "hp": 2
+      }
+    }
+  ]
+}

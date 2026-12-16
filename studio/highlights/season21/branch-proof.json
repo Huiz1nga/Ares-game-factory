@@ -1,0 +1,210 @@
+{
+  "secondsPerTick": 0.016666666666666666,
+  "invalidRejected": [
+    "label-too-long",
+    "empty-input",
+    "second-change",
+    "identical"
+  ],
+  "rows": [
+    {
+      "id": "clip-113",
+      "goal": "第六拍接上，别断连",
+      "predicate": "(s,b)=>s.combo>b.combo&&s.misses===b.misses",
+      "miss": "(s,b)=>s.misses>b.misses",
+      "key": "sixth",
+      "impact": [
+        "进度 2/5 · 余心 3",
+        "进度 1/5 · 余心 2"
+      ],
+      "frame": 138,
+      "leadTicks": 370,
+      "branchTicks": 92,
+      "decision": {
+        "from": 414,
+        "through": 418,
+        "primary": [
+          [
+            1,
+            5
+          ]
+        ],
+        "secondary": [
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "main",
+          "label": "再点左",
+          "firstHit": 414,
+          "missAt": null,
+          "achieved": true,
+          "visible": {
+            "score": 2,
+            "combo": 6,
+            "hits": 6,
+            "lives": 3,
+            "misses": 0,
+            "last": "perfect"
+          },
+          "hash": "1f0778e207b11d65a8bf4319b3b0fb722236bcf5edb427a5646f7086156efc88",
+          "rgba": "4b70a2ca4eeb3d8e832c9acdb9bd5c1c639ac008610cc243d8991851b086bbed"
+        },
+        {
+          "path": "other",
+          "label": "换到右",
+          "firstHit": null,
+          "missAt": 414,
+          "achieved": false,
+          "visible": {
+            "score": 1,
+            "combo": 0,
+            "hits": 5,
+            "lives": 2,
+            "misses": 1,
+            "last": "wrong"
+          },
+          "hash": "24d88d3296dda74bb7f9233e01f051794948bb550fef04102b626c71f430b084",
+          "rgba": "a8ba8db8c503e84420991bf3bc2a774bcd5f91fa72c62fb3fe8c236ceac73277"
+        }
+      ],
+      "continued": true
+    },
+    {
+      "id": "clip-114",
+      "goal": "三颗心送到第一封信",
+      "predicate": "(s,b)=>s.score>b.score&&s.lives===b.lives",
+      "miss": "(s,b)=>s.lives<b.lives",
+      "key": "post",
+      "impact": [
+        "进度 1/5 · 余心 3",
+        "进度 0/5 · 余心 2"
+      ],
+      "frame": 60,
+      "leadTicks": 224,
+      "branchTicks": 174,
+      "decision": {
+        "from": 263,
+        "through": 284,
+        "primary": [
+          [
+            4,
+            22
+          ]
+        ],
+        "secondary": [
+          [
+            8,
+            22
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "main",
+          "label": "从上边绕",
+          "firstHit": 357,
+          "missAt": null,
+          "achieved": true,
+          "visible": {
+            "score": 1,
+            "x": 8,
+            "y": 0,
+            "lives": 3,
+            "exposed": 0,
+            "event": "mail"
+          },
+          "hash": "aa556afb0836092ee474392769a4faaa16d600d1cb29cd9c889ac6630f7ea0f2",
+          "rgba": "5019f5f9db956cdd7f959e053e947706406e22c4d7a4a9ec33196f6be659a42f"
+        },
+        {
+          "path": "other",
+          "label": "从下边绕",
+          "firstHit": null,
+          "missAt": 319,
+          "achieved": false,
+          "visible": {
+            "score": 0,
+            "x": 0,
+            "y": 2,
+            "lives": 2,
+            "exposed": 7,
+            "event": "far"
+          },
+          "hash": "d925782109d86a12510f7e3f358b92cb2d0fc668e8e50db3c573c2074ff17262",
+          "rgba": "b19449ff8cc71dd3c2b7ede3b0a2828f00ccc79a4643edf937a9667f2c9475d7"
+        }
+      ],
+      "continued": true
+    },
+    {
+      "id": "clip-115",
+      "goal": "打穿右边空当，拿第三分",
+      "predicate": "(s,b)=>s.score>b.score&&s.last?.reply===1",
+      "miss": "(s,b)=>s.hp<b.hp",
+      "key": "line",
+      "impact": [
+        "进度 3/5 · 余心 3",
+        "进度 2/5 · 余心 2"
+      ],
+      "frame": 147,
+      "leadTicks": 624,
+      "branchTicks": 148,
+      "decision": {
+        "from": 669,
+        "through": 673,
+        "primary": [
+          [
+            18,
+            5
+          ]
+        ],
+        "secondary": [
+          [
+            16,
+            5
+          ]
+        ]
+      },
+      "results": [
+        {
+          "path": "main",
+          "label": "向右加回击",
+          "firstHit": 735,
+          "missAt": null,
+          "achieved": true,
+          "visible": {
+            "score": 3,
+            "hp": 3,
+            "shots": 3,
+            "reason": "winner",
+            "reply": 1
+          },
+          "hash": "4a4c7a2535b6871102a4f181ecc9313639266db2992f7c5ddc90a93f0559fb04",
+          "rgba": "43c91c543d25e6b42534a60febfa45a670e80c1a0d4ce3a2e83b83f31091be55"
+        },
+        {
+          "path": "other",
+          "label": "只点回击",
+          "firstHit": null,
+          "missAt": 735,
+          "achieved": false,
+          "visible": {
+            "score": 2,
+            "hp": 2,
+            "shots": 3,
+            "reason": "caught",
+            "reply": -1
+          },
+          "hash": "38e45526feff53df9607e12d833a7f1498e7c817a1063379543dff87f92a6888",
+          "rgba": "6462c3df185d41262be7a3c8e3d26a9ea3be30bbc69c6f468d71c9b3e3f21d72"
+        }
+      ],
+      "continued": true
+    }
+  ]
+}

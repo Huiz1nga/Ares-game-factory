@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c121a">
+<title>这局你来破 · 造场</title>
+<link rel="stylesheet" href="./screen.css">
+</head>
+<body>
+<main inert>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M1 1h29v5L12 20h17v5H1v-5L19 6H1zM1 9h10L1 17z"/></svg>造场<span>交互放映室</span></div>
+  <div class="credit">造场出品 · 团队实机</div>
+  <button id="desk">打开工作台 ↗</button>
+</header>
+<section class="story">
+ <div class="screen">
+   <div class="art">
+     <video id="film" aria-label="造场实机片段" muted playsinline preload="metadata" disablepictureinpicture></video>
+     <img id="cut" alt="做选择之前的游戏局面" hidden>
+   </div>
+   <div class="transport">
+     <button id="toggle" aria-label="暂停" title="暂停">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 3h4v14H5zM12 3h4v14h-4z"/><path class="play" d="M5 2l13 8L5 18z"/></svg>
+     </button>
+     <div class="timeline" aria-hidden="true"><i></i><b></b></div>
+     <span id="time"></span>
+     <button id="freeze">停在选择前</button>
+   </div>
+ </div>
+ <div class="answer">
+   <div class="category" id="category"></div>
+   <h1 id="question" aria-live="polite"></h1>
+   <p id="hint"></p>
+   <div class="buttons">
+    <button class="pick" data-side="a"><i>A</i><b></b><span>↗</span></button>
+    <button class="pick" data-side="b"><i>B</i><b></b><span>↗</span></button>
+   </div>
+   <div class="assignment"><b>挑战</b><span id="task"></span></div>
+   <div class="actions"><button id="enter">亲自接手，做我的版本 ↗</button><button id="save">存挑战版 ↓</button></div>
+ </div>
+</section>
+<section class="episodes" aria-label="选择实机">
+  <div class="tabs"><div class="tabs-list" role="group" aria-label="选择主题">
+   <!-- Chapters are built from the same ordered program as the three visible films. -->
+  </div><span id="counter" aria-hidden="true"></span></div>
+  <div id="list"></div>
+</section>
+<footer><span>先选一边看结果，亲自接手才算完成。挑战文件离线也能玩。</span><button id="inbox">打开朋友的版本 ↗</button></footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

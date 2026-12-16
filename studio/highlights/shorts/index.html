@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1119">
+<title>三局一刻 · 造场</title><link rel="stylesheet" href="./shorts.css">
+<script src="./reels.js" defer></script><script src="./player.js" defer></script></head>
+<body>
+<header><nav><a class="brand" href="../index.html"><i aria-hidden="true"></i>造场</a><a href="../index.html">← 发现</a><button id="theme">浅色</button></nav></header>
+<main>
+ <div class="series" aria-label="选择竖屏精选"></div>
+ <section class="stage" aria-label="竖屏游戏实录">
+  <button id="movie" aria-label="播放"><video id="video" playsinline muted disablepictureinpicture preload="metadata"></video><i id="playmark" hidden></i></button>
+  <div class="transport"><button id="play">暂停</button><time id="pos">0:00</time>
+  <input aria-label="视频进度" id="seek" type="range" min="0" max="660" value="0">
+  <time id="length">0:22</time><button id="sound" aria-pressed="false" hidden>开声音</button><button id="fs" aria-label="全屏">⛶</button></div>
+ </section>
+ <section class="intro">
+  <p class="stamp">造场出品 <span> / </span> 实机回放 <span> / </span> <b id="episode"></b></p>
+  <h1></h1><p id="copy"></p>
+ </section>
+ <section class="chapters">
+  <div id="list" aria-label="选一局"></div>
+  <div id="versions" hidden aria-label="选择创作起点"><a></a><a></a></div>
+  <a id="join">换我来选 <b>↗</b></a>
+  <p class="sub" id="note">进入原局，从这个选择发生的时刻接手。</p>
+  <p role="status" hidden id="error"></p>
+ </section>
+</main></body></html>

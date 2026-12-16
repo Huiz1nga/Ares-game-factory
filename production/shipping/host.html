@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>造场 · 雪山果汁铺联调</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b252a;color:#f1f5e9;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(100% - 32px,820px);margin:0 auto;padding:22px 0}
+header,section,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:16px}
+h1,p{margin:0}h1{font-size:21px;letter-spacing:.04em}header span{color:#9ac9bd;font-size:13px}
+button,select{background:#1d4045;color:#f1f5e9;border:1px solid #386068;border-radius:10px;min-height:41px;font:inherit;font-weight:600;cursor:pointer;padding:0 14px}
+button[aria-pressed="true"]{background:#a3ebc7;color:#0d352d;border-color:#a3ebc7}button:disabled,select:disabled{cursor:progress;opacity:.7}
+button:focus-visible,select:focus-visible{outline:3px solid #ffd575;outline-offset:2px}
+section{margin-bottom:14px;flex-wrap:wrap}.row{gap:7px}label{color:#aed2c8;font-size:13px}
+#stage{border-radius:19px;overflow:hidden;background:#15393c}iframe{display:block;border:0;width:100%;height:640px}footer{margin-top:13px;color:#a4ccc1;font-size:13px;flex-wrap:wrap}#notice{color:#efcf86}
+@media(max-width:615px){body{font-size:14px}main{width:min(100% - 20px,820px);padding:14px 0}h1{font-size:18px}header{margin-bottom:12px}section{gap:8px}section .row{width:100%}section .row>*{flex:1}section label{flex:0 0 auto!important}
+button,select{padding:0 8px;min-height:39px}#stage{border-radius:14px}footer{gap:3px;font-size:12px}header span{font-size:12px}}
+</style></head><body>
+<main>
+<header><h1>造场 · 本机试玩</h1><span>雪山果汁铺　/　版本联调</span></header>
+<section>
+<div class="row"><button data-version="v1">原版　3 单</button><button data-version="v2">二创　5 单</button></div>
+<div class="row"><label for="target">临时试改</label><select id="target"><option value="3">3 单</option><option value="5">5 单</option><option value="7">7 单</option></select><button id="apply">试一局</button><button id="restore">恢复本版</button></div>
+</section>
+<div id="stage"></div>
+<footer><p id="status" role="status">正在读取试玩包…</p><p id="notice"></p></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const controls=[...document.querySelectorAll('button,select')]
+let active=null, busy=false, disposals=0, timeouts=0, requests=0
+const keys=['asset_map','game_code','game_config','game_metadata','persistent_storage_config','task_plan']
+function boot(config,mode) {
+  const post=(type,data={})=>window.parent.postMessage({type,...data},'*')
+  let session, size
+  function forward(e) {post('state',{state:e.detail})}
+  function close(e) {
+    if(e.source!==window.parent || e.data?.type!=='close')return
+    window.removeEventListener('message',close)
+    window.removeEventListener('zaochang:state',forward)
+    size?.disconnect()
+    session?.destroy()
+    post('destroyed')
+  }
+  try {
+    window.gameConfig=Object.freeze(config)
+    window.addEventListener('message',close)
+    window.addEventListener('zaochang:state',forward)
+    session=window.run(mode)
+    size=new ResizeObserver(()=>post('height',{value:document.body.offsetHeight}))
+    size.observe(document.body)
+    post('ready')
+  } catch {post('failed')}
+}
+function srcdoc(play,config,mode) {
+  const data=JSON.stringify(config).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029')
+  const startup='<script>('+boot.toString()+')('+data+','+JSON.stringify(mode)+')<\/script>'
+  return play.game_code.replace('</body>',()=>startup+'</body>')
+}
+function status() {
+  const a=active,s=a.state
+  $('status').textContent=a.version+' · '+(a.mode==='preview'?'临时试改':'原包')+'　'+s.score+'/'+s.target+' 单　'+s.coins+' 币　'+(s.status==='won'?'已结算':s.status==='lost'?'已收市':'营业中')
+  $('notice').textContent='只取 play　已退出 '+disposals+' 局'+(timeouts?'　强制移除 '+timeouts+' 局':'')
+  $('stage').dataset.session=JSON.stringify({version:a.version,mode:a.mode,disposals,timeouts,requests})
+}
+window.addEventListener('message',event=>{
+  const a=active
+  if(!a || event.source!==a.frame.contentWindow || event.origin!=='null')return
+  const msg=event.data
+  if (msg?.type==='state' && msg.state) {a.state=msg.state;status()}
+  if (msg?.type==='ready' && a.state) a.ready?.()
+  if (msg?.type==='height' && Number.isInteger(msg.value) && msg.value>0 && msg.value<3000) a.frame.style.height=msg.value+'px'
+  if (msg?.type==='destroyed') a.closed?.(true)
+  if (msg?.type==='failed') a.failed?.(new Error('游戏未能启动'))
+})
+async function dispose() {
+  const old=active
+  if (!old)return
+  const acknowledged=await new Promise(resolve=>{
+    const timeout=setTimeout(()=>resolve(false),1200)
+    old.closed=value=>{clearTimeout(timeout);resolve(value)}
+    old.frame.contentWindow.postMessage({type:'close'},'*')
+  })
+  if(acknowledged)disposals++
+  else timeouts++
+  old.frame.remove()
+  active=null
+}
+async function readPlay(version) {
+  requests++
+  const response=await fetch('/snow-juice/'+version+'/play.json.gz',{cache:'no-store',credentials:'omit'})
+  if (!response.ok) throw new Error('未找到试玩包')
+  const play=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json()
+  if (JSON.stringify(Object.keys(play).sort())!==JSON.stringify(keys) || play.game_metadata.game_id!=='snow-juice' ||
+      play.game_metadata.version!==version || typeof play.game_code!=='string' || !play.game_code.endsWith('</body></html>'))throw new Error('试玩包不匹配')
+  return play
+}
+async function load(version,override,fromCache=false) {
+  if (busy)return
+  busy=true
+  controls.forEach(c=>c.disabled=true)
+  try {
+    const play=fromCache ? active.play : await readPlay(version)
+    const config={...play.game_config}
+    if(override!==undefined) {
+      if(![3,5,7].includes(override))throw new Error('无效订单数')
+      config.target=override
+    }
+    await dispose()
+    const frame=document.createElement('iframe')
+    frame.setAttribute('sandbox','allow-scripts')
+    frame.setAttribute('title','雪山果汁铺')
+    const mode=override===undefined?'play':'preview'
+    const a=active={version,mode,play,frame}
+    const started=new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error('启动超时')),5000)
+      a.ready=()=>{clearTimeout(timer);resolve()}
+      a.failed=e=>{clearTimeout(timer);reject(e)}
+    })
+    frame.srcdoc=srcdoc(play,config,mode)
+    $('stage').replaceChildren(frame)
+    await started
+    $('target').value=String(config.target)
+    document.querySelectorAll('[data-version]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.version===version)))
+    frame.focus()
+  } catch(e) {
+    $('status').textContent=e.message
+    if(!active?.state){active?.frame.remove();active=null}
+  } finally {
+    busy=false
+    controls.forEach(c=>c.disabled=!active && !c.dataset.version)
+  }
+}
+document.querySelectorAll('[data-version]').forEach(button=>button.onclick=()=>load(button.dataset.version))
+$('apply').onclick=()=>load(active.version,Number($('target').value),true)
+$('restore').onclick=()=>load(active.version,undefined,true)
+load('v1')
+</script></body></html>

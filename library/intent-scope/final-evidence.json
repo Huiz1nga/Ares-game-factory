@@ -1,0 +1,8875 @@
+{
+  "summary": {
+    "locked": 64,
+    "firstPass": 62,
+    "finalPass": 64,
+    "initialFailures": [
+      "禁止联网，可是必须联网。",
+      "不一定要自动存档，别丢进度就行。"
+    ],
+    "held": 34,
+    "keptForReview": 20,
+    "beforeReady": 13,
+    "beforeReadyAmongProposed": 6,
+    "candidatesReady": 7,
+    "candidatesStopped": 23,
+    "separateContrast": 208,
+    "baselineReady": 192,
+    "identicalQuery": 202,
+    "heldContrast": 6,
+    "originalSamePlay": 48,
+    "heldFromReady": 6,
+    "recoveredSamePlay": 138,
+    "candidateSamePlay": 186,
+    "needsReview": 208,
+    "residual": 16
+  },
+  "sources": {
+    "index.mjs": "c48f982c938d144482449589ff61eb82bc3f37fc51d9f26b60e00ef09a450571",
+    "examples.json": "87e8dea91507ecfa442b4bc8b02240b5a65fbd6d98024ea1aa75e6e7e9c262db",
+    "criteria.md": "10859c0efa3dc17d130b1667fd6897928e4810460fee0a7673b65579a9dc335e",
+    "../../studio/forge/all.mjs": "07b270cc53770622aa7f918654acf30e20389b25bd9617256a7b5a3306fd5e59",
+    "../../studio/forge/language.mjs": "2732580ade694a500639d14556485c245d7166af47c8d2c22e03ef2bf8299dac",
+    "../../fusion/weave/catalog.mjs": "c1e6fcd3eb12c07b8ac288c2cb2bf0bead7326a8c64a988de58c33d98466f81f"
+  },
+  "locked": [
+    {
+      "text": "在河岸搭浮桥，不用修码头。",
+      "kind": "none",
+      "keep": [
+        "在河岸搭浮桥"
+      ],
+      "avoid": [
+        "修码头"
+      ],
+      "uncertain": [],
+      "candidateText": "在河岸搭浮桥",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "我想拼装钟楼但不要定时拆除",
+      "kind": "none",
+      "keep": [
+        "我想拼装钟楼"
+      ],
+      "avoid": [
+        "定时拆除"
+      ],
+      "uncertain": [],
+      "candidateText": "我想拼装钟楼",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "不喜欢数值碾压，更想靠走位躲开追兵。",
+      "kind": "none",
+      "keep": [
+        "更想靠走位躲开追兵"
+      ],
+      "avoid": [
+        "数值碾压"
+      ],
+      "uncertain": [],
+      "candidateText": "更想靠走位躲开追兵",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "画面要晨雾，操控要顺滑，玩法别做成消除。",
+      "kind": "none",
+      "keep": [
+        "画面要晨雾",
+        "操控要顺滑"
+      ],
+      "avoid": [
+        "消除"
+      ],
+      "uncertain": [],
+      "candidateText": "画面要晨雾，操控要顺滑",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "跑团请去掉掷骰子，保留玩家投票。",
+      "kind": "none",
+      "keep": [
+        "跑团",
+        "保留玩家投票"
+      ],
+      "avoid": [
+        "掷骰子"
+      ],
+      "uncertain": [],
+      "candidateText": "跑团，保留玩家投票",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "不想要连招也不想要攒怒气，只要蓄力跳。",
+      "kind": "none",
+      "keep": [
+        "只要蓄力跳"
+      ],
+      "avoid": [
+        "连招",
+        "攒怒气"
+      ],
+      "uncertain": [],
+      "candidateText": "只要蓄力跳",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      }
+    },
+    {
+      "text": "能不能做个按灯号接货的游戏？不要榜单或签到奖励。",
+      "kind": "none",
+      "keep": [
+        "能不能做个按灯号接货的游戏"
+      ],
+      "avoid": [
+        "榜单",
+        "签到奖励"
+      ],
+      "uncertain": [],
+      "candidateText": "能不能做个按灯号接货的游戏",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "我想钓鱼，不需要钓鱼教程。",
+      "kind": "none",
+      "keep": [
+        "我想钓鱼"
+      ],
+      "avoid": [
+        "钓鱼教程"
+      ],
+      "uncertain": [],
+      "candidateText": "我想钓鱼",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "用《暮色车房》的车道视角，别用《火山站》的画风。",
+      "kind": "none",
+      "keep": [
+        "用《暮色车房》的车道视角"
+      ],
+      "avoid": [
+        "《火山站》的画风"
+      ],
+      "uncertain": [],
+      "candidateText": "用《暮色车房》的车道视角",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "「暮色车房」未能唯一定位，请补全作品名或具体版本。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "「暮色车房」未能唯一定位，请补全作品名或具体版本。"
+      }
+    },
+    {
+      "text": "保留角色养成，点数重置就算了。",
+      "kind": "none",
+      "keep": [
+        "保留角色养成"
+      ],
+      "avoid": [
+        "点数重置"
+      ],
+      "uncertain": [],
+      "candidateText": "保留角色养成",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "要搭营地；别加交易、排位和广告，看星空就好。",
+      "kind": "compound",
+      "keep": [
+        "要搭营地",
+        "看星空就好"
+      ],
+      "avoid": [
+        "加交易",
+        "排位",
+        "广告"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这几项必须在同一局里一起生效吗？",
+      "choices": [
+        "必须在同一局",
+        "先看「搭营地」",
+        "先看「看星空就好」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "不要开箱，不要升级，也不要抽卡。",
+      "kind": "empty",
+      "keep": [],
+      "avoid": [
+        "开箱",
+        "升级",
+        "抽卡"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这局最想亲手做什么？",
+      "choices": [
+        "补一个想做的动作",
+        "自己挑玩法"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null
+    },
+    {
+      "text": "免去注册和登录，让我直接摆摊。",
+      "kind": "none",
+      "keep": [
+        "让我直接摆摊"
+      ],
+      "avoid": [
+        "注册",
+        "登录"
+      ],
+      "uncertain": [],
+      "candidateText": "让我直接摆摊",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "除了采矿以外，别的生产环节都想试。",
+      "kind": "none",
+      "keep": [
+        "别的生产环节都想试"
+      ],
+      "avoid": [
+        "采矿"
+      ],
+      "uncertain": [],
+      "candidateText": "别的生产环节都想试",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      }
+    },
+    {
+      "text": "想玩的不是答题而是自由涂鸦。",
+      "kind": "none",
+      "keep": [
+        "自由涂鸦"
+      ],
+      "avoid": [
+        "答题"
+      ],
+      "uncertain": [],
+      "candidateText": "自由涂鸦",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "不是要养宠物，是想学会读地图。",
+      "kind": "none",
+      "keep": [
+        "是想学会读地图"
+      ],
+      "avoid": [
+        "要养宠物"
+      ],
+      "uncertain": [],
+      "candidateText": "是想学会读地图",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "可以不要特效，但必须能选方向。",
+      "kind": "none",
+      "keep": [
+        "必须能选方向"
+      ],
+      "avoid": [
+        "特效"
+      ],
+      "uncertain": [],
+      "candidateText": "必须能选方向",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "想摆棋子，不过别给我自动落子。",
+      "kind": "none",
+      "keep": [
+        "想摆棋子"
+      ],
+      "avoid": [
+        "给我自动落子"
+      ],
+      "uncertain": [],
+      "candidateText": "想摆棋子",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "把两个账本对起来，排除重复的收据。",
+      "kind": "none",
+      "keep": [
+        "把两个账本对起来",
+        "排除重复的收据"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "把两个账本对起来，排除重复的收据",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      }
+    },
+    {
+      "text": "让玩家排除不可能的车次来推算上车时间。",
+      "kind": "none",
+      "keep": [
+        "让玩家排除不可能的车次来推算上车时间"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "让玩家排除不可能的车次来推算上车时间",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      }
+    },
+    {
+      "text": "想练排除法，不用直接给出凶手。",
+      "kind": "none",
+      "keep": [
+        "想练排除法"
+      ],
+      "avoid": [
+        "直接给出凶手"
+      ],
+      "uncertain": [],
+      "candidateText": "想练排除法",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      }
+    },
+    {
+      "text": "选择错误会掉一次机会，别被巡逻员看见。",
+      "kind": "none",
+      "keep": [
+        "选择错误会掉一次机会",
+        "别被巡逻员看见"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "选择错误会掉一次机会，别被巡逻员看见",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "story.sweep",
+        "keys": [
+          "story.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "story.sweep",
+        "keys": [
+          "story.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      }
+    },
+    {
+      "text": "潜行穿过仓库，不触发地面警报才得分。",
+      "kind": "none",
+      "keep": [
+        "潜行穿过仓库",
+        "不触发地面警报才得分"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "潜行穿过仓库，不触发地面警报才得分",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      }
+    },
+    {
+      "text": "无论下不下雨都要按时发车。",
+      "kind": "none",
+      "keep": [
+        "无论下不下雨都要按时发车"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "无论下不下雨都要按时发车",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      }
+    },
+    {
+      "text": "不用说，我当然是想搭帐篷的。",
+      "kind": "none",
+      "keep": [
+        "我当然是想搭帐篷的"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "我当然是想搭帐篷的",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "我不介意慢一点，只要能自由布景。",
+      "kind": "none",
+      "keep": [
+        "只要能自由布景"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "只要能自由布景",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "想找一个不会停的传送带，接住零件。",
+      "kind": "none",
+      "keep": [
+        "想找一个不会停的传送带",
+        "接住零件"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "想找一个不会停的传送带，接住零件",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "《别碰，别停！》里有个很棒的节拍，我想学，但不要双人协作。",
+      "kind": "none",
+      "keep": [
+        "《别碰，别停！》里有个很棒的节拍",
+        "我想学"
+      ],
+      "avoid": [
+        "双人协作"
+      ],
+      "uncertain": [],
+      "candidateText": "《别碰，别停！》里有个很棒的节拍，我想学",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      }
+    },
+    {
+      "text": "弹出“不要前进，先检查”这行字，玩家可以继续走。",
+      "kind": "none",
+      "keep": [
+        "弹出“不要前进，先检查”这行字",
+        "玩家可以继续走"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "弹出“不要前进，先检查”这行字，玩家可以继续走",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      }
+    },
+    {
+      "text": "别参考《先走再说》的玩法，只想保留手绘水彩。",
+      "kind": "none",
+      "keep": [
+        "只想保留手绘水彩"
+      ],
+      "avoid": [
+        "《先走再说》的玩法"
+      ],
+      "uncertain": [],
+      "candidateText": "只想保留手绘水彩",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "「先走再说」未能唯一定位，请补全作品名或具体版本。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "一边驾驶飞艇一边接送乘客，两件事缺一不可。",
+      "kind": "compound",
+      "keep": [
+        "一边驾驶飞艇",
+        "接送乘客"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这几项必须在同一局里一起生效吗？",
+      "choices": [
+        "必须在同一局",
+        "先看「驾驶飞艇」",
+        "先看「接送乘客」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": null
+    },
+    {
+      "text": "我既想开店又想装修自己的店面。",
+      "kind": "compound",
+      "keep": [
+        "我既想开店",
+        "装修自己的店面"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这几项必须在同一局里一起生效吗？",
+      "choices": [
+        "必须在同一局",
+        "先看「开店」",
+        "先看「装修自己的店面」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": null
+    },
+    {
+      "text": "不光要铺路，还得派车跑这条路。",
+      "kind": "compound",
+      "keep": [
+        "不光要铺路",
+        "还得派车跑这条路"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这几项必须在同一局里一起生效吗？",
+      "choices": [
+        "必须在同一局",
+        "先看「铺路」",
+        "先看「派车跑这条路」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": null
+    },
+    {
+      "text": "想走迷宫，同时开一家面包坊。",
+      "kind": "compound",
+      "keep": [
+        "想走迷宫",
+        "同时开一家面包坊"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这几项必须在同一局里一起生效吗？",
+      "choices": [
+        "必须在同一局",
+        "先看「走迷宫」",
+        "先看「开一家面包坊」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "玩法要拼图，画风想要剪纸，手感偏厚重。",
+      "kind": "none",
+      "keep": [
+        "玩法要拼图",
+        "画风想要剪纸",
+        "手感偏厚重"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "玩法要拼图，画风想要剪纸，手感偏厚重",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "weight.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "weight.standard"
+        ]
+      }
+    },
+    {
+      "text": "先种药草再制药，最后把药送给镇上的人。",
+      "kind": "sequence",
+      "keep": [
+        "先种药草",
+        "制药",
+        "最后把药送给镇上的人"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这些步骤必须按原顺序连起来吗？",
+      "choices": [
+        "按原顺序，缺一步也不行",
+        "先看「种药草」",
+        "先看「制药」",
+        "先看「把药送给镇上的人」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "先修水渠，然后开水闸，不要自动浇地。",
+      "kind": "sequence",
+      "keep": [
+        "先修水渠",
+        "然后开水闸"
+      ],
+      "avoid": [
+        "自动浇地"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这些步骤必须按原顺序连起来吗？",
+      "choices": [
+        "按原顺序，缺一步也不行",
+        "先看「修水渠」",
+        "先看「开水闸」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null
+    },
+    {
+      "text": "建好灯塔之后才能放船。",
+      "kind": "sequence",
+      "keep": [
+        "建好灯塔",
+        "放船"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这些步骤必须按原顺序连起来吗？",
+      "choices": [
+        "按原顺序，缺一步也不行",
+        "先看「建好灯塔」",
+        "先看「放船」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "先不做战斗，只做谈判。",
+      "kind": "none",
+      "keep": [
+        "只做谈判"
+      ],
+      "avoid": [
+        "战斗"
+      ],
+      "uncertain": [],
+      "candidateText": "只做谈判",
+      "question": "",
+      "choices": [],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      }
+    },
+    {
+      "text": "最重要的是连锁消除，装饰房间有余力再加。",
+      "kind": "priority",
+      "keep": [
+        "最重要的是连锁消除",
+        "装饰房间有余力再加"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "如果只能先试一项，先做哪项？",
+      "choices": [
+        "先看「连锁消除」",
+        "先看「装饰房间」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "优先让风车转起来，记分可有可无。",
+      "kind": "priority",
+      "keep": [
+        "优先让风车转起来",
+        "记分可有可无"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "如果只能先试一项，先做哪项？",
+      "choices": [
+        "先看「让风车转起来」",
+        "先看「记分」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": null
+    },
+    {
+      "text": "如果只能做一个，就选推箱子，拼图可以以后做。",
+      "kind": "priority",
+      "keep": [
+        "就选推箱子",
+        "拼图可以以后做"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "如果只能先试一项，先做哪项？",
+      "choices": [
+        "先看「推箱子」",
+        "先看「拼图」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": null
+    },
+    {
+      "text": "我还拿不准，想练飞行或者玩滑板。",
+      "kind": "alternative",
+      "keep": [
+        "想练飞行",
+        "玩滑板"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "想先试哪一种？",
+      "choices": [
+        "先看「练飞行」",
+        "先看「玩滑板」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "candidate": null
+    },
+    {
+      "text": "要么跳绳，要么打鼓，帮我比较一下。",
+      "kind": "alternative",
+      "keep": [
+        "要么跳绳",
+        "要么打鼓"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "想先试哪一种？",
+      "choices": [
+        "先看「跳绳」",
+        "先看「打鼓」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": null
+    },
+    {
+      "text": "是抢座位还是轮流讲故事？",
+      "kind": "alternative",
+      "keep": [
+        "是抢座位",
+        "轮流讲故事"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "想先试哪一种？",
+      "choices": [
+        "先看「抢座位」",
+        "先看「轮流讲故事」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "我想自己画地图或随机生成地图，没想好。",
+      "kind": "alternative",
+      "keep": [
+        "我想自己画地图",
+        "随机生成地图"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "想先试哪一种？",
+      "choices": [
+        "先看「自己画地图」",
+        "先看「随机生成地图」",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "想要自动驾驶，但不要自动驾驶。",
+      "kind": "conflict",
+      "keep": [
+        "想要自动驾驶"
+      ],
+      "avoid": [
+        "自动驾驶"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "「自动驾驶」要留下吗？",
+      "choices": [
+        "保留这项",
+        "去掉这项",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null
+    },
+    {
+      "text": "禁止联网，可是必须联网。",
+      "kind": "conflict",
+      "keep": [
+        "必须联网"
+      ],
+      "avoid": [
+        "联网"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "「联网」要留下吗？",
+      "choices": [
+        "保留这项",
+        "去掉这项",
+        "改写原话"
+      ],
+      "first": false,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "画面想用油画，又不想用油画。",
+      "kind": "conflict",
+      "keep": [
+        "画面想用油画"
+      ],
+      "avoid": [
+        "用油画"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "「用油画」要留下吗？",
+      "choices": [
+        "保留这项",
+        "去掉这项",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "我要计时挑战，不要计时挑战。",
+      "kind": "conflict",
+      "keep": [
+        "我要计时挑战"
+      ],
+      "avoid": [
+        "计时挑战"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "「计时挑战」要留下吗？",
+      "choices": [
+        "保留这项",
+        "去掉这项",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null
+    },
+    {
+      "text": "不是不想联机，我只是害怕等太久。",
+      "kind": "scope",
+      "keep": [
+        "我只是害怕等太久"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "不是不想联机"
+      ],
+      "candidateText": null,
+      "question": "这项是想保留，还是暂不决定？",
+      "choices": [
+        "希望保留",
+        "暂不决定",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "我不想只做选项，最好能自己走到村口。",
+      "kind": "scope",
+      "keep": [
+        "最好能自己走到村口"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "我不想只做选项"
+      ],
+      "candidateText": null,
+      "question": "这项还要保留吗？",
+      "choices": [
+        "保留，再加别的动作",
+        "换成另一种",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "不要太多滑动，想偶尔点一下。",
+      "kind": "scope",
+      "keep": [
+        "想偶尔点一下"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "不要太多滑动"
+      ],
+      "candidateText": null,
+      "question": "「不要太多滑动」想怎么限制？",
+      "choices": [
+        "只在特定时候出现",
+        "减少次数或程度",
+        "完全去掉",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null
+    },
+    {
+      "text": "不要每局都下雨，想保留天气变化。",
+      "kind": "scope",
+      "keep": [
+        "想保留天气变化"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "不要每局都下雨"
+      ],
+      "candidateText": null,
+      "question": "「不要每局都下雨」想怎么限制？",
+      "choices": [
+        "只在特定时候出现",
+        "减少次数或程度",
+        "完全去掉",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null
+    },
+    {
+      "text": "不一定要自动存档，别丢进度就行。",
+      "kind": "scope",
+      "keep": [],
+      "avoid": [],
+      "uncertain": [
+        "不一定要自动存档",
+        "别丢进度就行"
+      ],
+      "candidateText": null,
+      "question": "「不一定要自动存档」想保留多少？",
+      "choices": [
+        "想保留",
+        "只保留一部分",
+        "不保留",
+        "改写原话"
+      ],
+      "first": false,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "我不太喜欢闪光，少放一些，保留鼓点。",
+      "kind": "scope",
+      "keep": [
+        "保留鼓点"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "我不太喜欢闪光",
+        "少放一些"
+      ],
+      "candidateText": null,
+      "question": "「我不太喜欢闪光」想保留多少？",
+      "choices": [
+        "想保留",
+        "只保留一部分",
+        "不保留",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "只在开场不要音乐，其余关卡想听到旋律。",
+      "kind": "scope",
+      "keep": [
+        "其余关卡想听到旋律"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "只在开场不要音乐"
+      ],
+      "candidateText": null,
+      "question": "「只在开场不要音乐」想怎么限制？",
+      "choices": [
+        "只在特定时候出现",
+        "减少次数或程度",
+        "完全去掉",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null
+    },
+    {
+      "text": "如果看不清航标，就用声音提示。",
+      "kind": "conditional",
+      "keep": [
+        "如果看不清航标",
+        "就用声音提示"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这个条件必须触发后面的动作吗？",
+      "choices": [
+        "必须满足条件",
+        "可以分开考虑",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "只有找齐寄存牌才能开柜。",
+      "kind": "conditional",
+      "keep": [
+        "只有找齐寄存牌才能开柜"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这个条件必须触发后面的动作吗？",
+      "choices": [
+        "必须满足条件",
+        "可以分开考虑",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "不要先采集再制作，我想换顺序。",
+      "kind": "scope",
+      "keep": [
+        "我想换顺序"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "不要先采集再制作"
+      ],
+      "candidateText": null,
+      "question": "想换步骤顺序，还是去掉某一步？",
+      "choices": [
+        "换顺序",
+        "说明要去掉哪步",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null
+    },
+    {
+      "text": "排除拍卖，还是直接开市集呢？",
+      "kind": "scope",
+      "keep": [],
+      "avoid": [],
+      "uncertain": [
+        "排除拍卖",
+        "还是直接开市集呢"
+      ],
+      "candidateText": null,
+      "question": "“排除”是玩法动作，还是想去掉某项？",
+      "choices": [
+        "自己推断排除",
+        "说明想去掉的内容",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null
+    },
+    {
+      "text": "去掉那个，别的按刚才说的来。",
+      "kind": "scope",
+      "keep": [
+        "别的按刚才说的来"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "去掉那个"
+      ],
+      "candidateText": null,
+      "question": "想去掉的具体是哪一项？",
+      "choices": [
+        "补充说明",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": "别。",
+      "kind": "scope",
+      "keep": [],
+      "avoid": [],
+      "uncertain": [
+        "别"
+      ],
+      "candidateText": null,
+      "question": "想去掉的具体是哪一项？",
+      "choices": [
+        "补充说明",
+        "改写原话"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    },
+    {
+      "text": " \n　",
+      "kind": "empty",
+      "keep": [],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这局最想亲手做什么？",
+      "choices": [
+        "补一个想做的动作",
+        "自己挑玩法"
+      ],
+      "first": true,
+      "pass": true,
+      "before": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "candidate": null
+    }
+  ],
+  "contrast": [
+    {
+      "text": "我想旋转光路，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想旋转光路",
+      "base": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想旋转光路，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想旋转光路",
+      "base": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想旋转光路，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想旋转光路",
+      "base": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想旋转光路，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想旋转光路",
+      "base": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "circuit.sweep",
+        "keys": [
+          "circuit.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想过弯驾驶，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想过弯驾驶",
+      "base": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想过弯驾驶，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想过弯驾驶",
+      "base": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想过弯驾驶，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想过弯驾驶",
+      "base": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想过弯驾驶，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想过弯驾驶",
+      "base": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想经营餐厅，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想经营餐厅",
+      "base": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想经营餐厅，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想经营餐厅",
+      "base": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想经营餐厅，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想经营餐厅",
+      "base": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想经营餐厅，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null,
+      "kind": "scope",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": false
+    },
+    {
+      "text": "别用经营玩法。我想经营餐厅",
+      "base": {
+        "state": "ready",
+        "play": "workshop.switch",
+        "keys": [
+          "workshop.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null,
+      "kind": "scope",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": false
+    },
+    {
+      "text": "我想交叉推理，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想交叉推理",
+      "base": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想交叉推理，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想交叉推理",
+      "base": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想交叉推理，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想交叉推理",
+      "base": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想交叉推理，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想交叉推理",
+      "base": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deduce.switch",
+        "keys": [
+          "deduce.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想经营小摊，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想经营小摊",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想经营小摊，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想经营小摊",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想经营小摊，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想经营小摊",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想经营小摊，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null,
+      "kind": "scope",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": false
+    },
+    {
+      "text": "别用经营玩法。我想经营小摊",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null,
+      "kind": "scope",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": false
+    },
+    {
+      "text": "我想搭建基地，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想搭建基地",
+      "base": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想搭建基地，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想搭建基地",
+      "base": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想搭建基地，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想搭建基地",
+      "base": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想搭建基地，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想搭建基地",
+      "base": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.switch",
+        "keys": [
+          "settle.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想建城，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想建城",
+      "base": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想建城，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想建城",
+      "base": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想建城，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想建城",
+      "base": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想建城，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想建城",
+      "base": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "settle.sweep",
+        "keys": [
+          "settle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想推箱子，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想推箱子",
+      "base": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想推箱子，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想推箱子",
+      "base": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想推箱子，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想推箱子",
+      "base": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想推箱子，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想推箱子",
+      "base": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "logic.sweep",
+        "keys": [
+          "logic.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想采果，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想采果",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想采果，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想采果",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想采果，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想采果",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想采果，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想采果",
+      "base": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "workshop.pulse",
+        "keys": [
+          "workshop.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想打节拍，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想打节拍",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想打节拍，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想打节拍",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想打节拍，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想打节拍",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想打节拍，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想打节拍",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想牌组构筑，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想牌组构筑",
+      "base": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想牌组构筑，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想牌组构筑",
+      "base": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想牌组构筑，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想牌组构筑",
+      "base": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想牌组构筑，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想牌组构筑",
+      "base": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "deck.switch",
+        "keys": [
+          "deck.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想走格拦截，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想走格拦截",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想走格拦截，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想走格拦截",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想走格拦截，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想走格拦截",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想走格拦截，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想走格拦截",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想潜行，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想潜行",
+      "base": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想潜行，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想潜行",
+      "base": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想潜行，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想潜行",
+      "base": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想潜行，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想潜行",
+      "base": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "stealth.sweep",
+        "keys": [
+          "stealth.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想放置经营，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想放置经营",
+      "base": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想放置经营，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想放置经营",
+      "base": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想放置经营，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想放置经营",
+      "base": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想放置经营，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null,
+      "kind": "scope",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": false
+    },
+    {
+      "text": "别用经营玩法。我想放置经营",
+      "base": {
+        "state": "ready",
+        "play": "idle.sweep",
+        "keys": [
+          "idle.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": null,
+      "kind": "scope",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": false
+    },
+    {
+      "text": "我想组队，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想组队",
+      "base": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想组队，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想组队",
+      "base": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想组队，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想组队",
+      "base": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想组队，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想组队",
+      "base": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "quest.switch",
+        "keys": [
+          "quest.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想节奏游戏，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想节奏游戏",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想节奏游戏，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想节奏游戏",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想节奏游戏，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想节奏游戏",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想节奏游戏，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想节奏游戏",
+      "base": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "pulse.pulse",
+        "keys": [
+          "pulse.pulse",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想时间线推理，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想时间线推理",
+      "base": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想时间线推理，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想时间线推理",
+      "base": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想时间线推理，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想时间线推理",
+      "base": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想时间线推理，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想时间线推理",
+      "base": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "@deduce.sweep",
+        "keys": [
+          "@deduce.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想驾驶滑翔翼，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想驾驶滑翔翼",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想驾驶滑翔翼，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想驾驶滑翔翼",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想驾驶滑翔翼，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想驾驶滑翔翼",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想驾驶滑翔翼，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想驾驶滑翔翼",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想平台跳跃，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想平台跳跃",
+      "base": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想平台跳跃，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想平台跳跃",
+      "base": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想平台跳跃，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想平台跳跃",
+      "base": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想平台跳跃，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想平台跳跃",
+      "base": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "jump.switch",
+        "keys": [
+          "jump.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想调度，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想调度",
+      "base": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想调度，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想调度",
+      "base": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想调度，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想调度",
+      "base": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想调度，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想调度",
+      "base": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "dispatch.sweep",
+        "keys": [
+          "dispatch.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想追踪拍照，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想追踪拍照",
+      "base": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想追踪拍照，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想追踪拍照",
+      "base": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想追踪拍照，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想追踪拍照",
+      "base": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想追踪拍照，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想追踪拍照",
+      "base": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "aim.sweep",
+        "keys": [
+          "aim.sweep",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想战棋，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想战棋",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想战棋，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想战棋",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想战棋，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想战棋",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想战棋，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想战棋",
+      "base": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "tactics.switch",
+        "keys": [
+          "tactics.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想滑翔，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想滑翔",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想滑翔，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想滑翔",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想滑翔，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想滑翔",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想滑翔，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想滑翔",
+      "base": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "fly.sweep",
+        "keys": [
+          "fly.sweep",
+          "dusk.base",
+          "weight.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想当小侦探，不要联机",
+      "base": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想当小侦探",
+      "base": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想当小侦探，不用抽卡",
+      "base": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想当小侦探",
+      "base": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想当小侦探，不需要开车",
+      "base": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想当小侦探",
+      "base": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想当小侦探，别用经营玩法",
+      "base": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想当小侦探",
+      "base": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "ready",
+        "play": "story.switch",
+        "keys": [
+          "story.switch",
+          "ink.base",
+          "flow.standard"
+        ]
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想做排除法，不要联机",
+      "base": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想做排除法",
+      "base": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想做排除法，不用抽卡",
+      "base": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想做排除法",
+      "base": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想做排除法，不需要开车",
+      "base": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想做排除法",
+      "base": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想做排除法，别用经营玩法",
+      "base": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想做排除法",
+      "base": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想沿街搭帐篷，不要联机",
+      "base": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不要联机。我想沿街搭帐篷",
+      "base": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "kind": "none",
+      "avoid": [
+        "联机"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想沿街搭帐篷，不用抽卡",
+      "base": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不用抽卡。我想沿街搭帐篷",
+      "base": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "kind": "none",
+      "avoid": [
+        "抽卡"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想沿街搭帐篷，不需要开车",
+      "base": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "raw": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "不需要开车。我想沿街搭帐篷",
+      "base": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "raw": {
+        "state": "ready",
+        "play": "drive.sweep",
+        "keys": [
+          "drive.sweep",
+          "neon.base",
+          "snap.standard"
+        ]
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "kind": "none",
+      "avoid": [
+        "开车"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "我想沿街搭帐篷，别用经营玩法",
+      "base": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    },
+    {
+      "text": "别用经营玩法。我想沿街搭帐篷",
+      "base": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "raw": {
+        "state": "stopped",
+        "reason": "这句包含排除条件。请直接说想保留的玩法、画面或手感。"
+      },
+      "candidate": {
+        "state": "stopped",
+        "reason": "方向待选"
+      },
+      "kind": "none",
+      "avoid": [
+        "经营玩法"
+      ],
+      "review": true,
+      "identicalQuery": true
+    }
+  ],
+  "exploratory": [
+    {
+      "text": "不想要足球，只要打鼓。",
+      "kind": "none",
+      "keep": [
+        "只要打鼓"
+      ],
+      "avoid": [
+        "足球"
+      ],
+      "uncertain": [],
+      "candidateText": "只要打鼓",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "想建一座城，不要自动开车，画面用素描，手感要很轻。",
+      "kind": "none",
+      "keep": [
+        "想建一座城",
+        "画面用素描",
+        "手感要很轻"
+      ],
+      "avoid": [
+        "自动开车"
+      ],
+      "uncertain": [],
+      "candidateText": "想建一座城，画面用素描，手感要很轻",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "最想自己走格子，不要帮我走，选人也要。",
+      "kind": "none",
+      "keep": [
+        "最想自己走格子",
+        "选人也要"
+      ],
+      "avoid": [
+        "帮我走"
+      ],
+      "uncertain": [],
+      "candidateText": "最想自己走格子，选人也要",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "不要赛车要滑翔",
+      "kind": "scope",
+      "keep": [],
+      "avoid": [],
+      "uncertain": [
+        "不要赛车要滑翔"
+      ],
+      "candidateText": null,
+      "question": "「不要赛车要滑翔」想保留多少？",
+      "choices": [
+        "想保留",
+        "只保留一部分",
+        "不保留",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "我想开车或者骑马，别让我追敌人",
+      "kind": "alternative",
+      "keep": [
+        "我想开车",
+        "骑马"
+      ],
+      "avoid": [
+        "让我追敌人"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "想先试哪一种？",
+      "choices": [
+        "先看「开车」",
+        "先看「骑马」",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "我想保留营业和升级两套循环，必须联机，不能联网。",
+      "kind": "compound",
+      "keep": [
+        "我想保留营业",
+        "升级两套循环",
+        "必须联机"
+      ],
+      "avoid": [
+        "联网"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这几项必须在同一局里一起生效吗？",
+      "choices": [
+        "必须在同一局",
+        "先看「保留营业」",
+        "先看「升级两套循环」",
+        "先看「必须联机」",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "别让管理员替我选",
+      "kind": "empty",
+      "keep": [],
+      "avoid": [
+        "让管理员替我选"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这局最想亲手做什么？",
+      "choices": [
+        "补一个想做的动作",
+        "自己挑玩法"
+      ]
+    },
+    {
+      "text": "不要全部都变黑，但场景背景可以是黑色。",
+      "kind": "scope",
+      "keep": [
+        "场景背景可以是黑色"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "不要全部都变黑"
+      ],
+      "candidateText": null,
+      "question": "「不要全部都变黑」想保留多少？",
+      "choices": [
+        "想保留",
+        "只保留一部分",
+        "不保留",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "想画画不要画画",
+      "kind": "conflict",
+      "keep": [
+        "想画画"
+      ],
+      "avoid": [
+        "画画"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "「画画」要留下吗？",
+      "choices": [
+        "保留这项",
+        "去掉这项",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "希望保留攀登，但是别只会向上",
+      "kind": "scope",
+      "keep": [
+        "希望保留攀登"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "别只会向上"
+      ],
+      "candidateText": null,
+      "question": "这项还要保留吗？",
+      "choices": [
+        "保留，再加别的动作",
+        "换成另一种",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "要探索，不要只看剧情",
+      "kind": "scope",
+      "keep": [
+        "要探索"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "不要只看剧情"
+      ],
+      "candidateText": null,
+      "question": "这项还要保留吗？",
+      "choices": [
+        "保留，再加别的动作",
+        "换成另一种",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "只想不要怪物的冒险",
+      "kind": "none",
+      "keep": [
+        "冒险"
+      ],
+      "avoid": [
+        "怪物"
+      ],
+      "uncertain": [],
+      "candidateText": "冒险",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "别去掉交易功能。",
+      "kind": "scope",
+      "keep": [],
+      "avoid": [],
+      "uncertain": [
+        "别去掉交易功能"
+      ],
+      "candidateText": null,
+      "question": "这项是想保留，还是暂不决定？",
+      "choices": [
+        "希望保留",
+        "暂不决定",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "不要排除联机",
+      "kind": "scope",
+      "keep": [],
+      "avoid": [],
+      "uncertain": [
+        "不要排除联机"
+      ],
+      "candidateText": null,
+      "question": "这项是想保留，还是暂不决定？",
+      "choices": [
+        "希望保留",
+        "暂不决定",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "不做推理的是另一个，想推理",
+      "kind": "none",
+      "keep": [
+        "想推理"
+      ],
+      "avoid": [
+        "推理的是另一个"
+      ],
+      "uncertain": [],
+      "candidateText": "想推理",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "如果不要战斗就改成建造",
+      "kind": "scope",
+      "keep": [],
+      "avoid": [],
+      "uncertain": [
+        "如果不要战斗就改成建造"
+      ],
+      "candidateText": null,
+      "question": "「如果不要战斗就改…」想保留多少？",
+      "choices": [
+        "想保留",
+        "只保留一部分",
+        "不保留",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "我不想自动玩，也不是不让系统提示",
+      "kind": "scope",
+      "keep": [],
+      "avoid": [
+        "自动玩"
+      ],
+      "uncertain": [
+        "也不是不让系统提示"
+      ],
+      "candidateText": null,
+      "question": "这项是想保留，还是暂不决定？",
+      "choices": [
+        "希望保留",
+        "暂不决定",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "我想做一个没有任何战斗的冒险",
+      "kind": "none",
+      "keep": [
+        "冒险"
+      ],
+      "avoid": [
+        "战斗"
+      ],
+      "uncertain": [],
+      "candidateText": "冒险",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "要做成不需要氪金、没有广告的放置游戏",
+      "kind": "none",
+      "keep": [
+        "放置游戏"
+      ],
+      "avoid": [
+        "氪金",
+        "广告"
+      ],
+      "uncertain": [],
+      "candidateText": "放置游戏",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "想手动建造和经营，先建造，后经营",
+      "kind": "sequence",
+      "keep": [
+        "想手动建造",
+        "经营",
+        "先建造",
+        "后经营"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这些步骤必须按原顺序连起来吗？",
+      "choices": [
+        "按原顺序，缺一步也不行",
+        "先看「手动建造」",
+        "先看「经营」",
+        "先看「建造」",
+        "另选原句中的部分",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "我想同时玩经营与竞速。",
+      "kind": "compound",
+      "keep": [
+        "我想同时玩经营",
+        "竞速"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这几项必须在同一局里一起生效吗？",
+      "choices": [
+        "必须在同一局",
+        "先看「同时玩经营」",
+        "先看「竞速」",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "请不要把节奏改成纯点击",
+      "kind": "empty",
+      "keep": [],
+      "avoid": [
+        "把节奏改成纯点击"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这局最想亲手做什么？",
+      "choices": [
+        "补一个想做的动作",
+        "自己挑玩法"
+      ]
+    },
+    {
+      "text": "别让我选关，也别帮我选角色",
+      "kind": "empty",
+      "keep": [],
+      "avoid": [
+        "让我选关",
+        "帮我选角色"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这局最想亲手做什么？",
+      "choices": [
+        "补一个想做的动作",
+        "自己挑玩法"
+      ]
+    },
+    {
+      "text": "不管输赢还是平局都继续",
+      "kind": "none",
+      "keep": [
+        "不管输赢还是平局都继续"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "不管输赢还是平局都继续",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "要把货物送到城门，且不能超时",
+      "kind": "none",
+      "keep": [
+        "要把货物送到城门",
+        "且不能超时"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "要把货物送到城门，且不能超时",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "只想盖房，不想盖房，不想种树",
+      "kind": "conflict",
+      "keep": [
+        "只想盖房"
+      ],
+      "avoid": [
+        "盖房",
+        "种树"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "「盖房」要留下吗？",
+      "choices": [
+        "保留这项",
+        "去掉这项",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "既想钓鱼又不想钓鱼",
+      "kind": "conflict",
+      "keep": [
+        "既想钓鱼"
+      ],
+      "avoid": [
+        "钓鱼"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "「钓鱼」要留下吗？",
+      "choices": [
+        "保留这项",
+        "去掉这项",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "不要小镇建设、采矿，建城就好",
+      "kind": "none",
+      "keep": [
+        "建城就好"
+      ],
+      "avoid": [
+        "小镇建设",
+        "采矿"
+      ],
+      "uncertain": [],
+      "candidateText": "建城就好",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "有些工厂可以自动生产，别让全部都这样",
+      "kind": "scope",
+      "keep": [
+        "有些工厂可以自动生产"
+      ],
+      "avoid": [],
+      "uncertain": [
+        "别让全部都这样"
+      ],
+      "candidateText": null,
+      "question": "「别让全部都这样」想保留多少？",
+      "choices": [
+        "想保留",
+        "只保留一部分",
+        "不保留",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "我想要无战斗的方块建造",
+      "kind": "none",
+      "keep": [
+        "方块建造"
+      ],
+      "avoid": [
+        "战斗"
+      ],
+      "uncertain": [],
+      "candidateText": "方块建造",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "我想要没广告的经营",
+      "kind": "none",
+      "keep": [
+        "经营"
+      ],
+      "avoid": [
+        "广告"
+      ],
+      "uncertain": [],
+      "candidateText": "经营",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "宝宝不喜欢跳跃，喜欢走路",
+      "kind": "none",
+      "keep": [
+        "宝宝",
+        "喜欢走路"
+      ],
+      "avoid": [
+        "跳跃"
+      ],
+      "uncertain": [],
+      "candidateText": "宝宝，喜欢走路",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "联机不要，单机可以",
+      "kind": "none",
+      "keep": [
+        "单机可以"
+      ],
+      "avoid": [
+        "联机"
+      ],
+      "uncertain": [],
+      "candidateText": "单机可以",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "我只想玩，不能有倒计时",
+      "kind": "empty",
+      "keep": [],
+      "avoid": [
+        "倒计时"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这局最想亲手做什么？",
+      "choices": [
+        "补一个想做的动作",
+        "自己挑玩法"
+      ]
+    },
+    {
+      "text": "我是想自己走，不是自动走",
+      "kind": "none",
+      "keep": [
+        "我是想自己走"
+      ],
+      "avoid": [
+        "自动走"
+      ],
+      "uncertain": [],
+      "candidateText": "我是想自己走",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "想用像素画面但不要像素画面",
+      "kind": "conflict",
+      "keep": [
+        "想用像素画面"
+      ],
+      "avoid": [
+        "像素画面"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "「像素画面」要留下吗？",
+      "choices": [
+        "保留这项",
+        "去掉这项",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "排除所有不符合证据的选项，不要联机",
+      "kind": "none",
+      "keep": [
+        "排除所有不符合证据的选项"
+      ],
+      "avoid": [
+        "联机"
+      ],
+      "uncertain": [],
+      "candidateText": "排除所有不符合证据的选项",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "要能解谜，不能是答题",
+      "kind": "none",
+      "keep": [
+        "要能解谜"
+      ],
+      "avoid": [
+        "答题"
+      ],
+      "uncertain": [],
+      "candidateText": "要能解谜",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "我想排除掉不合格选项",
+      "kind": "none",
+      "keep": [
+        "我想排除掉不合格选项"
+      ],
+      "avoid": [],
+      "uncertain": [],
+      "candidateText": "我想排除掉不合格选项",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "不需要闪避也别做成站桩。",
+      "kind": "empty",
+      "keep": [],
+      "avoid": [
+        "闪避",
+        "站桩"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "这局最想亲手做什么？",
+      "choices": [
+        "补一个想做的动作",
+        "自己挑玩法"
+      ]
+    },
+    {
+      "text": "我要修路、建桥。不用修路",
+      "kind": "conflict",
+      "keep": [
+        "我要修路",
+        "建桥"
+      ],
+      "avoid": [
+        "修路"
+      ],
+      "uncertain": [],
+      "candidateText": null,
+      "question": "「修路」要留下吗？",
+      "choices": [
+        "保留这项",
+        "去掉这项",
+        "改写原话"
+      ]
+    },
+    {
+      "text": "别加普通战斗，Boss 战可以保留",
+      "kind": "none",
+      "keep": [
+        "Boss 战可以保留"
+      ],
+      "avoid": [
+        "加普通战斗"
+      ],
+      "uncertain": [],
+      "candidateText": "Boss 战可以保留",
+      "question": "",
+      "choices": []
+    },
+    {
+      "text": "我喜欢《不想奔跑》里的建造尝试，可别给我强制赶路。",
+      "kind": "none",
+      "keep": [
+        "我喜欢《不想奔跑》里的建造尝试"
+      ],
+      "avoid": [
+        "给我强制赶路"
+      ],
+      "uncertain": [],
+      "candidateText": "我喜欢《不想奔跑》里的建造尝试",
+      "question": "",
+      "choices": []
+    }
+  ]
+}

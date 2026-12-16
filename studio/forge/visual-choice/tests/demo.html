@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' data:;style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>浮岛寻星 · 选个背景</title>
+<style>
+/*CSS*/
+</style>
+<style>
+*{box-sizing:border-box}
+body{background:#0b131c;color:#f1f5fc;margin:0;font:15px/1.45 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1160px;margin:0 auto;padding:24px}
+header,#runbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+h1,h2,p{margin:0}
+h1{font-size:22px;display:flex;align-items:center;gap:9px}
+h1 svg{width:34px;height:34px}
+h2{font-size:18px}p{color:#bed1e2;font-size:14px;line-height:1.6}
+main nav{display:flex;gap:5px}
+main nav button,#note button{font:inherit;color:#cadbe9;background:#1a2a3b;cursor:pointer;border:1px solid #33485d;padding:9px 15px;border-radius:10px;min-height:43px}
+main nav button[aria-pressed=true],main nav button#download{background:#254133;color:#d0ffae;border-color:#6d9574}
+main nav button:focus-visible{outline:2px solid #bcf79d;outline-offset:2px}
+#note{margin:10px 0 0}#play{max-width:900px;margin:auto}
+[hidden]{display:none!important}
+@media(max-width:660px){
+  main{padding:10px 8px}h1{font-size:17px;gap:5px}h1 svg{width:26px;height:26px}header,#runbar{margin-bottom:10px}
+  h2{font-size:16px}main nav button{font-size:14px;padding:6px 10px;min-height:39px}
+}
+</style>
+<main>
+<header>
+<h1><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#223b45"/><path fill="#8ed4ca" d="M5 31 19 11 29 27 34 19 44 34H10Z"/><path fill="#cbf799" d="M5 31Q23 20 44 34Q25 47 5 31"/><path fill="#ffe0a1" d="M33 3 35 9 41 11 35 13 33 19 31 13 25 11 31 9Z"/></svg>浮岛寻星</h1>
+<nav id="worlds" aria-label="世界"><button data-id="ink">水墨</button><button data-id="neon">夜城</button></nav>
+</header>
+<div id="choose"></div>
+<section id="play" hidden>
+<div id="runbar"><h2></h2><nav><button id="back">重新比较</button><button id="download">下载这一版</button></nav></div>
+<div id="screen"></div>
+</section>
+<p id="note" role="status"></p>
+</main>
+<script type="module">
+/*BUNDLE*/
+const {createScene}=await import(sources.engine)
+const {decorate}=await import(sources.finish)
+const {selectScene}=await import(sources.layer)
+const {mountPlayer,createGestures,openingPrompt}=await import(sources.player)
+const get=q=>document.querySelector(q)
+const fixed=world=>({engine:'quest',world,pattern:'sweep',feel:'flow',seed:734,difficulty:'normal',target:5})
+let current=fixed('ink'),ui,player,revision=0
+const name=c=>{const q=visualQuestion(c);return (compositionFor(c)==='original'?q.original:q.alternative).slice(2)}
+// The two live worlds and the finite choice are the only inputs for this file.
+// Never use a user title, path or arbitrary string as inline game source.
+function offline(c){
+  if(!visualQuestion(c))throw Error('Unsupported')
+  const conf=withComposition(fixed(c.world),compositionFor(c))
+  const alternative=compositionFor(conf)!=='original'
+  const helper=alternative?'import {compositionLayer} from "'+sources.option+'";import {selectScene} from "'+sources.layer+'";':''
+  const hook=alternative?',true,(c,base)=>compositionLayer(c,base,selectScene,{still:matchMedia("(prefers-reduced-motion:reduce)").matches,onFallback(){document.querySelector("h1").textContent="浮岛寻星 · 已回到原画面"}})':''
+  const title='浮岛寻星 · '+(alternative?name(conf):(c.world==='ink'?'水墨':'夜城')+'默认背景')
+  return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\';script-src \'unsafe-inline\' data:;style-src \'unsafe-inline\';base-uri \'none\'">'+
+    '<title>'+title+'</title><style>body{background:#0b131c;color:#eef6ff;font:15px system-ui;margin:0}main{width:min(96%,960px);margin:auto}h1{font-size:20px}'+document.querySelector('style').textContent+
+    '</style><main><h1>'+title+'</h1><div id="screen"></div></main><script type="module">'+helper+
+    'import {createScene} from "'+sources.engine+'";import {decorate} from "'+sources.finish+'";import {mountPlayer,createGestures,openingPrompt} from "'+sources.player+'";'+
+    'mountPlayer(document.getElementById("screen"),decorate(createScene'+hook+'),'+JSON.stringify(conf)+',createGestures,null,openingPrompt)<\/script></html>'
+}
+function play(c,native=false){
+  ui?.destroy();ui=null
+  current=c
+  get('#worlds').hidden=true;get('#play').hidden=false
+  function label(){get('#runbar h2').textContent=native?'默认背景':'已选 · '+name(current)}
+  label()
+  get('#note').textContent='下载后双击文件就能玩，背景和玩法会一同保留。'
+  if(native)get('#note').textContent='设备未启用额外布景，使用游戏自带的背景。'
+  const create=decorate(createScene,true,(cfg,base)=>compositionLayer(cfg,base,selectScene,{
+    still:matchMedia('(prefers-reduced-motion:reduce)').matches,
+    onFallback(){
+      native=true;current=withComposition(cfg,'original')
+      label();get('#note').textContent='背景未能载入，已回到原画面。'
+    }
+  }))
+  player=mountPlayer(get('#screen'),create,current,createGestures,null,openingPrompt)
+}
+function choose(c){
+  const ticket=++revision
+  player?.destroy();player=null;ui?.destroy()
+  current=c
+  get('#worlds').hidden=false;get('#play').hidden=true
+  for(const el of document.querySelectorAll('[data-id]'))el.setAttribute('aria-pressed',String(el.dataset.id===c.world))
+  get('#note').textContent=''
+  function onUnavailable(){
+    if(ticket!==revision)return
+    get('#note').textContent=''
+    const resume=document.createElement('button')
+    resume.textContent='用原画面试玩'
+    resume.onclick=()=>{get('#note').textContent='';play(withComposition(c,'original'),true)}
+    get('#note').append(resume)
+  }
+  ui=mountVisualChoice(get('#choose'),{config:c,create:createScene,decorate,selectScene,
+    valid:()=>ticket===revision,still:matchMedia('(prefers-reduced-motion:reduce)').matches,
+    onApply:play,onUnavailable})
+}
+for(const el of document.querySelectorAll('[data-id]'))el.onclick=()=>{
+  if(current.world!==el.dataset.id)choose(fixed(el.dataset.id))
+}
+get('#back').onclick=()=>choose(current)
+get('#download').onclick=()=>{
+  const link=document.createElement('a')
+  link.download='浮岛寻星-'+(get('#runbar h2').textContent==='默认背景'?'默认背景':name(current))+'.html'
+  link.href=URL.createObjectURL(new Blob([offline(current)],{type:'text/html;charset=utf-8'}))
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+choose(current)
+</script>
+</html>

@@ -1,0 +1,3307 @@
+{
+  "synthetic": true,
+  "catalogueSHA256": "49cb55c539839881d721838e941024483fbd2b1eb39b424c34d2fc3f6188605f",
+  "defaults": {
+    "palette": "dusk",
+    "pace": "calm",
+    "forgiving": true,
+    "target": 5
+  },
+  "summary": {
+    "games": 3261,
+    "moments": 25621,
+    "classes": {
+      "parameter": 78,
+      "blocked": 25471,
+      "trigger": 64,
+      "fixed": 8
+    },
+    "distinctGames": {
+      "parameter": 75,
+      "blocked": 3261,
+      "trigger": 63,
+      "fixed": 8
+    },
+    "recognized": 150,
+    "recognizedGames": 142,
+    "hiddenTriggerGames": 58,
+    "triggerTags": {
+      "边走边改一副牌": 1,
+      "牌组构建": 58,
+      "卡组构筑": 3,
+      "构筑牌组": 1,
+      "组建卡组": 1
+    },
+    "parametersChangingDefault": 66,
+    "effect": {
+      "forgiving=true": 2,
+      "target=7": 2,
+      "palette=ink": 3,
+      "pace=calm": 4,
+      "deck=true": 64,
+      "palette=mint": 4,
+      "palette=neon": 52,
+      "route=true": 8,
+      "forgiving=false": 4,
+      "target=3": 1,
+      "palette=dusk": 6
+    },
+    "blockedByTag": {
+      "unsupported": 25326,
+      "brisk": 82,
+      "calm": 6,
+      "grid": 40,
+      "ink": 10,
+      "garden": 3,
+      "route": 3,
+      "chain": 1
+    },
+    "blockedDespiteNonUnsupportedTag": 145,
+    "rejectedDespiteDeckRouting": 202
+  },
+  "blockedExamples": {
+    "unsupported": [
+      {
+        "gameId": "A1",
+        "momentId": "A1-unsupported",
+        "label": "空中冲刺落上窄台"
+      },
+      {
+        "gameId": "A1",
+        "momentId": "A1-play-cq586s",
+        "label": "精准平台跳跃"
+      }
+    ],
+    "brisk": [
+      {
+        "gameId": "A2",
+        "momentId": "A2-brisk",
+        "label": "刚躲开就要再判断"
+      },
+      {
+        "gameId": "F1",
+        "momentId": "F1-brisk",
+        "label": "出弯后节奏加快"
+      }
+    ],
+    "calm": [
+      {
+        "gameId": "B7",
+        "momentId": "B7-calm",
+        "label": "慢下来看看水下"
+      },
+      {
+        "gameId": "C3",
+        "momentId": "C3-calm",
+        "label": "落定再想下一手"
+      }
+    ],
+    "grid": [
+      {
+        "gameId": "C1",
+        "momentId": "C1-grid",
+        "label": "先看格子再落脚"
+      },
+      {
+        "gameId": "D3",
+        "momentId": "D3-grid",
+        "label": "先想好下一格"
+      }
+    ],
+    "ink": [
+      {
+        "gameId": "C6",
+        "momentId": "C6-ink",
+        "label": "只看黑白对比"
+      },
+      {
+        "gameId": "console-pokemon-legends-arceus",
+        "momentId": "console-pokemon-legends-arceus-idea-ink",
+        "label": "提取黑白墨线"
+      }
+    ],
+    "garden": [
+      {
+        "gameId": "E1",
+        "momentId": "E1-garden",
+        "label": "看单配齐再交付"
+      },
+      {
+        "gameId": "E2",
+        "momentId": "E2-garden",
+        "label": "收下作物去交单"
+      }
+    ],
+    "route": [
+      {
+        "gameId": "E6",
+        "momentId": "E6-route",
+        "label": "选一条路把速度稳住"
+      },
+      {
+        "gameId": "F1",
+        "momentId": "F1-route",
+        "label": "过弯前先收速度"
+      }
+    ],
+    "chain": [
+      {
+        "gameId": "BAL",
+        "momentId": "BAL-guard",
+        "label": "连续成功，换一次保护"
+      }
+    ]
+  },
+  "recognized": [
+    {
+      "gameId": "A1",
+      "title": "蔚蓝",
+      "momentId": "A1-forgiving",
+      "label": "失手马上再试",
+      "kind": "feel",
+      "tag": "forgiving",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "forgiving",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "A2",
+      "title": "地铁跑酷",
+      "momentId": "A2-long",
+      "label": "多坚持几个目标",
+      "kind": "rule",
+      "tag": "long",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "target",
+      "value": 7,
+      "changesDefault": true
+    },
+    {
+      "gameId": "B3",
+      "title": "无主之地 3",
+      "momentId": "B3-ink",
+      "label": "用深色勾出轮廓",
+      "kind": "art",
+      "tag": "ink",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "ink",
+      "changesDefault": true
+    },
+    {
+      "gameId": "C1",
+      "title": "怪兽远征",
+      "momentId": "C1-calm",
+      "label": "走一步想一步",
+      "kind": "feel",
+      "tag": "calm",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "pace",
+      "value": "calm",
+      "changesDefault": false
+    },
+    {
+      "gameId": "D5",
+      "title": "杀戮尖塔",
+      "momentId": "D5-calm",
+      "label": "出手前算清得失",
+      "kind": "feel",
+      "tag": "calm",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "pace",
+      "value": "calm",
+      "changesDefault": false
+    },
+    {
+      "gameId": "D5",
+      "title": "杀戮尖塔",
+      "momentId": "D5-unsupported",
+      "label": "边走边改一副牌",
+      "kind": "rule",
+      "tag": "unsupported",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "D5",
+      "title": "杀戮尖塔",
+      "momentId": "D5-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": true,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "E2",
+      "title": "星露谷物语",
+      "momentId": "E2-mint",
+      "label": "春日田里的嫩绿",
+      "kind": "art",
+      "tag": "mint",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "mint",
+      "changesDefault": true
+    },
+    {
+      "gameId": "F1",
+      "title": "极品飞车 热度",
+      "momentId": "F1-neon",
+      "label": "夜色里的霓虹灯带",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "F2",
+      "title": "极限竞速 地平线 5",
+      "momentId": "F2-route",
+      "label": "沿途自己挑路",
+      "kind": "play",
+      "tag": "route",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "fixed",
+      "field": "route",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "F7",
+      "title": "冰与火之舞",
+      "momentId": "F7-strict",
+      "label": "失手就重新挑战",
+      "kind": "rule",
+      "tag": "strict",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "forgiving",
+      "value": false,
+      "changesDefault": true
+    },
+    {
+      "gameId": "G3",
+      "title": "城镇叠叠乐",
+      "momentId": "G3-mint",
+      "label": "海边的浅绿和亮色",
+      "kind": "art",
+      "tag": "mint",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "mint",
+      "changesDefault": true
+    },
+    {
+      "gameId": "G7",
+      "title": "短途旅行",
+      "momentId": "G7-short",
+      "label": "一段小旅程就够了",
+      "kind": "rule",
+      "tag": "short",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "target",
+      "value": 3,
+      "changesDefault": true
+    },
+    {
+      "gameId": "G7",
+      "title": "短途旅行",
+      "momentId": "G7-forgiving",
+      "label": "没走好就再试",
+      "kind": "rule",
+      "tag": "forgiving",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "forgiving",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "SKY",
+      "title": "光遇",
+      "momentId": "SKY-calm",
+      "label": "像乘风一样舒缓",
+      "kind": "feel",
+      "tag": "calm",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "pace",
+      "value": "calm",
+      "changesDefault": false
+    },
+    {
+      "gameId": "SKY",
+      "title": "光遇",
+      "momentId": "SKY-dusk",
+      "label": "傍晚的云边透着暖光",
+      "kind": "art",
+      "tag": "dusk",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "dusk",
+      "changesDefault": false
+    },
+    {
+      "gameId": "GTA",
+      "title": "侠盗猎车手 V",
+      "momentId": "GTA-route",
+      "label": "岔路口自己挑方向",
+      "kind": "play",
+      "tag": "route",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "fixed",
+      "field": "route",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "BAL",
+      "title": "小丑牌",
+      "momentId": "BAL-calm",
+      "label": "出牌前慢慢心算",
+      "kind": "feel",
+      "tag": "calm",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "needs_input",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "pace",
+      "value": "calm",
+      "changesDefault": false
+    },
+    {
+      "gameId": "BAL",
+      "title": "小丑牌",
+      "momentId": "BAL-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "BAL",
+      "title": "小丑牌",
+      "momentId": "BAL-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": true,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "console-horizon-forbidden-west",
+      "title": "地平线 西之绝境",
+      "momentId": "console-horizon-forbidden-west-idea-dusk",
+      "label": "提取荒野的暖色暮光",
+      "kind": "art",
+      "tag": "dusk",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "dusk",
+      "changesDefault": false
+    },
+    {
+      "gameId": "console-forza-horizon",
+      "title": "极限竞速 地平线",
+      "momentId": "console-forza-horizon-idea-route",
+      "label": "把驾驶路线简化成岔路选择",
+      "kind": "play",
+      "tag": "route",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "fixed",
+      "field": "route",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "console-forza-horizon-2",
+      "title": "极限竞速 地平线 2",
+      "momentId": "console-forza-horizon-2-idea-route",
+      "label": "把驾驶路线简化成岔路选择",
+      "kind": "play",
+      "tag": "route",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "fixed",
+      "field": "route",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "console-forza-horizon-3",
+      "title": "极限竞速 地平线 3",
+      "momentId": "console-forza-horizon-3-idea-route",
+      "label": "把驾驶路线简化成岔路选择",
+      "kind": "play",
+      "tag": "route",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "fixed",
+      "field": "route",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "console-forza-horizon-4",
+      "title": "极限竞速 地平线 4",
+      "momentId": "console-forza-horizon-4-idea-route",
+      "label": "把驾驶路线简化成岔路选择",
+      "kind": "play",
+      "tag": "route",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "fixed",
+      "field": "route",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "console-forza-horizon-6",
+      "title": "极限竞速 地平线 6",
+      "momentId": "console-forza-horizon-6-idea-route",
+      "label": "把驾驶路线简化成岔路选择",
+      "kind": "play",
+      "tag": "route",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "fixed",
+      "field": "route",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "console-halo-3-odst",
+      "title": "光环 3 地狱伞兵",
+      "momentId": "console-halo-3-odst-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "console-pokemon-legends-za",
+      "title": "宝可梦传说 Z-A",
+      "momentId": "console-pokemon-legends-za-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "console-forza-street",
+      "title": "极限竞速 街头赛",
+      "momentId": "console-forza-street-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "console-zelda-twilight-princess",
+      "title": "塞尔达传说 黄昏公主",
+      "momentId": "console-zelda-twilight-princess-idea-dusk",
+      "label": "提取落日暖色",
+      "kind": "art",
+      "tag": "dusk",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "dusk",
+      "changesDefault": false
+    },
+    {
+      "gameId": "lore-aos-realm-war",
+      "title": "战锤：西格玛时代－领域之战",
+      "momentId": "lore-aos-realm-war-play-1kz6a4f",
+      "label": "卡组构筑",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "lore-hired-gun",
+      "title": "涅克罗蒙达：赏金猎人",
+      "momentId": "lore-hired-gun-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "lore-warpforge",
+      "title": "战锤40K：亚空间熔炉",
+      "momentId": "lore-warpforge-play-1tmtm26",
+      "label": "构筑牌组",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "lore-space-wolf",
+      "title": "战锤40K：太空野狼",
+      "momentId": "lore-space-wolf-play-1kz6a4f",
+      "label": "卡组构筑",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": true,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "lore-heresy-legions",
+      "title": "荷鲁斯之乱：军团",
+      "momentId": "lore-heresy-legions-play-1kz6a4f",
+      "label": "卡组构筑",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "east-immortal-life",
+      "title": "一方灵田",
+      "momentId": "east-immortal-life-idea-mint",
+      "label": "提取田园的薄荷绿",
+      "kind": "art",
+      "tag": "mint",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "mint",
+      "changesDefault": true
+    },
+    {
+      "gameId": "east-neon-abyss",
+      "title": "霓虹深渊",
+      "momentId": "east-neon-abyss-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "east-my-time-at-portia",
+      "title": "波西亚时光",
+      "momentId": "east-my-time-at-portia-idea-mint",
+      "label": "提取田园的薄荷绿",
+      "kind": "art",
+      "tag": "mint",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "mint",
+      "changesDefault": true
+    },
+    {
+      "gameId": "east-yugioh-master-duel",
+      "title": "游戏王：大师决斗",
+      "momentId": "east-yugioh-master-duel-play-ihzajy",
+      "label": "组建卡组",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "west-gta-vice-city",
+      "title": "侠盗猎车手：罪恶都市",
+      "momentId": "west-gta-vice-city-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "west-rdr-2",
+      "title": "荒野大镖客：救赎 2",
+      "momentId": "west-rdr-2-idea-dusk",
+      "label": "提取夕照暖色",
+      "kind": "art",
+      "tag": "dusk",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "dusk",
+      "changesDefault": false
+    },
+    {
+      "gameId": "west-watch-dogs-legion",
+      "title": "看门狗：军团",
+      "momentId": "west-watch-dogs-legion-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "west-far-cry-blood-dragon",
+      "title": "孤岛惊魂 3：血龙",
+      "momentId": "west-far-cry-blood-dragon-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "west-nfs-underground",
+      "title": "极品飞车 7：地下狂飙",
+      "momentId": "west-nfs-underground-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "west-cyberpunk-2077",
+      "title": "赛博朋克 2077",
+      "momentId": "west-cyberpunk-2077-idea-neon",
+      "label": "只借都市霓虹的配色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "west-fallout-new-vegas",
+      "title": "辐射：新维加斯",
+      "momentId": "west-fallout-new-vegas-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "west-cs-2",
+      "title": "反恐精英 2",
+      "momentId": "west-cs-2-idea-strict",
+      "label": "失手就结束这轮",
+      "kind": "feel",
+      "tag": "strict",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "forgiving",
+      "value": false,
+      "changesDefault": true
+    },
+    {
+      "gameId": "west-rainbow-six-siege",
+      "title": "彩虹六号：围攻",
+      "momentId": "west-rainbow-six-siege-idea-strict",
+      "label": "一次失误就重来",
+      "kind": "feel",
+      "tag": "strict",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "forgiving",
+      "value": false,
+      "changesDefault": true
+    },
+    {
+      "gameId": "jp-ds2",
+      "title": "黑暗之魂 2",
+      "momentId": "jp-ds2-idea-dusk",
+      "label": "提取落日暖色",
+      "kind": "art",
+      "tag": "dusk",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "dusk",
+      "changesDefault": false
+    },
+    {
+      "gameId": "jp-yakuza0",
+      "title": "如龙 0：誓约之地",
+      "momentId": "jp-yakuza0-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "jp-yakuza-kiwami",
+      "title": "如龙 极",
+      "momentId": "jp-yakuza-kiwami-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "jp-yakuza-gaiden",
+      "title": "如龙 7 外传：无名之龙",
+      "momentId": "jp-yakuza-gaiden-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "fill-horizon-burning-shores",
+      "title": "地平线 西之绝境：炙炎海岸（扩展）",
+      "momentId": "fill-horizon-burning-shores-idea-dusk",
+      "label": "提取荒野的暖色暮光",
+      "kind": "art",
+      "tag": "dusk",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "dusk",
+      "changesDefault": false
+    },
+    {
+      "gameId": "fill-infamous-second-son",
+      "title": "声名狼藉：次子",
+      "momentId": "fill-infamous-second-son-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2694490",
+      "title": "流放之路 2",
+      "momentId": "steam-2694490-idea-long",
+      "label": "一局追七个目标",
+      "kind": "feel",
+      "tag": "long",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "target",
+      "value": 7,
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2868840",
+      "title": "杀戮尖塔 2",
+      "momentId": "steam-2868840-idea-route",
+      "label": "把分支选择变成选航线",
+      "kind": "play",
+      "tag": "route",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "fixed",
+      "field": "route",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-2868840",
+      "title": "杀戮尖塔 2",
+      "momentId": "steam-2868840-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": true,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1030300",
+      "title": "空洞骑士：丝之歌",
+      "momentId": "steam-1030300-idea-ink",
+      "label": "用墨线提取手绘轮廓",
+      "kind": "art",
+      "tag": "ink",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "ink",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-322170",
+      "title": "几何冲刺",
+      "momentId": "steam-322170-idea-strict",
+      "label": "失误立刻重来",
+      "kind": "feel",
+      "tag": "strict",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "forgiving",
+      "value": false,
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1973530",
+      "title": "Limbus Company",
+      "momentId": "steam-1973530-idea-ink",
+      "label": "提取深色描边",
+      "kind": "art",
+      "tag": "ink",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "ink",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-4348910",
+      "title": "深空当铺：可能是偷的",
+      "momentId": "steam-4348910-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-3065800",
+      "title": "失落星船：马拉松",
+      "momentId": "steam-3065800-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1092790",
+      "title": "邪恶冥刻",
+      "momentId": "steam-1092790-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-2627260",
+      "title": "NINJA GAIDEN 4",
+      "momentId": "steam-2627260-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1617400",
+      "title": "大巴扎 The Bazaar",
+      "momentId": "steam-1617400-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3271280",
+      "title": "菇域幽城",
+      "momentId": "steam-3271280-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-2273430",
+      "title": "苍翼：混沌效应",
+      "momentId": "steam-2273430-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2235200",
+      "title": "霓虹深渊2",
+      "momentId": "steam-2235200-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2144740",
+      "title": "幽灵行者 2（Ghostrunner 2）",
+      "momentId": "steam-2144740-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2742830",
+      "title": "怪物火车 2",
+      "momentId": "steam-2742830-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3404260",
+      "title": "亡命迪斯科",
+      "momentId": "steam-3404260-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1256670",
+      "title": "Library Of Ruina",
+      "momentId": "steam-1256670-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3446770",
+      "title": "散樱乱武 ~绚烂竞演~",
+      "momentId": "steam-3446770-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1335790",
+      "title": "行动代号：探戈",
+      "momentId": "steam-1335790-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1681430",
+      "title": "机械战警：暴戾都市",
+      "momentId": "steam-1681430-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-3100370",
+      "title": "地狱黑杰克 Black Jacket",
+      "momentId": "steam-3100370-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3784030",
+      "title": "浣熊推币机",
+      "momentId": "steam-3784030-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-2483700",
+      "title": "哈玛雷特",
+      "momentId": "steam-2483700-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1140150",
+      "title": "东方光耀夜 ~ Lost Branch of Legend",
+      "momentId": "steam-1140150-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3971950",
+      "title": "In Falsus",
+      "momentId": "steam-3971950-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3918850",
+      "title": "魔法门：卡牌游戏",
+      "momentId": "steam-3918850-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1284410",
+      "title": "巫师之昆特牌",
+      "momentId": "steam-1284410-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3709430",
+      "title": "魔女：终末旅途",
+      "momentId": "steam-3709430-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1139900",
+      "title": "Ghostrunner - 幽灵行者",
+      "momentId": "steam-1139900-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1488490",
+      "title": "《尼瓦利斯之夜》  Nivalis Nights",
+      "momentId": "steam-1488490-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1430190",
+      "title": "杀戮空间 3",
+      "momentId": "steam-1430190-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2492430",
+      "title": "火焰征程",
+      "momentId": "steam-2492430-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1332010",
+      "title": "Stray",
+      "momentId": "steam-1332010-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1216710",
+      "title": "全网公敌",
+      "momentId": "steam-1216710-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-3372060",
+      "title": "地狱公主 Hell Maiden",
+      "momentId": "steam-3372060-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3856480",
+      "title": "噬灵法师",
+      "momentId": "steam-3856480-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3649580",
+      "title": "凛冬前线 / FrostBound",
+      "momentId": "steam-3649580-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-4771880",
+      "title": "三国义",
+      "momentId": "steam-4771880-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-2644610",
+      "title": "蠕行的恐惧：克苏鲁选集",
+      "momentId": "steam-2644610-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1213300",
+      "title": "叛逆神魂-GODSOUL-🔥",
+      "momentId": "steam-1213300-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1689500",
+      "title": "沙丘：帝国",
+      "momentId": "steam-1689500-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3500390",
+      "title": "流星ROCKMAN 完美合集",
+      "momentId": "steam-3500390-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-5096020",
+      "title": "LYSSA: Goddess of Rage",
+      "momentId": "steam-5096020-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1815570",
+      "title": "王牌与冒险",
+      "momentId": "steam-1815570-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3444020",
+      "title": "我在地府打麻将 - Demonic Mahjong",
+      "momentId": "steam-3444020-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3966510",
+      "title": "喂龙高手",
+      "momentId": "steam-3966510-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1663850",
+      "title": "REPLACED",
+      "momentId": "steam-1663850-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2784470",
+      "title": "九王 9 Kings",
+      "momentId": "steam-2784470-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1798010",
+      "title": "ROCKMAN EXE 合集1",
+      "momentId": "steam-1798010-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1839810",
+      "title": "万手一体",
+      "momentId": "steam-1839810-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-447530",
+      "title": "赛博朋克酒保行动",
+      "momentId": "steam-447530-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-741140",
+      "title": "Baldr Sky",
+      "momentId": "steam-741140-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-3596700",
+      "title": "泰拉科技魇团",
+      "momentId": "steam-3596700-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-885000",
+      "title": "Synth Riders",
+      "momentId": "steam-885000-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-4075620",
+      "title": "连锁城邦: 类Rogue城市营造游戏",
+      "momentId": "steam-4075620-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-2459550",
+      "title": "余烬守卫 Emberward",
+      "momentId": "steam-2459550-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3542380",
+      "title": "符文之骰",
+      "momentId": "steam-3542380-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3330210",
+      "title": "旧日铁锅炖主理人",
+      "momentId": "steam-3330210-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-5283340",
+      "title": "瘟疫公司：桌游版",
+      "momentId": "steam-5283340-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-2954010",
+      "title": "同情共焚",
+      "momentId": "steam-2954010-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1769830",
+      "title": "永夜之围",
+      "momentId": "steam-1769830-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-320430",
+      "title": "Ascension: Deckbuilding Game",
+      "momentId": "steam-320430-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3917700",
+      "title": "骰之侵略者",
+      "momentId": "steam-3917700-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1056960",
+      "title": "德军总部：新血脉",
+      "momentId": "steam-1056960-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-460950",
+      "title": "武士 零",
+      "momentId": "steam-460950-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-3572800",
+      "title": "友尽大冒险",
+      "momentId": "steam-3572800-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-589780",
+      "title": "红弦俱乐部",
+      "momentId": "steam-589780-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-746850",
+      "title": "Cloudpunk",
+      "momentId": "steam-746850-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2146170",
+      "title": "拔天海拓史 Ⅰ&Ⅱ HD Remaster",
+      "momentId": "steam-2146170-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3408380",
+      "title": "除灵事务所",
+      "momentId": "steam-3408380-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3481020",
+      "title": "恶魔牌",
+      "momentId": "steam-3481020-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3177890",
+      "title": "种呱得呱 Rana Card",
+      "momentId": "steam-3177890-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1356810",
+      "title": "帝王牌局：古国纷争",
+      "momentId": "steam-1356810-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-4557380",
+      "title": "斗灵对决",
+      "momentId": "steam-4557380-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1266430",
+      "title": "迷失幻途",
+      "momentId": "steam-1266430-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1404850",
+      "title": "幸运房东",
+      "momentId": "steam-1404850-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1435670",
+      "title": "罪城骇客",
+      "momentId": "steam-1435670-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1933450",
+      "title": "三重幻想",
+      "momentId": "steam-1933450-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1610440",
+      "title": "沉没意志",
+      "momentId": "steam-1610440-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-3748520",
+      "title": "畸域零",
+      "momentId": "steam-3748520-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-3955960",
+      "title": "叨叨巫师",
+      "momentId": "steam-3955960-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-2602230",
+      "title": "径迹回响",
+      "momentId": "steam-2602230-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-1360810",
+      "title": "职场浮生记",
+      "momentId": "steam-1360810-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1102190",
+      "title": "Monster Train",
+      "momentId": "steam-1102190-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-648410",
+      "title": "Colony Ship: A Post-Earth Role Playing Game",
+      "momentId": "steam-648410-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-3734290",
+      "title": "哥布林寿司",
+      "momentId": "steam-3734290-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-1562700",
+      "title": "闪避刺客",
+      "momentId": "steam-1562700-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2507980",
+      "title": "数字魅影: 极限竞赛",
+      "momentId": "steam-2507980-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-3500680",
+      "title": "农庄牌",
+      "momentId": "steam-3500680-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-357070",
+      "title": "UBERMOSH",
+      "momentId": "steam-357070-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-3487060",
+      "title": "Youtubers Life 3",
+      "momentId": "steam-3487060-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": false,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-2730540",
+      "title": "Card-en-Ciel 天穹卡牌录",
+      "momentId": "steam-2730540-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2730540",
+      "title": "Card-en-Ciel 天穹卡牌录",
+      "momentId": "steam-2730540-play-jt3h3n",
+      "label": "牌组构建",
+      "kind": "play",
+      "tag": "unsupported",
+      "sourceTag": true,
+      "visibleWhenFiltered": true,
+      "alone": "ready",
+      "selection": "ready",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "needs_input"
+      },
+      "class": "trigger",
+      "field": "deck",
+      "value": true,
+      "changesDefault": false
+    },
+    {
+      "gameId": "steam-3527760",
+      "title": "RoboCop: Rogue City - Unfinished Business",
+      "momentId": "steam-3527760-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    },
+    {
+      "gameId": "steam-2405060",
+      "title": "虐杀熔炉",
+      "momentId": "steam-2405060-idea-neon",
+      "label": "提取都市霓虹色",
+      "kind": "art",
+      "tag": "neon",
+      "sourceTag": false,
+      "visibleWhenFiltered": true,
+      "alone": "needs_input",
+      "selection": "standard",
+      "withDeck": {
+        "must": "ready",
+        "prefer": "ready",
+        "exclude": "ready"
+      },
+      "class": "parameter",
+      "field": "palette",
+      "value": "neon",
+      "changesDefault": true
+    }
+  ]
+}

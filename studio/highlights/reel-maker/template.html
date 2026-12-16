@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'">
+<title>少按一下 · 造场出品</title>
+<link rel="stylesheet" href="game.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#172922;font:16px/1.55 "Microsoft YaHei",sans-serif}
+main,header{max-width:1240px;margin:auto;padding:22px 36px}header,.topline,.meta,.bar,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #c2c6bb;font-size:14px;color:#50635a}header strong{font-size:18px;color:#172922}header b{font-size:14px;background:#183e31;color:#faffbb;border-radius:6px;padding:5px 9px;margin-right:12px}
+main{padding-top:28px}.meta{color:#476352;justify-content:start;font-weight:700;font-size:14px}#num{background:#e4e8d4;color:#244a37;border-radius:4px;padding:2px 8px}
+h1{font-size:clamp(23px,2.6vw,38px);line-height:1.32;margin:8px 0 22px;font-weight:900;letter-spacing:-.035em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(294px,28%);gap:24px}.box{min-width:0}
+#movie,#ghost{display:block;width:100%;background:#0c1715;aspect-ratio:16/9;border-radius:15px;object-fit:contain}#game{color:white;background:#132820;border-radius:16px}#game .zcline{padding:10px}#game .zcpad{padding:0 10px 12px}h1,.bar,#help,#status{text-wrap:balance}
+[hidden]{display:none!important}button,a{color:inherit;font:inherit;font-weight:bold;cursor:pointer;touch-action:manipulation}
+button{border:1px solid #bdcdbb;background:#fdfcf5;color:#163c2e;min-height:44px;padding:8px 12px;border-radius:9px}
+button:disabled{cursor:default;opacity:.5}button:hover:not(:disabled){filter:brightness(.96)}:focus-visible{outline:3px solid #bd4907;outline-offset:3px}
+.bar{margin-top:9px;font-size:13px;font-variant-numeric:tabular-nums}.bar button{min-width:65px;background:#173b30;color:#fff;border:none;border-radius:8px}.bar span{white-space:nowrap}
+#seek{display:block;margin:0;width:100%;height:34px;cursor:pointer;accent-color:#205843}
+#track{position:relative;flex:1}#mark{background:#cc5627;width:3px;height:15px;position:absolute;top:9px;pointer-events:none}
+aside{background:#163c30;color:#edf1e9;display:flex;flex-direction:column;gap:10px;border-radius:16px;padding:22px}
+aside p{margin:0;font-size:14px;line-height:1.6}aside h2{font-size:21px;margin:0;color:#efffa6;line-height:1.35}aside small{color:#bdd7c7;font-size:13px}
+aside button{border:none}#take{background:#e8fb86;margin-top:6px}#other{color:#f5f5e6;background:#2b5343;border:1px solid #6b937e}
+#status{min-height:43px;color:#def2db;font-size:14px}.links{font-size:14px;flex-wrap:wrap;gap:6px;margin-top:auto;border-top:1px solid #577567;padding-top:12px}
+.links a{text-underline-offset:4px}.links button{color:inherit;background:none;padding:0;min-height:36px;text-decoration:underline;text-underline-offset:4px}
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+#gallery button{text-align:left;display:flex;align-items:center;gap:14px;overflow:hidden;min-width:0;padding:6px;border:2px solid transparent;background:#e8e8de;border-radius:12px}
+#gallery img{display:block;width:42%;aspect-ratio:16/9;border-radius:7px}#gallery b{font-size:15px;display:block}
+#gallery small{color:#516658;font-size:13px;font-weight:500}#gallery button[aria-current=true]{border-color:#1b543e;background:#fffdf6}
+footer{padding:20px 0;font-size:13px;color:#61716a}details summary{cursor:pointer;font-weight:bold;font-size:14px}
+#save{background:#f5a563}#rec{font-size:14px;margin-top:8px}
+@media(max-width:850px){main,header{padding:16px}.grid{display:block}aside{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;padding:16px;gap:8px}aside>*{grid-column:span 2}#take,#here{margin:0;grid-column:span 1;font-size:15px;padding:6px}aside h2{font-size:19px}#status{min-height:22px}#gallery{gap:6px;margin-top:14px}#gallery button{display:block;padding:4px}#gallery img{width:100%}#gallery b{font-size:12px;margin-top:4px}#gallery small{font-size:11px}h1{margin:7px 0 14px}header{font-size:12px}header strong{font-size:16px}header b{font-size:11px;margin-right:6px}.bar{gap:8px}#clock{font-size:12px}}
+</style></head>
+<body>
+<header><strong><b>造场出品</b>少按一下</strong><span>原生画面 · 按键回放</span></header>
+<main>
+<div class="meta"><span id="num"></span><span id="title"></span></div>
+<h1 id="caption"></h1>
+<div class="grid">
+<div class="box">
+<video id="movie" muted playsinline preload="auto" aria-label="播放实机片段"></video>
+<canvas id="ghost" width="960" height="540" hidden aria-label="少按一次的实际结果"></canvas>
+<div id="game" hidden></div>
+<div class="bar" id="transport"><button id="play">播放</button><div id="track"><input type="range" id="seek" min="0" value="0" aria-label="实机帧"><i id="mark"></i></div><span id="clock"></span></div>
+<div class="bar" id="return" hidden><button id="back">← 回看片段</button><button id="save" hidden>导出这次操作</button></div>
+<div id="rec" hidden></div>
+</div>
+<aside>
+<small id="when"></small>
+<h2 id="prompt"></h2>
+<p id="help"></p>
+<button id="take">从关键点接手 ↗</button>
+<button id="here">从当前帧接手</button>
+<button id="other"></button>
+<p id="status" role="status"></p>
+<div class="links"><a id="recipe" download>下载配方</a><a id="film" download>保存短片</a><button id="new">录一局按键</button></div>
+</aside></div>
+<nav id="gallery" aria-label="片段选择"></nav>
+<footer><details><summary>怎么接手和改版？</summary>
+<p>视频上的橙线标出关键点。接手后点「开始试玩」，用方向键和空格，或使用画面下的按钮。「重来」会回到开局。</p>
+<p>对照只移去一次连续的按键，其余操作按原来的逻辑步执行。演示结果只适用于这一局。片段来自造场实机，不代表参考作品的原有规则。</p>
+<p>下载配方后，可在工作台里点「导入配方」改版。点「录一局按键」会从开局开始，只在本页内存中记录本局游戏的五个动作。导出 JSON 再交给制片工具即可挑选新片段。离开演示会丢弃未保存的按键。</p></details></footer>
+</main><script src="./library.js"></script><script src="./viewer.js"></script></body></html>

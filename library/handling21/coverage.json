@@ -1,0 +1,2989 @@
+{
+  "stats": {
+    "records": 3341,
+    "apps": 2994,
+    "readEn": 2979,
+    "readZh": 2979,
+    "matchedEn": 2932,
+    "matchedZh": 2913,
+    "pairedOnly": 21,
+    "eligible": 2934,
+    "raw": 20,
+    "blocked": 0,
+    "conflicts": 0,
+    "excluded": 1,
+    "distinct": 17,
+    "bilingual": 1,
+    "proposed": 16,
+    "direct": 8,
+    "partial": 8,
+    "byType": {
+      "beat": 4,
+      "move": 3,
+      "state": 1,
+      "keyTone": 1,
+      "evade": 2,
+      "answer": 3,
+      "cue": 1,
+      "meter": 1
+    },
+    "digest": "fdc33522894e33d1c93fbe2daec084253e83374a4cceaba30372f7f252382813"
+  },
+  "impact": {
+    "records": 3341,
+    "missingC": 667,
+    "onlyC": 286,
+    "rawInGap": 4,
+    "inGap": 3,
+    "onlyGap": 2,
+    "matchingFirst": 14,
+    "missingAndMatchingFirst": 2,
+    "directInMatching": 1,
+    "sameOperation": 1,
+    "newFeelAndDirect": 0,
+    "askWithUnusedControl": 2,
+    "confirmed": 0,
+    "hostNeedsUser": 16,
+    "guardAsk": 16,
+    "newlyApproved": 0
+  },
+  "totals": {
+    "setups": 27,
+    "pairs": 378,
+    "different": 135,
+    "same": 243,
+    "judgementSoundPairs": 108,
+    "byBranch": {
+      "pulse.pulse": 108,
+      "duel.pulse": 108,
+      "duel.sweep": 81,
+      "duel.switch": 81
+    }
+  },
+  "examples": [
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "pulse",
+        "pattern": "pulse"
+      },
+      "caseName": "early",
+      "steps": 153,
+      "commands": [
+        [
+          137,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 0,
+          "hits": 1,
+          "perfect": 0,
+          "misses": 0,
+          "last": "good",
+          "early": 8
+        },
+        {
+          "feel": "snap",
+          "score": 0,
+          "hits": 0,
+          "perfect": 0,
+          "misses": 1,
+          "last": "early",
+          "early": 6
+        }
+      ],
+      "extraComparedWithIdle": [
+        [
+          "sine"
+        ],
+        [
+          "triangle"
+        ]
+      ]
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "pulse",
+        "pattern": "pulse"
+      },
+      "caseName": "tooEarly",
+      "steps": 153,
+      "commands": [
+        [
+          135,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 0,
+          "hits": 0,
+          "perfect": 0,
+          "misses": 1,
+          "last": "early",
+          "early": 8
+        },
+        {
+          "feel": "snap",
+          "score": 0,
+          "hits": 0,
+          "perfect": 0,
+          "misses": 1,
+          "last": "early",
+          "early": 6
+        }
+      ],
+      "extraComparedWithIdle": [
+        [
+          "triangle"
+        ],
+        [
+          "triangle"
+        ]
+      ]
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "pulse",
+        "pattern": "pulse"
+      },
+      "caseName": "onBeat",
+      "steps": 153,
+      "commands": [
+        [
+          144,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 0,
+          "hits": 1,
+          "perfect": 1,
+          "misses": 0,
+          "last": "perfect",
+          "early": 8
+        },
+        {
+          "feel": "snap",
+          "score": 0,
+          "hits": 1,
+          "perfect": 1,
+          "misses": 0,
+          "last": "perfect",
+          "early": 6
+        }
+      ],
+      "extraComparedWithIdle": [
+        [
+          "sine",
+          "sine"
+        ],
+        [
+          "sine",
+          "sine"
+        ]
+      ]
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "pulse",
+        "pattern": "pulse"
+      },
+      "caseName": "heldFromPickup",
+      "steps": 153,
+      "commands": [
+        [
+          1,
+          [
+            "action"
+          ]
+        ],
+        [
+          2,
+          [
+            "action"
+          ]
+        ],
+        [
+          3,
+          [
+            "action"
+          ]
+        ],
+        [
+          4,
+          [
+            "action"
+          ]
+        ],
+        [
+          5,
+          [
+            "action"
+          ]
+        ],
+        [
+          6,
+          [
+            "action"
+          ]
+        ],
+        [
+          7,
+          [
+            "action"
+          ]
+        ],
+        [
+          8,
+          [
+            "action"
+          ]
+        ],
+        [
+          9,
+          [
+            "action"
+          ]
+        ],
+        [
+          10,
+          [
+            "action"
+          ]
+        ],
+        [
+          11,
+          [
+            "action"
+          ]
+        ],
+        [
+          12,
+          [
+            "action"
+          ]
+        ],
+        [
+          13,
+          [
+            "action"
+          ]
+        ],
+        [
+          14,
+          [
+            "action"
+          ]
+        ],
+        [
+          15,
+          [
+            "action"
+          ]
+        ],
+        [
+          16,
+          [
+            "action"
+          ]
+        ],
+        [
+          17,
+          [
+            "action"
+          ]
+        ],
+        [
+          18,
+          [
+            "action"
+          ]
+        ],
+        [
+          19,
+          [
+            "action"
+          ]
+        ],
+        [
+          20,
+          [
+            "action"
+          ]
+        ],
+        [
+          21,
+          [
+            "action"
+          ]
+        ],
+        [
+          22,
+          [
+            "action"
+          ]
+        ],
+        [
+          23,
+          [
+            "action"
+          ]
+        ],
+        [
+          24,
+          [
+            "action"
+          ]
+        ],
+        [
+          25,
+          [
+            "action"
+          ]
+        ],
+        [
+          26,
+          [
+            "action"
+          ]
+        ],
+        [
+          27,
+          [
+            "action"
+          ]
+        ],
+        [
+          28,
+          [
+            "action"
+          ]
+        ],
+        [
+          29,
+          [
+            "action"
+          ]
+        ],
+        [
+          30,
+          [
+            "action"
+          ]
+        ],
+        [
+          31,
+          [
+            "action"
+          ]
+        ],
+        [
+          32,
+          [
+            "action"
+          ]
+        ],
+        [
+          33,
+          [
+            "action"
+          ]
+        ],
+        [
+          34,
+          [
+            "action"
+          ]
+        ],
+        [
+          35,
+          [
+            "action"
+          ]
+        ],
+        [
+          36,
+          [
+            "action"
+          ]
+        ],
+        [
+          37,
+          [
+            "action"
+          ]
+        ],
+        [
+          38,
+          [
+            "action"
+          ]
+        ],
+        [
+          39,
+          [
+            "action"
+          ]
+        ],
+        [
+          40,
+          [
+            "action"
+          ]
+        ],
+        [
+          41,
+          [
+            "action"
+          ]
+        ],
+        [
+          42,
+          [
+            "action"
+          ]
+        ],
+        [
+          43,
+          [
+            "action"
+          ]
+        ],
+        [
+          44,
+          [
+            "action"
+          ]
+        ],
+        [
+          45,
+          [
+            "action"
+          ]
+        ],
+        [
+          46,
+          [
+            "action"
+          ]
+        ],
+        [
+          47,
+          [
+            "action"
+          ]
+        ],
+        [
+          48,
+          [
+            "action"
+          ]
+        ],
+        [
+          49,
+          [
+            "action"
+          ]
+        ],
+        [
+          50,
+          [
+            "action"
+          ]
+        ],
+        [
+          51,
+          [
+            "action"
+          ]
+        ],
+        [
+          52,
+          [
+            "action"
+          ]
+        ],
+        [
+          53,
+          [
+            "action"
+          ]
+        ],
+        [
+          54,
+          [
+            "action"
+          ]
+        ],
+        [
+          55,
+          [
+            "action"
+          ]
+        ],
+        [
+          56,
+          [
+            "action"
+          ]
+        ],
+        [
+          57,
+          [
+            "action"
+          ]
+        ],
+        [
+          58,
+          [
+            "action"
+          ]
+        ],
+        [
+          59,
+          [
+            "action"
+          ]
+        ],
+        [
+          60,
+          [
+            "action"
+          ]
+        ],
+        [
+          61,
+          [
+            "action"
+          ]
+        ],
+        [
+          62,
+          [
+            "action"
+          ]
+        ],
+        [
+          63,
+          [
+            "action"
+          ]
+        ],
+        [
+          64,
+          [
+            "action"
+          ]
+        ],
+        [
+          65,
+          [
+            "action"
+          ]
+        ],
+        [
+          66,
+          [
+            "action"
+          ]
+        ],
+        [
+          67,
+          [
+            "action"
+          ]
+        ],
+        [
+          68,
+          [
+            "action"
+          ]
+        ],
+        [
+          69,
+          [
+            "action"
+          ]
+        ],
+        [
+          70,
+          [
+            "action"
+          ]
+        ],
+        [
+          71,
+          [
+            "action"
+          ]
+        ],
+        [
+          72,
+          [
+            "action"
+          ]
+        ],
+        [
+          73,
+          [
+            "action"
+          ]
+        ],
+        [
+          74,
+          [
+            "action"
+          ]
+        ],
+        [
+          75,
+          [
+            "action"
+          ]
+        ],
+        [
+          76,
+          [
+            "action"
+          ]
+        ],
+        [
+          77,
+          [
+            "action"
+          ]
+        ],
+        [
+          78,
+          [
+            "action"
+          ]
+        ],
+        [
+          79,
+          [
+            "action"
+          ]
+        ],
+        [
+          80,
+          [
+            "action"
+          ]
+        ],
+        [
+          81,
+          [
+            "action"
+          ]
+        ],
+        [
+          82,
+          [
+            "action"
+          ]
+        ],
+        [
+          83,
+          [
+            "action"
+          ]
+        ],
+        [
+          84,
+          [
+            "action"
+          ]
+        ],
+        [
+          85,
+          [
+            "action"
+          ]
+        ],
+        [
+          86,
+          [
+            "action"
+          ]
+        ],
+        [
+          87,
+          [
+            "action"
+          ]
+        ],
+        [
+          88,
+          [
+            "action"
+          ]
+        ],
+        [
+          89,
+          [
+            "action"
+          ]
+        ],
+        [
+          90,
+          [
+            "action"
+          ]
+        ],
+        [
+          91,
+          [
+            "action"
+          ]
+        ],
+        [
+          92,
+          [
+            "action"
+          ]
+        ],
+        [
+          93,
+          [
+            "action"
+          ]
+        ],
+        [
+          94,
+          [
+            "action"
+          ]
+        ],
+        [
+          95,
+          [
+            "action"
+          ]
+        ],
+        [
+          96,
+          [
+            "action"
+          ]
+        ],
+        [
+          97,
+          [
+            "action"
+          ]
+        ],
+        [
+          98,
+          [
+            "action"
+          ]
+        ],
+        [
+          99,
+          [
+            "action"
+          ]
+        ],
+        [
+          100,
+          [
+            "action"
+          ]
+        ],
+        [
+          101,
+          [
+            "action"
+          ]
+        ],
+        [
+          102,
+          [
+            "action"
+          ]
+        ],
+        [
+          103,
+          [
+            "action"
+          ]
+        ],
+        [
+          104,
+          [
+            "action"
+          ]
+        ],
+        [
+          105,
+          [
+            "action"
+          ]
+        ],
+        [
+          106,
+          [
+            "action"
+          ]
+        ],
+        [
+          107,
+          [
+            "action"
+          ]
+        ],
+        [
+          108,
+          [
+            "action"
+          ]
+        ],
+        [
+          109,
+          [
+            "action"
+          ]
+        ],
+        [
+          110,
+          [
+            "action"
+          ]
+        ],
+        [
+          111,
+          [
+            "action"
+          ]
+        ],
+        [
+          112,
+          [
+            "action"
+          ]
+        ],
+        [
+          113,
+          [
+            "action"
+          ]
+        ],
+        [
+          114,
+          [
+            "action"
+          ]
+        ],
+        [
+          115,
+          [
+            "action"
+          ]
+        ],
+        [
+          116,
+          [
+            "action"
+          ]
+        ],
+        [
+          117,
+          [
+            "action"
+          ]
+        ],
+        [
+          118,
+          [
+            "action"
+          ]
+        ],
+        [
+          119,
+          [
+            "action"
+          ]
+        ],
+        [
+          120,
+          [
+            "action"
+          ]
+        ],
+        [
+          121,
+          [
+            "action"
+          ]
+        ],
+        [
+          122,
+          [
+            "action"
+          ]
+        ],
+        [
+          123,
+          [
+            "action"
+          ]
+        ],
+        [
+          124,
+          [
+            "action"
+          ]
+        ],
+        [
+          125,
+          [
+            "action"
+          ]
+        ],
+        [
+          126,
+          [
+            "action"
+          ]
+        ],
+        [
+          127,
+          [
+            "action"
+          ]
+        ],
+        [
+          128,
+          [
+            "action"
+          ]
+        ],
+        [
+          129,
+          [
+            "action"
+          ]
+        ],
+        [
+          130,
+          [
+            "action"
+          ]
+        ],
+        [
+          131,
+          [
+            "action"
+          ]
+        ],
+        [
+          132,
+          [
+            "action"
+          ]
+        ],
+        [
+          133,
+          [
+            "action"
+          ]
+        ],
+        [
+          134,
+          [
+            "action"
+          ]
+        ],
+        [
+          135,
+          [
+            "action"
+          ]
+        ],
+        [
+          136,
+          [
+            "action"
+          ]
+        ],
+        [
+          137,
+          [
+            "action"
+          ]
+        ],
+        [
+          138,
+          [
+            "action"
+          ]
+        ],
+        [
+          139,
+          [
+            "action"
+          ]
+        ],
+        [
+          140,
+          [
+            "action"
+          ]
+        ],
+        [
+          141,
+          [
+            "action"
+          ]
+        ],
+        [
+          142,
+          [
+            "action"
+          ]
+        ],
+        [
+          143,
+          [
+            "action"
+          ]
+        ],
+        [
+          144,
+          [
+            "action"
+          ]
+        ],
+        [
+          145,
+          [
+            "action"
+          ]
+        ],
+        [
+          146,
+          [
+            "action"
+          ]
+        ],
+        [
+          147,
+          [
+            "action"
+          ]
+        ],
+        [
+          148,
+          [
+            "action"
+          ]
+        ],
+        [
+          149,
+          [
+            "action"
+          ]
+        ],
+        [
+          150,
+          [
+            "action"
+          ]
+        ],
+        [
+          151,
+          [
+            "action"
+          ]
+        ],
+        [
+          152,
+          [
+            "action"
+          ]
+        ],
+        [
+          153,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 0,
+          "hits": 0,
+          "perfect": 0,
+          "misses": 1,
+          "last": "miss",
+          "early": 8
+        },
+        {
+          "feel": "snap",
+          "score": 0,
+          "hits": 0,
+          "perfect": 0,
+          "misses": 1,
+          "last": "miss",
+          "early": 6
+        }
+      ],
+      "extraComparedWithIdle": [
+        [],
+        []
+      ]
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "duel",
+        "pattern": "pulse"
+      },
+      "caseName": "early",
+      "steps": 180,
+      "commands": [
+        [
+          1,
+          [
+            "right"
+          ]
+        ],
+        [
+          141,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 1,
+          "dodges": 1,
+          "misses": 0,
+          "reason": "",
+          "buffer": 8,
+          "leap": 16
+        },
+        {
+          "feel": "snap",
+          "score": 0,
+          "dodges": 1,
+          "misses": 1,
+          "reason": "early",
+          "buffer": 3,
+          "leap": 10
+        }
+      ],
+      "extraComparedWithIdle": []
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "duel",
+        "pattern": "pulse"
+      },
+      "caseName": "tooEarly",
+      "steps": 180,
+      "commands": [
+        [
+          1,
+          [
+            "right"
+          ]
+        ],
+        [
+          137,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 0,
+          "dodges": 1,
+          "misses": 1,
+          "reason": "early",
+          "buffer": 8,
+          "leap": 16
+        },
+        {
+          "feel": "snap",
+          "score": 0,
+          "dodges": 1,
+          "misses": 1,
+          "reason": "early",
+          "buffer": 3,
+          "leap": 10
+        }
+      ],
+      "extraComparedWithIdle": []
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "duel",
+        "pattern": "pulse"
+      },
+      "caseName": "onCue",
+      "steps": 180,
+      "commands": [
+        [
+          1,
+          [
+            "right"
+          ]
+        ],
+        [
+          147,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 1,
+          "dodges": 1,
+          "misses": 0,
+          "reason": "",
+          "buffer": 8,
+          "leap": 16
+        },
+        {
+          "feel": "snap",
+          "score": 1,
+          "dodges": 1,
+          "misses": 0,
+          "reason": "",
+          "buffer": 3,
+          "leap": 10
+        }
+      ],
+      "extraComparedWithIdle": []
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "duel",
+        "pattern": "pulse"
+      },
+      "caseName": "lateMove",
+      "steps": 180,
+      "commands": [
+        [
+          92,
+          [
+            "right"
+          ]
+        ],
+        [
+          147,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 0,
+          "dodges": 0,
+          "misses": 1,
+          "reason": "",
+          "buffer": 8,
+          "leap": 16
+        },
+        {
+          "feel": "snap",
+          "score": 1,
+          "dodges": 1,
+          "misses": 0,
+          "reason": "",
+          "buffer": 3,
+          "leap": 10
+        }
+      ],
+      "extraComparedWithIdle": []
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "duel",
+        "pattern": "sweep"
+      },
+      "caseName": "early",
+      "steps": 248,
+      "commands": [
+        [
+          1,
+          [
+            "left"
+          ]
+        ],
+        [
+          88,
+          [
+            "right"
+          ]
+        ],
+        [
+          203,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 1,
+          "dodges": 2,
+          "misses": 0,
+          "reason": "",
+          "buffer": 8,
+          "leap": 16
+        },
+        {
+          "feel": "snap",
+          "score": 0,
+          "dodges": 2,
+          "misses": 1,
+          "reason": "early",
+          "buffer": 3,
+          "leap": 10
+        }
+      ],
+      "extraComparedWithIdle": []
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "duel",
+        "pattern": "sweep"
+      },
+      "caseName": "tooEarly",
+      "steps": 248,
+      "commands": [
+        [
+          1,
+          [
+            "left"
+          ]
+        ],
+        [
+          88,
+          [
+            "right"
+          ]
+        ],
+        [
+          199,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 0,
+          "dodges": 2,
+          "misses": 1,
+          "reason": "early",
+          "buffer": 8,
+          "leap": 16
+        },
+        {
+          "feel": "snap",
+          "score": 0,
+          "dodges": 2,
+          "misses": 1,
+          "reason": "early",
+          "buffer": 3,
+          "leap": 10
+        }
+      ],
+      "extraComparedWithIdle": []
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "duel",
+        "pattern": "sweep"
+      },
+      "caseName": "onCue",
+      "steps": 248,
+      "commands": [
+        [
+          1,
+          [
+            "left"
+          ]
+        ],
+        [
+          88,
+          [
+            "right"
+          ]
+        ],
+        [
+          209,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 1,
+          "dodges": 2,
+          "misses": 0,
+          "reason": "",
+          "buffer": 8,
+          "leap": 16
+        },
+        {
+          "feel": "snap",
+          "score": 1,
+          "dodges": 2,
+          "misses": 0,
+          "reason": "",
+          "buffer": 3,
+          "leap": 10
+        }
+      ],
+      "extraComparedWithIdle": []
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "duel",
+        "pattern": "switch"
+      },
+      "caseName": "early",
+      "steps": 217,
+      "commands": [
+        [
+          1,
+          [
+            "left"
+          ]
+        ],
+        [
+          103,
+          [
+            "right"
+          ]
+        ],
+        [
+          172,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 1,
+          "dodges": 1,
+          "misses": 0,
+          "reason": "",
+          "buffer": 8,
+          "leap": 16
+        },
+        {
+          "feel": "snap",
+          "score": 0,
+          "dodges": 1,
+          "misses": 1,
+          "reason": "early",
+          "buffer": 3,
+          "leap": 10
+        }
+      ],
+      "extraComparedWithIdle": []
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "duel",
+        "pattern": "switch"
+      },
+      "caseName": "tooEarly",
+      "steps": 217,
+      "commands": [
+        [
+          1,
+          [
+            "left"
+          ]
+        ],
+        [
+          103,
+          [
+            "right"
+          ]
+        ],
+        [
+          168,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 0,
+          "dodges": 1,
+          "misses": 1,
+          "reason": "early",
+          "buffer": 8,
+          "leap": 16
+        },
+        {
+          "feel": "snap",
+          "score": 0,
+          "dodges": 1,
+          "misses": 1,
+          "reason": "early",
+          "buffer": 3,
+          "leap": 10
+        }
+      ],
+      "extraComparedWithIdle": []
+    },
+    {
+      "cfg": {
+        "world": "dusk",
+        "target": 7,
+        "difficulty": "normal",
+        "seed": 39,
+        "tempo": "steady",
+        "engine": "duel",
+        "pattern": "switch"
+      },
+      "caseName": "onCue",
+      "steps": 217,
+      "commands": [
+        [
+          1,
+          [
+            "left"
+          ]
+        ],
+        [
+          103,
+          [
+            "right"
+          ]
+        ],
+        [
+          178,
+          [
+            "action"
+          ]
+        ]
+      ],
+      "outcomes": [
+        {
+          "feel": "flow",
+          "score": 1,
+          "dodges": 1,
+          "misses": 0,
+          "reason": "",
+          "buffer": 8,
+          "leap": 16
+        },
+        {
+          "feel": "snap",
+          "score": 1,
+          "dodges": 1,
+          "misses": 0,
+          "reason": "",
+          "buffer": 3,
+          "leap": 10
+        }
+      ],
+      "extraComparedWithIdle": []
+    }
+  ],
+  "rows": [
+    {
+      "id": "F7",
+      "title": "冰与火之舞",
+      "type": "beat",
+      "summary": {
+        "locale": "english",
+        "url": "https://store.steampowered.com/app/977950/?l=english",
+        "digest": "a6aa7f44ca3f0a6a23d137a98c2258022f02005cf534ecb7f6d07618691834ff",
+        "at": 242,
+        "size": 40,
+        "parts": [
+          {
+            "at": 242,
+            "size": 40,
+            "words": [
+              "Press",
+              "every",
+              "beat",
+              "move"
+            ],
+            "hash": "ed54a0671fa8901ba94eb5c8afcdf29f2ab94e7585f9fa3b73748fcc4fc1c682"
+          }
+        ],
+        "fragment": "ed54a0671fa8901ba94eb5c8afcdf29f2ab94e7585f9fa3b73748fcc4fc1c682"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "pulse.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.standard",
+            "pass",
+            ""
+          ],
+          [
+            "snap.steady",
+            "pass",
+            ""
+          ],
+          [
+            "flow.steady",
+            "pass",
+            ""
+          ],
+          [
+            "snap.strike",
+            "confirm",
+            "pause-against-beat"
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ],
+          [
+            "flow.watch",
+            "confirm",
+            "exploration-without-observation"
+          ]
+        ]
+      },
+      "limit": "只取按拍输入。本局有早晚宽限，未复现原曲和原判定。",
+      "group": "已有手感依据",
+      "rule": "en.response21.beat.a6aa7f44ca3f",
+      "level": "strong",
+      "proposed": "snap.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [
+        "snap.standard",
+        "snap.steady",
+        "snap.strike",
+        "snap.quick"
+      ],
+      "novelAuthorChoices": [],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "west-rayman-legends",
+      "title": "雷曼：传奇",
+      "type": "move",
+      "summary": {
+        "locale": "english",
+        "url": "https://store.steampowered.com/app/242550/?l=english",
+        "digest": "67fbc25e683487dd50753a0f7a7c35e1582c1530aa22070b76d0cb5c9f67db20",
+        "at": 1011,
+        "size": 26,
+        "parts": [
+          {
+            "at": 1011,
+            "size": 26,
+            "words": [
+              "Jump",
+              "beat",
+              "drum"
+            ],
+            "hash": "9896c2815743704f6ab80e7244f484b9e1cbff9ef4a93ff0d1707b02a6e2f4dc"
+          }
+        ],
+        "fragment": "9896c2815743704f6ab80e7244f484b9e1cbff9ef4a93ff0d1707b02a6e2f4dc"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "jump.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.standard",
+            "pass",
+            ""
+          ],
+          [
+            "flow.standard",
+            "pass",
+            ""
+          ],
+          [
+            "snap.steady",
+            "pass",
+            ""
+          ],
+          [
+            "flow.steady",
+            "pass",
+            ""
+          ],
+          [
+            "snap.strike",
+            "confirm",
+            "pause-against-beat"
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ]
+        ]
+      },
+      "limit": "这里只把动作换成点按，缺少原来的移动或其他动作。",
+      "group": "已有手感依据",
+      "rule": "en.response21.move.67fbc25e6834",
+      "level": "partial",
+      "proposed": "snap.steady",
+      "firstCompatible": false,
+      "previousEquivalent": [],
+      "novelAuthorChoices": [],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "jp-dynasty9",
+      "title": "真·三国无双 8",
+      "type": "state",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/730310/?l=schinese",
+        "digest": "93e7ed571bf8c6f8a2f476a2fafabb6c8fc0b297cb0a8c778cc7c15655c4e27d",
+        "at": 548,
+        "size": 38,
+        "parts": [
+          {
+            "at": 548,
+            "size": 38,
+            "words": [
+              "敌人",
+              "状态",
+              "变化",
+              "玩家",
+              "时机",
+              "反应攻击"
+            ],
+            "hash": "0c9b2d7fcb7e4b1793eb506f2a8fcb2918838c2b324a92add23d14289229c6be"
+          }
+        ],
+        "fragment": "0c9b2d7fcb7e4b1793eb506f2a8fcb2918838c2b324a92add23d14289229c6be"
+      },
+      "also": [],
+      "before": {
+        "missingC": true,
+        "onlyC": true,
+        "first": "duel.sweep",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "flow.watch",
+            "confirm",
+            "exploration-without-observation"
+          ]
+        ]
+      },
+      "limit": "这里只在提示后开回弹窗口，不能重现招式切换和状态组合。",
+      "group": "只可类比",
+      "live": {
+        "windows": 27,
+        "same": 0,
+        "changed": 27,
+        "example": {
+          "prior": "flow.watch",
+          "same": false,
+          "changed": true,
+          "caseName": "early",
+          "seed": 39,
+          "difficulty": "normal",
+          "old": {
+            "tick": 159,
+            "score": 0,
+            "misses": 1,
+            "phase": "cue",
+            "lane": 1,
+            "dodges": 0,
+            "hp": 2
+          },
+          "now": {
+            "tick": 248,
+            "score": 1,
+            "misses": 0,
+            "phase": "cheer",
+            "lane": 1,
+            "dodges": 2,
+            "hp": 3
+          }
+        }
+      },
+      "rule": "zh.response21.state.93e7ed571bf8",
+      "level": "partial",
+      "proposed": "flow.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [],
+      "novelAuthorChoices": [
+        "flow.steady",
+        "snap.steady"
+      ],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-952040",
+      "title": "同步音律喵赛克",
+      "type": "keyTone",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/952040/?l=schinese",
+        "digest": "28fb59c138c23ba7b56385901abe016a887d6db63b5887c482bf0c8c061ca4b0",
+        "at": 274,
+        "size": 35,
+        "parts": [
+          {
+            "at": 274,
+            "size": 35,
+            "words": [
+              "按键音",
+              "音符",
+              "KEY音"
+            ],
+            "hash": "f5f20a4f62f6b343e27edec2f98cf5ba7a2f89643ebaa93ee6cc09b3e814f301"
+          }
+        ],
+        "fragment": "f5f20a4f62f6b343e27edec2f98cf5ba7a2f89643ebaa93ee6cc09b3e814f301"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "pulse.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.quick",
+            "pass",
+            ""
+          ],
+          [
+            "snap.strike",
+            "confirm",
+            "pause-against-beat"
+          ]
+        ]
+      },
+      "limit": "只借按键有声音回应。启用声音后按判定播放原创提示音，没有逐音符采样或延迟测量。",
+      "group": "已有手感依据",
+      "rule": "zh.response21.keyTone.28fb59c138c2",
+      "level": "partial",
+      "proposed": "snap.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [
+        "snap.quick",
+        "snap.strike"
+      ],
+      "novelAuthorChoices": [
+        "flow.steady"
+      ],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-247080",
+      "title": "节奏地牢",
+      "type": "move",
+      "summary": {
+        "locale": "english",
+        "url": "https://store.steampowered.com/app/247080/?l=english",
+        "digest": "18a4100cf10b68a1faec4af2c7712084e83ff416754b2b350ea902cfb9ff3209",
+        "at": 332,
+        "size": 28,
+        "parts": [
+          {
+            "at": 332,
+            "size": 28,
+            "words": [
+              "Move",
+              "beat",
+              "navigate"
+            ],
+            "hash": "f7d372aae04c962d59a3dbe957702793b3570975a1ee69d7a40518f3939ace32"
+          }
+        ],
+        "fragment": "f7d372aae04c962d59a3dbe957702793b3570975a1ee69d7a40518f3939ace32"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "pulse.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.standard",
+            "pass",
+            ""
+          ],
+          [
+            "snap.steady",
+            "pass",
+            ""
+          ],
+          [
+            "snap.strike",
+            "confirm",
+            "pause-against-beat"
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ],
+          [
+            "flow.watch",
+            "confirm",
+            "exploration-without-observation"
+          ]
+        ]
+      },
+      "limit": "这里只把动作换成点按，缺少原来的移动或其他动作。",
+      "group": "已有手感依据",
+      "rule": "en.response21.move.18a4100cf10b",
+      "level": "partial",
+      "proposed": "snap.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [
+        "snap.standard",
+        "snap.steady",
+        "snap.strike",
+        "snap.quick"
+      ],
+      "novelAuthorChoices": [],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-2190220",
+      "title": "东方弹幕神乐 失落幻想",
+      "type": "beat",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/2190220/?l=schinese",
+        "digest": "c002c9dd0735a751475dbcc924fcb5cbbee7a52c010cbd32d55660b5459d07ed",
+        "at": 313,
+        "size": 8,
+        "parts": [
+          {
+            "at": 313,
+            "size": 8,
+            "words": [
+              "节奏",
+              "敲击",
+              "音符"
+            ],
+            "hash": "f7b7dd18163fc53751cee3129a1aa54225178f393bb032990a372230827b0ddc"
+          }
+        ],
+        "fragment": "f7b7dd18163fc53751cee3129a1aa54225178f393bb032990a372230827b0ddc"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "pulse.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.standard",
+            "pass",
+            ""
+          ],
+          [
+            "flow.relaxed",
+            "pass",
+            ""
+          ],
+          [
+            "flow.watch",
+            "pass",
+            ""
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ],
+          [
+            "snap.strike",
+            "confirm",
+            "pause-against-beat"
+          ]
+        ]
+      },
+      "limit": "只取按拍输入。本局有早晚宽限，未复现原曲和原判定。",
+      "group": "已有手感依据",
+      "rule": "zh.response21.beat.c002c9dd0735",
+      "level": "strong",
+      "proposed": "snap.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [
+        "snap.standard",
+        "snap.quick",
+        "snap.strike"
+      ],
+      "novelAuthorChoices": [],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-5404010",
+      "title": "Cinderwake",
+      "type": "evade",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/5404010/?l=schinese",
+        "digest": "1a6796bc0907e1aebe6ed0cb9e04cb53c4fe0239345df1df5d3ef40130f52862",
+        "at": 1537,
+        "size": 14,
+        "parts": [
+          {
+            "at": 1537,
+            "size": 14,
+            "words": [
+              "闪避",
+              "再行",
+              "反击"
+            ],
+            "hash": "69e87cdd39c8a43cc316c05345875abb12d5f7e93200a7493624ecba327a891c"
+          }
+        ],
+        "fragment": "69e87cdd39c8a43cc316c05345875abb12d5f7e93200a7493624ecba327a891c"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "duel.switch",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.standard",
+            "pass",
+            ""
+          ],
+          [
+            "flow.standard",
+            "pass",
+            ""
+          ],
+          [
+            "snap.strike",
+            "pass",
+            ""
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ],
+          [
+            "flow.watch",
+            "confirm",
+            "exploration-without-observation"
+          ]
+        ]
+      },
+      "limit": "只比较前后两次操作。本局会亮出落点，没有原作技能与状态。",
+      "group": "已有手感依据",
+      "rule": "zh.response21.evade.1a6796bc0907",
+      "level": "partial",
+      "proposed": "flow.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [
+        "flow.standard"
+      ],
+      "novelAuthorChoices": [],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-2372330",
+      "title": "血之诗：月之蚀",
+      "type": "answer",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/2372330/?l=schinese",
+        "digest": "365dec06653342f554778a00684b884f2cd0454dcb44b5ee9623830ef1bf4efa",
+        "at": 254,
+        "size": 12,
+        "parts": [
+          {
+            "at": 254,
+            "size": 12,
+            "words": [
+              "时机",
+              "格挡",
+              "反击"
+            ],
+            "hash": "b7d69059d8668f8ffac3a69666d72a4ef45f68b2c7fc763caba7786249a6cc10"
+          }
+        ],
+        "fragment": "b7d69059d8668f8ffac3a69666d72a4ef45f68b2c7fc763caba7786249a6cc10"
+      },
+      "also": [
+        {
+          "locale": "english",
+          "digest": "74f73f601a082e850f093edc5a4b88edd931e3654c204be45089e785d45b0482",
+          "at": 665,
+          "size": 37,
+          "parts": [
+            {
+              "at": 665,
+              "size": 37,
+              "words": [
+                "time",
+                "blocks",
+                "counters"
+              ],
+              "hash": "a04d27cd38c48ca6fbfceb1fe58b429cf8b23af1a502096f78d4e2c4e460a566"
+            }
+          ],
+          "fragment": "a04d27cd38c48ca6fbfceb1fe58b429cf8b23af1a502096f78d4e2c4e460a566"
+        }
+      ],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "duel.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.standard",
+            "pass",
+            ""
+          ],
+          [
+            "snap.steady",
+            "pass",
+            ""
+          ],
+          [
+            "snap.strike",
+            "pass",
+            ""
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ],
+          [
+            "flow.watch",
+            "confirm",
+            "exploration-without-observation"
+          ],
+          [
+            "flow.steady",
+            "confirm",
+            "unmeasured"
+          ]
+        ]
+      },
+      "limit": "只试先换位再回应。朝向、预告次数和输入宽限由本局设定。",
+      "group": "已有手感依据",
+      "rule": "zh.response21.answer.365dec066533",
+      "level": "strong",
+      "proposed": "flow.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [
+        "flow.steady"
+      ],
+      "novelAuthorChoices": [],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-1244090",
+      "title": "Sea of Stars 星之海",
+      "type": "cue",
+      "summary": {
+        "locale": "english",
+        "url": "https://store.steampowered.com/app/1244090/?l=english",
+        "digest": "e1d130648bd871bc0f1afb44ae9c3d7b1a169672e9091f534ee151e02dc16662",
+        "at": 558,
+        "size": 71,
+        "parts": [
+          {
+            "at": 558,
+            "size": 71,
+            "words": [
+              "Pressing",
+              "action button",
+              "in sync with",
+              "animations",
+              "increases",
+              "damage"
+            ],
+            "hash": "1f810abf01473b88dbaf575452c0d62038748422ef9dfad3ff60687fb8b0e01b"
+          }
+        ],
+        "fragment": "1f810abf01473b88dbaf575452c0d62038748422ef9dfad3ff60687fb8b0e01b"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "tactics.switch",
+        "firstApproved": false,
+        "hasB": true,
+        "priorC": [
+          [
+            "flow.standard",
+            "pass",
+            ""
+          ],
+          [
+            "snap.steady",
+            "pass",
+            ""
+          ],
+          [
+            "weight.think",
+            "pass",
+            ""
+          ],
+          [
+            "snap.strike",
+            "confirm",
+            "action-without-pause"
+          ],
+          [
+            "flow.watch",
+            "confirm",
+            "exploration-without-observation"
+          ],
+          [
+            "flow.steady",
+            "confirm",
+            "unmeasured"
+          ]
+        ]
+      },
+      "limit": "本局改成看圈按回弹，多了前置换位，没有原作奖励。",
+      "group": "已有手感依据",
+      "rule": "en.response21.cue.e1d130648bd8",
+      "level": "partial",
+      "proposed": "flow.steady",
+      "firstCompatible": false,
+      "previousEquivalent": [],
+      "novelAuthorChoices": [],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-2373990",
+      "title": "我独自升级：起立·觉醒",
+      "type": "answer",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/2373990/?l=schinese",
+        "digest": "cdfd55d7249ea788894eada22d3fda91210425e04c1029d2c7953f4805ba4784",
+        "at": 218,
+        "size": 14,
+        "parts": [
+          {
+            "at": 218,
+            "size": 14,
+            "words": [
+              "格挡",
+              "发动",
+              "反击"
+            ],
+            "hash": "f23e9782a16dec305ffa4ef925192f0af80eab5f6b99ef884877666cd5292940"
+          }
+        ],
+        "fragment": "f23e9782a16dec305ffa4ef925192f0af80eab5f6b99ef884877666cd5292940"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "duel.switch",
+        "firstApproved": false,
+        "hasB": true,
+        "priorC": [
+          [
+            "flow.think",
+            "pass",
+            ""
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ],
+          [
+            "snap.strike",
+            "confirm",
+            "action-without-pause"
+          ],
+          [
+            "snap.steady",
+            "confirm",
+            "unmeasured"
+          ]
+        ]
+      },
+      "limit": "只试先换位再回应。朝向、预告次数和输入宽限由本局设定。",
+      "group": "已有手感依据",
+      "rule": "zh.response21.answer.cdfd55d7249e",
+      "level": "strong",
+      "proposed": "flow.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [],
+      "novelAuthorChoices": [
+        "flow.steady"
+      ],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-1721060",
+      "title": "秘影曼德拉",
+      "type": "answer",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/1721060/?l=schinese",
+        "digest": "86b2c84562632b0dff0f259165565bb7c9526b457e7c75af1551a7ecff4290bc",
+        "at": 718,
+        "size": 20,
+        "parts": [
+          {
+            "at": 718,
+            "size": 20,
+            "words": [
+              "闪避",
+              "反击",
+              "时机"
+            ],
+            "hash": "56ebae12d129ffde77d05e04bb1dabb6f4f8669cbe38a59126053ed09d8abb98"
+          }
+        ],
+        "fragment": "56ebae12d129ffde77d05e04bb1dabb6f4f8669cbe38a59126053ed09d8abb98"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "duel.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.strike",
+            "pass",
+            ""
+          ],
+          [
+            "snap.steady",
+            "pass",
+            ""
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ],
+          [
+            "flow.watch",
+            "confirm",
+            "exploration-without-observation"
+          ]
+        ]
+      },
+      "limit": "只试先换位再回应。朝向、预告次数和输入宽限由本局设定。",
+      "group": "已有手感依据",
+      "rule": "zh.response21.answer.86b2c8456263",
+      "level": "strong",
+      "proposed": "flow.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [],
+      "novelAuthorChoices": [
+        "flow.steady"
+      ],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-774181",
+      "title": "Rhythm Doctor 节奏医生",
+      "type": "beat",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/774181/?l=schinese",
+        "digest": "659ef03a9886b26c06084e172b3c6eb728fd735b9582764c4bb06a1a7dd23180",
+        "at": 208,
+        "size": 12,
+        "parts": [
+          {
+            "at": 208,
+            "size": 12,
+            "words": [
+              "第七拍",
+              "按下",
+              "空格键"
+            ],
+            "hash": "e9c090df9591ef80c9ed7a94c18bdd7fc0f4aad3992630eb48f94b370ddf4ec3"
+          }
+        ],
+        "fragment": "e9c090df9591ef80c9ed7a94c18bdd7fc0f4aad3992630eb48f94b370ddf4ec3"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "pulse.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.standard",
+            "pass",
+            ""
+          ],
+          [
+            "snap.steady",
+            "pass",
+            ""
+          ],
+          [
+            "snap.strike",
+            "confirm",
+            "pause-against-beat"
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ]
+        ]
+      },
+      "limit": "只取按拍输入。本局有早晚宽限，未复现原曲和原判定。",
+      "group": "已有手感依据",
+      "rule": "zh.response21.beat.659ef03a9886",
+      "level": "strong",
+      "proposed": "snap.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [
+        "snap.standard",
+        "snap.steady",
+        "snap.strike",
+        "snap.quick"
+      ],
+      "novelAuthorChoices": [
+        "flow.steady"
+      ],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-2288630",
+      "title": "太鼓之达人 咚咚雷音祭",
+      "type": "beat",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/2288630/?l=schinese",
+        "digest": "ce593cfb9da8210c17bde0d051354e6398584f564ed1b5925f5eee445b8144d5",
+        "at": 10,
+        "size": 11,
+        "parts": [
+          {
+            "at": 10,
+            "size": 11,
+            "words": [
+              "乐曲",
+              "节奏",
+              "敲打",
+              "和太鼓"
+            ],
+            "hash": "b8e637121cb7974002506f89d632a3f2598926817d69d384ceb7728c0f8a473d"
+          }
+        ],
+        "fragment": "b8e637121cb7974002506f89d632a3f2598926817d69d384ceb7728c0f8a473d"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "pulse.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "flow.relaxed",
+            "pass",
+            ""
+          ],
+          [
+            "snap.strike",
+            "confirm",
+            "pause-against-beat"
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ]
+        ]
+      },
+      "limit": "只取按拍输入。本局有早晚宽限，未复现原曲和原判定。",
+      "group": "已有手感依据",
+      "rule": "zh.response21.beat.ce593cfb9da8",
+      "level": "strong",
+      "proposed": "snap.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [
+        "snap.strike",
+        "snap.quick"
+      ],
+      "novelAuthorChoices": [],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-1817230",
+      "title": "Hi-Fi RUSH",
+      "type": "rising",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/1817230/?l=schinese",
+        "digest": "cd7b85ee10ebfa8dfb4f0a8502bf0a26bc4d16e23cece76aa601595f47247534",
+        "at": 351,
+        "size": 69,
+        "parts": [
+          {
+            "at": 351,
+            "size": 40,
+            "words": [
+              "配合",
+              "加速",
+              "BPM",
+              "作战"
+            ],
+            "hash": "befddc2690a4efdebae67c7c5f937e2da05251c33c84212217b401629a28d00a"
+          },
+          {
+            "at": 392,
+            "size": 28,
+            "words": [
+              "击败",
+              "BPM",
+              "加快"
+            ],
+            "hash": "4594f24048d035b4d949cb8a1f48ca0b22cf39ac54e03094f72a536e95f21ebb"
+          }
+        ],
+        "fragment": "3460aed55e0cd4c32bb57a58ad20ae2d0f8e95e56e735a33ead4a689350556b0"
+      },
+      "also": [],
+      "before": {
+        "missingC": true,
+        "onlyC": true,
+        "first": "pulse.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.strike",
+            "confirm",
+            "pause-against-beat"
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ]
+        ]
+      },
+      "limit": "关键要求是中途提速，本局整段速度固定，不能提供这项手感。",
+      "group": "分支不支持"
+    },
+    {
+      "id": "steam-593280",
+      "title": "猫咪斗恶龙 Cat Quest",
+      "type": "evade",
+      "summary": {
+        "locale": "english",
+        "url": "https://store.steampowered.com/app/593280/?l=english",
+        "digest": "48112b09bd6902ac7524eaf720f50406f20de2ec9a70bd314e6a071e09779296",
+        "at": 664,
+        "size": 53,
+        "parts": [
+          {
+            "at": 664,
+            "size": 53,
+            "words": [
+              "dodge",
+              "avoid",
+              "counter-attack",
+              "finish"
+            ],
+            "hash": "b0ab717b666c4d07460b81ac2e57edc36d95b809b2f03d4a56ff93b4ff967b95"
+          }
+        ],
+        "fragment": "b0ab717b666c4d07460b81ac2e57edc36d95b809b2f03d4a56ff93b4ff967b95"
+      },
+      "also": [],
+      "before": {
+        "missingC": true,
+        "onlyC": false,
+        "first": "duel.sweep",
+        "firstApproved": false,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.strike",
+            "confirm",
+            "action-without-pause"
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ],
+          [
+            "flow.watch",
+            "confirm",
+            "exploration-without-observation"
+          ]
+        ]
+      },
+      "limit": "只比较前后两次操作。本局会亮出落点，没有原作技能与状态。",
+      "group": "另有前项待核",
+      "rule": "en.response21.evade.48112b09bd69",
+      "level": "partial",
+      "proposed": "flow.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [],
+      "novelAuthorChoices": [
+        "flow.steady",
+        "snap.steady"
+      ],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-3988570",
+      "title": "同步音律喵赛克:回归",
+      "type": "meter",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/3988570/?l=schinese",
+        "digest": "db9fdd81c7d5b2d32e34fea3fc2a39b887b23a0565065688a5dda49aa5322da4",
+        "at": 217,
+        "size": 202,
+        "parts": [
+          {
+            "at": 217,
+            "size": 16,
+            "words": [
+              "按键音",
+              "音符",
+              "乐器音效"
+            ],
+            "hash": "be23e6aa261445553cc6115e4224c2ddf4977a26d52db53ca8ad2936ffd692f6"
+          },
+          {
+            "at": 387,
+            "size": 32,
+            "words": [
+              "演奏数据统计系统",
+              "误差提示器",
+              "演奏数据"
+            ],
+            "hash": "63a36bb55d84a2e9124a847e0f1a392b07b66afb1ea3ca71bd7276cdbca5d5f0"
+          }
+        ],
+        "fragment": "80bcecc413205ef4496b7b4519a1375191d96e2c2cfbaf16268fb58ba794d519"
+      },
+      "also": [],
+      "before": {
+        "missingC": true,
+        "onlyC": true,
+        "first": "pulse.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.strike",
+            "confirm",
+            "pause-against-beat"
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ]
+        ]
+      },
+      "limit": "只试按早、合拍及判定音，不含逐音符采样、精度调节或多轨统计。",
+      "group": "直接关系待确认",
+      "live": {
+        "windows": 72,
+        "same": 72,
+        "changed": 0,
+        "example": {
+          "prior": "snap.strike",
+          "same": true,
+          "changed": false,
+          "caseName": "early",
+          "seed": 39,
+          "difficulty": "normal",
+          "old": {
+            "tick": 153,
+            "score": 0,
+            "misses": 1,
+            "hits": 0,
+            "last": "early"
+          },
+          "now": {
+            "tick": 153,
+            "score": 0,
+            "misses": 1,
+            "hits": 0,
+            "last": "early"
+          }
+        }
+      },
+      "rule": "zh.response21.meter.db9fdd81c7d5",
+      "level": "strong",
+      "proposed": "snap.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [
+        "snap.strike",
+        "snap.quick"
+      ],
+      "novelAuthorChoices": [
+        "flow.steady"
+      ],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    },
+    {
+      "id": "steam-1626170",
+      "title": "卓乐新声",
+      "type": "move",
+      "summary": {
+        "locale": "schinese",
+        "url": "https://store.steampowered.com/app/1626170/?l=schinese",
+        "digest": "ed239e5b9a6f334004eb71e19f6b31c396b3e9a7609e69be07fa7749487114f0",
+        "at": 487,
+        "size": 17,
+        "parts": [
+          {
+            "at": 487,
+            "size": 17,
+            "words": [
+              "跟着",
+              "节拍",
+              "攻击",
+              "更高伤害"
+            ],
+            "hash": "ed77b58dfccb08f4b98f457ac21b6bfe34d2f9bf4262818783f80989392880b8"
+          }
+        ],
+        "fragment": "ed77b58dfccb08f4b98f457ac21b6bfe34d2f9bf4262818783f80989392880b8"
+      },
+      "also": [],
+      "before": {
+        "missingC": false,
+        "onlyC": false,
+        "first": "pulse.pulse",
+        "firstApproved": true,
+        "hasB": true,
+        "priorC": [
+          [
+            "snap.standard",
+            "pass",
+            ""
+          ],
+          [
+            "flow.think",
+            "pass",
+            ""
+          ],
+          [
+            "weight.think",
+            "pass",
+            ""
+          ],
+          [
+            "snap.quick",
+            "confirm",
+            "speed-by-genre"
+          ],
+          [
+            "snap.strike",
+            "confirm",
+            "pause-against-beat"
+          ],
+          [
+            "flow.watch",
+            "confirm",
+            "exploration-without-observation"
+          ]
+        ]
+      },
+      "limit": "这里只把动作换成点按，缺少原来的移动或其他动作。",
+      "group": "已有手感依据",
+      "rule": "zh.response21.move.ed239e5b9a6f",
+      "level": "partial",
+      "proposed": "snap.steady",
+      "firstCompatible": true,
+      "previousEquivalent": [
+        "snap.standard",
+        "snap.quick",
+        "snap.strike"
+      ],
+      "novelAuthorChoices": [],
+      "official": "confirm",
+      "issue": "unmeasured",
+      "guard": "ask",
+      "guardCode": "prior-confirm"
+    }
+  ]
+}
