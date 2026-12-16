@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#061a26">
+<link rel="icon" href="data:,"><title>潮汐回路 · TIDEBREAK | 造场</title>
+<link rel="stylesheet" href="./theme.css">
+<script type="application/json" id="initial-rules">{"hull":100,"chargeMs":850,"sky":"sunrise","mode":"valley"}</script>
+</head>
+<body>
+<main id="surface" aria-label="潮汐回路，林地像素机甲对战">
+<canvas id="sea" aria-label="山谷与机甲实景" tabindex="-1"></canvas>
+<div id="flare"></div><div id="edge"></div><div id="shade"></div>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+<symbol id="mark" viewBox="0 0 68 46"><path fill="currentColor" d="m1 2 13 2 20 22L54 4l13-2-33 40zM2 17l12 3 15 23-11-7zm64 0-16 19-11 7 15-23z"/><path fill="#68f4db" d="m34 1 7 9-7 9-7-9z"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.25" d="M2 12h18M13 4l8 8-8 8"/></symbol>
+<symbol id="flare-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M14 1 4 13h7L9 23l11-14h-7z"/></symbol>
+<symbol id="guard-icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM12 6v12"/></symbol>
+<symbol id="dash-icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" d="m3 5 7 7-7 7m9-14 7 7-7 7"/></symbol>
+<symbol id="back-icon" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+</svg>
+<div class="topbar">
+<a id="home" href="../../../studio/highlights/" hidden><svg><use href="#back-icon"/></svg>造场 <i>/</i> 发现</a>
+<div class="tools">
+<button id="audio" aria-label="开启声音" title="开启声音"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zm12-2q4 4 0 8m3-11q7 7 0 14M4 4l16 16"/></svg></button>
+<button id="expand" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<button id="pause" aria-label="暂停" title="暂停 (Esc)" hidden><svg viewBox="0 0 24 24"><path stroke-width="4.5" d="M8 5v14m8-14v14"/></svg></button>
+</div>
+</div>
+<section id="loading" class="loader"><svg><use href="#mark"/></svg><span>正在唤醒樱谷信标</span></section>
+<section id="intro" hidden>
+<div class="corner"><svg><use href="#mark"/></svg><span>樱谷救援队<br><i>VALLEY UNIT</i></span></div>
+<div class="hero-copy">
+<div class="eyebrow"><b></b> 像素机甲行动 <span>01 &nbsp;/&nbsp; BLOSSOM VALE</span></div>
+<h1>潮汐回路</h1>
+<div class="wordmark">TIDE<span>BREAK</span><i></i></div>
+<p id="synopsis">驾驶海燕，穿过樱林与溪流。<br>蓄能折射，夺回三座信标。</p>
+<div class="actions">
+<button class="primary" id="start"><span id="start-text">开始行动</span> <svg><use href="#go"/></svg></button>
+<button class="secondary" id="duel">机甲对决</button>
+</div>
+<button id="remix">做我的版本 <svg><use href="#go"/></svg></button>
+<small id="intro-rules"></small>
+</div>
+<div class="designation"><span></span><b>海燕</b> &nbsp; HT–07 <i>掠风型</i></div>
+<div class="legend"><span><kbd>WASD</kbd> 移动</span><span><kbd>J</kbd> 长按连发 · 松开折射</span><span><kbd>K</kbd> 回潮护场</span><span><kbd>空格</kbd> 折跃 · 长按滑翔</span></div>
+</section>
+<section id="hud" hidden aria-label="战斗状态">
+<div class="mission"><div class="stripe"></div><span id="sector"></span><em id="objective"></em></div>
+<div class="stats"><span id="score"></span><span id="count"></span></div>
+<div id="boss" hidden><b>风暴鳐</b><div><i></i></div></div>
+<div id="prompt"><span></span></div>
+<div id="way" hidden><span></span><strong></strong></div>
+<div id="hp"><svg><use href="#mark"/></svg><div><b id="hp-label"></b><div class="bar"><i id="life"></i></div><div class="bar mini"><i id="resonance"></i></div></div></div>
+<div id="energy"><i></i><b>聚能</b></div>
+<div id="keys"><span id="kfire"><kbd>J</kbd> 长按连发 <i>松开折射</i></span><span id="kguard"><kbd>K</kbd> 回潮</span><span id="kdash"><kbd>空格</kbd> 折跃</span></div>
+<div id="notice"></div>
+<div id="touch">
+<div id="pad" role="group" aria-label="移动摇杆"><div><i></i></div></div>
+<button id="dash" aria-label="折跃"><svg><use href="#dash-icon"/></svg><b>折跃</b></button>
+<button id="guard" aria-label="回潮护场"><svg><use href="#guard-icon"/></svg><b>回潮</b></button>
+<button id="fire" aria-label="长按连发，松开折射"><svg><use href="#flare-icon"/></svg><b>长按</b></button>
+</div>
+</section>
+<section class="dialog" id="overlay" hidden>
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+<div class="line"><svg><use href="#mark"/></svg><span id="prefix"></span></div>
+<h2 id="dialog-title"></h2>
+<p id="sub"></p>
+<div id="tuning" hidden>
+<div class="sky" id="mode-choices">行动模式 <button data-mode="valley">三站救援</button><button data-mode="duel">机甲对决</button></div>
+<label class="tune">机体耐久 <output for="hull" id="hull-value"></output><input id="hull" type="range" min="80" max="140" step="10"></label>
+<label class="tune">蓄满用时 <output for="chargeMs" id="charge-value"></output><input id="chargeMs" type="range" min="550" max="1150" step="50"></label>
+<div class="sky">山谷光线 <button data-sky="sunrise">晴昼</button><button data-sky="dusk">暮霞</button></div>
+<p class="hint" id="tune-hint"></p>
+</div>
+<div id="choices" hidden><button data-pick="0"></button><button data-pick="1"></button></div>
+<div id="manual" hidden></div>
+<div id="outcome" hidden></div>
+<div class="actions"><button class="primary" id="continue">继续行动</button><button class="secondary" id="download">导出游戏</button></div>
+<div class="links"><button id="again">重新开始</button><button id="swap">机甲对决</button><button id="edit-again">做我的版本</button><button id="cancel">回到首页</button></div>
+<div id="result" aria-live="polite"></div>
+</div>
+</section>
+<noscript>请启用 JavaScript 后再试。</noscript>
+</main>
+<script type="module" src="./main.mjs"></script>
+</body></html>

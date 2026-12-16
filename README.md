@@ -4,9 +4,13 @@
 
 **[团队协作](CONTRIBUTING.md)　[验收手册](docs/ACCEPTANCE.md)　[独立审计与下一步](docs/INDEPENDENT_AUDIT.md)　[资产清单](ASSETS.json)**
 
+## 三款首发游戏
+
+[源码与接手说明](games/flagships/README.md)涵盖 [09 燃雪山脊](games/flagships/09-alpine-world/)、[10 回声车场](games/flagships/10-echo-crash/) 和 [11 金野突围](games/flagships/11-golden-field/)。拉取后双击 `games/flagships/index.html` 就能离线试玩。只做单款优化时，可按接手说明只下载对应目录。下方平台入口仍保留原先的联调版本。
+
 ## 第一次运行
 
-准备 Git、Node.js 24（实测 24.16.0，带 npm）和新版 Chrome 或 Edge。使用自己的 GitHub 账号接受私有仓库邀请。首次克隆包含视频和实机资料，预留至少 2 GB 空间。无需另装 Git LFS。
+准备 Git、Node.js 24（实测 24.16.0，带 npm）和新版 Chrome 或 Edge。公开仓库可直接克隆，推送权限见[团队协作](CONTRIBUTING.md)。完整克隆包含视频和实机资料，预留至少 2 GB 空间。无需另装 Git LFS。
 
 ```sh
 git clone --depth 1 https://github.com/alonessares-bit/Ares-game-factory.git

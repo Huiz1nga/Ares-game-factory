@@ -1,6 +1,6 @@
 # 一起开发造场
 
-负责人从仓库的 [Settings → Collaborators](https://github.com/alonessares-bit/Ares-game-factory/settings/access) 邀请同事的 GitHub 用户名。同事接受后就能读写。个人账号下的私有仓库不适合给只需要看演示的人开权限，演示可单发通过验收的离线文件。不要分享个人凭据。
+仓库公开可读。需要向原仓推送分支的同事，由负责人从 [Settings → Collaborators](https://github.com/alonessares-bit/Ares-game-factory/settings/access) 邀请其 GitHub 账号。没有写权限时可通过 Fork 提交 PR。请勿提交内部材料、未经授权的参考素材或个人凭据。
 
 ## 接任务
 

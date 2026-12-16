@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>回声车场 · 本地联调</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ecefea;background:#101719;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:auto;width:min(calc(100% - 28px),1500px)}header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0}
+header{border-bottom:1px solid #3d494c}h1{font-size:20px;letter-spacing:.08em;margin:0}small{letter-spacing:.08em;color:#92abae}
+output{margin-left:auto;color:#ffd380;font-weight:600}nav span{flex:1}
+button,select{background:#202d30;color:inherit;border:1px solid #4e5e61;border-radius:5px;font:inherit;padding:7px 11px;cursor:pointer}
+button:hover{border-color:#ffd380}button:disabled,select:disabled{opacity:.45;cursor:wait}
+#apply{background:#ffbd55;color:#1a2123;border-color:transparent;font-weight:700}
+#stage{height:min(76dvh,55vw);min-height:230px;background:#0a0f11;position:relative}iframe{display:block;height:100%;width:100%;border:0}
+footer{color:#9cb2b6;font:13px/1.5 system-ui,sans-serif}#stats{margin-left:auto}
+@media(max-width:700px){nav span{display:none}#stage{height:66dvh}button,select{padding:6px}output{margin-left:0}}
+</style></head><body><main>
+<header><h1>回声车场</h1><small>本地联调　/　<span id="version">—</span></small><output id="status" role="status">读取中</output></header>
+<nav>
+<label>临时目标 <select id="goal" aria-label="临时目标"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+<button id="apply">载入试改版</button><button id="restore">还原原版</button><span></span>
+<button id="pause">暂停</button><button id="restart">重开</button><button id="quit">退出</button>
+</nav>
+<div id="stage"></div>
+<footer><div id="rules">等待游戏就绪</div><div id="stats"></div></footer>
+</main><script>
+'use strict'
+const el=id=>document.getElementById(id)
+const status=label=>el('status').textContent=label
+const showStats=()=>el('stats').textContent='玩家包请求 '+requests+' 次　·　已释放 '+disposals+' 局'
+const send=type=>active?.frame.contentWindow.postMessage({type:'ZAOCHANG_'+type},'*')
+let pack,active,busy=false,requests=0,disposals=0
+function controls() {
+  for(const button of document.querySelectorAll('nav button,nav select')) button.disabled=busy||!pack||(!active&&['pause','restart'].includes(button.id))
+  el('quit').textContent=active?'退出':'重新载入'
+  el('pause').textContent=active?.paused?'继续':'暂停'
+}
+function waitFor(a,key,timeout) {
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{a[key]=null;reject(Error('实例未在时限内回复 '+key))},timeout)
+    a[key]=error=>{clearTimeout(timer);a[key]=null;error?reject(error):resolve()}
+  })
+}
+addEventListener('message',e=>{
+  const a=active, m=e.data
+  if(!a||e.source!==a.frame.contentWindow||e.origin!=='null'||m?.slug!=='echo-crash')return
+  if(m.type==='ZAOCHANG_DISPOSED'){a.release?.();return}
+  if(a.release)return
+  if(m.type==='ZAOCHANG_READY'||m.type==='ZAOCHANG_STARTED'){
+    if(Object.entries(a.rules).some(([k,v])=>m.rules?.[k]!==v)){
+      status('游戏读回的参数不匹配');a.start?.(Error('游戏读回的参数不匹配'));return
+    }
+    el('rules').textContent=(a.preview?'临时版':'原版')+'　·　目标 '+m.rules.goal+'　·　加速度 '+m.rules.acceleration+' m/s²　·　车队 '+m.rules.trafficSpeed+' m/s'
+    a.paused=false
+    status(m.type==='ZAOCHANG_READY'?'就绪':'行驶中')
+    if(m.type==='ZAOCHANG_READY')a.start?.()
+  } else if(m.type==='ZAOCHANG_PAUSED') {
+    a.paused=!!m.paused;status(a.paused?'已暂停':'行驶中')
+  } else if(m.type==='ZAOCHANG_END') {
+    status((m.win?'达标':'未达标')+'　'+m.score+' 分')
+  }
+  controls()
+})
+async function readPlay() {
+  requests++
+  const response=await fetch('/play.json.gz',{cache:'no-store',credentials:'omit'})
+  if(!response.ok)throw Error('找不到玩家包，请先构建并打包')
+  if(response.headers.get('content-encoding'))throw Error('请直接返回 gzip 字节，避免重复解压')
+  const result=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json()
+  const keys=['asset_map','game_code','game_config','game_metadata','persistent_storage_config','task_plan']
+  if(JSON.stringify(Object.keys(result).sort())!==JSON.stringify(keys)||result.game_metadata?.game_id!=='echo-crash'||
+    !result.game_metadata.version||typeof result.game_code!=='string'||!result.game_code.includes('</body>'))throw Error('玩家包校验失败')
+  el('version').textContent=result.game_metadata.version
+  return result
+}
+async function mount(mode) {
+  if(busy)return
+  busy=true
+  controls()
+  try {
+    if(!pack)pack=await readPlay()
+    if(active) {
+      const a=active
+      const released=waitFor(a,'release',4500)
+      send('DISPOSE')
+      try{await released;disposals++}
+      finally{a.frame.remove();active=null}
+    }
+    if(mode==='close'){status('已退出');el('rules').textContent='无活动实例';return}
+    const rules={...pack.game_config}
+    if(mode==='preview')rules.goal=Number(el('goal').value)
+    const frame=document.createElement('iframe')
+    frame.title='回声车场试玩'
+    frame.setAttribute('sandbox','allow-scripts')
+    const config=JSON.stringify(rules).replaceAll('<','\\u003c')
+    const boot='<script>window.gameConfig='+config+';window.run("play")<\/script>'
+    frame.srcdoc=pack.game_code.replace(/<\/body>\s*<\/html>\s*$/i,()=>boot+'</body></html>')
+    const a=active={frame,rules,preview:mode==='preview',paused:false}
+    const started=waitFor(a,'start',25000)
+    status('加载中')
+    el('stage').replaceChildren(frame)
+    await started
+    frame.focus()
+  } catch(error) {
+    active?.frame.remove();active=null
+    status(error.message)
+  } finally {busy=false;controls();showStats()}
+}
+el('pause').onclick=()=>{send(active?.paused?'RESUME':'PAUSE');active?.frame.focus()}
+el('restart').onclick=()=>{send('RESTART');active?.frame.focus()}
+el('apply').onclick=()=>mount('preview')
+el('restore').onclick=()=>mount('original')
+el('quit').onclick=()=>mount(active?'close':'original')
+mount('original')
+</script></body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>潮汐回路 · 像素机库</title>
+<style>/*WORKSHOP_CSS*/</style>
+</head>
+<body>
+<main>
+<header>
+<div class="signature"><svg viewBox="0 0 40 30" fill="currentColor"><path d="M0 1h7l13 13L33 1h7L20 22zm0 10h7l13 13 13-13h7L20 31z"/></svg>造场 <span>/</span> 潮汐回路</div>
+<nav aria-label="切换机甲"><button id="petrel" aria-pressed="true">海燕</button><button id="kite" aria-pressed="false">绯鸢</button></nav>
+<a class="back" href="Tidebreak.html">去对战 <b>↗</b></a>
+</header>
+<div class="intro">
+<div><div class="tiny">TIDEBREAK &nbsp;/&nbsp; PIXEL HANGAR</div><h1>像素机库</h1></div>
+<p>转一转机甲，再拉开切片。<br>每一层都是一张横截面，叠起来就有了厚度。</p>
+</div>
+<div class="grid">
+<section class="panel field">
+<div class="section-head"><span><em>01</em> 整机</span><button id="locate" aria-pressed="false" title="标亮右侧所选部件">定位胸甲</button></div>
+<div class="view" id="stage">
+<canvas width="640" height="448" id="actor" aria-label="游戏内机甲实时绘制，可用方向键旋转" tabindex="0"></canvas>
+<span id="unit">海燕</span><span id="bearing" class="numeral"></span>
+</div>
+<div class="bottom">
+<div class="buttons" id="poses" aria-label="动作"><button aria-pressed="true" data-pose="walk">行进</button><button data-pose="boost" aria-pressed="false">展翼</button><button data-pose="guard" aria-pressed="false">回潮</button><button data-pose="idle" aria-pressed="false">静立</button><button class="run" id="spin" aria-pressed="true">暂停旋转</button></div>
+<div class="numbers">
+<div><strong id="parts"></strong>个部件</div>
+<div><strong id="layers"></strong>张切片合计</div>
+<div><strong id="cells"></strong>个着色格</div>
+</div>
+</div>
+</section>
+<section class="panel strata">
+<div class="section-head"><span><em>02</em> 拆开看</span><div class="pick">
+<select aria-label="查看部件" id="part"><option value="hull">胸甲</option><option value="head">头部</option><option value="shoulder">肩甲</option><option value="wing">翼板</option><option value="foot">足部</option></select></div></div>
+<div class="view" id="diagram">
+<canvas width="320" height="224" id="split" aria-label="同一部件的原始像素切片沿高度展开，可拖动旋转" tabindex="0"></canvas>
+<div id="swatch"><canvas width="92" height="68" id="layer"></canvas><div>俯看第 <b id="which"></b> 层</div></div>
+<div class="cut"><b id="howMany"></b> 个着色格</div>
+</div>
+<div class="bottom sliders">
+<label for="spread"><span>切片间距</span><input id="spread" type="range" min="0" max="100" value="66"><output for="spread" id="distance"></output></label>
+<label for="slice"><span>查看层数</span><input id="slice" type="range" min="1" max="25" value="13"><output for="slice" id="cursor"></output></label>
+<div class="buttons"><button id="close">合拢</button><button id="open">展开</button><button id="scan" aria-pressed="false">逐层查看</button><button id="reset">复位</button></div>
+</div>
+</section>
+</div>
+<footer><span>选择部件后，整机上会用青色描出它的位置。拖动机甲可以转到背面。对称部件只标出拆解的一侧。</span><span class="tiny">ZAOCHANG &nbsp;/&nbsp; 01</span></footer>
+</main>
+<script>/*APP_JS*/</script>
+</body>
+</html>

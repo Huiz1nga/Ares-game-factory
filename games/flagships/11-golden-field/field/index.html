@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"><title>潮汐回路 · 金野突围</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
+<body><main id="sea"><canvas id="world"></canvas><canvas id="fx"></canvas></main>
+<header><div id="bars"><div><em>✚</em><i id="hp"></i></div><div><em>»</em><i id="fuel"></i></div><div><em>◇</em><i id="shield"></i></div><b id="hull"></b></div>
+<span id="count"></span><nav><button id="audio">音效 关</button><button id="flash">减闪 关</button><button id="pause">暂停</button></nav></header>
+<section id="intro"><small id="routeName">潮 汐 回 路　/　TIDEBREAK　　01</small><h1>金野突围</h1><p id="hint">WASD 移动　左键 / J 攻击　空格冲刺 · 长按滑翔　右键 / K 格挡　Q 导弹　E 肩炮</p>
+<div><button id="start" class="gold">▶　出击</button> <button id="route">谷风公路　⇄</button> <button id="inspect">白隼整备</button> <button id="edit">改版</button> <a href="Tidebreak.html">旧战区</a> <a href="Stacks.html">切片机库</a></div></section>
+<section id="bay" hidden>
+<div class="serial"><small>HF–09　/　HALCYON</small><h2>白隼</h2><p>重装突击型　·　拖动机体旋转</p></div>
+<div id="ports"><small id="serial"></small><h3 id="port"></h3><p id="usage"></p>
+<div><button id="rigPrev" aria-label="上一部件">◀</button><button id="rigNext">下一部件　▶</button><button id="exitBay">返回</button><button class="gold" id="sortie">出击</button></div></div></section>
+<section id="modal" hidden><article><small id="label"></small><h2 id="title"></h2><p id="detail"></p>
+<div id="editor" hidden><label>初始耐久 <select id="armor"><option>80</option><option selected>100</option><option>140</option></select></label> <button id="export">导出游戏</button></div>
+<button id="go" class="gold">继续</button> <button id="choice">2　镜返</button> <button id="retry">重开 R</button> <button id="back">返回</button></article></section>
+<div id="touch"><div id="pad"><div><i></i></div></div><button id="fire">攻击</button><button id="guard">格挡</button><button id="dash">冲刺</button></div>
+<div id="kit" hidden><button id="salvo"><b>Q</b>导弹齐射 <span></span></button><button id="beam"><b>E</b>贯穿肩炮 <span></span></button></div><div id="chain"></div>
+<div id="cursor" hidden></div><div id="message"></div>
+<script id="config" type="application/json">{"route":0,"hp":100}</script><script type="module" src="./main.mjs"></script></body></html>

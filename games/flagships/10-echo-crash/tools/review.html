@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>回声车场 · 试车记录</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101519;color:#eef2f3;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1220px;width:91%;margin:0 auto 60px}header,nav{display:flex;align-items:center;gap:10px}header{justify-content:space-between;padding:24px 0 16px}h1{margin:0;line-height:1.4;font-size:clamp(23px,3vw,40px);font-style:italic}h2{margin:40px 0 7px;font-size:24px}small{font-size:12px;color:#ffba37;font-weight:700;letter-spacing:.18em}p,figcaption{color:#b3bdc3;margin:5px 0 16px}a{color:#ffbe44;text-decoration:none}a.go,button{background:#202831;cursor:pointer;border:none;color:#ebf1f6;padding:10px 17px;font-weight:600;font-size:14px;border-radius:5px}button.on,a.go{background:#ffb42a;color:#12161a}nav{margin:16px 0 10px;flex-wrap:wrap}figure{margin:0}video,img{width:100%;display:block;object-fit:contain;background:#0b0e11;border-radius:6px}video,#hero{max-height:72vh;aspect-ratio:16/9}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}footer{margin-top:36px;border-top:1px solid #30404a;padding-top:20px}figcaption{font-size:14px;margin-top:8px}button:hover{color:#fff;background:#384454}
+@media(max-width:680px){header{flex-wrap:wrap}.grid{grid-template-columns:1fr}button{padding:9px;font-size:13px}small{font-size:10px}}
+</style></head><body><main>
+<header><div><small>ECHO CRASH　 /　 01　 +　 V0.2.0</small><h1>回声车场　泄洪谷</h1></div><a class="go" href="/">开始驾驶　↗</a></header>
+<video src="/media/run.mp4" poster="/media/cover.png" controls playsinline preload="metadata"></video>
+<p>Chrome 实机连续录制 · 23.5 秒　　起步 → 横切车队 → 结算 → 本局 0.38 倍回放 → 重开　　<a href="/media/run.mp4" download="Echo-Crash.mp4">保存短片 ↓</a></p>
+<h2>从母图到场地</h2><p>左侧泄洪墙、右侧橙色观测架和远桥标出三岔口。母图与定妆图由图像工具生成，其余视角取自同一个 WebGL 场景。</p>
+<nav id="tabs"></nav><a id="open" target="_blank"><img id="hero" alt="美术与三维视图"></a>
+<h2>同一条引道，三种结果</h2>
+<p>按住 W 后按 R，保持直行。再试着等一拨靶车开过，或者<a href="/?acceleration=8">换低加速度版</a>。点击画面看原图。</p>
+<div class="grid" id="results"></div>
+<footer><small>LOCAL BUILD　 /　 仅供本机试车</small><p>按 F 自由驾驶，C 回望，S 刹车或倒车，空格漂移。按 P 暂停，结算后按 V 慢放。触控请用屏幕按钮，横屏视野更宽。模拟触控使用同一台电脑的显卡，未测实体手机。<br>当前采用平面刚体碰撞及三维车身响应，极端挤压仍可能穿插。尚待总控复核。</p><a href="/host.html">进入本地参数联调页 →</a>　<a href="/" download="Echo-Crash-0.2.0.html">保存离线单页 ↓</a></footer>
+</main><script>
+const views={cover:'实机',concept:'母图',car:'主车定妆',yard:'设施定妆',draft:'线框',clay:'白模',reverse:'回望',front:'车头',aerial:'场地俯视',mobile:'模拟触屏'}
+for(const [name,label] of Object.entries(views)){
+ const btn=document.createElement('button')
+ btn.textContent=label;document.querySelector('#tabs').append(btn)
+ btn.onclick=()=>{
+  document.querySelector('button.on')?.classList.remove('on');btn.classList.add('on')
+  document.querySelector('#open').href=document.querySelector('#hero').src='/media/'+name+'.png'
+ }
+ if(name==='cover')btn.click()
+}
+for(const [name,label] of Object.entries({direct:'直接切入　·　15 辆，24,051 分',late:'延迟约 3.38 秒　·　1 辆，1,357 分',variant:'加速度从 11 降为 8 m/s²　·　13 辆，19,894 分',off:'右转过早撞上护栏　·　0 辆，0 分'})){
+ const f=document.createElement('figure')
+ f.innerHTML='<a href="/media/'+name+'.png" target="_blank"><img loading="lazy" src="/media/'+name+'.png"></a><figcaption>'+label+'</figcaption>'
+ document.querySelector('#results').append(f)
+}
+</script></body></html>

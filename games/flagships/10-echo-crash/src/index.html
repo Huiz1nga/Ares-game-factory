@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>回声车场 · Echo Crash</title><link rel="icon" href="data:,"><style>/*style*/</style></head>
+<body><canvas id="view"></canvas>
+<div id="hud">
+<header><div class="brand"><svg viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="6"><path d="M0 32L14 8H25L11 32M21 32L35 8H45L31 32M41 32L53 11"/></svg><div>回声车场<small>ECHO CRASH</small></div></div>
+<nav><button id="race">泥地赛 <kbd>G</kbd></button><button id="dock" hidden></button><button id="rush" hidden></button><button id="tow" hidden>归位 <kbd>E</kbd></button><button id="mode">自由驾驶 <kbd>F</kbd></button><button id="sound" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><button id="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button><button id="retry" aria-label="重开"><svg viewBox="0 0 24 24"><path d="M5 4v6h6M5 10a8 8 0 1 1 1 7"/></svg><kbd>R</kbd></button></nav></header>
+<div id="garage" hidden></div><button id="setup" hidden></button><aside id="route" hidden><svg viewBox="-68 -41 136 82"><path id="ring"/><path id="way"/><g id="dots"></g></svg><span id="clock"></span><span id="next"></span></aside>
+<div id="wear" hidden><svg viewBox="0 0 60 79"></svg><b id="incident"></b><b id="failure"></b></div>
+<div id="speed"><small id="gear" hidden></small><b id="km">000</b><span>KM/H</span><div id="bar"></div></div>
+<div id="goal"><small id="site">01　/　泄洪谷</small><div id="target"></div><div id="track"></div></div>
+<div id="radar" hidden><b></b><b></b></div><div id="feed"></div>
+<div id="guide"><span><kbd>W</kbd> 加速</span><span><kbd>A</kbd><kbd>D</kbd> 转向</span><span><kbd>S</kbd> 刹车 / 倒车</span><span><kbd>空格</kbd> 漂移</span><span><kbd>C</kbd> 回望</span></div>
+<div id="touch"><div><button data-key="KeyA">‹</button><button data-key="KeyD">›</button></div><div><button data-key="Space">漂移</button><button data-key="KeyS">刹车</button><button data-key="KeyW">油门</button></div></div>
+<section id="card" hidden><small id="eyebrow"></small><h1 id="title"></h1><p id="detail"></p><div><button id="primary"></button><button id="secondary"></button></div></section>
+<div id="replay" hidden><small>本局回放　 × 0.38</small><button id="skip">返回成绩</button><i></i></div>
+</div><script>/*bundle*/</script></body></html>

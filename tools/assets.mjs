@@ -5,8 +5,10 @@ import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
 const root=fileURLToPath(new URL('../',import.meta.url))
 const manifest=resolve(root,'ASSETS.json')
-const selected=path=>/\.(?:mp4|webm|mov|ogg|wav|mp3|webp|jpe?g|avif|png|svg|gif|ico|woff2?|ttf|otf|glb|gltf|fbx|obj|gz|ktx2|blend|hdr|exr|bin)$/i.test(path)||/^games\/alpine\/game\/(?:CREDITS|THREE-LICENSE|Inter-OFL)\.txt$/.test(path)||['games/editor/editor.template.html','integration/alpine/demo.html','lab/tidebreak/release/Stacks.html','lab/tidebreak/release/Tidebreak.html'].includes(path)
+const flagshipAsset=path=>/^games\/flagships\/[^/]+\/(?:(?:output|dist|release|baseline)\/[^/]+\.html|game\/(?:CREDITS|THREE-LICENSE|Inter-OFL)\.txt)$/.test(path)
+const selected=path=>flagshipAsset(path)||/\.(?:mp4|webm|mov|ogg|wav|mp3|webp|jpe?g|avif|png|svg|gif|ico|woff2?|ttf|otf|glb|gltf|fbx|obj|gz|ktx2|blend|hdr|exr|bin)$/i.test(path)||/^games\/alpine\/game\/(?:CREDITS|THREE-LICENSE|Inter-OFL)\.txt$/.test(path)||['games/editor/editor.template.html','integration/alpine/demo.html','lab/tidebreak/release/Stacks.html','lab/tidebreak/release/Tidebreak.html'].includes(path)
 const sources={
+ flagships:'三款游戏的本地试玩页、实机截图及配套资产。来源与许可见 games/flagships/README.md。',
  mountain:'雪山游戏自研素材、内嵌依赖及署名。见 games/alpine/game/CREDITS.txt、THREE-LICENSE.txt、Inter-OFL.txt。',
  samples:'团队原型、演示与对应玩家包。仅用于内部联调。来源见各项目 README 和版本清单。',
  feed:'发现页团队实录、封面及剪辑。仅用于内部演示与测试。',
@@ -14,6 +16,7 @@ const sources={
  editor:'六赛制编辑器模板与原始媒体。来源散列见 games/editor/assets.json。仅限内部协作。'
 }
 function group(p){
+ if(p.startsWith('games/flagships/'))return 'flagships'
  if(p.startsWith('games/editor/'))return 'editor'
  if(p.startsWith('games/alpine/')||p.startsWith('integration/alpine/'))return 'mountain'
  if(p.startsWith('studio/highlights/')&&!/\/(review|evidence|tests)\//.test(p))return 'feed'
