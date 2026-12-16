@@ -12,7 +12,7 @@
 在新目录执行以下命令。只需要一款时，把最后一行的路径换成表格中的单款目录，例如 `games/flagships/10-echo-crash`。这样只需在该目录内开发，可跳过平台的历史录屏。总选单需要三个目录都在。
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse --branch codex/flagships-20261216 https://github.com/alonessares-bit/Ares-game-factory.git
+git clone --depth 1 --filter=blob:none --sparse --branch main https://github.com/alonessares-bit/Ares-game-factory.git
 cd Ares-game-factory
 git sparse-checkout set games/flagships
 ```
@@ -29,7 +29,7 @@ git sparse-checkout set games/flagships
 
 ## 提交前
 
-1. 从本次交接分支切出自己的分支。优先改对应游戏的源码，并用该项目的构建脚本更新试玩页。保留 `11-golden-field/release/` 的三个 HTML，旧战区和机库有相互引用。
+1. 从 Ares 最新的 `main` 分支切出自己的开发分支。优先改对应游戏的源码，并用该项目的构建脚本更新试玩页。保留 `11-golden-field/release/` 的三个 HTML，旧战区和机库有相互引用。
 2. 记录改动前后同一场景、同一操作下的差异。用实际浏览器复测开始、操作和重开。触控模拟无法验证实体手机帧率、耗电或发热。
 3. 完整检出仓库时，在根目录执行 `npm ci`、`npx playwright install chromium`、`node games/flagships/smoke.mjs`，可用环境变量 `GAME_CHROME` 指向已有 Chrome 以省去浏览器下载。该脚本断网从选单分别启动三款游戏，检查雪山计时、车速和机甲战斗界面。仅需重拍封面时加 `--capture`。
 4. 暂存已审核的改动。在完整仓库根目录运行 `node tools/assets.mjs --write` 和 `npm run check:team`，检查并提交 `ASSETS.json`。稀疏检出时可用 `git sparse-checkout disable` 拉齐文件后再做全仓校验。无需提交依赖、临时打包目录、录屏和个人配置。
