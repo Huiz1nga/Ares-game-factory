@@ -8,14 +8,16 @@ import { catalog,check } from './catalog.mjs'
 import { buildKit } from './build.mjs'
 import { probe } from './probe.mjs'
 import { createProposal } from './pin.mjs'
+import { crossCheck } from './runtime-proof.mjs'
 
 const options=process.argv.slice(2)
-check(options.length<=1 && options.every(x=>['--candidate','--submit','--check'].includes(x)),'使用 --candidate、--check、--submit 之一或不指定选项')
+check(options.length<=1 && options.every(x=>['--candidate','--submit','--check','--cloud'].includes(x)),'未知的交接模式')
 const sourceSha=git(root,'rev-parse','HEAD').toString().trim()
 const clean=()=>!git(root,'status','--porcelain').length&&git(root,'rev-parse','HEAD').toString().trim()===sourceSha
 const checkOnly=options.includes('--check')
 const submit=options.includes('--submit')
-const candidate=options.includes('--candidate')
+const cloud=options.includes('--cloud')
+const candidate=options.includes('--candidate')||(cloud&&process.env.GITHUB_REF!=='refs/heads/main')
 if(!checkOnly)check(clean(),'交付需要干净的已提交版本，开发自测可用 npm run parabox:check')
 const base=join(root,'.local/parabox')
 await mkdir(base,{recursive:true})
@@ -42,13 +44,17 @@ async function run(){
     for(const bad of invalid)check(!validate(bad),'草案未拒绝非法输入')
     console.log('PASS',r.gameId,r.bytes,r.sha256)
   }
-  const runtime=await probe(kit,receipts)
+  const reference=cloud?await crossCheck(kit,rows):null
+  const runtime=reference?null:await probe(kit,receipts)
   const final=await verify(kit,validate)
   check(JSON.stringify(rows)===JSON.stringify(final),'浏览器测试后包内容发生改变')
   const games=rows.map(({gameId,sha256})=>({gameId,sha256,passed:true}))
-  check(catalog.every(g=>g.modes.every(m=>runtime.modes.includes(g.id+'/'+m.id))),'模式覆盖不完整')
-  const report={format:'ares-parabox-check-v1',sourceSha,clean:clean(),schemaBlob,paraboxSha:revision,
-    passed:true,games,runtime,environment:{node:process.version,platform:process.platform},scope:'Ares local integration only'}
+  if(!cloud)check(catalog.every(g=>g.modes.every(m=>runtime.modes.includes(g.id+'/'+m.id))),'模式覆盖不完整')
+  const report={format:cloud?'ares-parabox-cross-check-v1':'ares-parabox-check-v1',
+    sourceSha,clean:clean(),schemaBlob,paraboxSha:revision,passed:true,games,runtime,
+    environment:{node:process.version,platform:process.platform},
+    scope:cloud?'Build and input equivalence only. No cloud WebGL run.':'Ares local integration only',
+    ...(reference?{renderedBaseline:reference}:{})}
   if(!checkOnly)check(report.clean,'验收期间提交或文件已变化')
   const reportPath=join(kit,'verification.json')
   await output(reportPath,report)
@@ -63,7 +69,7 @@ async function run(){
   const name='ares-players-'+sourceSha.slice(0,12)+'.zip'
   await writeFile(join(dir,name),archive,{flag:'wx'})
   await writeFile(join(dir,name+'.sha256'),sha(archive)+'  '+name+'\n')
-  console.log('验收与打包通过',name,sha(archive))
+  console.log(cloud?'构建和实玩基线比对通过':'验收与打包通过',name,sha(archive))
   if(!checkOnly){
     const proposal=createProposal({out:join(dir,'proposal'),aresRoot:root,report:reportPath,
       target:candidate?sourceSha:undefined,submit})

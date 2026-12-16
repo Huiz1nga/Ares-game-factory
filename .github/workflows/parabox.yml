@@ -35,15 +35,9 @@ jobs:
           node-version: '24.16.0'
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
-      - run: npx --no-install playwright install --with-deps chromium
-      - name: Test, package and rehearse a version update
-        run: |
-          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            npm run parabox:prepare
-          else
-            npm run parabox:candidate
-          fi
-      - name: Collect verified players, evidence and proposal
+      - name: Test packages, match the rendered build and rehearse a version update
+        run: npm run parabox:cloud
+      - name: Collect players, equivalence report and proposal
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ares-parabox-${{ github.sha }}
@@ -53,7 +47,6 @@ jobs:
           path: |
             .local/parabox/*/*.zip
             .local/parabox/*/*.sha256
-            .local/parabox/*/evidence/*.jpg
             .local/parabox/*/kit/verification.json
             .local/parabox/*/proposal/*.patch
             .local/parabox/*/proposal/report.json
