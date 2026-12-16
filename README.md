@@ -70,4 +70,6 @@ npm run build:alpine
 
 本仓从造场平台工作区整理为独立协作基线，保留可运行源码、制作流程、自研和随包依赖资产、测试样本、指定版本玩家包及必要证据。旧分支历史、本机凭据、真实人员记录、保密留出题、浏览器状态、缓存、旧构建和重复录屏不随仓库分发。历史报告中指向原机目录、私有样本或旧归档的命令不属于干净克隆的验收入口。归档中的旧版说明和端口以本页为准。
 
+[旧版 21 款游戏检索表](skills/zaochang-game-director/references/assets.md)包含 592 个历史文件记录，权利状态待核验。这里只随附索引，不自动提取或上传那批原始素材。它与本次交付的实物清单分开计算。
+
 [资产清单](ASSETS.json)按路径记录媒体、字体、玩家包及指定模板的字节数、SHA-256 与用途。百科收录信息和官方链接不授予复用原作的权利。山地项目的 [署名](games/alpine/game/CREDITS.txt)、[Three.js 许可](games/alpine/game/THREE-LICENSE.txt) 和 [Inter 许可](games/alpine/game/Inter-OFL.txt) 需随素材保留。团队外分发前逐项核对来源与授权。

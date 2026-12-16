@@ -9,5 +9,5 @@ if(!await ready()){
  child.unref()
  for(let i=0;i<20&&!await ready();i++)await sleep(200)
 }
-if(!await ready())throw Error('Check Node 22+ and port 47361')
+if(!await ready())throw Error('Check Node 24+ and whether the address is available: '+home)
 if(!process.argv.includes('--quiet'))spawn('explorer.exe',[home],{windowsHide:true,stdio:'ignore'}).unref()
