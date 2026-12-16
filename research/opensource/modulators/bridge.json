@@ -1,0 +1,242 @@
+{
+  "hashes": {
+    "pulse": "10fae0fb4687670f863ff4486d40a88b833078871dd454f1d94ab007c1df82f1",
+    "jump": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+    "dispatch": "5848718919bc407166791e3173acfa7841d5b10267d89e36eaea7e1527c2ef45",
+    "harvest": "e1d4882ac6c7985a499e5a15824c4a254c706ead53b2337b5345adbe554eea91"
+  },
+  "configCount": 24,
+  "configs": "seed=1+((i*379+73)%9999), i=0..23, world=i%4, target=i%3, normal",
+  "first": {
+    "cfg": {
+      "world": "ink",
+      "target": 3,
+      "seed": 74,
+      "difficulty": "normal"
+    },
+    "pulse": [
+      [
+        {
+          "start": 144,
+          "hit": true,
+          "reason": "good",
+          "early": 8,
+          "late": 7
+        },
+        {
+          "start": 144,
+          "hit": false,
+          "reason": "early",
+          "early": 5,
+          "late": 8
+        }
+      ],
+      [
+        {
+          "start": 144,
+          "hit": false,
+          "reason": "miss",
+          "early": 8,
+          "late": 7
+        },
+        {
+          "start": 144,
+          "hit": true,
+          "reason": "good",
+          "early": 5,
+          "late": 8
+        }
+      ]
+    ],
+    "jump": [
+      [
+        {
+          "after": 6,
+          "jumps": 1,
+          "kind": "coyote"
+        },
+        {
+          "after": 6,
+          "jumps": 1,
+          "kind": "coyote"
+        }
+      ],
+      [
+        {
+          "after": 7,
+          "jumps": 1,
+          "kind": "coyote"
+        },
+        {
+          "after": 7,
+          "jumps": 0,
+          "kind": ""
+        }
+      ],
+      [
+        {
+          "after": 8,
+          "jumps": 1,
+          "kind": "coyote"
+        },
+        {
+          "after": 8,
+          "jumps": 0,
+          "kind": ""
+        }
+      ],
+      [
+        {
+          "after": 9,
+          "jumps": 0,
+          "kind": ""
+        },
+        {
+          "after": 9,
+          "jumps": 0,
+          "kind": ""
+        }
+      ]
+    ],
+    "dispatch": [
+      [
+        {
+          "due": 393,
+          "cost": 226,
+          "flight": 56,
+          "first": 212,
+          "second": 214,
+          "score": 1,
+          "misses": 0
+        },
+        {
+          "due": 393,
+          "cost": 226,
+          "flight": 56,
+          "first": 212,
+          "second": 215,
+          "score": 0,
+          "misses": 1
+        }
+      ],
+      [
+        {
+          "due": 393,
+          "cost": 226,
+          "flight": 41,
+          "first": 227,
+          "second": 229,
+          "score": 1,
+          "misses": 0
+        },
+        {
+          "due": 393,
+          "cost": 226,
+          "flight": 41,
+          "first": 227,
+          "second": 230,
+          "score": 0,
+          "misses": 1
+        }
+      ],
+      [
+        {
+          "due": 393,
+          "cost": 226,
+          "flight": 72,
+          "first": 196,
+          "second": 198,
+          "score": 1,
+          "misses": 0
+        },
+        {
+          "due": 393,
+          "cost": 226,
+          "flight": 72,
+          "first": 196,
+          "second": 199,
+          "score": 0,
+          "misses": 1
+        }
+      ]
+    ]
+  },
+  "harvest": [
+    {
+      "difficulty": "easy",
+      "trials": [
+        {
+          "hold": 80,
+          "failureTick": null,
+          "progressMs": 729.167,
+          "failures": 0
+        },
+        {
+          "hold": 81,
+          "failureTick": 87,
+          "progressMs": 0,
+          "failures": 1
+        },
+        {
+          "hold": 87,
+          "failureTick": 87,
+          "progressMs": 0,
+          "failures": 1
+        }
+      ]
+    },
+    {
+      "difficulty": "normal",
+      "trials": [
+        {
+          "hold": 80,
+          "failureTick": null,
+          "progressMs": 729.167,
+          "failures": 0
+        },
+        {
+          "hold": 81,
+          "failureTick": 87,
+          "progressMs": 0,
+          "failures": 1
+        },
+        {
+          "hold": 87,
+          "failureTick": 87,
+          "progressMs": 0,
+          "failures": 1
+        }
+      ]
+    },
+    {
+      "difficulty": "hard",
+      "trials": [
+        {
+          "hold": 80,
+          "failureTick": null,
+          "progressMs": 729.167,
+          "failures": 0
+        },
+        {
+          "hold": 81,
+          "failureTick": 87,
+          "progressMs": 0,
+          "failures": 1
+        },
+        {
+          "hold": 87,
+          "failureTick": 87,
+          "progressMs": 0,
+          "failures": 1
+        }
+      ]
+    }
+  ],
+  "traces": {
+    "pulse": 96,
+    "jump": 192,
+    "dispatch": 144,
+    "harvest": 9
+  },
+  "total": 441
+}

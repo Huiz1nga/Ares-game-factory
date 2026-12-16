@@ -1,0 +1,1732 @@
+{
+  "observed": "2026-12-14T21:50:32.466Z",
+  "tactics": [
+    {
+      "p": "sweep",
+      "difficulty": "easy",
+      "status": "playing",
+      "turn": 10,
+      "hp": 2,
+      "maxHp": 3,
+      "lost": 1,
+      "hint": "种子受损，留意红圈！",
+      "alternative": "已经漏过一次就趁藤退回，重新把青地接向花。"
+    },
+    {
+      "p": "sweep",
+      "difficulty": "normal",
+      "status": "playing",
+      "turn": 8,
+      "hp": 1,
+      "maxHp": 2,
+      "lost": 1,
+      "hint": "种子受损，留意红圈！",
+      "alternative": "已经漏过一次就趁藤退回，重新把青地接向花。"
+    },
+    {
+      "p": "sweep",
+      "difficulty": "hard",
+      "status": "lost",
+      "turn": 6,
+      "hp": 0,
+      "maxHp": 1,
+      "lost": 1,
+      "hint": "种子失守，再试一次。",
+      "alternative": "已经漏过一次就趁藤退回，重新把青地接向花。"
+    },
+    {
+      "p": "switch",
+      "difficulty": "easy",
+      "status": "playing",
+      "turn": 3,
+      "hp": 2,
+      "maxHp": 3,
+      "lost": 1,
+      "hint": "种子受损，留意红圈！",
+      "alternative": "漏过一只还有心，就改追下一只的落点。"
+    },
+    {
+      "p": "switch",
+      "difficulty": "normal",
+      "status": "playing",
+      "turn": 3,
+      "hp": 1,
+      "maxHp": 2,
+      "lost": 1,
+      "hint": "种子受损，留意红圈！",
+      "alternative": "漏过一只还有心，就改追下一只的落点。"
+    },
+    {
+      "p": "switch",
+      "difficulty": "hard",
+      "status": "lost",
+      "turn": 3,
+      "hp": 0,
+      "maxHp": 1,
+      "lost": 1,
+      "hint": "种子失守，再试一次。",
+      "alternative": "漏过一只还有心，就改追下一只的落点。"
+    },
+    {
+      "p": "pulse",
+      "difficulty": "easy",
+      "status": "playing",
+      "turn": 8,
+      "hp": 2,
+      "maxHp": 3,
+      "lost": 1,
+      "hint": "种子受损，留意红圈！",
+      "alternative": "漏过一只就看下一只的路线，换个相邻灯位。"
+    },
+    {
+      "p": "pulse",
+      "difficulty": "normal",
+      "status": "playing",
+      "turn": 6,
+      "hp": 1,
+      "maxHp": 2,
+      "lost": 1,
+      "hint": "种子受损，留意红圈！",
+      "alternative": "漏过一只就看下一只的路线，换个相邻灯位。"
+    },
+    {
+      "p": "pulse",
+      "difficulty": "hard",
+      "status": "lost",
+      "turn": 3,
+      "hp": 0,
+      "maxHp": 1,
+      "lost": 1,
+      "hint": "种子失守，再试一次。",
+      "alternative": "漏过一只就看下一只的路线，换个相邻灯位。"
+    }
+  ],
+  "deck": [
+    {
+      "p": "sweep",
+      "first": "左右选牌，空格确认。↓ 回收换能，↑ 恢复出牌",
+      "before": {
+        "phase": "draft",
+        "score": 2,
+        "hint": "确认换走日隼，↓改为加牌",
+        "plays": 6,
+        "deckSize": 6
+      },
+      "after": {
+        "additions": 1,
+        "swaps": 0,
+        "deckSize": 7,
+        "hint": "金羽已加入牌组"
+      }
+    },
+    {
+      "p": "switch",
+      "first": "左右选牌，空格确认。出牌时 ↓ 回收、↑ 出牌，升级时 ↓ 加牌、↑ 替换",
+      "before": {
+        "phase": "draft",
+        "score": 1,
+        "hint": "确认换走苔鹿，↓改为加牌",
+        "plays": 4,
+        "deckSize": 6
+      },
+      "after": {
+        "additions": 1,
+        "swaps": 0,
+        "deckSize": 7,
+        "hint": "森冠已加入牌组"
+      }
+    },
+    {
+      "p": "pulse",
+      "first": "左右选牌，空格确认。↓ 回收换能，↑ 恢复出牌",
+      "before": {
+        "phase": "draft",
+        "score": 2,
+        "hint": "确认换走苔鹿，↓改为加牌",
+        "plays": 7,
+        "deckSize": 6
+      },
+      "after": {
+        "additions": 1,
+        "swaps": 0,
+        "deckSize": 7,
+        "hint": "森冠已加入牌组"
+      }
+    }
+  ],
+  "logic": [
+    {
+      "p": "sweep",
+      "before": 3,
+      "undo": 2,
+      "hold47": {
+        "turn": 2,
+        "resetHold": 47,
+        "hint": "继续按住，重开本局。"
+      },
+      "hold48": {
+        "turn": 0,
+        "resetHold": 48,
+        "last": {
+          "type": "reset",
+          "tick": 117,
+          "turn": 0,
+          "score": 0,
+          "remaining": 32,
+          "key": null,
+          "from": 28,
+          "to": 28,
+          "tiles": 0,
+          "pushed": null,
+          "activated": null,
+          "closed": -1
+        }
+      }
+    },
+    {
+      "p": "switch",
+      "before": 3,
+      "undo": 2,
+      "hold47": {
+        "turn": 2,
+        "resetHold": 47,
+        "hint": "继续按住，重开本局。"
+      },
+      "hold48": {
+        "turn": 0,
+        "resetHold": 48,
+        "last": {
+          "type": "reset",
+          "tick": 117,
+          "turn": 0,
+          "score": 0,
+          "remaining": 46,
+          "key": null,
+          "from": 2,
+          "to": 2,
+          "tiles": 0,
+          "pushed": null,
+          "activated": null,
+          "closed": 13
+        }
+      }
+    },
+    {
+      "p": "pulse",
+      "before": 3,
+      "undo": 2,
+      "hold47": {
+        "turn": 2,
+        "resetHold": 47,
+        "hint": "继续按住，重开本局。"
+      },
+      "hold48": {
+        "turn": 0,
+        "resetHold": 48,
+        "last": {
+          "type": "reset",
+          "tick": 117,
+          "turn": 0,
+          "score": 0,
+          "remaining": 18,
+          "key": null,
+          "from": 32,
+          "to": 32,
+          "tiles": 0,
+          "pushed": null,
+          "activated": null,
+          "closed": -1
+        }
+      }
+    }
+  ],
+  "pulse": [
+    {
+      "p": "sweep",
+      "target": 3,
+      "hits": 6,
+      "misses": 0,
+      "score": 3,
+      "status": "won",
+      "phrase": 2,
+      "goal": 6,
+      "changes": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "p": "sweep",
+      "target": 5,
+      "hits": 10,
+      "misses": 0,
+      "score": 5,
+      "status": "won",
+      "phrase": 2,
+      "goal": 10,
+      "changes": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "p": "sweep",
+      "target": 7,
+      "hits": 14,
+      "misses": 0,
+      "score": 7,
+      "status": "won",
+      "phrase": 2,
+      "goal": 14,
+      "changes": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "p": "switch",
+      "target": 3,
+      "hits": 9,
+      "misses": 0,
+      "score": 3,
+      "status": "won",
+      "phrase": 3,
+      "goal": 9,
+      "changes": [
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "p": "switch",
+      "target": 5,
+      "hits": 15,
+      "misses": 0,
+      "score": 5,
+      "status": "won",
+      "phrase": 3,
+      "goal": 15,
+      "changes": [
+        3,
+        6,
+        9,
+        12,
+        15
+      ]
+    },
+    {
+      "p": "switch",
+      "target": 7,
+      "hits": 21,
+      "misses": 0,
+      "score": 7,
+      "status": "won",
+      "phrase": 3,
+      "goal": 21,
+      "changes": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21
+      ]
+    },
+    {
+      "p": "pulse",
+      "target": 3,
+      "hits": 9,
+      "misses": 0,
+      "score": 3,
+      "status": "won",
+      "phrase": 3,
+      "goal": 9,
+      "changes": [
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "p": "pulse",
+      "target": 5,
+      "hits": 15,
+      "misses": 0,
+      "score": 5,
+      "status": "won",
+      "phrase": 3,
+      "goal": 15,
+      "changes": [
+        3,
+        6,
+        9,
+        12,
+        15
+      ]
+    },
+    {
+      "p": "pulse",
+      "target": 7,
+      "hits": 21,
+      "misses": 0,
+      "score": 7,
+      "status": "won",
+      "phrase": 3,
+      "goal": 21,
+      "changes": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21
+      ]
+    }
+  ],
+  "tennis": [
+    {
+      "difficulty": "normal",
+      "target": 5,
+      "follow": false,
+      "wins": 12,
+      "losses": 0,
+      "unfinished": 0,
+      "caught": 24,
+      "example": {
+        "seed": 1,
+        "difficulty": "normal",
+        "target": 5,
+        "follow": false,
+        "status": "won",
+        "score": 5,
+        "hp": 1,
+        "rows": [
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 1,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 2,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "左键和击球一起按！",
+            "dir": "",
+            "score": 2,
+            "hp": 2,
+            "reason": "caught"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 3,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 4,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "右键和击球一起按！",
+            "dir": "",
+            "score": 4,
+            "hp": 1,
+            "reason": "caught"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 5,
+            "hp": 1,
+            "reason": "winner"
+          }
+        ]
+      }
+    },
+    {
+      "difficulty": "normal",
+      "target": 5,
+      "follow": true,
+      "wins": 12,
+      "losses": 0,
+      "unfinished": 0,
+      "caught": 0,
+      "example": {
+        "seed": 1,
+        "difficulty": "normal",
+        "target": 5,
+        "follow": true,
+        "status": "won",
+        "score": 5,
+        "hp": 3,
+        "rows": [
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 1,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 2,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "左键和击球一起按！",
+            "dir": "left",
+            "score": 3,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 4,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 5,
+            "hp": 3,
+            "reason": "winner"
+          }
+        ]
+      }
+    },
+    {
+      "difficulty": "normal",
+      "target": 7,
+      "follow": false,
+      "wins": 0,
+      "losses": 12,
+      "unfinished": 0,
+      "caught": 36,
+      "example": {
+        "seed": 1,
+        "difficulty": "normal",
+        "target": 7,
+        "follow": false,
+        "status": "lost",
+        "score": 6,
+        "hp": 0,
+        "rows": [
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 1,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 2,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "左键和击球一起按！",
+            "dir": "",
+            "score": 2,
+            "hp": 2,
+            "reason": "caught"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 3,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 4,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "右键和击球一起按！",
+            "dir": "",
+            "score": 4,
+            "hp": 1,
+            "reason": "caught"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 5,
+            "hp": 1,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 6,
+            "hp": 1,
+            "reason": "winner"
+          },
+          {
+            "at": "左键和击球一起按！",
+            "dir": "",
+            "score": 6,
+            "hp": 0,
+            "reason": "caught"
+          }
+        ]
+      }
+    },
+    {
+      "difficulty": "normal",
+      "target": 7,
+      "follow": true,
+      "wins": 12,
+      "losses": 0,
+      "unfinished": 0,
+      "caught": 0,
+      "example": {
+        "seed": 1,
+        "difficulty": "normal",
+        "target": 7,
+        "follow": true,
+        "status": "won",
+        "score": 7,
+        "hp": 3,
+        "rows": [
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 1,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 2,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "左键和击球一起按！",
+            "dir": "left",
+            "score": 3,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 4,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 5,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "右键和击球一起按！",
+            "dir": "right",
+            "score": 6,
+            "hp": 3,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 7,
+            "hp": 3,
+            "reason": "winner"
+          }
+        ]
+      }
+    },
+    {
+      "difficulty": "hard",
+      "target": 5,
+      "follow": false,
+      "wins": 0,
+      "losses": 12,
+      "unfinished": 0,
+      "caught": 24,
+      "example": {
+        "seed": 1,
+        "difficulty": "hard",
+        "target": 5,
+        "follow": false,
+        "status": "lost",
+        "score": 4,
+        "hp": 0,
+        "rows": [
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 1,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 2,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "左键和击球一起按！",
+            "dir": "",
+            "score": 2,
+            "hp": 1,
+            "reason": "caught"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 3,
+            "hp": 1,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 4,
+            "hp": 1,
+            "reason": "winner"
+          },
+          {
+            "at": "右键和击球一起按！",
+            "dir": "",
+            "score": 4,
+            "hp": 0,
+            "reason": "caught"
+          }
+        ]
+      }
+    },
+    {
+      "difficulty": "hard",
+      "target": 5,
+      "follow": true,
+      "wins": 12,
+      "losses": 0,
+      "unfinished": 0,
+      "caught": 0,
+      "example": {
+        "seed": 1,
+        "difficulty": "hard",
+        "target": 5,
+        "follow": true,
+        "status": "won",
+        "score": 5,
+        "hp": 2,
+        "rows": [
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 1,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 2,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "左键和击球一起按！",
+            "dir": "left",
+            "score": 3,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 4,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 5,
+            "hp": 2,
+            "reason": "winner"
+          }
+        ]
+      }
+    },
+    {
+      "difficulty": "hard",
+      "target": 7,
+      "follow": false,
+      "wins": 0,
+      "losses": 12,
+      "unfinished": 0,
+      "caught": 24,
+      "example": {
+        "seed": 1,
+        "difficulty": "hard",
+        "target": 7,
+        "follow": false,
+        "status": "lost",
+        "score": 4,
+        "hp": 0,
+        "rows": [
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 1,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 2,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "左键和击球一起按！",
+            "dir": "",
+            "score": 2,
+            "hp": 1,
+            "reason": "caught"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 3,
+            "hp": 1,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 4,
+            "hp": 1,
+            "reason": "winner"
+          },
+          {
+            "at": "右键和击球一起按！",
+            "dir": "",
+            "score": 4,
+            "hp": 0,
+            "reason": "caught"
+          }
+        ]
+      }
+    },
+    {
+      "difficulty": "hard",
+      "target": 7,
+      "follow": true,
+      "wins": 12,
+      "losses": 0,
+      "unfinished": 0,
+      "caught": 0,
+      "example": {
+        "seed": 1,
+        "difficulty": "hard",
+        "target": 7,
+        "follow": true,
+        "status": "won",
+        "score": 7,
+        "hp": 2,
+        "rows": [
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 1,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 2,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "左键和击球一起按！",
+            "dir": "left",
+            "score": 3,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 4,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 5,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "右键和击球一起按！",
+            "dir": "right",
+            "score": 6,
+            "hp": 2,
+            "reason": "winner"
+          },
+          {
+            "at": "松方向再击球！",
+            "dir": "",
+            "score": 7,
+            "hp": 2,
+            "reason": "winner"
+          }
+        ]
+      }
+    }
+  ],
+  "story": [
+    {
+      "difficulty": "easy",
+      "initial": 2,
+      "phase": "reply",
+      "revisions": 0,
+      "left": {
+        "label": "不能改口",
+        "detail": "次数用完",
+        "disabled": true
+      },
+      "hint": "次数用完，向右继续"
+    },
+    {
+      "difficulty": "normal",
+      "initial": 1,
+      "phase": "reply",
+      "revisions": 0,
+      "left": {
+        "label": "不能改口",
+        "detail": "次数用完",
+        "disabled": true
+      },
+      "hint": "次数用完，向右继续"
+    },
+    {
+      "difficulty": "hard",
+      "initial": 1,
+      "phase": "reply",
+      "revisions": 0,
+      "left": {
+        "label": "不能改口",
+        "detail": "次数用完",
+        "disabled": true
+      },
+      "hint": "次数用完，向右继续"
+    }
+  ],
+  "time": [
+    {
+      "tempo": "quick",
+      "says": "轻点移动一次，按住约 517 毫秒开始连移。局内速度为常速的 112%",
+      "changes": [
+        {
+          "frame": 1,
+          "tick": 1
+        },
+        {
+          "frame": 29,
+          "tick": 32
+        }
+      ],
+      "observedMs": 467
+    },
+    {
+      "tempo": "steady",
+      "says": "轻点移动一次，按住约 517 毫秒开始连移",
+      "changes": [
+        {
+          "frame": 1,
+          "tick": 1
+        },
+        {
+          "frame": 32,
+          "tick": 32
+        }
+      ],
+      "observedMs": 517
+    },
+    {
+      "tempo": "relaxed",
+      "says": "轻点移动一次，按住约 517 毫秒开始连移。局内速度为常速的 82%",
+      "changes": [
+        {
+          "frame": 2,
+          "tick": 1
+        },
+        {
+          "frame": 40,
+          "tick": 32
+        }
+      ],
+      "observedMs": 633
+    },
+    {
+      "tempo": "think",
+      "says": "轻点移动一次，按住约 517 毫秒开始连移。松键后降至约 38% 速度",
+      "changes": [
+        {
+          "frame": 1,
+          "tick": 1
+        },
+        {
+          "frame": 32,
+          "tick": 32
+        }
+      ],
+      "observedMs": 517
+    },
+    {
+      "tempo": "watch",
+      "says": "轻点移动一次，按住约 517 毫秒开始连移。松键后降至约 64% 速度",
+      "changes": [
+        {
+          "frame": 1,
+          "tick": 1
+        },
+        {
+          "frame": 32,
+          "tick": 32
+        }
+      ],
+      "observedMs": 517
+    },
+    {
+      "tempo": "strike",
+      "says": "轻点移动一次，按住约 517 毫秒开始连移。得分后短暂放慢约 0.12 秒",
+      "changes": [
+        {
+          "frame": 1,
+          "tick": 1
+        },
+        {
+          "frame": 32,
+          "tick": 32
+        }
+      ],
+      "observedMs": 517
+    }
+  ],
+  "ideas": [
+    {
+      "text": "我想做连锁卡牌，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "卡牌构筑",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "deck",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "安排出牌顺序，打出连锁"
+    },
+    {
+      "text": "我想做回收能量，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "玩法为你的改编，未从参考作品中提取",
+        "画面用建议值"
+      ],
+      "labels": [
+        "卡牌构筑",
+        "霓虹都市",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "deck",
+        "world": "neon",
+        "feel": "snap",
+        "pattern": "sweep",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "回收能量，让手牌循环生效"
+    },
+    {
+      "text": "我想做卡组构筑，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "卡牌构筑",
+        "霓虹都市",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "deck",
+        "world": "neon",
+        "feel": "snap",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "选择加入或替换的牌，调整牌组"
+    },
+    {
+      "text": "我想做足球，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "球场技巧",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "sport",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "sweep",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "调整方向与力度，把球送进球门"
+    },
+    {
+      "text": "我想做网球，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "球场技巧",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "sport",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "移动到落点，抓住时机回击网球"
+    },
+    {
+      "text": "我想做高尔夫，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "球场技巧",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "sport",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "控制蓄力和方向，让球滚入旗洞"
+    },
+    {
+      "text": "我想做三消，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "合并消除",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "merge",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "sweep",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "交换相邻果子，横竖凑三枚并触发连消"
+    },
+    {
+      "text": "我想做同级合并，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "合并消除",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "merge",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "合并同种同级果子，选好落点合出皇冠"
+    },
+    {
+      "text": "我想做连线消除，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "合并消除",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "merge",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "连起相邻同类果子，完成指定颜色的请求"
+    },
+    {
+      "text": "我想做推箱子，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "空间机关",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "logic",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "sweep",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "绕到箱子后方，把箱子推入金圈"
+    },
+    {
+      "text": "我想做踩机关，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "空间机关",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "logic",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "按序踩下踏板，利用交替开合的桥"
+    },
+    {
+      "text": "我想做滑行解谜，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "玩法为你的改编，未从参考作品中提取",
+        "画面用建议值"
+      ],
+      "labels": [
+        "空间机关",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "logic",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "预判滑行落点，把角色停在金圈上"
+    },
+    {
+      "text": "我想做按住长音，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "玩法为你的改编，未从参考作品中提取",
+        "画面用建议值"
+      ],
+      "labels": [
+        "节奏演奏",
+        "霓虹都市",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "pulse",
+        "world": "neon",
+        "feel": "snap",
+        "pattern": "sweep",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "踩准落点，按住长音再松开"
+    },
+    {
+      "text": "我想做音游，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "节奏演奏",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "pulse",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "跟随星点落下的节拍轻点"
+    },
+    {
+      "text": "我想做采珠，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "采集返航",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "expedition",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "sweep",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "下潜采珠，权衡背包和氧气，回到灯船停稳卸货"
+    },
+    {
+      "text": "我想做造岛，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "自由搭建",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "construct",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "围着花心填出可旋转的岛形，材料不够就拆回"
+    },
+    {
+      "text": "我想做筑堤，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "玩法为你的改编，未从参考作品中提取",
+        "画面用建议值"
+      ],
+      "labels": [
+        "自由搭建",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "construct",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "靠礁石筑堤，把指定大小的池水与外海隔开"
+    },
+    {
+      "text": "我想做工序接力，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "多线调度",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "dispatch",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "给备料和装箱分配信使，让前后工序接上"
+    },
+    {
+      "text": "我想做预判风向，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "玩法为你的改编，未从参考作品中提取",
+        "画面用建议值"
+      ],
+      "labels": [
+        "多线调度",
+        "霓虹都市",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "dispatch",
+        "world": "neon",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "读下一站的风向预告，提前改派信使"
+    },
+    {
+      "text": "我想做还原路线，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "玩法为你的改编，未从参考作品中提取",
+        "画面用建议值"
+      ],
+      "labels": [
+        "交叉推理",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "deduce",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "pulse",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "按山线和海线的换乘记录，还原寄送路线"
+    },
+    {
+      "text": "我想做校准时刻，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "玩法为你的改编，未从参考作品中提取",
+        "画面用建议值"
+      ],
+      "labels": [
+        "交叉推理",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "deduce",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "sweep",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "先校时再核对车程，找出可能的交接站"
+    },
+    {
+      "text": "我想做交叉推理，画面黑白剪影，手感灵敏",
+      "gaps": [
+        "画面用建议值"
+      ],
+      "labels": [
+        "交叉推理",
+        "水墨江山",
+        "灵敏"
+      ],
+      "config": {
+        "engine": "deduce",
+        "world": "ink",
+        "feel": "snap",
+        "pattern": "switch",
+        "seed": 42,
+        "target": 5,
+        "difficulty": "normal"
+      },
+      "applied": "对照图案与条纹，逐项排除不符的信物"
+    }
+  ],
+  "traverse": [
+    {
+      "p": "sweep",
+      "match": 24,
+      "firstLeft": 12,
+      "firstRight": 12,
+      "examples": [
+        {
+          "seed": 1,
+          "side": "右",
+          "hint": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+          "next": {
+            "goal": {
+              "x": 2.3163064373736386,
+              "z": 15.685849371692166
+            },
+            "spring": {
+              "x": 6.507529230908729,
+              "z": 7.842924685846083
+            },
+            "near": {
+              "x": -2.151375663020409,
+              "z": 7.842924685846083
+            },
+            "rock": {
+              "x": 1.1581532186868193,
+              "z": 7.842924685846083,
+              "radius": 1.928630741145462
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "side": "左",
+          "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 66",
+          "next": {
+            "goal": {
+              "x": 2.6672706042123147,
+              "z": 16.38745744903572
+            },
+            "spring": {
+              "x": -4.375333233141102,
+              "z": 8.19372872451786
+            },
+            "near": {
+              "x": 4.470860576652229,
+              "z": 8.19372872451786
+            },
+            "rock": {
+              "x": 1.3336353021061573,
+              "z": 8.19372872451786,
+              "radius": 1.9034269973728806
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": "switch",
+      "match": 24,
+      "firstLeft": 12,
+      "firstRight": 12,
+      "examples": [
+        {
+          "seed": 1,
+          "side": "右",
+          "hint": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+          "next": {
+            "goal": {
+              "x": 2.7335466384887694,
+              "z": 15.685849371692166
+            },
+            "spring": {
+              "x": 6.716149331466295,
+              "z": 7.842924685846083
+            },
+            "near": {
+              "x": -1.9427555624628436,
+              "z": 7.842924685846083
+            },
+            "rock": {
+              "x": 1.3667733192443847,
+              "z": 7.842924685846083,
+              "radius": 1.928630741145462
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "side": "左",
+          "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 66",
+          "next": {
+            "goal": {
+              "x": 3.0845108053274455,
+              "z": 16.38745744903572
+            },
+            "spring": {
+              "x": -4.166713132583537,
+              "z": 8.19372872451786
+            },
+            "near": {
+              "x": 4.679480677209794,
+              "z": 8.19372872451786
+            },
+            "rock": {
+              "x": 1.5422554026637227,
+              "z": 8.19372872451786,
+              "radius": 1.9034269973728806
+            }
+          }
+        }
+      ]
+    },
+    {
+      "p": "pulse",
+      "match": 24,
+      "firstLeft": 12,
+      "firstRight": 12,
+      "examples": [
+        {
+          "seed": 1,
+          "side": "右",
+          "hint": "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+          "next": {
+            "goal": {
+              "x": 2.0835466384887695,
+              "z": 12.785849371692166
+            },
+            "spring": {
+              "x": 6.391149331466295,
+              "z": 6.392924685846083
+            },
+            "near": {
+              "x": -2.2677555624628436,
+              "z": 6.392924685846083
+            },
+            "rock": {
+              "x": 1.0417733192443848,
+              "z": 6.392924685846083,
+              "radius": 1.928630741145462
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "side": "左",
+          "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 66",
+          "next": {
+            "goal": {
+              "x": 2.4345108053274456,
+              "z": 13.487457449035718
+            },
+            "spring": {
+              "x": -4.491713132583537,
+              "z": 6.743728724517859
+            },
+            "near": {
+              "x": 4.354480677209795,
+              "z": 6.743728724517859
+            },
+            "rock": {
+              "x": 1.2172554026637228,
+              "z": 6.743728724517859,
+              "radius": 1.9034269973728806
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "idle": [
+    {
+      "k": null,
+      "power": 0,
+      "mineRate": 1.02,
+      "forgeRate": 0.6799999999999999,
+      "hint": "自动采炼，建楼得分"
+    },
+    {
+      "k": "up",
+      "power": 1,
+      "mineRate": 1.6829999999999998,
+      "forgeRate": 0.408,
+      "hint": "矿井优先，再按↑还原"
+    },
+    {
+      "k": "up",
+      "power": 0,
+      "mineRate": 1.02,
+      "forgeRate": 0.6799999999999999,
+      "hint": "两线均分动力"
+    },
+    {
+      "k": "down",
+      "power": -1,
+      "mineRate": 0.612,
+      "forgeRate": 1.1219999999999999,
+      "hint": "熔炉优先，再按↓还原"
+    },
+    {
+      "k": "down",
+      "power": 0,
+      "mineRate": 1.02,
+      "forgeRate": 0.6799999999999999,
+      "hint": "两线均分动力"
+    }
+  ]
+}

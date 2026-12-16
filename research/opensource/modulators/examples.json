@@ -1,0 +1,418 @@
+[
+  {
+    "id": "tide",
+    "measure": "米",
+    "parameter": "鱼的冲力",
+    "unit": "格",
+    "actions": [
+      "拉紧收线",
+      "松线卸力"
+    ],
+    "reference": [
+      "line",
+      "surge"
+    ],
+    "scope": "只算当次净收线，忽略下回合积累。不能照套上游的归一化速率。",
+    "groups": [
+      {
+        "setting": 3,
+        "results": [
+          {
+            "score": 8,
+            "tension": 7,
+            "snapped": false,
+            "why": "张力 7，收线成功"
+          },
+          {
+            "score": 3,
+            "tension": 2,
+            "snapped": false,
+            "why": "张力降到 2，保住进度"
+          }
+        ],
+        "winner": 0
+      },
+      {
+        "setting": 7,
+        "results": [
+          {
+            "score": 0,
+            "tension": 11,
+            "snapped": true,
+            "why": "张力 11，断线"
+          },
+          {
+            "score": 3,
+            "tension": 2,
+            "snapped": false,
+            "why": "张力降到 2，保住进度"
+          }
+        ],
+        "winner": 1
+      }
+    ],
+    "bands": [
+      {
+        "start": 1,
+        "end": 5,
+        "winner": 0
+      },
+      {
+        "start": 6,
+        "end": 8,
+        "winner": 1
+      }
+    ]
+  },
+  {
+    "id": "tea",
+    "measure": "分",
+    "parameter": "等茶时限",
+    "unit": "秒",
+    "actions": [
+      "先做茶",
+      "先烤饼"
+    ],
+    "reference": [
+      "patience",
+      "queue"
+    ],
+    "scope": "确定性离队，服务不可中断。随机放弃率不等同于等待秒数。",
+    "groups": [
+      {
+        "setting": 3,
+        "results": [
+          {
+            "score": 6,
+            "tea": 1,
+            "pie": 5,
+            "teaOK": true,
+            "pieOK": false,
+            "why": "茶 1 秒准时 · 饼 5 秒超时"
+          },
+          {
+            "score": 4,
+            "tea": 5,
+            "pie": 4,
+            "teaOK": false,
+            "pieOK": true,
+            "why": "茶 5 秒超时 · 饼 4 秒准时"
+          }
+        ],
+        "winner": 0
+      },
+      {
+        "setting": 6,
+        "results": [
+          {
+            "score": 6,
+            "tea": 1,
+            "pie": 5,
+            "teaOK": true,
+            "pieOK": false,
+            "why": "茶 1 秒准时 · 饼 5 秒超时"
+          },
+          {
+            "score": 10,
+            "tea": 5,
+            "pie": 4,
+            "teaOK": true,
+            "pieOK": true,
+            "why": "茶 5 秒准时 · 饼 4 秒准时"
+          }
+        ],
+        "winner": 1
+      }
+    ],
+    "bands": [
+      {
+        "start": 1,
+        "end": 4,
+        "winner": 0
+      },
+      {
+        "start": 5,
+        "end": 7,
+        "winner": 1
+      }
+    ]
+  },
+  {
+    "id": "leap",
+    "measure": "分",
+    "parameter": "离台宽限",
+    "unit": "帧",
+    "actions": [
+      "边缘起跳",
+      "晚 3 帧跳"
+    ],
+    "reference": [
+      "grace",
+      "edge",
+      "buffer"
+    ],
+    "scope": "只算离台后宽限，等于上限仍有效。没有空跳或落地前缓存。轨迹为示意。",
+    "groups": [
+      {
+        "setting": 1,
+        "results": [
+          {
+            "score": 4,
+            "after": 0,
+            "landed": true,
+            "why": "边缘起跳，平稳落地"
+          },
+          {
+            "score": 0,
+            "after": 3,
+            "landed": false,
+            "why": "晚了 2 帧，坠落"
+          }
+        ],
+        "winner": 0
+      },
+      {
+        "setting": 4,
+        "results": [
+          {
+            "score": 4,
+            "after": 0,
+            "landed": true,
+            "why": "边缘起跳，平稳落地"
+          },
+          {
+            "score": 7,
+            "after": 3,
+            "landed": true,
+            "why": "仍能起跳，摘星落地"
+          }
+        ],
+        "winner": 1
+      }
+    ],
+    "bands": [
+      {
+        "start": 0,
+        "end": 2,
+        "winner": 0
+      },
+      {
+        "start": 3,
+        "end": 6,
+        "winner": 1
+      }
+    ]
+  },
+  {
+    "id": "route",
+    "measure": "点",
+    "parameter": "每段起航费",
+    "unit": "点",
+    "actions": [
+      "直达终点",
+      "停靠补给"
+    ],
+    "reference": [
+      "fuel",
+      "engine"
+    ],
+    "scope": "结算允许负净值，默认一定有钱出发。未模拟资金不足、升级和最低收费。",
+    "groups": [
+      {
+        "setting": 5,
+        "results": [
+          {
+            "score": 11,
+            "income": 24,
+            "cost": 13,
+            "legs": 1,
+            "why": "收入 24 − 燃料 8 − 起航 5"
+          },
+          {
+            "score": 14,
+            "income": 32,
+            "cost": 18,
+            "legs": 2,
+            "why": "收入 32 − 燃料 8 − 起航 10"
+          }
+        ],
+        "winner": 1
+      },
+      {
+        "setting": 11,
+        "results": [
+          {
+            "score": 5,
+            "income": 24,
+            "cost": 19,
+            "legs": 1,
+            "why": "收入 24 − 燃料 8 − 起航 11"
+          },
+          {
+            "score": 2,
+            "income": 32,
+            "cost": 30,
+            "legs": 2,
+            "why": "收入 32 − 燃料 8 − 起航 22"
+          }
+        ],
+        "winner": 0
+      }
+    ],
+    "bands": [
+      {
+        "start": 2,
+        "end": 7,
+        "winner": 1
+      },
+      {
+        "start": 8,
+        "end": 8,
+        "winner": -1
+      },
+      {
+        "start": 9,
+        "end": 14,
+        "winner": 0
+      }
+    ]
+  },
+  {
+    "id": "snow",
+    "measure": "分",
+    "parameter": "松手后滑行",
+    "unit": "格",
+    "actions": [
+      "选近站",
+      "选远站"
+    ],
+    "reference": [
+      "ice",
+      "par"
+    ],
+    "scope": "仅单向离散滑行，没有阻挡和连续摩擦。离站距离扣分为自定。",
+    "groups": [
+      {
+        "setting": 0,
+        "results": [
+          {
+            "score": 6,
+            "stop": 1,
+            "target": 1,
+            "miss": 0,
+            "why": "停在第 1 格，送达"
+          },
+          {
+            "score": 0,
+            "stop": 1,
+            "target": 3,
+            "miss": 2,
+            "why": "停在第 1 格，还差 2 格"
+          }
+        ],
+        "winner": 0
+      },
+      {
+        "setting": 2,
+        "results": [
+          {
+            "score": 0,
+            "stop": 3,
+            "target": 1,
+            "miss": 2,
+            "why": "停在第 3 格，滑过 2 格"
+          },
+          {
+            "score": 6,
+            "stop": 3,
+            "target": 3,
+            "miss": 0,
+            "why": "停在第 3 格，送达"
+          }
+        ],
+        "winner": 1
+      }
+    ],
+    "bands": [
+      {
+        "start": 0,
+        "end": 0,
+        "winner": 0
+      },
+      {
+        "start": 1,
+        "end": 1,
+        "winner": -1
+      },
+      {
+        "start": 2,
+        "end": 2,
+        "winner": 1
+      }
+    ]
+  },
+  {
+    "id": "beat",
+    "measure": "分",
+    "parameter": "双拍容差",
+    "unit": "毫秒",
+    "actions": [
+      "稳住长音",
+      "连击两下"
+    ],
+    "reference": [
+      "guitar",
+      "track",
+      "late"
+    ],
+    "scope": "只对比两次按下的间隔，不测音频、延迟或手速上限。长音为固定保底选项。",
+    "groups": [
+      {
+        "setting": 35,
+        "results": [
+          {
+            "score": 4,
+            "why": "长音完整，保底得分"
+          },
+          {
+            "score": 2,
+            "error": -65,
+            "hit": false,
+            "gap": 175,
+            "why": "早 65 毫秒，只中首拍"
+          }
+        ],
+        "winner": 0
+      },
+      {
+        "setting": 90,
+        "results": [
+          {
+            "score": 4,
+            "why": "长音完整，保底得分"
+          },
+          {
+            "score": 7,
+            "error": -65,
+            "hit": true,
+            "gap": 175,
+            "why": "早 65 毫秒，双拍命中"
+          }
+        ],
+        "winner": 1
+      }
+    ],
+    "bands": [
+      {
+        "start": 10,
+        "end": 60,
+        "winner": 0
+      },
+      {
+        "start": 65,
+        "end": 110,
+        "winner": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "tool": "zaochang-authoring",
+  "stage": "local-prototype",
+  "review": "1dbc9161d816d3befa6e4f8e3afa1445e76cb0523ec3dd6d1b2c312c24db9f70",
+  "partial": false,
+  "changed": [],
+  "locked": [],
+  "protected": [],
+  "rows": [
+    {
+      "id": "B4",
+      "title": "幻兽帕鲁",
+      "role": "玩法",
+      "quality": "author",
+      "proof": "由你指定",
+      "key": "~roster.sweep",
+      "effect": "轮换排阵 · 看下轮预告，选人上场"
+    },
+    {
+      "id": "A3",
+      "title": "空洞骑士",
+      "role": "画面",
+      "quality": "author",
+      "proof": "由你指定",
+      "key": "~alpine.base",
+      "effect": "雪岭晨光 · 冰蓝天光与层叠雪岭"
+    },
+    {
+      "id": "F2",
+      "title": "极限竞速 地平线 5",
+      "role": "手感",
+      "quality": "author",
+      "proof": "由你指定",
+      "key": "~snap.standard",
+      "effect": "灵敏 · 轻点移动一次，按住约 233 毫秒开始连移"
+    }
+  ],
+  "scope": [],
+  "deferredCount": 0,
+  "decision": {
+    "verb": "看下轮预告，选人上场",
+    "choice": "该把谁留在场边？",
+    "cost": "派错扣一颗心，上场的人要休一轮。",
+    "next": "看本轮和下轮，左右选人，确认出场。",
+    "other": "两人都能得分时，先派下轮用不到的那位。",
+    "first": "先看下轮需要谁，左右选人，确认出场。",
+    "limit": "三名伙伴轮流上场，出场后休一轮。没有真实赛季、伤病模拟或多人比赛。"
+  },
+  "config": {
+    "engine": "roster",
+    "world": "alpine",
+    "feel": "snap",
+    "pattern": "sweep",
+    "seed": 42,
+    "target": 5,
+    "difficulty": "normal"
+  },
+  "proof": {
+    "scope": "diagnostic",
+    "frequency": 60,
+    "frames": 92,
+    "guide": "按住右键，看同一时间轮到了谁。选中后还要确认才会上场。",
+    "reset": true,
+    "replay": true,
+    "changed": true,
+    "readable": true,
+    "observation": {
+      "frame": 8,
+      "active": "选中棉花",
+      "idle": "选中小橘"
+    },
+    "active": {
+      "score": 0,
+      "firstPoint": null,
+      "status": "playing",
+      "trace": "ab52816daf677b63b75d6dc3f6166879cf4cba5fe797908682ee9adea2229560"
+    },
+    "idle": {
+      "score": 0,
+      "firstPoint": null,
+      "status": "playing",
+      "trace": "2f00e7e18162585d78189048e7a14b516b9af895970eb1e37f0e1b47131fe5f2"
+    },
+    "humanAcceptance": null,
+    "status": "observed"
+  },
+  "feedback": {
+    "version": 1,
+    "source": "demo",
+    "engine": "roster",
+    "pattern": "sweep",
+    "frames": 92,
+    "ticks": 92,
+    "seconds": 1.533333,
+    "status": "playing",
+    "score": 0,
+    "target": 5,
+    "idleAtTick": {
+      "status": "playing",
+      "score": 0
+    },
+    "levels": {
+      "response": {
+        "status": "observed",
+        "frame": 8,
+        "tick": 8,
+        "seconds": 0.133333,
+        "change": "选中棉花"
+      },
+      "feedback": {
+        "status": "unknown",
+        "reason": "not-observed"
+      },
+      "point": {
+        "status": "unknown",
+        "reason": "not-observed"
+      },
+      "win": {
+        "status": "unknown",
+        "reason": "not-observed"
+      }
+    }
+  },
+  "sha256": {
+    "play.html": "58d0204309d0c4c85e0fe97cd515de358b76a0671c4078f63b498f0ce15a9e46",
+    "remix.html": "8cc4f7f29f2859335de05aeea93cc4fb6568b46e9896790aedba436ffeb9e8fe",
+    "recipe.json": "f8f2874eacef3658eb042c84d39a5724173c019ecdbfe6a31c673efe44a24e37",
+    "production.md": "4d6c3a8862ed0766995bb3fecb32a4cc3ad3263ead1895b87dc29de8dd0a3351"
+  },
+  "humanAcceptance": null,
+  "paidModelCall": false,
+  "published": false
+}

@@ -1,0 +1,1607 @@
+{
+  "sourceStats": {
+    "before": 485,
+    "newRepos": [
+      "EddieCameron/InputVCR",
+      "msaljuk/AutoReplay"
+    ],
+    "reused": [
+      "vithushanms/HarvestChain"
+    ],
+    "after": 487,
+    "texts": 10,
+    "locations": 28,
+    "x": 0
+  },
+  "outcome": {
+    "cases": 27,
+    "autoFail": 27,
+    "autoWin": 27,
+    "paused": 54,
+    "earlyPerfect": 3,
+    "timeout": 27,
+    "branchChecks": 135
+  },
+  "clipBytes": 527,
+  "demo": {
+    "cut": 712,
+    "lo": 714,
+    "end": 720,
+    "hi": 725,
+    "start": 660,
+    "show": 30,
+    "before": {
+      "tick": 712,
+      "status": "playing",
+      "score": 2,
+      "hits": 5,
+      "perfect": 5,
+      "lives": 1,
+      "last": "hold",
+      "lastDelta": 0,
+      "holding": true
+    },
+    "answers": [
+      {
+        "tick": 713,
+        "status": "lost",
+        "score": 2,
+        "hits": 5,
+        "perfect": 5,
+        "lives": 0,
+        "last": "short",
+        "lastDelta": -7,
+        "holding": false
+      },
+      {
+        "tick": 714,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 5,
+        "lives": 1,
+        "last": "good",
+        "lastDelta": -6,
+        "holding": false
+      },
+      {
+        "tick": 715,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 5,
+        "lives": 1,
+        "last": "good",
+        "lastDelta": -5,
+        "holding": false
+      },
+      {
+        "tick": 716,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 5,
+        "lives": 1,
+        "last": "good",
+        "lastDelta": -4,
+        "holding": false
+      },
+      {
+        "tick": 717,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 6,
+        "lives": 1,
+        "last": "perfect",
+        "lastDelta": -3,
+        "holding": false
+      },
+      {
+        "tick": 718,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 6,
+        "lives": 1,
+        "last": "perfect",
+        "lastDelta": -2,
+        "holding": false
+      },
+      {
+        "tick": 719,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 6,
+        "lives": 1,
+        "last": "perfect",
+        "lastDelta": -1,
+        "holding": false
+      },
+      {
+        "tick": 720,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 6,
+        "lives": 1,
+        "last": "perfect",
+        "lastDelta": 0,
+        "holding": false
+      },
+      {
+        "tick": 721,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 6,
+        "lives": 1,
+        "last": "perfect",
+        "lastDelta": 1,
+        "holding": false
+      },
+      {
+        "tick": 722,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 6,
+        "lives": 1,
+        "last": "perfect",
+        "lastDelta": 2,
+        "holding": false
+      },
+      {
+        "tick": 723,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 6,
+        "lives": 1,
+        "last": "perfect",
+        "lastDelta": 3,
+        "holding": false
+      },
+      {
+        "tick": 724,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 5,
+        "lives": 1,
+        "last": "good",
+        "lastDelta": 4,
+        "holding": false
+      },
+      {
+        "tick": 725,
+        "status": "won",
+        "score": 3,
+        "hits": 6,
+        "perfect": 5,
+        "lives": 1,
+        "last": "good",
+        "lastDelta": 5,
+        "holding": false
+      },
+      {
+        "tick": 726,
+        "status": "lost",
+        "score": 2,
+        "hits": 5,
+        "perfect": 5,
+        "lives": 0,
+        "last": "over",
+        "lastDelta": 6,
+        "holding": false
+      }
+    ],
+    "missingPast": {
+      "tick": 30,
+      "status": "playing",
+      "score": 0,
+      "hits": 0,
+      "perfect": 0,
+      "lives": 2,
+      "last": "wait",
+      "lastDelta": -119,
+      "holding": false
+    }
+  },
+  "rows": [
+    {
+      "feel": "flow",
+      "difficulty": "easy",
+      "seed": 1,
+      "cut": 1269,
+      "lo": 1271,
+      "end": 1281,
+      "hi": 1290,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1269,
+          "playing"
+        ],
+        [
+          1270,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1270,
+          "lost",
+          "short"
+        ],
+        [
+          1271,
+          "won",
+          "good"
+        ],
+        [
+          1281,
+          "won",
+          "perfect"
+        ],
+        [
+          1290,
+          "won",
+          "good"
+        ],
+        [
+          1291,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "flow",
+      "difficulty": "easy",
+      "seed": 608,
+      "cut": 1227,
+      "lo": 1229,
+      "end": 1239,
+      "hi": 1248,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1227,
+          "playing"
+        ],
+        [
+          1228,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1228,
+          "lost",
+          "short"
+        ],
+        [
+          1229,
+          "won",
+          "good"
+        ],
+        [
+          1239,
+          "won",
+          "perfect"
+        ],
+        [
+          1248,
+          "won",
+          "good"
+        ],
+        [
+          1249,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "flow",
+      "difficulty": "easy",
+      "seed": 9999,
+      "cut": 1311,
+      "lo": 1313,
+      "end": 1323,
+      "hi": 1332,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1311,
+          "playing"
+        ],
+        [
+          1312,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1312,
+          "lost",
+          "short"
+        ],
+        [
+          1313,
+          "won",
+          "good"
+        ],
+        [
+          1323,
+          "won",
+          "perfect"
+        ],
+        [
+          1332,
+          "won",
+          "good"
+        ],
+        [
+          1333,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "flow",
+      "difficulty": "normal",
+      "seed": 1,
+      "cut": 944,
+      "lo": 946,
+      "end": 954,
+      "hi": 961,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          944,
+          "playing"
+        ],
+        [
+          945,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          945,
+          "lost",
+          "short"
+        ],
+        [
+          946,
+          "won",
+          "good"
+        ],
+        [
+          954,
+          "won",
+          "perfect"
+        ],
+        [
+          961,
+          "won",
+          "good"
+        ],
+        [
+          962,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "flow",
+      "difficulty": "normal",
+      "seed": 608,
+      "cut": 944,
+      "lo": 946,
+      "end": 954,
+      "hi": 961,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          944,
+          "playing"
+        ],
+        [
+          945,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          945,
+          "lost",
+          "short"
+        ],
+        [
+          946,
+          "won",
+          "good"
+        ],
+        [
+          954,
+          "won",
+          "perfect"
+        ],
+        [
+          961,
+          "won",
+          "good"
+        ],
+        [
+          962,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "flow",
+      "difficulty": "normal",
+      "seed": 9999,
+      "cut": 998,
+      "lo": 1000,
+      "end": 1008,
+      "hi": 1015,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          998,
+          "playing"
+        ],
+        [
+          999,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          999,
+          "lost",
+          "short"
+        ],
+        [
+          1000,
+          "won",
+          "good"
+        ],
+        [
+          1008,
+          "won",
+          "perfect"
+        ],
+        [
+          1015,
+          "won",
+          "good"
+        ],
+        [
+          1016,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "flow",
+      "difficulty": "hard",
+      "seed": 1,
+      "cut": 727,
+      "lo": 729,
+      "end": 735,
+      "hi": 740,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          727,
+          "playing"
+        ],
+        [
+          728,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          728,
+          "lost",
+          "short"
+        ],
+        [
+          729,
+          "won",
+          "good"
+        ],
+        [
+          735,
+          "won",
+          "perfect"
+        ],
+        [
+          740,
+          "won",
+          "good"
+        ],
+        [
+          741,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "flow",
+      "difficulty": "hard",
+      "seed": 608,
+      "cut": 712,
+      "lo": 714,
+      "end": 720,
+      "hi": 725,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          712,
+          "playing"
+        ],
+        [
+          713,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          713,
+          "lost",
+          "short"
+        ],
+        [
+          714,
+          "won",
+          "good"
+        ],
+        [
+          720,
+          "won",
+          "perfect"
+        ],
+        [
+          725,
+          "won",
+          "good"
+        ],
+        [
+          726,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "flow",
+      "difficulty": "hard",
+      "seed": 9999,
+      "cut": 742,
+      "lo": 744,
+      "end": 750,
+      "hi": 755,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          742,
+          "playing"
+        ],
+        [
+          743,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          743,
+          "lost",
+          "short"
+        ],
+        [
+          744,
+          "won",
+          "good"
+        ],
+        [
+          750,
+          "won",
+          "perfect"
+        ],
+        [
+          755,
+          "won",
+          "good"
+        ],
+        [
+          756,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "snap",
+      "difficulty": "easy",
+      "seed": 1,
+      "cut": 1271,
+      "lo": 1273,
+      "end": 1281,
+      "hi": 1289,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1271,
+          "playing"
+        ],
+        [
+          1272,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1272,
+          "lost",
+          "short"
+        ],
+        [
+          1273,
+          "won",
+          "good"
+        ],
+        [
+          1281,
+          "won",
+          "perfect"
+        ],
+        [
+          1289,
+          "won",
+          "good"
+        ],
+        [
+          1290,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "snap",
+      "difficulty": "easy",
+      "seed": 608,
+      "cut": 1229,
+      "lo": 1231,
+      "end": 1239,
+      "hi": 1247,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1229,
+          "playing"
+        ],
+        [
+          1230,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1230,
+          "lost",
+          "short"
+        ],
+        [
+          1231,
+          "won",
+          "good"
+        ],
+        [
+          1239,
+          "won",
+          "perfect"
+        ],
+        [
+          1247,
+          "won",
+          "good"
+        ],
+        [
+          1248,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "snap",
+      "difficulty": "easy",
+      "seed": 9999,
+      "cut": 1313,
+      "lo": 1315,
+      "end": 1323,
+      "hi": 1331,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1313,
+          "playing"
+        ],
+        [
+          1314,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1314,
+          "lost",
+          "short"
+        ],
+        [
+          1315,
+          "won",
+          "good"
+        ],
+        [
+          1323,
+          "won",
+          "perfect"
+        ],
+        [
+          1331,
+          "won",
+          "good"
+        ],
+        [
+          1332,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "snap",
+      "difficulty": "normal",
+      "seed": 1,
+      "cut": 946,
+      "lo": 948,
+      "end": 954,
+      "hi": 960,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          946,
+          "playing"
+        ],
+        [
+          947,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          947,
+          "lost",
+          "short"
+        ],
+        [
+          948,
+          "won",
+          "good"
+        ],
+        [
+          954,
+          "won",
+          "perfect"
+        ],
+        [
+          960,
+          "won",
+          "good"
+        ],
+        [
+          961,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "snap",
+      "difficulty": "normal",
+      "seed": 608,
+      "cut": 946,
+      "lo": 948,
+      "end": 954,
+      "hi": 960,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          946,
+          "playing"
+        ],
+        [
+          947,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          947,
+          "lost",
+          "short"
+        ],
+        [
+          948,
+          "won",
+          "good"
+        ],
+        [
+          954,
+          "won",
+          "perfect"
+        ],
+        [
+          960,
+          "won",
+          "good"
+        ],
+        [
+          961,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "snap",
+      "difficulty": "normal",
+      "seed": 9999,
+      "cut": 1000,
+      "lo": 1002,
+      "end": 1008,
+      "hi": 1014,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1000,
+          "playing"
+        ],
+        [
+          1001,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1001,
+          "lost",
+          "short"
+        ],
+        [
+          1002,
+          "won",
+          "good"
+        ],
+        [
+          1008,
+          "won",
+          "perfect"
+        ],
+        [
+          1014,
+          "won",
+          "good"
+        ],
+        [
+          1015,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "snap",
+      "difficulty": "hard",
+      "seed": 1,
+      "cut": 729,
+      "lo": 731,
+      "end": 735,
+      "hi": 739,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          729,
+          "playing"
+        ],
+        [
+          730,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          730,
+          "lost",
+          "short"
+        ],
+        [
+          731,
+          "won",
+          "good"
+        ],
+        [
+          735,
+          "won",
+          "perfect"
+        ],
+        [
+          739,
+          "won",
+          "good"
+        ],
+        [
+          740,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "snap",
+      "difficulty": "hard",
+      "seed": 608,
+      "cut": 714,
+      "lo": 716,
+      "end": 720,
+      "hi": 724,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          714,
+          "playing"
+        ],
+        [
+          715,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          715,
+          "lost",
+          "short"
+        ],
+        [
+          716,
+          "won",
+          "good"
+        ],
+        [
+          720,
+          "won",
+          "perfect"
+        ],
+        [
+          724,
+          "won",
+          "good"
+        ],
+        [
+          725,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "snap",
+      "difficulty": "hard",
+      "seed": 9999,
+      "cut": 744,
+      "lo": 746,
+      "end": 750,
+      "hi": 754,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          744,
+          "playing"
+        ],
+        [
+          745,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          745,
+          "lost",
+          "short"
+        ],
+        [
+          746,
+          "won",
+          "good"
+        ],
+        [
+          750,
+          "won",
+          "perfect"
+        ],
+        [
+          754,
+          "won",
+          "good"
+        ],
+        [
+          755,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "weight",
+      "difficulty": "easy",
+      "seed": 1,
+      "cut": 1272,
+      "lo": 1274,
+      "end": 1281,
+      "hi": 1291,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1272,
+          "playing"
+        ],
+        [
+          1273,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1273,
+          "lost",
+          "short"
+        ],
+        [
+          1274,
+          "won",
+          "good"
+        ],
+        [
+          1281,
+          "won",
+          "perfect"
+        ],
+        [
+          1291,
+          "won",
+          "good"
+        ],
+        [
+          1292,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "weight",
+      "difficulty": "easy",
+      "seed": 608,
+      "cut": 1230,
+      "lo": 1232,
+      "end": 1239,
+      "hi": 1249,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1230,
+          "playing"
+        ],
+        [
+          1231,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1231,
+          "lost",
+          "short"
+        ],
+        [
+          1232,
+          "won",
+          "good"
+        ],
+        [
+          1239,
+          "won",
+          "perfect"
+        ],
+        [
+          1249,
+          "won",
+          "good"
+        ],
+        [
+          1250,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "weight",
+      "difficulty": "easy",
+      "seed": 9999,
+      "cut": 1314,
+      "lo": 1316,
+      "end": 1323,
+      "hi": 1333,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1314,
+          "playing"
+        ],
+        [
+          1315,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1315,
+          "lost",
+          "short"
+        ],
+        [
+          1316,
+          "won",
+          "good"
+        ],
+        [
+          1323,
+          "won",
+          "perfect"
+        ],
+        [
+          1333,
+          "won",
+          "good"
+        ],
+        [
+          1334,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "weight",
+      "difficulty": "normal",
+      "seed": 1,
+      "cut": 947,
+      "lo": 949,
+      "end": 954,
+      "hi": 962,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          947,
+          "playing"
+        ],
+        [
+          948,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          948,
+          "lost",
+          "short"
+        ],
+        [
+          949,
+          "won",
+          "good"
+        ],
+        [
+          954,
+          "won",
+          "perfect"
+        ],
+        [
+          962,
+          "won",
+          "good"
+        ],
+        [
+          963,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "weight",
+      "difficulty": "normal",
+      "seed": 608,
+      "cut": 947,
+      "lo": 949,
+      "end": 954,
+      "hi": 962,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          947,
+          "playing"
+        ],
+        [
+          948,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          948,
+          "lost",
+          "short"
+        ],
+        [
+          949,
+          "won",
+          "good"
+        ],
+        [
+          954,
+          "won",
+          "perfect"
+        ],
+        [
+          962,
+          "won",
+          "good"
+        ],
+        [
+          963,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "weight",
+      "difficulty": "normal",
+      "seed": 9999,
+      "cut": 1001,
+      "lo": 1003,
+      "end": 1008,
+      "hi": 1016,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          1001,
+          "playing"
+        ],
+        [
+          1002,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          1002,
+          "lost",
+          "short"
+        ],
+        [
+          1003,
+          "won",
+          "good"
+        ],
+        [
+          1008,
+          "won",
+          "perfect"
+        ],
+        [
+          1016,
+          "won",
+          "good"
+        ],
+        [
+          1017,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "weight",
+      "difficulty": "hard",
+      "seed": 1,
+      "cut": 730,
+      "lo": 732,
+      "end": 735,
+      "hi": 741,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          730,
+          "playing"
+        ],
+        [
+          731,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          731,
+          "lost",
+          "short"
+        ],
+        [
+          732,
+          "won",
+          "perfect"
+        ],
+        [
+          735,
+          "won",
+          "perfect"
+        ],
+        [
+          741,
+          "won",
+          "good"
+        ],
+        [
+          742,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "weight",
+      "difficulty": "hard",
+      "seed": 608,
+      "cut": 715,
+      "lo": 717,
+      "end": 720,
+      "hi": 726,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          715,
+          "playing"
+        ],
+        [
+          716,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          716,
+          "lost",
+          "short"
+        ],
+        [
+          717,
+          "won",
+          "perfect"
+        ],
+        [
+          720,
+          "won",
+          "perfect"
+        ],
+        [
+          726,
+          "won",
+          "good"
+        ],
+        [
+          727,
+          "lost",
+          "over"
+        ]
+      ]
+    },
+    {
+      "feel": "weight",
+      "difficulty": "hard",
+      "seed": 9999,
+      "cut": 745,
+      "lo": 747,
+      "end": 750,
+      "hi": 756,
+      "zeroDefault": [
+        "lost",
+        "won"
+      ],
+      "heldForever": "over",
+      "paused": [
+        [
+          745,
+          "playing"
+        ],
+        [
+          746,
+          "playing"
+        ]
+      ],
+      "deliberate": [
+        [
+          746,
+          "lost",
+          "short"
+        ],
+        [
+          747,
+          "won",
+          "perfect"
+        ],
+        [
+          750,
+          "won",
+          "perfect"
+        ],
+        [
+          756,
+          "won",
+          "good"
+        ],
+        [
+          757,
+          "lost",
+          "over"
+        ]
+      ]
+    }
+  ],
+  "hashes": {
+    "../../../production/forge/pulse/index.mjs": "10fae0fb4687670f863ff4486d40a88b833078871dd454f1d94ab007c1df82f1",
+    "try.mjs": "f70b17c73c777a067547480b5e9105f1faffe1284ca86f1ffdb864354fcf62b5",
+    "edge.py": "b5a2bd774c02ab0a9ca6bc2c99f1993d4856af876b1d25d8afe508ab049f82fe",
+    "examples.mjs": "9be6d0e3e18820ba15cd25285fa05cb6acfa9d99066e638743c556055a640807",
+    "index.mjs": "0a3e6b9bc58071f26684378338cfe1b04025d1ccce1fb23d208e2bda94e4d5ae",
+    "index.test.mjs": "c639f5364f84f869217d6ed2c13961c949f7be1399894e149522733df5398204",
+    "verify.mjs": "0deed8fafdb9fa754db5cef72daac328a204e171400b67560dc8f14157f9a58d",
+    "source.py": "bfad17b96718f24d07cf044ee477d0f338ec7adfedf383a863638108a51e8a75",
+    "records.json": "ac895e358a681513e5cf3056cbf4198e2ad771b3ab7edd45f609ccc1440c380e",
+    "proof.json": "2810f139ada65cd0c26d9b3f030df3b3ea3e3e59e503900ba1bf1a2c497b1fee",
+    "sources.json": "9b2b80fe582b5ec19d9688ae1e975834df4f72840501c97ed11616595ae0841a",
+    "shell.in": "9aa1e57a88ad941a789c14cf105db5aefc1aa74ef1d9e591b31623c7c6c94b4c",
+    "index.html": "b2c3f23ca5828eacbe47c32fff268da6ea7f27289d0ca5ce4bcf4549c0f3425c",
+    "clip.json": "fea8748d36ffccdcc6f892945a0e174836eac05f97f00f120da6da8f59d86d6a"
+  }
+}

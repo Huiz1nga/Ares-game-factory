@@ -1,0 +1,166 @@
+{
+  "config": {
+    "engine": "traverse",
+    "world": "alpine",
+    "feel": "weight",
+    "pattern": "sweep",
+    "seed": 42,
+    "target": 5,
+    "difficulty": "normal"
+  },
+  "point": {
+    "v": 1,
+    "code": "ea0e5530",
+    "runs": [
+      [
+        1,
+        30
+      ],
+      [
+        4,
+        294
+      ],
+      [
+        0,
+        36
+      ]
+    ],
+    "end": "182d93b3"
+  },
+  "total": 720,
+  "tail": 180,
+  "guard": 54,
+  "radius": 1.52,
+  "hand": {
+    "tick": 360,
+    "status": "playing",
+    "score": 0,
+    "x": -1.75,
+    "z": 16.8031,
+    "distanceToFirst": 4.1212,
+    "speed": 0,
+    "fuel": 45.8028
+  },
+  "wait": {
+    "tick": 414,
+    "status": "playing",
+    "score": 0,
+    "x": -1.75,
+    "z": 16.8031,
+    "distanceToFirst": 4.1212,
+    "speed": 0,
+    "fuel": 45.8028
+  },
+  "branches": [
+    {
+      "label": "滑进圈就松手",
+      "events": {
+        "entered": 64,
+        "exited": null,
+        "stopped": 95,
+        "lit": 110
+      },
+      "release": {
+        "tick": 438,
+        "status": "playing",
+        "score": 0,
+        "x": 1.7162,
+        "z": 16.8031,
+        "distanceToFirst": 0.6557,
+        "speed": 3.75,
+        "fuel": 41.2508
+      },
+      "end": {
+        "tick": 540,
+        "status": "playing",
+        "score": 1,
+        "x": 2.2162,
+        "z": 16.8031,
+        "distanceToFirst": 0.1586,
+        "speed": 0,
+        "fuel": 44.7508
+      },
+      "afterWait": {
+        "tick": 594,
+        "status": "playing",
+        "score": 1,
+        "x": 2.2162,
+        "z": 16.8031,
+        "distanceToFirst": 0.1586,
+        "speed": 0,
+        "fuel": 44.7508
+      }
+    },
+    {
+      "label": "多按一秒",
+      "events": {
+        "entered": 64,
+        "exited": 113,
+        "stopped": 151,
+        "lit": null
+      },
+      "release": {
+        "tick": 498,
+        "status": "playing",
+        "score": 0,
+        "x": 5.1266,
+        "z": 16.8031,
+        "distanceToFirst": 2.7557,
+        "speed": 2.775,
+        "fuel": 37.3416
+      },
+      "end": {
+        "tick": 540,
+        "status": "playing",
+        "score": 0,
+        "x": 5.4006,
+        "z": 16.8031,
+        "distanceToFirst": 3.0297,
+        "speed": 0,
+        "fuel": 36.9497
+      },
+      "afterWait": {
+        "tick": 594,
+        "status": "playing",
+        "score": 0,
+        "x": 5.4006,
+        "z": 16.8031,
+        "distanceToFirst": 3.0297,
+        "speed": 0,
+        "fuel": 36.9497
+      }
+    }
+  ],
+  "stopWindow": {
+    "tested": 180,
+    "first": 58,
+    "last": 104,
+    "count": 47
+  },
+  "back": [
+    [
+      1,
+      60
+    ],
+    [
+      0,
+      54
+    ]
+  ],
+  "recovery": {
+    "tick": 654,
+    "status": "playing",
+    "score": 1,
+    "x": 2.1694,
+    "z": 16.8031,
+    "distanceToFirst": 0.2046,
+    "speed": 0,
+    "fuel": 37.11
+  },
+  "returnWindow": {
+    "tested": 180,
+    "first": 35,
+    "last": 81,
+    "count": 47
+  }
+}

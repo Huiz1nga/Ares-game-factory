@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; connect-src 'none';">
+<title>夜城追光 · 把闪避提前一点</title>
+<style>
+*{box-sizing:border-box}body{background:#091122;color:#edf4fa;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0}main{max-width:1140px;margin:auto;padding:24px}small{color:#8bcecb;letter-spacing:.09em;font-size:12px}h1{font-size:clamp(22px,3vw,32px);margin:4px 0 9px;line-height:1.38}
+p{margin:4px 0 12px;color:#adbed7}nav,.tools,header,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav{margin:17px 0}button,a{font:inherit;border-radius:10px;color:#dbebff;background:#192743;border:1px solid #394b68;padding:8px 14px;text-decoration:none;cursor:pointer;min-height:44px}button[aria-pressed=true],#play{background:#b7f9cb;color:#09261d;border-color:transparent;font-weight:650}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffc065}
+#boards{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{min-width:0;overflow:hidden;border:1px solid #33446a;border-radius:16px;background:#101d34}
+header{justify-content:space-between;padding:12px 16px;font-weight:670}canvas{display:block;width:100%;height:auto}footer{padding:10px 14px;color:#bbcbea;justify-content:space-between}footer a{padding:7px 12px;background:#213559}strong{color:#a3f4d8}strong[data-hit=true]{color:#ffad9e}
+.tools{margin:15px 0 8px;font-variant-numeric:tabular-nums}.tools input{flex:1;min-width:90px;accent-color:#95f7ca;cursor:pointer}.tools output{min-width:136px;text-align:right}.note{color:#aebcd0;font-size:13px}
+@media(max-width:700px){main{padding:13px}nav{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}button{font-size:14px;padding:6px}#boards{grid-template-columns:1fr;gap:6px}header{padding:6px 10px;font-size:14px}footer{padding:5px 9px;font-size:12px}footer a{min-height:38px}p{font-size:13px}.tools{margin:9px 0}.tools output{min-width:100px;font-size:12px}}
+</style></head>
+<body><main>
+<small>造场　/　夜城追光　·　同输入复演</small>
+<h1>想多留一点时间再闪避，还是一闪就能拐回来？</h1>
+<p>两边从同一位置出发。看第二枚到手时，谁还留着两颗心。切换按法或拖动时间轴查看过程。</p>
+<nav id="choices" aria-label="同一段按键"></nav>
+<div id="boards"></div>
+<div class="tools"><button type="button" id="play">重播 3 秒</button><input aria-label="复演步数" id="slider" type="range" min="0" max="180" value="180"><output></output></div>
+<div id="move"></div>
+<p id="timing"></p>
+<div class="note">60 步为一秒。每次都用方向和闪避重算。接手文件从向右走完 90 步处继续，两边位置已有差别。只比较这段路线，不代表已通关或实测过参考作品。接手和配方链接需保留同目录文件。</div>
+</main>
+<script type="module">
+import {createScene} from "ENGINE_URL"
+const {versions,tapes}=DEMO_DATA
+const $=q=>document.querySelector(q)
+let tape=tapes[0],tick=-1,loop=0
+const lanes=versions.map(v=>{
+ const el=document.createElement('article')
+ el.innerHTML='<header><span></span><strong></strong></header><canvas width="960" height="540"></canvas><footer><span></span><a>自己接手</a><a download>配方 ↓</a></footer>'
+ el.querySelector('header span').textContent=v.label
+ const links=el.querySelectorAll('a')
+ links[0].href=v.config.feel+'.html';links[1].href=v.file
+ $('#boards').append(el)
+ return {v,el,ctx:el.querySelector('canvas').getContext('2d')}
+})
+const eventText={wind:'拿到提速',hit:'掉了一颗心',dash:'按下闪避',gold:'拿到护盾'}
+function paint(n){
+ const fresh=tick<0||n<tick
+ for(const lane of lanes){
+  if(fresh){lane.game=createScene(lane.v.config);lane.note='起点';lane.serial=0}
+  for(let i=fresh?0:tick;i<n;i++){
+    const m=tape.bits[i]
+    lane.game.step(1/60,{left:!!(m&1),right:!!(m&2),up:!!(m&4),down:!!(m&8),action:!!(m&16)})
+    const s=lane.game.snapshot()
+    if(s.serial!==lane.serial){lane.serial=s.serial;lane.note='第 '+(i+1)+' 步 · '+(eventText[s.event]||s.event)}
+  }
+  lane.game.draw(lane.ctx)
+  const s=lane.game.snapshot(),status=lane.el.querySelector('strong')
+  status.textContent=s.score+' / '+s.target+' 枚　'+s.hp+' 心'
+  status.dataset.hit=String(s.hits>0)
+  lane.el.querySelector('footer span').textContent=lane.note
+ }
+ tick=n
+ $('#slider').value=n
+ $('output').textContent='第 '+n+' / 180 步'
+ const mask=tape.bits[n-1]||0
+ $('#move').textContent='当前输入　'+(['左','右','上','下','闪避'].filter((_,i)=>mask&(1<<i)).join(' + ')||'未按键')
+}
+function stop(){cancelAnimationFrame(loop);loop=0;$('#play').textContent='重播 3 秒'}
+for(const t of tapes){
+ t.bits=t.input.flatMap(([m,n])=>Array(n).fill(m))
+ const b=document.createElement('button')
+ b.textContent=t.label
+ b.onclick=()=>{
+  stop();tape=t;tick=-1
+  for(const opt of $('#choices').children)opt.setAttribute('aria-pressed',String(opt===b))
+  $('#timing').textContent=t.input.map(([m,n])=>({1:'左',2:'右',4:'上',20:'上＋闪避'}[m])+' '+n+' 步').join('　→　')
+  paint(180)
+ }
+ $('#choices').append(b)
+}
+$('#slider').oninput=e=>{stop();paint(+e.target.value)}
+$('#play').onclick=()=>{
+ if(loop){stop();return}
+ const from=performance.now();paint(0)
+ $('#play').textContent='暂停'
+ const draw=now=>{const n=Math.min(180,Math.max(0,Math.floor((now-from)*.06)));paint(n);if(n===180)stop();else loop=requestAnimationFrame(draw)}
+ loop=requestAnimationFrame(draw)
+}
+$('#choices button').click()
+</script></body></html>

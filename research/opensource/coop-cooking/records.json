@@ -1,0 +1,584 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "repo": "aavashlamichhane/dictionary-game",
+      "commit": "3c92e4b13e0ae312b5b97d607ef95348e59c12f1",
+      "engine": "Web",
+      "kind": "浏览器本地轮流模式",
+      "license": "MIT",
+      "licenseScope": "只核客户端轮转。内置词库与依赖另有条款，不取用。",
+      "licenseProof": {
+        "http": 200,
+        "path": "LICENSE",
+        "lines": 21,
+        "sha256": "cb01dbe5fb895605cbacde9a1c946e04908ed371abf553d035b9d641c38667f6",
+        "bytes": 1074,
+        "blob": "6d68a87b4ad619cbe8a3edfb23f0466d0d055e8a",
+        "url": "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/LICENSE",
+        "links": [
+          "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/LICENSE#L1-L21"
+        ]
+      },
+      "tags": [
+        "本地双人",
+        "轮流",
+        "提示"
+      ],
+      "lessons": [
+        {
+          "id": "turn",
+          "principle": "显示下一位并重新分配行动时间。轮换时有界跳过不可行动者。",
+          "parameter": "本地初始 2 位，增减界限 2–8。计时设置初值 15，每 1000 ms 递减 1，剩余 4–5 与 1–3 分两档提醒。轮转时重置剩余量。",
+          "risk": "正计时仅在进行中生效。源码间隔回调不能保证后台准确计时。本地实验改用有效操作计步。",
+          "experiment": "每一有效动作只交换一次，拒绝操作不改变行动者。",
+          "path": "client/src/pages/PassAndPlay.tsx",
+          "url": "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/client/src/pages/PassAndPlay.tsx#L21-L22",
+          "blob": "fde51053153c4c1d65aca40f5b8ef33f4c9c1a87",
+          "files": [
+            {
+              "http": 200,
+              "path": "client/src/pages/PassAndPlay.tsx",
+              "lines": 674,
+              "sha256": "c4410afd47b015f801f9386ad5ce0682b4189aa8a18a7d4791fac4a7f22669c4",
+              "bytes": 26793,
+              "blob": "fde51053153c4c1d65aca40f5b8ef33f4c9c1a87",
+              "url": "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/client/src/pages/PassAndPlay.tsx",
+              "links": [
+                "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/client/src/pages/PassAndPlay.tsx#L21-L22",
+                "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/client/src/pages/PassAndPlay.tsx#L31-L40",
+                "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/client/src/pages/PassAndPlay.tsx#L149-L163",
+                "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/client/src/pages/PassAndPlay.tsx#L165-L186",
+                "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/client/src/pages/PassAndPlay.tsx#L213-L228"
+              ]
+            },
+            {
+              "http": 200,
+              "path": "README.md",
+              "lines": 80,
+              "sha256": "7c973cc95fb6b985a7f70024cbbe554ef750534dad335bffe3d9a8a5a89ecdcc",
+              "bytes": 4581,
+              "blob": "15a8e8325ea433e315cce48bbb3568adb850a27f",
+              "url": "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/README.md",
+              "links": [
+                "https://github.com/aavashlamichhane/dictionary-game/blob/3c92e4b13e0ae312b5b97d607ef95348e59c12f1/README.md#L80"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "davealan74/hidden-roles",
+      "commit": "df5e1b4f2d6f60b2c003ec757a1812c9e2940793",
+      "engine": "Web",
+      "kind": "同屏传递界面",
+      "license": "MIT",
+      "licenseScope": "仅查本地交接界面，未连接在线主持或使用上游文字和角色。",
+      "licenseProof": {
+        "http": 200,
+        "path": "LICENSE",
+        "lines": 21,
+        "sha256": "d9111a299116a3def33fd4bdc416fd814d6c3db0f9b7e9cbd3289911fa5ae5e9",
+        "bytes": 1069,
+        "blob": "39f772152917acb5996cf0240bc54292b60c6b54",
+        "url": "https://github.com/davealan74/hidden-roles/blob/df5e1b4f2d6f60b2c003ec757a1812c9e2940793/LICENSE",
+        "links": [
+          "https://github.com/davealan74/hidden-roles/blob/df5e1b4f2d6f60b2c003ec757a1812c9e2940793/LICENSE#L1-L21"
+        ]
+      },
+      "tags": [
+        "交接",
+        "邀请",
+        "轮流"
+      ],
+      "lessons": [
+        {
+          "id": "invite",
+          "principle": "先显示接手人，接手人单独确认后再呈现操作。交接时先隐藏上一人的内容。",
+          "parameter": "上游面向 4–12 人，预览区与下一步初始隐藏。揭示后才显示下一步，每点一次下一步索引增加 1。",
+          "risk": "原例交接对象是私有提示，不能推论上游支持双人厨房。遮住界面不等于身份鉴别。",
+          "experiment": "本地固定两人。将准备与备料分成两次输入，旧回合事件不得替下一人接手。",
+          "path": "app.js",
+          "url": "https://github.com/davealan74/hidden-roles/blob/df5e1b4f2d6f60b2c003ec757a1812c9e2940793/app.js#L209-L225",
+          "blob": "d2c1dc76ca30d7e1c284379f37621273d04ae53c",
+          "files": [
+            {
+              "http": 200,
+              "path": "app.js",
+              "lines": 467,
+              "sha256": "c70f3cf99226b5112ab91dfd0c744279d223c6dda3b2bffc94e379444eb28c32",
+              "bytes": 15220,
+              "blob": "d2c1dc76ca30d7e1c284379f37621273d04ae53c",
+              "url": "https://github.com/davealan74/hidden-roles/blob/df5e1b4f2d6f60b2c003ec757a1812c9e2940793/app.js",
+              "links": [
+                "https://github.com/davealan74/hidden-roles/blob/df5e1b4f2d6f60b2c003ec757a1812c9e2940793/app.js#L209-L225",
+                "https://github.com/davealan74/hidden-roles/blob/df5e1b4f2d6f60b2c003ec757a1812c9e2940793/app.js#L238-L246"
+              ]
+            },
+            {
+              "http": 200,
+              "path": "index.html",
+              "lines": 157,
+              "sha256": "e26034d2531d856a011028885ce1501d0dec65d4acbe249549e1785b4afcc951",
+              "bytes": 6275,
+              "blob": "f256cb4518fd940e2df08963a7518a93570e7b7f",
+              "url": "https://github.com/davealan74/hidden-roles/blob/df5e1b4f2d6f60b2c003ec757a1812c9e2940793/index.html",
+              "links": [
+                "https://github.com/davealan74/hidden-roles/blob/df5e1b4f2d6f60b2c003ec757a1812c9e2940793/index.html#L24-L26",
+                "https://github.com/davealan74/hidden-roles/blob/df5e1b4f2d6f60b2c003ec757a1812c9e2940793/index.html#L79-L91"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "mikezupper/greed-game",
+      "commit": "2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a",
+      "engine": "Web",
+      "kind": "本地轮流计分游戏",
+      "license": "MIT",
+      "licenseScope": "源项目列有第三方依赖和 OFL 字体，均未带入。",
+      "licenseProof": {
+        "http": 200,
+        "path": "LICENSE",
+        "lines": 21,
+        "sha256": "d6963045fb4e9eb8e5aca90f90018f881c9716b31fdbb8581f4d33e24ee0fec2",
+        "bytes": 1068,
+        "blob": "12ff519fce0ee4b4faa5143cd35156d5c1f360b6",
+        "url": "https://github.com/mikezupper/greed-game/blob/2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a/LICENSE",
+        "links": [
+          "https://github.com/mikezupper/greed-game/blob/2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a/LICENSE#L1-L21"
+        ]
+      },
+      "tags": [
+        "同屏",
+        "轮流",
+        "结算"
+      ],
+      "lessons": [
+        {
+          "id": "commit",
+          "principle": "先确认本轮是否达到入账门槛，再清本轮临时值并把操作交给下一人。",
+          "parameter": "本地 2–8 人。首次入账需本轮至少 500 分，已有正分时本轮正分即可。超时也检查此条件。",
+          "risk": "阈值是上游积分，不能直接当成菜价。这里研究何时入账，不推定所有交互都走同一入口。",
+          "experiment": "合成只得待交成品，送出且未过期才入账，继续点送出不能重复收款。",
+          "path": "src/game/match.ts",
+          "url": "https://github.com/mikezupper/greed-game/blob/2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a/src/game/match.ts#L30-L37",
+          "blob": "6b8e55136f024e99a4ebde00eddab9ee42ddd566",
+          "files": [
+            {
+              "http": 200,
+              "path": "src/game/match.ts",
+              "lines": 71,
+              "sha256": "9a684f8bb00e36272fc8e656171f9320ca1f1d237b9c34b53e7a8da1ac222d80",
+              "bytes": 4836,
+              "blob": "6b8e55136f024e99a4ebde00eddab9ee42ddd566",
+              "url": "https://github.com/mikezupper/greed-game/blob/2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a/src/game/match.ts",
+              "links": [
+                "https://github.com/mikezupper/greed-game/blob/2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a/src/game/match.ts#L30-L37",
+                "https://github.com/mikezupper/greed-game/blob/2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a/src/game/match.ts#L54-L64"
+              ]
+            },
+            {
+              "http": 200,
+              "path": "src/app/screens.ts",
+              "lines": 69,
+              "sha256": "ca59d66d35dd3910262d053477862a7f2b9d4072075857de97c91eae03f70ce1",
+              "bytes": 5585,
+              "blob": "663dcb48a59c27f44793700cb82baf75aa9df5d6",
+              "url": "https://github.com/mikezupper/greed-game/blob/2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a/src/app/screens.ts",
+              "links": [
+                "https://github.com/mikezupper/greed-game/blob/2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a/src/app/screens.ts#L17-L26"
+              ]
+            },
+            {
+              "http": 200,
+              "path": "README.md",
+              "lines": 366,
+              "sha256": "8ccc751fc0db0a36885b97989d28feb57248fc267f9d898d1b950d9cd25641ca",
+              "bytes": 20108,
+              "blob": "91f28fdd39aa602c06e9d8e2c563257b466f745f",
+              "url": "https://github.com/mikezupper/greed-game/blob/2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a/README.md",
+              "links": [
+                "https://github.com/mikezupper/greed-game/blob/2c6ce9e5f1de21c52d4a0fca6b442298239d1e0a/README.md#L353-L366"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "zhimingc/cook-bag",
+      "commit": "326e52d7f7a0670b1de66a1ce4d54db347d9ebbb",
+      "engine": "Godot",
+      "kind": "采集背包原型",
+      "license": "MIT",
+      "licenseScope": "只看物件池和放置判断。不取得图块、场景及物件资源。",
+      "licenseProof": {
+        "http": 200,
+        "path": "LICENSE",
+        "lines": 21,
+        "sha256": "bc6777f9366a06bc3b66001ca61e47aca7f4d09c86951f6aad556ce96e19d149",
+        "bytes": 1069,
+        "blob": "b139357ba3e5d5e9c637c93982d432ef9b667897",
+        "url": "https://github.com/zhimingc/cook-bag/blob/326e52d7f7a0670b1de66a1ce4d54db347d9ebbb/LICENSE",
+        "links": [
+          "https://github.com/zhimingc/cook-bag/blob/326e52d7f7a0670b1de66a1ce4d54db347d9ebbb/LICENSE#L1-L21"
+        ]
+      },
+      "tags": [
+        "原材料",
+        "空间成本",
+        "选择"
+      ],
+      "lessons": [
+        {
+          "id": "bag",
+          "principle": "原料供应与装得下是两道判断。占用区只要有一格不合法就不承诺放入。",
+          "parameter": "三类原料的入池频次都是 1。格子覆盖数量为 0 直接拒绝，逐个检查存在且为空。失败撤消高亮，放手可退回前一位置。",
+          "risk": "入池频次不能证明小样本等量出现。未推断随机函数的整数取整或最终分布。",
+          "experiment": "实验只用两格，玩家选两份梨就放不下蜜，第三次拿取应当拒绝且不扣步。",
+          "path": "HexGridManager/HexGridManager.gd",
+          "url": "https://github.com/zhimingc/cook-bag/blob/326e52d7f7a0670b1de66a1ce4d54db347d9ebbb/HexGridManager/HexGridManager.gd#L39-L46",
+          "blob": "4bc13c23a48b476d62b929deb1696a0c18c5e436",
+          "files": [
+            {
+              "http": 200,
+              "path": "HexGridManager/HexGridManager.gd",
+              "lines": 125,
+              "sha256": "a36e73bcba2a244d78d2dde983b012133e0ca810f1305dd186ec0f72e0df6bd0",
+              "bytes": 3852,
+              "blob": "4bc13c23a48b476d62b929deb1696a0c18c5e436",
+              "url": "https://github.com/zhimingc/cook-bag/blob/326e52d7f7a0670b1de66a1ce4d54db347d9ebbb/HexGridManager/HexGridManager.gd",
+              "links": [
+                "https://github.com/zhimingc/cook-bag/blob/326e52d7f7a0670b1de66a1ce4d54db347d9ebbb/HexGridManager/HexGridManager.gd#L39-L46",
+                "https://github.com/zhimingc/cook-bag/blob/326e52d7f7a0670b1de66a1ce4d54db347d9ebbb/HexGridManager/HexGridManager.gd#L66-L87"
+              ]
+            },
+            {
+              "http": 200,
+              "path": "Encounters/ForageEncounter/ForageEncounter.gd",
+              "lines": 73,
+              "sha256": "3dbe51f47882cf21dc8e0bb5d74e3ffcb785a0cda68e32336eaec74aee663674",
+              "bytes": 1720,
+              "blob": "e7e5d550e34f5f489c7691d7b6582bc9e6a535de",
+              "url": "https://github.com/zhimingc/cook-bag/blob/326e52d7f7a0670b1de66a1ce4d54db347d9ebbb/Encounters/ForageEncounter/ForageEncounter.gd",
+              "links": [
+                "https://github.com/zhimingc/cook-bag/blob/326e52d7f7a0670b1de66a1ce4d54db347d9ebbb/Encounters/ForageEncounter/ForageEncounter.gd#L21-L34",
+                "https://github.com/zhimingc/cook-bag/blob/326e52d7f7a0670b1de66a1ce4d54db347d9ebbb/Encounters/ForageEncounter/ForageEncounter.gd#L55-L66"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "ungodlyctrl/tcc-cooking-game",
+      "commit": "1803342bbff30498b92434fd6b7f538f22a6af21",
+      "engine": "Godot",
+      "kind": "烹饪组合与交付逻辑",
+      "license": "MIT",
+      "licenseScope": "只读 Godot 逻辑，场景、配方数据、贴图、对白和外部资产均不移入。",
+      "licenseProof": {
+        "http": 200,
+        "path": "LICENSE",
+        "lines": 21,
+        "sha256": "e7087768e5959bf135e4237833e0bd75a617c4a3769faa625acb15ab5ff0e079",
+        "bytes": 1064,
+        "blob": "48834d16a7da47b4f01d18e625a6c9458921a24e",
+        "url": "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/LICENSE",
+        "links": [
+          "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/LICENSE#L1-L21"
+        ]
+      },
+      "tags": [
+        "合成",
+        "材料状态",
+        "订单",
+        "反馈"
+      ],
+      "lessons": [
+        {
+          "id": "mix",
+          "principle": "材料种类、加工状态和重复数量都要匹配。每份材料最多抵扣一份要求。",
+          "parameter": "先比两组长度，再同时比较标识和状态。每次匹配删除 1 条未满足需求，任意失配失败，最后要求清单为空。",
+          "risk": "实现没有按菜品难度选最优匹配。多个配方相同要明确优先级。",
+          "experiment": "对比鲜梨加蜜与梨片加蜜，顺序互换应等价。单个梨不能充两份。",
+          "path": "scenes/mix_manager.gd",
+          "url": "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scenes/mix_manager.gd#L15-L22",
+          "blob": "509cae9e524812bfa4c1831dd56c919c27eda352",
+          "files": [
+            {
+              "http": 200,
+              "path": "scenes/mix_manager.gd",
+              "lines": 53,
+              "sha256": "3b2a3194a5473b816ee435486530e7e5fef290fc29b805062276b26f51d7723a",
+              "bytes": 1261,
+              "blob": "509cae9e524812bfa4c1831dd56c919c27eda352",
+              "url": "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scenes/mix_manager.gd",
+              "links": [
+                "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scenes/mix_manager.gd#L15-L22",
+                "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scenes/mix_manager.gd#L25-L44",
+                "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scenes/mix_manager.gd#L47-L53"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "explain",
+          "principle": "对缺材料、份量不够、状态不符和超时分别反馈。",
+          "parameter": "总分起点 100。缺不可选材料扣 20，已有但少量每缺 1 份扣 8。每完整 15 个局内分钟另扣 1 分。",
+          "risk": "分钟是游戏时间，不能换成 15 秒。评分还含其他项，未据单项推定总收益。",
+          "experiment": "本地用具体拒绝原因代替连环扣分。没有合成、缺料和到期分别给不同的下一步。",
+          "path": "scripts/EvaluationManager.gd",
+          "url": "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scripts/EvaluationManager.gd#L4-L14",
+          "blob": "70144d4c78ff6ebdd3a92e6988533080434b5ad3",
+          "files": [
+            {
+              "http": 200,
+              "path": "scripts/EvaluationManager.gd",
+              "lines": 286,
+              "sha256": "d4675ee8fd99a6e51b85a4757c7bc147130362bc67419fce6781e137bebe0cf0",
+              "bytes": 9495,
+              "blob": "70144d4c78ff6ebdd3a92e6988533080434b5ad3",
+              "url": "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scripts/EvaluationManager.gd",
+              "links": [
+                "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scripts/EvaluationManager.gd#L4-L14",
+                "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scripts/EvaluationManager.gd#L122-L140",
+                "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scripts/EvaluationManager.gd#L175-L190",
+                "https://github.com/ungodlyctrl/tcc-cooking-game/blob/1803342bbff30498b92434fd6b7f538f22a6af21/scripts/EvaluationManager.gd#L243-L248"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "BliniMango/minijam_cooking_189",
+      "commit": "a204e2feb067b921c974607dd83a187c12500cce",
+      "engine": "Godot",
+      "kind": "短期开发赛烹饪原型",
+      "license": "MIT",
+      "licenseScope": "只核完成队列与取餐。没有复现完整餐桌交付，也不取用素材。",
+      "licenseProof": {
+        "http": 200,
+        "path": "LICENSE",
+        "lines": 21,
+        "sha256": "70ca8c2c18004380fa535f9914ea263d161b034f975aef5065b8690993dd4a6c",
+        "bytes": 1066,
+        "blob": "9f4ac49e8a0f60acc472b848ff1cf220b3f912d7",
+        "url": "https://github.com/BliniMango/minijam_cooking_189/blob/a204e2feb067b921c974607dd83a187c12500cce/LICENSE",
+        "links": [
+          "https://github.com/BliniMango/minijam_cooking_189/blob/a204e2feb067b921c974607dd83a187c12500cce/LICENSE#L1-L21"
+        ]
+      },
+      "tags": [
+        "出餐",
+        "队列",
+        "提示"
+      ],
+      "lessons": [
+        {
+          "id": "ready",
+          "principle": "加工完成后点亮取餐提示，取出最早的成品，空队列隐藏提示。",
+          "parameter": "完成品追加至队尾，指示透明度在 0.5 和 1.0 间循环，每段 0.5 秒。按下鼠标且非空时只取队首 1 份。",
+          "risk": "提示亮不代表已经收钱。源码同时有信号和方法调用，不能假定二者都会正确防重。",
+          "experiment": "本地队列容量 1，合成后显示独立送餐操作，空托盘时提交不加分。",
+          "path": "Scripts/RS/kitchen.gd",
+          "url": "https://github.com/BliniMango/minijam_cooking_189/blob/a204e2feb067b921c974607dd83a187c12500cce/Scripts/RS/kitchen.gd#L9-L23",
+          "blob": "5ffc8f621d5efac4e355dd4681c8a2ecbd419f16",
+          "files": [
+            {
+              "http": 200,
+              "path": "Scripts/RS/kitchen.gd",
+              "lines": 35,
+              "sha256": "e3babdc056cfec96212b4c561f7f5c749688c16795a977eef5976f836e06e5eb",
+              "bytes": 1080,
+              "blob": "5ffc8f621d5efac4e355dd4681c8a2ecbd419f16",
+              "url": "https://github.com/BliniMango/minijam_cooking_189/blob/a204e2feb067b921c974607dd83a187c12500cce/Scripts/RS/kitchen.gd",
+              "links": [
+                "https://github.com/BliniMango/minijam_cooking_189/blob/a204e2feb067b921c974607dd83a187c12500cce/Scripts/RS/kitchen.gd#L9-L23",
+                "https://github.com/BliniMango/minijam_cooking_189/blob/a204e2feb067b921c974607dd83a187c12500cce/Scripts/RS/kitchen.gd#L25-L35"
+              ]
+            },
+            {
+              "http": 200,
+              "path": "Scripts/MS/game_manager.gd",
+              "lines": 23,
+              "sha256": "248d872f7cd36c63288d2c4787172c9d654a8c1c7222d8766672ecfed7c815d2",
+              "bytes": 544,
+              "blob": "85be88e0c7ee928cc24904215a41ffe0459f672f",
+              "url": "https://github.com/BliniMango/minijam_cooking_189/blob/a204e2feb067b921c974607dd83a187c12500cce/Scripts/MS/game_manager.gd",
+              "links": [
+                "https://github.com/BliniMango/minijam_cooking_189/blob/a204e2feb067b921c974607dd83a187c12500cce/Scripts/MS/game_manager.gd#L11-L23"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "SomeHoodedPerson/GoblinGastronomyGame",
+      "commit": "2190ab7e8be354071e46adbf23c2b88443a8a491",
+      "engine": "Godot",
+      "kind": "分步烹饪原型",
+      "license": "MIT",
+      "licenseScope": "只核步骤和评级逻辑，不复制角色、配方、界面或评级文案。",
+      "licenseProof": {
+        "http": 200,
+        "path": "LICENSE",
+        "lines": 21,
+        "sha256": "32a9925d8fcf62e5d2b8f00315b717bfbe4f379bffbe48769725c655d63248af",
+        "bytes": 1065,
+        "blob": "bcff1f3433df2ff2e6ee149681e4ef347bad7221",
+        "url": "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/LICENSE",
+        "links": [
+          "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/LICENSE#L1-L21"
+        ]
+      },
+      "tags": [
+        "步骤反馈",
+        "计时",
+        "节奏"
+      ],
+      "lessons": [
+        {
+          "id": "pace",
+          "principle": "每道工序完成立即反馈余量，分档边界应明确。",
+          "parameter": "计时初值 30，每次超时回调递减 1，最低为 0。余量严格大于 25、20、15、10 分为前四档，否则第五档。余量累加到步骤分。",
+          "risk": "没有核对场景 Timer 的实际周期，按回调计数，不保证每一单位等于 1 秒。",
+          "experiment": "改为订单余步反馈。剩最后 1 步要区分已经装盘与还没加工的订单。",
+          "path": "GoblinGastronomy_Assets/Scripts/panelGrade.gd",
+          "url": "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/GoblinGastronomy_Assets/Scripts/panelGrade.gd#L9-L27",
+          "blob": "e30d9ef5c96d16227fbfa275d41f238bbcce437b",
+          "files": [
+            {
+              "http": 200,
+              "path": "GoblinGastronomy_Assets/Scripts/panelGrade.gd",
+              "lines": 31,
+              "sha256": "2a9e2aecbff06dba970d4c8473a5fe02a8a347d1bf3a1576ab846d19112698f6",
+              "bytes": 727,
+              "blob": "e30d9ef5c96d16227fbfa275d41f238bbcce437b",
+              "url": "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/GoblinGastronomy_Assets/Scripts/panelGrade.gd",
+              "links": [
+                "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/GoblinGastronomy_Assets/Scripts/panelGrade.gd#L9-L27"
+              ]
+            },
+            {
+              "http": 200,
+              "path": "GoblinGastronomy_Assets/Scripts/timer_system.gd",
+              "lines": 37,
+              "sha256": "19ada5e680fe15db958c91a54be79bfc982230379330e345ba292914919a7c02",
+              "bytes": 806,
+              "blob": "534fd3a52ddc712109c3ca3fe7dd5a122a0735b3",
+              "url": "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/GoblinGastronomy_Assets/Scripts/timer_system.gd",
+              "links": [
+                "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/GoblinGastronomy_Assets/Scripts/timer_system.gd#L6-L8",
+                "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/GoblinGastronomy_Assets/Scripts/timer_system.gd#L16-L28",
+                "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/GoblinGastronomy_Assets/Scripts/timer_system.gd#L32-L37"
+              ]
+            },
+            {
+              "http": 200,
+              "path": "GoblinGastronomy_Assets/Scripts/kitchen_manager.gd",
+              "lines": 107,
+              "sha256": "06bc173c12a03f1ebeebc74c268f4f75f31f2a3f3930cf9e9c626a4c59040990",
+              "bytes": 2942,
+              "blob": "0a871e5e5062383b07b2b07918d4b689f8ca2e92",
+              "url": "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/GoblinGastronomy_Assets/Scripts/kitchen_manager.gd",
+              "links": [
+                "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/GoblinGastronomy_Assets/Scripts/kitchen_manager.gd#L29-L41",
+                "https://github.com/SomeHoodedPerson/GoblinGastronomyGame/blob/2190ab7e8be354071e46adbf23c2b88443a8a491/GoblinGastronomy_Assets/Scripts/kitchen_manager.gd#L49-L52"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "cemtas81/MatchAndCook",
+      "commit": "d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc",
+      "engine": "Unity",
+      "kind": "Unity 订单系统与教程示例",
+      "license": "MIT",
+      "licenseScope": "代码根许可不覆盖 Unity 引擎、导入插件、字体及其他素材。参数取序列化字段的代码初值。",
+      "licenseProof": {
+        "http": 200,
+        "path": "LICENSE",
+        "lines": 21,
+        "sha256": "1985af50a27fe2821b379420a69c4a84ae15bf8c04b5e99f575fd98a7420fa88",
+        "bytes": 1060,
+        "blob": "f27feeb8dec879d470978d2be90d9652c01e9fd3",
+        "url": "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/LICENSE",
+        "links": [
+          "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/LICENSE#L1-L21"
+        ]
+      },
+      "tags": [
+        "订单",
+        "经营",
+        "教学",
+        "邀请"
+      ],
+      "lessons": [
+        {
+          "id": "queue",
+          "principle": "限制同时在手的订单数，分开计算到达间隔和每张单的有效期。",
+          "parameter": "代码初值最多 2 张，间隔 30 秒加正负 10 秒扰动。计时累积 deltaTime，在未满且到点才尝试生成。单项时限乘难度系数后限制到 20–120 秒。",
+          "risk": "序列化配置可覆盖初值，满足调度条件也可能没有合适订单。未验证 Unity 场景实跑。",
+          "experiment": "本地只允许两张同时在单，第三张第 5 步到，截单时间单独设定。",
+          "path": "Assets/Scripts/Customer/CustomerManager.cs",
+          "url": "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Customer/CustomerManager.cs#L12-L20",
+          "blob": "6452fcb7a34fe4f930db0c0bce3f5150187dbc4e",
+          "files": [
+            {
+              "http": 200,
+              "path": "Assets/Scripts/Customer/CustomerManager.cs",
+              "lines": 325,
+              "sha256": "d61f15e87b9cf01f6672fe37fa047ea9ae8630c17fafbcf1c4f12b1582503989",
+              "bytes": 9625,
+              "blob": "6452fcb7a34fe4f930db0c0bce3f5150187dbc4e",
+              "url": "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Customer/CustomerManager.cs",
+              "links": [
+                "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Customer/CustomerManager.cs#L12-L20",
+                "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Customer/CustomerManager.cs#L46-L52",
+                "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Customer/CustomerManager.cs#L94-L111",
+                "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Customer/CustomerManager.cs#L142-L159"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "teach",
+          "principle": "教学步骤命名不能充当动作已完成的证据。提示应监听成功结果。",
+          "parameter": "源码把等待动作作为一种步骤，但对应协程仅等待指定时长。默认步骤间隔 1 秒，可跳过开关初值为真。",
+          "risk": "这是教学反例。只看到时间等待，没有在该方法中核对指定输入。暂停和时标另有影响。",
+          "experiment": "停留 30 秒或点一次无效合成都不能通过教学。完成首次选料后再提示下一步。",
+          "path": "Assets/Scripts/Tutorial/TutorialManager.cs",
+          "url": "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Tutorial/TutorialManager.cs#L23-L31",
+          "blob": "32784bdd0a5844c61cae948ed1db8aec5c2d85fe",
+          "files": [
+            {
+              "http": 200,
+              "path": "Assets/Scripts/Tutorial/TutorialManager.cs",
+              "lines": 446,
+              "sha256": "20ee6733d1db520cd29d64332affa3d7db6a675e8c9465cbc7711632ebba58c6",
+              "bytes": 12254,
+              "blob": "32784bdd0a5844c61cae948ed1db8aec5c2d85fe",
+              "url": "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Tutorial/TutorialManager.cs",
+              "links": [
+                "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Tutorial/TutorialManager.cs#L23-L31",
+                "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Tutorial/TutorialManager.cs#L70-L76",
+                "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Tutorial/TutorialManager.cs#L138-L151",
+                "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Tutorial/TutorialManager.cs#L177-L188",
+                "https://github.com/cemtas81/MatchAndCook/blob/d024b6c3b4e22e3a0878a6f1c1fc0f640faa33dc/Assets/Scripts/Tutorial/TutorialManager.cs#L230-L238"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

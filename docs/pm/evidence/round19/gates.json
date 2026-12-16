@@ -1,0 +1,1978 @@
+{
+  "internal": true,
+  "authorStudy": false,
+  "baseline": "after combining menus, before tie break",
+  "oldSha": "49edc8b99baa228d1a4158f4bc3319d782b329e07650baa1500febfe56876bfb",
+  "counts": {
+    "library": 3341,
+    "newA": 83,
+    "distinctA": 81,
+    "newC": 35,
+    "tamper": 1062,
+    "oldMenuLost": 0,
+    "primaryRuleChanges": 29,
+    "dual": 9,
+    "transientCases": 4
+  },
+  "summaries": {
+    "compare": {
+      "count": 28,
+      "pass": 24,
+      "confirm": 4,
+      "blocked": 0,
+      "first": 14,
+      "secondary": 11,
+      "notListed": 3,
+      "zh": 28,
+      "en": 0
+    },
+    "reserve": {
+      "count": 22,
+      "pass": 15,
+      "confirm": 7,
+      "blocked": 0,
+      "first": 11,
+      "secondary": 8,
+      "notListed": 3,
+      "zh": 22,
+      "en": 0
+    },
+    "move": {
+      "count": 33,
+      "pass": 18,
+      "confirm": 15,
+      "blocked": 0,
+      "first": 8,
+      "secondary": 17,
+      "notListed": 8,
+      "zh": 21,
+      "en": 12
+    },
+    "beat": {
+      "count": 35,
+      "pass": 20,
+      "confirm": 15,
+      "blocked": 0,
+      "first": 0,
+      "secondary": 0,
+      "notListed": 35,
+      "zh": 26,
+      "en": 9
+    }
+  },
+  "touch": {
+    "runs": 35,
+    "withPrompt": 35,
+    "differentSetting": 17,
+    "firstVisible": 15
+  },
+  "entries": [
+    {
+      "id": "clip-101",
+      "ticks": 270,
+      "delta": [
+        "灯油",
+        "阿柚",
+        "小砚"
+      ],
+      "firstChangedInput": 46,
+      "span": 4,
+      "turns": 336
+    },
+    {
+      "id": "clip-102",
+      "ticks": 0,
+      "delta": [
+        "进度",
+        "余心",
+        "失守",
+        "结果"
+      ],
+      "firstChangedInput": 42,
+      "span": 4,
+      "turns": 152
+    },
+    {
+      "id": "clip-103",
+      "ticks": 0,
+      "delta": [
+        "进度",
+        "剩余",
+        "拍空"
+      ],
+      "firstChangedInput": 44,
+      "span": 46,
+      "turns": 150
+    },
+    {
+      "id": "clip-104",
+      "ticks": 0,
+      "delta": [
+        "进度",
+        "余心",
+        "失误"
+      ],
+      "firstChangedInput": 42,
+      "span": 4,
+      "turns": 150
+    },
+    {
+      "id": "clip-105",
+      "ticks": 932,
+      "delta": [
+        "同伴",
+        "星星",
+        "果实",
+        "体力"
+      ],
+      "firstChangedInput": 42,
+      "span": 4,
+      "turns": 240
+    },
+    {
+      "id": "clip-106",
+      "ticks": 300,
+      "delta": [
+        "进度",
+        "星光",
+        "能量"
+      ],
+      "firstChangedInput": 46,
+      "span": 4,
+      "turns": 170
+    },
+    {
+      "id": "workshop",
+      "ticks": 276,
+      "delta": [
+        "钱币",
+        "成品"
+      ],
+      "firstChangedInput": 0,
+      "span": 10,
+      "turns": 90
+    },
+    {
+      "id": "traverse",
+      "ticks": 0,
+      "delta": [
+        "进度"
+      ],
+      "firstChangedInput": 78,
+      "span": 60,
+      "turns": 180
+    },
+    {
+      "id": "survive",
+      "ticks": 0,
+      "delta": [
+        "余心",
+        "拿盾",
+        "提速"
+      ],
+      "firstChangedInput": 0,
+      "span": 36,
+      "turns": 102
+    }
+  ],
+  "effects": [
+    {
+      "group": "compare",
+      "id": "lore-stellaris",
+      "role": 0,
+      "rule": "zh.compare.duty.a73c02451d80",
+      "gate": "pass",
+      "action": "dispatch.switch",
+      "position": 1
+    },
+    {
+      "group": "compare",
+      "id": "steam-5589670",
+      "role": 0,
+      "rule": "zh.compare.eliminate.a4e9a487607d",
+      "gate": "pass",
+      "action": "deduce.switch",
+      "position": 1
+    },
+    {
+      "group": "compare",
+      "id": "steam-3722330",
+      "role": 0,
+      "rule": "zh.compare.cross.4a1f4e21c700",
+      "gate": "pass",
+      "action": "deduce.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-2401970",
+      "role": 0,
+      "rule": "zh.compare.combine.b5d690edb3cf",
+      "gate": "pass",
+      "action": "story.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-2592160",
+      "role": 0,
+      "rule": "zh.compare.area.546657760752",
+      "gate": "pass",
+      "action": "dispatch.sweep",
+      "position": 1
+    },
+    {
+      "group": "compare",
+      "id": "steam-3845070",
+      "role": 0,
+      "rule": "zh.compare.conflict.0099bb9cecdb",
+      "gate": "pass",
+      "action": "deduce.switch",
+      "position": -1
+    },
+    {
+      "group": "compare",
+      "id": "steam-1602000",
+      "role": 0,
+      "rule": "zh.compare.fit.0118c428ee0e",
+      "gate": "confirm",
+      "action": "quest.switch",
+      "position": 4
+    },
+    {
+      "group": "compare",
+      "id": "steam-3758950",
+      "role": 0,
+      "rule": "zh.compare.field.ee477bc8428d",
+      "gate": "pass",
+      "action": "deduce.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-3101040",
+      "role": 0,
+      "rule": "zh.compare.conflict.9640d37a8fc9",
+      "gate": "pass",
+      "action": "deduce.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-241260",
+      "role": 0,
+      "rule": "zh.compare.interview.297c7a7123d1",
+      "gate": "pass",
+      "action": "story.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-1746030",
+      "role": 0,
+      "rule": "zh.compare.interview.10e5d1e3d746",
+      "gate": "pass",
+      "action": "story.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-567640",
+      "role": 0,
+      "rule": "zh.compare.interview.478ee2102f30",
+      "gate": "pass",
+      "action": "story.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-2715880",
+      "role": 0,
+      "rule": "zh.compare.duty.37180bf22c77",
+      "gate": "pass",
+      "action": "dispatch.switch",
+      "position": 1
+    },
+    {
+      "group": "compare",
+      "id": "steam-350640",
+      "role": 0,
+      "rule": "zh.compare.interview.7766e0f43e8a",
+      "gate": "pass",
+      "action": "story.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-2763470",
+      "role": 0,
+      "rule": "zh.compare.combine.056b7950ba50",
+      "gate": "pass",
+      "action": "story.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-5027520",
+      "role": 0,
+      "rule": "zh.compare.area.709112eae6cf",
+      "gate": "pass",
+      "action": "dispatch.sweep",
+      "position": 1
+    },
+    {
+      "group": "compare",
+      "id": "steam-5044770",
+      "role": 0,
+      "rule": "zh.compare.cross.0227bbc1f25a",
+      "gate": "pass",
+      "action": "deduce.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-1455910",
+      "role": 0,
+      "rule": "zh.compare.duty.06d265d65bc9",
+      "gate": "pass",
+      "action": "dispatch.switch",
+      "position": -1
+    },
+    {
+      "group": "compare",
+      "id": "steam-4727230",
+      "role": 0,
+      "rule": "zh.compare.fit.320fe77d7ba5",
+      "gate": "confirm",
+      "action": "quest.switch",
+      "position": 3
+    },
+    {
+      "group": "compare",
+      "id": "steam-3208930",
+      "role": 0,
+      "rule": "zh.compare.cross.0269e8635410",
+      "gate": "pass",
+      "action": "deduce.switch",
+      "position": -1
+    },
+    {
+      "group": "compare",
+      "id": "steam-1789030",
+      "role": 0,
+      "rule": "zh.compare.fit.2dc2afda3899",
+      "gate": "confirm",
+      "action": "quest.switch",
+      "position": 2
+    },
+    {
+      "group": "compare",
+      "id": "steam-2128480",
+      "role": 0,
+      "rule": "zh.compare.cross.2ea8a0360f36",
+      "gate": "pass",
+      "action": "deduce.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-2489330",
+      "role": 0,
+      "rule": "zh.compare.fit.562903f624f7",
+      "gate": "confirm",
+      "action": "quest.switch",
+      "position": 6
+    },
+    {
+      "group": "compare",
+      "id": "steam-4026480",
+      "role": 0,
+      "rule": "zh.compare.duty.bd9042f6d167",
+      "gate": "pass",
+      "action": "dispatch.switch",
+      "position": 1
+    },
+    {
+      "group": "compare",
+      "id": "steam-836640",
+      "role": 0,
+      "rule": "zh.compare.cross.2cf501bf3e17",
+      "gate": "pass",
+      "action": "deduce.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-2637990",
+      "role": 0,
+      "rule": "zh.compare.interview.8b1903d1453a",
+      "gate": "pass",
+      "action": "story.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-736850",
+      "role": 0,
+      "rule": "zh.compare.interview.310ab9d6e067",
+      "gate": "pass",
+      "action": "story.switch",
+      "position": 0
+    },
+    {
+      "group": "compare",
+      "id": "steam-2873660",
+      "role": 0,
+      "rule": "zh.compare.area.684ccad5e0e8",
+      "gate": "pass",
+      "action": "dispatch.sweep",
+      "position": 1
+    },
+    {
+      "group": "reserve",
+      "id": "cod-mw4-2026",
+      "role": 0,
+      "rule": "zh.reserve.returnWhen",
+      "gate": "pass",
+      "action": "expedition.sweep",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "steam-1818450",
+      "role": 0,
+      "rule": "zh.reserve.safeReturn",
+      "gate": "pass",
+      "action": "expedition.sweep",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "steam-2073620",
+      "role": 0,
+      "rule": "zh.reserve.safeReturn",
+      "gate": "pass",
+      "action": "expedition.sweep",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "steam-4164790",
+      "role": 0,
+      "rule": "zh.reserve.supplies",
+      "gate": "confirm",
+      "action": "story.pulse",
+      "position": 6
+    },
+    {
+      "group": "reserve",
+      "id": "steam-1116050",
+      "role": 0,
+      "rule": "zh.reserve.stock",
+      "gate": "confirm",
+      "action": "idle.switch",
+      "position": 3
+    },
+    {
+      "group": "reserve",
+      "id": "steam-2336220",
+      "role": 0,
+      "rule": "zh.reserve.workingFunds",
+      "gate": "pass",
+      "action": "workshop.switch",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "steam-2670630",
+      "role": 0,
+      "rule": "zh.reserve.price",
+      "gate": "confirm",
+      "action": "workshop.switch",
+      "position": -1
+    },
+    {
+      "group": "reserve",
+      "id": "steam-3026450",
+      "role": 0,
+      "rule": "zh.reserve.returnNow",
+      "gate": "pass",
+      "action": "expedition.sweep",
+      "position": 1
+    },
+    {
+      "group": "reserve",
+      "id": "steam-3070070",
+      "role": 0,
+      "rule": "zh.reserve.reinvest",
+      "gate": "pass",
+      "action": "workshop.switch",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "steam-4453300",
+      "role": 0,
+      "rule": "zh.reserve.price",
+      "gate": "pass",
+      "action": "workshop.switch",
+      "position": 1
+    },
+    {
+      "group": "reserve",
+      "id": "steam-3299050",
+      "role": 0,
+      "rule": "zh.reserve.timedReturn",
+      "gate": "pass",
+      "action": "expedition.sweep",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "steam-4968640",
+      "role": 0,
+      "rule": "zh.reserve.reinvest",
+      "gate": "pass",
+      "action": "workshop.switch",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "steam-1839810",
+      "role": 0,
+      "rule": "zh.reserve.sequence",
+      "gate": "pass",
+      "action": "deck.pulse",
+      "position": 1
+    },
+    {
+      "group": "reserve",
+      "id": "steam-1599600",
+      "role": 0,
+      "rule": "zh.reserve.reinvest",
+      "gate": "pass",
+      "action": "workshop.switch",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "steam-3669570",
+      "role": 0,
+      "rule": "zh.reserve.throughput",
+      "gate": "confirm",
+      "action": "idle.switch",
+      "position": 4
+    },
+    {
+      "group": "reserve",
+      "id": "steam-3669570",
+      "role": 0,
+      "rule": "zh.reserve.capacity",
+      "gate": "confirm",
+      "action": "idle.sweep",
+      "position": -1
+    },
+    {
+      "group": "reserve",
+      "id": "steam-2552310",
+      "role": 0,
+      "rule": "zh.reserve.reinvest",
+      "gate": "confirm",
+      "action": "workshop.switch",
+      "position": -1
+    },
+    {
+      "group": "reserve",
+      "id": "steam-4338180",
+      "role": 0,
+      "rule": "zh.reserve.capital",
+      "gate": "confirm",
+      "action": "idle.switch",
+      "position": 3
+    },
+    {
+      "group": "reserve",
+      "id": "steam-3684500",
+      "role": 0,
+      "rule": "zh.reserve.pack",
+      "gate": "pass",
+      "action": "expedition.sweep",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "steam-4627110",
+      "role": 0,
+      "rule": "zh.reserve.returnNow",
+      "gate": "pass",
+      "action": "expedition.sweep",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "steam-4570650",
+      "role": 0,
+      "rule": "zh.reserve.returnWhen",
+      "gate": "pass",
+      "action": "expedition.sweep",
+      "position": 0
+    },
+    {
+      "group": "reserve",
+      "id": "phase4d-vault-of-the-void",
+      "role": 0,
+      "rule": "zh.reserve.recycle",
+      "gate": "pass",
+      "action": "deck.sweep",
+      "position": 1
+    },
+    {
+      "group": "move",
+      "id": "west-rayman-legends",
+      "role": 0,
+      "rule": "zh.move19.evadeReply",
+      "gate": "pass",
+      "action": "duel.pulse",
+      "position": 3
+    },
+    {
+      "group": "move",
+      "id": "jp-silent-hill2-remake",
+      "role": 0,
+      "rule": "en.move19.timed",
+      "gate": "confirm",
+      "action": "duel.pulse",
+      "position": 3
+    },
+    {
+      "group": "move",
+      "id": "steam-4115450",
+      "role": 0,
+      "rule": "en.move19.timedPair",
+      "gate": "confirm",
+      "action": "duel.pulse",
+      "position": -1
+    },
+    {
+      "group": "move",
+      "id": "steam-1903340",
+      "role": 0,
+      "rule": "zh.move19.timedPair",
+      "gate": "pass",
+      "action": "duel.pulse",
+      "position": -1
+    },
+    {
+      "group": "move",
+      "id": "steam-2686570",
+      "role": 0,
+      "rule": "zh.move19.latch",
+      "gate": "pass",
+      "action": "logic.switch",
+      "position": 0
+    },
+    {
+      "group": "move",
+      "id": "steam-5292920",
+      "role": 0,
+      "rule": "en.move19.resupply",
+      "gate": "confirm",
+      "action": "traverse.sweep",
+      "position": 2
+    },
+    {
+      "group": "move",
+      "id": "steam-1154030",
+      "role": 0,
+      "rule": "zh.move19.evadeReply",
+      "gate": "pass",
+      "action": "duel.pulse",
+      "position": 1
+    },
+    {
+      "group": "move",
+      "id": "steam-1911610",
+      "role": 0,
+      "rule": "zh.move19.timed",
+      "gate": "confirm",
+      "action": "duel.pulse",
+      "position": 2
+    },
+    {
+      "group": "move",
+      "id": "steam-3105440",
+      "role": 0,
+      "rule": "en.move19.fork",
+      "gate": "confirm",
+      "action": "traverse.switch",
+      "position": -1
+    },
+    {
+      "group": "move",
+      "id": "steam-5404010",
+      "role": 0,
+      "rule": "zh.move19.evadeReply",
+      "gate": "pass",
+      "action": "duel.pulse",
+      "position": 1
+    },
+    {
+      "group": "move",
+      "id": "steam-433550",
+      "role": 0,
+      "rule": "zh.move19.pickup",
+      "gate": "pass",
+      "action": "survive.sweep",
+      "position": 1
+    },
+    {
+      "group": "move",
+      "id": "steam-2372330",
+      "role": 0,
+      "rule": "zh.move19.timedPair",
+      "gate": "pass",
+      "action": "duel.pulse",
+      "position": 0
+    },
+    {
+      "group": "move",
+      "id": "steam-931500",
+      "role": 0,
+      "rule": "en.move19.stepTurn",
+      "gate": "confirm",
+      "action": "tactics.switch",
+      "position": 2
+    },
+    {
+      "group": "move",
+      "id": "steam-1721060",
+      "role": 0,
+      "rule": "zh.move19.timedPair",
+      "gate": "pass",
+      "action": "duel.pulse",
+      "position": -1
+    },
+    {
+      "group": "move",
+      "id": "steam-2825860",
+      "role": 0,
+      "rule": "zh.move19.shortcut",
+      "gate": "confirm",
+      "action": "traverse.sweep",
+      "position": 3
+    },
+    {
+      "group": "move",
+      "id": "steam-4933500",
+      "role": 0,
+      "rule": "zh.move19.push",
+      "gate": "pass",
+      "action": "logic.sweep",
+      "position": -1
+    },
+    {
+      "group": "move",
+      "id": "steam-2138710",
+      "role": 0,
+      "rule": "zh.move19.timed",
+      "gate": "pass",
+      "action": "duel.pulse",
+      "position": 0
+    },
+    {
+      "group": "move",
+      "id": "steam-544750",
+      "role": 0,
+      "rule": "zh.move19.readReply",
+      "gate": "pass",
+      "action": "duel.pulse",
+      "position": 1
+    },
+    {
+      "group": "move",
+      "id": "steam-4801600",
+      "role": 0,
+      "rule": "en.move19.routeCost",
+      "gate": "confirm",
+      "action": "traverse.pulse",
+      "position": 2
+    },
+    {
+      "group": "move",
+      "id": "steam-5423650",
+      "role": 0,
+      "rule": "en.move19.stopover",
+      "gate": "confirm",
+      "action": "traverse.switch",
+      "position": 3
+    },
+    {
+      "group": "move",
+      "id": "steam-2735580",
+      "role": 0,
+      "rule": "en.move19.evadeReply",
+      "gate": "confirm",
+      "action": "duel.pulse",
+      "position": -1
+    },
+    {
+      "group": "move",
+      "id": "steam-3319980",
+      "role": 0,
+      "rule": "zh.move19.grid",
+      "gate": "pass",
+      "action": "tactics.switch",
+      "position": 0
+    },
+    {
+      "group": "move",
+      "id": "steam-4024600",
+      "role": 0,
+      "rule": "zh.move19.push",
+      "gate": "pass",
+      "action": "logic.sweep",
+      "position": 0
+    },
+    {
+      "group": "move",
+      "id": "steam-1262350",
+      "role": 0,
+      "rule": "zh.move19.pickup",
+      "gate": "confirm",
+      "action": "survive.sweep",
+      "position": 1
+    },
+    {
+      "group": "move",
+      "id": "steam-5365410",
+      "role": 0,
+      "rule": "en.move19.warning",
+      "gate": "confirm",
+      "action": "duel.sweep",
+      "position": 3
+    },
+    {
+      "group": "move",
+      "id": "steam-3885590",
+      "role": 0,
+      "rule": "zh.move19.pickup",
+      "gate": "pass",
+      "action": "survive.sweep",
+      "position": 0
+    },
+    {
+      "group": "move",
+      "id": "steam-2479090",
+      "role": 0,
+      "rule": "en.move19.grid",
+      "gate": "pass",
+      "action": "tactics.switch",
+      "position": 0
+    },
+    {
+      "group": "move",
+      "id": "steam-3437190",
+      "role": 0,
+      "rule": "zh.move19.push",
+      "gate": "confirm",
+      "action": "logic.sweep",
+      "position": -1
+    },
+    {
+      "group": "move",
+      "id": "steam-858820",
+      "role": 0,
+      "rule": "zh.move19.timed",
+      "gate": "pass",
+      "action": "duel.pulse",
+      "position": 3
+    },
+    {
+      "group": "move",
+      "id": "steam-2654860",
+      "role": 0,
+      "rule": "zh.move19.orient",
+      "gate": "pass",
+      "action": "construct.switch",
+      "position": 1
+    },
+    {
+      "group": "move",
+      "id": "steam-4570650",
+      "role": 0,
+      "rule": "zh.move19.resupply",
+      "gate": "confirm",
+      "action": "traverse.sweep",
+      "position": 4
+    },
+    {
+      "group": "move",
+      "id": "steam-5519530",
+      "role": 0,
+      "rule": "en.move19.latch",
+      "gate": "confirm",
+      "action": "logic.switch",
+      "position": 0
+    },
+    {
+      "group": "move",
+      "id": "phase4d-patricks-parabox",
+      "role": 0,
+      "rule": "en.move19.push",
+      "gate": "pass",
+      "action": "logic.sweep",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "F7",
+      "role": 2,
+      "rule": "en.beat19.beat.a6aa7f44ca3f",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "cod-iw",
+      "role": 2,
+      "rule": "en.beat19.coast.556777c48b47",
+      "gate": "confirm",
+      "action": "weight.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "lore-ftl",
+      "role": 2,
+      "rule": "zh.beat19.plan.9a900980f1a5",
+      "gate": "confirm",
+      "action": "flow.think",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "east-muse-dash",
+      "role": 2,
+      "rule": "zh.beat19.beat.08a8d8e202ef",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "west-rayman-legends",
+      "role": 2,
+      "rule": "zh.beat19.beat.3cfe8b68925d",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "jp-silent-hill2-remake",
+      "role": 2,
+      "rule": "zh.beat19.cue.4bb40de5162a",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-5175310",
+      "role": 2,
+      "rule": "zh.beat19.scan.0cfb7712e26a",
+      "gate": "confirm",
+      "action": "flow.watch",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-2686570",
+      "role": 2,
+      "rule": "en.beat19.scan.9017a30cdd9e",
+      "gate": "confirm",
+      "action": "flow.watch",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-4084710",
+      "role": 2,
+      "rule": "zh.beat19.beat.cb5243560cbb",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-3123420",
+      "role": 2,
+      "rule": "en.beat19.scan.c1390e2854a1",
+      "gate": "confirm",
+      "action": "flow.watch",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-247080",
+      "role": 2,
+      "rule": "zh.beat19.beat.bf95283b0d59",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-2190220",
+      "role": 2,
+      "rule": "zh.beat19.beat.c002c9dd0735",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-1911610",
+      "role": 2,
+      "rule": "zh.beat19.cue.d8995fb8182f",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-644930",
+      "role": 2,
+      "rule": "zh.beat19.plan.d356479421ad",
+      "gate": "confirm",
+      "action": "flow.think",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-1220010",
+      "role": 2,
+      "rule": "zh.beat19.plan.c02b2229be65",
+      "gate": "confirm",
+      "action": "flow.think",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-2372330",
+      "role": 2,
+      "rule": "zh.beat19.cue.365dec066533",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-4699920",
+      "role": 2,
+      "rule": "zh.beat19.urgent.2569da7c33d0",
+      "gate": "confirm",
+      "action": "snap.quick",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-1721060",
+      "role": 2,
+      "rule": "zh.beat19.cue.86b2c8456263",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-3720420",
+      "role": 2,
+      "rule": "zh.beat19.wait.08574b854568",
+      "gate": "confirm",
+      "action": "flow.think",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-2288630",
+      "role": 2,
+      "rule": "en.beat19.beat.14d67e37cd7b",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-5074470",
+      "role": 2,
+      "rule": "zh.beat19.turn.e4611fc24e70",
+      "gate": "pass",
+      "action": "weight.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-2370920",
+      "role": 2,
+      "rule": "en.beat19.timed.423ddd9cb1e3",
+      "gate": "confirm",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-5461760",
+      "role": 2,
+      "rule": "zh.beat19.scan.ca9efee70bc2",
+      "gate": "confirm",
+      "action": "flow.watch",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-1061090",
+      "role": 2,
+      "rule": "zh.beat19.charge.0845f8397f10",
+      "gate": "confirm",
+      "action": "flow.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-1545560",
+      "role": 2,
+      "rule": "zh.beat19.scan.f5d19532502c",
+      "gate": "confirm",
+      "action": "flow.watch",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-2730810",
+      "role": 2,
+      "rule": "zh.beat19.timed.b7d8ac485443",
+      "gate": "confirm",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-810500",
+      "role": 2,
+      "rule": "zh.beat19.beat.e97d80fb17ad",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-991560",
+      "role": 2,
+      "rule": "zh.beat19.cue.db193bce7193",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-3195790",
+      "role": 2,
+      "rule": "zh.beat19.coast.d77e1aaa1e47",
+      "gate": "confirm",
+      "action": "weight.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-1998530",
+      "role": 2,
+      "rule": "en.beat19.beat.83270d9d1e5a",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-858820",
+      "role": 2,
+      "rule": "zh.beat19.cue.ae6c9bf53701",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-1626170",
+      "role": 2,
+      "rule": "zh.beat19.beat.ed239e5b9a6f",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-4127490",
+      "role": 2,
+      "rule": "en.beat19.beat.2715c7635ea4",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "steam-4264410",
+      "role": 2,
+      "rule": "en.beat19.beat.aa527fccdb86",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    },
+    {
+      "group": "beat",
+      "id": "phase4c-just-shapes-and-beats",
+      "role": 2,
+      "rule": "zh.beat19.beat.c7004e71f988",
+      "gate": "pass",
+      "action": "snap.steady",
+      "position": -1
+    }
+  ],
+  "edits": [
+    {
+      "id": "steam-1818450",
+      "old": [
+        "aim.sweep",
+        "action.aim.sweep",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "expedition.sweep",
+        "zh.reserve.safeReturn",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-2073620",
+      "old": [
+        "aim.sweep",
+        "action.aim.sweep",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "expedition.sweep",
+        "zh.reserve.safeReturn",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-3722330",
+      "old": [
+        "story.switch",
+        "action.story.switch",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "deduce.switch",
+        "zh.compare.cross.4a1f4e21c700",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-2686570",
+      "old": [
+        "jump.pulse",
+        "store.platform",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "logic.switch",
+        "zh.move19.latch",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-2401970",
+      "old": [
+        "story.switch",
+        "store.mystery",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "story.switch",
+        "zh.compare.combine.b5d690edb3cf",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-2336220",
+      "old": [
+        "workshop.switch",
+        "action.workshop.switch",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "workshop.switch",
+        "zh.reserve.workingFunds",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-3758950",
+      "old": [
+        "story.switch",
+        "store.mystery",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "deduce.switch",
+        "zh.compare.field.ee477bc8428d",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-3101040",
+      "old": [
+        "story.sweep",
+        "action.story.sweep",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "deduce.switch",
+        "zh.compare.conflict.9640d37a8fc9",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-241260",
+      "old": [
+        "story.switch",
+        "action.story.switch",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "story.switch",
+        "zh.compare.interview.297c7a7123d1",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-3070070",
+      "old": [
+        "deck.switch",
+        "store.deck",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "workshop.switch",
+        "zh.reserve.reinvest",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-2372330",
+      "old": [
+        "duel.sweep",
+        "action.duel.sweep",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "duel.pulse",
+        "zh.move19.timedPair",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-1746030",
+      "old": [
+        "story.switch",
+        "action.story.switch",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "story.switch",
+        "zh.compare.interview.10e5d1e3d746",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-567640",
+      "old": [
+        "story.sweep",
+        "action.story.sweep",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "story.switch",
+        "zh.compare.interview.478ee2102f30",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-350640",
+      "old": [
+        "story.switch",
+        "action.story.switch",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "story.switch",
+        "zh.compare.interview.7766e0f43e8a",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-2138710",
+      "old": [
+        "duel.switch",
+        "action.duel.switch",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "duel.pulse",
+        "zh.move19.timed",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-2763470",
+      "old": [
+        "story.sweep",
+        "action.story.sweep",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "story.switch",
+        "zh.compare.combine.056b7950ba50",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-3299050",
+      "old": [
+        "aim.sweep",
+        "action.aim.sweep",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "expedition.sweep",
+        "zh.reserve.timedReturn",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-5044770",
+      "old": [
+        "story.switch",
+        "store.mystery",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "deduce.switch",
+        "zh.compare.cross.0227bbc1f25a",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-4968640",
+      "old": [
+        "workshop.switch",
+        "action.workshop.switch",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "workshop.switch",
+        "zh.reserve.reinvest",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-3319980",
+      "old": [
+        "tactics.switch",
+        "action.tactics.switch",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "tactics.switch",
+        "zh.move19.grid",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-1599600",
+      "old": [
+        "workshop.pulse",
+        "store.harvest",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "workshop.switch",
+        "zh.reserve.reinvest",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-4024600",
+      "old": [
+        "jump.sweep",
+        "action.jump.sweep",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "logic.sweep",
+        "zh.move19.push",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-2128480",
+      "old": [
+        "story.switch",
+        "action.story.switch",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "deduce.switch",
+        "zh.compare.cross.2ea8a0360f36",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-2479090",
+      "old": [
+        "tactics.sweep",
+        "action.tactics.sweep",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "tactics.switch",
+        "en.move19.grid",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-2637990",
+      "old": [
+        "story.switch",
+        "action.story.switch",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "story.switch",
+        "zh.compare.interview.8b1903d1453a",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-3684500",
+      "old": [
+        "aim.sweep",
+        "action.aim.sweep",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "expedition.sweep",
+        "zh.reserve.pack",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-736850",
+      "old": [
+        "story.sweep",
+        "action.story.sweep",
+        "pass",
+        "part"
+      ],
+      "now": [
+        "story.switch",
+        "zh.compare.interview.310ab9d6e067",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-4627110",
+      "old": [
+        "survive.pulse",
+        "store.horde",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "expedition.sweep",
+        "zh.reserve.returnNow",
+        "pass",
+        "part"
+      ]
+    },
+    {
+      "id": "steam-4570650",
+      "old": [
+        "traverse.switch",
+        "store.travel.waypoints",
+        "pass",
+        "analogy"
+      ],
+      "now": [
+        "expedition.sweep",
+        "zh.reserve.returnWhen",
+        "pass",
+        "part"
+      ]
+    }
+  ],
+  "taps": [
+    {
+      "source": "F7",
+      "scene": "pulse.pulse",
+      "a": "console-paper-mario-thousand-year-door-2024",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "cod-iw",
+      "scene": "jump.sweep",
+      "a": "phase4d-mirrors-edge-catalyst",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "lore-ftl",
+      "scene": "dispatch.sweep",
+      "a": "steam-2873660",
+      "available": true,
+      "comparable": true,
+      "firstTick": 45,
+      "outcome": "0.75 秒时读数首次不同。"
+    },
+    {
+      "source": "east-muse-dash",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "west-rayman-legends",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "jp-silent-hill2-remake",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": 29,
+      "outcome": "0.48 秒时读数首次不同。"
+    },
+    {
+      "source": "steam-5175310",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": 28,
+      "outcome": "0.47 秒时读数首次不同。"
+    },
+    {
+      "source": "steam-2686570",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": 39,
+      "outcome": "0.65 秒时读数首次不同，最终相同。"
+    },
+    {
+      "source": "steam-4084710",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": true,
+      "firstTick": 137,
+      "outcome": "2.28 秒时判定首次不同。"
+    },
+    {
+      "source": "steam-3123420",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": 29,
+      "outcome": "0.48 秒时读数首次不同。"
+    },
+    {
+      "source": "steam-247080",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-2190220",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-1911610",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": 29,
+      "outcome": "0.48 秒时读数首次不同。"
+    },
+    {
+      "source": "steam-644930",
+      "scene": "dispatch.sweep",
+      "a": "steam-2873660",
+      "available": true,
+      "comparable": true,
+      "firstTick": 43,
+      "outcome": "0.72 秒时读数首次不同。"
+    },
+    {
+      "source": "steam-1220010",
+      "scene": "dispatch.sweep",
+      "a": "steam-2873660",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-2372330",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-4699920",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": 28,
+      "outcome": "0.47 秒时读数首次不同。"
+    },
+    {
+      "source": "steam-1721060",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": null,
+      "outcome": "本段操作读数始终相同。"
+    },
+    {
+      "source": "steam-3720420",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": 28,
+      "outcome": "0.47 秒时读数首次不同。"
+    },
+    {
+      "source": "steam-2288630",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": true,
+      "firstTick": 137,
+      "outcome": "2.28 秒时判定首次不同。"
+    },
+    {
+      "source": "steam-5074470",
+      "scene": "drive.sweep",
+      "a": "F2",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-2370920",
+      "scene": "sport.switch",
+      "a": "steam-1785650",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-5461760",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": 28,
+      "outcome": "0.47 秒时读数首次不同。"
+    },
+    {
+      "source": "steam-1061090",
+      "scene": "sport.pulse",
+      "a": "steam-2730810",
+      "available": true,
+      "comparable": true,
+      "firstTick": 17,
+      "outcome": "0.28 秒时读数首次不同。"
+    },
+    {
+      "source": "steam-1545560",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": 39,
+      "outcome": "0.65 秒时读数首次不同，最终相同。"
+    },
+    {
+      "source": "steam-2730810",
+      "scene": "sport.switch",
+      "a": "steam-1785650",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-810500",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-991560",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": null,
+      "outcome": "本段操作读数始终相同。"
+    },
+    {
+      "source": "steam-3195790",
+      "scene": "jump.sweep",
+      "a": "phase4d-mirrors-edge-catalyst",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-1998530",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-858820",
+      "scene": "duel.pulse",
+      "a": "console-god-of-war-3",
+      "available": true,
+      "comparable": true,
+      "firstTick": 29,
+      "outcome": "0.48 秒时读数首次不同。"
+    },
+    {
+      "source": "steam-1626170",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-4127490",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "steam-4264410",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    },
+    {
+      "source": "phase4c-just-shapes-and-beats",
+      "scene": "pulse.pulse",
+      "a": "F7",
+      "available": true,
+      "comparable": false,
+      "firstTick": null
+    }
+  ]
+}

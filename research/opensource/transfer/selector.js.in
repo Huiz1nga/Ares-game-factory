@@ -1,0 +1,76 @@
+// 内部制作单的离线建议。由 catalog.json 与 selector.js.in 生成。
+// 参数是供单变量对照的建议，应用前须由创作者选定。此模块不改变配置。
+const transferData=/*PAYLOAD*/
+const transferTags=new Map()
+for(const [tag,words] of Object.entries(transferData.tags)){
+  for(const word of words)transferTags.set(word,tag)
+}
+const transferRows=new Map()
+for(const engine of transferData.engines){
+  transferRows.set(engine,transferData.cards.filter(row=>row[1][0]==='*'||row[1].includes(engine)))
+}
+
+// 只接受约定字段的自有数据属性。忽略访问器，避免调用方的文字或元数据进入输出。
+function transferValue(entry,name){
+  return Object.getOwnPropertyDescriptor(entry,name)?.value
+}
+function transferTokens(config,names) {
+  const tokens=new Set()
+  function take(value){
+    if(typeof value!=='string'||value.length>512)return
+    for(const raw of value.normalize('NFKC').toLowerCase().split(/[\s,，。；;、|/]+/u)){
+      if(raw.length>0&&raw.length<=48)tokens.add(transferTags.get(raw)||raw)
+    }
+  }
+  for(const name of names){
+    const value=transferValue(config,name)
+    if(Array.isArray(value)){
+      for(let i=0;i<Math.min(16,value.length);i++)take(transferValue(value,String(i)))
+    }else take(value)
+  }
+  return tokens
+}
+
+// 输出最多三张。第一张优先对应显式问题，每次都保留本路线的主卡。
+// 不读参考作品名、用户文本、库外文件、网络或当前时钟。
+export function transferFor(config){
+  if(!config||typeof config!=='object'||Array.isArray(config))return []
+  const engine=transferValue(config,'engine')
+  const pattern=transferValue(config,'pattern')
+  const rows=transferRows.get(engine)
+  if(!rows||(pattern!==undefined&&!transferData.patterns.includes(pattern)))return []
+  const groups=[
+    transferTokens(config,['issue','issues','issueTags','problem','problems','problemTags']),
+    transferTokens(config,['need','needs','design','designNeed','designNeeds','designTags','intent','goal']),
+    transferTokens(config,['tags','tag'])
+  ]
+  const feel=transferValue(config,'feel'), difficulty=transferValue(config,'difficulty')
+  const tempo=transferValue(config,'tempo')
+  const defaults=tempo==='strike'?'motion':tempo==='watch'?'read':
+    difficulty==='hard'?'balance':difficulty==='easy'?'read':
+    feel==='snap'?'retry':feel==='weight'?'motion':feel==='flow'?'read':'commit'
+  const preferred='tr-shared-'+defaults
+  const ranked=[]
+  let primary
+  for(const row of rows){
+    const [id,,path,tags,issues]=row
+    if(path!==null&&path!==pattern)continue
+    const shared=id.startsWith('tr-shared-')
+    const main=pattern===undefined?!shared:path===pattern
+    const base=main?30:!shared?20:id===preferred?12:id==='tr-shared-read'?8:0
+    const matches=[]
+    for(const keys of groups){
+      matches.push(issues.some(v=>keys.has(v))?3:tags.some(v=>keys.has(v))?(shared&&!keys.has(tags[0])?1:2):0)
+    }
+    // 问题词、设计需求、通用标签依次排序，最后用路线与上下文打破平局。
+    const score=matches[0]*1600+matches[1]*400+matches[2]*100+base
+    const entry={row,score}
+    if(main)primary=entry
+    if(score>0)ranked.push(entry)
+  }
+  ranked.sort((a,b)=>b.score-a.score)
+  const chosen=ranked.slice(0,3)
+  if(primary&&!chosen.includes(primary))chosen[2]=primary
+  return chosen.map(({row:[id,,,,,title,action,test,limit,sources]})=>
+    ({title,action,test,limit,sources:[...sources],id}))
+}

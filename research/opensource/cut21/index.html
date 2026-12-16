@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>接住最后一音 · 造场</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#10152c;--paper:#1a2241;--line:#384366;--mint:#80f1d6;--amber:#ffcf7f;--pink:#ff9dab;--text:#f5f6ff;--dim:#bac5df}
+body{margin:0;background:radial-gradient(ellipse at 75% 0,#26325d,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
+main{max-width:950px;padding:28px 18px;margin:auto}
+header{position:relative;isolation:isolate;overflow:hidden;border-radius:19px;background:#222e55;padding:21px 23px}
+header svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
+small,.sub,footer{font-size:14px;color:var(--dim)}
+header small{font-weight:700;color:var(--mint);letter-spacing:.1em}
+h1,h2,p{margin:0}
+h1{font-size:32px;margin:3px 0}
+h2{font-size:19px;line-height:1.4}
+.grid,.buttons,.compare{display:grid;gap:10px}
+.grid{grid-template-columns:1.34fr 1fr;margin-top:12px}
+section,aside,details{border:1px solid var(--line);background:var(--paper);padding:18px;border-radius:18px;min-width:0}
+.buttons,.compare{grid-template-columns:1fr 1fr;margin:12px 0}
+button{background:#2c395f;color:var(--text);border:1px solid #52618a;font:inherit;font-weight:660;line-height:1.35;padding:10px 5px;border-radius:11px;min-height:46px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button:hover:enabled{border-color:#b6decf}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button[aria-pressed=true],#join{background:var(--mint);border-color:var(--mint);color:#122c38}
+#letgo{background:var(--amber);color:#342319;border-color:var(--amber)}
+#join:disabled{background:#2c395f;color:var(--text);border-color:#52618a}
+.line{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#clock{font-size:24px;color:var(--mint)}
+#tag{font-size:14px;border-radius:99px;padding:3px 9px;background:#2f3d60}
+#rail{display:flex;gap:4px;height:72px;align-items:center;padding:0 3px}
+#rail i{display:block;flex:1;border-radius:6px;background:var(--mint);height:30px;opacity:.76}
+#rail i.gold{background:var(--amber);height:48px}
+#rail i.bad{background:var(--pink);height:19px}
+#rail i.now{outline:2px solid #fff;outline-offset:3px;opacity:1}
+#rail i.past{opacity:.23}
+.legend{font-size:13px;color:var(--dim);margin-bottom:12px}
+#out{padding:13px 14px;border-radius:14px;background:#0e1730;margin-bottom:10px;min-height:106px}
+#out strong{display:block;font-size:19px;color:var(--mint);margin-bottom:3px}
+#out strong.fail{color:var(--pink)}
+#hint{font-size:15px}
+article{background:#273354;padding:11px;border-radius:12px}
+article b,article strong{display:block}
+article b{font-size:14px;color:var(--dim)}
+article strong{font-size:22px;margin:4px 0}
+#you{color:var(--mint)}
+#old{color:var(--pink)}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+#bad{width:100%;background:transparent;color:#f7c7bd;margin:12px 0 8px}
+details{margin-top:12px;padding:8px 18px}
+summary{padding:10px 0;cursor:pointer;font-weight:680}
+details p{margin:0 0 10px}
+footer{text-align:center;padding:14px 0}
+@media(max-width:740px){
+main{padding:11px}.grid{grid-template-columns:1fr}section,aside{padding:14px}header{padding:15px}header svg{height:76%;right:-12px;mask-image:linear-gradient(90deg,transparent 25%,#000 65%)}header p{max-width:62%;font-size:14px}h1{font-size:26px}header small{font-size:12px}#rail{gap:4px}button{font-size:15px}#clock{font-size:21px}h2{font-size:18px}.buttons{gap:8px}}
+@media(max-width:360px){header svg{height:60%;right:-9px}button{font-size:14px}#rail{gap:3px}article strong{font-size:18px}.legend{font-size:12px}h1{font-size:23px}}
+</style>
+<main>
+<header><small>造场 · 星潮乐章</small><h1>接住最后一音</h1><p>只剩一次机会。<br>接住长音，何时松手？</p>
+<svg viewBox="0 0 435 165" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" x2="1"><stop stop-color="#222e55"/><stop offset="1" stop-color="#624779"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#95f5dd" stop-opacity="0"/><stop offset="1" stop-color="#89eed3"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H435V165H0Z"/>
+<g fill="none" stroke="#9bbadb" stroke-width="1" opacity=".52"><path d="M0 87Q111 8 211 94T456 54M0 95Q111 16 211 102T456 62M0 103Q111 24 211 110T456 70M0 111Q111 32 211 118T456 78"/></g>
+<circle cx="316" cy="76" r="58" fill="#ffb99b" opacity=".13"/>
+<circle cx="316" cy="76" r="43" stroke="#ffd786" fill="#252e56" stroke-width="2"/>
+<path d="M42 100 316 65V87L42 104Z" fill="url(#beam)"/>
+<circle cx="316" cy="76" r="20" fill="#ffe1a0"/><circle cx="316" cy="76" r="8" fill="#785388"/>
+<path d="M131 72V33L156 41M386 113V65L405 72" fill="none" stroke="#b4fbe4" stroke-width="4"/>
+<g fill="#b4fbe4"><ellipse cx="123" cy="72" rx="10" ry="7"/><ellipse cx="378" cy="113" rx="10" ry="7"/></g>
+<g fill="#fdedbf"><path d="M226 22 229 33 240 36 229 39 226 50 223 39 212 36 223 33Z"/><circle cx="282" cy="18" r="2"/><circle cx="394" cy="37" r="2"/><circle cx="248" cy="142" r="2"/></g>
+</svg></header>
+<div class="grid">
+<section>
+<div class="line"><h2>从哪一步接手？</h2><span id="tag"></span></div>
+<div class="buttons"><button data-start="0">第 712 步</button><button data-start="1">第 713 步</button></div>
+<div class="line"><b id="clock"></b><small>每格约 16.7 毫秒</small></div>
+<div id="rail" aria-hidden="true"></div>
+<div class="line legend"><span>713</span><span>粉色失手 · 青色命中 · 金色完美</span><span>726</span></div>
+<div id="out" aria-live="polite"><strong id="message"></strong><p id="hint"></p></div>
+<div class="buttons">
+<button id="join">接住长音</button><button id="letgo">下一步松手</button>
+<button id="one">继续按住 1 步</button><button id="four">继续按住 4 步</button>
+<button id="pause">模拟切出</button><button id="reset">回到接手点</button>
+</div>
+<p class="sub">白框标出下一步，思考时不走表。</p>
+</section>
+<aside>
+<h2>同一个长音，两种结局</h2>
+<div class="compare">
+<article><b>直接松手</b><strong id="old"></strong><small id="oldAt"></small></article>
+<article><b>你的分支</b><strong id="you"></strong><small id="at"></small></article>
+</div>
+<p id="score"></p>
+<hr>
+<h2>还没接手就结算？</h2>
+<p class="sub" style="margin-top:9px">如果把接手时暂时没有按键信号当作松手，两段相邻的回放就会一输一赢。</p>
+<button id="bad">对比自动填入松手</button>
+<p id="warning" class="sub">此处仅看反例，不会替你松手。</p>
+</aside>
+</div>
+<details><summary>为什么不能只保存最后半秒？</summary><p>原局第 712 步已命中 5 音，长音仍按着。只拿最后 30 步从空局播放，结果是 0 次命中，连这条长音也没有开始。</p><p>演练从第一步重算到第 712 或 713 步。实际最后一音在第 720 步结束，可在第 714 至 725 步松手。切走页面或等待接手都不应替玩家选择。</p></details>
+<footer>内部合成对照 · 原组件预先复算<br>本页只展示有限分支，不采集操作或连接好友</footer>
+</main>
+<script>
+'use strict'
+const d={"cut":712,"lo":714,"end":720,"hi":725,"start":660,"show":30,"before":{"tick":712,"status":"playing","score":2,"hits":5,"perfect":5,"lives":1,"last":"hold","lastDelta":0,"holding":true},"answers":[{"tick":713,"status":"lost","score":2,"hits":5,"perfect":5,"lives":0,"last":"short","lastDelta":-7,"holding":false},{"tick":714,"status":"won","score":3,"hits":6,"perfect":5,"lives":1,"last":"good","lastDelta":-6,"holding":false},{"tick":715,"status":"won","score":3,"hits":6,"perfect":5,"lives":1,"last":"good","lastDelta":-5,"holding":false},{"tick":716,"status":"won","score":3,"hits":6,"perfect":5,"lives":1,"last":"good","lastDelta":-4,"holding":false},{"tick":717,"status":"won","score":3,"hits":6,"perfect":6,"lives":1,"last":"perfect","lastDelta":-3,"holding":false},{"tick":718,"status":"won","score":3,"hits":6,"perfect":6,"lives":1,"last":"perfect","lastDelta":-2,"holding":false},{"tick":719,"status":"won","score":3,"hits":6,"perfect":6,"lives":1,"last":"perfect","lastDelta":-1,"holding":false},{"tick":720,"status":"won","score":3,"hits":6,"perfect":6,"lives":1,"last":"perfect","lastDelta":0,"holding":false},{"tick":721,"status":"won","score":3,"hits":6,"perfect":6,"lives":1,"last":"perfect","lastDelta":1,"holding":false},{"tick":722,"status":"won","score":3,"hits":6,"perfect":6,"lives":1,"last":"perfect","lastDelta":2,"holding":false},{"tick":723,"status":"won","score":3,"hits":6,"perfect":6,"lives":1,"last":"perfect","lastDelta":3,"holding":false},{"tick":724,"status":"won","score":3,"hits":6,"perfect":5,"lives":1,"last":"good","lastDelta":4,"holding":false},{"tick":725,"status":"won","score":3,"hits":6,"perfect":5,"lives":1,"last":"good","lastDelta":5,"holding":false},{"tick":726,"status":"lost","score":2,"hits":5,"perfect":5,"lives":0,"last":"over","lastDelta":6,"holding":false}],"missingPast":{"tick":30,"status":"playing","score":0,"hits":0,"perfect":0,"lives":2,"last":"wait","lastDelta":-119,"holding":false}}
+const get=id=>document.getElementById(id)
+const put=(k,value)=>get(k).textContent=value
+const label={short:'松早了',over:'松晚了',good:'命中',perfect:'完美'}
+let start=d.cut,tick=start,ready=false,answer=null,paused=false
+const due=n=>d.answers[n-d.cut-1]
+function refresh(){
+  for(const b of document.querySelectorAll('[data-start]'))b.setAttribute('aria-pressed',String(+b.dataset.start===start-d.cut))
+  put('tag',answer?'结算':ready?'已接手':paused?'已暂停':'等你接手')
+  put('clock','第 '+tick+' 步')
+  get('rail').innerHTML=d.answers.map(x=>'<i class="'+(x.last==='perfect'?'gold':x.status==='lost'?'bad':'')+(x.tick===tick+(answer?0:1)?' now':x.tick<tick+1?' past':'')+'"></i>').join('')
+  get('join').disabled=ready||!!answer
+  for(const k of ['one','four','letgo','pause'])get(k).disabled=!ready||!!answer
+  get('message').className=answer?.status==='lost'?'fail':''
+  put('message',answer?(label[answer.last]+' · '+(answer.status==='won'?'演出完成':'演出中断')):ready?'下一步是 '+(tick+1)+'，要松手吗？':paused?'没有信号，保持暂停':'长音还按着，先接住它')
+  put('hint',answer?(answer.status==='won'?'第 '+answer.tick+' 步松开，'+(answer.lastDelta===0?'正好合拍。':('比尾音'+(answer.lastDelta<0?'早':'晚')+Math.abs(answer.lastDelta)+' 步。')):answer.last==='short'?'只差一格。再按住一步，就能进入命中区。':'第 726 步已超时。试试在第 720 步松手。'):
+    ready?'松手会在白框处结算。继续按住会向右移动，越过最后一格会超时。':'点“接住长音”后再选时机。等待接手时，长音会停在原处。')
+  put('old',label[due(start+1).last]);put('oldAt','第 '+(start+1)+' 步')
+  get('old').style.color=due(start+1).status==='won'?'var(--mint)':'var(--pink)'
+  put('you',answer?label[answer.last]:'未结算');put('at',answer?'第 '+tick+' 步':'等你选择')
+  get('you').style.color=answer?.status==='lost'?'var(--pink)':'var(--mint)'
+  const s=answer||d.before
+  put('score','命中 '+s.hits+' / 6 音 · '+s.score+' / 3 分 · 剩余机会 '+s.lives)
+}
+function reset(){tick=start;answer=null;ready=false;paused=false}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(!b||b.disabled)return
+  if(b.dataset.start!==undefined){start=d.cut+Number(b.dataset.start);reset()}
+  if(b.id==='join'){ready=true;paused=false}
+  if(b.id==='reset')reset()
+  if(b.id==='pause'){paused=true;ready=false}
+  if(b.id==='bad')put('warning','第 712 步交接，替你松手会输。第 713 步交接，同样操作却会赢。两次都没有玩家决定。')
+  if(ready&&['one','four','letgo'].includes(b.id)){
+    tick=Math.min(d.hi+1,tick+(b.id==='four'?4:1))
+    if(b.id==='letgo'||tick>d.hi){answer=due(tick);ready=false}
+  }
+  refresh()
+})
+refresh()
+</script>
+</html>

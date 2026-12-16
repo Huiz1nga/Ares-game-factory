@@ -1,0 +1,2103 @@
+{
+  "schemaVersion": 1,
+  "checked": "2026-12-15",
+  "base": "58d10b7",
+  "stepHz": 60,
+  "assetPolicy": "no-import",
+  "scope": "研究用静态卡片。所有建议须由本地原创实现和验收后再开放。研究标签不代表新增运行时或配置字段。",
+  "semantics": {
+    "source": "GitHub owner/repo；以 candidates.source 关联。",
+    "observed": "固定源码或官方教程事实，按 condition 限定。",
+    "proposal": "网页提案。control 为同输入差异，failure 为失败反例。",
+    "hooks": "时间段为原创建议，并非原视频逐帧记录。入口只在真实事件完成后提示。",
+    "simulation": "内部合成数值检查，非实机或真人结果。"
+  },
+  "tracks": {
+    "survival": [
+      "queue",
+      "draft",
+      "crowd",
+      "warning",
+      "perimeter"
+    ],
+    "third-person": [
+      "camera-move",
+      "boom",
+      "corners"
+    ],
+    "harvest": [
+      "orders",
+      "well",
+      "batch",
+      "till",
+      "throughput"
+    ],
+    "create": [
+      "edit-copy"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "nightfall",
+      "title": "Nightfall",
+      "track": "survival",
+      "source": "nykadamec/nightfall",
+      "system": "Godot 4",
+      "focus": "局中成长、选项刷新和分段增加敌群",
+      "url": "https://github.com/nykadamec/nightfall",
+      "version": "c6e36509885cfcbf054cfa1c7a48ab28f83f1a90",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "固定实现",
+      "license": {
+        "code": "MIT",
+        "assets": "assets/LICENSE 明示原始视觉为 CC0，插件等另核。只引用机制。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/LICENSE",
+          "http": 200,
+          "sha256": "69ea71bc1cdcf47faac5fc6d30ad4a06307ff3c05a9578b4a59ecea71169f073",
+          "lines": 30
+        }
+      },
+      "files": [
+        {
+          "path": "scripts/autoload/run_state.gd",
+          "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/autoload/run_state.gd",
+          "http": 200,
+          "sha256": "c19302f8882b8641762cc19b59d3c8b79e331b53f25683c89a814bd2643be03f",
+          "lines": 86,
+          "ranges": "5-6,73-86",
+          "links": [
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/autoload/run_state.gd#L5-L6",
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/autoload/run_state.gd#L73-L86"
+          ]
+        },
+        {
+          "path": "scripts/ui/level_up_screen.gd",
+          "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/ui/level_up_screen.gd",
+          "http": 200,
+          "sha256": "520b6718b71cbbbc148f6f2e4ba8efd762fa88a63e9bc43b76c326c92fb9309f",
+          "lines": 284,
+          "ranges": "68,88-103,214-229,244-247",
+          "links": [
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/ui/level_up_screen.gd#L68",
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/ui/level_up_screen.gd#L88-L103",
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/ui/level_up_screen.gd#L214-L229",
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/ui/level_up_screen.gd#L244-L247"
+          ]
+        },
+        {
+          "path": "scripts/resources/wave_table.gd",
+          "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/resources/wave_table.gd",
+          "http": 200,
+          "sha256": "1ebb34b5f88bea526a8c61d2b9b2aac9b9a2f7421dde24de643da07f15750779",
+          "lines": 42,
+          "ranges": "5-10,16-26",
+          "links": [
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/resources/wave_table.gd#L5-L10",
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/resources/wave_table.gd#L16-L26"
+          ]
+        },
+        {
+          "path": "resources/waves/early_waves.tres",
+          "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/resources/waves/early_waves.tres",
+          "http": 200,
+          "sha256": "2c5603021e9b17667f1622a746c0f61840360c4ba4da4c7fb4fb4fa76a622574",
+          "lines": 19,
+          "ranges": "11-16,19",
+          "links": [
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/resources/waves/early_waves.tres#L11-L16",
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/resources/waves/early_waves.tres#L19"
+          ]
+        },
+        {
+          "path": "scripts/systems/spawner.gd",
+          "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/systems/spawner.gd",
+          "http": 200,
+          "sha256": "5a71b7f5e9fccd8636ac770f0b79a587371aedb4afba22929b3bf64a8947004b",
+          "lines": 96,
+          "ranges": "38-53,88-96",
+          "links": [
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/systems/spawner.gd#L38-L53",
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/systems/spawner.gd#L88-L96"
+          ]
+        },
+        {
+          "path": "assets/LICENSE",
+          "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/assets/LICENSE",
+          "http": 200,
+          "sha256": "2468b20beae255fa5152901dbd890a7d605e4bfd6faa9053119e970b80facd98",
+          "lines": 16,
+          "ranges": "1-4",
+          "links": [
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/assets/LICENSE#L1-L4"
+          ]
+        },
+        {
+          "path": "scenes/world/spawner.tscn",
+          "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scenes/world/spawner.tscn",
+          "http": 200,
+          "sha256": "919a2e63075b9126802aa0ef8e1ba45f18efe1728fe9b6b63b7ae0b81ee2c644",
+          "lines": 10,
+          "ranges": "3-9",
+          "links": [
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scenes/world/spawner.tscn#L3-L9"
+          ]
+        },
+        {
+          "path": "scenes/world/main.tscn",
+          "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scenes/world/main.tscn",
+          "http": 200,
+          "sha256": "8d02193a73377db3302c1bfab4951c087577b31ea93af6bb3c2fd0aa44753f71",
+          "lines": 43,
+          "ranges": "8,35",
+          "links": [
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scenes/world/main.tscn#L8",
+            "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scenes/world/main.tscn#L35"
+          ]
+        }
+      ],
+      "recipes": [
+        "queue",
+        "crowd"
+      ]
+    },
+    {
+      "id": "seagull",
+      "title": "Seagull Storm",
+      "track": "survival",
+      "source": "ProjectMakersDE/horizOn-Example-Godot",
+      "system": "Godot 4",
+      "focus": "有权重的抽选、有限候选与整波人数",
+      "url": "https://github.com/ProjectMakersDE/horizOn-Example-Godot",
+      "version": "185512e030fb6e63355ddf7a9e2d85f3f423267d",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "固定实现",
+      "license": {
+        "code": "MIT",
+        "assets": "THIRD-PARTY-NOTICES 单列 OFL 1.1 字体与生成图来源，SDK、品牌和图像不引入。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/LICENSE",
+          "http": 200,
+          "sha256": "5562b25bad5c68776fb7902617b9a9647c85e01dc2b031eb322bba4235948559",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "scenes/run/survival_run.gd",
+          "url": "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd",
+          "http": 200,
+          "sha256": "e571da6b8149a70ac78b4f552e3dac68946c8ecfac4a4be8886d1af7ef2e34e4",
+          "lines": 482,
+          "ranges": "114-117,158-175,206-222,238-253,305-306,324-326",
+          "links": [
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L114-L117",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L158-L175",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L206-L222",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L238-L253",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L305-L306",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L324-L326"
+          ]
+        },
+        {
+          "path": "scripts/systems/wave_spawner.gd",
+          "url": "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/systems/wave_spawner.gd",
+          "http": 200,
+          "sha256": "09504e80afbf4acd05773066e5587c85186078da0756803fcf28c645dd8f621d",
+          "lines": 147,
+          "ranges": "13,19-24,34-56,122-134",
+          "links": [
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/systems/wave_spawner.gd#L13",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/systems/wave_spawner.gd#L19-L24",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/systems/wave_spawner.gd#L34-L56",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/systems/wave_spawner.gd#L122-L134"
+          ]
+        },
+        {
+          "path": "scripts/entities/player.gd",
+          "url": "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/entities/player.gd",
+          "http": 200,
+          "sha256": "533a0d8045e99ad50944fddf850bc79b9e5564a9ea1ef0582b30c9eafad7bbe1",
+          "lines": 188,
+          "ranges": "17-18,40,93,125-145",
+          "links": [
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/entities/player.gd#L17-L18",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/entities/player.gd#L40",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/entities/player.gd#L93",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/entities/player.gd#L125-L145"
+          ]
+        },
+        {
+          "path": "THIRD-PARTY-NOTICES.md",
+          "url": "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/THIRD-PARTY-NOTICES.md",
+          "http": 200,
+          "sha256": "82999529d55a1151dfcd66b4ed14cfea18befdfa19faa23578983663d4ce64f3",
+          "lines": 119,
+          "ranges": "3-10,110-118",
+          "links": [
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/THIRD-PARTY-NOTICES.md#L3-L10",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/THIRD-PARTY-NOTICES.md#L110-L118"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/README.md",
+          "http": 200,
+          "sha256": "1ea45c99a407e3d52474acd6208f7cd66ce5c0a03156f0be550ed969e6aa09aa",
+          "lines": 405,
+          "ranges": "276-277,283-285,341",
+          "links": [
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/README.md#L276-L277",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/README.md#L283-L285",
+            "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/README.md#L341"
+          ]
+        }
+      ],
+      "recipes": [
+        "draft"
+      ]
+    },
+    {
+      "id": "dodgegame",
+      "title": "DodgeGame",
+      "track": "survival",
+      "source": "MauriceBoendermaker/DodgeGame",
+      "system": "Java",
+      "focus": "预警后入场、周期清场和局外经验",
+      "url": "https://github.com/MauriceBoendermaker/DodgeGame",
+      "version": "1f6987e8abf001154bca0dd5f53a34b1272726fa",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "固定实现",
+      "license": {
+        "code": "MIT",
+        "assets": "README 列出六首音乐，许可未逐首核实，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/LICENSE",
+          "http": 200,
+          "sha256": "ce1d927846e4f0e595e833de0ce09c9dce4bcf93955e23bd91f863b5d2b21412",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/Spawn.java",
+          "url": "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/Spawn.java",
+          "http": 200,
+          "sha256": "99a4bfd9231d7b725a377e6299cd212ea44b20621de72e07d6231b07e15cade4",
+          "lines": 554,
+          "ranges": "39-51,233-235,490-519",
+          "links": [
+            "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/Spawn.java#L39-L51",
+            "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/Spawn.java#L233-L235",
+            "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/Spawn.java#L490-L519"
+          ]
+        },
+        {
+          "path": "src/SpawnTelegraph.java",
+          "url": "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/SpawnTelegraph.java",
+          "http": 200,
+          "sha256": "80510f27de886d77cf2252bd8c277e430cde30b16d859cce16f692362a24ded7",
+          "lines": 75,
+          "ranges": "7-13,25-40",
+          "links": [
+            "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/SpawnTelegraph.java#L7-L13",
+            "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/SpawnTelegraph.java#L25-L40"
+          ]
+        },
+        {
+          "path": "src/Profile.java",
+          "url": "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/Profile.java",
+          "http": 200,
+          "sha256": "742b8e15a48d1d4e2c19dc585a53ffdd5a7a832d5e9eea29a380f32e75a664ee",
+          "lines": 469,
+          "ranges": "84-110,197-200",
+          "links": [
+            "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/Profile.java#L84-L110",
+            "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/Profile.java#L197-L200"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/README.md",
+          "http": 200,
+          "sha256": "d1c407a6b66b33a2d6ea140dbd0b5e3c5be1b811d9e1341e0c12b12d332cb8d3",
+          "lines": 207,
+          "ranges": "169-174",
+          "links": [
+            "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/README.md#L169-L174"
+          ]
+        }
+      ],
+      "recipes": [
+        "warning"
+      ]
+    },
+    {
+      "id": "creeps",
+      "title": "Dodge the Creeps",
+      "track": "survival",
+      "source": "godotengine/godot-demo-projects",
+      "system": "Godot 官方",
+      "focus": "周界入口、方向扰动与首波计时",
+      "url": "https://github.com/godotengine/godot-demo-projects",
+      "version": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "固定实现",
+      "license": {
+        "code": "MIT",
+        "assets": "以 2d/dodge_the_creeps 子目录 LICENSE 为准。README 列明图片 CC0、配乐 CC BY 3.0、字体 OFL 1.1，其他音效待核。",
+        "evidence": {
+          "path": "2d/dodge_the_creeps/LICENSE",
+          "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/LICENSE",
+          "http": 200,
+          "sha256": "fa7c29376d85c548b5ba7abfbb664faf55d407ddda7b4766c33022cfc9f385b0",
+          "lines": 21,
+          "ranges": "1-6",
+          "links": [
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/LICENSE#L1-L6"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "2d/dodge_the_creeps/main.tscn",
+          "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.tscn",
+          "http": 200,
+          "sha256": "b4bec7c74f1a75d8b648c8cc002836df37c5d5e203ddfc03fc6b5d003e7e070b",
+          "lines": 59,
+          "ranges": "12,30-40,56-58",
+          "links": [
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.tscn#L12",
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.tscn#L30-L40",
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.tscn#L56-L58"
+          ]
+        },
+        {
+          "path": "2d/dodge_the_creeps/main.gd",
+          "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.gd",
+          "http": 200,
+          "sha256": "0b8903eac765862e12b2a32f22d30e8edcb7a430e7a7e19787ea0ea46902bd49",
+          "lines": 57,
+          "ranges": "15-20,24-44,50-57",
+          "links": [
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.gd#L15-L20",
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.gd#L24-L44",
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.gd#L50-L57"
+          ]
+        },
+        {
+          "path": "2d/dodge_the_creeps/player.gd",
+          "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/player.gd",
+          "http": 200,
+          "sha256": "87f4fcf7481dba031f74a363475cee75b81c3d42eb1347b318f6b824e37329a6",
+          "lines": 54,
+          "ranges": "5,24-31",
+          "links": [
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/player.gd#L5",
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/player.gd#L24-L31"
+          ]
+        },
+        {
+          "path": "2d/dodge_the_creeps/LICENSE",
+          "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/LICENSE",
+          "http": 200,
+          "sha256": "fa7c29376d85c548b5ba7abfbb664faf55d407ddda7b4766c33022cfc9f385b0",
+          "lines": 21,
+          "ranges": "1-6",
+          "links": [
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/LICENSE#L1-L6"
+          ]
+        },
+        {
+          "path": "2d/dodge_the_creeps/README.md",
+          "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/README.md",
+          "http": 200,
+          "sha256": "e4cf1694e747a1d3dc7e420c545f371fbc047bdc21acdc461830c53a2228f4c3",
+          "lines": 33,
+          "ranges": "27-33",
+          "links": [
+            "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/README.md#L27-L33"
+          ]
+        }
+      ],
+      "recipes": [
+        "perimeter"
+      ]
+    },
+    {
+      "id": "mannequin",
+      "title": "3D Mannequin",
+      "track": "third-person",
+      "source": "gdquest-demos/godot-3d-mannequin",
+      "system": "Godot",
+      "focus": "以摄像机朝向映射移动，斜向归一",
+      "url": "https://github.com/gdquest-demos/godot-3d-mannequin",
+      "version": "d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "固定实现",
+      "license": {
+        "code": "MIT",
+        "assets": "根许可将画面与声音单列 CC BY 4.0，未引用人物模型或动画。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/LICENSE",
+          "http": 200,
+          "sha256": "571ec1d87f266565d599dbeff1ba59ad24416b6c2703fe8cd70f867e4ce4dc8a",
+          "lines": 32
+        }
+      },
+      "files": [
+        {
+          "path": "godot/src/Player/States/Move.gd",
+          "url": "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/States/Move.gd",
+          "http": 200,
+          "sha256": "0ade1cb824efa83eed7269b2873b7a3722fb1dd56081f21bd3d81fb72e7703ff",
+          "lines": 78,
+          "ranges": "8-12,23-42,68-78",
+          "links": [
+            "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/States/Move.gd#L8-L12",
+            "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/States/Move.gd#L23-L42",
+            "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/States/Move.gd#L68-L78"
+          ]
+        },
+        {
+          "path": "godot/src/Player/Camera/CameraRig.tscn",
+          "url": "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/Camera/CameraRig.tscn",
+          "http": 200,
+          "sha256": "8e8d1a247030bc686e058c7337a402130c8191a11ca7b7c37505999c5b1f1318",
+          "lines": 61,
+          "ranges": "28-34",
+          "links": [
+            "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/Camera/CameraRig.tscn#L28-L34"
+          ]
+        },
+        {
+          "path": "godot/src/Player/Player.tscn",
+          "url": "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/Player.tscn",
+          "http": 200,
+          "sha256": "bedc388251577b3a0a5a995a4a898274beec6e623a3bbe0a54922c8ced7491d7",
+          "lines": 51,
+          "ranges": "25-49",
+          "links": [
+            "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/Player.tscn#L25-L49"
+          ]
+        }
+      ],
+      "recipes": [
+        "camera-move"
+      ]
+    },
+    {
+      "id": "rig",
+      "title": "Third-Person Camera Rig",
+      "track": "third-person",
+      "source": "m2-md/third-person-camera-rig-threejs",
+      "system": "Three.js",
+      "focus": "目标跟随、遮挡时快速收臂与出遮挡后的慢回弹",
+      "url": "https://github.com/m2-md/third-person-camera-rig-threejs",
+      "version": "344746e2ccbf7c698e66b5c99f38e943c701fed8",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "固定实现",
+      "license": {
+        "code": "MIT",
+        "assets": "仅作者控制器代码。依赖、示例场景和演示内容另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/LICENSE",
+          "http": 200,
+          "sha256": "90305477a1bf29444c8b046dd2b600b05971dd5b3bdd1c7ef65d6cd6b966f6a2",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/camera-rig.ts",
+          "url": "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/camera-rig.ts",
+          "http": 200,
+          "sha256": "dc983e49d27c1c5f0391489763d574c44963bf9944185748182ab7b6af83f321",
+          "lines": 95,
+          "ranges": "43-53,56-62,66-80",
+          "links": [
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/camera-rig.ts#L43-L53",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/camera-rig.ts#L56-L62",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/camera-rig.ts#L66-L80"
+          ]
+        },
+        {
+          "path": "src/occlusion.ts",
+          "url": "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/occlusion.ts",
+          "http": 200,
+          "sha256": "5cfd8d3233e03209c0dd106ddf5cd52e27bda6f6b0aed95771b130b04c7550e0",
+          "lines": 84,
+          "ranges": "16-20,37-45,48-65,73-83",
+          "links": [
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/occlusion.ts#L16-L20",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/occlusion.ts#L37-L45",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/occlusion.ts#L48-L65",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/occlusion.ts#L73-L83"
+          ]
+        },
+        {
+          "path": "src/spring.ts",
+          "url": "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/spring.ts",
+          "http": 200,
+          "sha256": "70ec094d2736d45fb0f4759af9e4f06284358250c78117a0114f0bbe095dce21",
+          "lines": 85,
+          "ranges": "34-42,53-55",
+          "links": [
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/spring.ts#L34-L42",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/spring.ts#L53-L55"
+          ]
+        },
+        {
+          "path": "src/main.ts",
+          "url": "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/main.ts",
+          "http": 200,
+          "sha256": "999b7bc6f1ad282b0a756015bc1545e6ba4a101c06b8f9b730236490dab476bf",
+          "lines": 226,
+          "ranges": "37,41,52-60,180,203",
+          "links": [
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/main.ts#L37",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/main.ts#L41",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/main.ts#L52-L60",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/main.ts#L180",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/main.ts#L203"
+          ]
+        },
+        {
+          "path": "src/orbit-state.ts",
+          "url": "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/orbit-state.ts",
+          "http": 200,
+          "sha256": "cfade3ffe321181ccb050bb9ae3e0377268642ebb941b638f8c3f76e73fca1b8",
+          "lines": 58,
+          "ranges": "14-18,30",
+          "links": [
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/orbit-state.ts#L14-L18",
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/orbit-state.ts#L30"
+          ]
+        },
+        {
+          "path": "src/jitter.ts",
+          "url": "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/jitter.ts",
+          "http": 200,
+          "sha256": "6ea002a94b48a2150ad9d6b228bee045b8b729d7a361abffdd00b93fa1310adb",
+          "lines": 57,
+          "ranges": "11-12",
+          "links": [
+            "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/jitter.ts#L11-L12"
+          ]
+        }
+      ],
+      "recipes": [
+        "boom"
+      ]
+    },
+    {
+      "id": "corners",
+      "title": "camera-controls",
+      "track": "third-person",
+      "source": "yomotsu/camera-controls",
+      "system": "Three.js",
+      "focus": "用近裁面四角发现中心线漏掉的遮挡",
+      "url": "https://github.com/yomotsu/camera-controls",
+      "version": "c51601107e266097edf6a9caa57bfa9eaa77427c",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "固定实现",
+      "license": {
+        "code": "MIT",
+        "assets": "库代码许可，示例内容和 Three.js 依赖独立，不引入包。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/LICENSE",
+          "http": 200,
+          "sha256": "d175c34ca3b4fb17d0568627ef8fd9363ae6f63f9ffdc97d4da71f0d7f3473ee",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/CameraControls.ts",
+          "url": "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts",
+          "http": 200,
+          "sha256": "71d74b5d7a7583d92ba1b9553d7efe40baf3f8f0b84ffe20826bea2cb9e2d6e4",
+          "lines": 3450,
+          "ranges": "230-240,301-304,2820-2825,3266-3296",
+          "links": [
+            "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts#L230-L240",
+            "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts#L301-L304",
+            "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts#L2820-L2825",
+            "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts#L3266-L3296"
+          ]
+        }
+      ],
+      "recipes": [
+        "corners"
+      ]
+    },
+    {
+      "id": "farm",
+      "title": "FarmOnline",
+      "track": "harvest",
+      "source": "MrGreenCheezz/FarmOnline",
+      "system": "Unity",
+      "focus": "交单期限、经验结转与水井容量",
+      "url": "https://github.com/MrGreenCheezz/FarmOnline",
+      "version": "fe927557ab6af6b303e6f0f8f8fa9bc0f8149491",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "固定实现",
+      "license": {
+        "code": "MIT",
+        "assets": "CREDITS 将代码、模型和字体分列。部分 CC0 是项目转述，Inter 为 OFL 1.1，Unity 另许可。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/LICENSE",
+          "http": 200,
+          "sha256": "c3fa8ad2bc77783730f636451f14a8b3f93981162f732dc3810749badf197cf9",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs",
+          "url": "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs",
+          "http": 200,
+          "sha256": "a1f7fd915a791f0cf58d8da42d33db307c17f0ad7b93bfc1997a49830dfb88ae",
+          "lines": 557,
+          "ranges": "108-109,131,137,187-204,313-350,497-533",
+          "links": [
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L108-L109",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L131",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L137",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L187-L204",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L313-L350",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L497-L533"
+          ]
+        },
+        {
+          "path": "Assets/Scripts/Farming/Runtime/Economy/FarmExperience.cs",
+          "url": "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmExperience.cs",
+          "http": 200,
+          "sha256": "e206640ec2fb6dcb39f9eeb4a7a38aa57df2c1b09a32304b1c966f14d851c42a",
+          "lines": 178,
+          "ranges": "18-36,62-73,97-138",
+          "links": [
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmExperience.cs#L18-L36",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmExperience.cs#L62-L73",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmExperience.cs#L97-L138"
+          ]
+        },
+        {
+          "path": "Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs",
+          "url": "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs",
+          "http": 200,
+          "sha256": "aee9a66416f523a9851009e2441cff843cb471609e2d31adf130f13623bf7753",
+          "lines": 270,
+          "ranges": "35-47,70-110,143-148,167-178,206-226",
+          "links": [
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs#L35-L47",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs#L70-L110",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs#L143-L148",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs#L167-L178",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs#L206-L226"
+          ]
+        },
+        {
+          "path": "CREDITS.md",
+          "url": "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/CREDITS.md",
+          "http": 200,
+          "sha256": "b970db6c90d43085d7171c0a6730fe3df08266c4a8469ed8cc8060e5275e307a",
+          "lines": 74,
+          "ranges": "3-4,13,33-40,58,73",
+          "links": [
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/CREDITS.md#L3-L4",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/CREDITS.md#L13",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/CREDITS.md#L33-L40",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/CREDITS.md#L58",
+            "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/CREDITS.md#L73"
+          ]
+        }
+      ],
+      "recipes": [
+        "orders",
+        "well"
+      ]
+    },
+    {
+      "id": "market",
+      "title": "Mini Market Manager",
+      "track": "harvest",
+      "source": "barezbaban/mini-market-game",
+      "system": "TypeScript / Three.js",
+      "focus": "加工批量、速度价格曲线与收款",
+      "url": "https://github.com/barezbaban/mini-market-game",
+      "version": "4fc4d96e8c8a0750e31fa6d031a058832c170963",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "固定实现",
+      "license": {
+        "code": "MIT",
+        "assets": "项目 credits 指明自制部分及字体、依赖分别处理。未使用模型、字体、服务或第三方包。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/LICENSE",
+          "http": 200,
+          "sha256": "71f326353c7c83f6fadc4330c45c96b86da224a96413ee2d7ad6bb0043e9c0f5",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/game/systems/MachineSystem.ts",
+          "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/MachineSystem.ts",
+          "http": 200,
+          "sha256": "930377397d67d00f23ac2c7878cca783b08d957c3daddf3d3a79dc687ef9d377",
+          "lines": 94,
+          "ranges": "55-90",
+          "links": [
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/MachineSystem.ts#L55-L90"
+          ]
+        },
+        {
+          "path": "src/game/data/machines.ts",
+          "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/machines.ts",
+          "http": 200,
+          "sha256": "ce0d43b98e4e2f977c0575e658f0ba3d192536a45bcd3489c4308544a58cfc7a",
+          "lines": 98,
+          "ranges": "2-18",
+          "links": [
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/machines.ts#L2-L18"
+          ]
+        },
+        {
+          "path": "src/game/data/upgrades.ts",
+          "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/upgrades.ts",
+          "http": 200,
+          "sha256": "9497c6fdc9f65bd98085d24042d156ab3f54cf6e8b4e592b6b944eabc60f08ac",
+          "lines": 539,
+          "ranges": "103-114,447-461,495-502",
+          "links": [
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/upgrades.ts#L103-L114",
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/upgrades.ts#L447-L461",
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/upgrades.ts#L495-L502"
+          ]
+        },
+        {
+          "path": "src/game/systems/EconomySystem.ts",
+          "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/EconomySystem.ts",
+          "http": 200,
+          "sha256": "486b367da306b179605aa16221d718673c9d957c1d7b50ec1d1cbdea3ad66456",
+          "lines": 78,
+          "ranges": "40-57",
+          "links": [
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/EconomySystem.ts#L40-L57"
+          ]
+        },
+        {
+          "path": "src/game/data/gameConfig.ts",
+          "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/gameConfig.ts",
+          "http": 200,
+          "sha256": "481fc073918cbb9d0608b1e225fee2fd777beb928aedd64b8a8217bca7e6d69c",
+          "lines": 71,
+          "ranges": "10",
+          "links": [
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/gameConfig.ts#L10"
+          ]
+        },
+        {
+          "path": "src/game/systems/CashCollectionSystem.ts",
+          "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/CashCollectionSystem.ts",
+          "http": 200,
+          "sha256": "22c6d846fa18f38397ac1d79d3bf33e65611b588461141f462753406f8cd5681",
+          "lines": 54,
+          "ranges": "34-51",
+          "links": [
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/CashCollectionSystem.ts#L34-L51"
+          ]
+        },
+        {
+          "path": "src/game/systems/PatienceSystem.ts",
+          "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/PatienceSystem.ts",
+          "http": 200,
+          "sha256": "89613f4b686e4603922371b62dbbe7c4d6906c964a105577506766862fdcb73f",
+          "lines": 52,
+          "ranges": "6-50",
+          "links": [
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/PatienceSystem.ts#L6-L50"
+          ]
+        },
+        {
+          "path": "docs/credits.md",
+          "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/docs/credits.md",
+          "http": 200,
+          "sha256": "7fa3e325e0804515f5943d8abd624cc45c518f0e294d10b0da819f46ca243a8b",
+          "lines": 11,
+          "ranges": "5-9",
+          "links": [
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/docs/credits.md#L5-L9"
+          ]
+        },
+        {
+          "path": "package.json",
+          "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/package.json",
+          "http": 200,
+          "sha256": "6d2a37d039ec8f6ecb5ee7fa1b2abff125a815e8c0ff1e58d4ac7a5db3337b1a",
+          "lines": 46,
+          "ranges": "31",
+          "links": [
+            "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/package.json#L31"
+          ]
+        }
+      ],
+      "recipes": [
+        "batch",
+        "till"
+      ]
+    },
+    {
+      "id": "factory",
+      "title": "shapez.io",
+      "track": "harvest",
+      "source": "tobspr-games/shapez.io",
+      "system": "JavaScript",
+      "focus": "多种材料升级与供应瓶颈",
+      "url": "https://github.com/tobspr-games/shapez.io",
+      "version": "8a79de5255fb6756f3a1d26579b1e9bc36e0c811",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "固定实现",
+      "license": {
+        "code": "GPL-3.0",
+        "assets": "仅抽象计价和瓶颈。项目 README 表明维护已转移，美术另库未确认，不使用其图形和界面。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/LICENSE",
+          "http": 200,
+          "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
+          "lines": 674
+        }
+      },
+      "files": [
+        {
+          "path": "src/js/game/modes/regular.js",
+          "url": "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/regular.js",
+          "http": 200,
+          "sha256": "8cb395960aec27dbf32dc74dd3d8d53dfe887671f21f1c176ec8c36ed6afa492",
+          "lines": 422,
+          "ranges": "66,80,108-117,242-272,380-398",
+          "links": [
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/regular.js#L66",
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/regular.js#L80",
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/regular.js#L108-L117",
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/regular.js#L242-L272",
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/regular.js#L380-L398"
+          ]
+        },
+        {
+          "path": "src/js/core/utils.js",
+          "url": "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/core/utils.js",
+          "http": 200,
+          "sha256": "14a9b91b2821d4060d8e667c8b86ce19014baa75c2cc1bd4888f8295c0a95f81",
+          "lines": 820,
+          "ranges": "180-223",
+          "links": [
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/core/utils.js#L180-L223"
+          ]
+        },
+        {
+          "path": "src/js/game/hub_goals.js",
+          "url": "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/hub_goals.js",
+          "http": 200,
+          "sha256": "fac1a368fd39a1c0a2b5ff5c27c4ae0cc11ac73631b94a6827ddc357b73a0f66",
+          "lines": 576,
+          "ranges": "107,289-311,332-359,487-492",
+          "links": [
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/hub_goals.js#L107",
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/hub_goals.js#L289-L311",
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/hub_goals.js#L332-L359",
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/hub_goals.js#L487-L492"
+          ]
+        },
+        {
+          "path": "src/js/core/config.js",
+          "url": "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/core/config.js",
+          "http": 200,
+          "sha256": "866e2c5e66f4c289dbad536c0f7e8c3fd1062c7c496fcd5165a987d164408221",
+          "lines": 179,
+          "ranges": "82",
+          "links": [
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/core/config.js#L82"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/README.md",
+          "http": 200,
+          "sha256": "6a1c9eb399580fd836a2a2696af1c331576a64e6954eae3a228cc2f53ea18273",
+          "lines": 73,
+          "ranges": "19-21,59-63",
+          "links": [
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/README.md#L19-L21",
+            "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/README.md#L59-L63"
+          ]
+        }
+      ],
+      "recipes": [
+        "throughput"
+      ]
+    },
+    {
+      "id": "arcade",
+      "title": "Chase the Pizza / MakeCode Arcade",
+      "track": "create",
+      "source": "microsoft/pxt-arcade",
+      "system": "Microsoft 官方",
+      "focus": "重叠得分、重置倒计时和可编辑副本",
+      "url": "https://github.com/microsoft/pxt-arcade",
+      "version": "1a039b58b3214e81e8ef7c4bb678722860fa17f1",
+      "access": "GitHub 公开仓库页 HTTP 200，固定提交文本静态核查",
+      "stage": "官方教程和文档",
+      "license": {
+        "code": "MIT（仓库根）",
+        "assets": "仅核官方教程中的事件及其文档。未将教程插画、示例角色、品牌视为可用素材。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/LICENSE",
+          "http": 200,
+          "sha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "docs/tutorials/chase-the-pizza.md",
+          "url": "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/docs/tutorials/chase-the-pizza.md",
+          "http": 200,
+          "sha256": "1ae136b26c2a3f14aa3ec81c34510ef778cf76e79e715692912dc1727bf5f506",
+          "lines": 696,
+          "ranges": "481-490,554-561,655,675-678",
+          "links": [
+            "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/docs/tutorials/chase-the-pizza.md#L481-L490",
+            "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/docs/tutorials/chase-the-pizza.md#L554-L561",
+            "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/docs/tutorials/chase-the-pizza.md#L655",
+            "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/docs/tutorials/chase-the-pizza.md#L675-L678"
+          ]
+        },
+        {
+          "path": "docs/share.md",
+          "url": "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/docs/share.md",
+          "http": 200,
+          "sha256": "a047e5ed2db1e341b1daa65255489c9b74fcc69b85ab0ff3c9c146ad6781d5d0",
+          "lines": 7,
+          "ranges": "5-7",
+          "links": [
+            "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/docs/share.md#L5-L7"
+          ]
+        }
+      ],
+      "recipes": [
+        "edit-copy"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "queue",
+      "title": "连续升级不丢选择",
+      "track": "survival",
+      "system": "Godot 4",
+      "source": "nykadamec/nightfall",
+      "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/autoload/run_state.gd#L73-L86",
+      "version": "c6e36509885cfcbf054cfa1c7a48ab28f83f1a90",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "xp_needed_for=10×当前等级 XP，初始等级 1。add_xp 循环扣门槛并发出事件。面板暂停场景，洗牌后至多 3 项，DEFAULT_REROLLS 为每局 3 次。",
+      "condition": "能连续发出升级事件，未证实界面会保存全部待选项。",
+      "proposal": "网页从一级起前两次升级分别需 4、6 XP，地上每颗光点 1 XP。一笔跨级则按级入队。选项面板冻结移动、敌群和计时，只接受新按下沿。每局可换一次，选择随机数与敌群分离。",
+      "units": "4,6 XP / 3 项 / 1 次刷新",
+      "webParams": {
+        "thresholdXp": [
+          4,
+          6
+        ],
+        "maxOptions": 3,
+        "rerollsPerRun": 1
+      },
+      "control": "同种子一次收 11 XP，待选两次余 1。第一张确认后仍暂停，第二张选完才继续。换选和不换选的下一波时刻、位置相同。",
+      "failure": "长按确认不能自动选第二张，重开不能保留旧队列，空池仅允许跳过。",
+      "check": "同种子一次收 11 XP，待选两次余 1。第一张确认后仍暂停，第二张选完才继续。换选和不换选的下一波时刻、位置相同。 长按确认不能自动选第二张，重开不能保留旧队列，空池仅允许跳过。",
+      "evidence": [
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/autoload/run_state.gd#L73-L86",
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/autoload/run_state.gd#L5-L6",
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/ui/level_up_screen.gd#L88-L103",
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/ui/level_up_screen.gd#L214-L229",
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/ui/level_up_screen.gd#L244-L247"
+      ]
+    },
+    {
+      "id": "draft",
+      "title": "三选一要改变操作结果",
+      "track": "survival",
+      "system": "Godot 4",
+      "source": "ProjectMakersDE/horizOn-Example-Godot",
+      "url": "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L158-L175",
+      "version": "185512e030fb6e63355ddf7a9e2d85f3f423267d",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "levelup_choices 默认 3 项且限制在 1–3。weight 缺省 1，按剩余权重取条目后移除。升级暂停，选中后恢复。默认首级 50 XP、后续倍率 1.4，add_xp 单次只判断一次。",
+      "condition": "配置为回退值。移除条目不保证相同效果 ID 唯一。",
+      "proposal": "先按效果 ID 去重，过滤满级和非正权重。第一轮固定给出加速、扩大拾取范围、延长无碰撞保护三项，后续才按权重无放回抽取。最多三项，少于三项按实际数显示。",
+      "units": "速度 +20% / 拾取 +18 px / 保护 +24 步",
+      "webParams": {
+        "speedPxS": [
+          240,
+          288
+        ],
+        "pickupRadiusPx": [
+          24,
+          42
+        ],
+        "graceTicks": [
+          24,
+          48
+        ]
+      },
+      "control": "240 px/s 匀速改为 288 px/s，半秒多走 24 px。距离 36 px 的光点只被半径 24→42 px 的分支收走。首次接触后第 36 步再次接触，只有 24→48 步保护分支仍受保护。",
+      "failure": "同 ID 两项只显示一张，满级分支不再出现。选项切换不得只改名称与特效。",
+      "check": "240 px/s 匀速改为 288 px/s，半秒多走 24 px。距离 36 px 的光点只被半径 24→42 px 的分支收走。首次接触后第 36 步再次接触，只有 24→48 步保护分支仍受保护。 同 ID 两项只显示一张，满级分支不再出现。选项切换不得只改名称与特效。",
+      "evidence": [
+        "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L158-L175",
+        "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L238-L253",
+        "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L305-L306",
+        "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scenes/run/survival_run.gd#L324-L326",
+        "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/scripts/entities/player.gd#L125-L145",
+        "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/README.md#L276-L277",
+        "https://github.com/ProjectMakersDE/horizOn-Example-Godot/blob/185512e030fb6e63355ddf7a9e2d85f3f423267d/README.md#L341"
+      ]
+    },
+    {
+      "id": "crowd",
+      "title": "用人数上限控制波次压力",
+      "track": "survival",
+      "system": "Godot 4",
+      "source": "nykadamec/nightfall",
+      "url": "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/resources/wave_table.gd#L16-L26",
+      "version": "c6e36509885cfcbf054cfa1c7a48ab28f83f1a90",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "base_interval_sec 为 1.6 s，每分钟缩短 0.35 s，最低 0.45 s。45 s、120 s 时批量从 1 变 2、3。max_live_enemies 为 35。出生半径 340–480 px，纵向乘 0.65 后再裁入边界。",
+      "condition": "普通刷新，特殊事件另计。原半径不能作为最终安全距离。",
+      "proposal": "30 s 样局按有效模拟时间分三段。前 10 s 每 90 步 1 个，中间每 72 步 2 个，最后每 54 步 2 个。场上加预警合计上限 12。每段先等一轮间隔，暂停不积压。",
+      "units": "10 s×3 / 90、72、54 步 / 12 个",
+      "webParams": {
+        "phaseTicks": 600,
+        "intervalTicks": [
+          90,
+          72,
+          54
+        ],
+        "batch": [
+          1,
+          2,
+          2
+        ],
+        "liveAndPendingCap": 12
+      },
+      "control": "空场各段首批在第 90、672、1254 步。已有 10 个和 1 个预警时，下一批只补 1 个。开面板 180 步不补刷。",
+      "failure": "满载时丢弃该刷新机会，不能释放名额后突然补齐历史欠量。",
+      "check": "空场各段首批在第 90、672、1254 步。已有 10 个和 1 个预警时，下一批只补 1 个。开面板 180 步不补刷。 满载时丢弃该刷新机会，不能释放名额后突然补齐历史欠量。",
+      "evidence": [
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/resources/wave_table.gd#L16-L26",
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/resources/waves/early_waves.tres#L11-L16",
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/systems/spawner.gd#L38-L53",
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scripts/systems/spawner.gd#L88-L96",
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scenes/world/spawner.tscn#L3-L9",
+        "https://github.com/nykadamec/nightfall/blob/c6e36509885cfcbf054cfa1c7a48ab28f83f1a90/scenes/world/main.tscn#L35"
+      ]
+    },
+    {
+      "id": "warning",
+      "title": "预警显形前再查安全距离",
+      "track": "survival",
+      "system": "Java",
+      "source": "MauriceBoendermaker/DodgeGame",
+      "url": "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/SpawnTelegraph.java#L7-L13",
+      "version": "1f6987e8abf001154bca0dd5f53a34b1272726fa",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "SpawnTelegraph.DURATION 为 60 tick，结束时移除提示再加入实体。scoreKeep 累计 250 个有效 tick 升关。无尽局部第 15 波的倍数清场后补一小组。",
+      "condition": "tick 先按逻辑步解释。Profile 的局外一级门槛按计算为 750 XP，注释写 780，未用于本批建议。",
+      "proposal": "出生预警持续 36 步。先裁进地图，再检查离玩家至少 120 px，预警期无碰撞，显形前再验。候选不足时最多试 8 个点然后跳过。",
+      "units": "36 步 / 120 px / 8 次",
+      "webParams": {
+        "warningTicks": 36,
+        "safeDistancePx": 120,
+        "maxAttempts": 8
+      },
+      "control": "同一预警在第 35 步不能碰撞。玩家保持 130 px 距离可在第 36 步显形，若走到 80 px 则取消。",
+      "failure": "玩家贴边、候选全部不安全时宁可少刷。取消要释放预留名额，不应在原位生成。",
+      "check": "同一预警在第 35 步不能碰撞。玩家保持 130 px 距离可在第 36 步显形，若走到 80 px 则取消。 玩家贴边、候选全部不安全时宁可少刷。取消要释放预留名额，不应在原位生成。",
+      "evidence": [
+        "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/SpawnTelegraph.java#L7-L13",
+        "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/SpawnTelegraph.java#L25-L40",
+        "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/Spawn.java#L39-L51",
+        "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/Spawn.java#L490-L519",
+        "https://github.com/MauriceBoendermaker/DodgeGame/blob/1f6987e8abf001154bca0dd5f53a34b1272726fa/src/Profile.java#L84-L110"
+      ]
+    },
+    {
+      "id": "perimeter",
+      "title": "给第一步留出空隙",
+      "track": "survival",
+      "system": "Godot 官方",
+      "source": "godotengine/godot-demo-projects",
+      "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.tscn#L30-L40",
+      "version": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "StartTimer.wait_time 为 2 s，结束才开始 MobTimer，后者间隔 0.5 s。周界随机取点，向内方向扰动 ±π/4，速度 150–250 px/s，角色默认 400 px/s。",
+      "condition": "由场景和事件推得首个常规入场约在开局 2.5 s。实际帧边界未测。",
+      "proposal": "在首个有效方向输入后启动计时。把首个光点放在出生点右侧 96 px，玩家以 240 px/s 移动，中心到达只需 24 步。两侧先出现预警，中间留出通路。",
+      "units": "96 px / 240 px/s / 24 步",
+      "webParams": {
+        "speedPxS": 240,
+        "distancePx": [
+          96,
+          480
+        ]
+      },
+      "control": "右移应先获得第一次真实拾取反馈，静止两秒不加分。比较首个目标在 96 与 480 px 的首次到达时间，分别为 0.4 和 2 s。",
+      "failure": "无输入不自动启动，未碰到目标不计分，首颗光点不与预警重叠。",
+      "check": "右移应先获得第一次真实拾取反馈，静止两秒不加分。比较首个目标在 96 与 480 px 的首次到达时间，分别为 0.4 和 2 s。 无输入不自动启动，未碰到目标不计分，首颗光点不与预警重叠。",
+      "evidence": [
+        "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.tscn#L30-L40",
+        "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.gd#L15-L20",
+        "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.gd#L24-L44",
+        "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/main.gd#L50-L57",
+        "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/dodge_the_creeps/player.gd#L5"
+      ]
+    },
+    {
+      "id": "camera-move",
+      "title": "旋转镜头后方向仍符合直觉",
+      "track": "third-person",
+      "system": "Godot",
+      "source": "gdquest-demos/godot-3d-mannequin",
+      "url": "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/States/Move.gd#L23-L42",
+      "version": "d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "Move 的 move_speed 为 10、max_speed 为 12 场景单位/s。用镜头基向量组合输入，长度超 1 时归一，再去掉竖直分量。rotation_speed_factor 为 10，乘帧间隔形成插值权重。SpringArm 长 4.5 场景单位。",
+      "condition": "这是移动状态的脚本初值，镜头俯仰可能缩短水平分量。没有把场景单位等同真实米。",
+      "proposal": "只取相机偏航构造地面前向和右向，组合后归一。4 格/s。初始前向为世界负 Z、右向为正 X，右转 90° 后前向为正 X。角色朝向独立平滑。",
+      "units": "4 格/s / 30 步 / 2 格",
+      "webParams": {
+        "tilesPerSecond": 4,
+        "sampleTicks": 30,
+        "yawDeg": [
+          0,
+          90
+        ]
+      },
+      "control": "同样按前 30 步，初始 ΔZ=−2 格，右转 90° 后 ΔX=2 格。按前加右也只走 2 格。",
+      "failure": "俯仰变化不改变平地速度。正反对按应停，不能归一化零向量导致位置无效。",
+      "check": "同样按前 30 步，初始 ΔZ=−2 格，右转 90° 后 ΔX=2 格。按前加右也只走 2 格。 俯仰变化不改变平地速度。正反对按应停，不能归一化零向量导致位置无效。",
+      "evidence": [
+        "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/States/Move.gd#L23-L42",
+        "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/States/Move.gd#L8-L12",
+        "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/States/Move.gd#L68-L78",
+        "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/Camera/CameraRig.tscn#L28-L34",
+        "https://github.com/gdquest-demos/godot-3d-mannequin/blob/d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a/godot/src/Player/Player.tscn#L25-L49"
+      ]
+    },
+    {
+      "id": "boom",
+      "title": "贴墙立即拉近，离墙平滑回远",
+      "track": "third-person",
+      "system": "Three.js",
+      "source": "m2-md/third-person-camera-rig-threejs",
+      "url": "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/occlusion.ts#L37-L45",
+      "version": "344746e2ccbf7c698e66b5c99f38e943c701fed8",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "相机初始期望距离 5，minDistance 为 1.2，padding 为 0.25，四向偏移探测半径 0.35，均为场景单位。遇阻立即取较短臂长，放开以 returnLambda 2.5 衰减回远。目标跟随另有刚度 140。",
+      "condition": "场景明确开启探测。returnLambda 以秒为时间基准，量纲推为 s⁻¹。刚度只作项目内系数。近墙不足最小距离需另作处理。",
+      "proposal": "按局部 4 格期望镜距计算，碰到墙面预留 0.2 格，当步收至安全长度。离开后每 12 步消去剩余差距的一半，不移动角色。近于 0.8 格时切近景并淡化前景。重开清平滑历史。",
+      "units": "4 格 / 安全余量 0.2 格 / 半衰期 12 步",
+      "webParams": {
+        "preferredTiles": 4,
+        "padTiles": 0.2,
+        "minComfortTiles": 0.8,
+        "recoveryHalfLifeTicks": 12
+      },
+      "control": "墙在 2.2 格时当步收至 2。无遮挡 12、24 步后分别回到 3、3.5。固定同一输入，镜头是否跟随不改变世界坐标。",
+      "failure": "极窄角不能强行将相机推过墙。传送后首帧重新探测，不带入旧位置。",
+      "check": "墙在 2.2 格时当步收至 2。无遮挡 12、24 步后分别回到 3、3.5。固定同一输入，镜头是否跟随不改变世界坐标。 极窄角不能强行将相机推过墙。传送后首帧重新探测，不带入旧位置。",
+      "evidence": [
+        "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/occlusion.ts#L37-L45",
+        "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/camera-rig.ts#L43-L53",
+        "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/camera-rig.ts#L56-L62",
+        "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/main.ts#L37",
+        "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/main.ts#L52-L60",
+        "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/main.ts#L180",
+        "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/orbit-state.ts#L14-L18",
+        "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/orbit-state.ts#L30",
+        "https://github.com/m2-md/third-person-camera-rig-threejs/blob/344746e2ccbf7c698e66b5c99f38e943c701fed8/src/jitter.ts#L11-L12"
+      ]
+    },
+    {
+      "id": "corners",
+      "title": "中心可见时也检查边角遮挡",
+      "track": "third-person",
+      "system": "Three.js",
+      "source": "yomotsu/camera-controls",
+      "url": "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts#L3266-L3296",
+      "version": "c51601107e266097edf6a9caa57bfa9eaa77427c",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "透视相机对 colliderMeshes 检查近裁面 4 角的平行射线，取最近距离限制相机半径。smoothTime 默认为 0.25 s，draggingSmoothTime 为 0.125 s。",
+      "condition": "空碰撞列表或正交相机不走该检查。平滑时间是控制器参数，不能当作遮挡收臂的完成时间。",
+      "proposal": "简化 3D 用中心加四角探测，取最短距离。2D 投影用角色剪影与前景覆盖相交判定，只降低挡住人物的前景透明度至 0.35。移动碰撞仍保留。",
+      "units": "5 个采样点 / 透明度 0.35",
+      "webParams": {
+        "probeCount": 5,
+        "obstructingOpacity": 0.35
+      },
+      "control": "同一低梁中心未命中、左上角距 1.7 格，单中心会保留 4 格，多点应缩到 1.5 格。退开后恢复，碰撞判定相同。",
+      "failure": "不能让同材质的其他屋顶一起透明，不能因视觉淡出穿过墙。",
+      "check": "同一低梁中心未命中、左上角距 1.7 格，单中心会保留 4 格，多点应缩到 1.5 格。退开后恢复，碰撞判定相同。 不能让同材质的其他屋顶一起透明，不能因视觉淡出穿过墙。",
+      "evidence": [
+        "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts#L3266-L3296",
+        "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts#L301-L304",
+        "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts#L2820-L2825",
+        "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts#L230-L240"
+      ]
+    },
+    {
+      "id": "orders",
+      "title": "慢作物也能按时交单",
+      "track": "harvest",
+      "system": "Unity",
+      "source": "MrGreenCheezz/FarmOnline",
+      "url": "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L497-L533",
+      "version": "fe927557ab6af6b303e6f0f8f8fa9bc0f8149491",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "WindowSeconds 为 21600 s，订单从窗口起点起算，寿命为窗口和最慢生长周期两倍中较长者。RewardFactor 1.75 倍，各行取整后求和。交单 PerOrder 为 20 XP。",
+      "condition": "列表维护时清理过期订单。TryFill 可见已交 ID 和库存检查，未见该方法内部再次校验过期时间。",
+      "proposal": "本地按轮模拟。每 3 轮开一组订单，有效期取 3 轮和最慢生长期的两倍中较大者。现售每件 4 币，交单 2 件得 12 币。提交时再查订单 ID、期限与库存，全部通过才扣料。",
+      "units": "3 轮 / 2 倍周期 / 1.5 倍收入",
+      "webParams": {
+        "refreshTurns": 3,
+        "lifeGrowthCycles": 2,
+        "baseCoins": 4,
+        "units": 2,
+        "bonusMultiplier": 1.5
+      },
+      "control": "第 0 轮生成、作物需 4 轮。第 7 轮交 2 件得 12 币，现售同量得 8 币。第 8 轮开始即过期。",
+      "failure": "库存少一件、跨过期边界的旧面板、重复提交同 ID，均保持库存和余额不变。",
+      "check": "第 0 轮生成、作物需 4 轮。第 7 轮交 2 件得 12 币，现售同量得 8 币。第 8 轮开始即过期。 库存少一件、跨过期边界的旧面板、重复提交同 ID，均保持库存和余额不变。",
+      "evidence": [
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L497-L533",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L131",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L137",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L187-L204",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmOrders.cs#L313-L350",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmExperience.cs#L18-L36"
+      ]
+    },
+    {
+      "id": "well",
+      "title": "扩井只增加上限，经验允许结转",
+      "track": "harvest",
+      "system": "Unity",
+      "source": "MrGreenCheezz/FarmOnline",
+      "url": "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs#L35-L47",
+      "version": "fe927557ab6af6b303e6f0f8f8fa9bc0f8149491",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "水井 BaseCapacity 6 桶，每级加 3 桶，SecondsPerCharge 为 7200 s/桶。经验 CostOf 按 40×等级^1.5 取整到十位，首三档 40、110、210 XP。MaxLevel 为 60。",
+      "condition": "项目采用经过时间和等级制。井未建时容量为 0，满井不积攒额外回复。",
+      "proposal": "新局 3 桶，攒满 6 XP 可扩到 5 桶，下一次需 10 XP。升级保留现有水量和溢出经验，每 2 轮补 1 桶。满井不积时，失败浇水退还。",
+      "units": "3→5 桶 / 6、10 XP / 2 轮",
+      "webParams": {
+        "capacityBuckets": [
+          3,
+          5
+        ],
+        "costXp": [
+          6,
+          10
+        ],
+        "turnsPerBucket": 2
+      },
+      "control": "从一级 0 XP 一次得 8 XP，二级余 2 XP，容量 5、水量仍 3。满井等 10 轮后用 1 桶，当轮不能立即补回。",
+      "failure": "重复点已浇地块不耗第二桶。升级不能刷满水，满级不再弹同一选项。",
+      "check": "从一级 0 XP 一次得 8 XP，二级余 2 XP，容量 5、水量仍 3。满井等 10 轮后用 1 桶，当轮不能立即补回。 重复点已浇地块不耗第二桶。升级不能刷满水，满级不再弹同一选项。",
+      "evidence": [
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs#L35-L47",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs#L70-L110",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs#L143-L148",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmWater.cs#L206-L226",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmExperience.cs#L18-L36",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmExperience.cs#L62-L73",
+        "https://github.com/MrGreenCheezz/FarmOnline/blob/fe927557ab6af6b303e6f0f8f8fa9bc0f8149491/Assets/Scripts/Farming/Runtime/Economy/FarmExperience.cs#L97-L138"
+      ]
+    },
+    {
+      "id": "batch",
+      "title": "原料不足时扩容可能更慢",
+      "track": "harvest",
+      "system": "TypeScript / Three.js",
+      "source": "barezbaban/mini-market-game",
+      "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/MachineSystem.ts#L55-L90",
+      "version": "4fc4d96e8c8a0750e31fa6d031a058832c170963",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "full 模式每批 2×机器等级件。一个实例 batchMs 为 6000 ms，bufferCapacity 为 24 件。equipmentSpeed 前 4 级每级乘 1.2，以后乘 1.06。machineSpeed 价从 180 币起，前四次倍率 1.8，再用 1.12，向上取整。",
+      "condition": "整批要求原料和空位同时足够。开工转入在制，完工转到成品。速度扩展表将上限改为 20 级，另有等级条件。",
+      "proposal": "同价二选一。基础 2 件/4 s，扩容后 4 件/4 s，提速后 2 件/3 s。加工只接整批，开工扣料，完工单次入库。",
+      "units": "4 件/4 s 对 2 件/3 s",
+      "webParams": {
+        "baseline": {
+          "units": 2,
+          "ticks": 240
+        },
+        "capacity": {
+          "units": 4,
+          "ticks": 240
+        },
+        "speed": {
+          "units": 2,
+          "ticks": 180
+        }
+      },
+      "control": "只有 2 件时扩容一直等料，提速 180 步出 2 件。有 4 件时在第 240 步扩容出 4 件，提速只出 2，另 2 件在制。",
+      "failure": "出货位不足不开工。未到期不得提前入库，满仓或重开不重复结算。",
+      "check": "只有 2 件时扩容一直等料，提速 180 步出 2 件。有 4 件时在第 240 步扩容出 4 件，提速只出 2，另 2 件在制。 出货位不足不开工。未到期不得提前入库，满仓或重开不重复结算。",
+      "evidence": [
+        "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/MachineSystem.ts#L55-L90",
+        "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/machines.ts#L2-L18",
+        "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/upgrades.ts#L103-L114",
+        "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/upgrades.ts#L447-L461",
+        "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/upgrades.ts#L495-L502"
+      ]
+    },
+    {
+      "id": "till",
+      "title": "营业额与可用现金分开",
+      "track": "harvest",
+      "system": "TypeScript / Three.js",
+      "source": "barezbaban/mini-market-game",
+      "url": "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/EconomySystem.ts#L40-L57",
+      "version": "4fc4d96e8c8a0750e31fa6d031a058832c170963",
+      "license": "MIT",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "deposit 累加柜台和销售总额，collect 才转余额并清柜台。cashCollectRadius 为 42 场景单位，离开到大于 67 才重新允许收取。",
+      "condition": "只检查已开放的收款点。进入内圈会消耗当前触发资格。",
+      "proposal": "柜台显示待领数额，距离不超过 1 格时收取，必须离开超过 1.5 格才重新触发。余额决定能否升级，销售总额只供展示。",
+      "units": "收取 ≤1 格 / 重新触发 >1.5 格",
+      "webParams": {
+        "collectAtMostTiles": 1,
+        "rearmAboveTiles": 1.5
+      },
+      "control": "售 6 后首次进圈余额 6。原地再售 4，余额仍 6。离开 1.5 格返回不变，1.51 格返回变为 10。",
+      "failure": "重复碰撞不多领。应收 10 而实收 6 时，不能购买价格 8 的升级。",
+      "check": "售 6 后首次进圈余额 6。原地再售 4，余额仍 6。离开 1.5 格返回不变，1.51 格返回变为 10。 重复碰撞不多领。应收 10 而实收 6 时，不能购买价格 8 的升级。",
+      "evidence": [
+        "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/EconomySystem.ts#L40-L57",
+        "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/data/gameConfig.ts#L10",
+        "https://github.com/barezbaban/mini-market-game/blob/4fc4d96e8c8a0750e31fa6d031a058832c170963/src/game/systems/CashCollectionSystem.ts#L34-L51"
+      ]
+    },
+    {
+      "id": "throughput",
+      "title": "多材料升级与产线瓶颈",
+      "track": "harvest",
+      "system": "JavaScript",
+      "source": "tobspr-games/shapez.io",
+      "url": "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/hub_goals.js#L289-L311",
+      "version": "8a79de5255fb6756f3a1d26579b1e9bc36e0c811",
+      "license": "GPL-3.0",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "普通吞吐规则中 beltSpeedItemsPerSecond 为 2 件/s，倍率初始为 1，前两次 fixedImprovements 各加 0.5。tierGrowth 为 2.5 倍，旧需求规整后与新材料合并。",
+      "condition": "常规模式推算 2→3→4 件/s。特殊模式另计，需求受难度乘数影响。不得将其当作实测整线产量。",
+      "proposal": "传送升级先需 3 份原料，再需 5 份原料和 2 份成品，先查齐后统一扣。三档输送能力 2、3、4 件/s。让玩家看到上游供给速度。",
+      "units": "2→3→4 件/s / 8 s",
+      "webParams": {
+        "itemsPerSecond": [
+          2,
+          3,
+          4
+        ],
+        "costs": [
+          {
+            "raw": 3,
+            "processed": 0
+          },
+          {
+            "raw": 5,
+            "processed": 2
+          }
+        ]
+      },
+      "control": "满供、空下游、连续运行 8 s，理论上限依次 16、24、32 件。上游每秒只供 1 件且无存量时均最多 8 件。",
+      "failure": "第二次只有 5 份原料和 1 份成品时整单拒绝，任何材料都不扣。",
+      "check": "满供、空下游、连续运行 8 s，理论上限依次 16、24、32 件。上游每秒只供 1 件且无存量时均最多 8 件。 第二次只有 5 份原料和 1 份成品时整单拒绝，任何材料都不扣。",
+      "evidence": [
+        "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/hub_goals.js#L289-L311",
+        "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/hub_goals.js#L107",
+        "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/hub_goals.js#L332-L359",
+        "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/hub_goals.js#L487-L492",
+        "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/regular.js#L66",
+        "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/regular.js#L80",
+        "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/regular.js#L108-L117",
+        "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/regular.js#L242-L272",
+        "https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/core/config.js#L82"
+      ]
+    },
+    {
+      "id": "edit-copy",
+      "title": "从一局操作进入单变量改版",
+      "track": "create",
+      "system": "Microsoft 官方",
+      "source": "microsoft/pxt-arcade",
+      "url": "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/docs/tutorials/chase-the-pizza.md#L675-L678",
+      "version": "1a039b58b3214e81e8ef7c4bb678722860fa17f1",
+      "license": "MIT（仓库根）",
+      "assetScope": "no-import",
+      "state": "proposal",
+      "path": null,
+      "observed": "官方教程最后的重叠事件加 1 分、移动目标并把倒计时重设为 3 s。官方分享说明允许查看代码并复制后编辑。",
+      "condition": "只参考事件与创作入口。教程没有提供前两秒真实操作时间或转化数据。",
+      "proposal": "计分事件后露出轻量的改版入口，不抢输入。作者主动进入后复制本局设置，保留种子、三参考次序和其余参数，仅改下一目标出现距离，允许返回原局。",
+      "units": "96→144 px / 24→36 步",
+      "webParams": {
+        "distancePx": [
+          96,
+          144
+        ],
+        "speedPxS": 240
+      },
+      "control": "同样按右，速度 240 px/s。复制后把中心距离从 96 改为 144 px，中心到达从 24 步变为 36 步。原局仍为 24 步。",
+      "failure": "改版前不得悄悄替换来源、修改原件或自动发布。未实现的参数只作建议，不能显示已生效。",
+      "check": "同样按右，速度 240 px/s。复制后把中心距离从 96 改为 144 px，中心到达从 24 步变为 36 步。原局仍为 24 步。 改版前不得悄悄替换来源、修改原件或自动发布。未实现的参数只作建议，不能显示已生效。",
+      "evidence": [
+        "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/docs/tutorials/chase-the-pizza.md#L675-L678",
+        "https://github.com/microsoft/pxt-arcade/blob/1a039b58b3214e81e8ef7c4bb678722860fa17f1/docs/share.md#L5-L7"
+      ]
+    }
+  ],
+  "xPosts": [
+    {
+      "url": "https://x.com/Gorden_Sun/status/2102941966556434610",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FGorden_Sun%2Fstatus%2F2102941966556434610",
+      "http": 200,
+      "author": "Gorden Sun",
+      "profile": "https://x.com/Gorden_Sun",
+      "date": "September 24, 2026",
+      "bodySha256": "8c59c2103d7ef7b7e58f8103bbc0c712b805efb99e7ff6685071732fd016eea6",
+      "kind": "作者项目自述",
+      "mediaRedirect": {
+        "http": 301,
+        "to": "https://twitter.com/Gorden_Sun/status/2102941966556434610/video/1",
+        "url": "https://t.co/yFuIDxNXxR"
+      },
+      "siteRedirect": {
+        "http": 301,
+        "to": "https://gordensun.github.io/last-firewall/",
+        "url": "https://t.co/Nfe1pnvYzl"
+      },
+      "sourceMatch": {
+        "repo": "gordensun/last-firewall",
+        "version": "a65922cddc8b8ce4d0712e6aea3aa6d14f70ae47",
+        "evidence": {
+          "path": "README.md",
+          "url": "https://github.com/gordensun/last-firewall/blob/a65922cddc8b8ce4d0712e6aea3aa6d14f70ae47/README.md",
+          "http": 200,
+          "sha256": "8faa7bdbd36b67a073ec85709dca75e5742d4704f947562af56cf701a9e5deb2",
+          "lines": 43,
+          "ranges": "3-6,18-22",
+          "links": [
+            "https://github.com/gordensun/last-firewall/blob/a65922cddc8b8ce4d0712e6aea3aa6d14f70ae47/README.md#L3-L6",
+            "https://github.com/gordensun/last-firewall/blob/a65922cddc8b8ce4d0712e6aea3aa6d14f70ae47/README.md#L18-L22"
+          ]
+        },
+        "license": "未确认，根目录未见许可证。仅核作品站地址和 README。"
+      },
+      "observed": "Gorden Sun 自述用 AI 制作弹幕生存作品。独立 README 提到了手机拖动和确认保护期，不能据此推断视频剪辑。",
+      "access": "官方 oEmbed 可见段落与媒体首跳已核，未播放或下载视频。",
+      "secondary": "https://github.com/theolundqvist/frontier-games/blob/main/data/games.yaml"
+    },
+    {
+      "url": "https://x.com/ishtianrev/status/2104034700771959210",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fishtianrev%2Fstatus%2F2104034700771959210",
+      "http": 200,
+      "author": "ishtian revee",
+      "profile": "https://x.com/ishtianrev",
+      "date": "September 27, 2026",
+      "bodySha256": "c58e014f4a4e4c4067819aca1cca0eb1bbe2d9770744871254b2137266b6a710",
+      "kind": "作者项目自述",
+      "mediaRedirect": {
+        "http": 301,
+        "to": "https://twitter.com/ishtianrev/status/2104034700771959210/video/1",
+        "url": "https://t.co/fb1ilbidxC"
+      },
+      "siteRedirect": {
+        "http": 301,
+        "to": "https://ishtian-revee.github.io/zig-zag-dash/",
+        "url": "https://t.co/oypNA2FfJd"
+      },
+      "sourceMatch": {
+        "repo": "ishtian-revee/zig-zag-dash",
+        "version": "5ab0ab0f7dad990178c7ca7c342b8d96a1cc8790",
+        "evidence": {
+          "path": "README.md",
+          "url": "https://github.com/ishtian-revee/zig-zag-dash/blob/5ab0ab0f7dad990178c7ca7c342b8d96a1cc8790/README.md",
+          "http": 200,
+          "sha256": "fbcd5fc3151c8e8d967cd2cb6a003f2c9152c0c49a974733cffd8fcb03576227",
+          "lines": 40,
+          "ranges": "3-8,19-25",
+          "links": [
+            "https://github.com/ishtian-revee/zig-zag-dash/blob/5ab0ab0f7dad990178c7ca7c342b8d96a1cc8790/README.md#L3-L8",
+            "https://github.com/ishtian-revee/zig-zag-dash/blob/5ab0ab0f7dad990178c7ca7c342b8d96a1cc8790/README.md#L19-L25"
+          ]
+        },
+        "license": "未确认，根目录未见许可证。仅核作品站地址和 README。"
+      },
+      "observed": "ishtian revee 自述发布单指操作的浏览器作品和宣传视频。README 确认点按改变方向。",
+      "access": "官方 oEmbed 可见段落与媒体首跳已核，未播放或下载视频。",
+      "secondary": "https://github.com/theolundqvist/frontier-games/blob/main/data/games.yaml"
+    },
+    {
+      "url": "https://x.com/xiaowo1800/status/2131716963684765983",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fxiaowo1800%2Fstatus%2F2131716963684765983",
+      "http": 200,
+      "author": "AI老黄",
+      "profile": "https://x.com/xiaowo1800",
+      "date": "December 12, 2026",
+      "bodySha256": "0c83685d25137c2989de7e017a326799ecacd2ba1ce2a02c2e338dbcffdd75fe",
+      "kind": "作者项目自述",
+      "mediaRedirect": {
+        "http": 301,
+        "to": "https://twitter.com/xiaowo1800/status/2131716963684765983/video/1",
+        "url": "https://t.co/Vl0mPPIA5d"
+      },
+      "siteRedirect": {
+        "http": 301,
+        "to": "https://windvale-ride.rubykoi29.chatgpt.site/",
+        "url": "https://t.co/oThwunVLOT"
+      },
+      "sourceMatch": null,
+      "observed": "AI老黄自述 3D 骑行作品受另一作者启发，每次拾取触发 2.8 s 顺风。未确认作者代码许可或实际持续时间。",
+      "access": "官方 oEmbed 可见段落与媒体首跳已核，未播放或下载视频。",
+      "secondary": "https://github.com/theolundqvist/frontier-games/blob/main/data/games.yaml"
+    },
+    {
+      "url": "https://x.com/xikhar/status/2123124656316219725",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fxikhar%2Fstatus%2F2123124656316219725",
+      "http": 200,
+      "author": "Shikhar",
+      "profile": "https://x.com/xikhar",
+      "date": "November 18, 2026",
+      "bodySha256": "7569b82b217fbcb1ba65bdf680a94e5c7cb5a428b7d654f341cf0f3c2ffa04ba",
+      "kind": "作者项目自述",
+      "mediaRedirect": {
+        "http": 301,
+        "to": "https://twitter.com/xikhar/status/2123124656316219725/video/1",
+        "url": "https://t.co/oRVFn4uruK"
+      },
+      "siteRedirect": null,
+      "sourceMatch": null,
+      "observed": "Shikhar 自述荒野探索项目可采木生火。没有源码链可确认具体扣料与时长。",
+      "access": "官方 oEmbed 可见段落与媒体首跳已核，未播放或下载视频。",
+      "secondary": "https://github.com/theolundqvist/frontier-games/blob/main/data/games.yaml"
+    }
+  ],
+  "hooks": [
+    {
+      "id": "hook-1",
+      "title": "俯视穿隙",
+      "recipe": "warning",
+      "original": "https://x.com/Gorden_Sun/status/2102941966556434610",
+      "state": "proposal",
+      "firstTwoSeconds": [
+        {
+          "startMs": 0,
+          "endMs": 500,
+          "action": "玩家正前方的两道预警留出一条通路，光点在缺口后方。"
+        },
+        {
+          "startMs": 500,
+          "endMs": 1400,
+          "action": "按方向穿隙，预警从细线收拢为边缘脉冲。"
+        },
+        {
+          "startMs": 1400,
+          "endMs": 2000,
+          "action": "碰到光点才亮起第一次计数，显示下次升级进度。"
+        }
+      ],
+      "edit": {
+        "label": "改预警长短",
+        "key": "warningTicks",
+        "before": 36,
+        "after": 48,
+        "mode": "用户主动复制后修改一项，仅设计建议"
+      },
+      "check": "只改预警持续步数。相同 seed 下显形晚 12 步，未移动者不得凭时间加分。"
+    },
+    {
+      "id": "hook-2",
+      "title": "单次转向",
+      "recipe": "edit-copy",
+      "original": "https://x.com/ishtianrev/status/2104034700771959210",
+      "state": "proposal",
+      "firstTwoSeconds": [
+        {
+          "startMs": 0,
+          "endMs": 500,
+          "action": "展示偏离当前路线的下一目标和一小段折线预览。"
+        },
+        {
+          "startMs": 500,
+          "endMs": 1400,
+          "action": "点按一次改变走向，实际运动轨迹出现在角色身后。"
+        },
+        {
+          "startMs": 1400,
+          "endMs": 2000,
+          "action": "穿过标记才给出短音效的视觉替代信号并留存路线。"
+        }
+      ],
+      "edit": {
+        "label": "改第一个弯",
+        "key": "turnDistancePx",
+        "before": 96,
+        "after": 144,
+        "mode": "用户主动复制后修改一项，仅设计建议"
+      },
+      "check": "固定速度后第一弯晚 12 步。未转向的对照应错过标记，不主动弹出编辑器。"
+    },
+    {
+      "id": "hook-3",
+      "title": "顺风滑行",
+      "recipe": "boom",
+      "original": "https://x.com/xiaowo1800/status/2131716963684765983",
+      "state": "proposal",
+      "firstTwoSeconds": [
+        {
+          "startMs": 0,
+          "endMs": 500,
+          "action": "画面前方偏右出现一股弯曲的风带，起点保持可见。"
+        },
+        {
+          "startMs": 500,
+          "endMs": 1400,
+          "action": "向右进入风带时地表掠过更快，掠过边缘则不触发。"
+        },
+        {
+          "startMs": 1400,
+          "endMs": 2000,
+          "action": "镜头随速度轻微拉远，显示剩余顺风时间。"
+        }
+      ],
+      "edit": {
+        "label": "改顺风时长",
+        "key": "boostTicks",
+        "before": 72,
+        "after": 108,
+        "mode": "用户主动复制后修改一项，仅设计建议"
+      },
+      "check": "同一入口使用 60 Hz 计时，第二版多 36 步。只拉镜头而位移不变应判失败。"
+    },
+    {
+      "id": "hook-4",
+      "title": "收获后立即看见用途",
+      "recipe": "orders",
+      "original": "https://x.com/xikhar/status/2123124656316219725",
+      "state": "proposal",
+      "firstTwoSeconds": [
+        {
+          "startMs": 0,
+          "endMs": 500,
+          "action": "营地亮度下降，需求标记清楚显示只缺一份燃料。"
+        },
+        {
+          "startMs": 500,
+          "endMs": 1400,
+          "action": "走过一根枯枝，拾取后背包增加 1。"
+        },
+        {
+          "startMs": 1400,
+          "endMs": 2000,
+          "action": "到达营地才消耗 1 份，灯光半径扩大并显示新需求。"
+        }
+      ],
+      "edit": {
+        "label": "改补给需求",
+        "key": "fuelNeeded",
+        "before": 1,
+        "after": 2,
+        "mode": "用户主动复制后修改一项，仅设计建议"
+      },
+      "check": "同样只带 1 份，需求为 2 时明确显示缺 1，先不扣料。补齐后一次入账。"
+    }
+  ],
+  "official": [
+    {
+      "url": "https://arcade.makecode.com/share",
+      "fact": "打开分享项目后可以查看代码并复制编辑。",
+      "applies": "edit-copy"
+    },
+    {
+      "url": "https://docs.godotengine.org/en/4.4/getting_started/first_2d_game/05.the_main_game_scene.html",
+      "fact": "官方入门教程说明独立的起步、计分和刷新计时器，具体数据见本次固定示例。",
+      "applies": "perimeter"
+    }
+  ],
+  "simulation": {
+    "queue": {
+      "test": "一次获得 11 XP 后的待选数、余量及逐次确认后的暂停状态",
+      "actual": [
+        2,
+        1,
+        true,
+        false
+      ],
+      "expected": [
+        2,
+        1,
+        true,
+        false
+      ]
+    },
+    "draft": {
+      "test": "半秒行程差、36 px 拾取与第 36 步保护的原档及升级档",
+      "actual": [
+        24,
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "expected": [
+        24,
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    "crowd": {
+      "test": "分段首次预警步、10 个在场加 1 个预警和满额时可新增数",
+      "actual": [
+        [
+          90,
+          672,
+          1254
+        ],
+        1,
+        0
+      ],
+      "expected": [
+        [
+          90,
+          672,
+          1254
+        ],
+        1,
+        0
+      ]
+    },
+    "warning": {
+      "test": "第 35 步、36 步安全、36 步靠近、起点不安全",
+      "actual": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "expected": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    "perimeter": {
+      "test": "匀速到达 96 和 480 px 目标中心所需步数",
+      "actual": [
+        24,
+        120
+      ],
+      "expected": [
+        24,
+        120
+      ]
+    },
+    "camera-move": {
+      "test": "朝前、右转后朝前、斜移长度和无输入",
+      "actual": [
+        [
+          0,
+          -2
+        ],
+        [
+          2,
+          0
+        ],
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          -2
+        ],
+        [
+          2,
+          0
+        ],
+        2,
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "boom": {
+      "test": "墙在 2.2 格、解除 12 步、24 步后的镜距",
+      "actual": [
+        2,
+        3,
+        3.5
+      ],
+      "expected": [
+        2,
+        3,
+        3.5
+      ]
+    },
+    "corners": {
+      "test": "横梁仅遮左上角，中心探测、五点探测镜距",
+      "actual": [
+        4,
+        1.5
+      ],
+      "expected": [
+        4,
+        1.5
+      ]
+    },
+    "orders": {
+      "test": "按时、过期、缺货、重复的剩余库存和新增币",
+      "actual": [
+        [
+          0,
+          12
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          12
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    "well": {
+      "test": "升级后桶容量、实际水量和剩余经验",
+      "actual": [
+        5,
+        3,
+        2
+      ],
+      "expected": [
+        5,
+        3,
+        2
+      ]
+    },
+    "batch": {
+      "test": "缺料 180 步、足料 240 步两路线及无空位。各组为原料、在制、成品",
+      "actual": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    "till": {
+      "test": "出售、入圈、再售、两次折返逐步余额",
+      "actual": [
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        10
+      ],
+      "expected": [
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        10
+      ]
+    },
+    "throughput": {
+      "test": "8 秒满供和每秒 1 件时的三档理论上限",
+      "actual": [
+        [
+          16,
+          24,
+          32
+        ],
+        [
+          8,
+          8,
+          8
+        ]
+      ],
+      "expected": [
+        [
+          16,
+          24,
+          32
+        ],
+        [
+          8,
+          8,
+          8
+        ]
+      ]
+    },
+    "edit-copy": {
+      "test": "原件、副本、原件的到达步数与种子一致性",
+      "actual": [
+        24,
+        36,
+        24,
+        true
+      ],
+      "expected": [
+        24,
+        36,
+        24,
+        true
+      ]
+    }
+  }
+}

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>山谷夜邮 · 排班实验</title>
+<style>
+:root{--ink:#183c39;--dim:#556b66;--mint:#dcf4df;--red:#984225;--amber:#f6bb65;--edge:#d0dcd4;--pale:#f3f6ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:940px;margin:0 auto;padding:24px 16px}
+header{color:#fff;position:relative;background:#143a3c;isolation:isolate;overflow:hidden;border-radius:23px;padding:28px}
+svg{position:absolute;inset:auto 0 0 auto;height:100%;z-index:-1}
+h1,h2,p{margin:0}
+h1{font:800 36px/1.4 'Microsoft YaHei',sans-serif;letter-spacing:.04em;margin:5px 0 3px}
+header small{color:#ffe3a6;font-weight:700;letter-spacing:.14em}
+h2{font-size:20px}
+nav,.controls,.stats,.crew,.set,.tabs,.duo,.track{display:flex;gap:9px}
+nav{margin:16px auto;max-width:460px}
+nav button,.controls button,.tabs button,.track>*{flex:1}
+button{padding:10px;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:1px solid #b9cec5;border-radius:13px;cursor:pointer;min-height:46px;touch-action:manipulation}
+button:disabled{color:#71807a;border-color:var(--edge);background:#f3f5f1;cursor:default}
+button[aria-pressed=true],.primary{background:#16574e;color:white;border-color:#16574e}
+button:enabled:hover{outline:2px solid #83b3a4;outline-offset:1px}
+button:focus-visible,summary:focus-visible{outline:3px solid #d57820;outline-offset:2px}
+button:enabled:active{transform:translateY(1px)}
+.panel{background:white;border:1px solid var(--edge);padding:20px;border-radius:20px;box-shadow:0 4px 14px #183c3905}
+.grid{display:grid;grid-template-columns:1.56fr 1fr;gap:12px;align-items:start}
+.stats{align-items:center;justify-content:space-between;flex-wrap:wrap}
+strong{color:#046454}
+.track{margin:14px 0 18px}
+.track>*{font-size:14px;padding:8px 3px;text-align:center;background:#f4f6f2;color:var(--dim);border-radius:9px}
+.track .current{background:#ffecbd;box-shadow:inset 0 -3px 0 #dd9125;color:#713f01}
+.track b{display:block;font-size:16px}
+.crew{margin:9px 0 12px}
+.crew article{flex:1;text-align:center;background:#f2f7f4;border-radius:12px;padding:10px 1px}
+small,.dim,footer,details{font-size:14px;color:var(--dim)}
+.bar{display:flex;margin:8px auto;gap:3px;width:80%}
+.bar i{height:7px;border-radius:4px;flex:1;background:#dae1df}
+.bar .full{background:#239179}
+.low .bar .full{background:#cf731e}
+.crew .low b,.bad,.bad strong{color:var(--red)}
+.set{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+.set button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:12px;font-size:16px;gap:4px}
+.set .all{grid-column:1/-1}
+.set button small{font-weight:500;color:inherit}
+.set b{font-size:14px}
+.set .good{background:#e5f6e7;border-color:#a0cfb6}
+.set .bad{background:#fff5eb;border-color:#e7d0bb}
+.box{border-radius:11px;padding:12px;margin:12px 0;background:#fff1cd}
+.good{background:#e1f5e6!important;color:#0b5745!important}
+.bad{background:#ffede3!important;color:var(--red)!important}
+.controls{margin:14px 0 0}
+.step{padding:12px 0;border-bottom:1px solid #e2e8e1}
+.step:last-of-type{border:0}
+.step small,.slot small{display:block;margin-top:3px}
+details{margin-top:12px;line-height:1.7}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+.tabs{flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{white-space:nowrap}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.slot{padding:10px 13px;margin:6px 0;border-radius:11px;line-height:1.45}
+.slot span{float:right;font-weight:700}
+.duo h2{margin-bottom:5px}
+.duo button{width:100%;margin-top:8px}
+footer{margin:15px 0;text-align:center}
+[hidden]{display:none!important}
+@media(min-width:701px) and (max-width:840px){.set button{flex-direction:column;gap:1px;padding:7px}.crew small{font-size:13px}}
+@media(max-width:700px){
+main{padding:10px}.grid{grid-template-columns:1fr}header,.panel{padding:14px;border-radius:16px}
+h1{font-size:28px}h2{font-size:18px}header p{font-size:14px;word-break:keep-all}
+svg{right:-15px;height:85%;max-width:85%;mask-image:linear-gradient(90deg,transparent 38%,#000 67%)}header p{max-width:66%}.crew,.set,.track,.duo{gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:14px;padding:7px}
+.set button{padding:9px;font-size:15px}
+.set button:not(.all){display:block;text-align:center}
+.set b{display:block}
+.duo{font-size:14px}.slot{padding:8px}.slot span{float:none;display:block}
+.duo h2{font-size:16px}.duo button{font-size:14px;padding:7px 2px}
+.duo small{font-size:13px}
+}
+@media(max-width:360px){.crew small,.track>*,.dim{font-size:13px}.set button{padding:7px 4px}.panel{padding:11px}.slot{padding:7px 5px}header p{max-width:60%}svg{right:-18px;height:80%}}
+@media(prefers-reduced-motion:no-preference){.trail{animation:wind 6s linear infinite}@keyframes wind{to{stroke-dashoffset:-70}}}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 440 160" aria-hidden="true">
+<circle cx="318" cy="65" r="39" fill="#ffd78c"/>
+<path fill="#306159" d="M0 160 130 85 175 112 258 43 331 108 395 51 440 87V160Z"/>
+<path fill="#a6d2bc" d="m225 71 33-28 32 28-29-11-5 7-7-6Z"/>
+<path fill="#0c2d30" d="M0 160 127 112 206 129 282 85 360 140 440 80V160Z"/>
+<path class="trail" d="M72 158Q105 71 223 95T370 57" fill="none" stroke="#ffd899" stroke-dasharray="6 8" stroke-width="2"/>
+<g transform="translate(356 44) rotate(-18)"><rect width="33" height="24" rx="3" fill="#fff6d2"/><path d="M2 3 16 14 31 3" fill="none" stroke="#c26d44" stroke-width="2"/></g>
+<path d="m276 121 20-15 20 15h-4v21h-31v-21Z" fill="#ea9962"/><path d="M276 121 296 106 316 121" fill="none" stroke="#ffe9b1" stroke-width="4"/><path fill="#ffe9ad" d="M286 125h8v8h-8zm13 0h7v17h-7z"/>
+<g fill="#d4f5dc"><circle cx="184" cy="39" r="2"/><circle cx="137" cy="61" r="2"/><circle cx="390" cy="19" r="1.7"/><circle cx="233" cy="20" r="1.4"/></g>
+</svg>
+<small>造场 · 排班实验 17</small><h1>山谷夜邮</h1><p>四夜内至少送达三趟，<wbr>末夜必须送达。</p>
+</header>
+<nav><button id="play">手动排班</button><button id="compare">同局对照</button></nav>
+<section id="game" class="grid">
+<div class="panel">
+<div class="stats" aria-live="polite"><h2 id="now"></h2><strong id="score"></strong></div>
+<div class="track" id="track"></div>
+<b>谁领航，谁掌灯？</b><div class="crew" id="crew"></div>
+<p class="dim">领航耗 2 格，掌灯耗 1 格，最低扣到 0。余 1 格时能力减 1，0 格必须休息。</p>
+<p class="dim" id="rest"></p>
+<div id="prompt" class="box" aria-live="polite"></div>
+<div id="menu" class="set"></div>
+<div class="controls"><button id="undo">撤一步</button><button id="restart">重开</button></div>
+</div>
+<aside class="panel"><h2>夜邮手记</h2><div id="history"></div>
+<details><summary>怎么看排班结果？</summary>每晚选一对搭档，左边的人领航，右边的人掌灯。两人的当晚能力加上承诺修正，达到门槛就送达。出发即消耗余力，失败也会累。不出勤才会恢复，最多 3 格。<br>夜邮手记记录行动后的余力。撤一步可以重新决定。重开恢复默认规则。</details>
+</aside></section>
+<section id="examples" class="panel" hidden>
+<div id="tabs" class="tabs"></div>
+<div class="box" id="notes"></div>
+<p class="dim">左边领航 → 右边掌灯。每夜标出合力 / 门槛，下方余力依次为青岚、小满、阿禾。</p>
+<div id="pair" class="duo" aria-live="polite"></div>
+</section>
+<footer>独立内测 · 仅影响本页 · 不保存进度</footer>
+</main>
+<script>
+'use strict'
+// 造场内部数值。每名队员有独立余力和连班次数，换岗位不消除疲劳。
+const staff=[
+  {id:'a',name:'青岚',guide:3,light:2},
+  {id:'b',name:'小满',guide:2,light:3},
+  {id:'c',name:'阿禾',guide:2,light:2}
+]
+const demand=[4,5,4,5]
+const lineups=['ab','ac','ba','bc','ca','cb']
+const label=id=>staff.find(p=>p.id===id)?.name
+function start(){
+  return {night:1,energy:[3,3,3],streak:[0,0,0],score:0,phase:'work',promise:null,verdict:null,last:false}
+}
+function options(s){
+  if(s.phase==='pledge')return ['yes','no']
+  if(s.phase!=='work')return []
+  return [...lineups.filter(pair=>staff.every((p,i)=>!pair.includes(p.id)||s.energy[i]>0)),'wait']
+}
+function check(s,key,flat){
+  const [lead,lamp]=key==='wait'?[]:key
+  const guide=staff.findIndex(p=>p.id===lead)
+  const light=staff.findIndex(p=>p.id===lamp)
+  const ability=(i,role)=>i<0?0:staff[i][role]-Number(s.energy[i]===1)
+  const g=ability(guide,'guide'),l=ability(light,'light')
+  const verdict=s.night===2?(s.promise?lead==='c'?'kept':'broken':'free'):null
+  const bonus=key==='wait'?0:verdict==='kept'?1:verdict==='broken'?-1:0
+  const strength=g+l+bonus,need=demand[s.night-1]
+  const success=strength>=need
+  const recovery=s.streak.map(k=>k>=2&&!flat?1:2)
+  const streak=[],energy=s.energy.map((v,i)=>{
+    const cost=i===guide?2:i===light?1:0
+    streak[i]=cost?s.streak[i]+1:0
+    return Math.max(0,Math.min(3,v+(cost?-cost:recovery[i])))
+  })
+  return {night:s.night,key,g,l,bonus,verdict,need,strength,success,recovery,energy,streak}
+}
+function take(s,key,{flat=false}={}){
+  const reject=why=>({ok:false,state:s,why})
+  if(s.phase==='won'||s.phase==='lost')return reject('已结算，重开才能再试')
+  if(s.phase==='pledge'){
+    if(key!=='yes'&&key!=='no')return reject('先回应阿禾')
+    return {ok:true,state:{...s,promise:key==='yes',phase:'work'},why:key==='yes'?'已答应阿禾领航':'按平常方式排班'}
+  }
+  if(!lineups.includes(key)&&key!=='wait')return reject('请给两个岗位安排不同的人')
+  if(!options(s).includes(key))return reject('余力为 0 的队员必须休息，换人或全队休整')
+  const r=check(s,key,flat)
+  const score=s.score+Number(r.success)
+  const phase=s.night===4?(score>=3&&r.success?'won':'lost'):s.night===1?'pledge':'work'
+  return {ok:true,round:r,why:key==='wait'?'停运休整':r.success?'送达':'未送达',
+    state:{night:s.night+1,energy:r.energy,streak:r.streak,score,phase,promise:s.night===2?null:s.promise,
+      verdict:r.verdict??s.verdict,last:r.success}}
+}
+function replay(actions,config={}){
+  let state=start()
+  const log=[]
+  for(const key of actions){
+    const r=take(state,key,config)
+    log.push({key,ok:r.ok,why:r.why,round:r.round})
+    state=r.state
+  }
+  return {state,log,choices:options(state)}
+}
+
+const scenarios=[
+  {title:'首夜换位',a:['ab','yes','cb','ac','ab'],b:['ba','yes','cb','ac','ab'],notes:'只交换第一夜的两个岗位，试着追踪小满的余力。'},
+  {title:'兑现承诺',a:['ba','yes','ca','bc','ab'],b:['ba','no','ca','bc','ab'],notes:'排班完全相同。第二夜阿禾领航，之前答应过可让配合多 1 点。'},
+  {title:'失约',a:['bc','no','ac','bc','ab'],b:['bc','yes','ac','bc','ab'],notes:'第二夜阿禾掌灯，不能算领航。若答应过，这一晚会少 1 点。'},
+  {title:'等一夜',a:['ab','yes','cb','wait','ac'],b:['ab','yes','cb','ab','ac'],notes:'两边各送三趟。第三夜继续出勤虽然送达，却会让领航员青岚在末夜缺 1 点。'},
+  {title:'恢复变慢',a:['ab','yes','ac','bc','ab'],b:['ab','yes','ac','bc','ab'],flatA:true,notes:'只改恢复规则。青岚连班两晚后歇一晚，恢复 2 点或 1 点，会改变末夜的领航能力。'},
+  {title:'趁夜出发',a:['ab','yes','ac','cb','ab'],b:['ab','yes','ac','wait','ab'],notes:'第二夜已失手，第三夜再停运就凑不够三趟。两边末夜都达标，只有继续出勤能过关。'}
+]
+
+const $=id=>document.getElementById(id)
+const put=(id,html)=>{$(id).innerHTML=html}
+let playing=new URLSearchParams(location.search).get('case')!=='compare'
+let actions=[],flat=false,example=0
+const titleOf=k=>k==='wait'?'全队休整':label(k[0])+' → '+label(k[1])
+const count=['一','二','三','四']
+const why=r=>({kept:'守诺 +1',broken:r.key==='wait'?'失约，停运不计分':'失约 −1',free:'未承诺'})[r.verdict]||''
+const badge=r=>r.success?'good':'bad'
+const response=k=>k==='yes'?'答应让阿禾领航':'不承诺'
+const delivery=r=>r.key==='wait'?'停运':r.success?'送达':'未送达'
+const explanation=r=>r.key==='wait'?'全队休整':r.g+' + '+r.l+(r.bonus>0?' + 1':r.bonus<0?' − 1':'')+' = '+r.strength+' / '+r.need
+function showGame(){
+  const {state:s,log}=replay(actions,{flat})
+  const rounds=log.flatMap(x=>x.round?[x.round]:[])
+  const done=s.phase==='won'||s.phase==='lost'
+  const win=s.phase==='won'
+  $('now').textContent=done?(win?'夜邮完成':'未达目标'):s.phase==='pledge'?'第一夜 · 回信':'第'+count[s.night-1]+'夜 · 需 '+demand[s.night-1]+' 点'
+  $('score').textContent='已送达 '+s.score+' 趟'
+  put('track',demand.map((d,i)=>{
+    const r=rounds[i]
+    return '<div class="'+(r?badge(r):i===rounds.length?'current':'')+'">第'+count[i]+'夜<b>'+(r?r.strength+' / ':'需 ')+d+'</b>'+(r?delivery(r):i===3?'必达':'')+'</div>'
+  }).join(''))
+  put('crew',staff.map((p,i)=>{
+    const v=s.energy[i],loss=v===1?1:0
+    const power=v?'领 '+(p.guide-loss)+' · 灯 '+(p.light-loss):'需要休息'
+    return '<article class="'+(v<=1?'low':'')+'"><b>'+p.name+' '+v+'</b><div class="bar">'+[1,2,3].map(n=>'<i class="'+(v>=n?'full':'')+'"></i>').join('')+'</div><b>'+power+'</b><br><small>连班 '+s.streak[i]+' 夜</small></article>'
+  }).join(''))
+  $('rest').textContent=flat?'对照规则 · 每歇一夜都回 2 格。':'歇一夜回 2 格，连续出勤至少两夜后只回 1 格。'
+  const prompt=$('prompt')
+  prompt.className='box'
+  let menu=''
+  if(done){
+    prompt.classList.add(win?'good':'bad')
+    prompt.textContent=win?'末夜准时送达，山谷收到了最后一封信。':!s.last?'末夜没有送达。撤一步换人，或提前让同伴歇一晚。':'总共少了 '+(3-s.score)+' 趟。撤回到失手的那晚再试。'
+    menu='<button class="all primary" data-kind="show">查看六组排班对照</button>'
+  }else if(s.phase==='pledge'){
+    prompt.innerHTML='<b>阿禾来信</b>　明晚能让我领航吗？<br>答应后，第二夜兑现得 1 点加成，失约少 1 点。掌灯不算领航。不承诺就没有修正。'
+    menu='<button class="primary" data-action="yes">答应阿禾</button><button data-action="no">不承诺</button>'
+  }else{
+    const recent=rounds.at(-1)
+    const note=recent?'<b>上夜'+delivery(recent)+(recent.verdict?' · '+why(recent):'')+'</b>　':''
+    prompt.innerHTML=note+(s.promise?'<b>已答应阿禾领航</b>，换人会失约。<br>':'')+'左领航 → 右掌灯。预估合力达到 '+demand[s.night-1]+' 点就能送达。'
+    for(const pair of lineups){
+      const {ok,round:r}=take(s,pair,{flat})
+      menu+='<button data-action="'+pair+'" '+(ok?'class="'+badge(r)+'"':'disabled')+'><span>'+titleOf(pair)+'</span><b>'+(ok?r.strength+' 点 · '+(r.success?'可送':'不足'):'余力为 0')+'</b></button>'
+    }
+    menu+='<button data-action="wait" class="all">全队休整 <small>停运一夜'+(s.promise?' · 失约':'')+'</small></button>'
+  }
+  put('menu',menu)
+  $('undo').disabled=!actions.length
+  put('history',log.map(({key,round:r})=>{
+    if(!r)return '<div class="step"><b>回信 · '+response(key)+'</b></div>'
+    return '<div class="step"><div class="stats"><b>第'+count[r.night-1]+'夜 · '+delivery(r)+'</b><strong>'+why(r)+'</strong></div><div>'+titleOf(key)+'</div><small>合力 '+explanation(r)+'</small><small>余力 '+staff.map((p,i)=>p.name+' '+r.energy[i]).join(' · ')+'</small></div>'
+  }).join('')||'<p class="step dim">每次排班后都能看到谁累了、谁恢复了。末夜需要 5 点，记得为它留人。</p>')
+}
+function showExamples(){
+  put('tabs',scenarios.map((s,i)=>'<button data-case="'+i+'" aria-pressed="'+(example===i)+'">'+s.title+'</button>').join(''))
+  const p=scenarios[example]
+  $('notes').textContent=p.notes
+  put('pair',['a','b'].map(key=>{
+    const log=replay(p[key],{flat:key==='a'&&!!p.flatA})
+    return '<div><h2>'+key.toUpperCase()+' · '+(log.state.phase==='won'?'完成':'未达标')+' '+log.state.score+' 趟</h2><small>'+response(p[key][1])+'<br>'+(key==='a'&&p.flatA?'休息固定回 2 格':'连班后回 1 格')+'</small>'+
+      log.log.filter(x=>x.round).map(({round:r})=>'<div class="slot '+badge(r)+'"><span>'+r.strength+' / '+r.need+' · '+delivery(r)+'</span><b>第'+count[r.night-1]+'夜</b><div>'+titleOf(r.key)+'</div><small>余力 '+r.energy.join(' · ')+'</small>'+(r.verdict?'<b>'+why(r)+'</b>':'')+'</div>').join('')+
+      '<button data-load="'+key+'">接手 '+key.toUpperCase()+' · 改末夜</button></div>'
+  }).join(''))
+}
+function render(){
+  $('play').setAttribute('aria-pressed',String(playing))
+  $('compare').setAttribute('aria-pressed',String(!playing))
+  $('game').hidden=!playing
+  $('examples').hidden=playing
+  if(playing)showGame()
+  else showExamples()
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button')
+  if(!button||button.disabled)return
+  const d=button.dataset
+  const active=document.activeElement===button
+  if(button.id==='play')playing=true
+  if(button.id==='compare'||d.kind==='show')playing=false
+  if(button.id==='undo')actions.pop()
+  if(button.id==='restart'){actions=[];flat=false}
+  if(d.case!==undefined)example=Number(d.case)
+  if(d.load){
+    const p=scenarios[example]
+    actions=p[d.load].slice(0,-1)
+    flat=!!p.flatA&&d.load==='a'
+    playing=true
+  }
+  if(d.action&&replay(actions,{flat}).choices.includes(d.action))actions.push(d.action)
+  render()
+  if(d.load||d.kind==='show')document.querySelector('nav').scrollIntoView()
+  if(active&&!button.isConnected){
+    const next=playing?$('menu').querySelector('button:enabled'):$('tabs').querySelector('[aria-pressed="true"]')
+    next?.focus({preventScroll:true})
+  }
+})
+render()</script>
+</html>

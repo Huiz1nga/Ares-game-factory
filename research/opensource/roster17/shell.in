@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>山谷夜邮 · 排班实验</title>
+<style>
+:root{--ink:#183c39;--dim:#556b66;--mint:#dcf4df;--red:#984225;--amber:#f6bb65;--edge:#d0dcd4;--pale:#f3f6ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:940px;margin:0 auto;padding:24px 16px}
+header{color:#fff;position:relative;background:#143a3c;isolation:isolate;overflow:hidden;border-radius:23px;padding:28px}
+svg{position:absolute;inset:auto 0 0 auto;height:100%;z-index:-1}
+h1,h2,p{margin:0}
+h1{font:800 36px/1.4 'Microsoft YaHei',sans-serif;letter-spacing:.04em;margin:5px 0 3px}
+header small{color:#ffe3a6;font-weight:700;letter-spacing:.14em}
+h2{font-size:20px}
+nav,.controls,.stats,.crew,.set,.tabs,.duo,.track{display:flex;gap:9px}
+nav{margin:16px auto;max-width:460px}
+nav button,.controls button,.tabs button,.track>*{flex:1}
+button{padding:10px;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:1px solid #b9cec5;border-radius:13px;cursor:pointer;min-height:46px;touch-action:manipulation}
+button:disabled{color:#71807a;border-color:var(--edge);background:#f3f5f1;cursor:default}
+button[aria-pressed=true],.primary{background:#16574e;color:white;border-color:#16574e}
+button:enabled:hover{outline:2px solid #83b3a4;outline-offset:1px}
+button:focus-visible,summary:focus-visible{outline:3px solid #d57820;outline-offset:2px}
+button:enabled:active{transform:translateY(1px)}
+.panel{background:white;border:1px solid var(--edge);padding:20px;border-radius:20px;box-shadow:0 4px 14px #183c3905}
+.grid{display:grid;grid-template-columns:1.56fr 1fr;gap:12px;align-items:start}
+.stats{align-items:center;justify-content:space-between;flex-wrap:wrap}
+strong{color:#046454}
+.track{margin:14px 0 18px}
+.track>*{font-size:14px;padding:8px 3px;text-align:center;background:#f4f6f2;color:var(--dim);border-radius:9px}
+.track .current{background:#ffecbd;box-shadow:inset 0 -3px 0 #dd9125;color:#713f01}
+.track b{display:block;font-size:16px}
+.crew{margin:9px 0 12px}
+.crew article{flex:1;text-align:center;background:#f2f7f4;border-radius:12px;padding:10px 1px}
+small,.dim,footer,details{font-size:14px;color:var(--dim)}
+.bar{display:flex;margin:8px auto;gap:3px;width:80%}
+.bar i{height:7px;border-radius:4px;flex:1;background:#dae1df}
+.bar .full{background:#239179}
+.low .bar .full{background:#cf731e}
+.crew .low b,.bad,.bad strong{color:var(--red)}
+.set{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+.set button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:12px;font-size:16px;gap:4px}
+.set .all{grid-column:1/-1}
+.set button small{font-weight:500;color:inherit}
+.set b{font-size:14px}
+.set .good{background:#e5f6e7;border-color:#a0cfb6}
+.set .bad{background:#fff5eb;border-color:#e7d0bb}
+.box{border-radius:11px;padding:12px;margin:12px 0;background:#fff1cd}
+.good{background:#e1f5e6!important;color:#0b5745!important}
+.bad{background:#ffede3!important;color:var(--red)!important}
+.controls{margin:14px 0 0}
+.step{padding:12px 0;border-bottom:1px solid #e2e8e1}
+.step:last-of-type{border:0}
+.step small,.slot small{display:block;margin-top:3px}
+details{margin-top:12px;line-height:1.7}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+.tabs{flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{white-space:nowrap}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.slot{padding:10px 13px;margin:6px 0;border-radius:11px;line-height:1.45}
+.slot span{float:right;font-weight:700}
+.duo h2{margin-bottom:5px}
+.duo button{width:100%;margin-top:8px}
+footer{margin:15px 0;text-align:center}
+[hidden]{display:none!important}
+@media(min-width:701px) and (max-width:840px){.set button{flex-direction:column;gap:1px;padding:7px}.crew small{font-size:13px}}
+@media(max-width:700px){
+main{padding:10px}.grid{grid-template-columns:1fr}header,.panel{padding:14px;border-radius:16px}
+h1{font-size:28px}h2{font-size:18px}header p{font-size:14px;word-break:keep-all}
+svg{right:-15px;height:85%;max-width:85%;mask-image:linear-gradient(90deg,transparent 38%,#000 67%)}header p{max-width:66%}.crew,.set,.track,.duo{gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:14px;padding:7px}
+.set button{padding:9px;font-size:15px}
+.set button:not(.all){display:block;text-align:center}
+.set b{display:block}
+.duo{font-size:14px}.slot{padding:8px}.slot span{float:none;display:block}
+.duo h2{font-size:16px}.duo button{font-size:14px;padding:7px 2px}
+.duo small{font-size:13px}
+}
+@media(max-width:360px){.crew small,.track>*,.dim{font-size:13px}.set button{padding:7px 4px}.panel{padding:11px}.slot{padding:7px 5px}header p{max-width:60%}svg{right:-18px;height:80%}}
+@media(prefers-reduced-motion:no-preference){.trail{animation:wind 6s linear infinite}@keyframes wind{to{stroke-dashoffset:-70}}}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 440 160" aria-hidden="true">
+<circle cx="318" cy="65" r="39" fill="#ffd78c"/>
+<path fill="#306159" d="M0 160 130 85 175 112 258 43 331 108 395 51 440 87V160Z"/>
+<path fill="#a6d2bc" d="m225 71 33-28 32 28-29-11-5 7-7-6Z"/>
+<path fill="#0c2d30" d="M0 160 127 112 206 129 282 85 360 140 440 80V160Z"/>
+<path class="trail" d="M72 158Q105 71 223 95T370 57" fill="none" stroke="#ffd899" stroke-dasharray="6 8" stroke-width="2"/>
+<g transform="translate(356 44) rotate(-18)"><rect width="33" height="24" rx="3" fill="#fff6d2"/><path d="M2 3 16 14 31 3" fill="none" stroke="#c26d44" stroke-width="2"/></g>
+<path d="m276 121 20-15 20 15h-4v21h-31v-21Z" fill="#ea9962"/><path d="M276 121 296 106 316 121" fill="none" stroke="#ffe9b1" stroke-width="4"/><path fill="#ffe9ad" d="M286 125h8v8h-8zm13 0h7v17h-7z"/>
+<g fill="#d4f5dc"><circle cx="184" cy="39" r="2"/><circle cx="137" cy="61" r="2"/><circle cx="390" cy="19" r="1.7"/><circle cx="233" cy="20" r="1.4"/></g>
+</svg>
+<small>造场 · 排班实验 17</small><h1>山谷夜邮</h1><p>四夜内至少送达三趟，<wbr>末夜必须送达。</p>
+</header>
+<nav><button id="play">手动排班</button><button id="compare">同局对照</button></nav>
+<section id="game" class="grid">
+<div class="panel">
+<div class="stats" aria-live="polite"><h2 id="now"></h2><strong id="score"></strong></div>
+<div class="track" id="track"></div>
+<b>谁领航，谁掌灯？</b><div class="crew" id="crew"></div>
+<p class="dim">领航耗 2 格，掌灯耗 1 格，最低扣到 0。余 1 格时能力减 1，0 格必须休息。</p>
+<p class="dim" id="rest"></p>
+<div id="prompt" class="box" aria-live="polite"></div>
+<div id="menu" class="set"></div>
+<div class="controls"><button id="undo">撤一步</button><button id="restart">重开</button></div>
+</div>
+<aside class="panel"><h2>夜邮手记</h2><div id="history"></div>
+<details><summary>怎么看排班结果？</summary>每晚选一对搭档，左边的人领航，右边的人掌灯。两人的当晚能力加上承诺修正，达到门槛就送达。出发即消耗余力，失败也会累。不出勤才会恢复，最多 3 格。<br>夜邮手记记录行动后的余力。撤一步可以重新决定。重开恢复默认规则。</details>
+</aside></section>
+<section id="examples" class="panel" hidden>
+<div id="tabs" class="tabs"></div>
+<div class="box" id="notes"></div>
+<p class="dim">左边领航 → 右边掌灯。每夜标出合力 / 门槛，下方余力依次为青岚、小满、阿禾。</p>
+<div id="pair" class="duo" aria-live="polite"></div>
+</section>
+<footer>独立内测 · 仅影响本页 · 不保存进度</footer>
+</main>
+<!--SCRIPT-->
+</html>

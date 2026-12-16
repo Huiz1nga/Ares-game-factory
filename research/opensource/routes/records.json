@@ -1,0 +1,1229 @@
+{
+  "batch": "Y",
+  "method": "公开仓主账号 + 仓名忽略大小写，排除旧主仓和已知别名。固定版本文本逐项核对，未执行上游。AI 只计 README 自述。",
+  "dedup": {
+    "prior": 355,
+    "new": 25,
+    "total": 380
+  },
+  "candidates": [
+    {
+      "id": "ship",
+      "source": "rudidev08/skyshift",
+      "author": "rudidev08",
+      "version": "40684e4a15c0823a29b3ce8335b622690f1e4df0",
+      "engine": "Web TS",
+      "kind": "模拟",
+      "axis": "货运",
+      "observed": "商船取货先判容量，货量除以舱容低于动态最低装载比例就不出发。",
+      "check": "固定货量与最低比例，只扩舱会降低装载率，未必让船出发。",
+      "limit": "最低比例会变化，非固定利润门槛。依赖见第三方声明。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/sim-trade-decision.ts",
+          "lines": 377,
+          "sha256": "76cf30e8f1c5498e3c96912c465e36b4c32f54c4b4320c4650df0f3144745347",
+          "url": "https://github.com/rudidev08/skyshift/blob/40684e4a15c0823a29b3ce8335b622690f1e4df0/src/sim-trade-decision.ts",
+          "range": "160-178",
+          "links": [
+            "https://github.com/rudidev08/skyshift/blob/40684e4a15c0823a29b3ce8335b622690f1e4df0/src/sim-trade-decision.ts#L160-L178"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 128,
+          "sha256": "05d3d0acbb3d96ded249e92bda805463a015117b3007c26cd1d2374b4d5ce244",
+          "url": "https://github.com/rudidev08/skyshift/blob/40684e4a15c0823a29b3ce8335b622690f1e4df0/README.md",
+          "range": "120-126",
+          "links": [
+            "https://github.com/rudidev08/skyshift/blob/40684e4a15c0823a29b3ce8335b622690f1e4df0/README.md#L120-L126"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE.md",
+          "lines": 21,
+          "sha256": "260311bfdb3f742360b6f4e47a881e587cfb1be88b9a51d40752f177c6277dca",
+          "url": "https://github.com/rudidev08/skyshift/blob/40684e4a15c0823a29b3ce8335b622690f1e4df0/LICENSE.md"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "cluster",
+      "source": "emollick/monument-brutalist-city-builder",
+      "author": "emollick",
+      "version": "7f37c9ef795b6328717931255e5c9f00d897da5b",
+      "engine": "Web TS",
+      "kind": "搭建沙盘",
+      "axis": "空间",
+      "observed": "建筑组成决定可选改造。群落高度达到 36 或模块密度不高于 2，会禁用拆分控件。",
+      "check": "群落密度取 3，高度从 35 加至 36，检查拆分操作从可选变为不可选。",
+      "limit": "只核控件资格，单位为模型内高度与密度，不能当作米。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/controlApplicability.ts",
+          "lines": 114,
+          "sha256": "fc84b97be5b0cc0bae6ecc72e61c4756b67084e7dc66e440756adfe6cd0a7414",
+          "url": "https://github.com/emollick/monument-brutalist-city-builder/blob/7f37c9ef795b6328717931255e5c9f00d897da5b/src/controlApplicability.ts",
+          "range": "31-47",
+          "links": [
+            "https://github.com/emollick/monument-brutalist-city-builder/blob/7f37c9ef795b6328717931255e5c9f00d897da5b/src/controlApplicability.ts#L31-L47"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "1e874cd26b3224b35fb497925a08ec5629dc925be1b2e997118408ae3b5ce161",
+          "url": "https://github.com/emollick/monument-brutalist-city-builder/blob/7f37c9ef795b6328717931255e5c9f00d897da5b/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "power",
+      "source": "dpmm99/Towngardia",
+      "author": "dpmm99",
+      "version": "23aabacf0b79e29274b6d96a4cef6c0f811a3bac",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "生产",
+      "observed": "需要道路的建筑未连路不能进入工作分支。开启用水规则后，供水时长占比映射到 0.5 至 1 的水效。",
+      "check": "同一批作坊断路会先受连通限制。接路后改供水，再看别的输入是否截断效率。",
+      "limit": "水效还要和维护、通电与投入共同计算。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/Building.ts",
+          "lines": 627,
+          "sha256": "90f584d3d14111a831ce76b9206500666ec6cffe1a0420dccd3492e3fa442b51",
+          "url": "https://github.com/dpmm99/Towngardia/blob/23aabacf0b79e29274b6d96a4cef6c0f811a3bac/src/game/Building.ts",
+          "range": "441-445",
+          "links": [
+            "https://github.com/dpmm99/Towngardia/blob/23aabacf0b79e29274b6d96a4cef6c0f811a3bac/src/game/Building.ts#L441-L445"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "ee441120828816eaa7097e64f07cd3a0b1f99fde66a0d89f0613d9bf1bacc32a",
+          "url": "https://github.com/dpmm99/Towngardia/blob/23aabacf0b79e29274b6d96a4cef6c0f811a3bac/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "jobs",
+      "source": "Maudfer/townBox",
+      "author": "Maudfer",
+      "version": "84c1ba4dc011b4815f7dec3afc636bd73c78a070",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "人员",
+      "observed": "岗位分由技能适配乘 8、减去住处到岗位的曼哈顿距离等项组成，同分按标识排序。",
+      "check": "固定其他项，适配多 1 但远 9 格会少 1 分，证明近路能改变派岗。",
+      "limit": "只比较模拟岗位。直角距离不体现绕障。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/app/game/economy/JobMarket.ts",
+          "lines": 303,
+          "sha256": "33edd83cb1c88e24cd242ea1c3a14941f8ee9ddf2bf0a4baeb6a2ab59ec8ecb3",
+          "url": "https://github.com/Maudfer/townBox/blob/84c1ba4dc011b4815f7dec3afc636bd73c78a070/src/app/game/economy/JobMarket.ts",
+          "range": "27-35,286-296",
+          "links": [
+            "https://github.com/Maudfer/townBox/blob/84c1ba4dc011b4815f7dec3afc636bd73c78a070/src/app/game/economy/JobMarket.ts#L27-L35",
+            "https://github.com/Maudfer/townBox/blob/84c1ba4dc011b4815f7dec3afc636bd73c78a070/src/app/game/economy/JobMarket.ts#L286-L296"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "643e0ce0ad8e74c3c57b5294ac3052cccbda6e6b4098e32ca815fcfa245920a9",
+          "url": "https://github.com/Maudfer/townBox/blob/84c1ba4dc011b4815f7dec3afc636bd73c78a070/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "garden",
+      "source": "emollick/capriccio",
+      "author": "emollick",
+      "version": "ca178c6b0e98a4d38e81c6bf39c8d87edc641a80",
+      "engine": "Web TS",
+      "kind": "搭建沙盘",
+      "axis": "空间",
+      "observed": "指定用途使选址分增加 2.4，最高分须超过 1.6。住宅落成后容量为 8 加每座成屋 4，花园会写入水源坐标。",
+      "check": "同一可建地选住宅或花园，分别比较人口上限与可用水源。",
+      "limit": "指定用途不保证立刻动工。README 自述使用 Claude Code。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/world/infill.ts",
+          "lines": 315,
+          "sha256": "d1e40bde152fb6a69362ce742e69304d59cf3658dad2843c0cb61b01f0f4b0d2",
+          "url": "https://github.com/emollick/capriccio/blob/ca178c6b0e98a4d38e81c6bf39c8d87edc641a80/src/world/infill.ts",
+          "range": "38-49,60-80,124-136",
+          "links": [
+            "https://github.com/emollick/capriccio/blob/ca178c6b0e98a4d38e81c6bf39c8d87edc641a80/src/world/infill.ts#L38-L49",
+            "https://github.com/emollick/capriccio/blob/ca178c6b0e98a4d38e81c6bf39c8d87edc641a80/src/world/infill.ts#L60-L80",
+            "https://github.com/emollick/capriccio/blob/ca178c6b0e98a4d38e81c6bf39c8d87edc641a80/src/world/infill.ts#L124-L136"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/game/requests.ts",
+          "lines": 132,
+          "sha256": "89e4ba2b79bb353a06c02b4b433d8d48fef1b51367ff3135d3bebc17fc2dcafc",
+          "url": "https://github.com/emollick/capriccio/blob/ca178c6b0e98a4d38e81c6bf39c8d87edc641a80/src/game/requests.ts",
+          "range": "35-44",
+          "links": [
+            "https://github.com/emollick/capriccio/blob/ca178c6b0e98a4d38e81c6bf39c8d87edc641a80/src/game/requests.ts#L35-L44"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 68,
+          "sha256": "f90061414f8f503a8408b5722250f308cef4cdd3298e7dd0aa856c7c6650900f",
+          "url": "https://github.com/emollick/capriccio/blob/ca178c6b0e98a4d38e81c6bf39c8d87edc641a80/README.md",
+          "range": "64-68",
+          "links": [
+            "https://github.com/emollick/capriccio/blob/ca178c6b0e98a4d38e81c6bf39c8d87edc641a80/README.md#L64-L68"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "1e874cd26b3224b35fb497925a08ec5629dc925be1b2e997118408ae3b5ce161",
+          "url": "https://github.com/emollick/capriccio/blob/ca178c6b0e98a4d38e81c6bf39c8d87edc641a80/LICENSE"
+        }
+      },
+      "aiSelfReport": true
+    },
+    {
+      "id": "resell",
+      "source": "soham2008xyz/trade-tycoon",
+      "author": "soham2008xyz",
+      "version": "4fcbeb7cd8d8b3adcc32b6d6f8bea5d0bc7f66b9",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "回收",
+      "observed": "建筑有数量且通过组内均衡出售检查才允许回收，返还建造费用的一半。",
+      "check": "有建筑也可能无法立即出售。比较同价但相邻资产等级分布不同的两组。",
+      "limit": "只抽象组内约束与折价，未复制棋盘、文字、品牌或卡面。",
+      "files": [
+        {
+          "http": 200,
+          "path": "packages/game-logic/src/property-actions.ts",
+          "lines": 229,
+          "sha256": "b530e8fa5478b093e89cd9b144177ebf3258037fb8432733d6d4c68916a2ca0b",
+          "url": "https://github.com/soham2008xyz/trade-tycoon/blob/4fcbeb7cd8d8b3adcc32b6d6f8bea5d0bc7f66b9/packages/game-logic/src/property-actions.ts",
+          "range": "110-136",
+          "links": [
+            "https://github.com/soham2008xyz/trade-tycoon/blob/4fcbeb7cd8d8b3adcc32b6d6f8bea5d0bc7f66b9/packages/game-logic/src/property-actions.ts#L110-L136"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "369a02ddca4ec9e3758f892eec85a45f30eb55e4e53ec33d61c7b7810bf289a5",
+          "url": "https://github.com/soham2008xyz/trade-tycoon/blob/4fcbeb7cd8d8b3adcc32b6d6f8bea5d0bc7f66b9/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "delivery",
+      "source": "matt-anthony/blue-truck-blast",
+      "author": "matt-anthony",
+      "version": "846320a7d005a10373d32250a82af5ede5835959",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "货运",
+      "observed": "精准交付基分 250，其他交付档位 150 或 100。精准档连续数达 3 时补时由 2 增至 4，剩时有上限。",
+      "check": "同档交付比较连续数 2 和 3，再在补时上限附近重复，不能把名义补时当实际增加。",
+      "limit": "时间只按该局计时器解释。项目注明底层与音频设计来源，不沿用。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/world.ts",
+          "lines": 870,
+          "sha256": "9ae5fb0ed61993028b0d60a8b428c7881f1f10b69bd6e3b8a38a0377909ce563",
+          "url": "https://github.com/matt-anthony/blue-truck-blast/blob/846320a7d005a10373d32250a82af5ede5835959/src/game/world.ts",
+          "range": "514-537",
+          "links": [
+            "https://github.com/matt-anthony/blue-truck-blast/blob/846320a7d005a10373d32250a82af5ede5835959/src/game/world.ts#L514-L537"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 27,
+          "sha256": "88aee274fa714c8581985aa99d719805b343d83e49be01efb0c060861fe96d68",
+          "url": "https://github.com/matt-anthony/blue-truck-blast/blob/846320a7d005a10373d32250a82af5ede5835959/README.md",
+          "range": "24-27",
+          "links": [
+            "https://github.com/matt-anthony/blue-truck-blast/blob/846320a7d005a10373d32250a82af5ede5835959/README.md#L24-L27"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "f4fa58badb3b88fca2c5fd966f5ae2ff48924323072254b87bd0fa7ff6bbe1ff",
+          "url": "https://github.com/matt-anthony/blue-truck-blast/blob/846320a7d005a10373d32250a82af5ede5835959/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "cafe",
+      "source": "davepeck/cats-and-dogs-restaurant",
+      "author": "davepeck",
+      "version": "8c08543d6aee25e73ae5d474e0889387379613e0",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "人员",
+      "observed": "服务数量在 0 至 15 间增长时，下一位顾客间隔线性从 8000 毫秒降至 4000 毫秒并取整。",
+      "check": "交付第 15 位以后间隔不再缩短。比较早交付与留出备餐时间。",
+      "limit": "README 自述协作编程。图片及音频来源另列，根许可文本采用 MIT 条款。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/main.ts",
+          "lines": 1140,
+          "sha256": "5f1588ee01a80fe82926235319e7cb3c5eb6f1a06c4061f375789e498f02fbc9",
+          "url": "https://github.com/davepeck/cats-and-dogs-restaurant/blob/8c08543d6aee25e73ae5d474e0889387379613e0/src/main.ts",
+          "range": "297-305",
+          "links": [
+            "https://github.com/davepeck/cats-and-dogs-restaurant/blob/8c08543d6aee25e73ae5d474e0889387379613e0/src/main.ts#L297-L305"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 20,
+          "sha256": "b156a0f254846ba9d77f5514c8fa216e71d6276bf75fce5ebc960258198a39ae",
+          "url": "https://github.com/davepeck/cats-and-dogs-restaurant/blob/8c08543d6aee25e73ae5d474e0889387379613e0/README.md",
+          "range": "3-11",
+          "links": [
+            "https://github.com/davepeck/cats-and-dogs-restaurant/blob/8c08543d6aee25e73ae5d474e0889387379613e0/README.md#L3-L11"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE.md",
+          "lines": 7,
+          "sha256": "2c551c82a6dc7b5973f9d7a802d8c55762a3a24bf092e9cfcc11fdfe4c4b487f",
+          "url": "https://github.com/davepeck/cats-and-dogs-restaurant/blob/8c08543d6aee25e73ae5d474e0889387379613e0/LICENSE.md"
+        }
+      },
+      "aiSelfReport": true
+    },
+    {
+      "id": "field",
+      "source": "polianachagas/FarmLand",
+      "author": "polianachagas",
+      "version": "3f7706f10031c95d5ecd73120a6c6b0b805cb27c",
+      "engine": "Godot",
+      "kind": "原型",
+      "axis": "货运",
+      "observed": "成熟后按作物入袋，进入销售区且满足角色方法检查后，三类按 5、8、10 币每件结算并清库存。",
+      "check": "各带一件进销售区应加 23 币，再进一次不能重复结。",
+      "limit": "这里只能确认整批清仓。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Scripts/growingzone.gd",
+          "lines": 77,
+          "sha256": "cfbfdafdae9ad7a737ba18433f3431d41811f8db1c63dba0bc6d82352fa50c97",
+          "url": "https://github.com/polianachagas/FarmLand/blob/3f7706f10031c95d5ecd73120a6c6b0b805cb27c/Scripts/growingzone.gd",
+          "range": "49-66",
+          "links": [
+            "https://github.com/polianachagas/FarmLand/blob/3f7706f10031c95d5ecd73120a6c6b0b805cb27c/Scripts/growingzone.gd#L49-L66"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Scripts/sell_zone.gd",
+          "lines": 22,
+          "sha256": "8956c8f555363a1f1a2f3a481021d06f6afe5e6230df9cfff0f5f0483caf3fc3",
+          "url": "https://github.com/polianachagas/FarmLand/blob/3f7706f10031c95d5ecd73120a6c6b0b805cb27c/Scripts/sell_zone.gd",
+          "range": "3-21",
+          "links": [
+            "https://github.com/polianachagas/FarmLand/blob/3f7706f10031c95d5ecd73120a6c6b0b805cb27c/Scripts/sell_zone.gd#L3-L21"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "c720bcb74a0d305b2d521030b66c0da7ce3a16aedf45a129195d491f7cc7864d",
+          "url": "https://github.com/polianachagas/FarmLand/blob/3f7706f10031c95d5ecd73120a6c6b0b805cb27c/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "seed",
+      "source": "JibblyC/CarrotCorner",
+      "author": "JibblyC",
+      "version": "fdcb7ce7a8242917d5571364ebbe72d9cb6c523b",
+      "engine": "Godot",
+      "kind": "原型",
+      "axis": "生产",
+      "observed": "播种扣 1 币。胡萝卜种子与幼苗各计时 2 秒，成熟、未收且无鸟时点击收 2 币。",
+      "check": "同一成熟时刻只改是否有鸟，资格不同。成功售出净增 1 币。",
+      "limit": "健康不足会失去作物。场景文件只读文本参数，不取贴图。",
+      "files": [
+        {
+          "http": 200,
+          "path": "scripts/ground.gd",
+          "lines": 64,
+          "sha256": "15f68f155cd5db72355b4d2f01e0851b0d0f2a86bfbd10f0f1ad58310a2ae785",
+          "url": "https://github.com/JibblyC/CarrotCorner/blob/fdcb7ce7a8242917d5571364ebbe72d9cb6c523b/scripts/ground.gd",
+          "range": "20-42",
+          "links": [
+            "https://github.com/JibblyC/CarrotCorner/blob/fdcb7ce7a8242917d5571364ebbe72d9cb6c523b/scripts/ground.gd#L20-L42"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "scripts/vegetable.gd",
+          "lines": 71,
+          "sha256": "48ccfd867546b6a62aedecde428b9b68412bfe84aa492be334f1ea2569709758",
+          "url": "https://github.com/JibblyC/CarrotCorner/blob/fdcb7ce7a8242917d5571364ebbe72d9cb6c523b/scripts/vegetable.gd",
+          "range": "28-48",
+          "links": [
+            "https://github.com/JibblyC/CarrotCorner/blob/fdcb7ce7a8242917d5571364ebbe72d9cb6c523b/scripts/vegetable.gd#L28-L48"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "scenes/carrot.tscn",
+          "lines": 19,
+          "sha256": "49bc5812f42c0c8b4abe6bc322d25cb01f43887fdaf6f7bdc1dc0986756174e4",
+          "url": "https://github.com/JibblyC/CarrotCorner/blob/fdcb7ce7a8242917d5571364ebbe72d9cb6c523b/scenes/carrot.tscn",
+          "range": "10-11,15-16",
+          "links": [
+            "https://github.com/JibblyC/CarrotCorner/blob/fdcb7ce7a8242917d5571364ebbe72d9cb6c523b/scenes/carrot.tscn#L10-L11",
+            "https://github.com/JibblyC/CarrotCorner/blob/fdcb7ce7a8242917d5571364ebbe72d9cb6c523b/scenes/carrot.tscn#L15-L16"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "c3c38ef02075c6dce90c1fed9eb757cc545354cdc47aca3147caac9a693cc8ca",
+          "url": "https://github.com/JibblyC/CarrotCorner/blob/fdcb7ce7a8242917d5571364ebbe72d9cb6c523b/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "water",
+      "source": "paulopottermarchi/farm-game",
+      "author": "paulopottermarchi",
+      "version": "aabc2749d13abff44ea8e71cddb4b17903b81a49",
+      "engine": "Unity",
+      "kind": "原型",
+      "axis": "生产",
+      "observed": "日结束推进田格。只有浇过的格才从 0 至 100 抽值，严格大于失败阈值才长一级。",
+      "check": "同一浇水格令抽值恰等于阈值，验证不会升阶。",
+      "limit": "失败阈值按格设置，不能推定固定概率。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Scripts/TimeController.cs",
+          "lines": 83,
+          "sha256": "c02b143b8d34bd707e8ca59e8cfec9371c0b26ddcfbda1afc2e8e19048b017e3",
+          "url": "https://github.com/paulopottermarchi/farm-game/blob/aabc2749d13abff44ea8e71cddb4b17903b81a49/Scripts/TimeController.cs",
+          "range": "41-68",
+          "links": [
+            "https://github.com/paulopottermarchi/farm-game/blob/aabc2749d13abff44ea8e71cddb4b17903b81a49/Scripts/TimeController.cs#L41-L68"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Scripts/GridInfo.cs",
+          "lines": 115,
+          "sha256": "c29ddfd5818de27a5fa94b19f72a553e1d74a6a3fdf331a1965d9648885f8d0d",
+          "url": "https://github.com/paulopottermarchi/farm-game/blob/aabc2749d13abff44ea8e71cddb4b17903b81a49/Scripts/GridInfo.cs",
+          "range": "52-79",
+          "links": [
+            "https://github.com/paulopottermarchi/farm-game/blob/aabc2749d13abff44ea8e71cddb4b17903b81a49/Scripts/GridInfo.cs#L52-L79"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "ad6ae60afb38d2bcfd9adbabb3138e31af1df9405f3e6dfaf73aa297381ebb64",
+          "url": "https://github.com/paulopottermarchi/farm-game/blob/aabc2749d13abff44ea8e71cddb4b17903b81a49/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "hold",
+      "source": "charkitch/time-in-transit",
+      "author": "charkitch",
+      "version": "a0fc061997269bcfc18cf20079b58614f0114e80",
+      "engine": "Web Rust",
+      "kind": "游戏",
+      "axis": "货运",
+      "observed": "买入同时检查整单现金和跨品类余舱，更新持货加权成本。卖出最多卖到现货数量。",
+      "check": "已有 2 件均价 10，余款 60，单价 20 买 3 件后均价 16。把余舱降到 2 验证整单拒绝。",
+      "limit": "只确认交易函数，不推断定价。素材另见 ASSET_LICENSES。",
+      "files": [
+        {
+          "http": 200,
+          "path": "engine/src/api_trading.rs",
+          "lines": 59,
+          "sha256": "acf1b9c629ad1cda0224d7869bcf646e064aac999d9ef5f2027e071de3c0d7be",
+          "url": "https://github.com/charkitch/time-in-transit/blob/a0fc061997269bcfc18cf20079b58614f0114e80/engine/src/api_trading.rs",
+          "range": "7-32,37-56",
+          "links": [
+            "https://github.com/charkitch/time-in-transit/blob/a0fc061997269bcfc18cf20079b58614f0114e80/engine/src/api_trading.rs#L7-L32",
+            "https://github.com/charkitch/time-in-transit/blob/a0fc061997269bcfc18cf20079b58614f0114e80/engine/src/api_trading.rs#L37-L56"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "ASSET_LICENSES.md",
+          "lines": 43,
+          "sha256": "e9c8f091be52f319d057d7c1a72400762fb452418106fc675bf3121bb07572be",
+          "url": "https://github.com/charkitch/time-in-transit/blob/a0fc061997269bcfc18cf20079b58614f0114e80/ASSET_LICENSES.md",
+          "range": "1-6",
+          "links": [
+            "https://github.com/charkitch/time-in-transit/blob/a0fc061997269bcfc18cf20079b58614f0114e80/ASSET_LICENSES.md#L1-L6"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "c59697e782bfe826f570424d7340dcb687b1eebacd157f40fe64bab8116164ff",
+          "url": "https://github.com/charkitch/time-in-transit/blob/a0fc061997269bcfc18cf20079b58614f0114e80/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "task",
+      "source": "viskakov/Farm",
+      "author": "viskakov",
+      "version": "6be7c1a64204d4f579fa71b1a5952b0a0f8330d3",
+      "engine": "Unity",
+      "kind": "原型",
+      "axis": "人员",
+      "observed": "待机或走路时能改派。拾取动画匹配且归一化进度达到 0.9 后，执行任务回调并切回待机。",
+      "check": "同一订单在走路和拾取中尝试改派。确认未到 90% 不提前发货。",
+      "limit": "动画进度不是 0.9 秒。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Assets/Scripts/Player/PlayerController.cs",
+          "lines": 88,
+          "sha256": "0ad82c946eefa205159d09a659b3aed5d8b9b07b0bd1de7d5d40b8623cf372c5",
+          "url": "https://github.com/viskakov/Farm/blob/6be7c1a64204d4f579fa71b1a5952b0a0f8330d3/Assets/Scripts/Player/PlayerController.cs",
+          "range": "79-86",
+          "links": [
+            "https://github.com/viskakov/Farm/blob/6be7c1a64204d4f579fa71b1a5952b0a0f8330d3/Assets/Scripts/Player/PlayerController.cs#L79-L86"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Assets/Scripts/FSM/States/Player/PickupState.cs",
+          "lines": 43,
+          "sha256": "51486ea2412b99ae24ed5164de8e13cbba8775e5c1f2d9c296470ae8c603cb72",
+          "url": "https://github.com/viskakov/Farm/blob/6be7c1a64204d4f579fa71b1a5952b0a0f8330d3/Assets/Scripts/FSM/States/Player/PickupState.cs",
+          "range": "18-30,37-40",
+          "links": [
+            "https://github.com/viskakov/Farm/blob/6be7c1a64204d4f579fa71b1a5952b0a0f8330d3/Assets/Scripts/FSM/States/Player/PickupState.cs#L18-L30",
+            "https://github.com/viskakov/Farm/blob/6be7c1a64204d4f579fa71b1a5952b0a0f8330d3/Assets/Scripts/FSM/States/Player/PickupState.cs#L37-L40"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "79c2ae0313c87218c1bcf427d62a6dcf8fc5d9e7998d02db96bbc0681ff257f4",
+          "url": "https://github.com/viskakov/Farm/blob/6be7c1a64204d4f579fa71b1a5952b0a0f8330d3/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "clock",
+      "source": "nova-denton-parry/farmsim-godot",
+      "author": "nova-denton-parry",
+      "version": "854612c2fe4fac732dd578e50278248cece21cdd",
+      "engine": "Godot",
+      "kind": "原型",
+      "axis": "生产",
+      "observed": "每游戏日 1440 分钟，默认每秒推进 5 游戏分钟，换日有独立信号。",
+      "check": "全天按默认速率需 288 秒。非午夜开始时第一段不足全天，不能多触发生产。",
+      "limit": "项目说明缺素材包，不能据此保证可运行。",
+      "files": [
+        {
+          "http": 200,
+          "path": "scripts/globals/day_night_cycle_manager.gd",
+          "lines": 58,
+          "sha256": "9d63bfadeb995b11ec0cee320d4dd2519f2d7a988a6c3aa4638b84d50b5b649c",
+          "url": "https://github.com/nova-denton-parry/farmsim-godot/blob/854612c2fe4fac732dd578e50278248cece21cdd/scripts/globals/day_night_cycle_manager.gd",
+          "range": "3-23,26-58",
+          "links": [
+            "https://github.com/nova-denton-parry/farmsim-godot/blob/854612c2fe4fac732dd578e50278248cece21cdd/scripts/globals/day_night_cycle_manager.gd#L3-L23",
+            "https://github.com/nova-denton-parry/farmsim-godot/blob/854612c2fe4fac732dd578e50278248cece21cdd/scripts/globals/day_night_cycle_manager.gd#L26-L58"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 119,
+          "sha256": "06ba5f2691eb8072a0f6f4aa95fdb94ab4b1fd9d942f104884618369849c98ff",
+          "url": "https://github.com/nova-denton-parry/farmsim-godot/blob/854612c2fe4fac732dd578e50278248cece21cdd/README.md",
+          "range": "64,113-115",
+          "links": [
+            "https://github.com/nova-denton-parry/farmsim-godot/blob/854612c2fe4fac732dd578e50278248cece21cdd/README.md#L64",
+            "https://github.com/nova-denton-parry/farmsim-godot/blob/854612c2fe4fac732dd578e50278248cece21cdd/README.md#L113-L115"
+          ]
+        }
+      ],
+      "license": {
+        "code": "GPL-3.0",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 674,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "url": "https://github.com/nova-denton-parry/farmsim-godot/blob/854612c2fe4fac732dd578e50278248cece21cdd/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "day",
+      "source": "nadia-nh/rc-godot-farm-rpg",
+      "author": "nadia-nh",
+      "version": "c80e6e85af60469b322f7cc696e8556bf0ee9438",
+      "engine": "Godot",
+      "kind": "原型",
+      "axis": "生产",
+      "observed": "常规每日行动预算 5，消耗后减少，换日补满。浇过的地块跨日清水并推进作物阶段。",
+      "check": "最后一次行动用于浇水或闲置，对比次日阶段。",
+      "limit": "绘图模式会绕过余量门槛。美术另列署名。",
+      "files": [
+        {
+          "http": 200,
+          "path": "scripts/game_manager.gd",
+          "lines": 119,
+          "sha256": "794c4178ba05e55ddd50dbe280e1c15fdfe88ab33a40ed46046fb9ab2475a702",
+          "url": "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/scripts/game_manager.gd",
+          "range": "30,55-63,85-95,106-114",
+          "links": [
+            "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/scripts/game_manager.gd#L30",
+            "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/scripts/game_manager.gd#L55-L63",
+            "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/scripts/game_manager.gd#L85-L95",
+            "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/scripts/game_manager.gd#L106-L114"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "scripts/crop_node.gd",
+          "lines": 57,
+          "sha256": "80fd0e6296d573c7029b13869e75bf8a1584ba7f9d509a45a9b7bf4c53b70938",
+          "url": "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/scripts/crop_node.gd",
+          "range": "17-38,46-51",
+          "links": [
+            "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/scripts/crop_node.gd#L17-L38",
+            "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/scripts/crop_node.gd#L46-L51"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 107,
+          "sha256": "9a4d333ffc1c2aaf043bd7ce40c3b0fe77d1f40a91b3bfc35c246995d4528b85",
+          "url": "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/README.md",
+          "range": "79-85",
+          "links": [
+            "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/README.md#L79-L85"
+          ]
+        }
+      ],
+      "license": {
+        "code": "GPL-3.0",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 674,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "url": "https://github.com/nadia-nh/rc-godot-farm-rpg/blob/c80e6e85af60469b322f7cc696e8556bf0ee9438/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "bank",
+      "source": "fishpondstudio/IndustryIdle",
+      "author": "fishpondstudio",
+      "version": "2f0cc5092ae1a4a6efd9d99aa07521e2d660666e",
+      "engine": "Web Cocos TS",
+      "kind": "游戏",
+      "axis": "回收",
+      "observed": "储能策略把容量倍率从 50 调到 150，每拍充电计算中的策略系数从 1 调至 0.5。",
+      "check": "同样短暂供电，调大容量可能反而少存电。长时供电才有机会填满。",
+      "limit": "倍率不等于总电量。README 提到非公开子模块，本次只看公开文本。",
+      "files": [
+        {
+          "http": 200,
+          "path": "assets/Script/CoreGame/Logic/Production.ts",
+          "lines": 736,
+          "sha256": "f562e722acabd85dafdd87da40fc9750e34a47cdafcb7d0590ae14f3b2a60ef5",
+          "url": "https://github.com/fishpondstudio/IndustryIdle/blob/2f0cc5092ae1a4a6efd9d99aa07521e2d660666e/assets/Script/CoreGame/Logic/Production.ts",
+          "range": "260-279",
+          "links": [
+            "https://github.com/fishpondstudio/IndustryIdle/blob/2f0cc5092ae1a4a6efd9d99aa07521e2d660666e/assets/Script/CoreGame/Logic/Production.ts#L260-L279"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 57,
+          "sha256": "af2f608190e634e976cfc25200324b1c8a1bd48a6de24d2c6904ae4d60ff778c",
+          "url": "https://github.com/fishpondstudio/IndustryIdle/blob/2f0cc5092ae1a4a6efd9d99aa07521e2d660666e/README.md",
+          "range": "39-41",
+          "links": [
+            "https://github.com/fishpondstudio/IndustryIdle/blob/2f0cc5092ae1a4a6efd9d99aa07521e2d660666e/README.md#L39-L41"
+          ]
+        }
+      ],
+      "license": {
+        "code": "GPL-3.0",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 674,
+          "sha256": "f817886ee6bb65ed3098a7987b1e9781653d15c71f85589ce0d2af663c66d373",
+          "url": "https://github.com/fishpondstudio/IndustryIdle/blob/2f0cc5092ae1a4a6efd9d99aa07521e2d660666e/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "green",
+      "source": "RaphaelBRENA/Connected-Greenhouse",
+      "author": "RaphaelBRENA",
+      "version": "255d506e3aa4cf34ad95ffee46cd7e850ae749f4",
+      "engine": "Godot C#",
+      "kind": "模拟",
+      "axis": "回收",
+      "observed": "LED 把照明费乘 0.7。满足湿度筛选的花盆按档计 0.96 或 1.45，照明、花盆与空调相加为日费。",
+      "check": "固定照明费用 10 货币单位，换灯节约 3，整站账单不会直接打七折。",
+      "limit": "日期回调中有半日累计分支，不能当成每次扣整日。",
+      "files": [
+        {
+          "http": 200,
+          "path": "serre-connectee/Scripts/AmeliorationInterface/UpgradePanel.cs",
+          "lines": 731,
+          "sha256": "92119fd301a6c4f24bc495a38615cefd7de64a9d37ce9ac8566cfd13832f5d7c",
+          "url": "https://github.com/RaphaelBRENA/Connected-Greenhouse/blob/255d506e3aa4cf34ad95ffee46cd7e850ae749f4/serre-connectee/Scripts/AmeliorationInterface/UpgradePanel.cs",
+          "range": "526-558,611-615,699-711",
+          "links": [
+            "https://github.com/RaphaelBRENA/Connected-Greenhouse/blob/255d506e3aa4cf34ad95ffee46cd7e850ae749f4/serre-connectee/Scripts/AmeliorationInterface/UpgradePanel.cs#L526-L558",
+            "https://github.com/RaphaelBRENA/Connected-Greenhouse/blob/255d506e3aa4cf34ad95ffee46cd7e850ae749f4/serre-connectee/Scripts/AmeliorationInterface/UpgradePanel.cs#L611-L615",
+            "https://github.com/RaphaelBRENA/Connected-Greenhouse/blob/255d506e3aa4cf34ad95ffee46cd7e850ae749f4/serre-connectee/Scripts/AmeliorationInterface/UpgradePanel.cs#L699-L711"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "e516b9d7ff0744eab618ddf29c24d518586f8546fb6237397e9ea2a2b9138b24",
+          "url": "https://github.com/RaphaelBRENA/Connected-Greenhouse/blob/255d506e3aa4cf34ad95ffee46cd7e850ae749f4/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "month",
+      "source": "elliotfontaine/untitled-farming-sim",
+      "author": "elliotfontaine",
+      "version": "c509cab1614eab245e5bc7a4c27034cfa318f7e8",
+      "engine": "Godot",
+      "kind": "原型",
+      "axis": "生产",
+      "observed": "月跳增长按 30 天乘温差、健康和土壤档位取整。健康系数 1 或 0.8，土壤比值在 1 至不足 3 取 0.8。",
+      "check": "固定正温差与健康，比较土壤比值 2.9 和 3。跨档会改成熟进度。",
+      "limit": "游戏抽象，分母须非零，不据此承诺收获掉落。",
+      "files": [
+        {
+          "http": 200,
+          "path": "world/world.gd",
+          "lines": 153,
+          "sha256": "8467b3dd1febc09a81d41bdbfa0b98a8707a2e154169743e398549c5423c1caa",
+          "url": "https://github.com/elliotfontaine/untitled-farming-sim/blob/c509cab1614eab245e5bc7a4c27034cfa318f7e8/world/world.gd",
+          "range": "52-81,104-127",
+          "links": [
+            "https://github.com/elliotfontaine/untitled-farming-sim/blob/c509cab1614eab245e5bc7a4c27034cfa318f7e8/world/world.gd#L52-L81",
+            "https://github.com/elliotfontaine/untitled-farming-sim/blob/c509cab1614eab245e5bc7a4c27034cfa318f7e8/world/world.gd#L104-L127"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "crops/crop.gd",
+          "lines": 186,
+          "sha256": "230d914e08e5031bc00675ead4a469555497b367ebe4a7f601fb6a4030c34f8c",
+          "url": "https://github.com/elliotfontaine/untitled-farming-sim/blob/c509cab1614eab245e5bc7a4c27034cfa318f7e8/crops/crop.gd",
+          "range": "52-59,112-133",
+          "links": [
+            "https://github.com/elliotfontaine/untitled-farming-sim/blob/c509cab1614eab245e5bc7a4c27034cfa318f7e8/crops/crop.gd#L52-L59",
+            "https://github.com/elliotfontaine/untitled-farming-sim/blob/c509cab1614eab245e5bc7a4c27034cfa318f7e8/crops/crop.gd#L112-L133"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "4421ab4f1d8e52151aa1455eb53a190b7577f308f5377fb020c43828e3ea849f",
+          "url": "https://github.com/elliotfontaine/untitled-farming-sim/blob/c509cab1614eab245e5bc7a4c27034cfa318f7e8/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "potato",
+      "source": "tanuu5/astra-potato-farm",
+      "author": "tanuu5",
+      "version": "88a0923b260a80f63d231fe230364a9701f1918a",
+      "engine": "Web JS",
+      "kind": "游戏",
+      "axis": "人员",
+      "observed": "同样收获数量，自己采产生待捡物，伙伴采直接入库存。补种检查格子和库存，成功扣 1。",
+      "check": "固定产出 2 个且初始库存 0，自己采后未捡与伙伴采后尝试立刻补种。",
+      "limit": "产出有随机性。README 自述 Claude Code，MIT 范围为代码和文本，商标不在内。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/Game.js",
+          "lines": 1331,
+          "sha256": "9ba5e677a95b962dbefaf1bd567ad4fb6261db0b890fe55cd02c21cd59fdcd02",
+          "url": "https://github.com/tanuu5/astra-potato-farm/blob/88a0923b260a80f63d231fe230364a9701f1918a/src/game/Game.js",
+          "range": "621-647,650-672,759-760",
+          "links": [
+            "https://github.com/tanuu5/astra-potato-farm/blob/88a0923b260a80f63d231fe230364a9701f1918a/src/game/Game.js#L621-L647",
+            "https://github.com/tanuu5/astra-potato-farm/blob/88a0923b260a80f63d231fe230364a9701f1918a/src/game/Game.js#L650-L672",
+            "https://github.com/tanuu5/astra-potato-farm/blob/88a0923b260a80f63d231fe230364a9701f1918a/src/game/Game.js#L759-L760"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 117,
+          "sha256": "6f6567070cb861cbc90428b3c254bf4e5d66e7743039647c45c862187bf37148",
+          "url": "https://github.com/tanuu5/astra-potato-farm/blob/88a0923b260a80f63d231fe230364a9701f1918a/README.md",
+          "range": "67-69,94-98,104-108",
+          "links": [
+            "https://github.com/tanuu5/astra-potato-farm/blob/88a0923b260a80f63d231fe230364a9701f1918a/README.md#L67-L69",
+            "https://github.com/tanuu5/astra-potato-farm/blob/88a0923b260a80f63d231fe230364a9701f1918a/README.md#L94-L98",
+            "https://github.com/tanuu5/astra-potato-farm/blob/88a0923b260a80f63d231fe230364a9701f1918a/README.md#L104-L108"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "07f4f160db3b244e123266196ee1837295e98e0f60d35e7fc121d1ae32ebd9a2",
+          "url": "https://github.com/tanuu5/astra-potato-farm/blob/88a0923b260a80f63d231fe230364a9701f1918a/LICENSE"
+        }
+      },
+      "aiSelfReport": true,
+      "aliases": [
+        "Theicd/ASTRAFARM"
+      ]
+    },
+    {
+      "id": "traffic",
+      "source": "nazariitaran/tiny-town-threejs-game",
+      "author": "nazariitaran",
+      "version": "5bed36d7c7aafad251a2042e0c242379477d4003",
+      "engine": "Web TS",
+      "kind": "搭建沙盘",
+      "axis": "空间",
+      "observed": "有出口道路数每满 6 块增加 1 辆目标车，上限 6。满夜密度减半，非零基础目标有下限 1。",
+      "check": "白天从 12 块拆到 11 块，目标 2 变 1。满夜两种都为 1。",
+      "limit": "目标值不等于已生成车辆。README 署名说明与 Claude 合作。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/life/TrafficSim.ts",
+          "lines": 1063,
+          "sha256": "e59a57aeffc99867f430008eff6a9a0b703a2e869ef89ad390d8e80b147433f5",
+          "url": "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/src/life/TrafficSim.ts",
+          "range": "47-48,273-287,295-302,493-502,1052-1056",
+          "links": [
+            "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/src/life/TrafficSim.ts#L47-L48",
+            "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/src/life/TrafficSim.ts#L273-L287",
+            "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/src/life/TrafficSim.ts#L295-L302",
+            "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/src/life/TrafficSim.ts#L493-L502",
+            "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/src/life/TrafficSim.ts#L1052-L1056"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/life/LifeSystem.ts",
+          "lines": 396,
+          "sha256": "14d68137f66cf8a814de3f4525c4e8cd1e85f7b288592489dddef6390676d302",
+          "url": "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/src/life/LifeSystem.ts",
+          "range": "71-72,208-216",
+          "links": [
+            "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/src/life/LifeSystem.ts#L71-L72",
+            "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/src/life/LifeSystem.ts#L208-L216"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 75,
+          "sha256": "aa5ca54bf5d84f7944675ede40a08b8bd099119dc8405fd945bae926deb44f8d",
+          "url": "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/README.md",
+          "range": "71",
+          "links": [
+            "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/README.md#L71"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "a6ed2a30b532fdd68f637c2e25ee5f955a7fe116cde32383b14f9a6c6fea86d0",
+          "url": "https://github.com/nazariitaran/tiny-town-threejs-game/blob/5bed36d7c7aafad251a2042e0c242379477d4003/LICENSE"
+        }
+      },
+      "aiSelfReport": true
+    },
+    {
+      "id": "crew",
+      "source": "kangkungmozzarella/crew-and-crop",
+      "author": "kangkungmozzarella",
+      "version": "16684a8944bfea52b68e80859bd0bb785e76ba6b",
+      "engine": "Web JS",
+      "kind": "游戏",
+      "axis": "人员",
+      "observed": "仓容 80 包含在途货物，满仓停采。摊位只按已入库的米木分别以 2 和 4 币售卖。",
+      "check": "已入库 40 米和 37 木，在途 3。摊售 228 币，在途仍占 3 格。",
+      "limit": "商人还有另一套价格。运行时出现 AI 字样不算开发自述。",
+      "files": [
+        {
+          "http": 200,
+          "path": "public/game.js",
+          "lines": 261,
+          "sha256": "fc354c2db989acd5955a28dec97ef703e85ba1a02a83ae2bf315f9cf4c9c6c44",
+          "url": "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/public/game.js",
+          "range": "11-12,28-30,84,110-119,161-165,184,202",
+          "links": [
+            "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/public/game.js#L11-L12",
+            "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/public/game.js#L28-L30",
+            "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/public/game.js#L84",
+            "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/public/game.js#L110-L119",
+            "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/public/game.js#L161-L165",
+            "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/public/game.js#L184",
+            "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/public/game.js#L202"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 82,
+          "sha256": "142cb93db2e7399e7b8abe2947541bd86edcb95b15a2cad9f1298a16750d8589",
+          "url": "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/README.md",
+          "range": "22-24",
+          "links": [
+            "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/README.md#L22-L24"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "8739fa2288a2de75620f681ba6662720f81ce180ac6ec12bb1b542c634a2370c",
+          "url": "https://github.com/kangkungmozzarella/crew-and-crop/blob/16684a8944bfea52b68e80859bd0bb785e76ba6b/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "hut",
+      "source": "paperhurts/net-profit",
+      "author": "paperhurts",
+      "version": "7edc25a321662ab2ad0c98ff18e1bc7d2e736e11",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "空间",
+      "observed": "建港小屋需 30 木和 1500 币，改变可用复出点。岛二后续棚屋另需 50 木与 3000 币。",
+      "check": "建港前后分别在岛边与家港附近比较复出点。远离新港时不能强制迁移。",
+      "limit": "只核复出位置和建设门槛，不推断货物保留。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/world/bases.ts",
+          "lines": 267,
+          "sha256": "829ac675044b359dcc9ae492f9acfc6ce243109b584769379c9707a169a68d5c",
+          "url": "https://github.com/paperhurts/net-profit/blob/7edc25a321662ab2ad0c98ff18e1bc7d2e736e11/src/world/bases.ts",
+          "range": "64-71,120-129,186-191,242-267",
+          "links": [
+            "https://github.com/paperhurts/net-profit/blob/7edc25a321662ab2ad0c98ff18e1bc7d2e736e11/src/world/bases.ts#L64-L71",
+            "https://github.com/paperhurts/net-profit/blob/7edc25a321662ab2ad0c98ff18e1bc7d2e736e11/src/world/bases.ts#L120-L129",
+            "https://github.com/paperhurts/net-profit/blob/7edc25a321662ab2ad0c98ff18e1bc7d2e736e11/src/world/bases.ts#L186-L191",
+            "https://github.com/paperhurts/net-profit/blob/7edc25a321662ab2ad0c98ff18e1bc7d2e736e11/src/world/bases.ts#L242-L267"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "11be37569338e6b35018985e5b5289ff7f912caa47b2e6de154a344519efbe84",
+          "url": "https://github.com/paperhurts/net-profit/blob/7edc25a321662ab2ad0c98ff18e1bc7d2e736e11/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "rescue",
+      "source": "scuzzar/TransferOrbit",
+      "author": "scuzzar",
+      "version": "8dd7d29ad45beb106c05462a42db927ddefebfcc",
+      "engine": "Web JS/TS",
+      "kind": "游戏",
+      "axis": "货运",
+      "observed": "非本地救援会推进 20、90、200 或兜底 60 天。超过期限每天少付 2 个百分点，最低 25%。",
+      "check": "离到期还有 10 天，若救援耗 20 天再交货且无额外延误，付款系数从 1 降到 0.8。",
+      "limit": "本地补给另算。MIT 覆盖游戏代码，art 目录另列。",
+      "files": [
+        {
+          "http": 200,
+          "path": "js/game/commands.ts",
+          "lines": 397,
+          "sha256": "f23e1022917e92097e0f92a3201271699e7e6f87709758556102cdfc7fcf2c5c",
+          "url": "https://github.com/scuzzar/TransferOrbit/blob/8dd7d29ad45beb106c05462a42db927ddefebfcc/js/game/commands.ts",
+          "range": "143-149,222-240",
+          "links": [
+            "https://github.com/scuzzar/TransferOrbit/blob/8dd7d29ad45beb106c05462a42db927ddefebfcc/js/game/commands.ts#L143-L149",
+            "https://github.com/scuzzar/TransferOrbit/blob/8dd7d29ad45beb106c05462a42db927ddefebfcc/js/game/commands.ts#L222-L240"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "js/game/state.ts",
+          "lines": 350,
+          "sha256": "6127155c5378ca97db738c700e4a492ff065586ec4f6eb9fa68a8b21ed35eda9",
+          "url": "https://github.com/scuzzar/TransferOrbit/blob/8dd7d29ad45beb106c05462a42db927ddefebfcc/js/game/state.ts",
+          "range": "57-58,84-85",
+          "links": [
+            "https://github.com/scuzzar/TransferOrbit/blob/8dd7d29ad45beb106c05462a42db927ddefebfcc/js/game/state.ts#L57-L58",
+            "https://github.com/scuzzar/TransferOrbit/blob/8dd7d29ad45beb106c05462a42db927ddefebfcc/js/game/state.ts#L84-L85"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 80,
+          "sha256": "413806b7f49c91a53118fba647c2a1c6d0de59630bc62ba6f5184cd63acaa0ac",
+          "url": "https://github.com/scuzzar/TransferOrbit/blob/8dd7d29ad45beb106c05462a42db927ddefebfcc/README.md",
+          "range": "77-80",
+          "links": [
+            "https://github.com/scuzzar/TransferOrbit/blob/8dd7d29ad45beb106c05462a42db927ddefebfcc/README.md#L77-L80"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "d72f502e7da24b20103c4d2cd34b35c17a939337510a6fc222f3438df872085a",
+          "url": "https://github.com/scuzzar/TransferOrbit/blob/8dd7d29ad45beb106c05462a42db927ddefebfcc/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "quay",
+      "source": "MrCull/shipping-container-sims",
+      "author": "MrCull",
+      "version": "f7be805c06085e47098f4b202a5a4f80e2531312",
+      "engine": "Web TS",
+      "kind": "模拟",
+      "axis": "货运",
+      "observed": "出口箱在码头暂存未得装船收入，装上船位才计 150。配置中的正面吊移动成本为 10。",
+      "check": "先只移到岸侧，查装船收入仍为 0，再完成船位投放。",
+      "limit": "单项收入不是净利，合集只计一个主仓。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/sims/box-empire/modules/config.ts",
+          "lines": 236,
+          "sha256": "e0be8e58404ffea41bdfef0897eb0793585ce07f725d763de2bd6bdb84174644",
+          "url": "https://github.com/MrCull/shipping-container-sims/blob/f7be805c06085e47098f4b202a5a4f80e2531312/src/sims/box-empire/modules/config.ts",
+          "range": "100-103",
+          "links": [
+            "https://github.com/MrCull/shipping-container-sims/blob/f7be805c06085e47098f4b202a5a4f80e2531312/src/sims/box-empire/modules/config.ts#L100-L103"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/sims/box-empire/modules/operations/jobCompletion.ts",
+          "lines": 181,
+          "sha256": "b8bd4e089914c549ff1ac804c68345845b8fb81624b6e8b1003b3f35dc7987b2",
+          "url": "https://github.com/MrCull/shipping-container-sims/blob/f7be805c06085e47098f4b202a5a4f80e2531312/src/sims/box-empire/modules/operations/jobCompletion.ts",
+          "range": "145-176",
+          "links": [
+            "https://github.com/MrCull/shipping-container-sims/blob/f7be805c06085e47098f4b202a5a4f80e2531312/src/sims/box-empire/modules/operations/jobCompletion.ts#L145-L176"
+          ]
+        }
+      ],
+      "license": {
+        "code": "GPL-3.0",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 674,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "url": "https://github.com/MrCull/shipping-container-sims/blob/f7be805c06085e47098f4b202a5a4f80e2531312/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    },
+    {
+      "id": "sort",
+      "source": "GabrFelps/Recycling-Mat",
+      "author": "GabrFelps",
+      "version": "a82958229a36268e6d0d6c2d96f32d4b7f937e2d",
+      "engine": "Godot",
+      "kind": "游戏",
+      "axis": "回收",
+      "observed": "到托盘后计时 5 秒。横移 32 像素，正确分类得 10，错投扣 5。",
+      "check": "同一件材料走不同出口，差额 15。另测不投到超时。",
+      "limit": "键盘逻辑还受倾斜传感器路径影响，网页应独立计算按钮边沿。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Scripts/Residue.gd",
+          "lines": 143,
+          "sha256": "3819047fc97311033760ca07cb17e0a8055fc8f48e517161f73d888c636d11f4",
+          "url": "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/Scripts/Residue.gd",
+          "range": "30-43,46-78,84-114,124-139",
+          "links": [
+            "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/Scripts/Residue.gd#L30-L43",
+            "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/Scripts/Residue.gd#L46-L78",
+            "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/Scripts/Residue.gd#L84-L114",
+            "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/Scripts/Residue.gd#L124-L139"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Scenes/MainLevel.tscn",
+          "lines": 651,
+          "sha256": "ed75e938b268eb047dcc9494da9934ac5969ad8f926a342e1f2370d6190e61ab",
+          "url": "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/Scenes/MainLevel.tscn",
+          "range": "598-599,651",
+          "links": [
+            "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/Scenes/MainLevel.tscn#L598-L599",
+            "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/Scenes/MainLevel.tscn#L651"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Scripts/mainLevel.gd",
+          "lines": 42,
+          "sha256": "8c04f3c28f9ec312150c9ae45c2852750fc11813888a658388cc9679f513e337",
+          "url": "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/Scripts/mainLevel.gd",
+          "range": "31-42",
+          "links": [
+            "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/Scripts/mainLevel.gd#L31-L42"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "314df823c58d116a54d5947590a03f76de2ab34f103e5698c976339d51f91585",
+          "url": "https://github.com/GabrFelps/Recycling-Mat/blob/a82958229a36268e6d0d6c2d96f32d4b7f937e2d/LICENSE"
+        }
+      },
+      "aiSelfReport": false
+    }
+  ]
+}

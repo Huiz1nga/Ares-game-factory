@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>潮灯渡口 · 造场实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--deep:#122939;--blue:#235264;--sea:#096963;--mint:#cff2dc;--paper:#fffef8;--grey:#506575;--edge:#cad8d9;--gold:#ffce77;--red:#973b22}
+body{margin:0;background:#e7efed;color:var(--deep);font:16px/1.56 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:auto;max-width:930px;padding:20px}
+button{border:1px solid #b2c9cc;background:var(--paper);border-radius:13px;padding:10px 14px;font:inherit;min-height:46px;font-weight:650;cursor:pointer;color:inherit;touch-action:manipulation}
+button[aria-pressed=true],.primary{background:var(--deep);color:#fff;border-color:var(--deep)}
+button:hover:enabled{box-shadow:0 0 0 2px #479594}
+button:focus-visible{outline:3px solid #d77916;outline-offset:2px}
+button:disabled{opacity:.56;cursor:default}
+[hidden]{display:none!important}
+header{position:relative;isolation:isolate;background:#102c41;color:white;padding:25px 28px;height:164px;border-radius:23px;overflow:hidden}
+header svg{position:absolute;z-index:-1;right:0;bottom:0;height:100%;width:auto}
+h1,h2,h3,p{margin:0}
+h1{font:800 36px/1.5 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:.065em}
+h2{font-size:22px;line-height:1.45}
+h3{font-size:17px}
+header p{color:#d1eeed}
+header b{color:var(--gold);font-size:13px;letter-spacing:.15em}
+nav,.bar,.row,.tabs,.status,.meter{display:flex;gap:10px;align-items:center}
+nav,.bar,.tabs{margin:14px 0}
+nav{max-width:460px;margin-inline:auto}
+nav button,.bar button,.tabs button{flex:1}
+.row{justify-content:space-between;flex-wrap:wrap}
+.grid,.actions,.panes{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;align-items:start}
+.actions,.panes{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}
+.card,.pane{border:1px solid var(--edge);border-radius:18px;background:var(--paper);padding:20px}
+.dim,small,footer{font-size:14px;color:var(--grey)}
+footer{text-align:center;margin:16px 0}
+.status{margin:12px 0;flex-wrap:wrap;gap:7px}
+.status span,.tag{padding:5px 9px;background:#e5edee;border-radius:9px;font-size:14px;font-weight:650}
+.status .on,.win{background:var(--mint);color:#005c52}
+.status .hold,.tag{background:#fff1cc;color:#684003}
+.meter{gap:4px;flex-wrap:wrap;font-weight:bold;margin-top:6px}
+.meter i{width:19px;height:16px;border-radius:4px;background:#1b8a7a}
+.meter .off{background:#dde5e4}
+.meter .reserved{background:repeating-linear-gradient(115deg,#ffcc70 0 5px,#e49246 5px 8px)}
+.meter strong{margin-left:7px;font-size:15px}
+.box{padding:12px;background:#eff4ee;border-radius:12px;margin:12px 0}
+.box.info{background:#e0f2ef;color:#145650}
+.bad,.warn{color:var(--red);background:#ffeadc}
+.warn{padding:5px 7px;border-radius:7px;font-size:14px;margin-top:6px}
+.action{display:flex;flex-direction:column;gap:5px;text-align:left;padding:12px;line-height:1.5;min-height:112px;position:relative}
+.action[aria-pressed=true]{background:#ddf5e7;color:var(--deep);box-shadow:inset 0 0 0 1px #148278;border-color:#148278}
+.action.locked{background:#f1f1e9;border-style:dashed}
+.action.locked[aria-pressed=true]{background:#fff0de;border-color:#b66024;box-shadow:inset 0 0 0 1px #b66024}
+.action b{font-size:18px}
+.action span{font-size:14px;font-weight:500;color:#405563}
+.action em{font-size:13px;color:var(--sea);font-style:normal;font-weight:bold}
+.action .block{font-weight:650;color:var(--red)}
+.action .mark{margin-top:auto}
+.go{width:100%;padding:13px;margin-top:12px}
+.steps{padding:12px 0;border-bottom:1px solid #d8e2df;line-height:1.6}
+.steps:last-child{border:0}
+aside small,.steps b{display:block}
+aside p{margin:9px 0}
+.pane{background:white;display:flex;flex-direction:column;padding:14px}
+.pane .box{flex-grow:1}
+.pane small{display:block}
+.pane .meter i{width:14px;height:13px}
+.tabs{margin-top:0}
+.track{background:#eef3f3;border-radius:10px;padding:9px;margin:10px 0;font-size:14px}
+#pairControls .primary{background:#12695f;border-color:#12695f}
+#pairControls button{font-size:16px}
+#stats{font-size:14px;color:#426371}
+#helper{margin-top:12px}
+@media(max-width:820px){
+header svg{right:-80px;mask-image:linear-gradient(90deg,transparent 10%,#000 46%)}
+.grid{grid-template-columns:1.6fr 1fr}
+}
+@media(max-width:700px){
+.grid{grid-template-columns:1fr}.card{padding:14px}
+main{padding:10px}header{padding:16px;height:144px}h1{font-size:29px}
+h2{font-size:19px}header p{font-size:14px;max-width:49%;line-height:1.4}
+header svg{height:91%;right:-69px;mask-image:linear-gradient(90deg,transparent 30%,#000 62%)}
+nav{margin:10px 0}button{padding:9px}
+.tabs button{font-size:14px;line-height:1.45;padding:6px 12px}
+.panes,.actions,.tabs,.bar{gap:7px}
+.pane{padding:9px;border-radius:12px;font-size:14px}
+.pane .box,.track{padding:7px}
+.pane .status{display:block;margin:4px 0}
+.pane .status span{display:block;margin-top:4px;padding:3px 5px;font-size:13px}
+.pane .meter strong{margin-left:0;display:block;width:100%;font-size:14px}
+.pane .meter i{width:13px;height:11px}
+.pane small,.track,.dim{font-size:13px}
+.action{padding:10px}
+.action b{font-size:16px}
+.pane h3{font-size:16px}
+#pairControls button{font-size:14px;padding:7px 4px}
+#pairControls{margin:8px 0}
+}
+@media(max-width:415px){header svg{right:-73px;height:82%}.tabs button{padding:6px 10px}.card{padding:11px}.action{padding:8px}.pane{padding:7px}}
+@media(max-width:355px){header svg{height:71%;right:-69px}header p{max-width:57%}.tabs button{padding:6px}.action span{font-size:13px}.pane button{font-size:14px;padding:7px 3px}.track{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){#boat{animation:bob 3.1s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-3px)}}}
+</style>
+<main>
+<header><b>造场实验　18</b><h1>潮灯渡口</h1><p>选一位乘客，留足船电，<wbr>把人送到对岸。</p>
+<svg aria-hidden="true" viewBox="0 0 574 184">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#172f4f"/><stop offset="1" stop-color="#df8d78"/></linearGradient>
+<linearGradient id="dissolve"><stop stop-color="#102c41"/><stop stop-color="#102c41" offset="1" stop-opacity="0"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#ffedaf" stop-opacity="0"/><stop offset="1" stop-color="#ffe9a6" stop-opacity=".75"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H574V135H0Z"/>
+<circle cx="293" cy="70" r="37" fill="#ffd99c"/>
+<g fill="#ffeab5"><circle cx="484" cy="16" r="1.5"/><circle cx="363" cy="29" r="1.5"/><circle cx="224" cy="18" r="2"/><circle cx="536" cy="51" r="2"/></g>
+<path fill="#495577" d="M0 98 100 70 164 112 233 83 301 112 365 70 405 93 476 44 574 108V143H0Z"/>
+<path fill="#243956" d="M0 107 163 96 230 112 305 98 398 127 463 87 518 103 574 75V140H0Z"/>
+<path fill="#19536b" d="M0 116H574V184H0Z"/>
+<path fill="#ffbb87" d="M258 116H322L275 121H303L321 125H249L286 121H262ZM270 129H294V132H270ZM277 136H319V138H277Z"/>
+<g stroke="#86cad1" stroke-width="2" stroke-linecap="round"><path d="M192 123H218M250 150H291M374 133H413M483 165H552M341 169H396M168 173H202M394 153H452"/></g>
+<path fill="#132d40" d="M347 129 405 99 448 105 494 120 551 107 574 109V147L464 132Z"/>
+<path fill="url(#beam)" d="M430 43 165 0H89V74L431 51Z"/>
+<path fill="#fff2cc" d="M422 56H439L446 109H414Z"/>
+<path fill="#d35844" d="M420 67 441 73 443 85 418 78ZM416 92 444 99 446 109 414 109Z"/>
+<path fill="#162e42" d="M414 54H445V60H414ZM414 41 430 28 445 41Z"/>
+<path fill="#ffe587" stroke="#3d3543" stroke-width="2" d="M421 41H438V54H421Z"/>
+<path fill="#e68652" d="M466 88V107H501V88Z"/><path fill="#172b40" d="M459 89 482 73 504 89Z"/>
+<path stroke="#ffe694" stroke-width="8" d="M476 92V101M490 92V101"/>
+<path fill="url(#dissolve)" d="M0 0H254V184H0Z"/>
+<g id="boat"><path fill="#11283e" d="M248 141H364L351 157H263Z"/><path fill="#ed8851" d="M254 148H358L352 154H260Z"/><path fill="#ffcf80" d="M286 122H328L336 140H282Z"/>
+<path fill="#1b3a4f" d="M279 118H332V124H279Z"/><path stroke="#13516b" stroke-width="5" d="M304 124V140M321 124V142"/><path stroke="#ffeab5" stroke-width="2" d="M308 119V97"/><path fill="#ff9269" d="M309 97 328 101 309 106Z"/><path stroke="#ffd695" stroke-width="3" d="M276 160H333M290 166H325"/></g>
+</svg></header>
+<nav><button id="manual">亲自摆渡</button><button id="compare">同键对照</button></nav>
+<section class="grid" id="game">
+<div class="card">
+<div class="row"><h2 id="phase"></h2><span class="tag" id="progress"></span></div>
+<div id="board"></div>
+<p id="notice" role="status" class="box"></p>
+<div class="actions" id="actions"></div>
+<button id="execute" class="primary go">确认</button>
+<div class="bar"><button id="back">撤一步</button><button id="reset">重新出航</button></div>
+<p class="dim">点选后确认，或用方向键选、空格执行。锁住的行动可查看原因，不会替你改选。</p>
+</div>
+<aside class="card"><h3>渡口手账</h3><div id="history"></div><div class="box dim">预留的电只能交给守灯人点灯。靠岸前不准挪用。送达后剩余船电越多越好。</div>
+<button id="switchDemo">试试同一键的两种结果</button></aside></section>
+<section class="card" id="lab" hidden>
+<div class="tabs" id="cases"></div>
+<h2 id="question"></h2>
+<p id="helper"></p>
+<div class="bar" id="pairControls"><button data-tap="0" id="leftBoth"></button><button data-tap="1" id="rightBoth"></button></div>
+<div id="stats" aria-live="polite"></div>
+<div id="split" class="panes"></div>
+<button id="rewind" class="go">回到对照前</button>
+<p class="dim" style="margin-top:10px">每次从同一对照点重放，先选同一侧再确认。接手后可换方向，或撤步改先前的决定。</p></section>
+<footer>独立内测 · 只改变本页 · 不写回作品</footer>
+</main>
+<script>
+'use strict'
+// 造场 · 潮灯渡口。这里只使用原创参数，以一格船电为最小单位。
+const steps=['邀谁同船','出发准备','选择航线','最后靠岸']
+const title={keeper:'送守灯人',flowers:'送花客',read:'记下潮纹',charge:'多充一格',gate:'穿灯闸',shoal:'绕沙洲',chart:'循潮靠岸',beacon:'开引灯'}
+const orders=[['keeper','flowers'],['read','charge'],['gate','shoal'],['chart','beacon']]
+function start(power=3){
+  if(![3,4].includes(power))throw new RangeError('初始船电只允许 3 或 4 格')
+  return {initial:power,history:[],onboard:null,energy:power,reserve:0,status:'playing',route:null}
+}
+const knows=s=>s.history.includes('read')
+const free=s=>s.energy-s.reserve
+function option(id,detail,cost=0,block='',warn=''){
+  return {id,label:title[id],detail,cost,block,warn,ok:!block}
+}
+function choices(s){
+  if(s.status!=='playing')return []
+  const marked=knows(s),spare=free(s)
+  switch(s.history.length){
+    case 0:return [option('keeper','有灯闸通行权。到岸点灯预留 1 格。'),option('flowers','不用留电，只能绕沙洲，航程耗 3 格。')]
+    case 1:return [option('read','不耗电。穿闸省 1 格，也能循潮靠岸。'),option('charge','船电 +1。没记潮纹，靠岸还要用 1 格。')]
+    case 2:{
+      const cost=marked?1:2
+      const leg=(id,c,detail,lock)=>option(id,detail,c,lock||(spare<c?'可用 '+spare+' 格，还差 '+(c-spare)+' 格。':''),
+        !lock&&spare>=c&&!marked&&spare===c?'到岸后没有可用电，也没记潮纹。此行会失败。':'')
+      return [
+        leg('gate',cost,'耗 '+cost+' 格。'+(marked?'潮纹帮你省了 1 格。':'没记潮纹，按原价穿闸。'),s.onboard!=='keeper'?'守灯人不在船上，没有通行权。':''),
+        leg('shoal',3,'耗 3 格。不需要通行权。','')
+      ]
+    }
+    case 3:return [
+      option('chart','认出浅滩，不耗船电。',0,marked?'':'出发时没记潮纹。'),
+      option('beacon','耗 1 格，照亮泊位。',1,spare<1?'引灯需要 1 格可用电。':'')
+    ]
+    default:throw new Error('阶段超界')
+  }
+}
+function decide(s,id){
+  const item=choices(s).find(c=>c.id===id)
+  const refuse=reason=>({ok:false,state:s,reason})
+  if(!item)return refuse('行动已过期，请重新选。')
+  if(!item.ok)return refuse(item.block)
+  const n={...s,history:[...s.history,id],energy:s.energy-item.cost}
+  switch(s.history.length){
+    case 0:n.onboard=id;n.reserve=Number(id==='keeper');break
+    case 1:if(id==='charge')n.energy++;break
+    case 2:
+      n.route=id
+      if(!choices(n).some(c=>c.ok))n.status='lost'
+      break
+    case 3:n.energy-=s.reserve;n.reserve=0;n.status='won';break
+  }
+  const reason=n.status==='lost'?'泊位太暗，没有可用电，也没记潮纹。':
+    n.status==='won'?(s.reserve?'守灯人用预留的 1 格点亮了塔灯。':'花客带着花篮上岸了。'):
+    id==='keeper'?'守灯人开闸。1 格船电暂不能动。':
+    id==='flowers'?'花客上船。所有船电均可用。':
+    id==='read'?'已记潮纹，循潮靠岸已解锁。':
+    id==='charge'?'船电多了 1 格。靠岸请留 1 格。':
+    title[id]+'耗去 '+item.cost+' 格。'
+  return {ok:true,state:n,reason}
+}
+function replay(sequence=[],power=3){
+  let state=start(power)
+  const entries=[]
+  for(const id of sequence){
+    const r=decide(state,id)
+    entries.push({id,ok:r.ok,reason:r.reason,energy:r.state.energy,reserve:r.state.reserve})
+    state=r.state
+  }
+  return {state,entries}
+}
+// 当前两格的动作 ID 永不随可用性左移。动作变更、重开、撤销都会使旧票据失效。
+function session(prefix=[],power=3){
+  const initial=replay(prefix,power)
+  if(initial.entries.some(e=>!e.ok))throw new Error('开局历史不合法')
+  let s=initial.state,side=0,held=0,version=1,msg=initial.entries.at(-1)?.reason||''
+  const read=()=>({state:{...s,history:[...s.history]},side,held,version,msg,menu:choices(s)})
+  const ticket=()=>({id:choices(s)[side]?.id,version,side})
+  const send=t=>{
+    if(!t||t.version!==version||side!==t.side||t.id!==ticket().id)return {ok:false,reason:'选项已变化，请重新选。'}
+    const r=decide(s,t.id)
+    msg=r.reason
+    if(r.ok){s=r.state;side=0;version++}
+    return {ok:r.ok,reason:r.reason}
+  }
+  function step(input={}){
+    const mask=Number(!!(input.left||input.up))+2*Number(!!(input.right||input.down))+4*Number(!!input.action)
+    const press=mask&~held
+    held=mask
+    if(!press||s.status!=='playing')return null
+    if((mask&3)===3)return null
+    if(press&3){
+      const next=press&1?0:1
+      if(side!==next){side=next;version++;msg=''}
+    }
+    if(press&4)return send(ticket())
+    return null
+  }
+  function reset(back=false){
+    const prior=back?s.history.slice(0,-1):[]
+    const r=replay(prior,power)
+    s=r.state;side=0;version++;msg=r.entries.at(-1)?.reason||''
+  }
+  return {step,read,ticket,send,undo:()=>reset(true),reset:()=>reset(false)}
+}
+function tap(run,side){
+  run.step(side?{right:true}:{left:true});run.step()
+  const result=run.step({action:true})
+  run.step()
+  return result
+}
+const comparisons=[
+  {name:'同电量，不同承诺',title:'谁能穿灯闸？',a:['keeper','read'],b:['flowers','read'],side:0,
+    detail:'都有 3 格船电，也都记了潮纹。守灯人带来通行权，同时锁住 1 格。换选右边，反而只有花客能绕行。'},
+  {name:'同余电，不同记忆',title:'谁能循潮靠岸？',a:['keeper','read','gate'],b:['keeper','charge','gate'],side:0,
+    detail:'同是守灯人、同走灯闸，船电都余 2 格，预留 1 格。早先记过潮纹才认得浅滩。否则只能开引灯。'},
+  {name:'同航线，多一格电',title:'绕过去就能到岸吗？',a:['keeper','charge'],b:['keeper','charge'],powerA:4,side:1,
+    detail:'两边都能绕沙洲。同样耗 3 格，起步少 1 格的船到岸时只剩预留电，无法开引灯。改选左边穿闸可救回。'}
+]
+function pair(i){
+  const p=comparisons[i]
+  return [session(p.a,p.powerA),session(p.b)]
+}
+
+const $=id=>document.getElementById(id)
+const put=(id,str)=>{$(id).innerHTML=str}
+const say=(id,str)=>{$(id).textContent=str}
+const sideName=['左','右']
+let run=session(),sample=0,duo,viewPair=new URLSearchParams(location.search).get('case')==='compare'
+const meter=s=>'<div class="meter">'+Array.from({length:5},(_,i)=>'<i class="'+(i<free(s)?'':i<s.energy?'reserved':'off')+'"></i>').join('')+
+  '<strong>共 '+s.energy+' 格 · 可用 '+free(s)+'</strong></div>'
+const board=s=>meter(s)+'<div class="status"><span class="'+(s.onboard==='keeper'?'hold':'')+'">'+(s.onboard?title[s.onboard]:'尚未接客')+(s.reserve?' · 预留 1':'')+'</span>'+
+  '<span class="'+(knows(s)?'on':'')+'">'+(knows(s)?'已记潮纹':s.history.length>1?'没有潮纹':'还未观潮')+'</span></div>'
+const caption=s=>s.status==='won'?'顺利送达':s.status==='lost'?'未能靠岸':steps[s.history.length]
+const path=s=>'起步 '+s.initial+' 格'+s.history.map(id=>' → '+title[id]).join('')
+const next=s=>s.status==='playing'?'可选 · '+choices(s).filter(o=>o.ok).map(o=>o.label).join('、'):caption(s)
+const answerTag=s=>s.status==='won'?'win':s.status==='lost'?'bad':'info'
+function manual(){
+  const {state:s,side,msg,menu}=run.read()
+  const playing=s.status==='playing'
+  const cue=['今晚只送一位乘客。答应谁，决定哪条水路能走。','两种准备只能选一种。比较船电和潮纹的用途。','出发前算好余电。没有潮纹时，靠岸还要用 1 格。','选一种靠岸方式。点灯预留会在送达后结算。'][s.history.length]
+  say('phase',caption(s))
+  say('progress',playing?'第 '+(s.history.length+1)+' / 4 步':s.status==='won'?'结余 '+s.energy+' 格':'换条航线试试')
+  put('board',board(s))
+  $('notice').className='box '+(playing&&menu[side].block?'bad':answerTag(s))
+  say('notice',playing&&menu[side].block?(msg===menu[side].block?'已拦下，船电未扣 · ':'暂不可选 · ')+menu[side].block:msg||cue)
+  put('actions',menu.map((o,i)=>'<button class="action '+(o.ok?'':'locked')+'" data-side="'+i+'" aria-pressed="'+(i===side)+'">'+
+    '<em>'+sideName[i]+' · '+(!o.ok?'已锁':i===side?'已选':'可选')+'</em><b>'+o.label+'</b><span>'+o.detail+'</span>'+
+    (o.warn?'<span class="warn">'+o.warn+'</span>':o.block?'<span class="block">'+o.block+'</span>':'')+'</button>').join(''))
+  say('execute',playing?(menu[side].ok?'确认 · '+menu[side].label:'试按 · '+menu[side].label):s.status==='lost'?'退回上一步改航线':'再摆渡一次')
+  $('back').disabled=!s.history.length
+  put('history','<div class="steps"><b>出航 · '+s.initial+' 格船电</b><small>每次只结算已执行的动作。</small></div>'+
+    replay(s.history,s.initial).entries.map(e=>'<div class="steps"><b>'+title[e.id]+' · 余 '+e.energy+' 格</b><small>'+e.reason+'</small></div>').join(''))
+}
+function showPair(side){
+  const p=comparisons[sample]
+  duo=pair(sample)
+  const before=duo.map(x=>x.read())
+  const ids=before[0].menu.map(o=>o.id)
+  say('question',p.title);say('helper',p.detail)
+  put('cases',comparisons.map((c,i)=>'<button data-sample="'+i+'" aria-pressed="'+(i===sample)+'">'+c.name+'</button>').join(''))
+  for(let i=0;i<2;i++){
+    const btn=$(i?'rightBoth':'leftBoth')
+    btn.textContent=sideName[i]+' · '+title[ids[i]]
+    btn.className=i===(side??p.side)?'primary':''
+  }
+  say('stats',side===undefined?'两船已就位，点上方任一动作同时试一次。':'已同步按下「'+sideName[side]+' → 确认」 · '+title[ids[side]])
+  put('split',duo.map((c,i)=>{
+    const pre=before[i],s=pre.state
+    const r=side===undefined?null:tap(c,side)
+    const updated=c.read().state
+    let result
+    if(!r)result='<div class="box">'+pre.menu.map(o=>'<div><b>'+o.label+'</b><br>'+(o.ok?o.warn||o.detail:'已锁 · '+o.block)+'</div>').join('<hr>')+'</div>'
+    else result='<div class="box '+(!r.ok?'bad':answerTag(updated))+'"><b>'+(!r.ok?'已拦下':updated.status==='playing'?'已执行':caption(updated))+'</b><br>'+r.reason+'<br><b>余 '+updated.energy+' 格</b>'+(updated.status==='playing'?'<small>'+next(updated)+'</small>':'')+'</div>'
+    return '<article class="pane"><h3>'+(i?'B':'A')+' 船 · 动作前</h3>'+board(s)+'<div class="track">'+path(s)+'</div>'+result+'<button data-join="'+i+'">接手 '+(i?'B':'A')+' 船</button></article>'
+  }).join(''))
+}
+function render(){
+  $('manual').setAttribute('aria-pressed',String(!viewPair));$('compare').setAttribute('aria-pressed',String(viewPair))
+  $('game').hidden=viewPair;$('lab').hidden=!viewPair
+  if(viewPair)showPair()
+  else manual()
+}
+function select(side){
+  run.step(side?{right:true}:{left:true});run.step()
+  manual()
+  document.querySelector('[data-side="'+side+'"]')?.focus({preventScroll:true})
+}
+function confirm(){
+  const s=run.read().state
+  if(s.status==='lost')run.undo()
+  else if(s.status==='won')run.reset()
+  else {run.step({action:true});run.step()}
+  manual()
+}
+document.addEventListener('click',event=>{
+  const b=event.target.closest('button')
+  if(!b||b.disabled)return
+  const d=b.dataset
+  if(d.side!==undefined)return select(+d.side)
+  if(d.sample!==undefined){
+    sample=+d.sample;showPair()
+    document.querySelector('[data-sample="'+sample+'"]').focus({preventScroll:true})
+    return
+  }
+  if(d.tap!==undefined)return showPair(+d.tap)
+  if(d.join!==undefined){run=duo[+d.join];viewPair=false}
+  if(b.id==='execute')return confirm()
+  if(b.id==='back')run.undo()
+  if(b.id==='reset')run.reset()
+  if(b.id==='compare'||b.id==='switchDemo'){release();viewPair=true}
+  if(b.id==='manual')viewPair=false
+  if(b.id==='rewind')return showPair()
+  render()
+  if(d.join!==undefined||b.id==='switchDemo')document.querySelector('nav').scrollIntoView()
+})
+const keys={ArrowLeft:'left',ArrowUp:'up',ArrowRight:'right',ArrowDown:'down',Space:'action',Enter:'action'}
+let held={}
+function release(){
+  held={}
+  run.step()
+}
+window.addEventListener('blur',release)
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||!Object.hasOwn(keys,e.code))return
+  if(viewPair){
+    if(keys[e.code]!=='action'){
+      e.preventDefault()
+      const side=Number(['right','down'].includes(keys[e.code]))
+      $(side?'rightBoth':'leftBoth').focus()
+    }else if(document.activeElement?.dataset.tap!==undefined){
+      e.preventDefault()
+      if(!e.repeat)showPair(+document.activeElement.dataset.tap)
+    }
+    return
+  }
+  if(keys[e.code]==='action'&&e.target.closest?.('button:not([data-side]):not(#execute)'))return
+  if(e.repeat){e.preventDefault();return}
+  if(run.read().state.status!=='playing')return
+  e.preventDefault()
+  held[keys[e.code]]=true
+  run.step(held);manual()
+  $('execute').focus({preventScroll:true})
+})
+window.addEventListener('keyup',e=>{
+  if(!Object.hasOwn(keys,e.code)||!held[keys[e.code]])return
+  delete held[keys[e.code]]
+  run.step(held)
+})
+render()</script>
+</html>

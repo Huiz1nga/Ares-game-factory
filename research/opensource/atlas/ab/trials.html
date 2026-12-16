@@ -1,0 +1,166 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none';object-src 'none'">
+<title>造场 · 两项跨玩法对照</title><style>:root{--paper:#f6f4eb;--card:#fffefa;--ink:#1a263f;--muted:#536077;--line:#ced6d5;--wash:#ecf0e8;--blue:#1c5475;--aqua:#d5f4e6;--accent:#105a4e;--gold:#ffbd39;--ring:#2065ab;color-scheme:light}
+:root.dark{--paper:#101a2b;--card:#1a263f;--ink:#fff5d8;--muted:#becbe1;--line:#3a4b65;--wash:#243650;--blue:#aae2ff;--aqua:#164853;--accent:#7ffff0;--ring:#ffcf60;color-scheme:dark}
+*{box-sizing:border-box}body,h1,h2,h3,p,dl,dd{margin:0}body{font:16px/1.55 "Microsoft YaHei UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+body,article,.box,p,dd,summary{overflow-wrap:anywhere}
+main{width:min(1130px,100%);margin:auto;padding:0 clamp(14px,3.3vw,42px) 40px}
+header,.actions,.title,.bar,.links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid var(--line);padding:17px 0}
+.brand{font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px}.brand span{font-size:14px;letter-spacing:.1em}
+i{position:relative;width:21px;height:21px;background:var(--accent);border-radius:7px 7px 7px 0;transform:rotate(-12deg);margin-right:2px}i:after{content:"";position:absolute;width:10px;height:10px;background:var(--gold);border-radius:50%;top:5px;left:5px}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px;touch-action:manipulation}
+button,select,input,.cta{font:inherit;font-size:15px;color:inherit;background:var(--card);border:1px solid var(--line);min-height:44px;border-radius:12px;padding:8px 13px;max-width:100%;touch-action:manipulation}
+button,.cta,select,summary{cursor:pointer}button,.cta{font-weight:700}button:disabled{opacity:.48;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.actions,.links{justify-content:flex-start;font-size:14px;gap:14px}
+.title{margin:25px 0 14px}.kicker{font-size:13px;color:var(--accent);font-weight:800;letter-spacing:.18em}h1{font-size:clamp(27px,4.3vw,42px);line-height:1.33}h2{font-size:clamp(22px,3vw,30px)}
+.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.options button{text-align:left;border-radius:14px;line-height:1.4;min-height:54px;font-size:15px}
+.options [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+article,.box{border-radius:20px;background:var(--card);border:1px solid var(--line);padding:21px}
+#focus{display:grid;grid-template-columns:1fr minmax(240px,34%);padding:0;overflow:hidden}
+#focus>div{padding:22px 24px}
+#focus aside{background:var(--aqua);padding:21px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+#focus h2{font-size:23px;margin-bottom:7px}
+#focus p{font-size:15px}#focus h3{font-size:24px}
+.cta{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;background:var(--gold);color:#142339;border:0;min-width:145px}
+#focus .links{margin-top:13px}.note,.bar,.jump,.muted,#counts,footer{color:var(--muted);font-size:14px}
+#scope{margin:-6px 0 14px}.bar{margin:12px 0}.bar strong{font-size:16px;color:var(--ink)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:9px 14px;margin:10px 0;font-size:15px}dt{font-weight:bold;color:var(--accent)}
+.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:10px;padding:15px;background:var(--wash);border-radius:17px}.filters label{font-size:14px;font-weight:700}
+.lookup{grid-column:span 2}.filters input,select{width:100%;display:block;min-width:0;margin-top:3px}
+#hits details,details.explain{border-top:1px solid var(--line)}summary{padding:13px 4px;font-weight:700}
+summary small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin:3px 0 0 20px}
+#hits details[open] summary{color:var(--accent)}
+#hits article{margin:0 0 12px}#hits h3{font-size:18px}
+.links a{padding:4px 0}footer,.explain{padding-top:16px}.explain p{padding-bottom:14px}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.controls label{font-weight:700}.controls output{color:var(--accent)}
+input[type=range]{vertical-align:middle;accent-color:var(--accent);width:min(200px,100%);padding:0}
+.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#result .box:last-child{background:var(--aqua)}.metric{font-size:26px;font-weight:800;display:block;margin:8px 0}
+.lane{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:15px 0}.lane span{display:block;padding:10px 0;background:var(--paper);font-size:14px;text-align:center;border-radius:10px}
+.lane .hot{background:var(--gold);color:#162539}.lane .cold{background:#ffe2d1;color:#913820}
+#diagram{display:block;width:100%;max-width:680px;margin:8px auto}
+#trial{margin:14px 0}.callout{padding:13px 16px;border-left:4px solid var(--gold);background:var(--wash);margin:14px 0}
+@media(max-width:850px){.options{grid-template-columns:1fr 1fr}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}#focus{grid-template-columns:1fr}.dual{grid-template-columns:1fr}#focus>div,#focus aside,article,.box{padding:16px}}
+@media(max-width:550px){body{font-size:15px}header{padding:10px 0}.brand,.brand span{font-size:14px}.brand{gap:2px}.actions{gap:9px}.actions button{font-size:13px;padding:6px 9px}.title{margin:18px 0 12px;gap:5px}.options{gap:6px}.options button{padding:6px 8px;font-size:14px}.filters{grid-template-columns:1fr 1fr;padding:10px;gap:8px}.filters input,select{font-size:14px;padding:6px}dl{display:block;font-size:14px}dt{margin-top:8px}#focus h2{font-size:20px}#focus .links{gap:5px 12px}.lane span{font-size:12px}.metric{font-size:22px}.links{gap:7px}#hits summary{font-size:14px}}
+</style></head><body><main>
+<header><div class="brand"><i></i>造场　<span>参数对照</span></div><div class="actions"><a href="index.html">回到索引</a><button id="theme">深色</button></div></header>
+<div class="title"><h1>只改一个条件</h1><span class="note">独立演算，不写入游戏</span></div>
+<div class="options"><button id="steady">01　颠簸采样</button><button id="editor">02　改图找路</button></div>
+<div id="trial" class="box">
+<section id="harvest"><p class="kicker">采集 × 驾驶 × 持续施作</p><h2>正在采集时，稍微动一下会怎样？</h2>
+<p>每次入库需连续 3 拍。带 6 格电，开工时至少剩 3 格。工作每拍先用 1 格再查中断，闲置不耗电。两组都只在速度 ≤ 1.10 时开工。</p>
+<div class="controls"><label for="speed">颠簸速度 <output id="value"></output> 格/秒</label><input type="range" id="speed" min="100" max="130" value="115" step="1">
+<button id="constant">切为全程匀速</button><button id="over">试 1.21</button><button id="base">重置</button></div>
+<p id="mode" class="note"></p>
+</section>
+<section id="level" hidden><p class="kicker">地图编辑 × 剩余票数 × 关卡验收</p><h2>原来的最短路不能走，关卡就无解了吗？</h2>
+<p>从港口带 1 票去集市。直达山口花 1 票，绕茶园可省票。改渡费后，先重放原路线，再搜索。每检查一个不同状态花一份预算，起点和终点也计入。</p>
+<svg id="diagram" viewBox="0 0 620 212" role="img" aria-label="从港口直达山口需一票，绕茶园到山口免费。从山口付渡费后可经渡船到集市。">
+<path d="M59 73H565M59 73L156 170 253 73" stroke="var(--line)" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="path" d="" stroke="var(--accent)" fill="none" stroke-width="5" stroke-linejoin="round"/>
+<g font-size="24" font-weight="700" text-anchor="middle" fill="var(--ink)"><text x="156" y="37">1 票</text><text id="cost" x="331" y="37"></text><text x="492" y="37">免费</text><text x="57" y="170">免费</text><text x="254" y="170">免费</text></g>
+<g fill="var(--gold)" stroke="var(--ink)" stroke-width="2"><circle cx="59" cy="73" r="37"/><circle cx="156" cy="170" r="37"/><circle cx="253" cy="73" r="37"/><circle cx="409" cy="73" r="37"/><circle cx="565" cy="73" r="37"/></g>
+<g fill="#182941" text-anchor="middle" font-weight="800" font-size="27"><text x="59" y="82">港口</text><text x="156" y="179">茶园</text><text x="253" y="82">山口</text><text x="409" y="82">渡船</text><text x="565" y="82">集市</text></g></svg>
+<div class="controls"><label for="fee">渡费</label><select id="fee" style="width:auto"><option value="0">0 票</option><option value="1" selected>1 票</option><option value="2">2 票</option></select>
+<label for="budget">预算 <output id="units"></output> 个状态</label><input type="range" min="1" max="8" step="1" value="6" id="budget"><button id="tight">试 5 个</button><button id="again">重置</button></div>
+<p id="replay" class="note"></p>
+</section></div>
+<div aria-live="polite"><div class="dual" id="result"></div><div id="insight" class="callout"></div></div>
+<p class="note" id="limits"></p>
+<footer><a href="SOURCES.md">查看源码与授权记录</a>　/　本页只运行本地原创模型</footer>
+</main><script>// AB 两个离散算例。速度用百分之一单位的整数比较，避免边界漂移。
+function sampleTrace(speeds,stop=120){
+  if(!Array.isArray(speeds)||!speeds.every(n=>Number.isInteger(n)&&n>=0&&n<=300)||!Number.isInteger(stop)||stop<110||stop>200)throw RangeError('速度参数')
+  let steps=0,power=6,total=0,aborts=0
+  const frames=[]
+  for(const speed of speeds){
+    let note='待机'
+    if(steps||speed<=110&&power>=3){
+      power--
+      if(speed>stop){note='中断';steps=0;aborts++}
+      else if(++steps===3){total++;steps=0;note='入库'}
+      else note=steps+'/3'
+    }else if(speed<=110)note='缺电'
+    frames.push({speed,note,power,steps,total})
+  }
+  return {total,power,aborts,frames}
+}
+// 每段恰需一步。票价在过边时结算。路线只允许原图上的边。
+const nodes=['港口','山口','茶园','渡船','集市']
+function roads(fee){
+  if(!Number.isInteger(fee)||fee<0||fee>2)throw RangeError('票价')
+  return [[[1,1],[2,0]],[[3,fee]],[[1,0]],[[4,0]],[]]
+}
+function replay(path,fee){
+  const map=roads(fee)
+  let balance=1,at=0
+  if(!Array.isArray(path)||path[0]!==0)return {valid:false}
+  for(const next of path.slice(1)){
+    const edge=map[at].find(x=>x[0]===next)
+    if(!edge||balance<edge[1])return {valid:false,blocked:nodes[at]}
+    balance-=edge[1];at=next
+  }
+  return {valid:at===4,balance}
+}
+function plan(fee,budget,compact=false){
+  if(!Number.isInteger(budget)||budget<1||budget>1000)throw RangeError('预算')
+  const map=roads(fee)
+  const pending=[{at:0,left:1,path:[0]}],seen=new Set(),expanded=[]
+  for(let i=0;i<pending.length;i++){
+    const {at,left,path}=pending[i]
+    const key=compact?at:at*2+left
+    if(seen.has(key))continue
+    if(expanded.length===budget)return {status:'limit',expanded}
+    seen.add(key);expanded.push(nodes[at]+'·'+left)
+    if(at===4)return {status:'solved',expanded,path,route:path.map(n=>nodes[n]).join(' → '),steps:path.length-1}
+    for(const [next,cost] of map[at])if(left>=cost)pending.push({at:next,left:left-cost,path:[...path,next]})
+  }
+  return {status:'empty',expanded}
+}
+function compareMap(fee,budget){
+  const original=plan(0,9)
+  return {old:replay(original.path,fee),full:plan(fee,budget),naive:plan(fee,budget,true)}
+}
+
+const $=id=>document.getElementById(id)
+let uniform=false
+const theme=()=>{$('theme').textContent=document.documentElement.classList.contains('dark')?'浅色':'深色'}
+document.documentElement.classList.toggle('dark',matchMedia('(prefers-color-scheme:dark)').matches)
+theme();$('theme').onclick=()=>{document.documentElement.classList.toggle('dark');theme()}
+function draw(){
+  const test=location.hash==='#editor'
+  $('harvest').hidden=test;$('level').hidden=!test
+  $('editor').setAttribute('aria-pressed',test);$('steady').setAttribute('aria-pressed',!test)
+  if(!test){
+    const speed=+$('speed').value,values=uniform?Array(6).fill(speed):[100,speed,100,100,speed,100]
+    $('value').textContent=(speed/100).toFixed(2)
+    $('constant').textContent=uniform?'切回两次颠簸':'切为全程匀速'
+    $('mode').textContent=uniform?'六拍都用所选速度。':'第 2 和第 5 拍颠簸，其余固定 1.00 格/秒。'
+    const groups=[110,120].map(limit=>sampleTrace(values,limit))
+    $('result').innerHTML=groups.map(({total,power,aborts,frames},i)=>'<div class="box"><b>'+['A　超过 1.10 就中断','B　超过 1.20 才中断'][i]+'</b><span class="metric">入库 '+total+' 件</span><div class="lane">'+frames.map(f=>'<span class="'+(f.note==='入库'?'hot':f.note==='中断'?'cold':'')+'">'+(f.speed/100).toFixed(2)+'<br>'+f.note+'<br>余 '+f.power+'</span>').join('')+'</div><p>中断 '+aborts+' 次，余电 '+power+' 格</p></div>').join('')
+    $('insight').textContent=groups[1].total>groups[0].total?'只放宽中断条件，就能熬过短暂颠簸。试切为全程匀速，看能否从零启动。':uniform&&speed>110?'反例成立。全程都高于启动线，两组都没有开工。':speed>120?'超过两条中断线，两组都损失进度。':'颠簸没有越过起步门槛，两条规则表现相同。'
+    $('limits').textContent='借鉴 moon-rover 的速度门槛差。拍数、电量、自动重试均为本地假设。要迁入采集、读条或靠泊，先确定中断是否退费。'
+  }else{
+    const fee=+$('fee').value,budget=+$('budget').value
+    const {old,full,naive}=compareMap(fee,budget)
+    $('cost').textContent=fee+' 票';$('units').textContent=budget
+    $('replay').textContent='旧路线 · 港口 → 山口 → 渡船 → 集市　'+(old.valid?'仍可到达。':'在山口缺票，旧参考步数失效。')
+    $('path').setAttribute('d',full.status!=='solved'?'':full.steps===3?'M59 73H565':'M59 73L156 170 253 73H565')
+    $('result').innerHTML=[naive,full].map((v,i)=>'<div class="box"><b>'+['A　只记位置 · 反例','B　位置和余票一起记'][i]+'</b><span class="metric">'+(v.status==='limit'?'到限，仍未知':v.status==='empty'?(i?'无解':'未找到'):'找到 '+v.steps+' 步路线')+'</span><p>'+(v.route||'已检查 '+v.expanded.length+' 个状态')+'</p><div class="note">检查顺序 · 地点与余票<br>'+v.expanded.join(' ／ ')+'</div></div>').join('')
+    $('insight').textContent=full.status==='limit'?'达到搜索预算。增加预算再看，不能把未知判成无解。':full.status==='empty'?'即使全程省票，仍凑不够渡费。完整状态穷尽后才能报告无解。':old.valid?'直达能过。把渡费升到 1 票，尝试让同一山口出现两种余票。':'旧解失效，但绕茶园可以带票到山口。只记位置会把这个新状态丢掉。'
+    $('limits').textContent='参照 lumen 的分层求解和 lensing-game 的参考解重放。地图、票制和计数均为本地假设，只对本页的有向图、每边一步且票不能透支的条件成立。'
+  }
+}
+for(const id of ['editor','steady'])$(id).onclick=()=>{location.hash=id;draw()}
+for(const id of ['fee','budget','speed'])$(id).oninput=draw
+$('constant').onclick=()=>{uniform=!uniform;draw()}
+$('over').onclick=()=>{$('speed').value=121;draw()}
+$('base').onclick=()=>{uniform=false;$('speed').value=115;draw()}
+$('again').onclick=()=>{$('fee').value=1;$('budget').value=6;draw()}
+$('tight').onclick=()=>{$('budget').value=5;draw()}
+window.addEventListener('hashchange',draw);draw()</script></body></html>

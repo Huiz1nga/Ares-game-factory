@@ -1,0 +1,1662 @@
+{
+  "batch": "AB",
+  "dedup": {
+    "prior": 415,
+    "new": 27,
+    "total": 442
+  },
+  "method": "按主仓账号和仓名忽略大小写，排除历史 427 个已知名称，不另计别名。仅静读固定提交，未执行上游。对照是建议输入，实测仅见同目录原创实验。",
+  "candidates": [
+    {
+      "id": "spring",
+      "source": "Lolo23450/systematic",
+      "version": "e43af78979e2bfe4133eda8f385cf462660bf5b0",
+      "owner": "Lolo23450",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "跳跃与平台",
+      "tag": "移动与惯性",
+      "title": "同一按键遇到弹力地面",
+      "observed": "普通起跳竖速设为每步 −0.20 个砖高。后续脚底中央若落在弹力砖上，竖速重新写成 1.2 倍。",
+      "check": "同一脚位和按键只换地砖，比较 −0.20 和 −0.24 个砖高。",
+      "limit": "计算依据是更新步，不能将其直接解释为每秒速度。",
+      "files": [
+        {
+          "http": 200,
+          "path": "core.js",
+          "lines": 2084,
+          "sha256": "624f884521b00210408bfeb5243e23cc2a9c923b48f9f2487112e4040b3f2a73",
+          "url": "https://github.com/Lolo23450/systematic/blob/e43af78979e2bfe4133eda8f385cf462660bf5b0/core.js",
+          "range": "7-14,859,924-940",
+          "links": [
+            "https://github.com/Lolo23450/systematic/blob/e43af78979e2bfe4133eda8f385cf462660bf5b0/core.js#L7-L14",
+            "https://github.com/Lolo23450/systematic/blob/e43af78979e2bfe4133eda8f385cf462660bf5b0/core.js#L859",
+            "https://github.com/Lolo23450/systematic/blob/e43af78979e2bfe4133eda8f385cf462660bf5b0/core.js#L924-L940"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "fcc87a6909f2b17d914ec9eaca39cdffb187aabf7867bec9009cabd1da6309a3",
+          "url": "https://github.com/Lolo23450/systematic/blob/e43af78979e2bfe4133eda8f385cf462660bf5b0/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "jump-test",
+      "source": "pauliquib/HardCoreMode",
+      "version": "5aa4a1e80a7ef73e6d9a772d92264c286f63eaa6",
+      "owner": "pauliquib",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "创作工具",
+      "tag": "创作与恢复",
+      "title": "先检验平台之间能否过渡",
+      "observed": "可达性试算步长 1/240 秒。起跳竖速 −565，试算在 0.2 秒后用一次 −505 的二段跳。逐段检查按横坐标排序的易碎平台，报告首个不可达步骤，最后检查终点。",
+      "check": "移动第二个平台，把第一处失败位置和失败步号同时记下。",
+      "limit": "速度为每秒逻辑单位。特定策略的试算失败不等于无人可过。",
+      "files": [
+        {
+          "http": 200,
+          "path": "jumpPhysics.js",
+          "lines": 200,
+          "sha256": "8f63302d1ac4e62988394e95781429ff53cff2cfa14b965e4a0db2a8d80811b2",
+          "url": "https://github.com/pauliquib/HardCoreMode/blob/5aa4a1e80a7ef73e6d9a772d92264c286f63eaa6/jumpPhysics.js",
+          "range": "4-11,23-47,121-142",
+          "links": [
+            "https://github.com/pauliquib/HardCoreMode/blob/5aa4a1e80a7ef73e6d9a772d92264c286f63eaa6/jumpPhysics.js#L4-L11",
+            "https://github.com/pauliquib/HardCoreMode/blob/5aa4a1e80a7ef73e6d9a772d92264c286f63eaa6/jumpPhysics.js#L23-L47",
+            "https://github.com/pauliquib/HardCoreMode/blob/5aa4a1e80a7ef73e6d9a772d92264c286f63eaa6/jumpPhysics.js#L121-L142"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "PUBLIC_LEGAL.md",
+          "lines": 35,
+          "sha256": "1488784ed0c8814e94acacd22d62f8dc8a14c04f80a6e167609a817ad6864e5c",
+          "url": "https://github.com/pauliquib/HardCoreMode/blob/5aa4a1e80a7ef73e6d9a772d92264c286f63eaa6/PUBLIC_LEGAL.md",
+          "range": "3-11",
+          "links": [
+            "https://github.com/pauliquib/HardCoreMode/blob/5aa4a1e80a7ef73e6d9a772d92264c286f63eaa6/PUBLIC_LEGAL.md#L3-L11"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "ebe1ebefe66eaf7973bc9aa92a3645fa1a58c4553b4b521b77fad2e728de8caf",
+          "url": "https://github.com/pauliquib/HardCoreMode/blob/5aa4a1e80a7ef73e6d9a772d92264c286f63eaa6/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "practice",
+      "source": "itsdannyt/crab-dash",
+      "version": "f60dc600f2f733f95521820e2a2a3c1d2afe5418",
+      "owner": "itsdannyt",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "跳跃与平台",
+      "tag": "创作与恢复",
+      "title": "练习重试时恢复镜头",
+      "observed": "练习中才可在跑动时存点。非全新重开且有记录时，重建模拟并恢复最近的角色、相机、色彩和轨迹。移除时弹出最后一个。",
+      "check": "存两点，删除第二点再重试，检查视口是否也回到第一点。",
+      "limit": "不据此认定任意实体都已持久化，正式计分另测。",
+      "files": [
+        {
+          "http": 200,
+          "path": "js/game.js",
+          "lines": 607,
+          "sha256": "ddb3ca16f35958451d8fe64c79481a5f605edc273a223a7306051aeb401beef1",
+          "url": "https://github.com/itsdannyt/crab-dash/blob/f60dc600f2f733f95521820e2a2a3c1d2afe5418/js/game.js",
+          "range": "161-182,188-196",
+          "links": [
+            "https://github.com/itsdannyt/crab-dash/blob/f60dc600f2f733f95521820e2a2a3c1d2afe5418/js/game.js#L161-L182",
+            "https://github.com/itsdannyt/crab-dash/blob/f60dc600f2f733f95521820e2a2a3c1d2afe5418/js/game.js#L188-L196"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 60,
+          "sha256": "d65f1a71fcef321f66018d15bd2cf1f0519d5d956b51b84c2a5a24e72510af74",
+          "url": "https://github.com/itsdannyt/crab-dash/blob/f60dc600f2f733f95521820e2a2a3c1d2afe5418/README.md",
+          "range": "58-60",
+          "links": [
+            "https://github.com/itsdannyt/crab-dash/blob/f60dc600f2f733f95521820e2a2a3c1d2afe5418/README.md#L58-L60"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "c51366b966106aba4045b7eb85dcd2a1b9f4b6004e980c5ea1db8d98365da844",
+          "url": "https://github.com/itsdannyt/crab-dash/blob/f60dc600f2f733f95521820e2a2a3c1d2afe5418/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "tension",
+      "source": "jamesdam/tied-together",
+      "version": "b1985a73ae44d7c9b5b06fa75da82ee4a159101a",
+      "owner": "jamesdam",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "多人协作",
+      "tag": "移动与惯性",
+      "title": "两人拉开时如何分摊拖拽",
+      "observed": "距离达到绳长减 2 像素时进入拉紧判断。按剩余长度除本步秒数限制分开速度。超长大于 6 像素后改用质量分配修正量。",
+      "check": "固定两人相对速度，超长 6 与 7 像素，对比修正分摊分支。",
+      "limit": "前置判断实际包含恰差 2 像素。创作者关卡需另行取得授权，美术出处另列。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/rope.js",
+          "lines": 167,
+          "sha256": "cd3de386bbe6bfe27dc94c5db7342b36d25e5058b6b02420ecf99ade1995ac6b",
+          "url": "https://github.com/jamesdam/tied-together/blob/b1985a73ae44d7c9b5b06fa75da82ee4a159101a/src/rope.js",
+          "range": "20-28,107-132",
+          "links": [
+            "https://github.com/jamesdam/tied-together/blob/b1985a73ae44d7c9b5b06fa75da82ee4a159101a/src/rope.js#L20-L28",
+            "https://github.com/jamesdam/tied-together/blob/b1985a73ae44d7c9b5b06fa75da82ee4a159101a/src/rope.js#L107-L132"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 120,
+          "sha256": "d036da992de77384f4eeece6856a2d8d9f366db22229813f1b284d69596731e4",
+          "url": "https://github.com/jamesdam/tied-together/blob/b1985a73ae44d7c9b5b06fa75da82ee4a159101a/README.md",
+          "range": "120",
+          "links": [
+            "https://github.com/jamesdam/tied-together/blob/b1985a73ae44d7c9b5b06fa75da82ee4a159101a/README.md#L120"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "cb2594606bfd7cf9e214b0f29f1c5c4da1cacd0b851bcc0fb2b80725772d06e7",
+          "url": "https://github.com/jamesdam/tied-together/blob/b1985a73ae44d7c9b5b06fa75da82ee4a159101a/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "pads",
+      "source": "cesar-pz/rift-pair",
+      "version": "15b2f6ff24820a6fa9fa7ba536d24072cd999fec",
+      "owner": "cesar-pz",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "多人协作",
+      "tag": "分支与信息",
+      "title": "机关开启与全员抵达分开判",
+      "observed": "无踏板或所有踏板同时有物体覆盖才开门。关门时把重叠物体推出。所有玩家都位于出口才结算。",
+      "check": "一人踩板、另一人到出口，再让两人都进入出口，比较开门与完成状态。",
+      "limit": "机关检测物体，出口检测玩家。开门不是完成条件的替代。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/sim.js",
+          "lines": 289,
+          "sha256": "95bcba3e8380cf2db5e167a06c4aa6224669b4c86ea66913c88a7b881596e85d",
+          "url": "https://github.com/cesar-pz/rift-pair/blob/15b2f6ff24820a6fa9fa7ba536d24072cd999fec/src/sim.js",
+          "range": "277-289",
+          "links": [
+            "https://github.com/cesar-pz/rift-pair/blob/15b2f6ff24820a6fa9fa7ba536d24072cd999fec/src/sim.js#L277-L289"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 81,
+          "sha256": "5236ce44fff6a9e2be33f02740d50a648ea6db6fa5b3515bd6c5343077a0deaf",
+          "url": "https://github.com/cesar-pz/rift-pair/blob/15b2f6ff24820a6fa9fa7ba536d24072cd999fec/README.md",
+          "range": "79-81",
+          "links": [
+            "https://github.com/cesar-pz/rift-pair/blob/15b2f6ff24820a6fa9fa7ba536d24072cd999fec/README.md#L79-L81"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "5efdf15ee019cf025b9c4c7fcf48ad052b9a9d09478e4cd1d1c92d23d0581a67",
+          "url": "https://github.com/cesar-pz/rift-pair/blob/15b2f6ff24820a6fa9fa7ba536d24072cd999fec/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "rise",
+      "source": "Miiyamoto255/rad-ish",
+      "version": "f2a3f956eba51dae6ed8d3a89aa98e56e2f49c0d",
+      "owner": "Miiyamoto255",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "跳跃与平台",
+      "tag": "输入与触控",
+      "title": "长按只改变上升阶段",
+      "observed": "竖速负值、持续按住且没有截断跳跃时，重力系数乘 0.55。按下时先写缓冲，再扣本帧时长，剩余严格大于 0 才判断起跳。",
+      "check": "同一高度分别上升和下落，保持按住，对比重力倍率。",
+      "limit": "不从倍率推断跳高。README 自述 AI 编写，人工素材另核。",
+      "files": [
+        {
+          "http": 200,
+          "path": "js/player.js",
+          "lines": 236,
+          "sha256": "155b08c4ac724c455486ae331aa829c319d75be6ea8263e18e33a38c23ce2934",
+          "url": "https://github.com/Miiyamoto255/rad-ish/blob/f2a3f956eba51dae6ed8d3a89aa98e56e2f49c0d/js/player.js",
+          "range": "111-122",
+          "links": [
+            "https://github.com/Miiyamoto255/rad-ish/blob/f2a3f956eba51dae6ed8d3a89aa98e56e2f49c0d/js/player.js#L111-L122"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 37,
+          "sha256": "f4539624d78a7ed11fafe733da7c855346d2e756622ab544be76aea224c62639",
+          "url": "https://github.com/Miiyamoto255/rad-ish/blob/f2a3f956eba51dae6ed8d3a89aa98e56e2f49c0d/README.md",
+          "range": "5,33",
+          "links": [
+            "https://github.com/Miiyamoto255/rad-ish/blob/f2a3f956eba51dae6ed8d3a89aa98e56e2f49c0d/README.md#L5",
+            "https://github.com/Miiyamoto255/rad-ish/blob/f2a3f956eba51dae6ed8d3a89aa98e56e2f49c0d/README.md#L33"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "79e6d720c6f52209c87f8aa7f28a4ec081a90698f82dc7bf3602b7e9a2d4bf8e",
+          "url": "https://github.com/Miiyamoto255/rad-ish/blob/f2a3f956eba51dae6ed8d3a89aa98e56e2f49c0d/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "split",
+      "source": "SeanPlumridge/OneMoreRun",
+      "version": "50fbe80b0558b7ef7aa1b61794165b4e16830916",
+      "owner": "SeanPlumridge",
+      "engine": "Unreal",
+      "kind": "游戏",
+      "topic": "驾驶与飞行",
+      "tag": "计时与测量",
+      "title": "只认按顺序经过的计时点",
+      "observed": "计圈中仅接受预期序号，记录从圈起点起算的秒数，和最佳圈同点比较。整圈用时严格缩短时，最佳分段记录整体替换。",
+      "check": "以同样总用时先过 0 再过 1，对照跳过 0 直接过 1。检查分段数及下一预期序号。",
+      "limit": "分段是累计秒数。引擎与工程资源不随根代码许可推定。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Source/OneMoreRun/Game/OMRTimeTrialGameState.cpp",
+          "lines": 223,
+          "sha256": "7f45b5febade75a72857541254908947166f5c7d0bb46275699802c19a8d397d",
+          "url": "https://github.com/SeanPlumridge/OneMoreRun/blob/50fbe80b0558b7ef7aa1b61794165b4e16830916/Source/OneMoreRun/Game/OMRTimeTrialGameState.cpp",
+          "range": "42-70,145-187",
+          "links": [
+            "https://github.com/SeanPlumridge/OneMoreRun/blob/50fbe80b0558b7ef7aa1b61794165b4e16830916/Source/OneMoreRun/Game/OMRTimeTrialGameState.cpp#L42-L70",
+            "https://github.com/SeanPlumridge/OneMoreRun/blob/50fbe80b0558b7ef7aa1b61794165b4e16830916/Source/OneMoreRun/Game/OMRTimeTrialGameState.cpp#L145-L187"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 72,
+          "sha256": "2c329cea6a761104bcfba37e7cdede9170c1631af2b17463a0bde0987787f812",
+          "url": "https://github.com/SeanPlumridge/OneMoreRun/blob/50fbe80b0558b7ef7aa1b61794165b4e16830916/README.md",
+          "range": "6-14",
+          "links": [
+            "https://github.com/SeanPlumridge/OneMoreRun/blob/50fbe80b0558b7ef7aa1b61794165b4e16830916/README.md#L6-L14"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "83291842ab06bdaf5a62d188ec29fae7bfd0f51f087788eb63343c87731f4e40",
+          "url": "https://github.com/SeanPlumridge/OneMoreRun/blob/50fbe80b0558b7ef7aa1b61794165b4e16830916/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "cross",
+      "source": "offyotto/overdrive",
+      "version": "3a78e14fb7bbbb4cd433972ca897a7949c47d805",
+      "owner": "offyotto",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "驾驶与飞行",
+      "tag": "计时与测量",
+      "title": "同一帧冲线也能区分先后",
+      "observed": "圈时使用本步累计时间减圈起时刻，终点另按越线距离除当前速度回推完赛时间。记录后把里程截到总长。",
+      "check": "同一时刻、速度每秒 20 单位，越线 1 和 3 单位，完赛时差应为 0.1 秒。",
+      "limit": "依赖非零速度并假设步内匀速。外部工具、引擎资源及字体服务不适用本项目 MIT。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/race.ts",
+          "lines": 168,
+          "sha256": "6905d950b47e6c84464f9bf71ee5c45c35710c8d3febd08a652c290f8245c22e",
+          "url": "https://github.com/offyotto/overdrive/blob/3a78e14fb7bbbb4cd433972ca897a7949c47d805/src/game/race.ts",
+          "range": "136-147",
+          "links": [
+            "https://github.com/offyotto/overdrive/blob/3a78e14fb7bbbb4cd433972ca897a7949c47d805/src/game/race.ts#L136-L147"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "NOTICE",
+          "lines": 33,
+          "sha256": "2697e3bcad08de80a8b780b1ffa99f8099c82b23284a2e0d3183c093a4ea5148",
+          "url": "https://github.com/offyotto/overdrive/blob/3a78e14fb7bbbb4cd433972ca897a7949c47d805/NOTICE",
+          "range": "3-11",
+          "links": [
+            "https://github.com/offyotto/overdrive/blob/3a78e14fb7bbbb4cd433972ca897a7949c47d805/NOTICE#L3-L11"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "1596ec24bf6b843767ffc5d1e06391f215d5aa97980159f2cf79d81a40c11a45",
+          "url": "https://github.com/offyotto/overdrive/blob/3a78e14fb7bbbb4cd433972ca897a7949c47d805/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "bank",
+      "source": "denverEs/HookLine",
+      "version": "213dfd24b055cafc4760c95e78789003c0ad558a",
+      "owner": "denverEs",
+      "engine": "Unreal",
+      "kind": "原型",
+      "topic": "驾驶与飞行",
+      "tag": "成长与波次",
+      "title": "连续动作的分值何时入账",
+      "observed": "每次动作将基础分乘当前倍率取整后记在待结算项，倍率再递增。提交时干净完成收全额，否则收一半取整。",
+      "check": "待结算为 120 分，只换完成标志，比较 120 和 60。",
+      "limit": "单看提交函数，不推断每次跌落都提交。UE 模板与引擎内容另核。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Source/TP_VehicleAdv/Components/FlowScoreComponent.cpp",
+          "lines": 195,
+          "sha256": "b82d8677f9a8cabf401c31581802cc42694ce8724547df29f91fd15d634b87e0",
+          "url": "https://github.com/denverEs/HookLine/blob/213dfd24b055cafc4760c95e78789003c0ad558a/Source/TP_VehicleAdv/Components/FlowScoreComponent.cpp",
+          "range": "51-85",
+          "links": [
+            "https://github.com/denverEs/HookLine/blob/213dfd24b055cafc4760c95e78789003c0ad558a/Source/TP_VehicleAdv/Components/FlowScoreComponent.cpp#L51-L85"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 117,
+          "sha256": "0332a089923064363c5e4600ec7752147387ea0984fd898c9ce242be1774fd78",
+          "url": "https://github.com/denverEs/HookLine/blob/213dfd24b055cafc4760c95e78789003c0ad558a/README.md",
+          "range": "5-11,115-117",
+          "links": [
+            "https://github.com/denverEs/HookLine/blob/213dfd24b055cafc4760c95e78789003c0ad558a/README.md#L5-L11",
+            "https://github.com/denverEs/HookLine/blob/213dfd24b055cafc4760c95e78789003c0ad558a/README.md#L115-L117"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "0f252746febaa05cfdf44b7c91e989ffcdd46cf0a82d95234a1e7c092813d68a",
+          "url": "https://github.com/denverEs/HookLine/blob/213dfd24b055cafc4760c95e78789003c0ad558a/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "lift",
+      "source": "gtrnismo22/splitloop",
+      "version": "e53357f483b6df03ab18eb59e8b114546c90084f",
+      "owner": "gtrnismo22",
+      "aliases": [
+        "savagegod22/splitloop"
+      ],
+      "engine": "Unity",
+      "kind": "游戏",
+      "topic": "多人协作",
+      "tag": "地图与路径",
+      "title": "两人一起到站再停车",
+      "observed": "碰撞进入计数加一、离开减一。仅等于目标数才尝试停车，默认 2。还要目标为末路点且距离小于 0.02 世界单位。",
+      "check": "同样在末点剩 0.01，仅一人有两个接触，比较接触数与去重人数。",
+      "limit": "碰撞事件未保证不同玩家。旧名 savagegod22/splitloop 不另计。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Assets/Scripts/MovingPlatform2PlayersOnController.cs",
+          "lines": 32,
+          "sha256": "5abfcc5d778abfd68b8674eb16210634bb85d3b21676d6a5408994940911648a",
+          "url": "https://github.com/gtrnismo22/splitloop/blob/e53357f483b6df03ab18eb59e8b114546c90084f/Assets/Scripts/MovingPlatform2PlayersOnController.cs",
+          "range": "7-31",
+          "links": [
+            "https://github.com/gtrnismo22/splitloop/blob/e53357f483b6df03ab18eb59e8b114546c90084f/Assets/Scripts/MovingPlatform2PlayersOnController.cs#L7-L31"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Assets/Scripts/MovingPlatform.cs",
+          "lines": 57,
+          "sha256": "2c40cfb8df7221cc12c326433bb30e2365d8ccc8d92d798e955b1bbf5b2ea2cd",
+          "url": "https://github.com/gtrnismo22/splitloop/blob/e53357f483b6df03ab18eb59e8b114546c90084f/Assets/Scripts/MovingPlatform.cs",
+          "range": "20-43",
+          "links": [
+            "https://github.com/gtrnismo22/splitloop/blob/e53357f483b6df03ab18eb59e8b114546c90084f/Assets/Scripts/MovingPlatform.cs#L20-L43"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 11,
+          "sha256": "cc34b5e202ee1db8429b050416d8699231f9d4829eb96f2976b344259ee5053a",
+          "url": "https://github.com/gtrnismo22/splitloop/blob/e53357f483b6df03ab18eb59e8b114546c90084f/README.md",
+          "range": "8-10",
+          "links": [
+            "https://github.com/gtrnismo22/splitloop/blob/e53357f483b6df03ab18eb59e8b114546c90084f/README.md#L8-L10"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "bbf1df2ebe5f750f648a5b6f07c24e13cc9b9ad0e44c40e82816cf5edfa37694",
+          "url": "https://github.com/gtrnismo22/splitloop/blob/e53357f483b6df03ab18eb59e8b114546c90084f/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "prefit",
+      "source": "Selina2424/RhythmJumper",
+      "version": "9eb7b362ce7c471dd43281a0443fd1e48e57350a",
+      "owner": "Selina2424",
+      "engine": "Unity",
+      "kind": "游戏",
+      "topic": "运动与节奏",
+      "tag": "计时与测量",
+      "title": "用开场反应时间选择难度",
+      "observed": "提示前等待 2 至 5 秒，空格响应时间按秒计算。前测中小于 250 毫秒写速度配置 7，250 至不足 400 毫秒写 5，其余写 3.5。",
+      "check": "比较 249、250、399、400 毫秒，查看写入档位。",
+      "limit": "核实配置写入，未确认后续图案生成器实际使用每个字段。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Assets/Scripts/ReactionTest.cs",
+          "lines": 73,
+          "sha256": "fc06b268260878ad1854823e156f6cfce892851ce32d36626fbfc6d347621977",
+          "url": "https://github.com/Selina2424/RhythmJumper/blob/9eb7b362ce7c471dd43281a0443fd1e48e57350a/Assets/Scripts/ReactionTest.cs",
+          "range": "18-56",
+          "links": [
+            "https://github.com/Selina2424/RhythmJumper/blob/9eb7b362ce7c471dd43281a0443fd1e48e57350a/Assets/Scripts/ReactionTest.cs#L18-L56"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Assets/Scripts/DifficultyManager.cs",
+          "lines": 39,
+          "sha256": "f45e3c8fed3739970f06488977cddd9b1a483d924eae7ab9c7e42463d0817506",
+          "url": "https://github.com/Selina2424/RhythmJumper/blob/9eb7b362ce7c471dd43281a0443fd1e48e57350a/Assets/Scripts/DifficultyManager.cs",
+          "range": "5-24",
+          "links": [
+            "https://github.com/Selina2424/RhythmJumper/blob/9eb7b362ce7c471dd43281a0443fd1e48e57350a/Assets/Scripts/DifficultyManager.cs#L5-L24"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "7014ba0823ec2da8926e3bcd243c96fa41d1b3985f5f13af39c9624d46d317e0",
+          "url": "https://github.com/Selina2424/RhythmJumper/blob/9eb7b362ce7c471dd43281a0443fd1e48e57350a/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "edge",
+      "source": "C0de-N1nja/Ball-Rolling-3D",
+      "version": "c9e4b053411f25b0afbe932df12b01334874ba6e",
+      "owner": "C0de-N1nja",
+      "engine": "Unity",
+      "kind": "游戏",
+      "topic": "通用操控",
+      "tag": "输入与触控",
+      "title": "按住侧移时怎么判越线",
+      "observed": "指针按下至抬起期间逐次施力。横坐标超出正负 5 世界单位时结束。分数取纵深坐标减 2252。",
+      "check": "侧移到 5.00 和 5.01，对比刚好压线与越线。",
+      "limit": "横向施力还受更新率影响。显示使用角速度，不作线速度证据。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Assets/Scripts/PressHandler.cs",
+          "lines": 31,
+          "sha256": "2bfbcedbf8748a1768c0f69bf17a7f683c65d978e7c8c37c0acc8a7f780089fe",
+          "url": "https://github.com/C0de-N1nja/Ball-Rolling-3D/blob/c9e4b053411f25b0afbe932df12b01334874ba6e/Assets/Scripts/PressHandler.cs",
+          "range": "9-30",
+          "links": [
+            "https://github.com/C0de-N1nja/Ball-Rolling-3D/blob/c9e4b053411f25b0afbe932df12b01334874ba6e/Assets/Scripts/PressHandler.cs#L9-L30"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Assets/Scripts/Movement.cs",
+          "lines": 148,
+          "sha256": "7711e3446bae1ae14253d87d9488df974659ddc423ea513cfb16f0773d8407b5",
+          "url": "https://github.com/C0de-N1nja/Ball-Rolling-3D/blob/c9e4b053411f25b0afbe932df12b01334874ba6e/Assets/Scripts/Movement.cs",
+          "range": "11-15,51-94",
+          "links": [
+            "https://github.com/C0de-N1nja/Ball-Rolling-3D/blob/c9e4b053411f25b0afbe932df12b01334874ba6e/Assets/Scripts/Movement.cs#L11-L15",
+            "https://github.com/C0de-N1nja/Ball-Rolling-3D/blob/c9e4b053411f25b0afbe932df12b01334874ba6e/Assets/Scripts/Movement.cs#L51-L94"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "fd490c4c59b57fbe8a1f387f8c2feb8d6cbbebc9db8686bdafbd69a0c88602d4",
+          "url": "https://github.com/C0de-N1nja/Ball-Rolling-3D/blob/c9e4b053411f25b0afbe932df12b01334874ba6e/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "swing",
+      "source": "kuehn-lars/CouchCourt",
+      "version": "5c086724ba213117d37f032e9209c0eaa88e380b",
+      "owner": "kuehn-lars",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "运动与节奏",
+      "tag": "输入与触控",
+      "title": "一次挥动里的多峰怎么归组",
+      "observed": "手机端同组峰距起点至多 600 毫秒。之后到 1200 毫秒前，只准一次更强的峰移动起点。达到 1200 毫秒重开。",
+      "check": "同强度第二峰在 600 与 601 毫秒，比较通过与拒绝。",
+      "limit": "放行不等于得分。未实测传感器。第三方图标和依赖另核。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/shared/swing/gate.ts",
+          "lines": 80,
+          "sha256": "2a8cc0148215f2adfc478669b0ed4edcf0da93228f5dd86e29a7f0a5409607e6",
+          "url": "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/src/shared/swing/gate.ts",
+          "range": "32-33,47-78",
+          "links": [
+            "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/src/shared/swing/gate.ts#L32-L33",
+            "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/src/shared/swing/gate.ts#L47-L78"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/controller/main.ts",
+          "lines": 358,
+          "sha256": "9db549044c7898ddd1fd9f118bf514ee37a5f4ef34157264dbe920eeb25da7eb",
+          "url": "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/src/controller/main.ts",
+          "range": "253-256,265-300",
+          "links": [
+            "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/src/controller/main.ts#L253-L256",
+            "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/src/controller/main.ts#L265-L300"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 279,
+          "sha256": "d56c683eb4d96eff65d3958d23165f596f2159e27290c0c67bb1746462747b1d",
+          "url": "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/README.md",
+          "range": "7,33-37,75-79,261-273",
+          "links": [
+            "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/README.md#L7",
+            "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/README.md#L33-L37",
+            "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/README.md#L75-L79",
+            "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/README.md#L261-L273"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "89c1b552f734b35d3e488a3bca2bfefd8f0d05c905cf495f5853e75a7fd35309",
+          "url": "https://github.com/kuehn-lars/CouchCourt/blob/5c086724ba213117d37f032e9209c0eaa88e380b/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "drill",
+      "source": "winchxyz/moon-rover",
+      "version": "f5f25ba6bf7477c612b408b265c9275a4fd1200d",
+      "owner": "winchxyz",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "采收经营",
+      "tag": "移动与惯性",
+      "title": "开工门槛与中断门槛分开",
+      "observed": "采样需舱位、电量至少 9 且速度不高于 1.1。进行中速度大于 1.2 才中断。更新时先按时长比例扣电。普通和拟真时长 4.2、45 秒。",
+      "check": "同速 1.15，比较新发起与已开始。速度单位为场景单位每秒。",
+      "limit": "拟真档还改速度与功耗，不能拿两个模式做单变量实验。Three.js 另有 MIT。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/gameplay.js",
+          "lines": 567,
+          "sha256": "75330df61f335f994c24a76c5d9eae22103bffe0f5a91bb2f47d67782e625c25",
+          "url": "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/src/game/gameplay.js",
+          "range": "40-41,259-289,353-369,388-396",
+          "links": [
+            "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/src/game/gameplay.js#L40-L41",
+            "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/src/game/gameplay.js#L259-L289",
+            "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/src/game/gameplay.js#L353-L369",
+            "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/src/game/gameplay.js#L388-L396"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/main.js",
+          "lines": 788,
+          "sha256": "140a83d3008044a062116fe15c2cd2c51d86add3aa7cfc17b4e3acf34fa841e6",
+          "url": "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/src/main.js",
+          "range": "421-424",
+          "links": [
+            "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/src/main.js#L421-L424"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 536,
+          "sha256": "2e8e5026f2dd35d84a4dae2e6de38c7d9e7bd6d2eed333b83790b5a7b4c5e439",
+          "url": "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/README.md",
+          "range": "7-11,44,137-149,521-528",
+          "links": [
+            "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/README.md#L7-L11",
+            "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/README.md#L44",
+            "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/README.md#L137-L149",
+            "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/README.md#L521-L528"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "69af77463b13b7b4482df08d38ad87806f23aeed572c6d78d6046c1f34a69d57",
+          "url": "https://github.com/winchxyz/moon-rover/blob/f5f25ba6bf7477c612b408b265c9275a4fd1200d/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "grade",
+      "source": "AhmetSah13/JewelForge",
+      "version": "9a3a0cb1406d0c207ecf984d222ef4f239081a98",
+      "owner": "AhmetSah13",
+      "engine": "Unity",
+      "kind": "游戏与编辑",
+      "topic": "创作工具",
+      "tag": "计时与测量",
+      "title": "关卡试跑不足时不建议星级",
+      "observed": "按提示策略胜率 80%、60%、40% 分档。胜局不足 5 不给星级建议。两星与三星参考胜局分数第 50 与 85 百分位。",
+      "check": "4 局全胜与 5 局全胜，难度标签相同，星级建议可用性不同。",
+      "limit": "模拟不是玩家实测。LiberationSans 字体 OFL，文本资源和 Unity 包另核。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Assets/_Project/Scripts/Editor/LevelEditorWindow.cs",
+          "lines": 661,
+          "sha256": "2a7254acaac14963b9108077be1cc3fed5e54a15dd62e87ac39dee6df99812fe",
+          "url": "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/Assets/_Project/Scripts/Editor/LevelEditorWindow.cs",
+          "range": "36-37,554-587,620-627",
+          "links": [
+            "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/Assets/_Project/Scripts/Editor/LevelEditorWindow.cs#L36-L37",
+            "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/Assets/_Project/Scripts/Editor/LevelEditorWindow.cs#L554-L587",
+            "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/Assets/_Project/Scripts/Editor/LevelEditorWindow.cs#L620-L627"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Assets/_Project/Scripts/Core/Levels/LevelSimulator.cs",
+          "lines": 199,
+          "sha256": "b5a414ba49a44e88b814daf75a4a7c33c7185a84af00ca7bf52ef72ad8b593a4",
+          "url": "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/Assets/_Project/Scripts/Core/Levels/LevelSimulator.cs",
+          "range": "49-70,81-92,120-142,145-172,197",
+          "links": [
+            "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/Assets/_Project/Scripts/Core/Levels/LevelSimulator.cs#L49-L70",
+            "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/Assets/_Project/Scripts/Core/Levels/LevelSimulator.cs#L81-L92",
+            "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/Assets/_Project/Scripts/Core/Levels/LevelSimulator.cs#L120-L142",
+            "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/Assets/_Project/Scripts/Core/Levels/LevelSimulator.cs#L145-L172",
+            "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/Assets/_Project/Scripts/Core/Levels/LevelSimulator.cs#L197"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 183,
+          "sha256": "7dc69d2d86c9def3469ff2ed9cc377fe0c82964aa33dddbb243df60a7a3865ba",
+          "url": "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/README.md",
+          "range": "177-183",
+          "links": [
+            "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/README.md#L177-L183"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "3bb69e1e347bfff177066f3ae69872fb71987ad68706a48adc490bc810e007bb",
+          "url": "https://github.com/AhmetSah13/JewelForge/blob/9a3a0cb1406d0c207ecf984d222ef4f239081a98/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "round",
+      "source": "BrunoAOR/React",
+      "version": "e03ec3456cc3dd81f4c74768a63bc2e12b5475f6",
+      "owner": "BrunoAOR",
+      "engine": "Unity",
+      "kind": "游戏",
+      "topic": "通用操控",
+      "tag": "输入与触控",
+      "title": "把操作数量与反应时间分开调",
+      "observed": "初始请求点 2 个按钮，每 5 轮增 1 至 4。前 10 轮随机等 1 到 2 秒，之后到第 20 轮线性缩到零。",
+      "check": "第 6 轮把间隔从 5 改为 6，请求数从 3 变 2，等待范围不动。",
+      "limit": "模式可再限制数量。音乐与音效注明第三方作者，未沿用。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Assets/Scripts/SO/DifficultySettings/GameDifficulty.cs",
+          "lines": 99,
+          "sha256": "9d94e89e50dc3e2161bc9a85ceac2a64cf79b0e0241303a92c901d60151f9f47",
+          "url": "https://github.com/BrunoAOR/React/blob/e03ec3456cc3dd81f4c74768a63bc2e12b5475f6/Assets/Scripts/SO/DifficultySettings/GameDifficulty.cs",
+          "range": "12-52",
+          "links": [
+            "https://github.com/BrunoAOR/React/blob/e03ec3456cc3dd81f4c74768a63bc2e12b5475f6/Assets/Scripts/SO/DifficultySettings/GameDifficulty.cs#L12-L52"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Assets/Scripts/Managers/RoundManager.cs",
+          "lines": 489,
+          "sha256": "03a502ef7a260574dc2f2ac531172f3e5ca879ba36076417f6ed126f60ce19f1",
+          "url": "https://github.com/BrunoAOR/React/blob/e03ec3456cc3dd81f4c74768a63bc2e12b5475f6/Assets/Scripts/Managers/RoundManager.cs",
+          "range": "279-303,467-470",
+          "links": [
+            "https://github.com/BrunoAOR/React/blob/e03ec3456cc3dd81f4c74768a63bc2e12b5475f6/Assets/Scripts/Managers/RoundManager.cs#L279-L303",
+            "https://github.com/BrunoAOR/React/blob/e03ec3456cc3dd81f4c74768a63bc2e12b5475f6/Assets/Scripts/Managers/RoundManager.cs#L467-L470"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Assets/Credits.txt",
+          "lines": 18,
+          "sha256": "32b2e8d5d4db9ba6e9cee7317e7c2d44bb2a6c8e66e22c7b1f2c53e338beabae",
+          "url": "https://github.com/BrunoAOR/React/blob/e03ec3456cc3dd81f4c74768a63bc2e12b5475f6/Assets/Credits.txt",
+          "range": "1-10",
+          "links": [
+            "https://github.com/BrunoAOR/React/blob/e03ec3456cc3dd81f4c74768a63bc2e12b5475f6/Assets/Credits.txt#L1-L10"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "fab7dd717831bc64eb97d136642d82965de6ced1667bd0cda35b911509c8eb24",
+          "url": "https://github.com/BrunoAOR/React/blob/e03ec3456cc3dd81f4c74768a63bc2e12b5475f6/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "sync",
+      "source": "3SENN/highgames",
+      "version": "0cfe44e3d3bb7393f3508cb6c5e13b6705bf88ab",
+      "owner": "3SENN",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "多人协作",
+      "tag": "计时与测量",
+      "title": "双人交替时防止抢步",
+      "observed": "两人三足限 40 秒、56 步。重复踩、异人步差小于 0.12 秒、抢步差小于 0.20 秒均可跌倒 1 秒。时间差取绝对值。",
+      "check": "首次 A 踩，B 在 0.19 或 0.20 秒跟进，比较倒地与加步。",
+      "limit": "单人规则不同。未联机。vendor 部分 MPL，字体 OFL，纹理 CC0，角色另有许可和商标。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/minigames/threelegged.ts",
+          "lines": 121,
+          "sha256": "25de33b1c1572748dd667469c8f51481bc8d31f6d8622e155c3b898dfa7bfe84",
+          "url": "https://github.com/3SENN/highgames/blob/0cfe44e3d3bb7393f3508cb6c5e13b6705bf88ab/src/game/minigames/threelegged.ts",
+          "range": "8-13,53-78",
+          "links": [
+            "https://github.com/3SENN/highgames/blob/0cfe44e3d3bb7393f3508cb6c5e13b6705bf88ab/src/game/minigames/threelegged.ts#L8-L13",
+            "https://github.com/3SENN/highgames/blob/0cfe44e3d3bb7393f3508cb6c5e13b6705bf88ab/src/game/minigames/threelegged.ts#L53-L78"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 280,
+          "sha256": "858d14c7b32c8c89f3bb450d236d0520e24269c550f3a834e8556a2e298ab292",
+          "url": "https://github.com/3SENN/highgames/blob/0cfe44e3d3bb7393f3508cb6c5e13b6705bf88ab/README.md",
+          "range": "3-4,129,271-280",
+          "links": [
+            "https://github.com/3SENN/highgames/blob/0cfe44e3d3bb7393f3508cb6c5e13b6705bf88ab/README.md#L3-L4",
+            "https://github.com/3SENN/highgames/blob/0cfe44e3d3bb7393f3508cb6c5e13b6705bf88ab/README.md#L129",
+            "https://github.com/3SENN/highgames/blob/0cfe44e3d3bb7393f3508cb6c5e13b6705bf88ab/README.md#L271-L280"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "751a062fbcf88f2595eede1150985215559f69064742bef7f056a46aab765fe8",
+          "url": "https://github.com/3SENN/highgames/blob/0cfe44e3d3bb7393f3508cb6c5e13b6705bf88ab/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "search",
+      "source": "vovaddk/lumen",
+      "version": "135499feddc20d39e5b0a5f7a5bb608988073052",
+      "owner": "vovaddk",
+      "engine": "Web",
+      "kind": "游戏与编辑",
+      "topic": "创作工具",
+      "tag": "创作与恢复",
+      "title": "预算耗尽时保留未知",
+      "observed": "按放件数量分层搜索，对配置去重。起点记 1 节点。超额返回到达上限，穷尽候选才报无解。编辑预算 10 万，外来关卡 2.5 万，内置 15 万。",
+      "check": "构造首个新增配置即解的题。预算 1 与 2 分别应为到限和找到解。",
+      "limit": "这里的搜索只适用于该离散状态和扩展规则。未确认分享入口要求解成功。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/engine/solver.ts",
+          "lines": 136,
+          "sha256": "7613531b214e730a3dbf46523d7bb22ea18491a35baab391b0935c2ecb6c1cfb",
+          "url": "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/src/engine/solver.ts",
+          "range": "28-32,86-134",
+          "links": [
+            "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/src/engine/solver.ts#L28-L32",
+            "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/src/engine/solver.ts#L86-L134"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/ui/editor.ts",
+          "lines": 488,
+          "sha256": "ccec877f7403a1107d5585ff4a56a398dfbd69cfb1bcb28172ec7009ce1171bc",
+          "url": "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/src/ui/editor.ts",
+          "range": "414-438",
+          "links": [
+            "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/src/ui/editor.ts#L414-L438"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 245,
+          "sha256": "3103d4559b4df58e037f3fc17f00c41881b42d8b19157366beb1bc6e7c2474ce",
+          "url": "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/README.md",
+          "range": "9,19,25,110-118,198,243-245",
+          "links": [
+            "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/README.md#L9",
+            "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/README.md#L19",
+            "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/README.md#L25",
+            "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/README.md#L110-L118",
+            "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/README.md#L198",
+            "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/README.md#L243-L245"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "837ff12ec78cd0251e3fb2354a192b6ed1270edea854b38d489550c386d8bd07",
+          "url": "https://github.com/vovaddk/lumen/blob/135499feddc20d39e5b0a5f7a5bb608988073052/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "witness",
+      "source": "mustafaobaidd1/lensing-game",
+      "version": "8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2",
+      "owner": "mustafaobaidd1",
+      "engine": "Web",
+      "kind": "游戏与编辑",
+      "topic": "创作工具",
+      "tag": "创作与恢复",
+      "title": "移动目标后旧解是否还能用",
+      "observed": "编辑后重放参考解，失败则清空解并将标准分归零。试玩提交还会在原关检查，按解的权重设标准。",
+      "check": "保持名称相同，只移动一个目标越过命中边界，看参考解与标准分能否一起失效。",
+      "limit": "参考解不是最优证明。两套字体另属 OFL，外部内容另核。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/ui/editor.ts",
+          "lines": 1175,
+          "sha256": "fcb6045bc48024448cd3d122b51b9c111f1706dded83191bfa4bd53dc54bdc58",
+          "url": "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/src/ui/editor.ts",
+          "range": "115-125,984-998",
+          "links": [
+            "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/src/ui/editor.ts#L115-L125",
+            "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/src/ui/editor.ts#L984-L998"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/core/sharecode.ts",
+          "lines": 276,
+          "sha256": "4ce6d26c1805f36e85008f7c5a3a5f04455a0685d8bc61c8871b0bc2d3f64b58",
+          "url": "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/src/core/sharecode.ts",
+          "range": "107-123,254-275",
+          "links": [
+            "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/src/core/sharecode.ts#L107-L123",
+            "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/src/core/sharecode.ts#L254-L275"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 203,
+          "sha256": "49c32f6180ea6cfd934813bde6ad0b15d82baef3f4225f4666ba81873a465d9a",
+          "url": "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/README.md",
+          "range": "16,26,147,194-203",
+          "links": [
+            "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/README.md#L16",
+            "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/README.md#L26",
+            "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/README.md#L147",
+            "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/README.md#L194-L203"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "8c4a7a5f4999f5795af84ac9df7f8cdcf013fd0bf5209e0244ff5568b7539790",
+          "url": "https://github.com/mustafaobaidd1/lensing-game/blob/8098ce85c79ffa86ab09f0cc9b27bde5a951e5d2/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "offset",
+      "source": "naltinbas/VirtuosoCircuit",
+      "version": "9770fa94058175cc8b986f25e294cbf0279ea185",
+      "owner": "naltinbas",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "运动与节奏",
+      "tag": "计时与测量",
+      "title": "用多拍估计偏移再判音",
+      "observed": "校准 100 BPM，排除偏差绝对值超过 180 毫秒的点，至少 12 点。按键判定档用净误差绝对值 35、75、120、165、200 毫秒。",
+      "check": "同一音符晚 40 毫秒，只把偏移从 0 调到 5 毫秒，看是否跨进首档。",
+      "limit": "建议值与设备实测分开。作者关于公有领域乐曲的说明不授权外部录音。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/app/Config.ts",
+          "lines": 342,
+          "sha256": "7d1216249a8b100772f8e3be768f98198b2384c253366066fbcd4b82ca7bc4cf",
+          "url": "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/src/app/Config.ts",
+          "range": "9-13,95-109",
+          "links": [
+            "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/src/app/Config.ts#L9-L13",
+            "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/src/app/Config.ts#L95-L109"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/audio/CalibrationManager.ts",
+          "lines": 120,
+          "sha256": "86ba8dfc00f31ef1a9201e5acba804477f3fcf7b24c117e0ca9699c401b1b969",
+          "url": "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/src/audio/CalibrationManager.ts",
+          "range": "43-70,86-101",
+          "links": [
+            "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/src/audio/CalibrationManager.ts#L43-L70",
+            "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/src/audio/CalibrationManager.ts#L86-L101"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/gameplay/RhythmGame.ts",
+          "lines": 493,
+          "sha256": "08afb4a5959f3ca1ac597ff98742dc4cf3420c7e0ff6a38a6c310334992ea067",
+          "url": "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/src/gameplay/RhythmGame.ts",
+          "range": "238-251",
+          "links": [
+            "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/src/gameplay/RhythmGame.ts#L238-L251"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/gameplay/NoteJudge.ts",
+          "lines": 49,
+          "sha256": "d0adf80b21222665b211045e2ff30c21bf72912862f9fb909c1bc385d1f0a4c2",
+          "url": "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/src/gameplay/NoteJudge.ts",
+          "range": "26-34",
+          "links": [
+            "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/src/gameplay/NoteJudge.ts#L26-L34"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "ATTRIBUTION_AND_LICENSES.md",
+          "lines": 108,
+          "sha256": "d97b9548c3e4ad5cd4c939d52aea91fb09832c1605fac95493b50e7c3c0831e1",
+          "url": "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/ATTRIBUTION_AND_LICENSES.md",
+          "range": "5-7,91-102",
+          "links": [
+            "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/ATTRIBUTION_AND_LICENSES.md#L5-L7",
+            "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/ATTRIBUTION_AND_LICENSES.md#L91-L102"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "46ded5213df7f1c6cdd7d94052e037138bf2c0703610e3502621ea5e7188d1f5",
+          "url": "https://github.com/naltinbas/VirtuosoCircuit/blob/9770fa94058175cc8b986f25e294cbf0279ea185/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "lob",
+      "source": "markclausing/websoccer",
+      "version": "e3628948208c4c89c781e86068d20320169f9fe5",
+      "owner": "markclausing",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "运动与节奏",
+      "tag": "输入与触控",
+      "title": "触屏方向与抬球高度分别判",
+      "observed": "方向摇杆超过 10 CSS 像素才取八方向。模拟每秒 60 步，蓄力到 30 步，计数至多 9 时抬升为零，此后按剩余 21 步线性增到每秒 320 像素。",
+      "check": "相同传球方向和距离，计数 9 与 10，比较抬升 0 和约 15.24 像素每秒。",
+      "limit": "计数包括释放结算步，具体情境另有限高。未取球员或球场表现。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/touch.js",
+          "lines": 118,
+          "sha256": "c18bc7c8b58203544bf59f348f4e6f8bc793bf40e32e73cded52d503138bd843",
+          "url": "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/touch.js",
+          "range": "16-17,33-53,76-104",
+          "links": [
+            "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/touch.js#L16-L17",
+            "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/touch.js#L33-L53",
+            "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/touch.js#L76-L104"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/constants.js",
+          "lines": 290,
+          "sha256": "2628967c54025d39bffacf502a05f1707bcb121958568e6b0ba7134bd5e31e3c",
+          "url": "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/constants.js",
+          "range": "4-7,106-110",
+          "links": [
+            "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/constants.js#L4-L7",
+            "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/constants.js#L106-L110"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/game/sim.js",
+          "lines": 819,
+          "sha256": "da08e775c8dfa69d9a66a42d3a710d996dd369c2b25726ea55120a00cf3654ee",
+          "url": "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/game/sim.js",
+          "range": "383-409",
+          "links": [
+            "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/game/sim.js#L383-L409"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/game/kick.js",
+          "lines": 57,
+          "sha256": "036f5b0772ee735ea55bfcb3b7885a4ebd352930ef4de8a01cff9062c5fbcf35",
+          "url": "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/game/kick.js",
+          "range": "49-56",
+          "links": [
+            "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/src/game/kick.js#L49-L56"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 230,
+          "sha256": "edf0f847794f00d74152dec0ba81c460d1f75082ce6218608d978629aced56ce",
+          "url": "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/README.md",
+          "range": "224-230",
+          "links": [
+            "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/README.md#L224-L230"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "8a838ed99f32197af4fadf64fd0acb006ea5b6ae726a33b50c3ac6e0a81e04af",
+          "url": "https://github.com/markclausing/websoccer/blob/e3628948208c4c89c781e86068d20320169f9fe5/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "plate",
+      "source": "yakshG/finding-keys-ue5",
+      "version": "75fc71cbc135cc99fd9f705483ffac9a3f48dd52",
+      "owner": "yakshG",
+      "engine": "Unreal",
+      "kind": "游戏",
+      "topic": "多人协作",
+      "tag": "地图与路径",
+      "title": "多块踏板如何联动升降台",
+      "observed": "权威端按接触有无切换激活状态。非空联动列表达到总数才向终点移动，否则向起点返回，默认全程 2 秒。",
+      "check": "固定两块板被压，移除列表中第 3 块空板，观察移动方向是否反转。",
+      "limit": "压力板双向，钥匙只绑定激活。Fab 场景与 Unreal 引擎另核。未测试网络同步。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Source/FindingKeys/PressurePlate.cpp",
+          "lines": 86,
+          "sha256": "31091a55efd46e5273b93937ea93f3c5c961d65e10ecf89d33d793d501ecebdc",
+          "url": "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/Source/FindingKeys/PressurePlate.cpp",
+          "range": "23-39,43-81",
+          "links": [
+            "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/Source/FindingKeys/PressurePlate.cpp#L23-L39",
+            "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/Source/FindingKeys/PressurePlate.cpp#L43-L81"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Source/FindingKeys/TransporterComponent.cpp",
+          "lines": 103,
+          "sha256": "ad6d05fc1f596e1f5f06b85788cd1c0fdee303642cecea1fa0440d4150de2817",
+          "url": "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/Source/FindingKeys/TransporterComponent.cpp",
+          "range": "15-16,25-45,55-75,92-102",
+          "links": [
+            "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/Source/FindingKeys/TransporterComponent.cpp#L15-L16",
+            "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/Source/FindingKeys/TransporterComponent.cpp#L25-L45",
+            "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/Source/FindingKeys/TransporterComponent.cpp#L55-L75",
+            "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/Source/FindingKeys/TransporterComponent.cpp#L92-L102"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 36,
+          "sha256": "e086bddb23be6c05c80ca80caa8ff17c20f5f122780323e12fce5ed5eccb32af",
+          "url": "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/README.md",
+          "range": "10",
+          "links": [
+            "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/README.md#L10"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "e5d2037214e30e1642830567d4f134173b356cf7ffe65d5617c6403b7696082b",
+          "url": "https://github.com/yakshG/finding-keys-ue5/blob/75fc71cbc135cc99fd9f705483ffac9a3f48dd52/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "tile",
+      "source": "Vanessi-K/ColorGrid",
+      "version": "8debd6393bddf5bb38f754ca6f41b3694037b860",
+      "owner": "Vanessi-K",
+      "engine": "Unity",
+      "kind": "游戏",
+      "topic": "探索与建造",
+      "tag": "地图与路径",
+      "title": "地块占领与清除的判定范围",
+      "observed": "玩家碰撞覆盖归属并重算统计。清除器沿局部向下球扫，半径 1、距离上限 5 世界单位，命中地块才重写。",
+      "check": "固定命中距离 4.5，把最大距离改为 4，玩家色应保留。",
+      "limit": "调试绘线长度 90 不是判定距离。Unity Asset Store 内容、UFO 素材 CC BY 4.0 另核。",
+      "files": [
+        {
+          "http": 200,
+          "path": "ColorGrid_Unity/Assets/Scripts/LightTile.cs",
+          "lines": 26,
+          "sha256": "a7ecc5c3a3d31d49dc75de58bed782e13a9b5c8a74c96258d1e83f9c0741e90c",
+          "url": "https://github.com/Vanessi-K/ColorGrid/blob/8debd6393bddf5bb38f754ca6f41b3694037b860/ColorGrid_Unity/Assets/Scripts/LightTile.cs",
+          "range": "11-25",
+          "links": [
+            "https://github.com/Vanessi-K/ColorGrid/blob/8debd6393bddf5bb38f754ca6f41b3694037b860/ColorGrid_Unity/Assets/Scripts/LightTile.cs#L11-L25"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "ColorGrid_Unity/Assets/Scripts/UFO/ColorRaycast.cs",
+          "lines": 30,
+          "sha256": "15d2ce42e8da7c02f6177d6dc51be19a4c20a2f0d58990dc0e512143c4b4e736",
+          "url": "https://github.com/Vanessi-K/ColorGrid/blob/8debd6393bddf5bb38f754ca6f41b3694037b860/ColorGrid_Unity/Assets/Scripts/UFO/ColorRaycast.cs",
+          "range": "7-26",
+          "links": [
+            "https://github.com/Vanessi-K/ColorGrid/blob/8debd6393bddf5bb38f754ca6f41b3694037b860/ColorGrid_Unity/Assets/Scripts/UFO/ColorRaycast.cs#L7-L26"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 71,
+          "sha256": "05f04f54095aa4f41a4c85e9943d1376cb5726206a16af87850d74f4285501a1",
+          "url": "https://github.com/Vanessi-K/ColorGrid/blob/8debd6393bddf5bb38f754ca6f41b3694037b860/README.md",
+          "range": "58-71",
+          "links": [
+            "https://github.com/Vanessi-K/ColorGrid/blob/8debd6393bddf5bb38f754ca6f41b3694037b860/README.md#L58-L71"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENCE",
+          "lines": 21,
+          "sha256": "eeff28e78c32a4b91890e877e36ef4fc5c7c109b7df7f57fb0d997ff187bf73e",
+          "url": "https://github.com/Vanessi-K/ColorGrid/blob/8debd6393bddf5bb38f754ca6f41b3694037b860/LICENCE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "sector",
+      "source": "tylrpage/Galactic-HOA",
+      "version": "eabc73b75ed5be8bde6eeb6a2005820d668da1ac",
+      "owner": "tylrpage",
+      "engine": "Unity",
+      "kind": "游戏",
+      "topic": "多人协作",
+      "tag": "地图与路径",
+      "title": "区域得分随分界线旋转",
+      "observed": "倒计时结束后按叶片极角减第一条分界线偏移，负值补 360 度，再除以扇区角并向下取整。",
+      "check": "四区，固定叶片 95 度。偏移由 0 改 10 度，零基区域从 1 变 0。",
+      "limit": "分区数需正，中心距离不参与该计算。音乐另有作者。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Less is More/Assets/Scripts/Game State/Landing.cs",
+          "lines": 55,
+          "sha256": "651ce2133cd99b11970c5c6a25300a47df6b92e42d35f30b72f5fea0c45f8029",
+          "url": "https://github.com/tylrpage/Galactic-HOA/blob/eabc73b75ed5be8bde6eeb6a2005820d668da1ac/Less%20is%20More/Assets/Scripts/Game%20State/Landing.cs",
+          "range": "31-53",
+          "links": [
+            "https://github.com/tylrpage/Galactic-HOA/blob/eabc73b75ed5be8bde6eeb6a2005820d668da1ac/Less%20is%20More/Assets/Scripts/Game%20State/Landing.cs#L31-L53"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Less is More/Assets/Scripts/LeafSpawner.cs",
+          "lines": 168,
+          "sha256": "176cc26a01b150ee888f450b7d7f7468cc58c07e30144798b9daaeeeda5b1ef5",
+          "url": "https://github.com/tylrpage/Galactic-HOA/blob/eabc73b75ed5be8bde6eeb6a2005820d668da1ac/Less%20is%20More/Assets/Scripts/LeafSpawner.cs",
+          "range": "144-166",
+          "links": [
+            "https://github.com/tylrpage/Galactic-HOA/blob/eabc73b75ed5be8bde6eeb6a2005820d668da1ac/Less%20is%20More/Assets/Scripts/LeafSpawner.cs#L144-L166"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 12,
+          "sha256": "adaaee06d7f47908ead9fe72b2ca4c6c0cd9e3489f873c26d0e3ecc0993e58fc",
+          "url": "https://github.com/tylrpage/Galactic-HOA/blob/eabc73b75ed5be8bde6eeb6a2005820d668da1ac/README.md",
+          "range": "7",
+          "links": [
+            "https://github.com/tylrpage/Galactic-HOA/blob/eabc73b75ed5be8bde6eeb6a2005820d668da1ac/README.md#L7"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE.md",
+          "lines": 21,
+          "sha256": "533fe0f50c595f66e8cbd2e1d75654c51b3250c46b9ca9886474481ba854c86b",
+          "url": "https://github.com/tylrpage/Galactic-HOA/blob/eabc73b75ed5be8bde6eeb6a2005820d668da1ac/LICENSE.md"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "bridge",
+      "source": "ksdisch/constellation",
+      "version": "84e9bd0b0829a387e28ac1551f6f88c09f3efa35",
+      "owner": "ksdisch",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "多人协作",
+      "tag": "地图与路径",
+      "title": "队友造的桥何时开始消失",
+      "observed": "手机解题后生成平台。待命期不消耗寿命，碰撞且脚底不低于顶面下 2 像素时才启动。通常 5 秒、强化 8 秒，末 800 毫秒淡出。",
+      "check": "同一碰撞回调，脚底离顶面向下 2 与 3 像素，比较是否启动倒计时。",
+      "limit": "客户端发送成功不保证同伴已收到。仅查看合成音效声明，未取媒体。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/phone/components/puzzles/TapSequence.tsx",
+          "lines": 213,
+          "sha256": "7361c3b272ec4722861d96cbf4e3373466837779a9f135d3b0d055746f66631a",
+          "url": "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/phone/components/puzzles/TapSequence.tsx",
+          "range": "20,29-40,94-118",
+          "links": [
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/phone/components/puzzles/TapSequence.tsx#L20",
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/phone/components/puzzles/TapSequence.tsx#L29-L40",
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/phone/components/puzzles/TapSequence.tsx#L94-L118"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/phone/App.tsx",
+          "lines": 424,
+          "sha256": "4c0e8751982b927fb405987154b54ee2d4daa6c7225e7f3274801e49bd0b4d21",
+          "url": "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/phone/App.tsx",
+          "range": "205-231",
+          "links": [
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/phone/App.tsx#L205-L231"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/game/scenes/Planet.ts",
+          "lines": 790,
+          "sha256": "f984a3edf9674a38c9ea1d1bd8e96d2b77db6eb9dba84270f8ae2a514dd00662",
+          "url": "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/game/scenes/Planet.ts",
+          "range": "18-22,34,269-272,405-425,498-559",
+          "links": [
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/game/scenes/Planet.ts#L18-L22",
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/game/scenes/Planet.ts#L34",
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/game/scenes/Planet.ts#L269-L272",
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/game/scenes/Planet.ts#L405-L425",
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/src/game/scenes/Planet.ts#L498-L559"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 53,
+          "sha256": "17442aaf5ed47eea2da820d90d8e0fcf9ea0212fbed4c8d691fdb6eb619e67e1",
+          "url": "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/README.md",
+          "range": "3,9-13,46-49",
+          "links": [
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/README.md#L3",
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/README.md#L9-L13",
+            "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/README.md#L46-L49"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "a5d308f3e07d5dd697a681031eef79138fc39856ad1e39f4c2f4d99c92bafe5b",
+          "url": "https://github.com/ksdisch/constellation/blob/84e9bd0b0829a387e28ac1551f6f88c09f3efa35/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "delivery",
+      "source": "anantamlab/singularity",
+      "version": "f1ff2749e7419bda393c1c708b0d30cc41fb473a",
+      "owner": "anantamlab",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "多人协作",
+      "tag": "库存与交付",
+      "title": "冲线前再确认货物停稳",
+      "observed": "指定分支要求放手、物件中心在目标区且速度小于每秒 0.8 世界单位。团队进终点时重新检查物件，失败提醒间隔 2.5 秒。",
+      "check": "先达标，保持物件位置不动，队伍冲线时物速从 0.79 换到 0.80。",
+      "limit": "仅限先交货再冲线的分支，不能套入即时交货的关卡。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/types.ts",
+          "lines": 186,
+          "sha256": "be52f010b1730f08ecc457357cb307a1e6e9b60d32b74f3196d7a92a9983bddf",
+          "url": "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/types.ts",
+          "range": "4-7",
+          "links": [
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/types.ts#L4-L7"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/game/joint-input.ts",
+          "lines": 155,
+          "sha256": "d3f7d641183d6b83e09a76611d1bf3d3cc1bdbde742d0acd4f8433e49ea58256",
+          "url": "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/joint-input.ts",
+          "range": "93-108",
+          "links": [
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/joint-input.ts#L93-L108"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/game/levels.ts",
+          "lines": 301,
+          "sha256": "75a35daff04d80fa5eb562d2abae74018d5c0deeda2e4e7b7f02ac03e449a610",
+          "url": "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/levels.ts",
+          "range": "241-247,280-288",
+          "links": [
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/levels.ts#L241-L247",
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/levels.ts#L280-L288"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/game/game.ts",
+          "lines": 1814,
+          "sha256": "b0816de40769783246ec1e7a780afc515f674bfbdfde61b17a564b3b1594d39b",
+          "url": "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/game.ts",
+          "range": "1140,1222-1255,1808-1810",
+          "links": [
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/game.ts#L1140",
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/game.ts#L1222-L1255",
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/src/game/game.ts#L1808-L1810"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 184,
+          "sha256": "1fcdda49071cdb38d83fdd8eab5b797dc140a19041a10f018ce10583c2498905",
+          "url": "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/README.md",
+          "range": "6,18,22-27,178-184",
+          "links": [
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/README.md#L6",
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/README.md#L18",
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/README.md#L22-L27",
+            "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/README.md#L178-L184"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "79f380f55d38534eace5b90aba48532303681daa00558292482954039824b4e6",
+          "url": "https://github.com/anantamlab/singularity/blob/f1ff2749e7419bda393c1c708b0d30cc41fb473a/LICENSE"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    },
+    {
+      "id": "grace",
+      "source": "Mr-Caden/OpenTap-Stadium",
+      "version": "dcccd2a05e9571db3dd262647daccee3cb56453f",
+      "owner": "Mr-Caden",
+      "engine": "Web",
+      "kind": "游戏",
+      "topic": "多人协作",
+      "tag": "计时与测量",
+      "title": "停走切换时留多长反应期",
+      "observed": "主机按平均往返毫秒的一半向下取整延迟本地输入，远端到达即分发。停走关转红后仍跑且超过 200 毫秒才回到横坐标 200，并设 60 步恢复。",
+      "check": "保持按住，转红后 200 与 201 毫秒时分别更新，比较继续和回起点。",
+      "limit": "回起点不是永久退出。未实测网络公平。p5.js、其他库和图标另有条款。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/games/RedLightGreenLight.js",
+          "lines": 419,
+          "sha256": "ec37038b1fa97df0be33c78f1d7b0e02ac352ff7b20c22ff3a3926bf8f6c566e",
+          "url": "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/games/RedLightGreenLight.js",
+          "range": "30-33,74-82,98-103,125-148,203-212",
+          "links": [
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/games/RedLightGreenLight.js#L30-L33",
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/games/RedLightGreenLight.js#L74-L82",
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/games/RedLightGreenLight.js#L98-L103",
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/games/RedLightGreenLight.js#L125-L148",
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/games/RedLightGreenLight.js#L203-L212"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/core/NetworkManager.js",
+          "lines": 188,
+          "sha256": "20ca657f520e0bde8aa4b99d2f96198c39594a5736c55bbbf3fdf7fa78dc7950",
+          "url": "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/core/NetworkManager.js",
+          "range": "53-63,155-163",
+          "links": [
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/core/NetworkManager.js#L53-L63",
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/core/NetworkManager.js#L155-L163"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/core/InputManager.js",
+          "lines": 71,
+          "sha256": "e0b383e3e879a7dd5738e23a56f6c04e31e0db47d4436fd80086e18128982585",
+          "url": "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/core/InputManager.js",
+          "range": "41-69",
+          "links": [
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/core/InputManager.js#L41-L69"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/games/BaseGame.js",
+          "lines": 1197,
+          "sha256": "c7a6c169e78c1443f2718ed8647644c1d81f933c6adc3f38dc506aa3177a7f53",
+          "url": "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/games/BaseGame.js",
+          "range": "73-76,445-448",
+          "links": [
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/games/BaseGame.js#L73-L76",
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/src/games/BaseGame.js#L445-L448"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "CREDITS.md",
+          "lines": 52,
+          "sha256": "d7714694a833f9a88426bd324f0b4402272adec84b2f6d452163f8e512306f83",
+          "url": "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/CREDITS.md",
+          "range": "16-52",
+          "links": [
+            "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/CREDITS.md#L16-L52"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE.md",
+          "lines": 21,
+          "sha256": "147ef60e416cc626692bbafb5ffd50e839b5efbe49141b4d9bd88f3fb06f945a",
+          "url": "https://github.com/Mr-Caden/OpenTap-Stadium/blob/dcccd2a05e9571db3dd262647daccee3cb56453f/LICENSE.md"
+        },
+        "assets": "仅核对代码许可。引擎、第三方组件、关卡、字体、音画与品牌不得由此推定授权。已知例外见限制。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+造场第 16 轮 · 交付复验
+2026-12-15  内部合成演练，无真人或 iPhone 结论。保留最终执行输出节选。
+修正后重跑的项目包括旧片库数量和导出数断言、桌面键盘和触摸按钮分支、解压目录传参。首次失败没有计入通过。
+旧版结果保留。严格复算基于原选题面和本次产物，未对上一轮的所有历史截图重新验收。
+
+[final-unit]
+ℹ tests 77
+ℹ suites 0
+ℹ pass 77
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12770.0722
+
+[integrated]
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2550.3425
+
+[season15]
+clip-95 deduce switch 169 帧 160 接手
+clip-96 idle switch 171 帧 214 接手
+clip-97 fly switch 204 帧 226 接手
+clip-95 169 帧 76 接手 0 → 1 或 0 平均亮度差 1.414 片库已登记
+clip-96 171 帧 71 接手 0 → 1 或 0 平均亮度差 1.3325 片库已登记
+clip-97 204 帧 70 接手 0 → 1 或 0 平均亮度差 1.4654 片库已登记
+通过 544 帧，均已用 takeOver 复演
+
+[episode-index]
+OK 3 registered and reproducible highlights
+
+[samples]
+[
+  [ 'clip-89', 596, 301, '68fe5af113' ],
+  [ 'clip-90', 712, 143, '62da5630a3' ],
+  [ 'clip-91', 132, 65, 'e166fc2b04' ],
+  [ 'market', undefined, undefined, '515141b490' ]
+]
+
+[cuts-check]
+{
+  reviewed: 33,
+  exportable: 31,
+  skip: [
+    [ 'clip-87', 'no move before cue' ],
+    [ 'clip-88', 'outside current editor' ]
+  ],
+  bytes: 3635
+}
+
+[actions-check]
+缉私警察 refuse / 166+39
+为了吾王II / For The King II position / 949+28
+索拉斯塔：魔导师之冠 position / 35+33
+镖行天下 position / 306+40
+加尔巴泰因: 冒险者公会事务所 verify / 267+31
+感谢你的投递 screen / 338+32
+{ eligible: 2934, rows: 6 }
+
+[rescue-fix]
+OK 390 touch 33 first moves, exact returns, ordinary starts, frozen screen, ice win
+OK 1320 keyboard 33 first moves, exact returns, ordinary starts, frozen screen, ice win
+OK 320 touch 33 first moves, exact returns, ordinary starts, frozen screen, ice win
+
+[rescue-kit]
+OK 390 touch 33 first moves, exact returns, ordinary starts, frozen screen, ice win
+OK 1320 keyboard 33 first moves, exact returns, ordinary starts, frozen screen, ice win
+OK 320 touch 33 first moves, exact returns, ordinary starts, frozen screen, ice win
+
+[friend-site]
+OK 390 video → cut → small order → remix → three isolated offline recipients
+OK 1320 video → cut → small order → remix → three isolated offline recipients
+OK web 75 variant remounts, no external requests or errors
+
+[friend-kit]
+OK 390 video → cut → small order → remix → three isolated offline recipients
+OK 1320 video → cut → small order → remix → three isolated offline recipients
+OK archive 0 variant remounts, no external requests or errors
+
+[goal-site]
+OK 41 320 5 to 7, 7 to 3, no inherited note in default export
+OK 89 1366 5 to 7, 7 to 3, no inherited note in default export
+OK local 2 routes, 33 thresholds
+
+[goal-zip]
+OK 41 320 5 to 7, 7 to 3, no inherited note in default export
+OK 89 1366 5 to 7, 7 to 3, no inherited note in default export
+OK archive 2 routes, 0 thresholds
+
+[review-answer]
+as-chosen 87 49 15 0 0
+lock-a 92 61 18 0 0
+all-roles 100 90 47 5 55
+official 25 23 17 1 0
+Distinct documents 717 fragments 854 bytes 17500149 sha256 51137365dbc76198a804e942fdbc778e028549c908d7a65c5ddc6b62399c1a96
+
+[review-answer-ui]
+verified 1216 references and 717 distinct files
+OK 1366 roles, notes, queue, verified output, art, handling, revision, offline handoff
+OK 390 roles, notes, queue, verified output, art, handling, revision, offline handoff
+OK 320 roles, notes, queue, verified output, art, handling, revision, offline handoff
+
+[review-answer-open]
+OK 717 unique offline openings including all editor targets and independent trials
+
+[strict-rerun]
+┌─────────┬─────────────┬───────┬───────┬─────────┬────────┬──────┬──────────┬────────────────┬──────────────┬─────────────────────────────────────┐
+│ (index) │ policy      │ ready │ logic │ primary │ scoped │ core │ rulePeak │ normalizedPeak │ measuredPeak │ aggregateDrift                      │
+├─────────┼─────────────┼───────┼───────┼─────────┼────────┼──────┼──────────┼────────────────┼──────────────┼─────────────────────────────────────┤
+│ 0       │ 'as-chosen' │ 87    │ 87    │ 49      │ 15     │ 0    │ 8        │ 8              │ 6            │ 'engines,variants,distinct'         │
+│ 1       │ 'lock-a'    │ 92    │ 92    │ 61      │ 18     │ 0    │ 8        │ 8              │ 6            │ 'engines,variants,distinct,scope'   │
+│ 2       │ 'all-roles' │ 100   │ 100   │ 90      │ 47     │ 5    │ 13       │ 13             │ 5            │ 'engines,variants,distinct,changed' │
+└─────────┴─────────────┴───────┴───────┴─────────┴────────┴──────┴──────────┴────────────────┴──────────────┴─────────────────────────────────────┘
+synthetic only, digest 5e6a5ed38ad460600e02e890547659997323d1143596db986cea67fff856eaee
+
+[baton-ui-site-final]
+OK web 390 video → personal position → 2 decisions → edit → new recipient → clean file
+OK web 320 video → personal position → 2 decisions → edit → new recipient → clean file
+OK web 1366 video → personal position → 2 decisions → edit → new recipient → clean file
+OK web 90 source → package → clear → offline restore
+OK web 91 source → package → clear → offline restore
+OK web 95 source → package → clear → offline restore
+OK web 96 source → package → clear → offline restore
+OK web 97 source → package → clear → offline restore
+
+[relay-delivery]
+OK kit 390 video → personal position → 2 decisions → edit → new recipient → clean file
+OK kit 320 video → personal position → 2 decisions → edit → new recipient → clean file
+OK kit 1366 video → personal position → 2 decisions → edit → new recipient → clean file
+OK kit 90 source → package → clear → offline restore
+OK kit 91 source → package → clear → offline restore
+OK kit 95 source → package → clear → offline restore
+OK kit 96 source → package → clear → offline restore
+OK kit 97 source → package → clear → offline restore
+
+[showcase-build]
+Three games, six checked endings, bytes 1047462 sha256 80b16e7c73f22684af5798d4291352ed3d7b5467f1a6578e2823b05d0a6a18f6
+
+[demo-delivery]
+OK 1366 3 games / 6 branches / 3 full-file matches / recipient edit
+OK 390 3 games / 6 branches / 3 full-file matches / recipient edit
+OK 320 3 games / 6 branches / 3 full-file matches / recipient edit
+
+[unzip-full]
+513 checksums 405713751 bytes
+Offline engine exports 25
+Reels 90 clip-29 4
+Studio sample remixes 18
+Decisions 29
+PASS file:// collection, first play, remix and second export. No network requests.
+
+[archive]
+{
+  "archive": "造场-离线创作套件-第16轮.zip",
+  "files": 514,
+  "sha256": "c7a9ce82ff13f79d9fabcdcf53a62b3f951cfc92962266377804887020c6701d",
+  "bytes": 401633514,
+  "extractMatch": true
+}
+
+[finder-zip]
+OK 320 find, keep frame, favorites, cut, lunch, pause, directional resume
+OK 390 find, keep frame, favorites, cut, lunch, pause, directional resume
+OK 1360 find, keep frame, favorites, cut, lunch, pause, directional resume
+
+[demo-delivery-full]
+首次改版测试覆盖一个游戏的三档窗口。下列补测覆盖全部三款，接收端重新开局为 0/3。
+OK 1366 3 games / 6 branches / 3 full-file matches / 3 recipient edits
+OK 390 3 games / 6 branches / 3 full-file matches / 3 recipient edits
+OK 320 3 games / 6 branches / 3 full-file matches / 3 recipient edits

@@ -1,0 +1,112 @@
+{
+  "synthetic": true,
+  "cases": {
+    "mail": {
+      "text": "想做一条水墨邮路，边走边改一副牌，投递五封信。高风阻，失误即结束。",
+      "initial": {
+        "id": "v1",
+        "params": {
+          "palette": "ink",
+          "pace": "brisk",
+          "forgiving": false,
+          "target": 5
+        },
+        "choice": null,
+        "sha256": "b0efb16b6480364dc228c9efa58244d4ed9a013f1e14d16e4b86c32627a1b4d4",
+        "history": 1
+      },
+      "v1": "燃料不足，结束。重开后近岸投递成功",
+      "edit": {
+        "id": "v2",
+        "params": {
+          "palette": "ink",
+          "pace": "calm",
+          "forgiving": false,
+          "target": 5
+        },
+        "choice": null,
+        "sha256": "e887fd801400de2576d415ebef33ddda0b8d7535241b8693b3241a6b1248580a",
+        "history": 2
+      },
+      "reopened": "标准风力，跨岭首单成功，剩余燃料 0",
+      "restored": {
+        "id": "v3",
+        "params": {
+          "palette": "ink",
+          "pace": "brisk",
+          "forgiving": false,
+          "target": 5
+        },
+        "choice": null,
+        "sha256": "b0efb16b6480364dc228c9efa58244d4ed9a013f1e14d16e4b86c32627a1b4d4",
+        "history": 3
+      },
+      "afterRestore": "燃料不足，结束。重开后近岸投递成功",
+      "offline": [
+        "燃料不足，结束。重开后近岸投递成功",
+        "标准风力，跨岭首单成功，剩余燃料 0",
+        "燃料不足，结束。重开后近岸投递成功"
+      ]
+    },
+    "either": {
+      "text": "我还没想好，选航道控速度穿过三个光环，或者组牌送三件快递。先做其中一个，薄荷绿，允许重选一次。",
+      "initial": {
+        "id": "v1",
+        "params": {
+          "palette": "mint",
+          "pace": "calm",
+          "forgiving": true,
+          "target": 3
+        },
+        "choice": "deck",
+        "sha256": "f1c504ff488ab7dc9a0260a8cce8b0248400db2629be185591979bfa04fa94de",
+        "history": 1
+      },
+      "v1": "全部送达  邮袋已空，沿途的灯塔都亮了。",
+      "edit": {
+        "id": "v2",
+        "params": {
+          "palette": "mint",
+          "pace": "calm",
+          "forgiving": false,
+          "target": 3
+        },
+        "choice": "deck",
+        "sha256": "5c89f14cd56c6879df9f9c01bb5c828ec80c07b5b59176b46a499cb30c7120c5",
+        "history": 2
+      },
+      "reopened": "燃料不足，结束。重开后近岸投递成功",
+      "restored": {
+        "id": "v3",
+        "params": {
+          "palette": "mint",
+          "pace": "calm",
+          "forgiving": true,
+          "target": 3
+        },
+        "choice": "deck",
+        "sha256": "f1c504ff488ab7dc9a0260a8cce8b0248400db2629be185591979bfa04fa94de",
+        "history": 3
+      },
+      "afterRestore": "全部送达  邮袋已空，沿途的灯塔都亮了。",
+      "offline": [
+        "全部送达  邮袋已空，沿途的灯塔都亮了。",
+        "燃料不足，结束。重开后近岸投递成功",
+        "全部送达  邮袋已空，沿途的灯塔都亮了。"
+      ]
+    },
+    "blocked": "未误发其他玩法",
+    "short": "未误发其他玩法",
+    "route": {
+      "engine": "route",
+      "params": {
+        "palette": "mint",
+        "pace": "calm",
+        "forgiving": true,
+        "target": 3
+      }
+    }
+  },
+  "errors": [],
+  "passed": true
+}

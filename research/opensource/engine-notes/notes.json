@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "gait",
+    "title": "移动速度和松手制动",
+    "system": "移动",
+    "upstreamEngine": "UE5",
+    "source": "Sixze/ALS-Refactored",
+    "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Public/Settings/AlsMovementSettings.h#L16-L38",
+    "version": "ALS Refactored 4.18 · EngineVersion 5.8.0",
+    "commit": "25201895ab2e65ee775762244fdd64e4a4838626",
+    "checked": "2026-12-14",
+    "access": "公开仓库和固定版本文本 HTTP 200，仅静读，未执行项目。",
+    "license": {
+      "code": "MIT",
+      "scope": "项目根 MIT，限此处核对的移动代码。原 ALS V4 的 Fab 内容、动画、曲线资产及 UE 引擎不据此授权。",
+      "evidence": {
+        "path": "LICENSE.md",
+        "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/LICENSE.md",
+        "http": 200,
+        "sha256": "2200b906c62e0c0e87ea5d6f9f62dea13f92837e8ac3a059b269c4aea9d5a84b",
+        "lines": 9
+      }
+    },
+    "values": [
+      {
+        "symbol": "WalkForwardSpeed",
+        "value": 175,
+        "unit": "cm/s",
+        "when": "声明默认，行走上限",
+        "file": "Source/ALS/Public/Settings/AlsMovementSettings.h",
+        "line": 21,
+        "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Public/Settings/AlsMovementSettings.h#L21"
+      },
+      {
+        "symbol": "RunForwardSpeed",
+        "value": 375,
+        "unit": "cm/s",
+        "when": "声明默认，跑步上限",
+        "file": "Source/ALS/Public/Settings/AlsMovementSettings.h",
+        "line": 28,
+        "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Public/Settings/AlsMovementSettings.h#L28"
+      },
+      {
+        "symbol": "SprintSpeed",
+        "value": 650,
+        "unit": "cm/s",
+        "when": "声明默认，冲刺上限",
+        "file": "Source/ALS/Public/Settings/AlsMovementSettings.h",
+        "line": 35,
+        "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Public/Settings/AlsMovementSettings.h#L35"
+      },
+      {
+        "symbol": "bAllowDirectionDependentMovementSpeed",
+        "value": false,
+        "unit": "bool",
+        "when": "关闭时取前向速度，开关可被覆盖",
+        "file": "Source/ALS/Public/Settings/AlsMovementSettings.h",
+        "line": 18,
+        "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Public/Settings/AlsMovementSettings.h#L18"
+      }
+    ],
+    "observed": "ALS 用平面实速分段得到 GaitAmount（静止、走、跑、冲分别为 0、1、2、3），MaxAllowedGait 决定实际限速。加速、制动及摩擦由另一条曲线决定。",
+    "condition": "此处是 C++ 结构体初值。采用角色设置后可被覆盖。未核二进制曲线，不从速度上限反推原作松手距离。",
+    "proposal": "假定 100 cm 对应 80 逻辑 px，则三个参照速度为 140、300、520 px/s。jump 只取 300 px/s 作为左右满速，保留 action 起跳。feel 通过加速与松手所需步数区分，按固定加速度逼近目标，限于地面。反向时先减到零，下一步才换向。",
+    "check": "平地从静止按右 6 步，三档分别到 150、300、90 px/s。各自到满速后松开，位移分别为 20、10、40 px。左右对按视为松手，停后不漂，reset 清速度。",
+    "apply": [
+      "jump"
+    ],
+    "web": {
+      "hz": 60,
+      "pxPerMetre": 80,
+      "capPxS": 300,
+      "rampTicks": {
+        "flow": 12,
+        "snap": 6,
+        "weight": 20
+      },
+      "stopTicks": {
+        "flow": 8,
+        "snap": 4,
+        "weight": 16
+      },
+      "integrator": "每步位移取更新前后速度均值乘 dt。速率每秒改变 60×满速/对应步数。"
+    },
+    "synthetic": {
+      "scope": "仅网页建议的内部合成算例，未运行上游或平台",
+      "result": {
+        "units": [
+          "px/s at tick 6",
+          "px coast"
+        ],
+        "samples": {
+          "flow": [
+            150,
+            20
+          ],
+          "snap": [
+            300,
+            10
+          ],
+          "weight": [
+            90,
+            40
+          ]
+        }
+      }
+    },
+    "evidence": [
+      {
+        "path": "Source/ALS/Public/Settings/AlsMovementSettings.h",
+        "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Public/Settings/AlsMovementSettings.h",
+        "http": 200,
+        "sha256": "b6dcefc498d77e7ab661ce0e7bf28addaa58e07572c7669152efa5947a0c97ab",
+        "lines": 97,
+        "ranges": "1-2,16-38",
+        "links": [
+          "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Public/Settings/AlsMovementSettings.h#L1-L2",
+          "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Public/Settings/AlsMovementSettings.h#L16-L38"
+        ]
+      },
+      {
+        "path": "Source/ALS/Private/AlsCharacterMovementComponent.cpp",
+        "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Private/AlsCharacterMovementComponent.cpp",
+        "http": 200,
+        "sha256": "5a2ee8b4ded4a02742e8da45fe27c5a6871ba28b11329a093b7d93a53e99fc69",
+        "lines": 1046,
+        "ranges": "938-945,966-973,975-1004,1007-1019",
+        "links": [
+          "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Private/AlsCharacterMovementComponent.cpp#L938-L945",
+          "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Private/AlsCharacterMovementComponent.cpp#L966-L973",
+          "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Private/AlsCharacterMovementComponent.cpp#L975-L1004",
+          "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/Source/ALS/Private/AlsCharacterMovementComponent.cpp#L1007-L1019"
+        ]
+      },
+      {
+        "path": "ALS.uplugin",
+        "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/ALS.uplugin",
+        "http": 200,
+        "sha256": "32071af9df0e9b95add9d1b9c4f349d8dd319b6c9fa9c251f66d913f17c1ec76",
+        "lines": 79,
+        "ranges": "4,13",
+        "links": [
+          "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/ALS.uplugin#L4",
+          "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/ALS.uplugin#L13"
+        ]
+      },
+      {
+        "path": "README.md",
+        "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/README.md",
+        "http": 200,
+        "sha256": "f143b103c94c27b665104484cfcdb67bccd9ed0878d3841c6240eb2cbfb2c877",
+        "lines": 70,
+        "ranges": "5,68-70",
+        "links": [
+          "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/README.md#L5",
+          "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/README.md#L68-L70"
+        ]
+      }
+    ],
+    "docs": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/units-of-measurement-in-unreal-engine"
+    ]
+  },
+  {
+    "id": "arm",
+    "title": "高速拉远与弹簧臂跟随",
+    "system": "镜头",
+    "upstreamEngine": "UE5",
+    "source": "hfjooste/UltimateStarterKit",
+    "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.cpp#L846-L857",
+    "version": "Ultimate Starter Kit 3.23.0 · 示例工程 EngineAssociation 5.2",
+    "commit": "f8ba35499f4f9a0053abad502ff808d7a8c898ec",
+    "checked": "2026-12-14",
+    "access": "公开仓库和固定版本文本 HTTP 200，仅静读，未执行项目。",
+    "license": {
+      "code": "MIT",
+      "scope": "插件作者源码按根 MIT 记录。未涉及 UE 引擎实现、Content、其他插件或资产。",
+      "evidence": {
+        "path": "LICENSE",
+        "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/LICENSE",
+        "http": 200,
+        "sha256": "69de232fcd109fa5d936d332a6d7ba11d964584f09761004382fa79a38fd4a3f",
+        "lines": 21
+      }
+    },
+    "values": [
+      {
+        "symbol": "TargetArmLength",
+        "value": 350,
+        "unit": "cm",
+        "when": "第三人称臂长基数，按 UE 默认长度尺度",
+        "file": "Plugins/USK/Source/USK/Character/USKCharacter.h",
+        "line": 204,
+        "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.h#L204"
+      },
+      {
+        "symbol": "ArmLengthMultiplier",
+        "value": 0.4,
+        "unit": "s（量纲推导）",
+        "when": "水平速度 cm/s 乘此系数得附加臂长 cm",
+        "file": "Plugins/USK/Source/USK/Character/USKCharacter.h",
+        "line": 210,
+        "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.h#L210"
+      },
+      {
+        "symbol": "CameraAdjustmentSpeed",
+        "value": 3,
+        "unit": "s⁻¹（量纲推导）",
+        "when": "与 DeltaSeconds 相乘，产生每步无量纲插值权重",
+        "file": "Plugins/USK/Source/USK/Character/USKCharacter.h",
+        "line": 216,
+        "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.h#L216"
+      },
+      {
+        "symbol": "bUsePawnControlRotation",
+        "value": true,
+        "unit": "bool",
+        "when": "弹簧臂随控制旋转，独立于位置滞后",
+        "file": "Plugins/USK/Source/USK/Character/USKCharacter.cpp",
+        "line": 38,
+        "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.cpp#L38"
+      }
+    ],
+    "observed": "USK 的角色 Tick 在第三人称下，以水平速度模决定臂长。若水平速度 300 cm/s，则目标臂长 470 cm。按 60 Hz、从 350 cm 出发，首步权重 0.05，臂长变为 356 cm。此为公式代入。",
+    "condition": "非第三人称直接返回。只核到自定义臂长插值，未据此推断内置位置滞后开关、遮挡后真实距离或视场角变化。",
+    "proposal": "在 960×540 取景中用可见世界宽度代替三维臂长。把当前前进速度除以本模式满速并限到 0–1，目标宽度为 960×(1+0.12×速度比)。每步向目标靠拢 5%。只改变世界投影，HUD 和物理坐标不变。",
+    "check": "从静止镜头切到持续满速，宽度第一步 965.76 px，第 60 步约 1069.89 px。重开首帧恢复 960。关闭拉远后，同一输入穿门的帧、成绩与判定保持一致。",
+    "apply": [
+      "drive",
+      "fly"
+    ],
+    "web": {
+      "hz": 60,
+      "baseVisiblePx": 960,
+      "extension": 0.12,
+      "alphaPerTick": 0.05,
+      "resetVisiblePx": 960,
+      "update": "只在 step 推进平滑量。draw 重绘不推进。世界转屏幕比例为 960/当前可见宽度。"
+    },
+    "synthetic": {
+      "scope": "仅网页建议的内部合成算例，未运行上游或平台",
+      "result": {
+        "unit": "logical px",
+        "widthAt1": 965.76,
+        "widthAt60": 1069.89
+      }
+    },
+    "evidence": [
+      {
+        "path": "Plugins/USK/Source/USK/Character/USKCharacter.h",
+        "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.h",
+        "http": 200,
+        "sha256": "2706a8770a17e4328a0e097f73bbec243074f63dd7162bad6d188f2581cee22c",
+        "lines": 1467,
+        "ranges": "201-216",
+        "links": [
+          "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.h#L201-L216"
+        ]
+      },
+      {
+        "path": "Plugins/USK/Source/USK/Character/USKCharacter.cpp",
+        "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.cpp",
+        "http": 200,
+        "sha256": "d5737dc43f356897fc1a8108318e48ec8effa3d88dbdece570b374ff6c3de9ed",
+        "lines": 1517,
+        "ranges": "1-2,36-39,125-131,846-857",
+        "links": [
+          "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.cpp#L1-L2",
+          "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.cpp#L36-L39",
+          "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.cpp#L125-L131",
+          "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/Source/USK/Character/USKCharacter.cpp#L846-L857"
+        ]
+      },
+      {
+        "path": "USKPlugin.uproject",
+        "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/USKPlugin.uproject",
+        "http": 200,
+        "sha256": "2fea80eff24cce1e84e5e9557fc969908a698b1140ac5de0ecaa455fa36c9442",
+        "lines": 26,
+        "ranges": "3",
+        "links": [
+          "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/USKPlugin.uproject#L3"
+        ]
+      },
+      {
+        "path": "Plugins/USK/USK.uplugin",
+        "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/USK.uplugin",
+        "http": 200,
+        "sha256": "c344b77c5a3e2f6571de0fc6ce6829eb56ac42c02f03056cd538a9cc0e81bd18",
+        "lines": 71,
+        "ranges": "3-4,8",
+        "links": [
+          "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/USK.uplugin#L3-L4",
+          "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/Plugins/USK/USK.uplugin#L8"
+        ]
+      }
+    ],
+    "docs": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/units-of-measurement-in-unreal-engine",
+      "https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/USpringArmComponent/CameraLagSpeed?application_version=5.5"
+    ],
+    "comparison": {
+      "upstreamEngine": "UE5",
+      "source": "oculus-samples/Unreal-SharedSpaces",
+      "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp#L73-L83",
+      "version": "SharedSpaces · README 指向 Oculus 5.5 分支，工程关联字段为空",
+      "commit": "f400be1cd267b25919f09fc20cd778ea66a388c6",
+      "checked": "2026-12-14",
+      "access": "公开仓库和固定版本文本 HTTP 200，仅静读，未执行项目。",
+      "license": {
+        "code": "MIT（仅标记的文件）",
+        "scope": "仅所指角色文件头明确指向 Source/LICENSE 的 MIT。根 LICENSE 为 Oculus SDK 条款，README 第 48 行限制适用文件。未使用 SDK 或资源。",
+        "evidence": {
+          "path": "Source/LICENSE",
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/LICENSE",
+          "http": 200,
+          "sha256": "a80c79b8f80e824c8ea0612b7abadb9c92c48673cf0adc20b2a7f43e2b19faa0",
+          "lines": 21,
+          "ranges": "1-10",
+          "links": [
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/LICENSE#L1-L10"
+          ]
+        }
+      },
+      "values": [
+        {
+          "symbol": "TargetArmLength",
+          "value": 300,
+          "unit": "cm",
+          "when": "基础臂长",
+          "file": "Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp",
+          "line": 51,
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp#L51"
+        },
+        {
+          "symbol": "bEnableCameraLag",
+          "value": true,
+          "unit": "bool",
+          "when": "UsingHMD 为真时在输入初始化中写入",
+          "file": "Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp",
+          "line": 80,
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp#L80"
+        },
+        {
+          "symbol": "CameraLagMaxDistance",
+          "value": 1000,
+          "unit": "cm",
+          "when": "同一头显分支的位置滞后上限",
+          "file": "Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp",
+          "line": 81,
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp#L81"
+        },
+        {
+          "symbol": "CameraLagSpeed",
+          "value": 1,
+          "unit": "引擎插值参数，官方未指定物理单位",
+          "when": "头显初始化值，后续可为重置镜头而更改",
+          "file": "Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp",
+          "line": 82,
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp#L82"
+        }
+      ],
+      "observed": "该例演示位置滞后，不能与 USK 的臂长变化混算。Epic 文档规定开启后数值越大跟随越快，恰为 0 时立即跟随。这里只作辨义，网页不引入头显模式。",
+      "evidence": [
+        {
+          "path": "Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp",
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp",
+          "http": 200,
+          "sha256": "56529999997adf5fcf97912dcfe483ff372d03c9a20397da5033faab2623e885",
+          "lines": 166,
+          "ranges": "1-4,46-57,73-83",
+          "links": [
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp#L1-L4",
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp#L46-L57",
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/SharedSpaces/Private/SharedSpacesCharacterBase.cpp#L73-L83"
+          ]
+        },
+        {
+          "path": "Source/LICENSE",
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/LICENSE",
+          "http": 200,
+          "sha256": "a80c79b8f80e824c8ea0612b7abadb9c92c48673cf0adc20b2a7f43e2b19faa0",
+          "lines": 21,
+          "ranges": "1-10",
+          "links": [
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Source/LICENSE#L1-L10"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/README.md",
+          "http": 200,
+          "sha256": "37c586bf0d8bea0f01d6d15d5914c0c9fe20e6f028b5749fde846df7c9731420",
+          "lines": 54,
+          "ranges": "34,48",
+          "links": [
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/README.md#L34",
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/README.md#L48"
+          ]
+        },
+        {
+          "path": "Documentation/SharedSpaces.md",
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Documentation/SharedSpaces.md",
+          "http": 200,
+          "sha256": "ee5c33b7f5e1fa16df536f4b87e9889d7c2914bb6f8880d150d59dc402750d63",
+          "lines": 621,
+          "ranges": "481,487,493",
+          "links": [
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Documentation/SharedSpaces.md#L481",
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Documentation/SharedSpaces.md#L487",
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/Documentation/SharedSpaces.md#L493"
+          ]
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/LICENSE",
+          "http": 200,
+          "sha256": "20f11a9584f939f14f0f5ddbcce2308e16fef0ef8e1c48310800064414310b45",
+          "lines": 17,
+          "ranges": "1-5",
+          "links": [
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/LICENSE#L1-L5"
+          ]
+        },
+        {
+          "path": "SharedSpaces.uproject",
+          "url": "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/SharedSpaces.uproject",
+          "http": 200,
+          "sha256": "70dd8afd96fdb9ed8716af20e33c4c06e0a44e55d108b0facdaf576fd9023f01",
+          "lines": 63,
+          "ranges": "3",
+          "links": [
+            "https://github.com/oculus-samples/Unreal-SharedSpaces/blob/f400be1cd267b25919f09fc20cd778ea66a388c6/SharedSpaces.uproject#L3"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "buffer",
+    "title": "提前按跳与离沿宽限",
+    "system": "操作缓冲",
+    "upstreamEngine": "Unity",
+    "source": "Matthew-J-Spencer/Ultimate-2D-Controller",
+    "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/ScriptableStats.cs#L47-L54",
+    "version": "公开控制器脚本 · 未确认 Unity 编辑器版本，以提交锁定",
+    "commit": "31b4ee189ed3e0e7ff85ce09db276bda96903d3e",
+    "checked": "2026-12-14",
+    "access": "公开仓库和固定版本文本 HTTP 200，仅静读，未执行项目。",
+    "license": {
+      "code": "MIT",
+      "scope": "根 MIT 覆盖所读公开脚本。未获取作者另行发布的版本、Unity 包或示例素材。",
+      "evidence": {
+        "path": "LICENSE",
+        "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/LICENSE",
+        "http": 200,
+        "sha256": "0d1d09bc19433fd28e242a52f757d8d99ba538061ec47660d5c9531014b19ca8",
+        "lines": 21
+      }
+    },
+    "values": [
+      {
+        "symbol": "CoyoteTime",
+        "value": 0.15,
+        "unit": "s",
+        "when": "默认值，离开地面后的宽限窗口",
+        "file": "Scripts/ScriptableStats.cs",
+        "line": 51,
+        "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/ScriptableStats.cs#L51"
+      },
+      {
+        "symbol": "JumpBuffer",
+        "value": 0.2,
+        "unit": "s",
+        "when": "默认值，按下跳跃后保留请求的窗口",
+        "file": "Scripts/ScriptableStats.cs",
+        "line": 54,
+        "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/ScriptableStats.cs#L54"
+      }
+    ],
+    "observed": "Update 按秒累计并记录按下沿，FixedUpdate 先检查接触再处理跳跃。窗口为严格小于。触地恢复资格，起跳消耗两项资格。原值在理想 60 Hz 网格下对应 9、12 步时长。",
+    "condition": "脚本默认值可能被配置对象覆盖。源码按时间判断，未确认其物理步长为 1/60 s。网页版只能识别每次 step 采到的按键状态。",
+    "proposal": "先合并 action 或 up，再取合并状态的上升沿。仅自然离台开启宽限，请求年龄从第 0 步算，年龄小于窗口才可用。落地先检查预按，执行后清请求与离沿资格。reset 用无请求哨兵，防止开场自动起跳。",
+    "check": "离沿后第 6 步点跳，仅 flow 成功。落地前第 6 步预按，flow、weight 各起跳一次，snap 过期。保持 action 时再按 up 不增加起跳。无输入重置后不自跳。",
+    "apply": [
+      "jump"
+    ],
+    "web": {
+      "hz": 60,
+      "coyoteTicks": {
+        "flow": 8,
+        "snap": 5,
+        "weight": 6
+      },
+      "bufferTicks": {
+        "flow": 9,
+        "snap": 6,
+        "weight": 7
+      },
+      "condition": "ageTicks < windowTicks",
+      "baseline": "weight 的 6/7 步与第一批 95/115 ms 在 60 Hz 整步采样下具有相同有效年龄。其余为本组建议。"
+    },
+    "synthetic": {
+      "scope": "仅网页建议的内部合成算例，未运行上游或平台",
+      "result": {
+        "test": [
+          "离边第6步按",
+          "提前6步预按",
+          "长按后叠按另一跳键"
+        ],
+        "jumps": {
+          "flow": [
+            1,
+            1,
+            1
+          ],
+          "snap": [
+            0,
+            0,
+            1
+          ],
+          "weight": [
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "evidence": [
+      {
+        "path": "Scripts/ScriptableStats.cs",
+        "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/ScriptableStats.cs",
+        "http": 200,
+        "sha256": "54d0be19f41d83a09b977689d9e0331cfdf1073f678a69aff73adc77463f8882",
+        "lines": 56,
+        "ranges": "47-54",
+        "links": [
+          "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/ScriptableStats.cs#L47-L54"
+        ]
+      },
+      {
+        "path": "Scripts/PlayerController.cs",
+        "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/PlayerController.cs",
+        "http": 200,
+        "sha256": "875f105384e58c2efdd39f9c1c141679f7501da4d69a05cbc2e373c1a640b305",
+        "lines": 212,
+        "ranges": "41-44,51-52,62-66,69-75,97-109,127-148",
+        "links": [
+          "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/PlayerController.cs#L41-L44",
+          "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/PlayerController.cs#L51-L52",
+          "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/PlayerController.cs#L62-L66",
+          "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/PlayerController.cs#L69-L75",
+          "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/PlayerController.cs#L97-L109",
+          "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/PlayerController.cs#L127-L148"
+        ]
+      }
+    ],
+    "docs": [
+      "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Time-deltaTime.html",
+      "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Input.GetButtonDown.html"
+    ]
+  },
+  {
+    "id": "landform",
+    "title": "高度曲线与台地轮廓",
+    "system": "地形",
+    "upstreamEngine": "Unity",
+    "source": "lavinia-lehaci/Procedural-Terrain-Generator",
+    "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scripts/TerrainGenerator.cs#L120-L144",
+    "version": "Unity 6000.0.38f1 · 项目版本文件",
+    "commit": "9859a861ee5dfd3eb0deddc79c00ed7c12f8a379",
+    "checked": "2026-12-14",
+    "access": "公开仓库和固定版本文本 HTTP 200，仅静读，未执行项目。",
+    "license": {
+      "code": "MIT",
+      "scope": "根 MIT 用于作者地形生成脚本。README 另列 Nature Kit 和 Starter Assets，不取模型、贴图、场景或包。",
+      "evidence": {
+        "path": "LICENSE",
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/LICENSE",
+        "http": 200,
+        "sha256": "19cf68eb583d7857774e0e763c00fe5d90a215ad597f258a45532d319173a98d",
+        "lines": 21
+      }
+    },
+    "values": [
+      {
+        "symbol": "Frequency",
+        "value": 0.01,
+        "unit": "噪声坐标增量/格",
+        "when": "脚本初值",
+        "file": "Assets/Scripts/TerrainGenerator.cs",
+        "line": 22,
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scripts/TerrainGenerator.cs#L22"
+      },
+      {
+        "symbol": "Octaves",
+        "value": 2,
+        "unit": "层",
+        "when": "脚本初值，每层频率翻倍、等权平均",
+        "file": "Assets/Scripts/TerrainGenerator.cs",
+        "line": 24,
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scripts/TerrainGenerator.cs#L24"
+      },
+      {
+        "symbol": "ElevationExponent",
+        "value": 3,
+        "unit": "无量纲",
+        "when": "脚本初值，连续地形分支的指数",
+        "file": "Assets/Scripts/TerrainGenerator.cs",
+        "line": 17,
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scripts/TerrainGenerator.cs#L17"
+      },
+      {
+        "symbol": "TerraceCount",
+        "value": 20,
+        "unit": "等分",
+        "when": "台地分支的量化分母，场景同值但未激活",
+        "file": "Assets/Scripts/TerrainGenerator.cs",
+        "line": 19,
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scripts/TerrainGenerator.cs#L19"
+      },
+      {
+        "symbol": "HeightRange",
+        "value": [
+          0,
+          128
+        ],
+        "unit": "局部场景单位",
+        "when": "声明与场景一致。通过线性表达式映射，未见最后显式钳制",
+        "file": "Assets/Scripts/TerrainGenerator.cs",
+        "line": 25,
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scripts/TerrainGenerator.cs#L25"
+      },
+      {
+        "symbol": "Type",
+        "value": 0,
+        "unit": "枚举",
+        "when": "样例场景选择连续高度 Elevation",
+        "file": "Assets/Scenes/SampleScene.unity",
+        "line": 461,
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scenes/SampleScene.unity#L461"
+      },
+      {
+        "symbol": "ElevationExponent",
+        "value": 1.85,
+        "unit": "无量纲",
+        "when": "样例场景覆盖",
+        "file": "Assets/Scenes/SampleScene.unity",
+        "line": 462,
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scenes/SampleScene.unity#L462"
+      },
+      {
+        "symbol": "Frequency",
+        "value": 0.02,
+        "unit": "噪声坐标增量/格",
+        "when": "样例场景覆盖",
+        "file": "Assets/Scenes/SampleScene.unity",
+        "line": 465,
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scenes/SampleScene.unity#L465"
+      },
+      {
+        "symbol": "Octaves",
+        "value": 1,
+        "unit": "层",
+        "when": "样例场景覆盖，不叠加第二层",
+        "file": "Assets/Scenes/SampleScene.unity",
+        "line": 466,
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scenes/SampleScene.unity#L466"
+      }
+    ],
+    "observed": "样例场景中相邻两格沿采样轴相差 0.02 噪声坐标，前进 50 格增加 1 个采样单位，不代表噪声周期。归一输入 0.5 代入场景连续曲线约为 35.51 局部单位。切换到台地时名义高度间隔为 128/20 = 6.4。",
+    "condition": "上游按顶点坐标加偏移生成高度。没有把它当作按 seed 重放的证明。Type 决定分支，不能把台地取整和连续幂次同时当成当前场景的效果。",
+    "proposal": "世界轮廓从独立的 seed 序列生成，先把采样 n 钳至 [0,1]。alpine 用尖峰和窄雪脊，dusk 用宽沙丘，neon 按街段保持楼顶平直，ink 用折叠曲线形成层叠孤峰。保留 pattern 的门序和障碍节奏。先限定可通行带，近景地表只在带外起伏，远景不参与碰撞。",
+    "check": "对 n=0.5 的孤立样点，四个世界在裁剪前分别高 36、40、54、96 px。固定 seed、pattern 和 target，反复 draw 与 reset 不能改变门序。对四个世界分别验证门口净空和可达性。",
+    "apply": [
+      "drive",
+      "jump",
+      "fly"
+    ],
+    "web": {
+      "hz": 60,
+      "units": "逻辑 px，向上为高度",
+      "baseY": 460,
+      "world": {
+        "alpine": {
+          "stepPx": 56,
+          "height": "144 × n²",
+          "geometry": "折线山脊，背光坡面与亮雪顶"
+        },
+        "dusk": {
+          "stepPx": 176,
+          "height": "80 × n² × (3−2n)",
+          "geometry": "连续缓坡，低角度长阴影"
+        },
+        "neon": {
+          "stepPx": 48,
+          "height": "18 × floor(6n)",
+          "geometry": "每街段恒高，直角天际线与边缘灯带"
+        },
+        "ink": {
+          "stepPx": 108,
+          "height": "96 × (1−|2n−1|)",
+          "geometry": "峰谷折返，近实远虚的重叠山层"
+        }
+      },
+      "layout": "预生成关卡与绘制装饰分开取样。几何从同一世界坐标读取，draw 不推进随机数。"
+    },
+    "synthetic": {
+      "scope": "仅网页建议的内部合成算例，未运行上游或平台",
+      "result": {
+        "n": 0.5,
+        "heightPx": {
+          "alpine": 36,
+          "dusk": 40,
+          "neon": 54,
+          "ink": 96
+        }
+      }
+    },
+    "evidence": [
+      {
+        "path": "Assets/Scripts/TerrainGenerator.cs",
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scripts/TerrainGenerator.cs",
+        "http": 200,
+        "sha256": "cf9d6017088e25abcf5d3cf93f3040c0b1f3f7a9b8e2a70e6c21a6ca4205c2e2",
+        "lines": 240,
+        "ranges": "1-3,8-25,120-144",
+        "links": [
+          "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scripts/TerrainGenerator.cs#L1-L3",
+          "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scripts/TerrainGenerator.cs#L8-L25",
+          "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scripts/TerrainGenerator.cs#L120-L144"
+        ]
+      },
+      {
+        "path": "ProjectSettings/ProjectVersion.txt",
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/ProjectSettings/ProjectVersion.txt",
+        "http": 200,
+        "sha256": "d823781dc0e0f3bc7ee1bd901c4eef7d59b87df29c41390b357c1adbeca4cf8c",
+        "lines": 2,
+        "ranges": "1",
+        "links": [
+          "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/ProjectSettings/ProjectVersion.txt#L1"
+        ]
+      },
+      {
+        "path": "Assets/Scenes/SampleScene.unity",
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scenes/SampleScene.unity",
+        "http": 200,
+        "sha256": "37c9c26baee94ec4b8050fb2764323d9780f910f314211e0cfbd5b87250c449d",
+        "lines": 508,
+        "ranges": "457-467",
+        "links": [
+          "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/Assets/Scenes/SampleScene.unity#L457-L467"
+        ]
+      },
+      {
+        "path": "README.md",
+        "url": "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/README.md",
+        "http": 200,
+        "sha256": "444936cec524b21ee4a1294f66aa2ac3b596b89aec13bdbd080a20090361c14a",
+        "lines": 92,
+        "ranges": "88-92",
+        "links": [
+          "https://github.com/lavinia-lehaci/Procedural-Terrain-Generator/blob/9859a861ee5dfd3eb0deddc79c00ed7c12f8a379/README.md#L88-L92"
+        ]
+      }
+    ],
+    "docs": []
+  },
+  {
+    "id": "growth",
+    "title": "购买升级与回本速度",
+    "system": "经济成长",
+    "upstreamEngine": "Unity",
+    "source": "Sibefax/Mushroom-Clicker",
+    "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scenes/SampleScene.unity#L1795-L1809",
+    "version": "Unity 6000.4.8f1 · 项目版本文件",
+    "commit": "549bef76a060a7e1dcde049080689aa5cbb3b28b",
+    "checked": "2026-12-14",
+    "access": "公开仓库和固定版本文本 HTTP 200，仅静读，未执行项目。",
+    "license": {
+      "code": "MIT",
+      "scope": "作者脚本按根 MIT 记录，场景文本仅核对字段。README 所列 UI 为 CC BY 4.0，背景与图像另有出处，未逐项授权。",
+      "evidence": {
+        "path": "LICENSE",
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/LICENSE",
+        "http": 200,
+        "sha256": "113e4f68eacdea5688f44cd5869680228b5694e127c1bb089841e49cfaf9c3b8",
+        "lines": 21
+      }
+    },
+    "values": [
+      {
+        "symbol": "baseCost",
+        "value": 1,
+        "unit": "积分",
+        "when": "Upgrade 类初值",
+        "file": "Assets/Scripts/Upgrade.cs",
+        "line": 7,
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/Upgrade.cs#L7"
+      },
+      {
+        "symbol": "multiplier",
+        "value": 1.15,
+        "unit": "每级倍率",
+        "when": "Upgrade 类初值",
+        "file": "Assets/Scripts/Upgrade.cs",
+        "line": 8,
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/Upgrade.cs#L8"
+      },
+      {
+        "symbol": "baseIncome",
+        "value": 1,
+        "unit": "积分/秒/级",
+        "when": "Upgrade 类初值",
+        "file": "Assets/Scripts/Upgrade.cs",
+        "line": 9,
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/Upgrade.cs#L9"
+      },
+      {
+        "symbol": "baseCost",
+        "value": 100,
+        "unit": "积分",
+        "when": "样例场景同一被动升级实例的覆盖值",
+        "file": "Assets/Scenes/SampleScene.unity",
+        "line": 1795,
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scenes/SampleScene.unity#L1795"
+      },
+      {
+        "symbol": "multiplier",
+        "value": 1.14,
+        "unit": "每级倍率",
+        "when": "同一被动升级实例",
+        "file": "Assets/Scenes/SampleScene.unity",
+        "line": 1803,
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scenes/SampleScene.unity#L1803"
+      },
+      {
+        "symbol": "baseIncome",
+        "value": 4,
+        "unit": "积分/秒/级",
+        "when": "同一被动升级实例",
+        "file": "Assets/Scenes/SampleScene.unity",
+        "line": 1799,
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scenes/SampleScene.unity#L1799"
+      },
+      {
+        "symbol": "cost",
+        "value": 15,
+        "unit": "积分",
+        "when": "另一项一次性点击强化的场景覆盖值",
+        "file": "Assets/Scenes/SampleScene.unity",
+        "line": 2957,
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scenes/SampleScene.unity#L2957"
+      },
+      {
+        "symbol": "clickBonus",
+        "value": 1,
+        "unit": "积分/次",
+        "when": "该点击强化的加成",
+        "file": "Assets/Scenes/SampleScene.unity",
+        "line": 2961,
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scenes/SampleScene.unity#L2961"
+      },
+      {
+        "symbol": "pointsPerClick",
+        "value": 1,
+        "unit": "积分/次",
+        "when": "每次 Update 先重置，再叠加已购加成",
+        "file": "Assets/Scripts/StoreManager.cs",
+        "line": 33,
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/StoreManager.cs#L33"
+      }
+    ],
+    "observed": "已购等级 L 决定下次价格，场景实例取 100×1.14^L 后按 Unity RoundToInt 取整，L=0、1、2 得 100、114、130。总被动收入按 4L 积分/秒累计时间小数。已购点击升级禁用。",
+    "condition": "只描述指定实例的静态覆盖，不代表全店统一价格。原实现先汇总每秒产出再处理本次购买，不能由这一段推出并发交易安全性。Unity RoundToInt 的恰半数取偶。",
+    "proposal": "保留给后续经营原型。初始 12 币，可选自动摊位或一次性工具。摊位第 L 级的下一口价为 12×1.5^L 取最近整数，恰半取偶，每级加 2 币/s。工具花 12 币，每次有效操作增收 1。购买按同一次状态结算，先查余额和是否已购。",
+    "check": "各买一档后，4 秒内有效操作 5 次，自动多得 8、工具多得 5。有效操作 10 次时收益反转。第 8 次持平。余额 12 时同一步重复买只能扣 12 一次。暂停不增收。",
+    "apply": [],
+    "web": {
+      "hz": 60,
+      "reserved": true,
+      "initial": 12,
+      "passiveFirstCost": 12,
+      "costRatio": 1.5,
+      "passiveCoinsPerSecPerLevel": 2,
+      "toolCost": 12,
+      "toolBonus": 1,
+      "basis": "同一 240 步窗口比较相对基础收入的增量。不改变三款现有 score、target、胜负条件或按键。"
+    },
+    "synthetic": {
+      "scope": "仅网页建议的内部合成算例，未运行上游或平台",
+      "result": {
+        "seconds": 4,
+        "hits": [
+          5,
+          8,
+          10
+        ],
+        "extraCoinsByPassiveThenTool": [
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            10
+          ]
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "path": "Assets/Scenes/SampleScene.unity",
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scenes/SampleScene.unity",
+        "http": 200,
+        "sha256": "953bc8d8606f1e42e6355a0f05611efeadb54b44a5a5acde96447e4e4cdf1a92",
+        "lines": 3064,
+        "ranges": "1795-1809,2957-2967",
+        "links": [
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scenes/SampleScene.unity#L1795-L1809",
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scenes/SampleScene.unity#L2957-L2967"
+        ]
+      },
+      {
+        "path": "Assets/Scripts/Upgrade.cs",
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/Upgrade.cs",
+        "http": 200,
+        "sha256": "c3160a7fa67ac2cd39433f32493dcbe6b98617e4730053acdb987a3007d5e999",
+        "lines": 46,
+        "ranges": "6-9,16,20-28",
+        "links": [
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/Upgrade.cs#L6-L9",
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/Upgrade.cs#L16",
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/Upgrade.cs#L20-L28"
+        ]
+      },
+      {
+        "path": "Assets/Scripts/StoreManager.cs",
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/StoreManager.cs",
+        "http": 200,
+        "sha256": "12d30d17e4ec5da8ecf545e986f573cce4f4d993e699958d77d9de3a756d51df",
+        "lines": 92,
+        "ranges": "17-30,33-49,62-69",
+        "links": [
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/StoreManager.cs#L17-L30",
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/StoreManager.cs#L33-L49",
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/Assets/Scripts/StoreManager.cs#L62-L69"
+        ]
+      },
+      {
+        "path": "README.md",
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/README.md",
+        "http": 200,
+        "sha256": "5b286e8ff9ca3efa4bbbee33479b8925fddbcebb03a088e87831b2b58b6af5fd",
+        "lines": 100,
+        "ranges": "88-94,98-100",
+        "links": [
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/README.md#L88-L94",
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/README.md#L98-L100"
+        ]
+      },
+      {
+        "path": "ProjectSettings/ProjectVersion.txt",
+        "url": "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/ProjectSettings/ProjectVersion.txt",
+        "http": 200,
+        "sha256": "effeb24bc3ee0a6e910ba0f5cd51ac60ebe06dfff7b50773fe88ab4a104a1eea",
+        "lines": 2,
+        "ranges": "1",
+        "links": [
+          "https://github.com/Sibefax/Mushroom-Clicker/blob/549bef76a060a7e1dcde049080689aa5cbb3b28b/ProjectSettings/ProjectVersion.txt#L1"
+        ]
+      }
+    ],
+    "docs": [
+      "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Mathf.RoundToInt.html",
+      "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Time-deltaTime.html"
+    ]
+  },
+  {
+    "id": "energy",
+    "title": "有效加速才耗能，恢复后再启动",
+    "system": "疲劳和恢复",
+    "upstreamEngine": "UE5",
+    "source": "Afterlife1707/VSlices",
+    "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Private/Characters/Components/SprintComponent.cpp#L46-L71",
+    "version": "VSlices · EngineAssociation 5.7",
+    "commit": "0a3bba35feb58d10c34a3a52516baafa712c1a93",
+    "checked": "2026-12-14",
+    "access": "公开仓库和固定版本文本 HTTP 200，仅静读，未执行项目。",
+    "license": {
+      "code": "MIT",
+      "scope": "项目根 MIT，仅研究自定义 SprintComponent。UE 本体、蓝图默认覆盖、声音及其他内容未纳入。",
+      "evidence": {
+        "path": "LICENSE",
+        "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/LICENSE",
+        "http": 200,
+        "sha256": "ec041dbedb02a1ef811293c40c3901a70fd8e31931aa4917483afb1232bb6c29",
+        "lines": 21
+      }
+    },
+    "values": [
+      {
+        "symbol": "MaxStamina",
+        "value": 100,
+        "unit": "体力点",
+        "when": "组件默认上限，开始时充满",
+        "file": "Source/VSlices/Public/Characters/Components/SprintComponent.h",
+        "line": 38,
+        "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Public/Characters/Components/SprintComponent.h#L38"
+      },
+      {
+        "symbol": "StaminaDrainRate",
+        "value": 10,
+        "unit": "点/s",
+        "when": "冲刺状态且速度模超过慢跑上限才扣",
+        "file": "Source/VSlices/Public/Characters/Components/SprintComponent.h",
+        "line": 40,
+        "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Public/Characters/Components/SprintComponent.h#L40"
+      },
+      {
+        "symbol": "StaminaRegenRate",
+        "value": 15,
+        "unit": "点/s",
+        "when": "停止消耗且恢复等待结束",
+        "file": "Source/VSlices/Public/Characters/Components/SprintComponent.h",
+        "line": 42,
+        "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Public/Characters/Components/SprintComponent.h#L42"
+      },
+      {
+        "symbol": "StaminaRegenDelay",
+        "value": 2,
+        "unit": "s",
+        "when": "每个有效消耗步重置",
+        "file": "Source/VSlices/Public/Characters/Components/SprintComponent.h",
+        "line": 44,
+        "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Public/Characters/Components/SprintComponent.h#L44"
+      },
+      {
+        "symbol": "StaminaRegenThreshold",
+        "value": 30,
+        "unit": "点",
+        "when": "耗尽后达到此值解除疲劳",
+        "file": "Source/VSlices/Public/Characters/Components/SprintComponent.h",
+        "line": 46,
+        "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Public/Characters/Components/SprintComponent.h#L46"
+      },
+      {
+        "symbol": "SprintCooldownDuration",
+        "value": 0.2,
+        "unit": "s",
+        "when": "SprintCheck 判定冲刺条件中断时调用的独立冷却",
+        "file": "Source/VSlices/Public/Characters/Components/SprintComponent.h",
+        "line": 59,
+        "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Public/Characters/Components/SprintComponent.h#L59"
+      }
+    ],
+    "observed": "组件按 DeltaTime 积分。速度比较使用三维速度模平方，冲刺入口还检查前向输入、横移和疲劳。连续有效消耗约 10 s 归零。理想时间下等待 2 s 再恢复 2 s 到 30 点。恢复倒计时与 0.2 s 的冲刺冷却分开。",
+    "condition": "C++ 可编辑默认值。实际 Tick 在进入等待分支时先扣剩余时间并返回，刚跨零的那步不恢复。能否再次启动还受输入约束。未核运行时覆盖。",
+    "proposal": "fly 用 action 加速，四向操控仍可同时使用。将 60 点记为 720 个整数小单位。有效加速每步扣 3，最后一次扣费后整等 36 步，再每步回复 4。归零锁定，恢复到 240 小单位并释放过按键后，下一次按下才能重新加速。按住撞边没有加速收益时不扣。",
+    "check": "从满值连续实际加速 240 步归零。停耗后第 36 步仍为 0，第 95 步为 236/12 点仍锁定，第 96 步到 20 点解除疲劳。松开后下一次按下才再加速。第 216 步充满。仅重绘不能回充。",
+    "apply": [
+      "fly"
+    ],
+    "web": {
+      "hz": 60,
+      "max": 60,
+      "partsPerPoint": 12,
+      "drainPerSec": 15,
+      "recoverPerSec": 20,
+      "delayTicks": 36,
+      "unlock": 20,
+      "lock": "从归零算起，前 36 步等待，之后回充。疲劳期间不能因按住 action 反复重置等待。满值钳制。",
+      "reset": "满能量、清延时和疲劳。暂停或未 step 不更新。"
+    },
+    "synthetic": {
+      "scope": "仅网页建议的内部合成算例，未运行上游或平台",
+      "result": {
+        "units": "1/12 点，疲劳锁定",
+        "afterDrainTicks": {
+          "0": [
+            0,
+            true
+          ],
+          "36": [
+            0,
+            true
+          ],
+          "95": [
+            236,
+            true
+          ],
+          "96": [
+            240,
+            false
+          ],
+          "216": [
+            720,
+            false
+          ]
+        }
+      }
+    },
+    "evidence": [
+      {
+        "path": "Source/VSlices/Public/Characters/Components/SprintComponent.h",
+        "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Public/Characters/Components/SprintComponent.h",
+        "http": 200,
+        "sha256": "919f9d8892c866c08fcefe91c81b0e037133b1f8f5181a3c7e112af1c83d9f04",
+        "lines": 80,
+        "ranges": "36-48,59,73",
+        "links": [
+          "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Public/Characters/Components/SprintComponent.h#L36-L48",
+          "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Public/Characters/Components/SprintComponent.h#L59",
+          "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Public/Characters/Components/SprintComponent.h#L73"
+        ]
+      },
+      {
+        "path": "Source/VSlices/Private/Characters/Components/SprintComponent.cpp",
+        "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Private/Characters/Components/SprintComponent.cpp",
+        "http": 200,
+        "sha256": "072574e81f8d7d2d665c829edacc1f4f6562d9a9111bd0c499bac644fb5d260a",
+        "lines": 156,
+        "ranges": "26,46-71,100-105,130-139,143-149",
+        "links": [
+          "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Private/Characters/Components/SprintComponent.cpp#L26",
+          "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Private/Characters/Components/SprintComponent.cpp#L46-L71",
+          "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Private/Characters/Components/SprintComponent.cpp#L100-L105",
+          "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Private/Characters/Components/SprintComponent.cpp#L130-L139",
+          "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/Source/VSlices/Private/Characters/Components/SprintComponent.cpp#L143-L149"
+        ]
+      },
+      {
+        "path": "VSlices.uproject",
+        "url": "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/VSlices.uproject",
+        "http": 200,
+        "sha256": "e4e0d1b9e561338ee6518a56063d8929dbc2f8ef334ff292f945ff4bd7ab7e26",
+        "lines": 31,
+        "ranges": "3",
+        "links": [
+          "https://github.com/Afterlife1707/VSlices/blob/0a3bba35feb58d10c34a3a52516baafa712c1a93/VSlices.uproject#L3"
+        ]
+      }
+    ],
+    "docs": [
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/units-of-measurement-in-unreal-engine"
+    ]
+  }
+]

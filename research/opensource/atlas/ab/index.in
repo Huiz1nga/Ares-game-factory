@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none';object-src 'none'">
+<title>造场 · 玩法依据库</title><style>/*CSS*/</style></head>
+<body><main>
+<header><div class="brand"><i></i>造场　<span>玩法依据库</span></div><div class="actions"><a href="../../workbench/index.html">实验室</a><button id="theme" aria-label="切换明暗主题">深色</button></div></header>
+<section class="top" id="choose"><div class="title"><div><p class="kicker">从操作出发</p><h1>这次想改哪一步？</h1></div><a class="jump" href="#sources">查全部来源 ↓</a></div>
+<div class="options" id="picks" aria-label="选择操作"></div>
+<article id="focus" aria-live="polite"></article></section>
+<section id="sources">
+<div class="title"><div><p class="kicker">按机制核对</p><h2>工程研究索引</h2></div><span id="counts"></span></div>
+<p class="note" id="scope"></p>
+<div class="filters">
+<label class="lookup">搜索仓名或动作<input id="q" type="search" placeholder="例如  踏板、蓄力、门槛"></label>
+<label>玩法大类<select id="topic"></select></label>
+<label>可用证据<select id="stage"></select></label>
+<label>代码许可<select id="family"></select></label>
+<label>工程用途<select id="role"></select></label>
+<label>开发环境<select id="engine"></select></label>
+<label>研究批次<select id="group"></select></label>
+<button id="clear">清除筛选</button>
+</div>
+<div class="bar"><strong id="found" aria-live="polite"></strong><a href="RESULT.md">口径与限制 ↗</a></div>
+<div id="hits"></div><div class="bar"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</section>
+<details class="explain"><summary>资料范围和查看方法</summary>
+<p>旧索引记录的局部采用仅代表当时的指定路径。可用证据能互相重叠。同一条机制必须满足全部筛选条件，最后才按照仓库去重。未标明用途、未确认授权和未复测都保留原状。</p>
+<p>固定链接打开外部出处时需要联网。内置摘要可单页离线浏览，本地例子需保留相对位置。上游代码未执行，商标、引擎、图像、字体、音乐与第三方组件另核。请勿把许可筛选当作资源授权。</p>
+<div class="actions"><a href="atlas.json">完整数据</a><a href="SOURCES.md">本批新增</a><a href="../index.html">前批索引</a></div></details>
+<footer>造场 · AB　/　独立研究，不会改动你的游戏</footer>
+</main><script id="data" type="application/json">/*DATA*/</script><script>/*CODE*/</script></body></html>

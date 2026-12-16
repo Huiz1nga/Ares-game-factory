@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "scale": "Internal only. Counts include attempts. Time windows are estimated from local file timestamps, not a billing meter.",
+  "attempted": 18,
+  "acceptedResponses": 14,
+  "effectiveConfirmed": 13,
+  "discarded": 4,
+  "groupSeconds": 1374.006,
+  "groupElapsedSeconds": 953.716,
+  "acceptedSeconds": 3856.082,
+  "quotaFallback": false,
+  "humanObservations": 0,
+  "game": {
+    "judged": 5,
+    "files": [
+      "b0c0726d994098d86b16fac4f4d5ba1ebeb36ae50bbecb0f0d58e9d3e8d8c4b9",
+      "a4aefea83fa702c0cf685a523f8880cedc510f38d49c00a7d3f7db1b39ea0a3b",
+      "368afec9610cd4cd08446d2e5d7eb6a9db5ecc4c784eb68f5f5da693ce530f3b",
+      "298470990220c7a8613486ec653dc026e2bcd3d3e1a03059411113f5ac6fe798",
+      "b1b34ebac2d8d6082b75f4201608c244768fa6f8f19cf24c12461738ea7a0c00"
+    ],
+    "actions": [
+      "血条、得分与冷却文字增加局部底色",
+      "横屏血条和桌面提示避让机体",
+      "机库按实际遮挡描出当前部件，可关闭",
+      "去对战入口提高对比度"
+    ],
+    "held": [
+      "画面整体压暗",
+      "为所有小单位增加血条",
+      "把静态截图当作操作手感或帧率证据"
+    ]
+  },
+  "sourceReview": [
+    {
+      "proposal": "react-spacing/b",
+      "source": "transfer/d-recover",
+      "repo": "teddycitrus/shadow-box",
+      "decision": "probe",
+      "reason": "借用耗尽后延迟恢复和重新解锁的条件，按固定时间戳独立试算。"
+    },
+    {
+      "proposal": "move-window/beat_ring",
+      "source": "regimes/reg-echo",
+      "repo": "Kymr10n/hardwire",
+      "decision": "separate-test",
+      "reason": "相邻两次输入的间隔与单次输入相对拍点的误差不同。保留边界思路，拒绝将结果互认。"
+    },
+    {
+      "proposal": "order-resource/zone_form",
+      "source": "regimes/reg-generation",
+      "repo": "CPPAlien/playwithjev",
+      "decision": "separate-test",
+      "reason": "重开时拒绝上一局的迟到回应是通用测试。提案未定义异步结算，不能据此计入玩法覆盖。"
+    },
+    {
+      "proposal": "move-window/flow_helm",
+      "source": "transfer/d-glide",
+      "repo": "tinmarr/Gliderman",
+      "decision": "reject",
+      "reason": "滑翔转向与贴近水流提速由不同条件触发。"
+    },
+    {
+      "proposal": "party-role/b",
+      "source": "horizons/trust",
+      "repo": "MichaelWave369/Blackout",
+      "decision": "reject",
+      "reason": "一次查验信号不代表跨章节信任、证据与去重。"
+    },
+    {
+      "proposal": "order-resource/pulse_alloc",
+      "source": "growth/queue",
+      "repo": "nykadamec/nightfall",
+      "decision": "reject",
+      "reason": "直接购买设施不代表有跨级奖励队列、暂停与选项保留。"
+    }
+  ],
+  "language": {
+    "read": 27,
+    "concerns": [
+      [
+        20,
+        2
+      ],
+      [
+        58,
+        1
+      ],
+      [
+        69,
+        1
+      ]
+    ]
+  },
+  "jobs": [
+    {
+      "job": "choice-review",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": null,
+      "seconds": 167.9501193,
+      "finishedUtc": "2026-12-15T05:50:58.275Z",
+      "promptSha256": "1b2f2c7a4582d68adc603e7fc0a9d82539e3bb2aefd5a6d6b3ac281c09f2323d",
+      "answerSha256": "fe8bf2a99df2eafc80efce902bf9ccb4e02163df87aeb060797857f8980772e0",
+      "provenance": "CLI invocation specified the requested model. Plain JSON has no init.model field."
+    },
+    {
+      "job": "gap-triage",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": false,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": null,
+      "seconds": 193.365,
+      "finishedUtc": "2026-12-15T05:53:57.095Z",
+      "promptSha256": "f0289fe54ced33853465dd224268d5816a187d2a94ae2084634a6121904cb634",
+      "why": "解析未取到答案，未采纳"
+    },
+    {
+      "job": "move-window",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": false,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 274.774,
+      "finishedUtc": "2026-12-15T05:56:38.294Z",
+      "promptSha256": "56aaa199d1bab83d78acb0058caf1c6975da198a2d011de8f200734be23253e6",
+      "why": "超时，另开精简题"
+    },
+    {
+      "job": "stock-time",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": false,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 549.349,
+      "finishedUtc": "2026-12-15T06:03:47.768Z",
+      "promptSha256": "cf7b0e70e4387c5a51025c6713f37b57381f7ea693751446b3f358b01a3711b2",
+      "why": "超时，另开精简题"
+    },
+    {
+      "job": "stock-time-r2",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 148.375,
+      "finishedUtc": "2026-12-15T06:06:56.460Z",
+      "promptSha256": "4be99e5ef0438746cbd77b31dfca52497d6e31d147d9f93ec9dba3035699a17f",
+      "answerSha256": "534ee4f6e1a4e016dc61e4dfe6fc70a037d3411963810f26f2b3f75c427fb2a0"
+    },
+    {
+      "job": "story-choice",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 150.227,
+      "finishedUtc": "2026-12-15T06:09:27.530Z",
+      "promptSha256": "3a611a81c0216a89396881ea27b27b57cce0aada7c9595e73c4b3731917b0856",
+      "answerSha256": "a84fd7b41e9c235409f3e19ac6823b9c05d4193ef3ee10e2024213ad2293eece"
+    },
+    {
+      "job": "party-role",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 221.338,
+      "finishedUtc": "2026-12-15T06:13:09.731Z",
+      "promptSha256": "9d8adbaf804870c160997b5ab3901c2ee2c447fd823585ee1ab87025b3143e29",
+      "answerSha256": "f5ac992b28ae778e758838688fff9516f99db2cb9a9ef684e13e20545ccffc8f"
+    },
+    {
+      "job": "move-window-r2",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 329.655,
+      "finishedUtc": "2026-12-15T06:02:45.670Z",
+      "promptSha256": "b668c261218b37aa60305ebb54e451711c05fb8a61ef6371b389c964f6c4fc7a",
+      "answerSha256": "ab2deb210866857cf0c8b0ba0d9a29b63298e331c9f1100059997812b3e4a5ce"
+    },
+    {
+      "job": "order-resource",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 247.317,
+      "finishedUtc": "2026-12-15T06:06:57.464Z",
+      "promptSha256": "df5fc8fc6063321f4e6f2b4dea2e1a14882293e199593e6b2f60a2b9725647d1",
+      "answerSha256": "2898878e5b356416e204aa8a5b910ce048fdb23bfaa7f23e5620804a4b39ed03"
+    },
+    {
+      "job": "react-spacing",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 156.052,
+      "finishedUtc": "2026-12-15T06:09:34.405Z",
+      "promptSha256": "ca50dde32909b07d5a62c8f7a5b1960921405ea8caade7563fdf929e97e13e85",
+      "answerSha256": "c463274d0a44c90371da85221d55dab5bd86bad67893e88481cbb8425989d6a7"
+    },
+    {
+      "job": "view-objective",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 121.042,
+      "finishedUtc": "2026-12-15T06:11:36.342Z",
+      "promptSha256": "5076c0843f01ceddfe02f128c02609fd0c21f05bcaad530aa8b06c5dbe8a04cf",
+      "answerSha256": "a9bacab3916df9971c79e1c45893de4873a7df8c0221cc946de5fc9011ef8c51"
+    },
+    {
+      "job": "image-panel",
+      "quotaFallback": false,
+      "source": "five-local-game-captures",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 115.919,
+      "finishedUtc": "2026-12-15T06:14:26.025Z",
+      "promptSha256": "10bbda9beea9e5660eb32a0bda2db9389afe6864da43d157cb5f5a73c286c0c6",
+      "answerSha256": "292bb0f439de7d31a452acb871398245e5f783d68ec7758473510502b3a6a28e",
+      "frameSha256": [
+        "b0c0726d994098d86b16fac4f4d5ba1ebeb36ae50bbecb0f0d58e9d3e8d8c4b9",
+        "a4aefea83fa702c0cf685a523f8880cedc510f38d49c00a7d3f7db1b39ea0a3b",
+        "368afec9610cd4cd08446d2e5d7eb6a9db5ecc4c784eb68f5f5da693ce530f3b",
+        "298470990220c7a8613486ec653dc026e2bcd3d3e1a03059411113f5ac6fe798",
+        "b1b34ebac2d8d6082b75f4201608c244768fa6f8f19cf24c12461738ea7a0c00"
+      ]
+    },
+    {
+      "job": "source-match",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 454.268,
+      "finishedUtc": "2026-12-15T06:22:00.864Z",
+      "promptSha256": "d59a465fb344a891bfb46d262fb4cf27309801e857080a2674efbfd1a008944c",
+      "answerSha256": "ea4b731f7b3ba2e5ba75ab95e2e87a31a63bcda506ec6a8d52cf1f4880cc84d1"
+    },
+    {
+      "job": "choice-test-1",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 434.136,
+      "finishedUtc": "2026-12-15T06:25:54.945Z",
+      "promptSha256": "e25f15daeb0cf6f50b709d6932764092a8471496c9856e5b22d3f51fb3663e7f",
+      "answerSha256": "158ec6d6d21b7c1a1894d818ba3940c742aaeea8fed215331c912c20b83ed99f"
+    },
+    {
+      "job": "choice-test-2",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 427.322,
+      "finishedUtc": "2026-12-15T06:29:22.325Z",
+      "promptSha256": "c1a335e54c5b2dd3b3696d4e247936f8c48b5148f1d4a00d2875b14c864a7328",
+      "answerSha256": "c1314e70f4c426f0bd255ff48e26535c96eef7bbcad16610ac5bbcde22506e56"
+    },
+    {
+      "job": "choice-test-3",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 393.478,
+      "finishedUtc": "2026-12-15T06:32:29.286Z",
+      "promptSha256": "50c4f2dbb3e7ec112ff82b1c534792efb237d8293845d19627e4b940f4ee2ed9",
+      "answerSha256": "9d1a2242bf9d1ae1d3fc6f0dc57dd042d770a00575fee4df5aa8f44efa79463b"
+    },
+    {
+      "job": "interpretation-audit",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": false,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": null,
+      "seconds": 55.373,
+      "finishedUtc": "2026-12-15T06:32:47.364Z",
+      "promptSha256": "f4f9f6b7ad7944fd47cb36f2e4ef9f06686c8d5dc791ae92743d0ad5247b2814",
+      "why": "连接资格服务未成功，未进入模型执行"
+    },
+    {
+      "job": "interpretation-audit-r2",
+      "quotaFallback": false,
+      "source": "text-only",
+      "included": true,
+      "requested": "gemini-4-neon-xhigh",
+      "effective": "gemini-4-neon-xhigh",
+      "seconds": 489.003,
+      "finishedUtc": "2026-12-15T06:42:08.206Z",
+      "promptSha256": "f4f9f6b7ad7944fd47cb36f2e4ef9f06686c8d5dc791ae92743d0ad5247b2814",
+      "answerSha256": "0a195c03a5970934860cb203ff3b340da346fc180b0f543a308abefed156e25c"
+    }
+  ]
+}

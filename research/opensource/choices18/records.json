@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "repo": "BubblyBytes/qnce-engine",
+      "commit": "0b46f1c4518e7a68033687777f6df301cdc65d8a",
+      "commitUrl": "https://github.com/BubblyBytes/qnce-engine/commit/0b46f1c4518e7a68033687777f6df301cdc65d8a",
+      "author": "ByteSower",
+      "by": [
+        "ByteSower"
+      ],
+      "committed": "2026-09-24T03:26:01Z",
+      "tree": "abbba45dad697bfdee403cfc70d85533ff6e6c78",
+      "kind": "条件叙事引擎与测试",
+      "engine": "Web",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/LICENSE",
+        "blob": "3605b863854f7cc7024ac9038f318e8c5762368a",
+        "bytes": 1066,
+        "lines": 21,
+        "sha256": "fec275b9447c27565f6816ccb2c7ebdf76df6fbf3ef993202462f05c0a479dd4",
+        "links": [
+          "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/LICENSE#L1-L21"
+        ]
+      },
+      "licenseScope": "仓库组织 BubblyBytes，提交账户和许可署名均为 ByteSower。只参考条件、数字和断言。未沿用示例故事、第三方包、媒体或商标。",
+      "tags": [
+        "条件选项",
+        "承诺",
+        "资源",
+        "行动校验"
+      ],
+      "lessons": [
+        {
+          "id": "choice-flags",
+          "principle": "历史标志可以替代门槛，也可以要求两项同时齐备。把条件写在行动上。",
+          "parameter": "演示中 knowledge 至少 2 或 studiedRunes 为真可满足一项条件。另一个条件要求 curiosity 与 courage 均至少 1，单位为示例内的计数或布尔值。",
+          "boundary": "样例配置表达条件，未证明整条示例剧情的每个节点都可达。",
+          "risk": "不能把逻辑或误作同时具备，也不能用二元通行权代替会减少的库存。",
+          "experiment": "两位乘客都已记潮纹。相同 3 格船电下，守灯人只可穿灯闸，花客只可绕行。",
+          "path": "src/engine/demo-story.ts",
+          "url": "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/demo-story.ts#L121-L136",
+          "blob": "a5ec1d07fa60ea87c9c2fe8c2820f9405656b9ec",
+          "files": [
+            {
+              "path": "src/engine/demo-story.ts",
+              "url": "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/demo-story.ts",
+              "blob": "a5ec1d07fa60ea87c9c2fe8c2820f9405656b9ec",
+              "bytes": 7715,
+              "lines": 200,
+              "sha256": "6549b4435f67831dd20c793b35d6f92b4b22286ca2c0ab3d5f14ad70c73fee75",
+              "links": [
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/demo-story.ts#L12",
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/demo-story.ts#L21-L26",
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/demo-story.ts#L35-L40",
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/demo-story.ts#L121-L136",
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/demo-story.ts#L164"
+              ]
+            },
+            {
+              "path": "tests/conditional-choices.test.ts",
+              "url": "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/tests/conditional-choices.test.ts",
+              "blob": "11ccbf121006ce3d34321b81104f1f1b9f04c03f",
+              "bytes": 19350,
+              "lines": 561,
+              "sha256": "6bb97a70c30ae3c5f274a849069fff33895391751469523c11b60c0d18e246e6",
+              "links": [
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/tests/conditional-choices.test.ts#L256-L274",
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/tests/conditional-choices.test.ts#L275-L291"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "choice-index",
+          "principle": "先核可用动作，再确认本次按下的目标，防止选项位置被别的行动占用。",
+          "parameter": "运行时对条件求值，取当前可用表，检查选择下标是否落在 0 至长度减 1 之间。",
+          "boundary": "索引指的是当前表。稳定位置和版本票据为本次新增措施。",
+          "risk": "仅查越界不足以防止另一项移到旧位置。不得执行外部脚本或直接解释任意字符串。",
+          "experiment": "门被锁时按左确认，船电、历史及位置都不变。右确认才可绕行。",
+          "path": "src/engine/core.ts",
+          "url": "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/core.ts#L568-L586",
+          "blob": "e8d375e422179063380531f18096e9822da97274",
+          "files": [
+            {
+              "path": "src/engine/core.ts",
+              "url": "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/core.ts",
+              "blob": "e8d375e422179063380531f18096e9822da97274",
+              "bytes": 76369,
+              "lines": 2270,
+              "sha256": "df0848eee7e92ccdfc4a670b6cb268892d64b6bcfc93a8ea49af996fd1da803b",
+              "links": [
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/core.ts#L489-L499",
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/core.ts#L515-L527",
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/core.ts#L529-L560",
+                "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/core.ts#L568-L586"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "textadventures/squiffy",
+      "commit": "f573e4785b2880760dc390919a3412e3fe69c7e6",
+      "commitUrl": "https://github.com/textadventures/squiffy/commit/f573e4785b2880760dc390919a3412e3fe69c7e6",
+      "author": "Alex Warren",
+      "by": [
+        "alexwarren"
+      ],
+      "committed": "2026-12-15T09:41:59Z",
+      "tree": "e1003c1c57f54a824fb137bd605b14f253e2a4fd",
+      "kind": "叙事运行时与教学示例",
+      "engine": "Web",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/LICENSE",
+        "blob": "24919843b0a5fa335f18af1becaec2f7cfd763b2",
+        "bytes": 1123,
+        "lines": 22,
+        "sha256": "45c7b0f79696eb835c363db2fb79b4c18ee405759df14e5fb9b3edb41291da05",
+        "links": [
+          "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/LICENSE#L1-L22"
+        ]
+      },
+      "licenseScope": "许可署名 Alex Warren、textadventures.co.uk 及贡献者。只核运行时和文本示例中的条件。未取得或迁移教程故事、站点资源、插件或第三方素材。",
+      "tags": [
+        "历史选择",
+        "撤销",
+        "焦点",
+        "叙事分支"
+      ],
+      "lessons": [
+        {
+          "id": "visit-history",
+          "principle": "把去过、去过几次和何时去过分开，按需要查最少的历史。",
+          "parameter": "按段落或地点记录是否到过、访问次数与最后到访回合。未到访计为 0 次，有旧访问标志但无次数时按 1 次起算。",
+          "boundary": "时间单位为叙事回合。示例还会按一次获得的属性选择不同分支。",
+          "risk": "访问记录不能等同于仍有库存，撤步时历史要同步撤回。",
+          "experiment": "都送守灯人且通过灯闸，余 2 格。先前记过潮纹的船才可循潮靠岸。",
+          "path": "runtime/src/state.ts",
+          "url": "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/state.ts#L270-L292",
+          "blob": "b82c9fdd7bdc883b3005b7a4c710d5820ee24e99",
+          "files": [
+            {
+              "path": "runtime/src/state.ts",
+              "url": "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/state.ts",
+              "blob": "b82c9fdd7bdc883b3005b7a4c710d5820ee24e99",
+              "bytes": 14608,
+              "lines": 343,
+              "sha256": "47a014afff8ba4f94aa463550196ad7df34c44630467c71b9f8c58546c703c33",
+              "links": [
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/state.ts#L270-L292",
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/state.ts#L295-L312"
+              ]
+            },
+            {
+              "path": "runtime/src/textProcessor.ts",
+              "url": "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/textProcessor.ts",
+              "blob": "ff4e1fc7dc0561e587fef1470ea89ba8bfef6ae2",
+              "bytes": 54680,
+              "lines": 1003,
+              "sha256": "4f72fb3a4ce98ef532991957ca4c787813d1e63b7a35da1a2943ddca69755fdf",
+              "links": [
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/textProcessor.ts#L210-L212"
+              ]
+            },
+            {
+              "path": "site/src/tutorial/4-conditions.squiffy",
+              "url": "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/site/src/tutorial/4-conditions.squiffy",
+              "blob": "82fdcd5947dff4a7c218f6adf416b9fc4200544e",
+              "bytes": 1521,
+              "lines": 43,
+              "sha256": "82f933f8052a12fa5fa112a48fa740febc2f039066d9021ebcd97fa7c5c27b8f",
+              "links": [
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/site/src/tutorial/4-conditions.squiffy#L19",
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/site/src/tutorial/4-conditions.squiffy#L25",
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/site/src/tutorial/4-conditions.squiffy#L30-L33"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "link-focus",
+          "principle": "判断当前段落是否可操作，同时处理键盘焦点。",
+          "parameter": "链接需处于当前展示的段落且未禁用。测试覆盖离开时移出 Tab 顺序和返回后恢复。",
+          "boundary": "只核文本与测试断言，没有运行上游。",
+          "risk": "本地的锁定选项可以聚焦以读原因，不能执行被锁动作。过期段落操作不应复活。",
+          "experiment": "撤回到旧一步后拒绝撤回前的确认票据。重新选定后再确认。",
+          "path": "runtime/src/linkStates.ts",
+          "url": "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/linkStates.ts#L21-L25",
+          "blob": "d0baf7f9467d21adc978abb4f286c83ee12218d6",
+          "files": [
+            {
+              "path": "runtime/src/linkStates.ts",
+              "url": "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/linkStates.ts",
+              "blob": "d0baf7f9467d21adc978abb4f286c83ee12218d6",
+              "bytes": 4061,
+              "lines": 80,
+              "sha256": "4d643df7e72e0326fef26ffb6a8a2143b8e29c8b62268d3ecaf2979bf9476aa5",
+              "links": [
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/linkStates.ts#L8-L17",
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/linkStates.ts#L21-L25",
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/linkStates.ts#L28-L33"
+              ]
+            },
+            {
+              "path": "runtime/src/linkStates.test.ts",
+              "url": "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/linkStates.test.ts",
+              "blob": "f1ee322014cd084e1ae3d69c7fb7fa8f295c4762",
+              "bytes": 9169,
+              "lines": 208,
+              "sha256": "9873f33405f7f862e69cdab361fdf9635d07255dee728b55ad37a81cb42740e4",
+              "links": [
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/linkStates.test.ts#L68-L89",
+                "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/linkStates.test.ts#L96-L106"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

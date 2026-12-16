@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>同一串动作，两种结果 · 造场内测</title>
+<style>
+:root{color-scheme:light;--ink:#192e2c;--green:#135845;--paper:#fffef9;--mut:#536b64;--line:#dce5dc;--sand:#ffebd0;--bad:#924214}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2ea;color:var(--ink);font:16px/1.5 system-ui,"Microsoft Yahei",sans-serif}
+main{margin:auto;max-width:860px;padding:20px 18px}
+.row,header,nav,.demos,.actions,.undo{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}
+header{margin:2px 0 16px;font-size:14px;color:var(--mut)}
+.brand{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:750;letter-spacing:.05em}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px}
+button{background:#f8faf6;border:1px solid #ccd9cf;color:var(--green);padding:8px 15px;border-radius:12px;font-weight:600}
+button:hover:not(:disabled){filter:brightness(.95)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cf8430;outline-offset:2px}
+button:disabled{opacity:.45;cursor:auto}
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;background:#dfe7dd;padding:5px}
+nav button{border:0;background:none;font-size:17px}
+nav [aria-pressed=true]{color:white;background:var(--green);box-shadow:0 2px 6px #16473427}
+h1{font-size:clamp(22px,4.4vw,32px);line-height:1.27;margin:20px 0 8px}
+p{margin:0 0 14px}small,footer,#note{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card,.board{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card{overflow-wrap:anywhere;border-top:4px solid #619782}
+.card+article{border-top-color:#7b6cb5}
+.card h2{font-size:18px;margin:0}.card h2 b{font-size:13px;display:inline-grid;place-items:center;border-radius:8px;color:white;background:#276852;width:24px;height:24px;vertical-align:1px;margin-right:7px}
+.card:nth-child(2) h2 b{background:#695ea3}
+.num{font-variant-numeric:tabular-nums}
+.big{font-size:28px;font-weight:770;margin:8px 0}
+.state{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:8px 0 12px;min-height:40px}
+.state span{border:1px dashed #c6d3cc;flex:1;text-align:center;padding:6px;border-radius:8px;color:#62736d;font-weight:650}
+.state span.on{background:#f7dfb1;border:1px solid #edc276;color:#604021}
+.state span.ok{background:#def1dc;color:#195739;border:1px solid #bee1be}
+.reason{border-radius:10px;padding:8px 10px;background:#ecf1ec;color:#435e54;min-height:40px;font-size:15px}
+.good{background:#ddf3e0;color:#185735}.bad{background:var(--sand);color:var(--bad)}
+.board{margin:12px 0}.actions button{flex:1;padding:10px 8px;color:white;background:var(--green);border-color:var(--green);white-space:nowrap}
+.actions button[data-act=seal],.actions button[data-act=ticket]{background:#e8f3ee;color:var(--green)}
+#note{margin:10px 0 0}#reset,#back{font-size:14px;background:none;padding:6px 10px}
+#start{margin-bottom:10px}
+.demos{font-size:14px;margin-bottom:12px}
+.demos button{background:#fffcf0}
+details{border-top:1px solid #cbd8ce;padding:8px 0}
+summary{cursor:pointer;color:var(--green);font-weight:650;padding:6px 0}
+.log{display:grid;grid-template-columns:.66fr 1fr 1fr;font-size:14px;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.log span{overflow-wrap:anywhere}
+.log .refuse{color:var(--bad);font-weight:650}
+#places{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+#places:empty{display:none}
+.station{border:1px solid #ccd9cf;border-radius:11px;padding:8px;text-align:center;font-size:14px;background:#f9faf3}
+.station b{display:block;font-size:16px}
+#track{padding:16px;border-radius:15px;background:#e1e8df;margin-bottom:12px}
+#range{width:100%;margin:2px 0 0;accent-color:var(--green)}
+#rail{height:48px;margin:9px 8px;position:relative;background:linear-gradient(transparent 47%,#7c9d8e 47%,#7c9d8e 53%,transparent 53%)}
+#door{position:absolute;left:66.6667%;width:33.3333%;height:100%;background:#a5dcb2;border-inline:2px dashed #35784f;display:flex;align-items:center;justify-content:center;color:#25583f;font-weight:bold}
+#dot{position:absolute;top:14px;width:20px;height:20px;transform:translateX(-50%);border-radius:50%;background:#633daf;border:3px solid white;box-shadow:0 2px 4px #29404344}
+footer{padding:12px 0;font-size:13px;line-height:1.6}
+@media(max-width:540px){
+body{font-size:15px}main{padding:12px}
+header{font-size:12px;margin-bottom:10px}nav{gap:4px}nav button{padding:5px;font-size:15px}
+.grid,.row,.demos,.actions,.undo{gap:6px}
+.card{padding:10px;border-radius:14px}.card h2{font-size:14px;min-height:24px}.card h2 b{width:19px;height:19px;font-size:12px;margin-right:3px}
+.state{font-size:13px;gap:4px;min-height:32px}.state span{padding:6px 1px}.big{font-size:21px}
+.board{padding:11px}.reason{padding:7px;font-size:13px;min-height:53px}
+.actions button{padding:9px 3px;font-size:14px}.actions.proof{display:grid;grid-template-columns:repeat(6,1fr)}.actions.proof button{grid-column:span 2}.actions.proof button:first-child,.actions.proof button:nth-child(2){grid-column:span 3}
+.station{padding:6px 0}#track{padding:11px}.log{font-size:13px;gap:6px}.demos button,#reset,#back{padding:6px 8px;font-size:13px}#note,small{font-size:13px}
+}
+@media(max-width:355px){.card{padding:8px}.card h2{font-size:13px;min-height:39px}.state{font-size:12px}.reason{min-height:72px}.big{font-size:18px}}
+</style>
+<main>
+<header><span class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#155842"/><path d="M6 15h5q4 0 4-4t4-4h4M11 15q4 0 4 4t4 4h4" stroke="#b6edbc" stroke-width="2.5" fill="none"/><circle cx="23" cy="7" r="3" fill="#f6bc74"/><circle cx="23" cy="23" r="3" fill="#fffef9"/></svg>造场 · 对照实验</span><span>第十五轮　内部演练</span></header>
+<nav aria-label="切换实验"></nav>
+<h1 id="heading"></h1>
+<p id="intro"></p>
+<div id="places"></div>
+<div id="track" hidden>
+<div class="row"><label for="range"><b>按键时差</b></label><b class="num" id="label"></b></div>
+<input type="range" id="range" min="-180" max="180" step="1" value="0">
+<div id="rail"><span id="door">门内</span><span id="dot"></span></div>
+<small id="pos"></small>
+</div>
+<div class="grid num" id="panels" aria-live="polite"></div>
+<section class="board">
+<div class="row" id="start"><b>两边一起试</b><div class="undo"><button id="back">撤一步</button><button id="reset">重开</button></div></div>
+<div class="actions" id="actions"></div>
+<p id="note"></p>
+</section>
+<div class="demos" id="demos"></div>
+<details id="book" open><summary id="count"></summary><div id="log"></div></details>
+<footer>按钮向两边发送相同输入，重开后可以换顺序再试。演练数值为本地设定，未接入产品。原始参数和适用边界见同目录 RESULT.md。</footer>
+</main>
+<!--SCRIPT-->
+</html>

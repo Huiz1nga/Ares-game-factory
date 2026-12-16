@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "repo": "drkitt/godot-input-buffer",
+      "commit": "de66828d3f8a2e190c8f937eb19bc564c28655cc",
+      "commitUrl": "https://github.com/drkitt/godot-input-buffer/commit/de66828d3f8a2e190c8f937eb19bc564c28655cc",
+      "author": "Alex Kitt",
+      "by": [
+        "drkitt"
+      ],
+      "committed": "2023-02-12T23:51:45Z",
+      "tree": "6b4a0c36fc49a5d13c27ce9fb618163c69304a9b",
+      "engine": "Godot",
+      "kind": "C# 输入缓冲工具",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/LICENSE",
+        "blob": "8084947ce5aeb88b23397834f99f4430df6c65f4",
+        "bytes": 1066,
+        "lines": 21,
+        "sha256": "a92f7c060e49b27bdafc30e988a254f87fbe8f4d928e3fe53b342e1a81c5e642",
+        "links": [
+          "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/LICENSE#L1-L21"
+        ]
+      },
+      "licenseScope": "提交账户 drkitt，许可署名 Alex Kitt。只参考通用的时间范围与单次消费。README 中的演示涉及别的作品，不纳入，不取演示代码、角色或图像。",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/README.md",
+          "blob": "93809f25a4d621665cc542eb9054126e8467931e",
+          "bytes": 2196,
+          "lines": 25,
+          "sha256": "d5cd7877595d6c31f9b61de71a13296548a509282e74333741bb8107e1ec11f2",
+          "links": [
+            "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/README.md#L5",
+            "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/README.md#L19",
+            "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/README.md#L25"
+          ]
+        }
+      ],
+      "tags": [
+        "操作容错",
+        "输入缓冲",
+        "结算窗口"
+      ],
+      "lessons": [
+        {
+          "id": "input-window",
+          "principle": "一次按下只在有明确定义的时窗内有效。接受过的输入不能重复结算。",
+          "parameter": "Godot 3.x 的 C# 示例给了 150 毫秒的提前缓存，检查键盘与手柄按钮的时间差是否小于等于该值。键盘与手柄按钮重复事件被过滤。",
+          "boundary": "150 毫秒在理想 60 Hz 下相当于 9 个步间隔。原值基于毫秒钟，不保证恰跨 9 个采样点。",
+          "risk": "提前缓存与截止后等已起手动作结束的方向不同。不能原样给挑战加 150 毫秒。",
+          "experiment": "本地只在截止前或截止步接收新按下。关闭输入后只等已在途中那一桨，用最后 1 步的正反例检验。",
+          "path": "Input buffer/InputBuffer.cs",
+          "url": "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/Input%20buffer/InputBuffer.cs#L108-L129",
+          "blob": "104cafde9b8bb23c84ff845fd6d12d60410cdb17",
+          "files": [
+            {
+              "path": "Input buffer/InputBuffer.cs",
+              "url": "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/Input%20buffer/InputBuffer.cs",
+              "blob": "104cafde9b8bb23c84ff845fd6d12d60410cdb17",
+              "bytes": 8284,
+              "lines": 203,
+              "sha256": "9190cd8e656879c886f15a3c4adb7a850ad82687db90ed76e8bc37c3aea527cd",
+              "links": [
+                "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/Input%20buffer/InputBuffer.cs#L14-L21",
+                "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/Input%20buffer/InputBuffer.cs#L46-L64",
+                "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/Input%20buffer/InputBuffer.cs#L67-L80",
+                "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/Input%20buffer/InputBuffer.cs#L108-L129",
+                "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/Input%20buffer/InputBuffer.cs#L135-L141",
+                "https://github.com/drkitt/godot-input-buffer/blob/de66828d3f8a2e190c8f937eb19bc564c28655cc/Input%20buffer/InputBuffer.cs#L167-L200"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "neuralsorcerer/bubble-game",
+      "commit": "0dde2fe016036bc08662b81b933386e305768439",
+      "commitUrl": "https://github.com/neuralsorcerer/bubble-game/commit/0dde2fe016036bc08662b81b933386e305768439",
+      "author": "Soumyadip Sarkar",
+      "by": [
+        "neuralsorcerer"
+      ],
+      "committed": "2026-09-03T15:39:14Z",
+      "tree": "b551c8b5d6588a11cd522308a6f3dbaedb081a28",
+      "engine": "Web",
+      "kind": "游戏内日挑战与成绩轨迹",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/LICENSE",
+        "blob": "1aedac5997f5d80714a92fda2435bd1169e0e132",
+        "bytes": 1068,
+        "lines": 21,
+        "sha256": "993ecd5893d223c911891876ddd3fdaa881b2d744f25cb58ce8e8c09f769d590",
+        "links": [
+          "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/LICENSE#L1-L21"
+        ]
+      },
+      "licenseScope": "提交账户 neuralsorcerer，许可署名 Soumyadip Sarkar。只查日挑战、成绩逻辑和测试，音效采样、字体、主题、外链媒体和依赖不作可用推定。",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/README.md",
+          "blob": "b8e1471cf48fb158e5d3b4bdae16ff22296ccbc8",
+          "bytes": 10432,
+          "lines": 255,
+          "sha256": "88a46b436dc7f9c7b5fc594b5781cf5f0655cf5eb29469954cb070b905e12e58",
+          "links": [
+            "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/README.md#L21-L22",
+            "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/README.md#L42-L44",
+            "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/README.md#L56-L57",
+            "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/README.md#L253-L255"
+          ]
+        }
+      ],
+      "tags": [
+        "同局挑战",
+        "个人最佳",
+        "进度取样"
+      ],
+      "lessons": [
+        {
+          "id": "challenge-config",
+          "principle": "把种子和玩法设置一起确定，参与者用同一组规则。",
+          "parameter": "由日键生成种子。种子对难度表长度取余，另以整除后的结果对 3 取余决定另一种模式。测试比较相同日期生成的棋盘。",
+          "boundary": "单位为该项目的日期键、离散难度索引和模式开关，非秒或帧。",
+          "risk": "只比日期或种子会漏掉时区、候选集、玩法版本与计分规则差异。",
+          "experiment": "用不可变的挑战参数标明种子、目标、难度、手感、计分规则、模拟步长和截止步。改任一项时拒绝混比。",
+          "path": "src/game/daily.ts",
+          "url": "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/daily.ts#L24-L38",
+          "blob": "a7d6ff237f4006ae3ec0371da57a98330ff3b502",
+          "files": [
+            {
+              "path": "src/game/daily.ts",
+              "url": "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/daily.ts",
+              "blob": "a7d6ff237f4006ae3ec0371da57a98330ff3b502",
+              "bytes": 1382,
+              "lines": 44,
+              "sha256": "fe1b3ee778539829f79b82354b3b7c34bf8a93a522329287ebc4d9bd5d18af70",
+              "links": [
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/daily.ts#L24-L38"
+              ]
+            },
+            {
+              "path": "src/game/daily.test.ts",
+              "url": "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/daily.test.ts",
+              "blob": "6a0004a32bad9d2383ae5cb0ddfe18170cdec546",
+              "bytes": 2119,
+              "lines": 65,
+              "sha256": "41a0bee8d94ac4224120180944ec4e61b2f8d79ce32cf7f57c4eca102b4f56b3",
+              "links": [
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/daily.test.ts#L14-L27",
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/daily.test.ts#L46-L64"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ghost-score",
+          "principle": "分开存放不同模式的历史成绩。先判记录是否有效，再决定是否刷新。",
+          "parameter": "成绩轨按已玩整秒写入，最多 600 个样本，同一秒内覆盖。同分或更低分不替换已有记录。空轨读取为 0。",
+          "boundary": "秒级轨迹用来展示进度。补缺按当前分数填充，不能据此恢复实际输入时刻。",
+          "risk": "本局只有约 0.83 秒，用整秒样本会丢失关键时刻。空轨读成零不能当作达成。",
+          "experiment": "保留逐步按键，用同局重算达标。比较金心优先与纯用时两种排序，同分同用时不刷新。",
+          "path": "src/game/ghost.ts",
+          "url": "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.ts#L55-L62",
+          "blob": "f1148ac73e87109132f53ada40891796b44b132b",
+          "files": [
+            {
+              "path": "src/game/ghost.ts",
+              "url": "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.ts",
+              "blob": "f1148ac73e87109132f53ada40891796b44b132b",
+              "bytes": 1985,
+              "lines": 62,
+              "sha256": "24bf64f5c3f8fcbf3fc8bc4f97d36d86238883bc8a8109c133cdae99d5fded1f",
+              "links": [
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.ts#L13-L26",
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.ts#L32-L40",
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.ts#L44-L51",
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.ts#L55-L62"
+              ]
+            },
+            {
+              "path": "src/game/ghost.test.ts",
+              "url": "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.test.ts",
+              "blob": "77407fec8fa6fe1f4436d3a106f3f2ae6e1cbb3f",
+              "bytes": 2873,
+              "lines": 100,
+              "sha256": "816c6e85092d793b4132ddf2042e368003ce852246af4f017c1224c3d272918b",
+              "links": [
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.test.ts#L25-L48",
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.test.ts#L57-L66",
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.test.ts#L68-L88",
+                "https://github.com/neuralsorcerer/bubble-game/blob/0dde2fe016036bc08662b81b933386e305768439/src/game/ghost.test.ts#L91-L100"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "ffalt/mah",
+      "commit": "1be7b78b10de4aa02f26f2ba5b970df7c32ec711",
+      "commitUrl": "https://github.com/ffalt/mah/commit/1be7b78b10de4aa02f26f2ba5b970df7c32ec711",
+      "author": "ffalt",
+      "by": [
+        "ffalt"
+      ],
+      "committed": "2026-12-11T16:59:15Z",
+      "tree": "cbb7225e40a1a1914e5f1cde5737fe59dbff2897",
+      "engine": "Web",
+      "kind": "游戏内每日选局与计时",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/LICENSE",
+        "blob": "5507902cc9460e92fadc8f5690205230ae23a60d",
+        "bytes": 1067,
+        "lines": 17,
+        "sha256": "828800a1c6b7efa1798e7cb1f6b4be8fbb95c6bae812aae532a783f938bcb75f",
+        "links": [
+          "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/LICENSE#L1-L17"
+        ]
+      },
+      "licenseScope": "提交账户 ffalt，许可亦署名 ffalt。README 154 另列美术和背景出处。字体、图像、背景、布局内容与依赖不纳入。",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/README.md",
+          "blob": "4887812b561a92134ae90b9914cfd4c8c950f657",
+          "bytes": 8672,
+          "lines": 197,
+          "sha256": "0b31759cc512c7e5cc9df7f2ea302cd3e453f1305f12d4d5d81a86567add6c92",
+          "links": [
+            "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/README.md#L32",
+            "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/README.md#L56-L65",
+            "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/README.md#L154"
+          ]
+        }
+      ],
+      "tags": [
+        "每日规则",
+        "稳定选择",
+        "同一起点"
+      ],
+      "lessons": [
+        {
+          "id": "stable-match",
+          "principle": "挑战内容依赖实际可用的候选集合，不能靠显示顺序复现。",
+          "parameter": "本地年月日组成日期键，按日期、用途和候选 ID 分别生成权重，最大者入选。权重相等按 ID 排序。",
+          "boundary": "权重是比较量。上游有候选重排及移除的测试。日期键取本地日期，不等于全球同时切换。",
+          "risk": "同一天的不同设备未必拥有同一组候选。不可把显示日期当作唯一赛制标识。",
+          "experiment": "本局直接固定组件版本和完整配置。字段顺序调换仍可比，但更换规则、种子、截止步或版本时不混排。",
+          "path": "src/app/model/challenge/daily.ts",
+          "url": "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/daily.ts#L41-L59",
+          "blob": "b58bdcee2674e59e45c109b1c9dba7ba4fa45243",
+          "files": [
+            {
+              "path": "src/app/model/challenge/daily.ts",
+              "url": "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/daily.ts",
+              "blob": "b58bdcee2674e59e45c109b1c9dba7ba4fa45243",
+              "bytes": 1967,
+              "lines": 60,
+              "sha256": "cad1cabe08ec6ea780c3ff4ceab004cef6f8daae48e8197c95bed3e0d9ba4351",
+              "links": [
+                "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/daily.ts#L11-L20",
+                "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/daily.ts#L41-L59"
+              ]
+            },
+            {
+              "path": "src/app/model/challenge/daily.spec.ts",
+              "url": "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/daily.spec.ts",
+              "blob": "51ee69fb14fd946765b57b110c894f17810c34f1",
+              "bytes": 4350,
+              "lines": 119,
+              "sha256": "3a93dbd2e0952b758b5ed6e15df16b24f2a42e2e0fdcef1ad2ed0ef8ed77ff18",
+              "links": [
+                "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/daily.spec.ts#L16-L28",
+                "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/daily.spec.ts#L89-L115"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "time-rules",
+          "principle": "将计时与得分分别记录。",
+          "parameter": "计时规则有无时限之分，限时值按基值和奖励量组合。保存状态同时包含分数、配对次数和连击。",
+          "boundary": "这是限时与分数的关系，此处未从该文件认定内部时长单位。",
+          "risk": "不把上游时间量换成模拟帧，不把局部计分当作整局达成。",
+          "experiment": "本局分别保存最后接收的输入步、落桨完成步、金心数和首灯是否点亮。",
+          "path": "src/app/model/challenge/challenge.ts",
+          "url": "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/challenge.ts#L89-L96",
+          "blob": "241c5bde8761e82b7f86fbc33d62e27d1c7341a6",
+          "files": [
+            {
+              "path": "src/app/model/challenge/challenge.ts",
+              "url": "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/challenge.ts",
+              "blob": "241c5bde8761e82b7f86fbc33d62e27d1c7341a6",
+              "bytes": 6476,
+              "lines": 253,
+              "sha256": "73e95d988d7582c6b633fb5c1bc65bcaeecde12b517f79ef649e92c5e6416100",
+              "links": [
+                "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/challenge.ts#L89-L96",
+                "https://github.com/ffalt/mah/blob/1be7b78b10de4aa02f26f2ba5b970df7c32ec711/src/app/model/challenge/challenge.ts#L178-L191"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

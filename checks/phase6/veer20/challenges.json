@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "hz": 60,
+  "recipe": {
+    "version": 1,
+    "ids": ["A6", "west-cyberpunk-2077", "SKY"],
+    "options": {
+      "difficulty": "normal", "seed": 219, "target": 5,
+      "picks": ["survive.pulse", "neon.base", "flow.standard"]
+    }
+  },
+  "point": {"v": 1, "code": "afb11712", "runs": [[1,75],[2,45]], "end": "dc1972ad"},
+  "goals": [
+    {
+      "id": "wind",
+      "title": "再来一次提速",
+      "text": "我捡了一枚提速，你能再捡一枚吗？",
+      "hint": "认准青色双箭头。先拿了盾也能继续找。",
+      "rule": {"minScore": 2, "minWind": 2},
+      "runs": [[4,54]]
+    },
+    {
+      "id": "guard",
+      "title": "带盾过第三枚",
+      "text": "拿到第三枚光团时，你能一颗心都不掉，还留着护盾吗？",
+      "hint": "先拿下方的盾，沿底边绕过影兽，再斜着回去捡光团。",
+      "rule": {"atScore": 3, "fullHp": true, "shield": 1},
+      "runs": [[8,72],[2,120],[6,60]]
+    }
+  ]
+}

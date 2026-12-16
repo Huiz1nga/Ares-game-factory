@@ -1,0 +1,53 @@
+// 仅运行本批手写的局部判定式。输入为 records.json 对应 hold 条件下的两个指定值。
+// true 表示 predictions[0] 事件成立，false 仅在指定的另一端解释为 predictions[1]。
+// 不把 JSON 数据作为程序执行，不外推至其他参数值或全局流程。
+const cases = {
+  hook: x => x>=60,
+  depth: x => 19500<x,
+  queue: x => 0.035>=x,
+  patience: x => 144<=168-48*x,
+  growth: x => x>=0.015,
+  recipe: x => (x?[2,1,0].sort():[2,1,0]).join('')==='012',
+  cup: x => 64/130<x,
+  reserve: x => 15-3>=x,
+  herb: x => 1<x,
+  fuel: x => x>8,
+  engine: x => Math.max(10,Math.round(8*5*x))<=35,
+  line: x => 0.965<x,
+  surge: x => 0.88+x*0.1>=1,
+  day: x => 2+1>=x,
+  water: x => 31>=x,
+  reroll: x => x>=3,
+  vacancy: x => x!==12,
+  area: x => 3*2===x,
+  turn: x => 3*Math.PI/4>x,
+  reach: x => 95<=x,
+  buffer: x => x>7/60,
+  slip: x => (x+3)/60>0.09,
+  ski: x => 0.08<x,
+  grace: x => x>0.08,
+  wall: x => x>0.30,
+  edge: x => x<=6,
+  divide: x => x%3===0&&x/3===1,
+  fee: x => x>2,
+  copies: x => x>=3,
+  range: x => 21+Math.floor(1000/x)>=30,
+  typing: x => (x?4:10)>4,
+  guitar: x => 250-120/5-70*(x===2?1.2:1)<150,
+  pit: x => 2+x===6,
+  rank: x => x>7000,
+  ice: x => 1+(x?1:0)===2,
+  par: x => Math.ceil(7*x)>=11,
+  track: x => 0.048<x,
+  meter: x => 82+x<80,
+  back: x => ['c','x','↤','a','t'].reduce((s,k)=>s.length>=3?s:k==='↤'?(x?s:s.slice(0,-1)):s+k,'')==='cat',
+  clean: x => 3+x>=5,
+  pass: x => 450<=x,
+  late: x => 60>x,
+  steer: x => 8*x/60>=0.5,
+  lifespan: x => x*30*0.25<50,
+}
+export function probe(id, x) {
+  if (!Object.hasOwn(cases, id) || !Number.isFinite(x)) throw new RangeError(id)
+  return cases[id](x)
+}

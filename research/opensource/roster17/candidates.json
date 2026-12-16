@@ -1,0 +1,89 @@
+{
+  "round": 17,
+  "date": "2026-12-15",
+  "included": [
+    {
+      "repo": "IamSebastianDev/tackle-tactics",
+      "author": "Sebastian Heinz",
+      "commit": "https://github.com/IamSebastianDev/tackle-tactics/commit/7fe7790683808da7f181cecc6ba04705d886ab7d",
+      "license": "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/LICENSE",
+      "scope": "MIT 限仓内代码。发行版的美术、歌曲和字体有独立条款，全部排除。",
+      "reason": [
+        "capacity",
+        "promise"
+      ]
+    },
+    {
+      "repo": "FabianZettl/calciom",
+      "author": "Fabian Zettl",
+      "commit": "https://github.com/FabianZettl/calciom/commit/50eb66bae5bc535a60db76f71fda207a5f0b0a14",
+      "license": "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/LICENSE",
+      "scope": "只核 MIT 代码和规则字段。字体、音效及资料另列来源，外部比赛程序和数据库不在授权推定内，不读取或移植。",
+      "reason": [
+        "load"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "url": "https://github.com/liraan/calciovero",
+      "reason": "公开检索命中。固定版本核验连续两次 TLS 失败，隔离。"
+    },
+    {
+      "url": "https://github.com/screeps/engine/tree/e5075eca34a9feb7898b3e0057ae2f91183b5296",
+      "reason": "固定修订的公开许可正文读取连续失败，已隔离。未据检索摘要判定许可证。"
+    },
+    {
+      "url": "https://github.com/Dany0421/esports-dynasty/tree/d4b2f53fbffd1edddda9b8f29137abb1f9cd4455",
+      "reason": "根目录未核到独立许可文件，本轮未确认授权范围，不作无证归类。"
+    },
+    {
+      "url": "https://github.com/kaanisthatyou/nightshift",
+      "reason": "调度工具，未作为游戏机制证据。"
+    },
+    {
+      "url": "https://github.com/cire694/courtcast",
+      "reason": "阵容相关的预测模型，不是玩家调度游戏。"
+    }
+  ],
+  "docs": [
+    {
+      "url": "https://docs.unity.cn/Packages/com.unity.behavior%401.0/manual/conditional-node.html",
+      "owner": "Unity",
+      "version": "Behavior 1.0.3",
+      "section": "Conditional Branch",
+      "fact": "条件结果影响下一条分支，可以使用多个条件。",
+      "scope": "官方文档，仅比较触发与执行的时机。"
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-node-reference-decorators?application_version=4.27",
+      "owner": "Epic Games",
+      "version": "Unreal Engine 4.27",
+      "section": "Cooldown / Cool Down time",
+      "fact": "按秒阻止节点或分支执行到冷却结束。",
+      "scope": "官方文档，仅用于对照时间单位，未推断 UE5。"
+    }
+  ],
+  "social": {
+    "platform": "X",
+    "matchedAuthorOriginals": 0,
+    "queries": [
+      "site:x.com inurl:status \"tackle-tactics\" \"IamSebastianDev\"",
+      "site:x.com inurl:status \"CalcioM\" \"FabianZettl\""
+    ],
+    "result": "公开搜索首轮连接失败，其他搜索结果不相关或为空。未核到能连回固定提交的作者原帖。无社媒证据计入。"
+  },
+  "network": {
+    "discovery": "匿名 GitHub API 搜索两次 TLS 失败后隔离。其余通过公开网页和 GitHub 提交及文件页面核对。",
+    "firstPass": "两个提交及 10 个文件的首轮定位与摘要核对通过。",
+    "secondPass": {
+      "status": "incomplete",
+      "isolate": true,
+      "failed": [
+        "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/config.ts",
+        "https://github.com/FabianZettl/calciom/commit/50eb66bae5bc535a60db76f71fda207a5f0b0a14"
+      ],
+      "cause": "两处均发生 fetch failed，限次后停止。未把本地摘要核对算成再次在线通过。"
+    }
+  }
+}

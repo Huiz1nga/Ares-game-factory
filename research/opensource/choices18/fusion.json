@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "name": "从承诺到行动",
+  "scope": "仅内部样例。可作制作单验收，不作为已接入功能或推荐依据。",
+  "userText": "让故事决定下一步能走哪条路。乘客给你一项权利，同时占住一部分资源。准备时做过的事，到最后还会派上用场。",
+  "controls": {
+    "left": "选择固定左格，up 等效",
+    "right": "选择固定右格，down 等效",
+    "action": "确认当前格。不可用就解释并留在原位。"
+  },
+  "inputFrames": {
+    "L": [
+      {
+        "left": true
+      },
+      {},
+      {
+        "action": true
+      },
+      {}
+    ],
+    "R": [
+      {
+        "right": true
+      },
+      {},
+      {
+        "action": true
+      },
+      {}
+    ]
+  },
+  "prompts": [
+    {
+      "goal": "故事和经营合在一起",
+      "ask": "答应载客后，哪项权利增加，哪份库存不能再用？",
+      "change": "同一件事同时写入同行者与预留量。可用量按库存减预留计算。",
+      "guard": "锁定时不能假扣，确认送达只核销一次。",
+      "cases": [
+        "permit",
+        "escrow"
+      ],
+      "evidence": [
+        "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/demo-story.ts#L121-L136",
+        "https://github.com/BubblyBytes/qnce-engine/blob/0b46f1c4518e7a68033687777f6df301cdc65d8a/src/engine/core.ts#L568-L586"
+      ]
+    },
+    {
+      "goal": "调查和探索合在一起",
+      "ask": "哪一步经历会让玩家在资源相同时仍有另一条路？",
+      "change": "将亲自观测写成可回退的记录，靠岸时再读取。",
+      "guard": "离开之后仍可用，撤回观测后失效，不能靠多给一格电伪造经历。",
+      "cases": [
+        "memory"
+      ],
+      "evidence": [
+        "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/state.ts#L270-L292",
+        "https://github.com/textadventures/squiffy/blob/f573e4785b2880760dc390919a3412e3fe69c7e6/runtime/src/linkStates.ts#L21-L25"
+      ]
+    },
+    {
+      "goal": "调整难度后检查选择是否仍有代价",
+      "ask": "多给一次补给，哪一个后果会消失？",
+      "change": "只把起步电量从 3 调到 4 格，保持乘客、充电和路线不变。",
+      "guard": "两船都可出发。能否靠岸另算，不把提前阻断误作执行后失败。",
+      "cases": [
+        "supply"
+      ],
+      "evidence": [],
+      "basis": "本地原创参数实验"
+    }
+  ],
+  "cases": [
+    {
+      "id": "permit",
+      "pair": 0,
+      "slot": "L",
+      "action": "gate",
+      "a": [
+        3,
+        "LL",
+        true,
+        "playing",
+        2,
+        1,
+        [
+          "chart",
+          "beacon"
+        ]
+      ],
+      "b": [
+        3,
+        "RL",
+        false,
+        "playing",
+        3,
+        0,
+        [
+          "shoal"
+        ]
+      ]
+    },
+    {
+      "id": "escrow",
+      "pair": 0,
+      "slot": "R",
+      "action": "shoal",
+      "a": [
+        3,
+        "LL",
+        false,
+        "playing",
+        3,
+        1,
+        [
+          "gate"
+        ]
+      ],
+      "b": [
+        3,
+        "RL",
+        true,
+        "playing",
+        0,
+        0,
+        [
+          "chart"
+        ]
+      ]
+    },
+    {
+      "id": "memory",
+      "pair": 1,
+      "slot": "L",
+      "action": "chart",
+      "a": [
+        3,
+        "LLL",
+        true,
+        "won",
+        1,
+        0,
+        []
+      ],
+      "b": [
+        3,
+        "LRL",
+        false,
+        "playing",
+        2,
+        1,
+        [
+          "beacon"
+        ]
+      ]
+    },
+    {
+      "id": "supply",
+      "pair": 2,
+      "slot": "R",
+      "action": "shoal",
+      "a": [
+        4,
+        "LR",
+        true,
+        "playing",
+        2,
+        1,
+        [
+          "beacon"
+        ]
+      ],
+      "b": [
+        3,
+        "LR",
+        true,
+        "lost",
+        1,
+        1,
+        []
+      ]
+    }
+  ],
+  "fields": [
+    "起步电量",
+    "按键前缀",
+    "本次是否执行",
+    "结算状态",
+    "余电",
+    "预留",
+    "仍可执行的动作"
+  ]
+}

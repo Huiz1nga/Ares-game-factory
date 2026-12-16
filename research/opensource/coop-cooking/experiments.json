@@ -1,0 +1,527 @@
+{
+  "scope": "本地确定性九步实验，独立深搜和分层计数均逐项核对。拒绝动作不计入序列。",
+  "grid": [
+    {
+      "config": {
+        "sliceDue": 9,
+        "freshFrom": 5
+      },
+      "scan": {
+        "states": 226,
+        "terminal": 57,
+        "edges": 556,
+        "wins": 9,
+        "losses": 76005,
+        "samples": {
+          "pair > sliced": {
+            "route": [
+              "pear",
+              "pear",
+              "mix",
+              "serve",
+              "pear",
+              "honey",
+              "slice",
+              "mix",
+              "serve"
+            ],
+            "score": 8,
+            "count": 3
+          },
+          "sliced > fresh": {
+            "route": [
+              "pear",
+              "honey",
+              "slice",
+              "mix",
+              "serve",
+              "pear",
+              "honey",
+              "mix",
+              "serve"
+            ],
+            "score": 9,
+            "count": 6
+          }
+        }
+      },
+      "unmerged": {
+        "wins": 9,
+        "losses": 76005,
+        "counts": {
+          "pair > sliced": 3,
+          "sliced > fresh": 6
+        }
+      }
+    },
+    {
+      "config": {
+        "sliceDue": 9,
+        "freshFrom": 9
+      },
+      "scan": {
+        "states": 191,
+        "terminal": 42,
+        "edges": 483,
+        "wins": 3,
+        "losses": 70213,
+        "samples": {
+          "pair > sliced": {
+            "route": [
+              "pear",
+              "pear",
+              "mix",
+              "serve",
+              "pear",
+              "honey",
+              "slice",
+              "mix",
+              "serve"
+            ],
+            "score": 8,
+            "count": 3
+          }
+        }
+      },
+      "unmerged": {
+        "wins": 3,
+        "losses": 70213,
+        "counts": {
+          "pair > sliced": 3
+        }
+      }
+    },
+    {
+      "config": {
+        "sliceDue": 8,
+        "freshFrom": 5
+      },
+      "scan": {
+        "states": 223,
+        "terminal": 54,
+        "edges": 550,
+        "wins": 6,
+        "losses": 73532,
+        "samples": {
+          "sliced > fresh": {
+            "route": [
+              "pear",
+              "honey",
+              "slice",
+              "mix",
+              "serve",
+              "pear",
+              "honey",
+              "mix",
+              "serve"
+            ],
+            "score": 9,
+            "count": 6
+          }
+        }
+      },
+      "unmerged": {
+        "wins": 6,
+        "losses": 73532,
+        "counts": {
+          "sliced > fresh": 6
+        }
+      }
+    },
+    {
+      "config": {
+        "sliceDue": 8,
+        "freshFrom": 9
+      },
+      "scan": {
+        "states": 188,
+        "terminal": 39,
+        "edges": 477,
+        "wins": 0,
+        "losses": 67740,
+        "samples": {}
+      },
+      "unmerged": {
+        "wins": 0,
+        "losses": 67740,
+        "counts": {}
+      }
+    }
+  ],
+  "controls": {
+    "early": {
+      "steps": 9,
+      "score": 8,
+      "status": "won",
+      "done": [
+        "pair",
+        "sliced"
+      ],
+      "history": [
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 1,
+          "score": 0,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 2,
+          "score": 0,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "mix",
+          "ok": true,
+          "step": 3,
+          "score": 0,
+          "feedback": "装好双梨盏，暂未收款。"
+        },
+        {
+          "action": "serve",
+          "ok": true,
+          "step": 4,
+          "score": 3,
+          "feedback": "交出双梨盏，收入 3 币。"
+        },
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 5,
+          "score": 3,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "slice",
+          "ok": true,
+          "step": 6,
+          "score": 3,
+          "feedback": "一份鲜梨切成梨片，不能复原。"
+        },
+        {
+          "action": "honey",
+          "ok": true,
+          "step": 7,
+          "score": 3,
+          "feedback": "拿了蜂蜜。"
+        },
+        {
+          "action": "mix",
+          "ok": true,
+          "step": 8,
+          "score": 3,
+          "feedback": "装好蜜梨花，暂未收款。"
+        },
+        {
+          "action": "serve",
+          "ok": true,
+          "step": 9,
+          "score": 8,
+          "feedback": "交出蜜梨花，收入 5 币。 鲜梨露已截单。"
+        }
+      ]
+    },
+    "late": {
+      "steps": 9,
+      "score": 9,
+      "status": "won",
+      "done": [
+        "sliced",
+        "fresh"
+      ],
+      "history": [
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 1,
+          "score": 0,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "slice",
+          "ok": true,
+          "step": 2,
+          "score": 0,
+          "feedback": "一份鲜梨切成梨片，不能复原。"
+        },
+        {
+          "action": "honey",
+          "ok": true,
+          "step": 3,
+          "score": 0,
+          "feedback": "拿了蜂蜜。"
+        },
+        {
+          "action": "mix",
+          "ok": true,
+          "step": 4,
+          "score": 0,
+          "feedback": "装好蜜梨花，暂未收款。 双梨盏已截单。"
+        },
+        {
+          "action": "serve",
+          "ok": true,
+          "step": 5,
+          "score": 5,
+          "feedback": "交出蜜梨花，收入 5 币。"
+        },
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 6,
+          "score": 5,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "honey",
+          "ok": true,
+          "step": 7,
+          "score": 5,
+          "feedback": "拿了蜂蜜。"
+        },
+        {
+          "action": "mix",
+          "ok": true,
+          "step": 8,
+          "score": 5,
+          "feedback": "装好鲜梨露，暂未收款。"
+        },
+        {
+          "action": "serve",
+          "ok": true,
+          "step": 9,
+          "score": 9,
+          "feedback": "交出鲜梨露，收入 4 币。"
+        }
+      ]
+    },
+    "cheap": {
+      "steps": 9,
+      "score": 7,
+      "status": "lost",
+      "done": [
+        "pair",
+        "fresh"
+      ],
+      "history": [
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 1,
+          "score": 0,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 2,
+          "score": 0,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "mix",
+          "ok": true,
+          "step": 3,
+          "score": 0,
+          "feedback": "装好双梨盏，暂未收款。"
+        },
+        {
+          "action": "serve",
+          "ok": true,
+          "step": 4,
+          "score": 3,
+          "feedback": "交出双梨盏，收入 3 币。"
+        },
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 5,
+          "score": 3,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "honey",
+          "ok": true,
+          "step": 6,
+          "score": 3,
+          "feedback": "拿了蜂蜜。"
+        },
+        {
+          "action": "mix",
+          "ok": true,
+          "step": 7,
+          "score": 3,
+          "feedback": "装好鲜梨露，暂未收款。"
+        },
+        {
+          "action": "serve",
+          "ok": true,
+          "step": 8,
+          "score": 7,
+          "feedback": "交出鲜梨露，收入 4 币。"
+        },
+        {
+          "action": "pass",
+          "ok": true,
+          "step": 9,
+          "score": 7,
+          "feedback": "等了一拍。 蜜梨花已截单。"
+        }
+      ]
+    },
+    "stopped": {
+      "steps": 8,
+      "score": 3,
+      "status": "playing",
+      "done": [
+        "pair"
+      ],
+      "history": [
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 1,
+          "score": 0,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 2,
+          "score": 0,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "mix",
+          "ok": true,
+          "step": 3,
+          "score": 0,
+          "feedback": "装好双梨盏，暂未收款。"
+        },
+        {
+          "action": "serve",
+          "ok": true,
+          "step": 4,
+          "score": 3,
+          "feedback": "交出双梨盏，收入 3 币。"
+        },
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 5,
+          "score": 3,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "slice",
+          "ok": true,
+          "step": 6,
+          "score": 3,
+          "feedback": "一份鲜梨切成梨片，不能复原。"
+        },
+        {
+          "action": "honey",
+          "ok": true,
+          "step": 7,
+          "score": 3,
+          "feedback": "拿了蜂蜜。"
+        },
+        {
+          "action": "mix",
+          "ok": true,
+          "step": 8,
+          "score": 3,
+          "feedback": "装好蜜梨花，暂未收款。 蜜梨花已截单。"
+        },
+        {
+          "action": "serve",
+          "ok": false,
+          "step": 8,
+          "score": 3,
+          "feedback": "已经截单，请退盘。"
+        }
+      ]
+    },
+    "finished": {
+      "steps": 9,
+      "score": 3,
+      "status": "lost",
+      "done": [
+        "pair"
+      ],
+      "history": [
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 1,
+          "score": 0,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 2,
+          "score": 0,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "mix",
+          "ok": true,
+          "step": 3,
+          "score": 0,
+          "feedback": "装好双梨盏，暂未收款。"
+        },
+        {
+          "action": "serve",
+          "ok": true,
+          "step": 4,
+          "score": 3,
+          "feedback": "交出双梨盏，收入 3 币。"
+        },
+        {
+          "action": "pear",
+          "ok": true,
+          "step": 5,
+          "score": 3,
+          "feedback": "拿了鲜梨。"
+        },
+        {
+          "action": "slice",
+          "ok": true,
+          "step": 6,
+          "score": 3,
+          "feedback": "一份鲜梨切成梨片，不能复原。"
+        },
+        {
+          "action": "honey",
+          "ok": true,
+          "step": 7,
+          "score": 3,
+          "feedback": "拿了蜂蜜。"
+        },
+        {
+          "action": "mix",
+          "ok": true,
+          "step": 8,
+          "score": 3,
+          "feedback": "装好蜜梨花，暂未收款。 蜜梨花已截单。"
+        },
+        {
+          "action": "drop",
+          "ok": true,
+          "step": 9,
+          "score": 3,
+          "feedback": "退掉蜜梨花，未收款。 鲜梨露已截单。"
+        }
+      ]
+    }
+  },
+  "behavior": {
+    "staleInputBlocked": true,
+    "noActionNoCharge": true,
+    "fullTrayProtected": true,
+    "doubleServeBlocked": true
+  }
+}

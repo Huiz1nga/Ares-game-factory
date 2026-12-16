@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "repo": "grgy078033/godot-simulation-plugins",
+      "commit": "db6544be1dc388d2e29bdb725993e1b2dbf05b16",
+      "engine": "Godot",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/grgy078033/godot-simulation-plugins/blob/db6544be1dc388d2e29bdb725993e1b2dbf05b16/LICENSE",
+        "blob": "7c0e962d249b8a6159293e21c538f0a150fd8ac3"
+      },
+      "tags": [
+        "经营",
+        "保鲜",
+        "排队",
+        "派单",
+        "资源管理"
+      ],
+      "lessons": [
+        {
+          "principle": "把已过去的天数与保鲜状态分开处理，跨日后再结算。",
+          "parameter": "日龄为当前日减制作日，最小为 0，有新鲜、变质和过期状态。",
+          "risk": "网页短局先用回合表示时间，换设备或时间倒退不能使负日龄生效。",
+          "path": "food-freshness/addons/food_freshness/freshness_instance.gd",
+          "url": "https://github.com/grgy078033/godot-simulation-plugins/blob/db6544be1dc388d2e29bdb725993e1b2dbf05b16/food-freshness/addons/food_freshness/freshness_instance.gd#L29-L43",
+          "blob": "6243a88e0989a066e2ecc62fcb398fd6d58d90ff"
+        },
+        {
+          "principle": "先验证桌位可用，分派成功后再让队首离开。",
+          "parameter": "一次处理一位，顾客与桌位要同时确认。",
+          "risk": "没有空位时不得先从队列扣人。异常撤回两边的占用关系。",
+          "path": "restaurant-customer-queue/addons/restaurant_customer_queue/restaurant_queue_manager.gd",
+          "url": "https://github.com/grgy078033/godot-simulation-plugins/blob/db6544be1dc388d2e29bdb725993e1b2dbf05b16/restaurant-customer-queue/addons/restaurant_customer_queue/restaurant_queue_manager.gd#L93-L115",
+          "blob": "4ea4dfc731d5a1fa60e10590465bac993641b24a"
+        }
+      ]
+    },
+    {
+      "repo": "JuansesDev/priority-one",
+      "commit": "4ec8a430935bbf8bdd97aac050b26559844416af",
+      "engine": "Godot",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/JuansesDev/priority-one/blob/4ec8a430935bbf8bdd97aac050b26559844416af/LICENSE",
+        "blob": "71d85c286640bc8c9056a30308631bb214529531"
+      },
+      "tags": [
+        "触控",
+        "多指",
+        "移动",
+        "摇杆",
+        "拾取",
+        "俯视生存"
+      ],
+      "lessons": [
+        {
+          "principle": "拾取物可以先锁定目标再靠近，接触成功才发放奖励。",
+          "parameter": "示例价值 1，吸引速度每秒 320 个场景单位。",
+          "risk": "场景单位与屏幕像素不同。检查提速后是否穿过奖励，禁止重复计分。",
+          "path": "scripts/enemies/xp_pickup.gd",
+          "url": "https://github.com/JuansesDev/priority-one/blob/4ec8a430935bbf8bdd97aac050b26559844416af/scripts/enemies/xp_pickup.gd#L6-L27",
+          "blob": "c85e6937a3422e2274cc974c6abf4aa08fc9b33f"
+        },
+        {
+          "principle": "移动绑定首个触点，忽略轻微晃动，并将位移限制在可操作区域。",
+          "parameter": "示例摇杆半径 120，中心 8 单位内不移动，分别记录触点编号与位置。",
+          "risk": "触控编号与设备坐标不能直接照搬。造场按画布短边确定阈值，另一指仍应能按闪避。",
+          "path": "scripts/ui/virtual_joystick.gd",
+          "url": "https://github.com/JuansesDev/priority-one/blob/4ec8a430935bbf8bdd97aac050b26559844416af/scripts/ui/virtual_joystick.gd#L7-L33",
+          "blob": "cea6350267e8f35f8750e0f90006dcde609b42ea"
+        }
+      ]
+    },
+    {
+      "repo": "DaedalicEntertainment/third-person-camera",
+      "commit": "e77b7f4847d95f675ab5e339417386a8a3583680",
+      "engine": "UE4",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/DaedalicEntertainment/third-person-camera/blob/e77b7f4847d95f675ab5e339417386a8a3583680/LICENSE",
+        "blob": "0108a2cdae3ad2b1203c7b59556044af7723ee56"
+      },
+      "tags": [
+        "第三人称",
+        "相机",
+        "跟随",
+        "遮挡",
+        "方向切换"
+      ],
+      "lessons": [
+        {
+          "principle": "手动转镜头优先，切换移动方向后给自动跟随留一个冷却期。",
+          "parameter": "示例 RotationSpeed 设置为 10，每帧扣减方向变化冷却时间。",
+          "risk": "该值依赖原相机更新方法，不能当成网页每帧旋转 10 度。",
+          "path": "Source/ThirdPersonCamera/Camera/HoatCameraModifierFocusWalkDirection.cpp",
+          "url": "https://github.com/DaedalicEntertainment/third-person-camera/blob/e77b7f4847d95f675ab5e339417386a8a3583680/Source/ThirdPersonCamera/Camera/HoatCameraModifierFocusWalkDirection.cpp#L8-L91",
+          "blob": "5a08819a7f34b2df7d9bb45919ecfad6625cdd96"
+        },
+        {
+          "principle": "视线被遮挡时，以有限步长探查视角。手动调镜头后让出控制。",
+          "parameter": "示例最大角为 π/2，角度步长 0.1 弧度。",
+          "risk": "网页端限定每帧检查预算。没有通路时优先保护角色可见性，避免左右反复切换。",
+          "path": "Source/ThirdPersonCamera/Camera/HoatCameraModifierKeepLineOfSightPreemptive.cpp",
+          "url": "https://github.com/DaedalicEntertainment/third-person-camera/blob/e77b7f4847d95f675ab5e339417386a8a3583680/Source/ThirdPersonCamera/Camera/HoatCameraModifierKeepLineOfSightPreemptive.cpp#L9-L57",
+          "blob": "fe46a681ffeb3cc6111e0955fab6aa2de60eadfb"
+        }
+      ]
+    },
+    {
+      "repo": "PradeepGameDev/SimpleThirdPersonController",
+      "commit": "af86d6b3e7bf07eb9ef34d1bfe94731a9a3d3817",
+      "engine": "Unity",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE.md",
+        "url": "https://github.com/PradeepGameDev/SimpleThirdPersonController/blob/af86d6b3e7bf07eb9ef34d1bfe94731a9a3d3817/LICENSE.md",
+        "blob": "b2289da6d077640eb05df9ade68d4065e27094c0"
+      },
+      "tags": [
+        "移动",
+        "步行",
+        "跑步",
+        "转向",
+        "手感"
+      ],
+      "lessons": [
+        {
+          "principle": "步行、跑步和从一种速度过渡到另一种速度分别调节。",
+          "parameter": "示例步行 3、跑步 8、转向平滑系数 15、变速系数 10。",
+          "risk": "不同场景距离和更新频率不同。用同一段按键比较起步距离、松手和转向，不直接套原值。",
+          "path": "Assets/SimplePlayerControllerExample/Scripts/SimplePlayerController.cs",
+          "url": "https://github.com/PradeepGameDev/SimpleThirdPersonController/blob/af86d6b3e7bf07eb9ef34d1bfe94731a9a3d3817/Assets/SimplePlayerControllerExample/Scripts/SimplePlayerController.cs#L9-L19",
+          "blob": "f558d17e270ff3073d1c61ea7b0700d5fe5c2034"
+        }
+      ]
+    },
+    {
+      "repo": "dbrizov/Unity-CharacterController",
+      "commit": "8dff862d76d9174edf8d2eb66385052ad0e00917",
+      "engine": "Unity",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE.md",
+        "url": "https://github.com/dbrizov/Unity-CharacterController/blob/8dff862d76d9174edf8d2eb66385052ad0e00917/LICENSE.md",
+        "blob": "5443e594ccaf04acfa621dcd6d08bcf4b295df79"
+      },
+      "tags": [
+        "相机",
+        "碰撞",
+        "遮挡",
+        "跟随"
+      ],
+      "lessons": [
+        {
+          "principle": "相机遇到障碍时缩短跟随距离，给镜头留出体积。",
+          "parameter": "示例目标长度 3，碰撞半径 0.25。",
+          "risk": "若没有配置碰撞层，填了半径也无法防穿墙。缩回与复位都要核对。",
+          "path": "Assets/NaughtyCharacter/_Scripts/SpringArm.cs",
+          "url": "https://github.com/dbrizov/Unity-CharacterController/blob/8dff862d76d9174edf8d2eb66385052ad0e00917/Assets/NaughtyCharacter/_Scripts/SpringArm.cs#L7-L59",
+          "blob": "6a432350f703ce04fcb57d3eddcb4e1298f85459"
+        }
+      ]
+    },
+    {
+      "repo": "seloc0des/godot-vendor-lite",
+      "commit": "1a1e62238ed735b5dc6d647fab92c2338b803837",
+      "engine": "Godot",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/seloc0des/godot-vendor-lite/blob/1a1e62238ed735b5dc6d647fab92c2338b803837/LICENSE",
+        "blob": "2dc320b8118d88980927616e5eeb37db5d613c63"
+      },
+      "tags": [
+        "经营",
+        "库存",
+        "订单",
+        "商店",
+        "撤销"
+      ],
+      "lessons": [
+        {
+          "principle": "交易时同时验证价格、库存和容量，装不下时退回费用与库存。",
+          "parameter": "示例用 -1 指代无限库存，非负值才按件数扣减。",
+          "risk": "局部入库时还要核对已交付物，不能只退款。缺货、余额不足和容量不足应分别测试。",
+          "path": "addons/vendor_lite/vendor_lite.gd",
+          "url": "https://github.com/seloc0des/godot-vendor-lite/blob/1a1e62238ed735b5dc6d647fab92c2338b803837/addons/vendor_lite/vendor_lite.gd#L96-L117",
+          "blob": "f52ce4efc5bdd512a32b33868f4a6bb957a83c1c"
+        }
+      ]
+    },
+    {
+      "repo": "langideas/FreeTower-Web-Alpha",
+      "commit": "eaaa56184ad8f1b513ae81960075846663803886",
+      "engine": "Web",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/langideas/FreeTower-Web-Alpha/blob/eaaa56184ad8f1b513ae81960075846663803886/LICENSE",
+        "blob": "78841be81afa52fe2c775c7b33e7c6369e99cb55"
+      },
+      "tags": [
+        "采收",
+        "经营",
+        "订单",
+        "新手引导",
+        "种植"
+      ],
+      "lessons": [
+        {
+          "principle": "把工具和订单面板的开放次序分开，让新手先学动作再处理订单。",
+          "parameter": "原作工具开放表为播种 6、浇水 7、采收 8，面板表的订单为 9。",
+          "risk": "这些是原作进度门槛，不能按秒解释。短局可压缩成四个有效动作，验证提前接单不会卡死。",
+          "path": "src/game/progression.ts",
+          "url": "https://github.com/langideas/FreeTower-Web-Alpha/blob/eaaa56184ad8f1b513ae81960075846663803886/src/game/progression.ts#L182-L205",
+          "blob": "ba7ff783bd8921b6dec4c567eb055b14d7bc2c2d"
+        }
+      ]
+    },
+    {
+      "repo": "multiplayeragent/farm-together",
+      "commit": "fdc6fd5173ca33266070968296993c7fd480114b",
+      "engine": "Web",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "url": "https://github.com/multiplayeragent/farm-together/blob/fdc6fd5173ca33266070968296993c7fd480114b/LICENSE",
+        "blob": "bf9269f79105ecaaa76574ef616cd834cdb49d7b"
+      },
+      "tags": [
+        "农场",
+        "经营",
+        "作物",
+        "成长时间",
+        "定价"
+      ],
+      "lessons": [
+        {
+          "principle": "分别配置生长期、售价和解锁门槛，让快周转与高单价都有选择价值。",
+          "parameter": "示例 6 种作物中，起始作物 20 秒售价 2，末种 140 秒售价 28、门槛 700。",
+          "risk": "只核对公开参数，不运行联网服务。先比较单位时间收益与收割机会，再压缩到短局。",
+          "path": "index.html",
+          "url": "https://github.com/multiplayeragent/farm-together/blob/fdc6fd5173ca33266070968296993c7fd480114b/index.html#L122-L129",
+          "blob": "5090a1a6e7a699accb705d902726c01bd812e446"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "repo": "SabakiHQ/immutable-gametree",
+      "commit": "bbe386302f910ddac502a404f0f9e6d962769102",
+      "by": [
+        "apetresc"
+      ],
+      "author": "Yichuan Shen",
+      "commitAuthor": "Adrian Petrescu",
+      "version": "1.10.0",
+      "license": "MIT",
+      "committed": "2026-12-11T06:26:58Z",
+      "name": "Adrian Petrescu",
+      "tree": "67a22e04d15a8d55c295101215f72f599a5788b7",
+      "commitUrl": "https://github.com/SabakiHQ/immutable-gametree/commit/bbe386302f910ddac502a404f0f9e6d962769102",
+      "engine": "Web",
+      "kind": "JS 棋谱分支数据结构库，Sabaki 依赖",
+      "tags": [
+        "分支",
+        "不可变历史",
+        "前缀"
+      ],
+      "licenseProof": {
+        "path": "LICENSE",
+        "lines": 21,
+        "url": "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/LICENSE",
+        "blob": "ed44268f776882f8dc2a0442855ddae48b9fbbaf",
+        "sha256": "196b520d65e125a5a029fb1df9130dff2dae485537099ad0dbcc14b7a3664c59",
+        "bytes": 1074,
+        "links": [
+          "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/LICENSE#L1-L21"
+        ]
+      },
+      "licenseScope": "只核本库 MIT 许可与分支模型，不涵盖其他包或棋谱。",
+      "evidence": [
+        {
+          "path": "package.json",
+          "lines": 44,
+          "url": "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/package.json",
+          "blob": "37434a939d0508169aefe19551e050d72e6e3340",
+          "sha256": "312aea906605928a33344689c18e413d3d0712a626180eda1e70aad4b91a9e2b",
+          "bytes": 1061,
+          "links": [
+            "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/package.json#L2-L3",
+            "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/package.json#L29-L30"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "parent-sibling",
+          "principle": "同一历史节点的多个后续保持独立。",
+          "parameter": "步为有向节点数，负数沿父节点回退，正数按选定后续推进，没指定则取第一个子项。",
+          "boundary": "原项目节点是棋谱位置，零步停在原处。",
+          "risk": "首个子项不一定是需要比较的参考路线。显示同深度不保证前缀相同。",
+          "experiment": "以同版本、同配置和前缀逐步重算，明确指定唯一变更时刻。",
+          "path": "src/GameTree.js",
+          "url": "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/src/GameTree.js#L103-L122",
+          "blob": "bd9f42067438e2a701894c8a49ea15d96188b91a",
+          "files": [
+            {
+              "path": "src/GameTree.js",
+              "lines": 317,
+              "url": "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/src/GameTree.js",
+              "blob": "bd9f42067438e2a701894c8a49ea15d96188b91a",
+              "sha256": "84bb79072e5be5b3c963305dbcd121e1755ec511ef9ebd989f0e830aa3b4c2e6",
+              "bytes": 6885,
+              "links": [
+                "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/src/GameTree.js#L103-L122",
+                "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/src/GameTree.js#L124-L138"
+              ]
+            },
+            {
+              "path": "src/Draft.js",
+              "lines": 246,
+              "url": "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/src/Draft.js",
+              "blob": "953bbcbd331baa6b4f8f027b0124078e5410054f",
+              "sha256": "1ca53a40d9371726915a44f45c67b91ee77b2ab04139d6d684e27646f8a8ad8c",
+              "bytes": 6036,
+              "links": [
+                "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/src/Draft.js#L85-L87",
+                "https://github.com/SabakiHQ/immutable-gametree/blob/bbe386302f910ddac502a404f0f9e6d962769102/src/Draft.js#L105-L109"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "jhlywa/chess.js",
+      "commit": "d43e6683efeefbd07f8c53e8e7a47c62cf612439",
+      "by": [
+        "MohamedSayed0573"
+      ],
+      "author": "Jeff Hlywa",
+      "commitAuthor": "Mohamed Sayed Ali",
+      "version": "1.4.0",
+      "license": "BSD-2-Clause",
+      "committed": "2026-08-11T11:07:54Z",
+      "name": "Mohamed Sayed Ali",
+      "tree": "a57bd2845c539a3f6f588bc16955ed55531c7e36",
+      "commitUrl": "https://github.com/jhlywa/chess.js/commit/d43e6683efeefbd07f8c53e8e7a47c62cf612439",
+      "engine": "Web",
+      "kind": "TypeScript 棋局规则库",
+      "tags": [
+        "复盘",
+        "历史",
+        "撤销"
+      ],
+      "licenseProof": {
+        "path": "LICENSE",
+        "lines": 23,
+        "url": "https://github.com/jhlywa/chess.js/blob/d43e6683efeefbd07f8c53e8e7a47c62cf612439/LICENSE",
+        "blob": "f318b42b3daf0053f1496eadccc3728deb3f88fb",
+        "sha256": "0b3a3c2b4432a26bb18f9d06f5bba4de015bcc980306b7db28b06025495e2186",
+        "bytes": 1315,
+        "links": [
+          "https://github.com/jhlywa/chess.js/blob/d43e6683efeefbd07f8c53e8e7a47c62cf612439/LICENSE#L1-L23"
+        ]
+      },
+      "licenseScope": "只核本库 BSD-2-Clause 与走子历史，不推定标识、网站、棋谱或依赖可用。",
+      "evidence": [
+        {
+          "path": "package.json",
+          "lines": 56,
+          "url": "https://github.com/jhlywa/chess.js/blob/d43e6683efeefbd07f8c53e8e7a47c62cf612439/package.json",
+          "blob": "1f6730fcd9ba3245f9b4875ca123e7f1331bd190",
+          "sha256": "739ea538245bc06a9ddf989b3b745ca578bd5b44bd14f995259f6e91e3f54da1",
+          "bytes": 1962,
+          "links": [
+            "https://github.com/jhlywa/chess.js/blob/d43e6683efeefbd07f8c53e8e7a47c62cf612439/package.json#L4-L5",
+            "https://github.com/jhlywa/chess.js/blob/d43e6683efeefbd07f8c53e8e7a47c62cf612439/package.json#L11"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "restore-move",
+          "principle": "历史还原需涵盖行动权限与计数，不能只还原表面布局。",
+          "parameter": "撤回一着时恢复轮到谁、权限与计数。历史枚举会回退并顺序重走。空历史撤回返回空值。",
+          "boundary": "单位为离散着法，不按秒取样。",
+          "risk": "造场的输入保持、指令队列与在途时间都会影响未来。",
+          "experiment": "每路从空局重演，同一时刻看闲艇、抵达和分数变化。",
+          "path": "src/chess.ts",
+          "url": "https://github.com/jhlywa/chess.js/blob/d43e6683efeefbd07f8c53e8e7a47c62cf612439/src/chess.ts#L1946-L1974",
+          "blob": "5efdb7469921ac9fa0443cbdb4680f915d8e1f5c",
+          "files": [
+            {
+              "path": "src/chess.ts",
+              "lines": 2915,
+              "url": "https://github.com/jhlywa/chess.js/blob/d43e6683efeefbd07f8c53e8e7a47c62cf612439/src/chess.ts",
+              "blob": "5efdb7469921ac9fa0443cbdb4680f915d8e1f5c",
+              "sha256": "054a567a39d0614c39a5060b2a9f56acf43aaf311b5e8b99d7b4cd15b3c2b823",
+              "bytes": 77246,
+              "links": [
+                "https://github.com/jhlywa/chess.js/blob/d43e6683efeefbd07f8c53e8e7a47c62cf612439/src/chess.ts#L1946-L1974",
+                "https://github.com/jhlywa/chess.js/blob/d43e6683efeefbd07f8c53e8e7a47c62cf612439/src/chess.ts#L2627-L2650"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "SabakiHQ/Sabaki",
+      "commit": "2ef569298baa99710d83dea517bc9690376abf48",
+      "by": [
+        "apetresc"
+      ],
+      "author": "Yichuan Shen",
+      "commitAuthor": "Adrian Petrescu",
+      "version": "0.60.3",
+      "license": "MIT",
+      "committed": "2026-12-13T14:44:21Z",
+      "name": "Adrian Petrescu",
+      "tree": "1ffa6f9034212f0659f9f81570f915ff09a95e27",
+      "commitUrl": "https://github.com/SabakiHQ/Sabaki/commit/2ef569298baa99710d83dea517bc9690376abf48",
+      "engine": "Web",
+      "kind": "Electron 棋谱编辑与复盘工具",
+      "tags": [
+        "撤销合并",
+        "复盘分支",
+        "变化图"
+      ],
+      "licenseProof": {
+        "path": "LICENSE.md",
+        "lines": 20,
+        "url": "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/LICENSE.md",
+        "blob": "e13ca2d820a88f19b7a389688b16d46f759f6c91",
+        "sha256": "a5c065dbac7a3076b8ac3437280ac8d721cb52c6c6ff8d0e5509fa9111c81349",
+        "bytes": 1084,
+        "links": [
+          "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/LICENSE.md#L1-L20"
+        ]
+      },
+      "licenseScope": "只核编辑器 MIT 许可与历史、分支逻辑，不引入引擎、插件、字体、声音、截图或棋谱。",
+      "evidence": [
+        {
+          "path": "package.json",
+          "lines": 180,
+          "url": "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/package.json",
+          "blob": "95796f9b1dec4869e7a88cfd684c028ba6156c1a",
+          "sha256": "a1323fcb51e747a14121ecbfd1deb933d0f1b97fcfd83d87f11e512c2a07abc4",
+          "bytes": 5971,
+          "links": [
+            "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/package.json#L4-L8",
+            "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/package.json#L125"
+          ]
+        },
+        {
+          "path": "README.md",
+          "lines": 90,
+          "url": "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/README.md",
+          "blob": "6c0472732fa2124136595c21affa70cdada3992a",
+          "sha256": "e0990c29c0ece505709ccfc1664958094c853f29afb83a4113521f8f68e46bca",
+          "bytes": 3175,
+          "links": [
+            "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/README.md#L16-L18",
+            "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/README.md#L44-L47",
+            "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/README.md#L85-L86"
+          ]
+        }
+      ],
+      "lessons": [
+        {
+          "id": "edit-batch",
+          "principle": "编辑撤销与实际游戏输入分开保留。",
+          "parameter": "默认历史记录上限设置为 1000，编辑合并间隔 500 毫秒。处理历史变化时，间隔严格小于设置才会覆盖当前历史项。",
+          "boundary": "编辑时间戳取 Date.now()，不是模拟步。另有同层变化分支的循环导航。",
+          "risk": "把编辑阈值直接施加到原始输入可能丢掉紧邻的有效动作。",
+          "experiment": "用 60 Hz 下相隔 10 步的两次派艇，对照只保留一次按键。",
+          "path": "src/modules/sabaki.js",
+          "url": "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/src/modules/sabaki.js#L440-L466",
+          "blob": "8d456887d8449444e33fd7077586acde5d9498a5",
+          "files": [
+            {
+              "path": "src/modules/sabaki.js",
+              "lines": 3180,
+              "url": "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/src/modules/sabaki.js",
+              "blob": "8d456887d8449444e33fd7077586acde5d9498a5",
+              "sha256": "7c40604e0356d2c4fffcd8c6fb06593dc0f09af04de8f0fcc0a05101e6efbcdb",
+              "bytes": 86788,
+              "links": [
+                "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/src/modules/sabaki.js#L440-L466",
+                "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/src/modules/sabaki.js#L1630-L1638",
+                "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/src/modules/sabaki.js#L1701-L1710"
+              ]
+            },
+            {
+              "path": "src/setting.js",
+              "lines": 355,
+              "url": "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/src/setting.js",
+              "blob": "d0125d70ebef07815f41f599b20d93ba1a680112",
+              "sha256": "47f2691791d670013ef2dc63f9a0f0dc630b26a8b3c7ac4b324ec42cfd0d236d",
+              "bytes": 8701,
+              "links": [
+                "https://github.com/SabakiHQ/Sabaki/blob/2ef569298baa99710d83dea517bc9690376abf48/src/setting.js#L116-L117"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

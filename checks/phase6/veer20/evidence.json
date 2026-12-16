@@ -1,0 +1,1617 @@
+{
+  "hashes": {
+    "pack": "d317d45cd13124cc625a8bc4bb136562d04063afe287d99485cb000fd49e1c68",
+    "survive": "4ffb5a45dacbc1374a7953b9c6d75f6076181a74c5faa5a1ce6896eb6cab6d65",
+    "original": "a1fdb018278a54b13a86ce3058027e5e89539d7bc79bfd849a1c749dafcfe95c"
+  },
+  "config": {
+    "engine": "survive",
+    "world": "neon",
+    "feel": "flow",
+    "pattern": "pulse",
+    "seed": 219,
+    "target": 5,
+    "difficulty": "normal"
+  },
+  "point": {
+    "v": 1,
+    "code": "afb11712",
+    "runs": [
+      [
+        1,
+        75
+      ],
+      [
+        2,
+        45
+      ]
+    ],
+    "end": "dc1972ad"
+  },
+  "start": {
+    "status": "playing",
+    "score": 1,
+    "hp": 3,
+    "maxHp": 3,
+    "wind": 1,
+    "shield": 0,
+    "gold": 0,
+    "hits": 0,
+    "blocks": 0
+  },
+  "checks": {
+    "wind": {
+      "id": "wind",
+      "runs": [
+        [
+          4,
+          54
+        ]
+      ],
+      "ticks": 54,
+      "verdict": "met",
+      "first": {
+        "tick": 21,
+        "fromHead": 141,
+        "status": "playing",
+        "score": 2,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 0,
+        "hits": 0,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 34,
+      "events": [
+        [
+          21,
+          "wind",
+          2
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 2,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 0,
+        "hits": 0,
+        "blocks": 0
+      }
+    },
+    "windIdle": {
+      "id": "wind",
+      "runs": [
+        [
+          0,
+          232
+        ]
+      ],
+      "ticks": 232,
+      "verdict": "retry",
+      "first": {
+        "tick": 232,
+        "fromHead": 352,
+        "status": "lost",
+        "score": 1,
+        "hp": 0,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 0,
+        "gold": 0,
+        "hits": 3,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 0,
+      "events": [
+        [
+          90,
+          "hits",
+          1
+        ],
+        [
+          161,
+          "hits",
+          2
+        ],
+        [
+          232,
+          "hits",
+          3
+        ],
+        [
+          232,
+          "lost"
+        ]
+      ],
+      "end": {
+        "status": "lost",
+        "score": 1,
+        "hp": 0,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 0,
+        "gold": 0,
+        "hits": 3,
+        "blocks": 0
+      }
+    },
+    "guard": {
+      "id": "guard",
+      "runs": [
+        [
+          8,
+          72
+        ],
+        [
+          2,
+          120
+        ],
+        [
+          6,
+          60
+        ]
+      ],
+      "ticks": 252,
+      "verdict": "met",
+      "first": {
+        "tick": 206,
+        "fromHead": 326,
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 1,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 47,
+      "events": [
+        [
+          29,
+          "gold",
+          1
+        ],
+        [
+          206,
+          "wind",
+          2
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 1,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 0
+      }
+    },
+    "guardIdle": {
+      "id": "guard",
+      "runs": [
+        [
+          0,
+          232
+        ]
+      ],
+      "ticks": 232,
+      "verdict": "retry",
+      "first": {
+        "tick": 90,
+        "fromHead": 210,
+        "status": "playing",
+        "score": 1,
+        "hp": 2,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 0,
+        "gold": 0,
+        "hits": 1,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 0,
+      "events": [
+        [
+          90,
+          "hits",
+          1
+        ],
+        [
+          161,
+          "hits",
+          2
+        ],
+        [
+          232,
+          "hits",
+          3
+        ],
+        [
+          232,
+          "lost"
+        ]
+      ],
+      "end": {
+        "status": "lost",
+        "score": 1,
+        "hp": 0,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 0,
+        "gold": 0,
+        "hits": 3,
+        "blocks": 0
+      }
+    },
+    "windShort": {
+      "id": "wind",
+      "runs": [
+        [
+          4,
+          16
+        ],
+        [
+          0,
+          44
+        ]
+      ],
+      "ticks": 60,
+      "verdict": "pending",
+      "first": null,
+      "initialConsecutiveMet": 0,
+      "events": [],
+      "end": {
+        "status": "playing",
+        "score": 1,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 0,
+        "gold": 0,
+        "hits": 0,
+        "blocks": 0
+      }
+    },
+    "windEdge": {
+      "id": "wind",
+      "runs": [
+        [
+          4,
+          17
+        ],
+        [
+          0,
+          43
+        ]
+      ],
+      "ticks": 60,
+      "verdict": "met",
+      "first": {
+        "tick": 25,
+        "fromHead": 145,
+        "status": "playing",
+        "score": 2,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 0,
+        "hits": 0,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 36,
+      "events": [
+        [
+          25,
+          "wind",
+          2
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 2,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 0,
+        "hits": 0,
+        "blocks": 0
+      }
+    },
+    "windRepair": {
+      "id": "wind",
+      "runs": [
+        [
+          4,
+          16
+        ],
+        [
+          0,
+          44
+        ],
+        [
+          4,
+          36
+        ]
+      ],
+      "ticks": 96,
+      "verdict": "met",
+      "first": {
+        "tick": 62,
+        "fromHead": 182,
+        "status": "playing",
+        "score": 2,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 0,
+        "hits": 0,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 35,
+      "events": [
+        [
+          62,
+          "wind",
+          2
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 2,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 0,
+        "hits": 0,
+        "blocks": 0
+      }
+    },
+    "windWaitLost": {
+      "id": "wind",
+      "runs": [
+        [
+          4,
+          16
+        ],
+        [
+          0,
+          236
+        ]
+      ],
+      "ticks": 252,
+      "verdict": "retry",
+      "first": {
+        "tick": 252,
+        "fromHead": 372,
+        "status": "lost",
+        "score": 1,
+        "hp": 0,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 0,
+        "gold": 0,
+        "hits": 3,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 0,
+      "events": [
+        [
+          110,
+          "hits",
+          1
+        ],
+        [
+          181,
+          "hits",
+          2
+        ],
+        [
+          252,
+          "hits",
+          3
+        ],
+        [
+          252,
+          "lost"
+        ]
+      ],
+      "end": {
+        "status": "lost",
+        "score": 1,
+        "hp": 0,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 0,
+        "gold": 0,
+        "hits": 3,
+        "blocks": 0
+      }
+    },
+    "windOtherCore": {
+      "id": "wind",
+      "runs": [
+        [
+          8,
+          36
+        ],
+        [
+          2,
+          66
+        ]
+      ],
+      "ticks": 102,
+      "verdict": "pending",
+      "first": null,
+      "initialConsecutiveMet": 0,
+      "events": [
+        [
+          29,
+          "gold",
+          1
+        ],
+        [
+          91,
+          "blocks",
+          1
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 2,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 0,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 1
+      }
+    },
+    "windOtherRepair": {
+      "id": "wind",
+      "runs": [
+        [
+          8,
+          36
+        ],
+        [
+          2,
+          122
+        ]
+      ],
+      "ticks": 158,
+      "verdict": "met",
+      "first": {
+        "tick": 158,
+        "fromHead": 278,
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 1
+      },
+      "initialConsecutiveMet": 1,
+      "events": [
+        [
+          29,
+          "gold",
+          1
+        ],
+        [
+          91,
+          "blocks",
+          1
+        ],
+        [
+          158,
+          "wind",
+          2
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 1
+      }
+    },
+    "guardOvershoot": {
+      "id": "guard",
+      "runs": [
+        [
+          8,
+          72
+        ],
+        [
+          2,
+          133
+        ],
+        [
+          6,
+          47
+        ]
+      ],
+      "ticks": 252,
+      "verdict": "pending",
+      "first": null,
+      "initialConsecutiveMet": 0,
+      "events": [
+        [
+          29,
+          "gold",
+          1
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 2,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 1,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 0
+      }
+    },
+    "guardEdge": {
+      "id": "guard",
+      "runs": [
+        [
+          8,
+          72
+        ],
+        [
+          2,
+          132
+        ],
+        [
+          6,
+          48
+        ]
+      ],
+      "ticks": 252,
+      "verdict": "met",
+      "first": {
+        "tick": 219,
+        "fromHead": 339,
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 1,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 34,
+      "events": [
+        [
+          29,
+          "gold",
+          1
+        ],
+        [
+          219,
+          "wind",
+          2
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 1,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 0
+      }
+    },
+    "guardRepair": {
+      "id": "guard",
+      "runs": [
+        [
+          8,
+          72
+        ],
+        [
+          2,
+          133
+        ],
+        [
+          6,
+          47
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          1,
+          36
+        ]
+      ],
+      "ticks": 291,
+      "verdict": "met",
+      "first": {
+        "tick": 258,
+        "fromHead": 378,
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 1,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 34,
+      "events": [
+        [
+          29,
+          "gold",
+          1
+        ],
+        [
+          253,
+          "dashes",
+          1
+        ],
+        [
+          258,
+          "wind",
+          2
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 1,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 0
+      }
+    },
+    "guardWaitLost": {
+      "id": "guard",
+      "runs": [
+        [
+          8,
+          72
+        ],
+        [
+          2,
+          133
+        ],
+        [
+          6,
+          47
+        ],
+        [
+          0,
+          262
+        ]
+      ],
+      "ticks": 514,
+      "verdict": "retry",
+      "first": {
+        "tick": 372,
+        "fromHead": 492,
+        "status": "playing",
+        "score": 2,
+        "hp": 2,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 0,
+        "gold": 1,
+        "hits": 1,
+        "blocks": 1
+      },
+      "initialConsecutiveMet": 0,
+      "events": [
+        [
+          29,
+          "gold",
+          1
+        ],
+        [
+          301,
+          "blocks",
+          1
+        ],
+        [
+          372,
+          "hits",
+          1
+        ],
+        [
+          443,
+          "hits",
+          2
+        ],
+        [
+          514,
+          "hits",
+          3
+        ],
+        [
+          514,
+          "lost"
+        ]
+      ],
+      "end": {
+        "status": "lost",
+        "score": 2,
+        "hp": 0,
+        "maxHp": 3,
+        "wind": 1,
+        "shield": 0,
+        "gold": 1,
+        "hits": 3,
+        "blocks": 1
+      }
+    },
+    "oneHeartShort": {
+      "id": "guard",
+      "runs": [
+        [
+          4,
+          36
+        ],
+        [
+          2,
+          114
+        ]
+      ],
+      "ticks": 150,
+      "verdict": "retry",
+      "first": {
+        "tick": 96,
+        "fromHead": 216,
+        "status": "playing",
+        "score": 2,
+        "hp": 2,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 0,
+        "hits": 1,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 0,
+      "events": [
+        [
+          21,
+          "wind",
+          2
+        ],
+        [
+          96,
+          "hits",
+          1
+        ],
+        [
+          150,
+          "gold",
+          1
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 3,
+        "hp": 2,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 1,
+        "gold": 1,
+        "hits": 1,
+        "blocks": 0
+      }
+    },
+    "oneShieldShort": {
+      "id": "guard",
+      "runs": [
+        [
+          8,
+          36
+        ],
+        [
+          2,
+          122
+        ]
+      ],
+      "ticks": 158,
+      "verdict": "retry",
+      "first": {
+        "tick": 158,
+        "fromHead": 278,
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 1
+      },
+      "initialConsecutiveMet": 0,
+      "events": [
+        [
+          29,
+          "gold",
+          1
+        ],
+        [
+          91,
+          "blocks",
+          1
+        ],
+        [
+          158,
+          "wind",
+          2
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 1
+      }
+    },
+    "sameTickBlock": {
+      "id": "guard",
+      "runs": [
+        [
+          8,
+          72
+        ],
+        [
+          2,
+          93
+        ],
+        [
+          6,
+          87
+        ]
+      ],
+      "ticks": 252,
+      "verdict": "retry",
+      "first": {
+        "tick": 203,
+        "fromHead": 323,
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 1
+      },
+      "initialConsecutiveMet": 0,
+      "events": [
+        [
+          29,
+          "gold",
+          1
+        ],
+        [
+          203,
+          "wind",
+          2
+        ],
+        [
+          203,
+          "blocks",
+          1
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 1
+      }
+    },
+    "nextTickTurn": {
+      "id": "guard",
+      "runs": [
+        [
+          8,
+          72
+        ],
+        [
+          2,
+          94
+        ],
+        [
+          6,
+          86
+        ]
+      ],
+      "ticks": 252,
+      "verdict": "met",
+      "first": {
+        "tick": 202,
+        "fromHead": 322,
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 1,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 0
+      },
+      "initialConsecutiveMet": 2,
+      "events": [
+        [
+          29,
+          "gold",
+          1
+        ],
+        [
+          202,
+          "wind",
+          2
+        ],
+        [
+          204,
+          "blocks",
+          1
+        ]
+      ],
+      "end": {
+        "status": "playing",
+        "score": 3,
+        "hp": 3,
+        "maxHp": 3,
+        "wind": 2,
+        "shield": 0,
+        "gold": 1,
+        "hits": 0,
+        "blocks": 1
+      }
+    }
+  },
+  "variants": [
+    {
+      "difficulty": "easy",
+      "target": 3,
+      "point": "bc2622cb",
+      "health": [
+        4,
+        4
+      ],
+      "attempts": [
+        [
+          21,
+          "playing",
+          4,
+          0
+        ],
+        [
+          206,
+          "won",
+          4,
+          1
+        ]
+      ],
+      "sameTickProbe": [
+        "met",
+        "won",
+        1
+      ],
+      "timing": {
+        "startDelayWind": [
+          [
+            0,
+            54
+          ]
+        ],
+        "startDelayGuard": [
+          [
+            0,
+            54
+          ]
+        ],
+        "holdUp": [
+          [
+            21,
+            90
+          ]
+        ],
+        "holdDown": [
+          [
+            49,
+            150
+          ]
+        ],
+        "holdRight": [
+          [
+            92,
+            132
+          ]
+        ],
+        "holdDiagonal": [
+          [
+            14,
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "difficulty": "easy",
+      "target": 5,
+      "point": "0d36e5e1",
+      "health": [
+        4,
+        4
+      ],
+      "attempts": [
+        [
+          21,
+          "playing",
+          4,
+          0
+        ],
+        [
+          206,
+          "playing",
+          4,
+          1
+        ]
+      ],
+      "sameTickProbe": [
+        "met",
+        "playing",
+        0
+      ],
+      "timing": {
+        "startDelayWind": [
+          [
+            0,
+            54
+          ]
+        ],
+        "startDelayGuard": [
+          [
+            0,
+            54
+          ]
+        ],
+        "holdUp": [
+          [
+            21,
+            90
+          ]
+        ],
+        "holdDown": [
+          [
+            49,
+            150
+          ]
+        ],
+        "holdRight": [
+          [
+            92,
+            132
+          ]
+        ],
+        "holdDiagonal": [
+          [
+            14,
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "difficulty": "easy",
+      "target": 7,
+      "point": "1996257f",
+      "health": [
+        4,
+        4
+      ],
+      "attempts": [
+        [
+          21,
+          "playing",
+          4,
+          0
+        ],
+        [
+          206,
+          "playing",
+          4,
+          1
+        ]
+      ],
+      "sameTickProbe": [
+        "met",
+        "playing",
+        0
+      ],
+      "timing": {
+        "startDelayWind": [
+          [
+            0,
+            54
+          ]
+        ],
+        "startDelayGuard": [
+          [
+            0,
+            54
+          ]
+        ],
+        "holdUp": [
+          [
+            21,
+            90
+          ]
+        ],
+        "holdDown": [
+          [
+            49,
+            150
+          ]
+        ],
+        "holdRight": [
+          [
+            92,
+            132
+          ]
+        ],
+        "holdDiagonal": [
+          [
+            14,
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "difficulty": "normal",
+      "target": 3,
+      "point": "900577ff",
+      "health": [
+        3,
+        3
+      ],
+      "attempts": [
+        [
+          21,
+          "playing",
+          3,
+          0
+        ],
+        [
+          206,
+          "won",
+          3,
+          1
+        ]
+      ],
+      "sameTickProbe": [
+        "met",
+        "won",
+        1
+      ],
+      "timing": {
+        "startDelayWind": [
+          [
+            0,
+            54
+          ]
+        ],
+        "startDelayGuard": [
+          [
+            0,
+            54
+          ]
+        ],
+        "holdUp": [
+          [
+            21,
+            90
+          ]
+        ],
+        "holdDown": [
+          [
+            47,
+            124
+          ]
+        ],
+        "holdRight": [
+          [
+            92,
+            132
+          ]
+        ],
+        "holdDiagonal": [
+          [
+            14,
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "difficulty": "normal",
+      "target": 5,
+      "point": "dc1972ad",
+      "health": [
+        3,
+        3
+      ],
+      "attempts": [
+        [
+          21,
+          "playing",
+          3,
+          0
+        ],
+        [
+          206,
+          "playing",
+          3,
+          1
+        ]
+      ],
+      "sameTickProbe": [
+        "retry",
+        "playing",
+        0
+      ],
+      "timing": {
+        "startDelayWind": [
+          [
+            0,
+            54
+          ]
+        ],
+        "startDelayGuard": [
+          [
+            0,
+            54
+          ]
+        ],
+        "holdUp": [
+          [
+            21,
+            90
+          ]
+        ],
+        "holdDown": [
+          [
+            47,
+            124
+          ]
+        ],
+        "holdRight": [
+          [
+            94,
+            132
+          ]
+        ],
+        "holdDiagonal": [
+          [
+            14,
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "difficulty": "normal",
+      "target": 7,
+      "point": "a6f7a8eb",
+      "health": [
+        3,
+        3
+      ],
+      "attempts": [
+        [
+          21,
+          "playing",
+          3,
+          0
+        ],
+        [
+          206,
+          "playing",
+          3,
+          1
+        ]
+      ],
+      "sameTickProbe": [
+        "retry",
+        "playing",
+        0
+      ],
+      "timing": {
+        "startDelayWind": [
+          [
+            0,
+            54
+          ]
+        ],
+        "startDelayGuard": [
+          [
+            0,
+            54
+          ]
+        ],
+        "holdUp": [
+          [
+            21,
+            90
+          ]
+        ],
+        "holdDown": [
+          [
+            47,
+            124
+          ]
+        ],
+        "holdRight": [
+          [
+            94,
+            132
+          ]
+        ],
+        "holdDiagonal": [
+          [
+            14,
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "difficulty": "hard",
+      "target": 3,
+      "point": "eab15c8a",
+      "health": [
+        2,
+        1
+      ],
+      "attempts": [
+        [
+          21,
+          "playing",
+          1,
+          0
+        ],
+        [
+          206,
+          "won",
+          2,
+          1
+        ]
+      ],
+      "sameTickProbe": [
+        "retry",
+        "won",
+        0
+      ],
+      "timing": {
+        "startDelayWind": [
+          [
+            0,
+            54
+          ]
+        ],
+        "startDelayGuard": [
+          [
+            0,
+            12
+          ]
+        ],
+        "holdUp": [
+          [
+            21,
+            90
+          ]
+        ],
+        "holdDown": [
+          [
+            45,
+            103
+          ]
+        ],
+        "holdRight": [
+          [
+            103,
+            132
+          ]
+        ],
+        "holdDiagonal": [
+          [
+            14,
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "difficulty": "hard",
+      "target": 5,
+      "point": "23d13b58",
+      "health": [
+        2,
+        1
+      ],
+      "attempts": [
+        [
+          21,
+          "playing",
+          1,
+          0
+        ],
+        [
+          206,
+          "playing",
+          2,
+          1
+        ]
+      ],
+      "sameTickProbe": [
+        "retry",
+        "playing",
+        0
+      ],
+      "timing": {
+        "startDelayWind": [
+          [
+            0,
+            54
+          ]
+        ],
+        "startDelayGuard": [
+          [
+            0,
+            12
+          ]
+        ],
+        "holdUp": [
+          [
+            21,
+            90
+          ]
+        ],
+        "holdDown": [
+          [
+            45,
+            103
+          ]
+        ],
+        "holdRight": [
+          [
+            104,
+            132
+          ]
+        ],
+        "holdDiagonal": [
+          [
+            14,
+            90
+          ]
+        ]
+      }
+    },
+    {
+      "difficulty": "hard",
+      "target": 7,
+      "point": "d490444e",
+      "health": [
+        2,
+        1
+      ],
+      "attempts": [
+        [
+          21,
+          "playing",
+          1,
+          0
+        ],
+        [
+          206,
+          "playing",
+          2,
+          1
+        ]
+      ],
+      "sameTickProbe": [
+        "retry",
+        "playing",
+        0
+      ],
+      "timing": {
+        "startDelayWind": [
+          [
+            0,
+            54
+          ]
+        ],
+        "startDelayGuard": [
+          [
+            0,
+            12
+          ]
+        ],
+        "holdUp": [
+          [
+            21,
+            90
+          ]
+        ],
+        "holdDown": [
+          [
+            45,
+            103
+          ]
+        ],
+        "holdRight": [
+          [
+            104,
+            132
+          ]
+        ],
+        "holdDiagonal": [
+          [
+            14,
+            90
+          ]
+        ]
+      }
+    }
+  ]
+}

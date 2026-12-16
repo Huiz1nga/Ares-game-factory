@@ -1,0 +1,298 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>蜜梨接力 · 双人试作间</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#243d34;font:16px/1.55 system-ui,'Microsoft YaHei UI',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:904px;margin:auto;padding:20px}header,.row,.tools,footer{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:10px}h1{margin:0;font-size:31px;letter-spacing:1px;line-height:1.2}h2{margin:0;font-size:21px}small,p,footer{margin:0;font-size:14px;color:#526961}
+button,select{font:inherit;color:inherit;min-height:46px;border-radius:13px;border:1px solid #c5ccbb;background:#fffefa;padding:7px 15px;cursor:pointer;font-weight:600}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c26c26;outline-offset:3px}
+button:hover:not(:disabled){box-shadow:0 0 0 2px #567863}button:disabled{opacity:.5;cursor:default}
+#score{font-weight:700;background:#ffdb8c;padding:8px 14px;border-radius:20px}
+#steps{margin:8px 0 13px;display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+#steps span{border-radius:14px;background:#e3e4d6;text-align:center;padding:2px;font-weight:bold;font-size:14px}
+#steps .past{background:#729681;color:white}#steps .now{background:#183f35;color:#fff5c5}
+#orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+article,.paper,details{background:#fffef9;border-radius:18px;padding:16px;border:1px solid #e4ddc9}
+article{border-top:5px solid #547e53}article.wait{background:#eee9de;border-top-color:#bfbaa9}
+article.done{background:#e0ecda;border-top-color:#94ab92}
+article.urgent{border-top-color:#d77433}article.urgent small{color:#9c3916;font-weight:700}
+article strong{font-size:18px}article b{color:#995621}article p{margin:8px 0}
+.paper{margin-top:14px;padding:17px}#supply{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-height:69px}
+.slot{border:1px dashed #aab29a;border-radius:15px;background:#f4f4e9;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:bold}
+.slot.filled{border:1px solid #9ab185;background:#e1f2d7}.slot.ready{background:#ffdf9b;color:#754200;grid-column:span 2}
+svg{width:38px;height:42px;vertical-align:middle}
+#feedback{padding:11px 0;color:#86522a;font-weight:650;min-height:47px}
+#turn{background:#174639;border-radius:16px;padding:15px 18px;color:white;min-height:154px}
+#turn.odd{background:#2d4563}#turn p{color:#e1eadf;margin:4px 0 11px}
+#do{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#do button{padding:5px;color:#173a2f;border:none;background:#fffef7}
+#do .go,.solid{background:#ffdb8c;color:#47350b;border-color:#ffdb8c}
+#do .ready{grid-column:1/-1}#do .soft{background:#d5e5dd}#turn button:focus-visible{outline-color:#ffbe76}
+.tools{margin-top:12px}#help{color:#12543a;font-weight:bold;font-size:15px}summary{cursor:pointer;font-weight:700}
+details{margin:14px 0}details p{margin-top:7px}#settings{margin:10px 0;display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+label{flex:1;font-size:14px;min-width:125px}select{display:block;width:100%;margin-top:3px}
+#count{font-weight:650;margin-top:10px}footer{padding-bottom:10px}
+@media(max-width:600px){main{padding:12px}h1{font-size:24px}h2{font-size:18px}header p{font-size:12px}#score{font-size:15px;padding:7px 10px}#orders{gap:6px}article{padding:10px 7px;border-radius:12px}article p,article small{font-size:13px}article strong{font-size:16px}article .row{gap:2px}article b{font-size:14px}#do{grid-template-columns:repeat(3,1fr)}#turn{padding:12px}.paper,details{padding:11px}.slot{gap:4px}#feedback{font-size:14px}#turn p{font-size:14px}#supply{min-height:56px}button,select{padding:7px 11px;font-size:15px}.tools{gap:7px}}
+@media(max-width:380px){article p{font-size:12px}article small{display:block;line-height:1.4}article strong{font-size:15px}.row{gap:3px}header p{max-width:154px}#score{font-size:14px}.slot svg{width:30px}#supply{gap:6px}}
+</style>
+<main>
+<header><div><h1>蜜梨接力</h1><p>两人传一台设备 · 每人每次一步</p></div><span id="score"></span></header>
+<div class="row"><strong id="step"></strong><small>第 9 步后收摊，攒够 8 币过关</small></div>
+<div id="steps" aria-hidden="true"></div>
+<section id="orders" aria-label="订单"></section>
+<div class="paper">
+<div id="supply"></div>
+<div id="feedback" aria-live="polite"></div>
+<section id="turn">
+<h2 id="person"></h2><p id="tip"></p>
+<div id="do"></div>
+</section>
+<div class="tools"><button id="coach">看一步提示</button><button id="again">重新开摊</button></div>
+<div id="help" role="status"></div>
+</div>
+<details id="lab">
+<summary>试改订单时间，比较能赢的选择</summary>
+<p>两人共用两格。拿料、切梨、合成、交单各花一步。退回最后一份、退盘或等一拍也各花一步。交接和无效操作不扣步。截止当步仍可交，只有送出才入账。</p>
+<div id="settings">
+<label>蜜梨花最后交付<select id="due"><option value="9">第 9 步</option><option value="8">第 8 步</option></select></label>
+<label>鲜梨露开始接单<select id="from"><option value="5">第 5 步</option><option value="9">第 9 步</option></select></label>
+<button class="solid" id="apply">按此设置重开</button>
+</div>
+<div id="count"></div>
+<p id="explain"></p>
+<p>统计按九步内合法操作顺序计数，等待也算一步。接手和无效输入不计数。这些数字不能当作玩家胜率。切换选项只预览，重开后才生效。</p>
+</details>
+<footer>原创离线实验 · 不读写工作台。请当面交接设备，双方可见同一份订单。</footer>
+</main>
+<script>
+(function(){
+'use strict'
+// 蜜梨接力。完全离线的两人共用设备模型，每次行动成本固定为一步。
+const pantry=Object.freeze({pear:'鲜梨',slice:'梨片',honey:'蜂蜜'})
+const buttons=Object.freeze({pear:'拿梨',honey:'拿蜜',slice:'切梨',mix:'合成',serve:'交单',drop:'退一份',pass:'等一拍'})
+const names=['甲','乙']
+const goal=8,last=9
+function orders({sliceDue=9,freshFrom=5}={}){
+  if(![8,9].includes(sliceDue)||![5,9].includes(freshFrom))throw Error('仅有两档截单与到单条件')
+  return [
+    {id:'pair',title:'双梨盏',need:['pear','pear'],from:1,due:4,price:3},
+    {id:'sliced',title:'蜜梨花',need:['slice','honey'],from:1,due:sliceDue,price:5},
+    {id:'fresh',title:'鲜梨露',need:['pear','honey'],from:freshFrom,due:9,price:4}
+  ]
+}
+function open(s,o){
+  return !s.done.includes(o.id)&&o.from<=s.used+1&&s.used+1<=o.due
+}
+function fits(items,need){
+  return items.length===need.length&&[...items].sort().join('|')===[...need].sort().join('|')
+}
+function initial(settings={},round=1){
+  return {orders:orders(settings),round,used:0,player:0,phase:'invite',status:'playing',tray:[],dish:null,done:[],score:0}
+}
+function ticket(s){return [s.round,s.used,s.player,s.phase].join('/')}
+function hint(s){
+  if(s.status==='won')return '接力完成。交换甲乙身份，再比较另一条订单路线。'
+  if(s.status==='lost')return '今天收摊。合成后还得另留一步交单。'
+  if(s.dish){
+    const o=s.orders.find(o=>o.id===s.dish)
+    return open(s,o)?'成品已装盘，交单才得 '+o.price+' 币。':'成品已过期。退盘腾出位置，这一步没有收入。'
+  }
+  if(s.used>=last-1)return '只剩 1 步。没有成品就来不及交单，可等一拍收摊。'
+  if(!s.tray.length)return s.used===0?'先拿一份原料。两份梨做快单，梨片加蜜做高价单。':'两格都空着。先看截止步，合成和交单各用一步。'
+  if(s.tray.length===1)return s.tray.includes('honey')?'再拿梨。是否切片会改变能交的订单。':s.tray.includes('slice')?'加蜜就能备好蜜梨花。':'再拿梨做双梨盏，或加蜜。切片会改变配方。'
+  const match=s.orders.find(o=>fits(s.tray,o.need))
+  if(!match)return '当前搭配没有配方，可退回最后一份再选。'
+  if(open(s,match))return '可合成'+match.title+'。'+(match.due===s.used+1?'这单只剩一步，已来不及交。':'合成后留一步交单。')
+  return match.from>s.used+1?'还未接单。可以等一拍，或切梨改配方。':'这单已关闭。可退回最后一份再选。'
+}
+function advance(s,cmd){
+  const reject=message=>({ok:false,state:s,message})
+  if(s.status!=='playing'||cmd?.ticket!==ticket(s)||cmd.player!==s.player)return reject('请由当前接手人重新确认。')
+  const action=cmd.action
+  if(s.phase==='invite'){
+    if(action!=='ready')return reject('先把设备交给'+names[s.player]+'，由本人接手。')
+    return {ok:true,state:{...s,phase:'act'},message:names[s.player]+'已接手。'}
+  }
+  if(!Object.hasOwn(buttons,action))return reject('请选一项操作。')
+  const n={...s,tray:[...s.tray],done:[...s.done]}
+  let message=''
+  if(s.dish){
+    const o=s.orders.find(o=>o.id===s.dish)
+    if(action!=='serve'&&action!=='drop')return reject('一次只放一盘，请先交单或退盘。')
+    if(action==='serve'){
+      if(!open(s,o))return reject('已经截单，请退盘。')
+      n.done.push(o.id);n.score+=o.price
+      message='交出'+o.title+'，收入 '+o.price+' 币。'
+    }else message='退掉'+o.title+'，未收款。'
+    n.dish=null
+  }else if(action==='pear'||action==='honey'){
+    if(s.tray.length===2)return reject('两格已满。核对加工状态，或退回最后一份。')
+    n.tray.push(action);message='拿了'+pantry[action]+'。'
+  }else if(action==='slice'){
+    const i=s.tray.indexOf('pear')
+    if(i<0)return reject('没有鲜梨可切。')
+    n.tray[i]='slice';message='一份鲜梨切成梨片，不能复原。'
+  }else if(action==='mix'){
+    const o=s.orders.find(o=>fits(s.tray,o.need))
+    if(!o)return reject(s.tray.length<2?'还缺原料，两份才可合成。':'种类或加工状态不符，请对照配方。')
+    if(!open(s,o))return reject(o.from>s.used+1?'订单还未来，先备料或等一拍。':'这单已关闭，不消耗原料。')
+    n.tray=[];n.dish=o.id;message='装好'+o.title+'，暂未收款。'
+  }else if(action==='drop'){
+    if(!n.tray.length)return reject('盘中没有可退的原料。')
+    message='退回'+pantry[n.tray.pop()]+'。'
+  }else if(action==='pass')message='等了一拍。'
+  else return reject('还没有装盘。先合成，再交单。')
+  n.used++
+  const expired=s.orders.filter(o=>!n.done.includes(o.id)&&o.due===n.used)
+  if(expired.length)message+=' '+expired.map(o=>o.title).join('、')+'已截单。'
+  n.status=n.score>=goal?'won':n.used>=last?'lost':'playing'
+  n.phase=n.status==='playing'?'invite':'end'
+  if(n.phase==='invite')n.player=1-s.player
+  return {ok:true,state:n,message}
+}
+function send(s,action){return advance(s,{action,ticket:ticket(s),player:s.player})}
+
+const warm=['pear','pear','mix','serve']
+const cold=['pear','slice','honey','mix','serve']
+const quick=['pear','honey','mix','serve']
+const routes={early:warm.concat(cold),late:cold.concat(quick),cheap:warm.concat(quick,'pass')}
+const key=s=>JSON.stringify([s.used,s.player,s.phase,s.status,s.tray,s.dish,s.done,s.score])
+function replay(config,path){
+  let s=initial(config)
+  const history=[]
+  for(const action of path){
+    if(s.status!=='playing')break
+    s=send(s,'ready').state
+    const next=send(s,action)
+    s=next.state
+    history.push({action,ok:next.ok,step:s.used,score:s.score,feedback:next.message})
+    if(!next.ok)break
+  }
+  return {steps:s.used,score:s.score,status:s.status,done:s.done,history}
+}
+// 每步只展开可接受的操作。接手不扣步，非法输入不改变状态。
+// 盘中顺序影响退料，因此不可将其排序后当成同一状态。
+function survey(config){
+  const start=initial(config)
+  const seen=new Map([[key(start),{s:start,ways:1,path:[]}]])
+  let current=[seen.get(key(start))]
+  let wins=0,losses=0,terminal=0,edges=0
+  const samples={}
+  for(let t=1;t<=last;t++){
+    const layer=[]
+    for(const {s,ways,path} of current){
+      const a=send(s,'ready').state
+      for(const cmd of Object.keys(buttons)){
+        const {state:n,ok}=send(a,cmd)
+        if(!ok)continue
+        edges++
+        const id=key(n)
+        if(seen.has(id))seen.get(id).ways+=ways
+        else{
+          const row={s:n,ways,path:path.concat(cmd)}
+          seen.set(id,row);layer.push(row)
+        }
+      }
+    }
+    current=[]
+    for(const row of layer){
+      if(row.s.status==='playing')current.push(row)
+      else{
+        terminal++
+        if(row.s.status==='won'){
+          wins+=row.ways
+          const sign=row.s.done.join(' > ')
+          samples[sign]??={route:row.path,score:row.s.score,count:0}
+          samples[sign].count+=row.ways
+        }else losses+=row.ways
+      }
+    }
+  }
+  if(current.length)throw new Error('枚举尚未覆盖所有结局')
+  return {states:seen.size,terminal,edges,wins,losses,samples}
+}
+// 仅按需给下一步方向。用与玩家一致的合法操作探索，不代为落子。
+function coach(state){
+  const memo=new Map()
+  function win(s){
+    if(s.status!=='playing')return s.status==='won'
+    const x=key(s)
+    if(memo.has(x))return memo.get(x)
+    const active=s.phase==='invite'?send(s,'ready').state:s
+    for(const action of Object.keys(buttons)){
+      const r=send(active,action)
+      if(r.ok&&win(r.state)){memo.set(x,true);return true}
+    }
+    memo.set(x,false)
+    return false
+  }
+  if(state.status!=='playing')return []
+  const active=state.phase==='invite'?send(state,'ready').state:state
+  return Object.keys(buttons).filter(action=>{
+    const r=send(active,action)
+    return r.ok&&win(r.state)
+  })
+}
+
+const el=id=>document.getElementById(id)
+const shapes={
+ pear:'<path fill="#86b344" d="M14 13C16 4 25 5 26 14C27 20 36 22 35 31C34 46 6 45 5 31C4 22 13 19 14 13Z"/><path d="M19 10L20 2" stroke="#76502d" stroke-width="3"/><path fill="#396731" d="M20 8Q23 0 33 3Q30 11 20 8"/><ellipse fill="#d7e996" cx="13" cy="28" rx="3" ry="5"/>',
+ honey:'<rect x="6" y="10" width="28" height="31" rx="8" fill="#dc8620"/><rect x="5" y="5" width="30" height="8" rx="3" fill="#93672d"/><rect x="7" y="19" width="26" height="15" rx="3" fill="#f9e1a1"/><path d="M20 20L26 23V29L20 32L14 29V23Z" fill="#c96b16"/>',
+ slice:'<path d="M5 19Q21 6 35 15Q28 43 5 19 M6 29Q22 18 35 25Q26 48 6 29" fill="#fff5bd" stroke="#80a442" stroke-width="3"/>',
+ dish:'<path d="M3 20H37Q35 41 20 40Q5 41 3 20Z" fill="#bd5b2b"/><path d="M5 20L15 7L20 20L26 9L35 20Z" fill="#83a84a"/><path d="M4 22H36" stroke="#fff8d4" stroke-width="5"/>'
+}
+const pic=id=>'<svg viewBox="0 0 40 46" aria-hidden="true">'+shapes[id]+'</svg>'
+let config={sliceDue:9,freshFrom:5},s=initial(config),msg='先和同伴约好谁是甲、谁是乙。'
+function show(){
+  el('score').textContent=s.score+' / 8 币'
+  el('step').textContent=s.status==='playing'?'第 '+(s.used+1)+' 步':'收摊 · 用了 '+s.used+' 步'
+  el('steps').innerHTML=Array.from({length:last},(_,i)=>'<span class="'+(i<s.used?'past':i===s.used?'now':'')+'">'+(i+1)+'</span>').join('')
+  el('orders').innerHTML=s.orders.map(o=>{
+    const paid=s.done.includes(o.id),due=o.due-s.used,active=open(s,o)
+    const label=paid?'已交单':!active?(s.used>=o.due?'已截单':'第 '+o.from+' 步开单'):due===1?'本步截止':'第 '+o.due+' 步截止'
+    return '<article class="'+(paid?'done':!active?'wait':due===1?'urgent':'')+'"><div class="row"><strong>'+o.title+'</strong><b>'+o.price+' 币</b></div><p>'+o.need.map(v=>pantry[v]).join(' + ')+'</p><small>'+label+'</small></article>'
+  }).join('')
+  el('supply').innerHTML=s.dish?'<div class="slot ready">'+pic('dish')+s.orders.find(o=>s.dish===o.id).title+' · 未入账</div>':[0,1].map(i=>s.tray[i]?'<div class="slot filled">'+pic(s.tray[i])+pantry[s.tray[i]]+'</div>':'<div class="slot">空格 '+(i+1)+'</div>').join('')
+  el('help').textContent=''
+  el('feedback').textContent=msg
+  const person=names[s.player],invite=s.phase==='invite',end=s.phase==='end'
+  el('turn').className=s.player?'odd':''
+  el('person').textContent=end?(s.status==='won'?'接力成功':'差 '+(goal-s.score)+' 币'):invite?'请把设备交给'+person:person+' · 选一个动作'
+  el('tip').textContent=invite?'请本人点接手。交接期间订单不走时。':hint(s)
+  el('coach').disabled=end
+  const list=invite?[['ready','我是'+person+'，接手']]:end?[]:s.dish?[['serve','交单'],['drop','退盘']]:Object.entries(buttons).filter(([v])=>v!=='serve')
+  const box=el('do');box.replaceChildren()
+  const expected=ticket(s),player=s.player
+  for(const [action,title] of list){
+    const b=document.createElement('button');b.textContent=title;b.dataset.act=action
+    b.className=action==='ready'?'ready go':['serve','mix'].includes(action)?'go':['pass','drop'].includes(action)?'soft':''
+    b.onclick=()=>{
+      const r=advance(s,{action,ticket:expected,player})
+      if(r.ok){s=r.state;msg=(invite?'':person+' · ')+r.message;show()}
+      else el('feedback').textContent=r.message+' 这次不扣步。'
+    }
+    box.append(b)
+  }
+}
+function schedule(){return {sliceDue:Number(el('due').value),freshFrom:Number(el('from').value)}}
+function preview(){
+  const v=survey(schedule())
+  el('count').textContent='从头开摊 · '+Object.keys(v.samples).length+' 种交单顺序，'+v.wins+' 条达标操作序列'
+  el('explain').textContent=v.wins?Object.values(v.samples).map(o=>o.score+' 币有 '+o.count+' 种按法').join('，')+'。':'两项叠加会封死九步内的全部胜路。请放宽其中一个条件。'
+}
+function start(){
+  s=initial(config,s.round+1)
+  msg='新一摊开始。截止当步还可以交单。'
+  show()
+}
+el('again').onclick=start
+el('coach').onclick=()=>{
+  const options=coach(s)
+  el('help').textContent=options.length?'下一步仍能达标的操作有 '+options.map(k=>buttons[k]).join('、')+'。':'当前剩余步数不足以达标。可练习交单或重新开摊。'
+}
+el('due').onchange=el('from').onchange=preview
+el('apply').onclick=()=>{config=schedule();el('lab').open=false;start()}
+show();preview()
+})()
+</script></html>

@@ -1,0 +1,1890 @@
+{
+  "base": "1f2755b",
+  "scope": "固定文本公开检读。未执行游戏、未取得美术音乐许可。每个 decision 均为可试验的本地问题，原项目只证明 observed。",
+  "candidates": [
+    {
+      "id": "loop-274",
+      "title": "Tiny Tarmac",
+      "kind": "game",
+      "loop": "dispatch",
+      "source": "manimohans/tiny-tarmac",
+      "owner": "manimohans",
+      "version": "5bc3335bc6b15e6e02e4977dbf0b3cafa9eaff17",
+      "url": "https://github.com/manimohans/tiny-tarmac/blob/5bc3335bc6b15e6e02e4977dbf0b3cafa9eaff17/src/sim/Simulation.ts#L114-L136",
+      "engine": "Web",
+      "symbol": "canLand / gates / scoring",
+      "observed": "有空位才能接收。按离出口的距离选最近空位并立即预留。从接近状态改为等待会归还。普通抵达 1 分、贵宾 3 分，紧急额外 2 分。",
+      "decision": "先放走已完成任务，还是把位置留给高价值到达者。",
+      "limit": "只抽象为虚拟队列计分，不推演真实交通。图形和音效另核。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/manimohans/tiny-tarmac/blob/5bc3335bc6b15e6e02e4977dbf0b3cafa9eaff17/LICENSE",
+          "http": 200,
+          "sha256": "ea138caf78752dc9e41298e6a8f80a506982a8c0d90797928762f68799472f4c",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/sim/Simulation.ts",
+          "url": "https://github.com/manimohans/tiny-tarmac/blob/5bc3335bc6b15e6e02e4977dbf0b3cafa9eaff17/src/sim/Simulation.ts",
+          "http": 200,
+          "sha256": "e7269e4e579a1f07f9fb2b7f4a9ce38d32229d49d420e59e655c3992d5c1914e",
+          "lines": 475,
+          "ranges": "114-136,152-168,196-218",
+          "links": [
+            "https://github.com/manimohans/tiny-tarmac/blob/5bc3335bc6b15e6e02e4977dbf0b3cafa9eaff17/src/sim/Simulation.ts#L114-L136",
+            "https://github.com/manimohans/tiny-tarmac/blob/5bc3335bc6b15e6e02e4977dbf0b3cafa9eaff17/src/sim/Simulation.ts#L152-L168",
+            "https://github.com/manimohans/tiny-tarmac/blob/5bc3335bc6b15e6e02e4977dbf0b3cafa9eaff17/src/sim/Simulation.ts#L196-L218"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/manimohans/tiny-tarmac/blob/5bc3335bc6b15e6e02e4977dbf0b3cafa9eaff17/README.md",
+          "http": 200,
+          "sha256": "130221d27779a297670c8df3dc23992a4f9cd661cb30d6f1c70614559362ce78",
+          "lines": 93,
+          "ranges": "5-10",
+          "links": [
+            "https://github.com/manimohans/tiny-tarmac/blob/5bc3335bc6b15e6e02e4977dbf0b3cafa9eaff17/README.md#L5-L10"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-276",
+      "title": "TS2",
+      "kind": "game",
+      "loop": "dispatch",
+      "source": "ts2/ts2",
+      "owner": "ts2",
+      "version": "ffc0f50b3011f01265e3dc70a1c955adaff1d45e",
+      "url": "https://github.com/ts2/ts2/blob/ffc0f50b3011f01265e3dc70a1c955adaff1d45e/ts2/routing/route.py#L196-L211",
+      "engine": "Python / Qt",
+      "symbol": "getRouteState / activate",
+      "observed": "游戏路线状态 0 未启用、1 单次启用、2 持续启用。玩家提出启用请求，收到激活消息后更新持久标志。",
+      "decision": "临时让一条支线通行还是保留持续指令。",
+      "limit": "仅核客户端，服务器是否接受需另判。地图数据另仓，不涉及实际运营。",
+      "license": {
+        "code": "GPL-2.0-or-later",
+        "evidence": {
+          "path": "COPYING",
+          "url": "https://github.com/ts2/ts2/blob/ffc0f50b3011f01265e3dc70a1c955adaff1d45e/COPYING",
+          "http": 200,
+          "sha256": "204d8eff92f95aac4df6c8122bc1505f468f3a901e5a4cc08940e0ede1938994",
+          "lines": 345
+        }
+      },
+      "files": [
+        {
+          "path": "ts2/routing/route.py",
+          "url": "https://github.com/ts2/ts2/blob/ffc0f50b3011f01265e3dc70a1c955adaff1d45e/ts2/routing/route.py",
+          "http": 200,
+          "sha256": "38af005172024620c1d9e6450c5c518cc8d16e360351744938d68a1357b48382",
+          "lines": 347,
+          "ranges": "196-211,266-295,98-103,6-9",
+          "links": [
+            "https://github.com/ts2/ts2/blob/ffc0f50b3011f01265e3dc70a1c955adaff1d45e/ts2/routing/route.py#L196-L211",
+            "https://github.com/ts2/ts2/blob/ffc0f50b3011f01265e3dc70a1c955adaff1d45e/ts2/routing/route.py#L266-L295",
+            "https://github.com/ts2/ts2/blob/ffc0f50b3011f01265e3dc70a1c955adaff1d45e/ts2/routing/route.py#L98-L103",
+            "https://github.com/ts2/ts2/blob/ffc0f50b3011f01265e3dc70a1c955adaff1d45e/ts2/routing/route.py#L6-L9"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/ts2/ts2/blob/ffc0f50b3011f01265e3dc70a1c955adaff1d45e/README.md",
+          "http": 200,
+          "sha256": "326c4397effbb51099ec90c320cb6b04e5dc1afd42e1f3327359815df1add585",
+          "lines": 108,
+          "ranges": "6-8,32",
+          "links": [
+            "https://github.com/ts2/ts2/blob/ffc0f50b3011f01265e3dc70a1c955adaff1d45e/README.md#L6-L8",
+            "https://github.com/ts2/ts2/blob/ffc0f50b3011f01265e3dc70a1c955adaff1d45e/README.md#L32"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-286",
+      "title": "Globulation 2",
+      "kind": "game",
+      "loop": "dispatch",
+      "source": "globulation2/glob2",
+      "owner": "globulation2",
+      "version": "dce91b7bff7739c96ade9c8c0e043a23396faf9d",
+      "url": "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/src/game/Game_orders.cpp#L570-L581",
+      "engine": "C++",
+      "symbol": "executeChangePriority / updateCallLists",
+      "observed": "找到建筑时改优先级并更新其请求列表，目标不存在则失败。另一路径代价策略选择间隔 512 个内部步，并列时可保留旧比例。",
+      "decision": "把工人需求调到前面，是否值得打断既有分工。",
+      "limit": "512 属于路径比例选择，不是调工冷却。资源包和其他内容排除。",
+      "license": {
+        "code": "GPL-3.0-or-later",
+        "evidence": {
+          "path": "COPYING",
+          "url": "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/COPYING",
+          "http": 200,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "lines": 674
+        }
+      },
+      "files": [
+        {
+          "path": "src/game/Game_orders.cpp",
+          "url": "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/src/game/Game_orders.cpp",
+          "http": 200,
+          "sha256": "868552e0f675c52790ee2450af0a4815899b6cb453145d96fa72ec70e2d1a402",
+          "lines": 662,
+          "ranges": "570-581,132-133,1-5",
+          "links": [
+            "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/src/game/Game_orders.cpp#L570-L581",
+            "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/src/game/Game_orders.cpp#L132-L133",
+            "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/src/game/Game_orders.cpp#L1-L5"
+          ]
+        },
+        {
+          "path": "src/team/RoutingRatioPolicy.h",
+          "url": "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/src/team/RoutingRatioPolicy.h",
+          "http": 200,
+          "sha256": "716d31a581258200348bf1482286298ebeed2a251b212c004e3d110530fe154f",
+          "lines": 30,
+          "ranges": "10-28",
+          "links": [
+            "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/src/team/RoutingRatioPolicy.h#L10-L28"
+          ]
+        },
+        {
+          "path": "src/team/TeamRouting.cpp",
+          "url": "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/src/team/TeamRouting.cpp",
+          "http": 200,
+          "sha256": "dddaa4680deff536d9fdcfe5fee90944dd3c19ebd148823d8a0aece4a20b2344",
+          "lines": 263,
+          "ranges": "246-260",
+          "links": [
+            "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/src/team/TeamRouting.cpp#L246-L260"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/README.md",
+          "http": 200,
+          "sha256": "8c04b3b4ca64587aab2b52729e6886563272b9c27db56b91295fb3ea5ff9cf2a",
+          "lines": 380,
+          "ranges": "13-21",
+          "links": [
+            "https://github.com/globulation2/glob2/blob/dce91b7bff7739c96ade9c8c0e043a23396faf9d/README.md#L13-L21"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-261",
+      "title": "Factory Farming",
+      "kind": "game",
+      "loop": "freight",
+      "source": "timboe/FactoryFarming",
+      "owner": "timboe",
+      "version": "777e2aca41f430275f35ce22ac2991881dd34e01",
+      "url": "https://github.com/timboe/FactoryFarming/blob/777e2aca41f430275f35ce22ac2991881dd34e01/src/buildings/conveyor.c#L213-L235",
+      "engine": "C / Playdate",
+      "symbol": "conveyorUpdateFn",
+      "observed": "本次更新已经处理的传送带格跳过。主出口走不通时，溢流型才尝试第二出口，移交后标记下游本步已处理。",
+      "decision": "宁愿排队还是为堵塞留旁路。",
+      "limit": "一个内部更新步不能换算成秒。仅核公共代码，未购买游戏或取用音画。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/timboe/FactoryFarming/blob/777e2aca41f430275f35ce22ac2991881dd34e01/LICENSE",
+          "http": 200,
+          "sha256": "ec187620728b421b03af6db22ce6d8d62a0e8cba63df8e5ae95b69f531534c80",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/buildings/conveyor.c",
+          "url": "https://github.com/timboe/FactoryFarming/blob/777e2aca41f430275f35ce22ac2991881dd34e01/src/buildings/conveyor.c",
+          "http": 200,
+          "sha256": "279dd8c6e95e89996e9341e76059deb242bd06832ef4f9dd541430216ed623c0",
+          "lines": 599,
+          "ranges": "213-235,295-317",
+          "links": [
+            "https://github.com/timboe/FactoryFarming/blob/777e2aca41f430275f35ce22ac2991881dd34e01/src/buildings/conveyor.c#L213-L235",
+            "https://github.com/timboe/FactoryFarming/blob/777e2aca41f430275f35ce22ac2991881dd34e01/src/buildings/conveyor.c#L295-L317"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/timboe/FactoryFarming/blob/777e2aca41f430275f35ce22ac2991881dd34e01/README.md",
+          "http": 200,
+          "sha256": "71d5d91f6cdd3b3f0af401415b26a137afa8727ae44db33d4c68af5f93c66a8c",
+          "lines": 101,
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/timboe/FactoryFarming/blob/777e2aca41f430275f35ce22ac2991881dd34e01/README.md#L1-L7"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-281",
+      "title": "FreeRails",
+      "kind": "game",
+      "loop": "freight",
+      "source": "Trilarion/freerails",
+      "owner": "Trilarion",
+      "version": "52fafa9f5b1ae41e6ff4907a6383955ae69e8e26",
+      "url": "https://github.com/Trilarion/freerails/blob/52fafa9f5b1ae41e6ff4907a6383955ae69e8e26/core/src/main/java/freerails/model/operations/TrainLoading.java#L117-L125",
+      "engine": "Java",
+      "symbol": "spaceAvailable / isWaitingForFullLoad",
+      "observed": "每车厢按货类提供 40 单位空间，分别扣已装量。没有任何正余量才算满。当前订单要求等满且尚未满时等待。",
+      "decision": "剩少量空位就发车，还是等对应货类补齐。",
+      "limit": "无当前订单直接不等。真实运价、地图和列车资产不推断。",
+      "license": {
+        "code": "GPL-3.0-or-later",
+        "evidence": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/Trilarion/freerails/blob/52fafa9f5b1ae41e6ff4907a6383955ae69e8e26/LICENSE.txt",
+          "http": 200,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "lines": 674
+        }
+      },
+      "files": [
+        {
+          "path": "core/src/main/java/freerails/model/operations/TrainLoading.java",
+          "url": "https://github.com/Trilarion/freerails/blob/52fafa9f5b1ae41e6ff4907a6383955ae69e8e26/core/src/main/java/freerails/model/operations/TrainLoading.java",
+          "http": 200,
+          "sha256": "68c026a806c0eb1bb701219c22d1ec926ec3265a2664f424395eda9f3c9297f3",
+          "lines": 127,
+          "ranges": "117-125,50-63,87-91,6-9",
+          "links": [
+            "https://github.com/Trilarion/freerails/blob/52fafa9f5b1ae41e6ff4907a6383955ae69e8e26/core/src/main/java/freerails/model/operations/TrainLoading.java#L117-L125",
+            "https://github.com/Trilarion/freerails/blob/52fafa9f5b1ae41e6ff4907a6383955ae69e8e26/core/src/main/java/freerails/model/operations/TrainLoading.java#L50-L63",
+            "https://github.com/Trilarion/freerails/blob/52fafa9f5b1ae41e6ff4907a6383955ae69e8e26/core/src/main/java/freerails/model/operations/TrainLoading.java#L87-L91",
+            "https://github.com/Trilarion/freerails/blob/52fafa9f5b1ae41e6ff4907a6383955ae69e8e26/core/src/main/java/freerails/model/operations/TrainLoading.java#L6-L9"
+          ]
+        },
+        {
+          "path": "core/src/main/java/freerails/model/cargo/WagonLoad.java",
+          "url": "https://github.com/Trilarion/freerails/blob/52fafa9f5b1ae41e6ff4907a6383955ae69e8e26/core/src/main/java/freerails/model/cargo/WagonLoad.java",
+          "http": 200,
+          "sha256": "669c483aa6207bfe79aca368a383cbb108c7361677d1454f9c1d06b373aa5d98",
+          "lines": 73,
+          "ranges": "32",
+          "links": [
+            "https://github.com/Trilarion/freerails/blob/52fafa9f5b1ae41e6ff4907a6383955ae69e8e26/core/src/main/java/freerails/model/cargo/WagonLoad.java#L32"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-311",
+      "title": "Loop Courier",
+      "kind": "game",
+      "loop": "freight",
+      "source": "FortuneXBT/loop-courier",
+      "owner": "FortuneXBT",
+      "version": "ed63fc53ad54111e15445f6a43465252ba9bc172",
+      "url": "https://github.com/FortuneXBT/loop-courier/blob/ed63fc53ad54111e15445f6a43465252ba9bc172/main.js#L862-L873",
+      "engine": "Web",
+      "symbol": "deadlineS / hazardEffectsAtPoint",
+      "observed": "时限取 8 秒与 22−0.9×难度加随机扰动的较大值。多个有效拥堵区把减速系数相乘，过路成本分别累加。",
+      "decision": "比较短而拥堵的路和更长的收费路。",
+      "limit": "同源派生仓不重复计数。半径和持续时间是游戏参数，素材另审。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/FortuneXBT/loop-courier/blob/ed63fc53ad54111e15445f6a43465252ba9bc172/LICENSE",
+          "http": 200,
+          "sha256": "6127c51a3918f514abe9b03e7ca9997f2d75657b963b341016488b28b4a0c43c",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "main.js",
+          "url": "https://github.com/FortuneXBT/loop-courier/blob/ed63fc53ad54111e15445f6a43465252ba9bc172/main.js",
+          "http": 200,
+          "sha256": "215cd644ff6e875698a4324438041690609687b397656895daf0ae90af7dd2b2",
+          "lines": 2416,
+          "ranges": "862-873,923-930,405",
+          "links": [
+            "https://github.com/FortuneXBT/loop-courier/blob/ed63fc53ad54111e15445f6a43465252ba9bc172/main.js#L862-L873",
+            "https://github.com/FortuneXBT/loop-courier/blob/ed63fc53ad54111e15445f6a43465252ba9bc172/main.js#L923-L930",
+            "https://github.com/FortuneXBT/loop-courier/blob/ed63fc53ad54111e15445f6a43465252ba9bc172/main.js#L405"
+          ]
+        },
+        {
+          "path": "game-core.js",
+          "url": "https://github.com/FortuneXBT/loop-courier/blob/ed63fc53ad54111e15445f6a43465252ba9bc172/game-core.js",
+          "http": 200,
+          "sha256": "329c36e017924a111fba515f733c7f2cfaf12c06fff216cac3f3558b6eabe84c",
+          "lines": 203,
+          "ranges": "13-29",
+          "links": [
+            "https://github.com/FortuneXBT/loop-courier/blob/ed63fc53ad54111e15445f6a43465252ba9bc172/game-core.js#L13-L29"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/FortuneXBT/loop-courier/blob/ed63fc53ad54111e15445f6a43465252ba9bc172/README.md",
+          "http": 200,
+          "sha256": "57f0a2fc702158437d1156208c5d00417483f77b944e31c4a7c4f81938139da2",
+          "lines": 105,
+          "ranges": "3-11",
+          "links": [
+            "https://github.com/FortuneXBT/loop-courier/blob/ed63fc53ad54111e15445f6a43465252ba9bc172/README.md#L3-L11"
+          ]
+        }
+      ],
+      "aliases": [
+        "stateloop-connected/source-loop-courier"
+      ],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-266",
+      "title": "Zout",
+      "kind": "prototype",
+      "loop": "bounce",
+      "source": "sakialabs/zout",
+      "owner": "sakialabs",
+      "version": "ed2f62bca4a7949eabdc0b932bfbf3b6d5978e84",
+      "url": "https://github.com/sakialabs/zout/blob/ed2f62bca4a7949eabdc0b932bfbf3b6d5978e84/scripts/contact_quality_calculator.gd#L21-L54",
+      "engine": "Godot",
+      "symbol": "calculate_quality",
+      "observed": "力度不足 0.20 得最低档。绝对误差不超过 0.05 秒且力度至少 0.90 达到最高档，另有 0.15 和 0.30 秒边界。",
+      "decision": "先对准时机，还是再多蓄一点力度。",
+      "limit": "只证实练习场判定器，未核完整赛制。按原型计，音画排除。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/sakialabs/zout/blob/ed2f62bca4a7949eabdc0b932bfbf3b6d5978e84/LICENSE",
+          "http": 200,
+          "sha256": "657b3110516ed7029ad5f4f8a560c747239efb24e8a5f7a05a9044104e9ac800",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "scripts/contact_quality_calculator.gd",
+          "url": "https://github.com/sakialabs/zout/blob/ed2f62bca4a7949eabdc0b932bfbf3b6d5978e84/scripts/contact_quality_calculator.gd",
+          "http": 200,
+          "sha256": "6870d45ccb98015a95c334424945b1da0baf46b50701d764bad91c34713bb8ac",
+          "lines": 59,
+          "ranges": "21-54,8-15",
+          "links": [
+            "https://github.com/sakialabs/zout/blob/ed2f62bca4a7949eabdc0b932bfbf3b6d5978e84/scripts/contact_quality_calculator.gd#L21-L54",
+            "https://github.com/sakialabs/zout/blob/ed2f62bca4a7949eabdc0b932bfbf3b6d5978e84/scripts/contact_quality_calculator.gd#L8-L15"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/sakialabs/zout/blob/ed2f62bca4a7949eabdc0b932bfbf3b6d5978e84/README.md",
+          "http": 200,
+          "sha256": "50fd4c66602dffd090811a77fd8e2422e8cf89ffa46f87c95fcb5c6683a2b010",
+          "lines": 250,
+          "ranges": "57,66-68",
+          "links": [
+            "https://github.com/sakialabs/zout/blob/ed2f62bca4a7949eabdc0b932bfbf3b6d5978e84/README.md#L57",
+            "https://github.com/sakialabs/zout/blob/ed2f62bca4a7949eabdc0b932bfbf3b6d5978e84/README.md#L66-L68"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-287",
+      "title": "Open Golf",
+      "kind": "game",
+      "loop": "bounce",
+      "source": "mgerdes/Open-Golf",
+      "owner": "mgerdes",
+      "version": "b9029f1e80c3110ae3d4fc9300854bdaeef96508",
+      "url": "https://github.com/mgerdes/Open-Golf/blob/b9029f1e80c3110ae3d4fc9300854bdaeef96508/src/golf/game.c#L389-L411",
+      "engine": "C",
+      "symbol": "golf_ball_contact",
+      "observed": "三角面边接触恢复系数 0.4，球速大于 2 个引擎刻度时摩擦参数 1、速度缩放 0.95，否则为 0 与 1。其余分支恢复系数 0.5。",
+      "decision": "用擦边减速还是正面反弹。",
+      "limit": "特定碰撞分支并非全部场地材质，不推导实际米制或全场速度。关卡和图形排除。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/mgerdes/Open-Golf/blob/b9029f1e80c3110ae3d4fc9300854bdaeef96508/LICENSE",
+          "http": 200,
+          "sha256": "cf642a101ddd949c1a2eaf294958af173467847f3a69a92fe5ead0f9722603bf",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/golf/game.c",
+          "url": "https://github.com/mgerdes/Open-Golf/blob/b9029f1e80c3110ae3d4fc9300854bdaeef96508/src/golf/game.c",
+          "http": 200,
+          "sha256": "9c05005f42b44d55aed983985d16e178eab617fc0b718ada40e81cfecb8f4695",
+          "lines": 1042,
+          "ranges": "389-411,325,557-580",
+          "links": [
+            "https://github.com/mgerdes/Open-Golf/blob/b9029f1e80c3110ae3d4fc9300854bdaeef96508/src/golf/game.c#L389-L411",
+            "https://github.com/mgerdes/Open-Golf/blob/b9029f1e80c3110ae3d4fc9300854bdaeef96508/src/golf/game.c#L325",
+            "https://github.com/mgerdes/Open-Golf/blob/b9029f1e80c3110ae3d4fc9300854bdaeef96508/src/golf/game.c#L557-L580"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "单文件实现"
+    },
+    {
+      "id": "loop-291",
+      "title": "Tennis",
+      "kind": "game",
+      "loop": "bounce",
+      "source": "lumixed/tennis",
+      "owner": "lumixed",
+      "version": "9e510e8ef439618f146618a3a60cf9251ccb83f8",
+      "url": "https://github.com/lumixed/tennis/blob/9e510e8ef439618f146618a3a60cf9251ccb83f8/src/engine/ball.ts#L58-L91",
+      "engine": "Web",
+      "symbol": "SURFACE / SPIN_DECAY_PER_SECOND",
+      "observed": "基础恢复系数 0.75，带符号旋转量限 ±0.8 后以 0.2 增益影响反弹，推算区间 0.63–0.87。摩擦冲量上限为法向冲量的 0.6 倍。",
+      "decision": "同样挥动速度，用正反旋转改变第二落点。",
+      "limit": "旋转量经过归一。未调用摄像头、外部模型或取用轨迹。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/lumixed/tennis/blob/9e510e8ef439618f146618a3a60cf9251ccb83f8/LICENSE",
+          "http": 200,
+          "sha256": "d2a862e67143a0c831f46a2124ce9ceeeaa02c5e06aa9e0c24f11a3306af9054",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/engine/ball.ts",
+          "url": "https://github.com/lumixed/tennis/blob/9e510e8ef439618f146618a3a60cf9251ccb83f8/src/engine/ball.ts",
+          "http": 200,
+          "sha256": "b17388ea88371f1703e84b83fef625f018c1fc8164ada8ea5f0fbf3c13d12969",
+          "lines": 174,
+          "ranges": "58-91,32-49,116",
+          "links": [
+            "https://github.com/lumixed/tennis/blob/9e510e8ef439618f146618a3a60cf9251ccb83f8/src/engine/ball.ts#L58-L91",
+            "https://github.com/lumixed/tennis/blob/9e510e8ef439618f146618a3a60cf9251ccb83f8/src/engine/ball.ts#L32-L49",
+            "https://github.com/lumixed/tennis/blob/9e510e8ef439618f146618a3a60cf9251ccb83f8/src/engine/ball.ts#L116"
+          ]
+        },
+        {
+          "path": "src/engine/constants.ts",
+          "url": "https://github.com/lumixed/tennis/blob/9e510e8ef439618f146618a3a60cf9251ccb83f8/src/engine/constants.ts",
+          "http": 200,
+          "sha256": "b6202641ae9cb0f26560a71ec7f738a97374fcfb7ed42188213921e010fcfa01",
+          "lines": 40,
+          "ranges": "25-34",
+          "links": [
+            "https://github.com/lumixed/tennis/blob/9e510e8ef439618f146618a3a60cf9251ccb83f8/src/engine/constants.ts#L25-L34"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/lumixed/tennis/blob/9e510e8ef439618f146618a3a60cf9251ccb83f8/README.md",
+          "http": 200,
+          "sha256": "1a8bcdc3695a18a6e7ecd43df57ee0ead09f09cc2eb1417f171096aa9293b4b3",
+          "lines": 320,
+          "ranges": "1-8",
+          "links": [
+            "https://github.com/lumixed/tennis/blob/9e510e8ef439618f146618a3a60cf9251ccb83f8/README.md#L1-L8"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-302",
+      "title": "Ball2Box",
+      "kind": "game",
+      "loop": "bounce",
+      "source": "dulvui/ball2box",
+      "owner": "dulvui",
+      "version": "cb98f9647726a21e59223ce315326847366eb2fc",
+      "url": "https://github.com/dulvui/ball2box/blob/cb98f9647726a21e59223ce315326847366eb2fc/game/src/actors/ball/base-ball/Ball.gd#L52-L81",
+      "engine": "Godot",
+      "symbol": "touch_start / apply_central_impulse",
+      "observed": "屏幕拖动记录起止位置，SPEED 为 1，将横向位移与反向纵向位移组成平面冲量，第三分量为 0。",
+      "decision": "相同方向缩短滑距能否避开过冲。",
+      "limit": "归档 GitHub 版本，主线转到 Codeberg。像素差不能直接当速度，资源有独立 SPDX 说明。",
+      "license": {
+        "code": "AGPL-3.0-or-later",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/dulvui/ball2box/blob/cb98f9647726a21e59223ce315326847366eb2fc/LICENSE",
+          "http": 200,
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "lines": 661
+        }
+      },
+      "files": [
+        {
+          "path": "game/src/actors/ball/base-ball/Ball.gd",
+          "url": "https://github.com/dulvui/ball2box/blob/cb98f9647726a21e59223ce315326847366eb2fc/game/src/actors/ball/base-ball/Ball.gd",
+          "http": 200,
+          "sha256": "dd9414e8adaaf6bde1f333c339c0d6a3535a167a6e35e81e260696aa54b39048",
+          "lines": 159,
+          "ranges": "52-81,3,18",
+          "links": [
+            "https://github.com/dulvui/ball2box/blob/cb98f9647726a21e59223ce315326847366eb2fc/game/src/actors/ball/base-ball/Ball.gd#L52-L81",
+            "https://github.com/dulvui/ball2box/blob/cb98f9647726a21e59223ce315326847366eb2fc/game/src/actors/ball/base-ball/Ball.gd#L3",
+            "https://github.com/dulvui/ball2box/blob/cb98f9647726a21e59223ce315326847366eb2fc/game/src/actors/ball/base-ball/Ball.gd#L18"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/dulvui/ball2box/blob/cb98f9647726a21e59223ce315326847366eb2fc/README.md",
+          "http": 200,
+          "sha256": "ff74fc121879c8a56a109e44195af85c7ec9664820ff8dfc5dc14c5ae8bf5e90",
+          "lines": 230,
+          "ranges": "7-15,25",
+          "links": [
+            "https://github.com/dulvui/ball2box/blob/cb98f9647726a21e59223ce315326847366eb2fc/README.md#L7-L15",
+            "https://github.com/dulvui/ball2box/blob/cb98f9647726a21e59223ce315326847366eb2fc/README.md#L25"
+          ]
+        }
+      ],
+      "aliases": [
+        "wanghaisheng/ball2box-godot"
+      ],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-299",
+      "title": "Semester Survivor Simulator",
+      "kind": "game",
+      "loop": "calendar",
+      "source": "Nimda6720/Semester_Survivor_Simulator",
+      "owner": "Nimda6720",
+      "version": "4ce1e09fa656bab3ab2ff781700979e988d40472",
+      "url": "https://github.com/Nimda6720/Semester_Survivor_Simulator/blob/4ce1e09fa656bab3ab2ff781700979e988d40472/index.html#L526-L535",
+      "engine": "Web",
+      "symbol": "夜间选项 / 结局变量",
+      "observed": "体力、学业、运动、社交初始为 100、50、30、40，更新范围 10–100。夜间早睡增加 15 体力和 10 学业、减少 5 社交，桌游分别为 −20、−10、+25。",
+      "decision": "用同一个晚间时段补状态或赴约。",
+      "limit": "下限并不阻止继续选择。游戏数值不能当现实预测，文字与角色排除。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Nimda6720/Semester_Survivor_Simulator/blob/4ce1e09fa656bab3ab2ff781700979e988d40472/LICENSE",
+          "http": 200,
+          "sha256": "00d1c4fad9732da19503160e1d2b75d39a710c35ad2c962dd26beca3bb3f86f7",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "index.html",
+          "url": "https://github.com/Nimda6720/Semester_Survivor_Simulator/blob/4ce1e09fa656bab3ab2ff781700979e988d40472/index.html",
+          "http": 200,
+          "sha256": "79b0f9d9fc553591fa213afa09f8178f8254bd31e973f3415dc27ca695219918",
+          "lines": 672,
+          "ranges": "526-535,288-305,332-341,617-635",
+          "links": [
+            "https://github.com/Nimda6720/Semester_Survivor_Simulator/blob/4ce1e09fa656bab3ab2ff781700979e988d40472/index.html#L526-L535",
+            "https://github.com/Nimda6720/Semester_Survivor_Simulator/blob/4ce1e09fa656bab3ab2ff781700979e988d40472/index.html#L288-L305",
+            "https://github.com/Nimda6720/Semester_Survivor_Simulator/blob/4ce1e09fa656bab3ab2ff781700979e988d40472/index.html#L332-L341",
+            "https://github.com/Nimda6720/Semester_Survivor_Simulator/blob/4ce1e09fa656bab3ab2ff781700979e988d40472/index.html#L617-L635"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/Nimda6720/Semester_Survivor_Simulator/blob/4ce1e09fa656bab3ab2ff781700979e988d40472/README.md",
+          "http": 200,
+          "sha256": "76be30bce226bb76f20f6a1821ace474397f1b802c0b4f1b6391f380d7a7e57c",
+          "lines": 77,
+          "ranges": "3-9",
+          "links": [
+            "https://github.com/Nimda6720/Semester_Survivor_Simulator/blob/4ce1e09fa656bab3ab2ff781700979e988d40472/README.md#L3-L9"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-300",
+      "title": "Psych 101",
+      "kind": "game",
+      "loop": "calendar",
+      "source": "remarkablegames/psych-101",
+      "owner": "remarkablegames",
+      "version": "759c127e2e2af4893f96db259eaf9b364acb11a1",
+      "url": "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/game/story/class_1.rpy#L18-L25",
+      "engine": "Ren’Py",
+      "symbol": "affection",
+      "observed": "初值 0，首次选择能加减 1。后期有 +1 或 −5 的分歧，之后以严格大于 0 分支，恰为 0 走另一边。",
+      "decision": "早期建立余量，还是冒险一次改变关系。",
+      "limit": "仅核跨场次权重，题材、人物、对白与第三方音画排除。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/LICENSE",
+          "http": 200,
+          "sha256": "e308f9b5eda517461c41babd383afc1f9a61c6fc68dc54333dd74567f18b2951",
+          "lines": 22
+        }
+      },
+      "files": [
+        {
+          "path": "game/story/class_1.rpy",
+          "url": "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/game/story/class_1.rpy",
+          "http": 200,
+          "sha256": "d12eec8098aaef3c7d9beced7c780b9942d5941a75f054917daa342935ed5360",
+          "lines": 270,
+          "ranges": "18-25,1",
+          "links": [
+            "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/game/story/class_1.rpy#L18-L25",
+            "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/game/story/class_1.rpy#L1"
+          ]
+        },
+        {
+          "path": "game/story/class_4.rpy",
+          "url": "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/game/story/class_4.rpy",
+          "http": 200,
+          "sha256": "9f09d8f2205018debab1809413f779d05fdbd6e557d33baf6393aa489d4fc39c",
+          "lines": 133,
+          "ranges": "107-118",
+          "links": [
+            "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/game/story/class_4.rpy#L107-L118"
+          ]
+        },
+        {
+          "path": "game/story/class_5.rpy",
+          "url": "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/game/story/class_5.rpy",
+          "http": 200,
+          "sha256": "3aec0311bc74bb5909fa12d1951b86f80c4f2092e0334f1e34e7c0f479bd3654",
+          "lines": 27,
+          "ranges": "24-27",
+          "links": [
+            "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/game/story/class_5.rpy#L24-L27"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/README.md",
+          "http": 200,
+          "sha256": "f3ff91796df40dcad6667dd5d5c5941bb39ba616344f7bc177ffa6a92a693f81",
+          "lines": 103,
+          "ranges": "13-21",
+          "links": [
+            "https://github.com/remarkablegames/psych-101/blob/759c127e2e2af4893f96db259eaf9b364acb11a1/README.md#L13-L21"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-304",
+      "title": "Kinstead",
+      "kind": "game",
+      "loop": "calendar",
+      "source": "daniuluo/kinstead",
+      "owner": "daniuluo",
+      "version": "235f7458dd39aea9a1f1ad4d246aca2b5737d1c4",
+      "url": "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/src/sim/agents.js#L196-L222",
+      "engine": "Web",
+      "symbol": "agents / people / sim",
+      "observed": "默认一日 480 现实秒，6 日一季。普通日班起始为 6.4 加随机量乘 1.7 再加偏移，早晚型偏移为 ±0.6 游戏小时。邻里候选按条件筛选并取前 5。",
+      "decision": "约在共同空档，或把时间留给工作。",
+      "limit": "含非固定随机源，朋友查询不保证相互选择。地图和角色排除。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/LICENSE",
+          "http": 200,
+          "sha256": "b942c38c62185c45867f6efb3d05a67c3bb65cc67195570a601d9f00340ae6ee",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/sim/agents.js",
+          "url": "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/src/sim/agents.js",
+          "http": 200,
+          "sha256": "e95e9b2424a0588fd5dbbcbb66eccdf01a54256f2ce5b7da5e625c2d0b5649b4",
+          "lines": 1405,
+          "ranges": "196-222",
+          "links": [
+            "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/src/sim/agents.js#L196-L222"
+          ]
+        },
+        {
+          "path": "src/config.js",
+          "url": "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/src/config.js",
+          "http": 200,
+          "sha256": "c0d57ff37782be06c04729468ff21628657ebd19a92096cb49cc3b9d7fae7d92",
+          "lines": 132,
+          "ranges": "4-5,130-131",
+          "links": [
+            "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/src/config.js#L4-L5",
+            "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/src/config.js#L130-L131"
+          ]
+        },
+        {
+          "path": "src/sim/sim.js",
+          "url": "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/src/sim/sim.js",
+          "http": 200,
+          "sha256": "264e069fbababba5014be667a1fb238ba7f84f4643eb712ade6c5d60921871dc",
+          "lines": 967,
+          "ranges": "77-95",
+          "links": [
+            "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/src/sim/sim.js#L77-L95"
+          ]
+        },
+        {
+          "path": "src/sim/people.js",
+          "url": "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/src/sim/people.js",
+          "http": 200,
+          "sha256": "0af6ae01a538a11ce04d3d25fec039268b5cc89d4ec0793bba9430151dabb2cd",
+          "lines": 191,
+          "ranges": "163-181",
+          "links": [
+            "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/src/sim/people.js#L163-L181"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/README.md",
+          "http": 200,
+          "sha256": "7e5305c8d867e3c6213f9e5613450b20dc8b308383228ce178d765a1a00bbeb3",
+          "lines": 382,
+          "ranges": "3-5",
+          "links": [
+            "https://github.com/daniuluo/kinstead/blob/235f7458dd39aea9a1f1ad4d246aca2b5737d1c4/README.md#L3-L5"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-305",
+      "title": "人生重开模拟器",
+      "kind": "game",
+      "loop": "calendar",
+      "source": "VickScarlet/remake",
+      "owner": "VickScarlet",
+      "version": "3308092f68d0dbbfea51f08492fba4fcd4a5df66",
+      "url": "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/packages/core/src/game.ts#L51-L81",
+      "engine": "TypeScript",
+      "symbol": "game / state",
+      "observed": "每次前进 1 岁，先触发天赋，依优先级查找第一个过滤后非空的年龄事件层，仅在该层按权重选 1 项。没有可用项时抛错。",
+      "decision": "满足先决条件才能改变下一阶段事件池。",
+      "limit": "年龄步不能当日内时段。原事件文本、立绘与分发资源排除。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/LICENSE",
+          "http": 200,
+          "sha256": "ea6495157c707b1b56b01dd5ccbcc121ff673379b600e7d6fbf92db0307b93cb",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "packages/core/src/game.ts",
+          "url": "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/packages/core/src/game.ts",
+          "http": 200,
+          "sha256": "8ab9a899ae36f20f60dbf195749923e450a695469a40f259c23ffb3b3dab72f2",
+          "lines": 113,
+          "ranges": "51-81,89-95",
+          "links": [
+            "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/packages/core/src/game.ts#L51-L81",
+            "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/packages/core/src/game.ts#L89-L95"
+          ]
+        },
+        {
+          "path": "packages/core/src/state.ts",
+          "url": "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/packages/core/src/state.ts",
+          "http": 200,
+          "sha256": "6dba05778ce80a116a855f28476a5aeb9ebb9c8d967f14c2326ba02db4a4ddb9",
+          "lines": 205,
+          "ranges": "21-23,51-68",
+          "links": [
+            "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/packages/core/src/state.ts#L21-L23",
+            "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/packages/core/src/state.ts#L51-L68"
+          ]
+        },
+        {
+          "path": "packages/hooks/src/play.ts",
+          "url": "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/packages/hooks/src/play.ts",
+          "http": 200,
+          "sha256": "f4406044e30cc047f64d71b2cc8f499d18177a63d2500f1db36584c8fdbcfb72",
+          "lines": 206,
+          "ranges": "110-130",
+          "links": [
+            "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/packages/hooks/src/play.ts#L110-L130"
+          ]
+        },
+        {
+          "path": "apps/web/src/config.ts",
+          "url": "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/apps/web/src/config.ts",
+          "http": 200,
+          "sha256": "77a7c28f7bba05378da8c0fa4bc4c6d6e321189030b401fd84f3311fe25aa0b8",
+          "lines": 151,
+          "ranges": "14",
+          "links": [
+            "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/apps/web/src/config.ts#L14"
+          ]
+        },
+        {
+          "path": "apps/web/src/containers/Play.tsx",
+          "url": "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/apps/web/src/containers/Play.tsx",
+          "http": 200,
+          "sha256": "aaf529d6a9e956877c4052829364cee2950aef3c38ce769f783608475cabf824",
+          "lines": 207,
+          "ranges": "148-184",
+          "links": [
+            "https://github.com/VickScarlet/remake/blob/3308092f68d0dbbfea51f08492fba4fcd4a5df66/apps/web/src/containers/Play.tsx#L148-L184"
+          ]
+        }
+      ],
+      "aliases": [
+        "VickScarlet/lifeRestart"
+      ],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-309",
+      "title": "Legacy Life Sim",
+      "kind": "game",
+      "loop": "calendar",
+      "source": "NeoLorenzo/Legacy-Life-Sim",
+      "owner": "NeoLorenzo",
+      "version": "ea2c512c12b0c79d136df33fb7e3ddd30647cfa6",
+      "url": "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/life_sim/simulation/agent.py#L1516-L1536",
+      "engine": "Python / Pygame",
+      "symbol": "simulation.agent / logic",
+      "observed": "每天 24 小时，余量扣固定课时乘出勤率、睡眠计划和已用时，最低为 0。计划睡眠步长 0.5 小时，3 岁起上限 12 小时。",
+      "decision": "固定任务之外还有几个时段可以交友。",
+      "limit": "月步进会在缺觉判断前重设睡眠计划，不据此声称惩罚生效。人物与资源排除。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/LICENSE",
+          "http": 200,
+          "sha256": "6ca8102a35cdea67fff70b593bf97b1b530c57ef7f2c5403692e6051a40f7236",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "life_sim/simulation/agent.py",
+          "url": "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/life_sim/simulation/agent.py",
+          "http": 200,
+          "sha256": "759bc4adcc4fbe48fdf7754a1e2b08f87e8ee946aef97a194a171efa9aa50c21",
+          "lines": 1537,
+          "ranges": "1516-1536,224-231,1495-1514",
+          "links": [
+            "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/life_sim/simulation/agent.py#L1516-L1536",
+            "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/life_sim/simulation/agent.py#L224-L231",
+            "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/life_sim/simulation/agent.py#L1495-L1514"
+          ]
+        },
+        {
+          "path": "life_sim/constants.py",
+          "url": "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/life_sim/constants.py",
+          "http": 200,
+          "sha256": "a2568ec6d38d1c6fb4d0d97274bae27e2235974bd6d3481c5dc6d818f4cbf721",
+          "lines": 223,
+          "ranges": "177-180",
+          "links": [
+            "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/life_sim/constants.py#L177-L180"
+          ]
+        },
+        {
+          "path": "life_sim/simulation/logic.py",
+          "url": "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/life_sim/simulation/logic.py",
+          "http": 200,
+          "sha256": "e61d6d5133fa1f28f971c3da9f7c523c241680943955caa546348f88e0dff65f",
+          "lines": 297,
+          "ranges": "147-185,24-42",
+          "links": [
+            "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/life_sim/simulation/logic.py#L147-L185",
+            "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/life_sim/simulation/logic.py#L24-L42"
+          ]
+        },
+        {
+          "path": "main.py",
+          "url": "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/main.py",
+          "http": 200,
+          "sha256": "bfa5fcda027c5150dd38062c31f0decab273833bfb4b1dc71d598b2e9f10e2ae",
+          "lines": 133,
+          "ranges": "67-76,107-113",
+          "links": [
+            "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/main.py#L67-L76",
+            "https://github.com/NeoLorenzo/Legacy-Life-Sim/blob/ea2c512c12b0c79d136df33fb7e3ddd30647cfa6/main.py#L107-L113"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-310",
+      "title": "Virtual Pet",
+      "kind": "game",
+      "loop": "calendar",
+      "source": "Emmyme/virtual-pet",
+      "owner": "Emmyme",
+      "version": "052edd95d2e20f4a530f9d3d84b9f430bfcfc689",
+      "url": "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/pet/pet.go#L50-L78",
+      "engine": "Go",
+      "symbol": "GetMood / pet",
+      "observed": "每 10 秒更新，三个状态各减 1。陪玩时快乐 +10、体力 −10，手动睡眠增加 10 体力并扣 10 饱食。",
+      "decision": "先陪玩再补给，还是先恢复状态。",
+      "limit": "读取情绪可能清除睡眠标记。不能把手动睡眠写成必等五分钟。终端图像另核。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/LICENSE",
+          "http": 200,
+          "sha256": "adb96e22541a05c52cb7d9de0024cc643af4b7f397dfeb892300242e91cebbcf",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "pet/pet.go",
+          "url": "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/pet/pet.go",
+          "http": 200,
+          "sha256": "2cdb6decff54ba813f647122fb1b8ca9c3d7df4a67d4a814a380eb8b41c3e1f7",
+          "lines": 156,
+          "ranges": "50-78,87-118,132-155",
+          "links": [
+            "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/pet/pet.go#L50-L78",
+            "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/pet/pet.go#L87-L118",
+            "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/pet/pet.go#L132-L155"
+          ]
+        },
+        {
+          "path": "main.go",
+          "url": "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/main.go",
+          "http": 200,
+          "sha256": "49f15c8d86e70155dbadcbf96c6941c103dddf846b9d6905886fd0f941965b22",
+          "lines": 322,
+          "ranges": "60-61,85-98,191,302",
+          "links": [
+            "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/main.go#L60-L61",
+            "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/main.go#L85-L98",
+            "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/main.go#L191",
+            "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/main.go#L302"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/README.md",
+          "http": 200,
+          "sha256": "f8acd1a7ad861a0823afd62ae8b820cdc1670a2df57daa4ed9cdf246c49c82b1",
+          "lines": 128,
+          "ranges": "1-12",
+          "links": [
+            "https://github.com/Emmyme/virtual-pet/blob/052edd95d2e20f4a530f9d3d84b9f430bfcfc689/README.md#L1-L12"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-283",
+      "title": "Dust Racing 2D",
+      "kind": "game",
+      "loop": "drift",
+      "source": "juzzlin/DustRacing2D",
+      "owner": "juzzlin",
+      "version": "d36b50638685e871c688d421569ccc5384c239a6",
+      "url": "https://github.com/juzzlin/DustRacing2D/blob/d36b50638685e871c688d421569ccc5384c239a6/src/game/car.cpp#L136-L151",
+      "engine": "C++",
+      "symbol": "frontFriction / rearFriction",
+      "observed": "创建轮胎时传入前 0.85、后 0.95 的抓地参数，离开赛道再乘 0.8，推算 0.68 和 0.76。",
+      "decision": "切弯少走距离，代价是侧向控制余量。",
+      "limit": "参数属于构造输入，不能直接当漂移分或实车数据。赛道图与音画排除。",
+      "license": {
+        "code": "GPL-3.0-or-later",
+        "evidence": {
+          "path": "COPYING",
+          "url": "https://github.com/juzzlin/DustRacing2D/blob/d36b50638685e871c688d421569ccc5384c239a6/COPYING",
+          "http": 200,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "lines": 674
+        }
+      },
+      "files": [
+        {
+          "path": "src/game/car.cpp",
+          "url": "https://github.com/juzzlin/DustRacing2D/blob/d36b50638685e871c688d421569ccc5384c239a6/src/game/car.cpp",
+          "http": 200,
+          "sha256": "127aac3d8e15620b5f7e93580d814d121b4f675601340a4ecb9fed46e6aebfc2",
+          "lines": 710,
+          "ranges": "136-151,5-7",
+          "links": [
+            "https://github.com/juzzlin/DustRacing2D/blob/d36b50638685e871c688d421569ccc5384c239a6/src/game/car.cpp#L136-L151",
+            "https://github.com/juzzlin/DustRacing2D/blob/d36b50638685e871c688d421569ccc5384c239a6/src/game/car.cpp#L5-L7"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "单文件实现"
+    },
+    {
+      "id": "loop-296",
+      "title": "Wind-Up Racer",
+      "kind": "game",
+      "loop": "drift",
+      "source": "EdmarDev/Wind-Up-Racer",
+      "owner": "EdmarDev",
+      "version": "33a98ec51b13d4c38d56034cd72c38da1953404a",
+      "url": "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/src/vehicle/vehicle.gd#L63-L79",
+      "engine": "Godot",
+      "symbol": "drifting / _max_energy",
+      "observed": "正向漂动插值时间 0.25 秒。能量上限 20，开跑后每秒扣 1，地面有动力刹车额外扣 3.5，每步转向量乘 3.5。",
+      "decision": "尽早刹车收紧弧线，还是把能量留到终点。",
+      "limit": "能量上限不等于初值。渲染与物理分开扣费，模型、路线及美术排除。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/LICENSE",
+          "http": 200,
+          "sha256": "37ddc178384ab388d7ce2bedc1da05f2dcd902d06e13cfe90544aa3f297f6ae6",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/vehicle/vehicle.gd",
+          "url": "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/src/vehicle/vehicle.gd",
+          "http": 200,
+          "sha256": "2bb8c15e049509c8b370bbc2f9032409182f78d0b1404915f54ef7d1e8f75eb9",
+          "lines": 231,
+          "ranges": "63-79,102-113,176-201,7,14-16,27-29,44-46,52-56",
+          "links": [
+            "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/src/vehicle/vehicle.gd#L63-L79",
+            "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/src/vehicle/vehicle.gd#L102-L113",
+            "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/src/vehicle/vehicle.gd#L176-L201",
+            "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/src/vehicle/vehicle.gd#L7",
+            "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/src/vehicle/vehicle.gd#L14-L16",
+            "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/src/vehicle/vehicle.gd#L27-L29",
+            "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/src/vehicle/vehicle.gd#L44-L46",
+            "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/src/vehicle/vehicle.gd#L52-L56"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/README.md",
+          "http": 200,
+          "sha256": "281f68c1e89601262ace5dd7383de079d3e49fa28f1af53f5eff767585efd941",
+          "lines": 6,
+          "ranges": "3-6",
+          "links": [
+            "https://github.com/EdmarDev/Wind-Up-Racer/blob/33a98ec51b13d4c38d56034cd72c38da1953404a/README.md#L3-L6"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-297",
+      "title": "Heimstrecke",
+      "kind": "prototype",
+      "loop": "drift",
+      "source": "schmunk42/godot-heimstrecke",
+      "owner": "schmunk42",
+      "version": "e79b4e5de902cfd2660dd6a9643c61ab45db014a",
+      "url": "https://github.com/schmunk42/godot-heimstrecke/blob/e79b4e5de902cfd2660dd6a9643c61ab45db014a/godot/scripts/car.gd#L269-L281",
+      "engine": "Godot",
+      "symbol": "STEER_RATE / HANDBRAKE_GRIP",
+      "observed": "纵速绝对值从 0 到 40 m/s 时舵角由 32° 降到 6°。舵速 3.5 rad/s。手刹锁后轮后，接触滑速超过 1.5 m/s 的分支使用 0.7 抓地因子。",
+      "decision": "减速获得更大转角或保速延长转弯。",
+      "limit": "作者标原型，独立世界数据才能开跑。OSM、DGM1 另审。纵速不等于总速。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/schmunk42/godot-heimstrecke/blob/e79b4e5de902cfd2660dd6a9643c61ab45db014a/LICENSE",
+          "http": 200,
+          "sha256": "d2d78d16362e0698e2c0acce067d8c8cd70beaf776c110628d830b2675357ca3",
+          "lines": 27
+        }
+      },
+      "files": [
+        {
+          "path": "godot/scripts/car.gd",
+          "url": "https://github.com/schmunk42/godot-heimstrecke/blob/e79b4e5de902cfd2660dd6a9643c61ab45db014a/godot/scripts/car.gd",
+          "http": 200,
+          "sha256": "66391c8c46612cc0968a452b4fc2beff45dceb9c620596edfcb2ae88185c98ca",
+          "lines": 408,
+          "ranges": "269-281,350-361,35-40",
+          "links": [
+            "https://github.com/schmunk42/godot-heimstrecke/blob/e79b4e5de902cfd2660dd6a9643c61ab45db014a/godot/scripts/car.gd#L269-L281",
+            "https://github.com/schmunk42/godot-heimstrecke/blob/e79b4e5de902cfd2660dd6a9643c61ab45db014a/godot/scripts/car.gd#L350-L361",
+            "https://github.com/schmunk42/godot-heimstrecke/blob/e79b4e5de902cfd2660dd6a9643c61ab45db014a/godot/scripts/car.gd#L35-L40"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/schmunk42/godot-heimstrecke/blob/e79b4e5de902cfd2660dd6a9643c61ab45db014a/README.md",
+          "http": 200,
+          "sha256": "10710857fab79bd3ba2c54bff9cbcc031e198940847e34fc599c1b5ae26f5990",
+          "lines": 58,
+          "ranges": "5-12,49-53",
+          "links": [
+            "https://github.com/schmunk42/godot-heimstrecke/blob/e79b4e5de902cfd2660dd6a9643c61ab45db014a/README.md#L5-L12",
+            "https://github.com/schmunk42/godot-heimstrecke/blob/e79b4e5de902cfd2660dd6a9643c61ab45db014a/README.md#L49-L53"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-298",
+      "title": "Coastline Rush",
+      "kind": "game",
+      "loop": "drift",
+      "source": "DeveloperWilliams/coastline-rush",
+      "owner": "DeveloperWilliams",
+      "version": "5017b15f6ffb1deb80e549df7c55cf1437961ce7",
+      "url": "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/Assets/Scripts/Vehicles/VehicleController.cs#L150-L175",
+      "engine": "Unity",
+      "symbol": "VehicleController / VehicleTuning",
+      "observed": "汇总着地车轮侧滑绝对值的最大值。允许操控、当前轮着地、速度大于 8 m/s 且最大侧滑超过 0.28 或在同条件下拉手刹才发车辙。",
+      "decision": "玩家看到轮迹后反打，还是继续保持滑行。",
+      "limit": "只证明反馈触发。单轮可影响多轮轨迹，不能按车辙数量计分。Kenney、Unity、字体另核。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/LICENSE",
+          "http": 200,
+          "sha256": "b4bada9b4b4b8e384c786ccf31b31fbac74213fc51aa19266232c3d7a4a0616c",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/Scripts/Vehicles/VehicleController.cs",
+          "url": "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/Assets/Scripts/Vehicles/VehicleController.cs",
+          "http": 200,
+          "sha256": "1706bdf24e97c78dd9ee85c4bf41859ff7f2fd2013c41febb7ca006eecca6c1c",
+          "lines": 263,
+          "ranges": "150-175,222-227,27-29,132-134",
+          "links": [
+            "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/Assets/Scripts/Vehicles/VehicleController.cs#L150-L175",
+            "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/Assets/Scripts/Vehicles/VehicleController.cs#L222-L227",
+            "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/Assets/Scripts/Vehicles/VehicleController.cs#L27-L29",
+            "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/Assets/Scripts/Vehicles/VehicleController.cs#L132-L134"
+          ]
+        },
+        {
+          "path": "Assets/Scripts/Vehicles/VehicleTuning.cs",
+          "url": "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/Assets/Scripts/Vehicles/VehicleTuning.cs",
+          "http": 200,
+          "sha256": "20f767c25f14ea2074d8dac2ac375c9f315ccd83d7e6846dc7268d8cf25987b2",
+          "lines": 64,
+          "ranges": "19-24,39-51",
+          "links": [
+            "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/Assets/Scripts/Vehicles/VehicleTuning.cs#L19-L24",
+            "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/Assets/Scripts/Vehicles/VehicleTuning.cs#L39-L51"
+          ]
+        },
+        {
+          "path": "ThirdPartyNotices.md",
+          "url": "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/ThirdPartyNotices.md",
+          "http": 200,
+          "sha256": "cc23b3c2b5288cdb57bbffeb60de6604f56312f710fcb7df7d8b4bac5f9c31c7",
+          "lines": 42,
+          "ranges": "1-10,22-30",
+          "links": [
+            "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/ThirdPartyNotices.md#L1-L10",
+            "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/ThirdPartyNotices.md#L22-L30"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/README.md",
+          "http": 200,
+          "sha256": "fd3aec7fd9f1022010733429bc74c9f5c41750b37f9b3646430e13cfff15336c",
+          "lines": 107,
+          "ranges": "8-14,37",
+          "links": [
+            "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/README.md#L8-L14",
+            "https://github.com/DeveloperWilliams/coastline-rush/blob/5017b15f6ffb1deb80e549df7c55cf1437961ce7/README.md#L37"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-303",
+      "title": "Racing Game",
+      "kind": "demo",
+      "loop": "drift",
+      "source": "pmndrs/racing-game",
+      "owner": "pmndrs",
+      "version": "7816a5d954b75e6ad853ae4e4f0cbbd628072643",
+      "url": "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/models/vehicle/Vehicle.tsx#L60-L80",
+      "engine": "Web",
+      "symbol": "Vehicle / Chassis / store",
+      "observed": "固定新版的增压容量 100。向前加速时增压把目标驱动力幅值乘 1.5。仅按增压也会每渲染帧扣 1。速度模达到 88 时切断动力。",
+      "decision": "留增压给出弯，还是提前用掉。",
+      "limit": "作者以演示项目发布。速度为内部量，88 并非 km/h。不可把渲染帧当秒。资产未逐项核权。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/LICENSE.md",
+          "http": 200,
+          "sha256": "dbfc837816301db3290d6feba54b00172a787fd63e2a602332de052b01ce9d87",
+          "lines": 9
+        }
+      },
+      "files": [
+        {
+          "path": "src/models/vehicle/Vehicle.tsx",
+          "url": "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/models/vehicle/Vehicle.tsx",
+          "http": 200,
+          "sha256": "7e74015b9a1ba09cc99ce41e0c29842d86a483383ccf7c84045affa64235166d",
+          "lines": 138,
+          "ranges": "60-80",
+          "links": [
+            "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/models/vehicle/Vehicle.tsx#L60-L80"
+          ]
+        },
+        {
+          "path": "src/models/vehicle/Chassis.tsx",
+          "url": "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/models/vehicle/Chassis.tsx",
+          "http": 200,
+          "sha256": "5c145b835874a382386bbd4f4eaac8db3dbea1b28ab62f05f233add918678fe4",
+          "lines": 167,
+          "ranges": "96-102",
+          "links": [
+            "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/models/vehicle/Chassis.tsx#L96-L102"
+          ]
+        },
+        {
+          "path": "src/store.ts",
+          "url": "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/store.ts",
+          "http": 200,
+          "sha256": "5233edd3158fa4aeb1a89ee71b9bb8679c675b628e1832243beabbf107f627db",
+          "lines": 257,
+          "ranges": "17-30,104-116,178-204,242-245",
+          "links": [
+            "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/store.ts#L17-L30",
+            "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/store.ts#L104-L116",
+            "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/store.ts#L178-L204",
+            "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/store.ts#L242-L245"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/README.md",
+          "http": 200,
+          "sha256": "6019116ce35e14aaee8e739f66a6cf9f603628ac71c65d6126345e0d966f8e21",
+          "lines": 19,
+          "ranges": "5-9",
+          "links": [
+            "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/README.md#L5-L9"
+          ]
+        },
+        {
+          "path": "src/ui/Checkpoint.tsx",
+          "url": "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/ui/Checkpoint.tsx",
+          "http": 200,
+          "sha256": "50ce3ea62afffb26632fd6f5d6f45305d7a7fbdfccfe33c81e94846e4f61f263",
+          "lines": 30,
+          "ranges": "7-23",
+          "links": [
+            "https://github.com/pmndrs/racing-game/blob/7816a5d954b75e6ad853ae4e4f0cbbd628072643/src/ui/Checkpoint.tsx#L7-L23"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "X + 固定实现"
+    },
+    {
+      "id": "loop-306",
+      "title": "Neon Racer",
+      "kind": "game",
+      "loop": "drift",
+      "source": "pinchasVaknin/neon-racer",
+      "owner": "pinchasVaknin",
+      "version": "090f15b90c24cddca58c92e3665cc4a8418ab7a2",
+      "url": "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/Code/NeonRacer/Runtime/Vehicle/DriftSystem.cs#L47-L80",
+      "engine": "Unity",
+      "symbol": "DriftSystem / GameConfig",
+      "observed": "绑定配置下速度绝对值超过极速的 0.42，转向幅度超过 0.15，并满足手刹或刹车条件才进漂。持续时间在 0.45、1.1、2 秒处分档，离漂时兑现。",
+      "decision": "提前收住拿小奖励还是延迟离漂冲下一档。",
+      "limit": "无配置时存在 0.32 回退值。限速增益不等于瞬时提速。外部车型排除。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/LICENSE",
+          "http": 200,
+          "sha256": "c0b28e873fae08a71f3416eb45250431b0b916068879dff574baaf2bc1a33b1e",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/Code/NeonRacer/Runtime/Vehicle/DriftSystem.cs",
+          "url": "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/Code/NeonRacer/Runtime/Vehicle/DriftSystem.cs",
+          "http": 200,
+          "sha256": "f4e46b225cafc9f690a405f9a09169e999f35b2a225267d4e19e250be83953ff",
+          "lines": 107,
+          "ranges": "47-80,84-94,24-34",
+          "links": [
+            "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/Code/NeonRacer/Runtime/Vehicle/DriftSystem.cs#L47-L80",
+            "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/Code/NeonRacer/Runtime/Vehicle/DriftSystem.cs#L84-L94",
+            "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/Code/NeonRacer/Runtime/Vehicle/DriftSystem.cs#L24-L34"
+          ]
+        },
+        {
+          "path": "Assets/Code/NeonRacer/Runtime/Data/GameConfig.cs",
+          "url": "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/Code/NeonRacer/Runtime/Data/GameConfig.cs",
+          "http": 200,
+          "sha256": "0c0b82d79e32f82ca010c9904f2516b8522b997e4aa4ebe719215f8b41d14c7e",
+          "lines": 84,
+          "ranges": "48-61",
+          "links": [
+            "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/Code/NeonRacer/Runtime/Data/GameConfig.cs#L48-L61"
+          ]
+        },
+        {
+          "path": "Assets/Code/NeonRacer/Runtime/Vehicle/CarController.cs",
+          "url": "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/Code/NeonRacer/Runtime/Vehicle/CarController.cs",
+          "http": 200,
+          "sha256": "53ae42501c07f97327c439bc22c3b7aa984b3289c3f9b2e8ea64435c51e85967",
+          "lines": 363,
+          "ranges": "126-154,197",
+          "links": [
+            "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/Code/NeonRacer/Runtime/Vehicle/CarController.cs#L126-L154",
+            "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/Code/NeonRacer/Runtime/Vehicle/CarController.cs#L197"
+          ]
+        },
+        {
+          "path": "Assets/NeonRacer/GameData/GameConfig.asset",
+          "url": "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/NeonRacer/GameData/GameConfig.asset",
+          "http": 200,
+          "sha256": "51eac8c5796c0e28e026142874abe5997a324a9ca494af6517b47c8e29dba6cc",
+          "lines": 54,
+          "ranges": "32-37",
+          "links": [
+            "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/Assets/NeonRacer/GameData/GameConfig.asset#L32-L37"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/README.md",
+          "http": 200,
+          "sha256": "763584f762c80018c694e0f9cdd7ba1756aea694de5af4143d9f3ae988bb3aa5",
+          "lines": 324,
+          "ranges": "115-123,308-314",
+          "links": [
+            "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/README.md#L115-L123",
+            "https://github.com/pinchasVaknin/neon-racer/blob/090f15b90c24cddca58c92e3665cc4a8418ab7a2/README.md#L308-L314"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-307",
+      "title": "vroom",
+      "kind": "game",
+      "loop": "drift",
+      "source": "ryouze/vroom",
+      "owner": "ryouze",
+      "version": "398a387ea6827765228aa6226307de8d4e3580f0",
+      "url": "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/src/game/entities.cpp#L510-L546",
+      "engine": "C++ / SFML",
+      "symbol": "entities / lateral velocity",
+      "observed": "横向滑速绝对值 w 与总速 v 均严格大于 50 px/s 才计漂移分。每秒 100×min(v/100,2)×w/(v+1)，在 200 和 100 下约 99.50 分/秒。",
+      "decision": "把车甩得更开来换分，还是回正保线路。",
+      "limit": "采用衰减前横速。注释的前向速度与实际总速不同。Kenney、音效和图标另审。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/LICENSE",
+          "http": 200,
+          "sha256": "a2994d93d3abdb5cfec0bd83197266491950ec6bd29b8d18e0b5bec682d0ba17",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/game/entities.cpp",
+          "url": "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/src/game/entities.cpp",
+          "http": 200,
+          "sha256": "d123cc3f512ef14f8a25d9004a774aaaa9d6c58c5c53eb79ef76dd7c5d0fe63f",
+          "lines": 670,
+          "ranges": "510-546,134,453-470",
+          "links": [
+            "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/src/game/entities.cpp#L510-L546",
+            "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/src/game/entities.cpp#L134",
+            "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/src/game/entities.cpp#L453-L470"
+          ]
+        },
+        {
+          "path": "src/game/entities.hpp",
+          "url": "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/src/game/entities.hpp",
+          "http": 200,
+          "sha256": "afab03fabde593e0bff75f8e09f8cc8e838ae1a5ffd36a88e9166009d04f9176",
+          "lines": 597,
+          "ranges": "100",
+          "links": [
+            "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/src/game/entities.hpp#L100"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/README.md",
+          "http": 200,
+          "sha256": "55f445f26ce8d7412cea05d13119f420e8331bbf849f3db5f7c109213285ea63",
+          "lines": 182,
+          "ranges": "45,158-179",
+          "links": [
+            "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/README.md#L45",
+            "https://github.com/ryouze/vroom/blob/398a387ea6827765228aa6226307de8d4e3580f0/README.md#L158-L179"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-308",
+      "title": "Rally Racer",
+      "kind": "game",
+      "loop": "drift",
+      "source": "Jorge-Barbosa1/unity-racing-game",
+      "owner": "Jorge-Barbosa1",
+      "version": "1ba783f4574d6aae7e9245bd461ea0a3fd685f03",
+      "url": "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Scripts/PlayerController.cs#L76-L117",
+      "engine": "Unity",
+      "symbol": "PlayerController / Player.prefab",
+      "observed": "舵角曲线读取右后轮转速乘周长除 60 的轮缘速度，负油门会反号，再限于 ±30°。车身速度乘 3.6 仅用于显示。",
+      "decision": "是否降速再转向，避免误判倒车反向。",
+      "limit": "预制曲线有切线，不能当直线。Level1 有覆盖值。赛道、EasyRoads3D、录音和字体排除。",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/LICENSE",
+          "http": 200,
+          "sha256": "94890b5c1a15efc9e7351c8a8d4b77b96b6529186b51a133ac8d19688936ee7f",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/Scripts/PlayerController.cs",
+          "url": "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Scripts/PlayerController.cs",
+          "http": 200,
+          "sha256": "1a7aeaab1af62c501c12123ed6e12dab7056e096935665382a3c697e8abb8921",
+          "lines": 211,
+          "ranges": "76-117,151-159,49,62-71",
+          "links": [
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Scripts/PlayerController.cs#L76-L117",
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Scripts/PlayerController.cs#L151-L159",
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Scripts/PlayerController.cs#L49",
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Scripts/PlayerController.cs#L62-L71"
+          ]
+        },
+        {
+          "path": "Assets/Player.prefab",
+          "url": "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Player.prefab",
+          "http": 200,
+          "sha256": "f42c3eebd4bcecb50fb4fb3d380e12723a07c17c783a4ea49ce3f0f7b9ca808d",
+          "lines": 2105,
+          "ranges": "267-287",
+          "links": [
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Player.prefab#L267-L287"
+          ]
+        },
+        {
+          "path": "Assets/Player.prefab.meta",
+          "url": "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Player.prefab.meta",
+          "http": 200,
+          "sha256": "cde6bd32d14406eab54af56a1cc5b6c9d3969140f5609ddaaa79fc1f22123228",
+          "lines": 7,
+          "ranges": "2",
+          "links": [
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Player.prefab.meta#L2"
+          ]
+        },
+        {
+          "path": "Assets/Levels/Level1.unity",
+          "url": "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Levels/Level1.unity",
+          "http": 200,
+          "sha256": "c0b35642ea36a2134ff797f30e7c8d060957459211c40539de4515da94eba277",
+          "lines": 3466,
+          "ranges": "391-405,1523-1540",
+          "links": [
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Levels/Level1.unity#L391-L405",
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/Assets/Levels/Level1.unity#L1523-L1540"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/README.md",
+          "http": 200,
+          "sha256": "4318479df5417db2c47d9077101f1c40724ce27c7814f0d8edacd49359ff9787",
+          "lines": 51,
+          "ranges": "3-5,15,22",
+          "links": [
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/README.md#L3-L5",
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/README.md#L15",
+            "https://github.com/Jorge-Barbosa1/unity-racing-game/blob/1ba783f4574d6aae7e9245bd461ea0a3fd685f03/README.md#L22"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-269",
+      "title": "StepMania",
+      "kind": "game",
+      "loop": "perform",
+      "source": "stepmania/stepmania",
+      "owner": "stepmania",
+      "version": "8ab7c7fab937acc684392b909b6b30b47d9a8c7b",
+      "url": "https://github.com/stepmania/stepmania/blob/8ab7c7fab937acc684392b909b6b30b47d9a8c7b/src/Player.cpp#L105-L124",
+      "engine": "C++",
+      "symbol": "TimingWindowSeconds",
+      "observed": "固定上游 W1 到 W5 默认半窗为 22.5、45、90、135、180 ms，比例 1、附加值 0。谱面时间差除播放速率，再以绝对值从最严档判断，包含边界。",
+      "decision": "宁可早点保命中还是贴拍争高档。",
+      "limit": "通过移植作者原帖追到旧版本。歌曲、编解码器与构建产物不在源码许可推论内。",
+      "license": {
+        "code": "MIT，见许可汇编与 README",
+        "evidence": {
+          "path": "Docs/Licenses.txt",
+          "url": "https://github.com/stepmania/stepmania/blob/8ab7c7fab937acc684392b909b6b30b47d9a8c7b/Docs/Licenses.txt",
+          "http": 200,
+          "sha256": "55190c67cef13e6647f7f8433a94256c9e77676a236abcc25594546879fc8b74",
+          "lines": 150
+        }
+      },
+      "files": [
+        {
+          "path": "src/Player.cpp",
+          "url": "https://github.com/stepmania/stepmania/blob/8ab7c7fab937acc684392b909b6b30b47d9a8c7b/src/Player.cpp",
+          "http": 200,
+          "sha256": "69c80bc9309f58bd41d16fcb4f0318a65871e3bed8d09b6839f680035374c662",
+          "lines": 3384,
+          "ranges": "105-124,145-147,226-232,2166-2174,2207-2215",
+          "links": [
+            "https://github.com/stepmania/stepmania/blob/8ab7c7fab937acc684392b909b6b30b47d9a8c7b/src/Player.cpp#L105-L124",
+            "https://github.com/stepmania/stepmania/blob/8ab7c7fab937acc684392b909b6b30b47d9a8c7b/src/Player.cpp#L145-L147",
+            "https://github.com/stepmania/stepmania/blob/8ab7c7fab937acc684392b909b6b30b47d9a8c7b/src/Player.cpp#L226-L232",
+            "https://github.com/stepmania/stepmania/blob/8ab7c7fab937acc684392b909b6b30b47d9a8c7b/src/Player.cpp#L2166-L2174",
+            "https://github.com/stepmania/stepmania/blob/8ab7c7fab937acc684392b909b6b30b47d9a8c7b/src/Player.cpp#L2207-L2215"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/stepmania/stepmania/blob/8ab7c7fab937acc684392b909b6b30b47d9a8c7b/README.md",
+          "http": 200,
+          "sha256": "a9df608a0a2de6b489f427c44cf17a7ba1a681496fac69ccf02417f26238215d",
+          "lines": 45,
+          "ranges": "43-45",
+          "links": [
+            "https://github.com/stepmania/stepmania/blob/8ab7c7fab937acc684392b909b6b30b47d9a8c7b/README.md#L43-L45"
+          ]
+        }
+      ],
+      "aliases": [
+        "retronx-team/stepmania-nx"
+      ],
+      "evidenceLevel": "X + 固定实现"
+    },
+    {
+      "id": "loop-270",
+      "title": "Quaver",
+      "kind": "game",
+      "loop": "perform",
+      "source": "Quaver/Quaver",
+      "owner": "Quaver",
+      "version": "968c1e5b24ee8e591c6d9e5709a83dadf426519b",
+      "url": "https://github.com/Quaver/Quaver/blob/968c1e5b24ee8e591c6d9e5709a83dadf426519b/Quaver.Shared/Screens/Gameplay/Rulesets/Keys/HitObjects/HitObjectManagerKeys.cs#L666-L707",
+      "engine": "C#",
+      "symbol": "ScoreMissedReleases",
+      "observed": "各轨维护长音队列。释放窗口取 Okay 档时宽乘释放倍率。音频偏移取整后严格超过音尾加时宽才出队，用配置的错过释放判定记录。",
+      "decision": "同时处理邻轨起拍和本轨释放。",
+      "limit": "沿用内部时间刻度，不推固定毫秒或固定惩罚。谱面、皮肤、音乐排除。",
+      "license": {
+        "code": "MPL-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Quaver/Quaver/blob/968c1e5b24ee8e591c6d9e5709a83dadf426519b/LICENSE",
+          "http": 200,
+          "sha256": "4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1",
+          "lines": 373
+        }
+      },
+      "files": [
+        {
+          "path": "Quaver.Shared/Screens/Gameplay/Rulesets/Keys/HitObjects/HitObjectManagerKeys.cs",
+          "url": "https://github.com/Quaver/Quaver/blob/968c1e5b24ee8e591c6d9e5709a83dadf426519b/Quaver.Shared/Screens/Gameplay/Rulesets/Keys/HitObjects/HitObjectManagerKeys.cs",
+          "http": 200,
+          "sha256": "282472a969ac9d32f111df9677185b655a25f8d801f4a658b6dcf3ef97068da6",
+          "lines": 822,
+          "ranges": "666-707,486-489",
+          "links": [
+            "https://github.com/Quaver/Quaver/blob/968c1e5b24ee8e591c6d9e5709a83dadf426519b/Quaver.Shared/Screens/Gameplay/Rulesets/Keys/HitObjects/HitObjectManagerKeys.cs#L666-L707",
+            "https://github.com/Quaver/Quaver/blob/968c1e5b24ee8e591c6d9e5709a83dadf426519b/Quaver.Shared/Screens/Gameplay/Rulesets/Keys/HitObjects/HitObjectManagerKeys.cs#L486-L489"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "单文件实现"
+    },
+    {
+      "id": "loop-271",
+      "title": "UltraStar Deluxe",
+      "kind": "game",
+      "loop": "perform",
+      "source": "UltraStar-Deluxe/USDX",
+      "owner": "UltraStar-Deluxe",
+      "version": "c79ca8ca4afe0a6b23f26215140b6f30316ed806",
+      "url": "https://github.com/UltraStar-Deluxe/USDX/blob/c79ca8ca4afe0a6b23f26215140b6f30316ed806/src/base/UMusic.pas#L77-L82",
+      "engine": "Pascal",
+      "symbol": "TNoteType / ScoreFactor",
+      "observed": "五类音符权重依枚举为 0、1、2、1、2，即自由段为 0，普通与说唱为 1，对应高权重段为 2。",
+      "decision": "舍掉低权重片段争取关键拍。",
+      "limit": "权重表不能推出最终分数。音频、歌词与字体排除。",
+      "license": {
+        "code": "GPL-2.0-or-later",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/UltraStar-Deluxe/USDX/blob/c79ca8ca4afe0a6b23f26215140b6f30316ed806/LICENSE",
+          "http": 200,
+          "sha256": "c03cea027b4b40e4402fabd08557736727ec3d5bc54ad64ab6472de432198cad",
+          "lines": 340
+        }
+      },
+      "files": [
+        {
+          "path": "src/base/UMusic.pas",
+          "url": "https://github.com/UltraStar-Deluxe/USDX/blob/c79ca8ca4afe0a6b23f26215140b6f30316ed806/src/base/UMusic.pas",
+          "http": 200,
+          "sha256": "789e0326c9ccffb0519f6e79ec7c4ea6ae768fc67fabca20e06d6918d070eff0",
+          "lines": 1691,
+          "ranges": "77-82,50,8-10",
+          "links": [
+            "https://github.com/UltraStar-Deluxe/USDX/blob/c79ca8ca4afe0a6b23f26215140b6f30316ed806/src/base/UMusic.pas#L77-L82",
+            "https://github.com/UltraStar-Deluxe/USDX/blob/c79ca8ca4afe0a6b23f26215140b6f30316ed806/src/base/UMusic.pas#L50",
+            "https://github.com/UltraStar-Deluxe/USDX/blob/c79ca8ca4afe0a6b23f26215140b6f30316ed806/src/base/UMusic.pas#L8-L10"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "单文件实现"
+    },
+    {
+      "id": "loop-272",
+      "title": "Performous",
+      "kind": "game",
+      "loop": "perform",
+      "source": "performous/performous",
+      "owner": "performous",
+      "version": "4944426f17289e178e3b1d70952ebc01b39f58e4",
+      "url": "https://github.com/performous/performous/blob/4944426f17289e178e3b1d70952ebc01b39f58e4/game/vocalengine.cc#L17-L44",
+      "engine": "C++",
+      "symbol": "vocalengine / score_addition",
+      "observed": "按歌曲步推进，检测到音高时将同一增量累计到总分、当前音符分和乐句分。能量按重叠时长 d 乘以 0.05 的 d 次幂，再与新响应取大。",
+      "decision": "延长已有动作保住连续响应，还是切换到下一句。",
+      "limit": "只抽象区间反馈。d 沿用歌曲内部时轴，未采集音频。音乐和第三方许可排除。",
+      "license": {
+        "code": "GPL-2.0-or-later",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/performous/performous/blob/4944426f17289e178e3b1d70952ebc01b39f58e4/LICENSE.md",
+          "http": 200,
+          "sha256": "d7584b35c1608179f6e8cb78d2ee0592bf7a3a623d268bf89432c4158982c81a",
+          "lines": 347
+        }
+      },
+      "files": [
+        {
+          "path": "game/vocalengine.cc",
+          "url": "https://github.com/performous/performous/blob/4944426f17289e178e3b1d70952ebc01b39f58e4/game/vocalengine.cc",
+          "http": 200,
+          "sha256": "2ceaa3a22f025cf3c9d2ee4d4f61c985ab64c53318d38656b82c26b7d89164ef",
+          "lines": 83,
+          "ranges": "17-44",
+          "links": [
+            "https://github.com/performous/performous/blob/4944426f17289e178e3b1d70952ebc01b39f58e4/game/vocalengine.cc#L17-L44"
+          ]
+        },
+        {
+          "path": "LICENSE.md",
+          "url": "https://github.com/performous/performous/blob/4944426f17289e178e3b1d70952ebc01b39f58e4/LICENSE.md",
+          "http": 200,
+          "sha256": "d7584b35c1608179f6e8cb78d2ee0592bf7a3a623d268bf89432c4158982c81a",
+          "lines": 347,
+          "ranges": "4-6",
+          "links": [
+            "https://github.com/performous/performous/blob/4944426f17289e178e3b1d70952ebc01b39f58e4/LICENSE.md#L4-L6"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    },
+    {
+      "id": "loop-273",
+      "title": "YARG",
+      "kind": "game",
+      "loop": "perform",
+      "source": "YARC-Official/YARG",
+      "owner": "YARC-Official",
+      "version": "f5bfbe6996b4af35722d4204a93c6cc5c8f52a45",
+      "url": "https://github.com/YARC-Official/YARG/blob/f5bfbe6996b4af35722d4204a93c6cc5c8f52a45/Assets/Script/Gameplay/GameManager.cs#L968-L991",
+      "engine": "Unity",
+      "symbol": "PAUSE_REWIND_LENGTH / PauseInfo",
+      "observed": "暂停回退常量 1 秒。20 秒歌曲时间的滑窗内若按暂停次数计算的回退超过 3 秒则成绩无效，恰为 3 秒不超。",
+      "decision": "反复练习一句，或保留正式成绩资格。",
+      "limit": "常量不等于每次实际回退量。网页端不应照搬为暂停惩罚，曲谱、音轨及插件排除。",
+      "license": {
+        "code": "LGPL v3 文本",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/YARC-Official/YARG/blob/f5bfbe6996b4af35722d4204a93c6cc5c8f52a45/LICENSE",
+          "http": 200,
+          "sha256": "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b",
+          "lines": 165
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/Script/Gameplay/GameManager.cs",
+          "url": "https://github.com/YARC-Official/YARG/blob/f5bfbe6996b4af35722d4204a93c6cc5c8f52a45/Assets/Script/Gameplay/GameManager.cs",
+          "http": 200,
+          "sha256": "eeacd7b23700884113e31bcd29a8943d40cf0b425f121b4e4fef1d769c74d064",
+          "lines": 1051,
+          "ranges": "968-991,41-43,420-426",
+          "links": [
+            "https://github.com/YARC-Official/YARG/blob/f5bfbe6996b4af35722d4204a93c6cc5c8f52a45/Assets/Script/Gameplay/GameManager.cs#L968-L991",
+            "https://github.com/YARC-Official/YARG/blob/f5bfbe6996b4af35722d4204a93c6cc5c8f52a45/Assets/Script/Gameplay/GameManager.cs#L41-L43",
+            "https://github.com/YARC-Official/YARG/blob/f5bfbe6996b4af35722d4204a93c6cc5c8f52a45/Assets/Script/Gameplay/GameManager.cs#L420-L426"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/YARC-Official/YARG/blob/f5bfbe6996b4af35722d4204a93c6cc5c8f52a45/README.md",
+          "http": 200,
+          "sha256": "1de3f82059695b497170254081c5592c08cb6e2fbcf905c41956558fe9001255",
+          "lines": 238,
+          "ranges": "1-8",
+          "links": [
+            "https://github.com/YARC-Official/YARG/blob/f5bfbe6996b4af35722d4204a93c6cc5c8f52a45/README.md#L1-L8"
+          ]
+        }
+      ],
+      "aliases": [],
+      "evidenceLevel": "固定实现 + 辅证"
+    }
+  ],
+  "xPosts": [
+    {
+      "url": "https://x.com/p__sam/status/1166417328046792706",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fp__sam%2Fstatus%2F1166417328046792706",
+      "http": 200,
+      "author": "🅿️ ＳＡＭ",
+      "profile": "https://x.com/p__sam",
+      "date": "August 27, 2019",
+      "bodySha256": "f0ca4808ce06f186fc22bbd2e5d31847c1fcf3e2285b9293666a2491dfa8cb00",
+      "redirect": {
+        "from": "https://t.co/lwI9NSwydb",
+        "http": 301,
+        "to": "https://github.com/retronx-team/stepmania-nx/releases"
+      },
+      "id": "loop-269",
+      "context": "移植作者自述，链接抵达移植项目发行列表。同日 v5.1-nx1 引用上游版本，判定文件字节相同。",
+      "port": {
+        "source": "retronx-team/stepmania-nx",
+        "version": "7142d8caaa0939b03a10a8f5c6b846fc437d8a0d",
+        "files": [
+          {
+            "path": "stepmania/.gitrepo",
+            "url": "https://github.com/retronx-team/stepmania-nx/blob/7142d8caaa0939b03a10a8f5c6b846fc437d8a0d/stepmania/.gitrepo",
+            "http": 200,
+            "sha256": "5b3cdaa44594d8359186f8b54ae1dfddfdde6b997f994148a794ecb7d5d4d6d8",
+            "lines": 12,
+            "ranges": "6-9",
+            "links": [
+              "https://github.com/retronx-team/stepmania-nx/blob/7142d8caaa0939b03a10a8f5c6b846fc437d8a0d/stepmania/.gitrepo#L6-L9"
+            ]
+          },
+          {
+            "path": "stepmania/src/Player.cpp",
+            "url": "https://github.com/retronx-team/stepmania-nx/blob/7142d8caaa0939b03a10a8f5c6b846fc437d8a0d/stepmania/src/Player.cpp",
+            "http": 200,
+            "sha256": "69c80bc9309f58bd41d16fcb4f0318a65871e3bed8d09b6839f680035374c662",
+            "lines": 3384,
+            "ranges": "105-124",
+            "links": [
+              "https://github.com/retronx-team/stepmania-nx/blob/7142d8caaa0939b03a10a8f5c6b846fc437d8a0d/stepmania/src/Player.cpp#L105-L124"
+            ]
+          }
+        ],
+        "release": "https://github.com/retronx-team/stepmania-nx/releases/tag/v5.1-nx1"
+      }
+    },
+    {
+      "url": "https://x.com/0xca0a/status/1399292087439405064",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2F0xca0a%2Fstatus%2F1399292087439405064",
+      "http": 200,
+      "author": "☄︎",
+      "profile": "https://x.com/0xca0a",
+      "date": "May 31, 2021",
+      "bodySha256": "bbabfbace93ddda249845425f7cd06e243c9ae7abe92fc899989b5e8e48e75a7",
+      "redirect": {
+        "from": "https://t.co/NfvTKGDGKz",
+        "http": 301,
+        "to": "https://github.com/pmndrs/racing-game"
+      },
+      "id": "loop-303",
+      "context": "原帖声明将赛车演示开放共创。只核对现存固定修订，不能当成发帖当日参数。"
+    }
+  ]
+}

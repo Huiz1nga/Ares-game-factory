@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline' data:;img-src data:;connect-src 'none';base-uri 'none'">
+<title>雪峰巡灯 · 什么时候松手</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#10212f;--line:#2a4253;--hint:#a5becb;--mint:#adf2cb;--sun:#ffcf80}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#183347,transparent 70%),#081520;min-height:100dvh;color:#f3f8fa;font:15px/1.52 "Microsoft YaHei UI",system-ui,sans-serif}
+main{width:min(1160px,94vw);margin:auto;padding:clamp(12px,3vh,32px) 0}
+button{font:inherit;font-weight:650;border:1px solid transparent;border-radius:12px;min-height:46px;padding:9px 15px;background:#21394a;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.57}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+button:enabled:hover{filter:brightness(1.13)}
+button[data-held]{box-shadow:inset 0 0 0 3px white;background:#64cbb7!important}
+header,.brand,.line,.rail,.controls,.meta,.modes,.heading{display:flex;align-items:center;gap:10px}
+header,.line,.rail,.heading,.meta{justify-content:space-between}
+header{color:var(--hint);font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;color:white;font-weight:700}
+.brand svg{width:24px;color:var(--sun)}
+.brand span{font-weight:500;font-size:14px;color:var(--hint)}
+h1{font-size:clamp(26px,3vw,38px);letter-spacing:.01em;margin:0}
+h2{font-size:18px;margin:0}
+.heading{padding:18px 0}
+.heading p{margin:2px 0 0;color:#c3d2dc}
+.modes{background:#08141d;padding:4px;border:1px solid var(--line);border-radius:16px;gap:2px}
+.modes button{background:none;color:#b4cbd5;min-width:88px}
+.modes [aria-pressed=true]{color:var(--mint);background:#193b3e}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#152b3d}
+#zone{padding:14px 4px 12px;font-variant-numeric:tabular-nums}
+#cue{font-size:18px;color:var(--mint);font-weight:700}
+#seconds{color:var(--sun);white-space:nowrap}
+.track{height:10px;border-radius:9px;position:relative;margin:10px 0 6px;background:#355064}
+#range{height:100%;position:absolute;background:repeating-linear-gradient(115deg,#62d6b0 0,#62d6b0 6px,#91ebc7 6px,#91ebc7 10px);border-radius:8px}
+#needle{position:absolute;top:50%;width:9px;height:24px;transform:translate(-50%,-50%);border:2px solid #142230;background:var(--sun);box-shadow:0 0 0 1px #ffdfab;border-radius:6px}
+.rail,.meta,small{font-size:13px;color:var(--hint)}
+.rail b{font-weight:500;color:#9edbcb}
+.controls{gap:10px}
+.controls button{min-height:58px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hold,.fix{flex:1;background:var(--mint);color:#102733}
+#back{background:#b9def8}
+#retry{font-size:15px;padding-inline:20px}
+[hidden]{display:none!important}
+aside{background:#102330;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+aside p{margin:0;color:var(--hint);font-size:14px}
+#first{font:650 16px system-ui;color:var(--sun)}
+#detail{min-height:44px;color:#ecf2f4}
+.record{border-radius:12px;background:#0b1b28;padding:14px;border:1px solid transparent}
+.record.active{border-color:#528a85;background:#112e34}
+.record b{font-size:16px}
+.record strong{color:var(--sun);font-size:14px}
+.record strong.good{color:var(--mint)}
+.record small{display:block;margin-top:4px;min-height:20px;font-variant-numeric:tabular-nums}
+#compare{border:1px solid #3a6374;background:transparent;color:#cdf3f9}
+#download{margin-top:auto;background:#dceeff;color:#102433}
+#note{font-size:13px}
+.meta{align-items:start;gap:16px;margin-top:16px}
+.meta span:last-child{text-align:right}
+@media(max-width:900px){
+main{width:min(660px,94vw);padding-top:12px}
+.grid{grid-template-columns:minmax(0,1fr);gap:14px}
+.heading{padding:14px 0}
+.heading p{font-size:13px}
+.modes button{min-width:60px;padding-inline:10px}
+aside{display:grid;grid-template-columns:1fr 1fr;padding:14px;gap:10px}
+aside>.line,aside>p{grid-column:1/-1}
+#detail{min-height:22px}
+.record{padding:9px}
+.record small{font-size:12px}
+aside button{font-size:14px;padding:7px}
+#download{margin-top:0}
+.meta{font-size:12px;margin:10px 0;display:block}
+.meta span{display:block;text-align:left!important}
+}
+@media(max-width:560px){
+main{width:94vw}
+header{padding-bottom:8px;font-size:12px}
+.brand{font-size:15px;gap:6px}.brand span{font-size:12px}
+.brand svg{width:20px}
+.heading{padding:10px 0;display:grid;grid-template-columns:auto auto;gap:4px}
+.heading>div:first-child{display:contents}
+h1{font-size:22px}
+.heading p{grid-row:2;grid-column:1/-1;margin:0}
+.modes{grid-column:2;grid-row:1;justify-self:end;padding:2px}
+.modes button{font-size:14px;min-height:44px;min-width:52px;padding:5px 9px}
+canvas{border-radius:12px}
+#zone{padding:8px 4px}
+#cue{font-size:15px}
+#seconds{font-size:14px}
+.rail{font-size:12px}
+.controls{gap:6px}
+.controls button{min-height:50px;padding:6px;font-size:16px}
+#retry{font-size:14px;padding:6px 10px}
+.grid{gap:10px}
+aside{padding:10px;gap:7px}
+h2{font-size:16px}
+#first{font-size:14px}
+#detail{font-size:13px;min-height:39px}
+.record{padding:7px}
+.record .line{flex-wrap:wrap;gap:3px}
+.record b,.record strong{font-size:13px}
+.record small{line-height:1.4;white-space:pre-line;min-height:34px}
+#note{font-size:12px}
+}
+@media(max-width:355px){h1{font-size:19px}.brand span{display:none}aside button{font-size:13px}.controls button{font-size:14px}.heading p{font-size:12px}.modes button{min-width:46px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 8V5a4 4 0 0 1 8 0v3M2 10l5-3h10l5 3M5 11l2 13h10l2-13M4 27h16"/><path d="m12 13 2 5-2 3-2-3z" fill="currentColor"/></svg>雪峰巡灯 <span>／ 练习场</span></div>
+<span>雪岭　·　第 1 盏 / 5</span>
+</header>
+<div class="heading"><div><h1>什么时候松手？</h1><p>按住向前冲，黄线进入绿区就松手，等脚步停稳。</p></div>
+<div class="modes" aria-label="当前手感"><button data-feel="flow">平顺</button><button data-feel="weight">惯性</button></div></div>
+<div class="grid">
+<section>
+<canvas width="960" height="540" aria-label="雪岭第一盏营灯"></canvas>
+<div id="zone">
+<div class="line"><span id="cue" role="status">准备山路…</span><span id="seconds">0.00 秒</span></div>
+<div class="track"><div id="range"></div><i id="needle"></i></div>
+<div class="rail"><span>偏早</span><b id="band"></b><span>偏晚</span></div>
+</div>
+<div class="controls">
+<button id="hold" data-mask="20" disabled>按住向前冲 ↑</button>
+<button class="fix" id="ahead" data-mask="4" hidden>↑ 往前走</button>
+<button class="fix" id="back" data-mask="8" hidden>↓ 往回走</button>
+<button id="retry" disabled>重新试</button>
+</div>
+</section>
+<aside>
+<div class="line"><h2>第一次松手</h2><span id="first">等你试一次</span></div>
+<p id="detail" aria-live="polite">先在金灯旁停下。松手后还能滑一段，错过了可以走回来。</p>
+<div class="record" data-log="flow"><div class="line"><b>平顺</b><strong></strong></div><small></small></div>
+<div class="record" data-log="weight"><div class="line"><b>惯性</b><strong></strong></div><small></small></div>
+<button id="compare" disabled>用惯性重放</button>
+<button id="download" disabled>下载平顺可改版 ↓</button>
+<p id="note">可改版从同一段山路接手，不带练习记录。改设置后从头开始。</p>
+</aside>
+</div>
+<div class="meta"><span>键盘按住 ↑ 或空格。补救时按 ↑ 或 ↓ 小步走。手机直接按住按钮。</span>
+<span>同一条路、相同前段操作。手感影响起步，两档接手位置前后相差约 7 厘米。</span></div>
+</main>
+<script type="module">
+import {lesson} from /*LESSON*/""
+const {packs,prefix}=/*PACKS*/null
+const $=x=>document.querySelector(x),all=x=>[...document.querySelectorAll(x)]
+const ctx=$('canvas').getContext('2d',{alpha:false})
+const create={}
+for(const [key,pack] of Object.entries(packs)){
+  const src=pack.html.match(/import \{createScene\} from "([^"]+)"/)[1]
+  create[key]=(await import(src)).createScene
+}
+const names={flow:'平顺',weight:'惯性'}
+const busy=p=>p==='held'||p==='coast'
+let feel='flow',trial,origin,history={},saved=0,replay=false,holder='',clock=0,elapsed=0,anim=0
+const other=()=>feel==='flow'?'weight':'flow'
+const fmt=t=>(t/60).toFixed(2)+' 秒'
+function setText(selector,text){
+  const el=$(selector)
+  if(el.textContent!==text)el.textContent=text
+}
+function display(){
+  const {phase,steps,first,last,s,attempt,mask}=trial.read()
+  // A settled attempt may have no subsequent animation frame.
+  if(first&&!history[feel])history[feel]=first
+  if(first&&!saved){saved=first.steps;origin=feel}
+  const [a,b]=packs[feel].window
+  const locked=busy(phase),correction=attempt>1||phase==='miss'
+  const meter=correction?first.steps:steps
+  $('#needle').style.left=Math.min(100,meter/90*100)+'%'
+  setText('#seconds',fmt(meter))
+  let cue=phase==='ready'?'按住 ↑ 开始':phase==='lit'?attempt===1?'点亮了！ 1 / 5':'补回来了！ 1 / 5':
+    phase==='lost'?'灯油耗尽，重新试一次':phase==='miss'?last.gap>0?'还差一点，按 ↑ 往前':'走过头了，按 ↓ 往回':
+    phase==='coast'?s.charging?'保持松手，正在点灯':'松手了，等脚步停稳':
+    correction?'回到金圈就松手':replay?'重放你的按法…':steps<a?'继续按住':steps<=b?'现在松手':'已过绿区，先松手'
+  setText('#cue',cue)
+  $('#cue').style.color=phase==='miss'||phase==='held'&&!correction&&steps>b?'var(--sun)':'var(--mint)'
+  $('#hold').hidden=phase==='miss'||attempt>1&&locked
+  $('#hold').disabled=phase!=='ready'&&!(phase==='held'&&holder&&!correction)
+  setText('#hold',phase==='lit'?'已点亮第一盏':phase==='lost'?'本次结束':replay?'正在重放':phase==='coast'?'等候停稳':'按住向前冲 ↑')
+  for(const btn of all('.fix')){
+    btn.hidden=!$('#hold').hidden
+    btn.disabled=phase!=='miss'&&!(phase==='held'&&mask===+btn.dataset.mask)
+  }
+  for(const btn of all('[data-feel]')){
+    btn.disabled=locked
+    btn.setAttribute('aria-pressed',String(btn.dataset.feel===feel))
+  }
+  $('#retry').disabled=phase==='held'&&!replay
+  $('#compare').disabled=!saved||locked
+  setText('#compare','用'+names[other()]+'重放')
+  $('#download').disabled=locked
+  setText('#download','下载'+names[feel]+'可改版 ↓')
+  setText('#first',saved?names[origin]+'初试 · '+fmt(saved):'等你试一次')
+  for(const row of all('[data-log]')){
+    const key=row.dataset.log,r=history[key]
+    row.classList.toggle('active',key===feel)
+    const tag=row.querySelector('strong'),note=row.querySelector('small')
+    const status=r?r.hit?'已点亮':r.gap>0?'停早了':'滑过头':key===feel?'本次手感':'待对比'
+    tag.classList.toggle('good',!!r?.hit)
+    if(tag.textContent!==status)tag.textContent=status
+    const body=r?'再滑 '+r.slide.toFixed(2)+' 米'+(matchMedia('(max-width:900px)').matches?'\n':' · ')+'灯心'+(r.gap>=0?'前':'后')+' '+r.distance.toFixed(2)+' 米':
+      key===feel?'按住再松手，记录落点。':saved?'用第一次按法重放。':key==='flow'?'松开后较快停稳。':'要为滑行多留一点距离。'
+    if(note.textContent!==body)note.textContent=body
+  }
+  const detail=first?names[feel]+'在灯心'+(first.releaseGap>=0?'前 ':'后 ')+Math.abs(first.releaseGap).toFixed(2)+' 米松手。'+
+    (first.hit?'停在圈内，等到灯亮。':'停在圈外 '+first.outside.toFixed(2)+' 米，'+(attempt>1&&phase==='lit'?'已补回。':first.steps<a?'早了 '+fmt(a-first.steps)+'。':'晚了 '+fmt(first.steps-b)+'。')):
+    replay?'这次照原样按住 '+fmt(saved)+'，让另一档自己滑停。':phase==='lost'?'按得太久，灯油已耗尽。':
+    '按住时同时向前和冲刺。松手后会继续滑行，错过了可以走回来。'
+  setText('#detail',detail)
+  trial.draw(ctx)
+}
+function restart(next,again=false){
+  cancelAnimationFrame(anim);holder='';feel=next;replay=again
+  for(const b of all('[data-held]'))b.removeAttribute('data-held')
+  if(document.activeElement?.tagName==='BUTTON')document.activeElement.blur()
+  if(!again){history={};origin=null;saved=0}
+  trial=lesson(create[feel],packs[feel].config,prefix)
+  const [a,b]=packs[feel].window
+  $('#range').style.left=(a/90*100)+'%'
+  $('#range').style.width=((b-a)/90*100)+'%'
+  setText('#band','松手区 '+(a/60).toFixed(2)+' – '+fmt(b))
+  if(again){trial.press(20,saved);run()}
+  display()
+}
+function advance(now){
+  const wanted=Math.round((now-clock)*.06)
+  while(elapsed<wanted&&busy(trial.read().phase)){trial.step();elapsed++}
+}
+function draw(now){
+  advance(now)
+  if(busy(trial.read().phase))anim=requestAnimationFrame(draw)
+  else replay=false
+  display()
+}
+function run(){clock=performance.now();elapsed=0;anim=requestAnimationFrame(draw)}
+function press(mask,id){
+  if(holder||replay||!trial.press(mask))return false
+  holder=id
+  $('[data-mask="'+mask+'"]').setAttribute('data-held','')
+  run();display()
+  return true
+}
+function lift(id){
+  if(!holder||holder!==id)return
+  advance(performance.now())
+  trial.lift()
+  holder=''
+  for(const b of all('[data-held]'))b.removeAttribute('data-held')
+  display()
+}
+for(const b of all('[data-mask]')){
+  b.oncontextmenu=e=>e.preventDefault()
+  b.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return
+    e.preventDefault()
+    if(press(+b.dataset.mask,'p'+e.pointerId))b.setPointerCapture(e.pointerId)
+  }
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>lift('p'+e.pointerId)
+}
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  if(!['Space','ArrowUp','ArrowDown','KeyW','KeyS'].includes(e.code))return
+  if(e.code==='Space'&&e.target.matches('button:not([data-mask])'))return
+  if(e.repeat){e.preventDefault();return}
+  const down=['ArrowDown','KeyS'].includes(e.code)
+  const bits=down?8:trial.read().phase==='miss'?4:20
+  e.preventDefault();press(bits,e.code)
+})
+window.addEventListener('keyup',e=>lift(e.code))
+window.addEventListener('blur',()=>lift(holder))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lift(holder)})
+$('#retry').onclick=()=>restart(feel)
+$('#compare').onclick=()=>restart(other(),true)
+for(const b of all('[data-feel]'))b.onclick=()=>{if(b.dataset.feel!==feel)restart(b.dataset.feel,!!saved)}
+$('#download').onclick=async()=>{
+  const pack=packs[feel]
+  const bytes=new TextEncoder().encode(pack.html)
+  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
+  if(sha!==pack.sha){setText('#note','校验未通过，请重新打开本文件。');return}
+  const link=document.createElement('a')
+  link.download=pack.filename;link.href=URL.createObjectURL(new Blob([bytes],{type:'text/html'}));link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+restart('flow')
+</script>
+</html>

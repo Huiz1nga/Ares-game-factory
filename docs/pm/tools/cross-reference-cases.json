@@ -1,0 +1,81 @@
+{
+  "synthetic": true,
+  "origin": "d5dc447918c7e644359445439e0dc660c4e34d8c",
+  "deck": {
+    "text": "我想送七封信，标准风力。",
+    "picks": [
+      [
+        "游戏王：大师决斗",
+        "east-yugioh-master-duel",
+        "east-yugioh-master-duel-play-ihzajy",
+        "组建卡组",
+        "must"
+      ],
+      [
+        "无主之地 3",
+        "B3",
+        "B3-ink",
+        "用深色勾出轮廓",
+        "prefer"
+      ],
+      [
+        "蔚蓝",
+        "A1",
+        "A1-forgiving",
+        "失手马上再试",
+        "exclude"
+      ]
+    ],
+    "expected": "组牌，7单、28金币，标准风力，墨线可改，不允许重选。改版将目标改为5单、换配色。"
+  },
+  "grid": {
+    "text": "目标 5 个，允许重试。",
+    "picks": [
+      [
+        "战锤任务",
+        "lore-warhammer-quest",
+        "lore-warhammer-quest-idea-grid",
+        "在方格上规划移动和收集",
+        "must"
+      ],
+      [
+        "极品飞车 热度",
+        "F1",
+        "F1-neon",
+        "夜色里的霓虹灯带",
+        "must"
+      ],
+      [
+        "地铁跑酷",
+        "A2",
+        "A2-long",
+        "多坚持几个目标",
+        "exclude"
+      ]
+    ],
+    "expected": "方格，5目标，允许重试，配色锁定霓虹，排除7目标。改版改为3目标。"
+  },
+  "variations": {
+    "only": {
+      "base": "grid",
+      "add": [
+        "战锤任务",
+        "lore-warhammer-quest",
+        "lore-warhammer-quest-play-17dywni",
+        "探索房间",
+        "prefer"
+      ],
+      "expected": "探索房间仅留意图，不计作已实现。"
+    },
+    "conflict": {
+      "base": "grid",
+      "suffix": "必须水墨。",
+      "expected": "与霓虹锁定相冲突，不得出成品。"
+    },
+    "online": {
+      "base": "deck",
+      "suffix": "必须和朋友联机投递。",
+      "expected": "必须联机，不得出成品。"
+    }
+  }
+}

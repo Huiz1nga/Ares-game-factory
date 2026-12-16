@@ -1,0 +1,304 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>月光奶铺 · 造场</title>
+<style>
+:root{color-scheme:light;--ink:#192f45;--mint:#136a61;--paper:#fffdf6;--edge:#bdcfc7;--tone:#e2f3eb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:linear-gradient(115deg,#f8f2dd,#d3eae8);font:16px/1.55 "Microsoft YaHei UI",sans-serif;min-height:100vh}
+main{width:min(100%,1070px);padding:28px 18px;margin:auto}h1,h2,p{margin:0}
+header,.line,.tabs,.stats,.buttons,.compare,.ops,.steps{display:flex;align-items:center;gap:9px}
+.line,header{justify-content:space-between}header{margin-bottom:18px;flex-wrap:wrap}
+header span{font-size:14px;color:var(--mint);font-weight:bold}
+h1{font-size:29px}h2{font-size:21px;line-height:1.35}button,summary{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+button{border-radius:11px;border:1px solid var(--edge);background:var(--paper);padding:8px 14px;min-height:45px;font-weight:bold}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #0278bf;outline-offset:3px}
+button:hover:enabled{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:white}
+.tabs{background:#ffffff85;padding:5px;border-radius:15px;gap:5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:15px}
+section{padding:19px;border:1px solid var(--edge);background:var(--paper);box-shadow:0 5px 0 #21504b0b;border-radius:21px}
+#picture svg{border-radius:14px;display:block;width:100%;margin:12px 0}
+.stats{gap:6px;flex-wrap:wrap}.stats b{background:var(--tone);font-size:15px;color:var(--mint);padding:5px 10px;border-radius:10px}
+#goal{font-size:15px;margin-top:6px}
+#turn{font-weight:bold;color:var(--mint)}
+.ops{gap:6px}.ops button{font-size:14px;padding:6px 10px}
+#prompt{margin:14px 0}
+.buttons{align-items:stretch}.buttons button{flex:1;background:#ffda7c;border:1px solid #d7a74f;border-bottom:3px solid #b07234;padding:9px 4px;font-size:18px}
+.buttons small{display:block;font-size:14px;font-weight:500}
+#message{border-left:4px solid #e69a46;padding-left:10px;margin:16px 0;font-weight:bold}
+#tip{font-size:15px;background:#f4efdc;border-radius:12px;padding:11px 13px}
+.steps{flex-wrap:wrap;margin:12px 0;gap:5px}
+.steps button{font-size:14px;padding:4px 8px;min-height:38px;border-style:dashed}
+#done{padding:8px 10px;background:var(--tone);border-radius:11px;color:var(--mint);font-weight:bold}
+details{font-size:15px;margin-top:12px}summary{font-weight:bold;color:var(--mint)}details p{margin-top:7px}
+.lower{margin-top:16px}.lower .line{flex-wrap:wrap}
+.lower small{font-size:14px;color:#486460}.compare{margin:12px 0;align-items:stretch}
+.route{flex:1;min-width:0;background:#edf3eb;border-radius:14px;padding:14px}
+.route+ .route{background:#e4edf9}
+.route .line{flex-wrap:wrap}
+.route b{font-size:20px}.route p{font-size:15px;margin:6px 0}
+.route button{width:100%;margin-top:5px;color:var(--mint);font-size:15px}
+#effect{font-size:15px;font-weight:bold}
+footer{font-size:14px;color:#435963;margin-top:17px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:780px){
+main{max-width:615px;padding:15px 11px}header{margin-bottom:10px;gap:6px}h1{font-size:23px}
+.tabs{width:100%;padding:4px}.tabs button{flex:1;padding:6px 5px;font-size:15px}
+.grid{grid-template-columns:100%;gap:10px}section{padding:13px;border-radius:16px}
+h2{font-size:19px}.stats b{font-size:14px;padding:4px 7px}
+#picture svg{margin:9px 0}.ops button{min-height:40px}#prompt{margin:8px 0}
+#message{margin:11px 0;font-size:15px}.buttons button{font-size:16px}#tip{font-size:14px}
+.compare{flex-wrap:wrap;gap:7px}.route{padding:9px}.route p{font-size:14px}
+.route b{font-size:17px}.route button{padding:5px 2px;font-size:14px}.lower{margin-top:11px}
+}
+</style></head>
+<body><main>
+<header><div><span id="theme"></span><h1>月光奶铺</h1></div><div class="tabs" role="group" aria-label="换条件并重开"><button id="m0"></button><button id="m1"></button></div></header>
+<div class="grid"><section>
+<h2 id="question"></h2><p id="goal"></p>
+<div id="picture" role="img"></div><div class="stats" id="stats"></div>
+</section><section id="play">
+<div class="line"><span id="turn"></span><div class="ops"><button id="undo">撤一步</button><button id="reset">重开</button></div></div>
+<h2 id="prompt"></h2><div class="buttons" id="buttons"></div>
+<p id="done" hidden></p><p role="status" id="message"></p>
+<p id="tip"></p><div class="steps" id="history" aria-label="点击已走动作退回该步之前"></div>
+<details><summary>结算规则</summary><p id="rule"></p></details>
+</section></div>
+<section class="lower"><div class="line"><h2>同一起点，只改第一步</h2><small>点上方条件切换并重开，两路同步重算</small></div>
+<div class="compare"><div class="route" id="r0"></div><div class="route" id="r1"></div></div>
+<p id="effect"></p></section>
+<footer>造场 · 独立玩法实验　只在本页试玩，不会改动你的游戏</footer>
+</main><script>
+'use strict'
+;(()=>{
+const index=1
+// 三个共用选择历史的原创推演。账本、关卡、奖励均是本地假设。
+const specs=[
+ {id:'bridge',title:'拆桥货栈',theme:'回收 × 返航',question:'拆下桥板扩舱，还够油返航吗？',
+  goal:'把货送到港口，每箱得 4 币。',scenario:['油箱 6 格','油箱 7 格'],
+  prompts:['桥板只能用一次','装货，越重越费油','选择回港路线'],
+  hint:'先算回程油耗。路程每格耗 1 油，每箱再耗 1 油。缺油就不能交货。',
+  rules:'便桥长 2 格，沿岸绕行长 4 格。保桥只装 1 箱，拆桥可装 3 箱。拆桥后近路消失。快路会选仍然可用的最短路。油恰好用完可以交货。',
+  first:['保桥','拆桥'],unit:'币',end:'港口收入',keys:['traffic','resell','hold','hut','bank'],
+  variants:['缺 1 格油，拆桥满载回不来。少装一箱试试。','多 1 格油，拆桥后即使绕行也能装满。']},
+ {id:'night',title:'月光奶铺',theme:'白天采购 × 夜间出餐',question:'白天占一格放冰，晚上多卖几碗？',
+  goal:'开张带 6 币，打烊时留下尽量多的现金。',scenario:['炎夜','凉夜'],
+  prompts:['三格篮子，先决定放不放冰','进货，每瓶 1 币','入夜后，用完剩余的奶'],
+  hint:'天热会坏两瓶，天凉不变质。冰块免费，却要占一个篮格。先看晚上会剩多少。',
+  rules:'炎夜无冰最多损失两瓶。每瓶能做 1 碗汤，卖 3 币。做拼盘要 2 瓶，卖 8 币，余奶仍煮汤。少于两瓶不能选拼盘。收入扣过采购款后，仍要算开张本金。',
+  first:['带冰','不带冰'],unit:'币',end:'打烊现金',keys:['crew','day','water','green','field'],
+  variants:['相同满购指令下，少买一瓶反而多卖一碗。试把两瓶做成拼盘。','天凉没有损耗，空出冰格就能再买一瓶。']},
+ {id:'signal',title:'云港双铃',theme:'联络 × 派工',question:'多花一拍呼叫帮手，赶得上交件吗？',
+  goal:'小件随取随结，主单需要准时到岗。',scenario:['第 4 拍关门','第 3 拍关门'],
+  prompts:['出发前，要不要呼叫同伴？','途中，要不要接小件？','看实际到岗人数，选交件方式'],
+  hint:'呼叫花 1 拍，伙伴第 3 拍到。自己要走 2 拍。只有按时到岗的人能交主单。',
+  rules:'顺路接小件多用 1 拍，立即得 2 分。重单要两人，值 9 分，轻单只需自己，值 5 分。选优先重单时若没有伙伴则送轻单。压线抵达有效，迟到只能保留小件分。',
+  first:['呼叫','独行'],unit:'分',end:'本班得分',keys:['jobs','task','potato','ship','quay'],
+  variants:['多花一拍联络，正好凑齐双人重单。','窗口缩短后，你晚到一拍，伙伴准时也不能替你交件。取消小件再试。']}
+]
+function begin(i,mode){
+ if(!specs[i]||![0,1].includes(mode))throw RangeError('实验条件无效')
+ const a=[{oil:6+mode,cap:1,load:0,road:true,dist:0},
+   {cash:6,cold:false,cap:3,bought:0,milk:0,loss:0},
+   {bell:4-mode,t:0,called:false,side:0,crew:0}]
+ return {i,mode,...a[i],phase:0,total:0,log:[]}
+}
+function choices(s){
+ if(s.phase===3)return []
+ const a=(title,help,off=false)=>({title,help,off})
+ if(s.i===0)return [
+  [a('保留便桥','留 2 格近路'),a('拆桥扩舱','多装 2 箱')],
+  [a('尽量装满',s.cap+' 箱'),a('留出一格',Math.max(s.cap-1,0)+' 箱',s.cap===1)],
+  [a('走可用快路',s.road?'便桥 2 格':'绕岸 4 格'),a('指定沿岸','绕岸 4 格',!s.road)]
+ ][s.phase]
+ if(s.i===1)return [
+  [a('装进冰块','占 1 格保鲜'),a('留空篮子','多 1 格放奶')],
+  [a('买满篮子',s.cap+' 瓶'),a('少买一瓶',(s.cap-1)+' 瓶')],
+  [a('全部煮汤','每瓶 3 币'),a('先做拼盘','两瓶 8 币',s.milk<2)]
+ ][s.phase]
+ return [
+  [a('呼叫伙伴','花 1 拍'),a('直接出发','不用等候')],
+  [a('顺接小件','多 1 拍得 2 分'),a('专送主单','不绕路')],
+  [a('优先重单','人不齐送轻单'),a('只送轻单','不等伙伴')]
+ ][s.phase]
+}
+function move(s,k){
+ const c=choices(s)[k]
+ if(!Number.isInteger(k)||!c||c.off)throw RangeError('操作不可用')
+ const n={...s,phase:s.phase+1}
+ let msg=''
+ if(s.i===0){
+  if(!s.phase){
+   n.road=!k;n.cap=k?3:1
+   msg=k?'桥板装上船。舱位增至 3 格，回程至少 4 格路。':'近路保留。只有 1 格货舱，返程最短 2 格路。'
+  }else if(s.phase===1){
+   n.load=s.cap-k
+   const need=n.load+(s.road?2:4)
+   msg='装好 '+n.load+' 箱。返航至少需 '+need+' 油，'+(need>s.oil?'缺 '+(need-s.oil)+' 格！可撤步减载。':'够到港。')
+  }else{
+   n.dist=s.road&&!k?2:4
+   const need=s.load+n.dist
+   n.oil=Math.max(0,s.oil-need)
+   n.total=need<=s.oil?s.load*4:0
+   msg=n.total?'行驶 '+n.dist+' 格，耗 '+need+' 油，交付 '+s.load+' 箱。':'需要 '+need+' 油，途中耗尽。没有交货。'
+  }
+ }else if(s.i===1){
+  if(!s.phase){
+   n.cold=!k;n.cap=n.cold?2:3
+   msg=n.cold?'冰块占 1 格。剩 2 格可以装奶，入夜不会坏。':'篮子可装 3 瓶，'+(s.mode?'今晚凉爽。':'今晚炎热，会坏最多 2 瓶。')
+  }else if(s.phase===1){
+   n.bought=s.cap-k;n.cash-=n.bought
+   n.loss=s.mode||s.cold?0:Math.min(2,n.bought)
+   n.milk=n.bought-n.loss
+   msg='花 '+n.bought+' 币采购。入夜坏了 '+n.loss+' 瓶，还能用 '+n.milk+' 瓶。'+(n.milk<2?'不够做拼盘。':'可以做拼盘。')
+  }else{
+   const soup=s.milk-2*k
+   n.cash+=k*8+3*soup;n.total=n.cash;n.milk=0
+   msg='售出 '+k+' 份拼盘和 '+soup+' 碗汤。'+(n.cash>=6?'净赚 '+(n.cash-6):'净亏 '+(6-n.cash))+' 币。'
+  }
+ }else if(!s.phase){
+  n.called=!k;n.t=k?0:1
+  msg=k?'独自出发，主单只能送轻件。':'已呼叫。伙伴第 3 拍到，你最早第 3 拍到。'
+ }else if(s.phase===1){
+  n.side=k?0:2;n.t+=2+(k?0:1)
+  n.crew=Number(n.t<=n.bell)+Number(n.called&&3<=n.bell)
+  msg='你第 '+n.t+' 拍抵达，'+(n.t>n.bell?'已经迟到。':n.crew===2?'两人都赶上了。':'只有自己到岗。')+'小件得 '+n.side+' 分。'
+ }else{
+  const timely=s.t<=s.bell,heavy=!k&&timely&&s.crew===2
+  n.total=s.side+(timely?(heavy?9:5):0)
+  msg=timely?(heavy?'两人合送重单，主单加 9 分。':'自己交轻单，主单加 5 分。'):'你没赶上，伙伴无法替你交件。'
+ }
+ n.log=[...s.log,{k,title:c.title,msg}]
+ return n
+}
+function run(i,mode,path){
+ let s=begin(i,mode)
+ for(const k of path)s=move(s,k)
+ return s
+}
+function compare(i,mode){
+ return [[0,0,0],[1,0,0]].map(path=>run(i,mode,path))
+}
+function facts(s){
+ if(s.i===0)return [s.road?'桥在':'桥已拆','装货 '+s.load+'/'+s.cap,'余油 '+s.oil]
+ if(s.i===1)return ['现金 '+s.cash,s.cold?'有冰':'无冰','可用奶 '+s.milk,'变质 '+s.loss]
+ return ['进度 '+s.t+' 拍',s.called?'已联络':'未联络',s.phase>=2?'准时 '+s.crew+' 人':'尚未到岗','小件 '+s.side+' 分']
+}
+
+// 纯矢量画面，由同一份局内状态驱动图与文字。
+function draw(s){
+ const ink='#192f45',sand='#ffefc9',melon='#fa7446',sea='#43babc',gold='#ffca53',leaf='#238471'
+ const path=(v,c,b=0)=>'<path d="'+v+'" '+(b?'fill="none" stroke="'+c+'" stroke-width="'+b+'"':'fill="'+c+'"')+'/>'
+ const circle=(x,y,a,b,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>'
+ const box=(x,y,w,h,c,r=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'
+ const at=(x,y,z,stuff)=>'<g transform="translate('+x+' '+y+') scale('+z+')">'+stuff+'</g>'
+ const each=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const night=s.i===1&&s.phase>=2
+ const cloud=(x,y)=>at(x,y,1,circle(5,-9,22,17,'#ffffffa1')+circle(-15,0,28,11,'#ffffffba')+circle(25,0,25,10,'#ffffffbd'))
+ const tree=(x,y,z=1)=>at(x,y,z,box(-4,-40,8,42,'#875233')+circle(0,-52,24,38,leaf)+circle(-6,-60,18,25,'#84bb4e')+circle(10,-43,6,6,gold))
+ const cottage=(x,y,z=1)=>at(x,y,z,box(-39,-55,78,56,sand)+box(-16,-37,25,37,ink,9)+box(18,-35,15,16,gold)+path('M-49 -52L-20 -89H20L49 -52Z',melon)+path('M-49 -52L-20 -89L6 -52Z',sand)+circle(-20,-64,7,7,ink))
+ const crate=(x,y,z)=>at(x,y,z,box(-19,-33,38,34,'#a3562d')+box(-17,-31,34,28,gold)+path('M-13 -28L13 -5M-13 -5L13 -28','#bc7536',5))
+ const cat=(x,y,z,c)=>at(x,y,z,box(-21,-40,42,41,c,15)+circle(-14,0,11,5,ink)+circle(14,0,11,5,ink)+path('M-31 -54L-26 -94L-5 -76H9L28 -94L32 -55Z',c)+circle(0,-54,32,26,c)+circle(0,-47,25,17,sand)+circle(-12,-57,3,4,ink)+circle(12,-57,3,4,ink)+path('M-5 -51L5 -51L0 -46Z',ink)+path('M-7 -43Q-3 -40 0 -44Q4 -40 8 -43',ink,2)+box(-23,-33,46,9,ink)+circle(0,-27,6,6,gold))
+ const label=(x,y,str,w=95)=>at(x,y,1,box(-w/2,-18,w,36,ink,15)+'<text x="0" y="7" fill="'+sand+'" text-anchor="middle" font-size="21" font-weight="700">'+str+'</text>')
+ const sky=night?'#213565':s.i===2?'#f5b182':'#8bd7ec'
+ let v=box(0,0,600,266,sky)+circle(462,45,33,33,'#fff6cf')
+ v+=night?circle(473,35,27,27,sky)+each(32,j=>circle(15+(j*77)%581,12+j*41%96,2,2,sand)):cloud(80,40)+cloud(297,48)+cloud(566,62)
+ v+=path('M0 120L65 66 165 126 231 75 298 112 382 65 473 122 553 71 600 101V200H0Z',night?'#394f7b':'#57a6aa')+path('M0 120Q85 81 200 135T377 123T600 111V195H0Z',night?'#143c57':'#257e81')
+ if(s.i===0){
+  v+=box(0,135,600,133,sea)+each(26,j=>path('M'+(j*143%586)+' '+(138+47*j%127)+'q9 5 16 0t16 0','#9ee4e3',3))
+  v+=each(2,j=>at(j?525:70,164,1,box(-101,-32,202,51,'#975035',20)+box(-100,-45,200,48,'#9ec353',18)+tree(j?58:-44,-27,.93)+cottage(j?-13:26,-26,.86)))
+  if(s.road)v+=box(143,128,313,17,ink)+each(16,j=>box(143+j*20,123,17,18,gold))+each(4,j=>box(146+j*100,115,10,51,ink))
+  else v+=path('M146 126L202 179M455 129L416 176',sand,4)
+  v+='<path d="M141 171Q292 292 455 169" fill="none" stroke="#effcef" stroke-width="4" stroke-dasharray="11 12"/>'
+  const x=s.phase===3&&s.total?414:s.phase===3?285:189
+  v+=at(x,219,1,circle(0,9,91,7,'#267e8e')+path('M-87 -21H87L65 6H-59Z',ink)+path('M-85 -22H85L74 -8H-74Z',melon)+cat(-51,-20,.68,gold)+each(s.cap,j=>at(-4+34*j,-20,1,j<s.load?crate(0,0,.82):box(-15,-27,29,27,'#fff5d982'))))
+  v+=label(301,100,s.road?'便桥 2 格':'桥已拆',133)+label(300,245,'沿岸 4 格',125)
+ }else if(s.i===1){
+  v+=box(0,197,600,69,'#c28150')+each(5,j=>box(0,200+j*15,600,3,'#edb96e'))
+  v+=tree(35,199,1.23)+tree(562,196)+box(95,75,410,133,'#764535')+box(104,78,392,114,night?'#f4ab59':'#fff4d3')
+  v+=box(76,46,448,35,ink)+each(11,j=>box(78+40.5*j,49,41,42,j%2?sand:melon,10))
+  v+=cat(168,186,.97,gold)+box(70,174,460,52,'#a05135',7)+box(65,167,470,14,'#f3c47e',7)
+  for(let j=0;j<3;j++){
+   const x=270+j*79
+   const bottle=box(-17,-35,34,41,sand,7)+box(-11,-48,22,20,sand)+box(-12,-51,24,9,leaf)+box(-16,-25,32,15,sea)
+   const bowl=path('M-31 -17H31Q21 25 -21 4Z',ink)+circle(0,-17,30,8,gold)+path('M-8 -32q5 -9 2 -15m15 11q6 -6 1 -13',sand,4)
+   let item=j===0&&s.cold?box(-25,-43,50,48,'#7fdbe9',8)+path('M-15 -19H15M0 -34V-5M-11 -31L11 -9M11 -31L-11 -9',sand,3):j-Number(s.cold)<s.milk?bottle:j-Number(s.cold)<s.bought-s.loss?bowl:j-Number(s.cold)<s.bought?path('M-12 -32L12 -6M-12 -6L12 -32',melon,7):''
+   v+=at(x,158,1,box(-33,-57,66,67,'#1a263f25',8)+item)
+  }
+  v+=label(300,213,night?'入夜出餐':'白天采购',156)
+ }else{
+  v+=box(0,167,600,100,'#70c2c0')+path('M60 150L489 161M100 203L464 189',ink,3)
+  v+=each(3,j=>at([82,287,515][j],[195,206,177][j],1,box(-67,0,134,60,'#9e573c',8)+box(-72,-9,144,18,ink,6)+each(4,k=>box(-57+k*30,18,20,24,'#fec573'))))
+  v+=cottage(520,149,1.02)+box(449,69,9,97,ink)+path('M458 70L496 84L458 101Z',melon)
+  v+=crate(317,192,.86)+crate(276,192,.86)+cat(s.phase<2?76:s.t>s.bell?360:459,s.phase<2?186:168,.79,gold)
+  if(s.called)v+=cat(s.phase<2?261:554,s.phase<2?198:167,.73,'#8cdacc')
+  v+=label(500,35,'第 '+s.bell+' 拍关门',147)+label(106,69,s.called?'已联络':'始发台',117)
+  v+=each(4,j=>circle(211+j*44,90,14,14,j<s.t?gold:ink)+circle(211+j*44,90,6,6,sand))
+ }
+ return '<svg viewBox="0 0 600 266" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v+'</svg>'
+}
+
+const el=id=>document.getElementById(id)
+const txt=(id,val)=>el(id).textContent=val
+const spec=specs[index]
+let mode=0,path=[]
+txt('theme','造场　/　'+spec.theme)
+txt('question',spec.question)
+txt('goal',spec.goal)
+txt('tip','新手提示　'+spec.hint)
+txt('rule',spec.rules)
+const playAt=(p,focus=false)=>{
+ path=p
+ render()
+ if(focus)el('play').scrollIntoView({block:'nearest'})
+}
+for(const j of [0,1]){
+ txt('m'+j,spec.scenario[j])
+ el('m'+j).onclick=()=>{if(mode!==j){mode=j;playAt([])}}
+}
+el('undo').onclick=()=>playAt(path.slice(0,-1))
+el('reset').onclick=()=>playAt([])
+function render(){
+ const s=run(index,mode,path),last=s.log.at(-1),end=s.phase===3
+ const visible=facts(s)
+ for(const j of [0,1])el('m'+j).setAttribute('aria-pressed',String(mode===j))
+ el('picture').innerHTML=draw(s)
+ el('picture').setAttribute('aria-label',spec.title+'，'+visible.join('，'))
+ el('stats').innerHTML=visible.map(label=>'<b>'+label+'</b>').join('')
+ txt('turn',end?'本局结束':'第 '+(1+s.phase)+' / 3 步')
+ el('undo').disabled=!path.length
+ txt('prompt',end?spec.end:spec.prompts[s.phase])
+ el('buttons').replaceChildren()
+ for(const [k,c] of choices(s).entries()){
+   const b=document.createElement('button')
+   b.dataset.key=k;b.disabled=c.off
+   b.innerHTML=c.title+'<small>'+c.help+'</small>'
+   b.onclick=()=>playAt([...path,k])
+   el('buttons').append(b)
+ }
+ el('done').hidden=!end
+ txt('done',end?s.total+' '+spec.unit:'')
+ txt('message',last?last.msg:'选一个动作，看看接下来的选择会怎么变。')
+ el('history').replaceChildren()
+ for(const [n,c] of s.log.entries()){
+   const b=document.createElement('button')
+   b.textContent=(n+1)+' '+c.title;b.title='回到这一步之前'
+   b.onclick=()=>playAt(path.slice(0,n))
+   el('history').append(b)
+ }
+ const pair=compare(index,mode)
+ for(const j of [0,1]){
+   const c=pair[j],prefix='AB'[j],r=el('r'+j)
+   r.innerHTML='<div class="line"><strong>'+prefix+' · '+spec.first[j]+'</strong><b>'+c.total+' '+spec.unit+'</b></div><p>'+c.log.slice(1).map(t=>t.title).join(' → ')+'</p><small>'+c.log[1].msg+'</small>'
+   const b=document.createElement('button')
+   b.id='try'+j;b.textContent='接着走 '+prefix+' 路'
+   b.onclick=()=>playAt([j],true)
+   r.append(b)
+ }
+ txt('effect',spec.variants[mode])
+}
+render()
+
+})()
+</script></body></html>

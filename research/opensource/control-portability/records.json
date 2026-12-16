@@ -1,0 +1,353 @@
+{
+  "batch": "AC",
+  "dedup": {
+    "prior": 442,
+    "new": 7,
+    "total": 449
+  },
+  "excludedNames": [
+    "grgy078033/godot-simulation-plugins",
+    "juansesdev/priority-one",
+    "daedalicentertainment/third-person-camera",
+    "pradeepgamedev/simplethirdpersoncontroller",
+    "dbrizov/unity-charactercontroller",
+    "seloc0des/godot-vendor-lite",
+    "langideas/freetower-web-alpha",
+    "multiplayeragent/farm-together"
+  ],
+  "method": "按账号与仓名忽略大小写，排除之前的 442 个主仓、13 个已知别名及指定的 8 个额外仓名。仅静读固定源码，X 作者串未核实。",
+  "candidates": [
+    {
+      "id": "input",
+      "source": "lifajin/UnityInputReplay",
+      "owner": "lifajin",
+      "version": "41da73ea49d8b623c5199c6c1e9a40eb4c36fef4",
+      "engine": "Unity",
+      "kind": "工具",
+      "observed": "同一帧按事件类型和键去重。回放没有相应条目时，布尔量为假、浮点量为零，有条目则找最后一个。",
+      "check": "同帧查同一个键按下与持续两种事件，下一帧不写该键。",
+      "limit": "五键逐帧重建，空白帧也保留。没有检查全部设备轴和时间系统。",
+      "files": [
+        {
+          "http": 200,
+          "path": "LetsBuild/Managers/RecordingManager.cs",
+          "lines": 565,
+          "sha256": "220b5e604ac179e86178fc6a5130c2934a10f35b6bd2a0b1fb28d8fe1e9f38ec",
+          "url": "https://github.com/lifajin/UnityInputReplay/blob/41da73ea49d8b623c5199c6c1e9a40eb4c36fef4/LetsBuild/Managers/RecordingManager.cs",
+          "range": "471-495",
+          "links": [
+            "https://github.com/lifajin/UnityInputReplay/blob/41da73ea49d8b623c5199c6c1e9a40eb4c36fef4/LetsBuild/Managers/RecordingManager.cs#L471-L495"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "LetsBuild/Managers/PlaybackManager.cs",
+          "lines": 435,
+          "sha256": "f83252703c695e5be743029b986345a089940d6b65a540f584086c508807f974",
+          "url": "https://github.com/lifajin/UnityInputReplay/blob/41da73ea49d8b623c5199c6c1e9a40eb4c36fef4/LetsBuild/Managers/PlaybackManager.cs",
+          "range": "339-361",
+          "links": [
+            "https://github.com/lifajin/UnityInputReplay/blob/41da73ea49d8b623c5199c6c1e9a40eb4c36fef4/LetsBuild/Managers/PlaybackManager.cs#L339-L361"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 78,
+          "sha256": "0363c511c45cf3823698c7cdbbeff952505f108828a2d0779684f88d82302e7b",
+          "url": "https://github.com/lifajin/UnityInputReplay/blob/41da73ea49d8b623c5199c6c1e9a40eb4c36fef4/README.md",
+          "range": "1-4",
+          "links": [
+            "https://github.com/lifajin/UnityInputReplay/blob/41da73ea49d8b623c5199c6c1e9a40eb4c36fef4/README.md#L1-L4"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "554228693a240445473ec7d8053005207bd4b4f777f05acb1170df9fa1ade145",
+          "url": "https://github.com/lifajin/UnityInputReplay/blob/41da73ea49d8b623c5199c6c1e9a40eb4c36fef4/LICENSE"
+        },
+        "assets": "未引入源代码、第三方库或素材。仅记录根许可，不推定图形、商标、音乐、引擎和依赖可复用。"
+      }
+    },
+    {
+      "id": "ghost",
+      "source": "yassinsolim/nordschleife-racer",
+      "owner": "yassinsolim",
+      "version": "56fd76cc70b5da339c4d630ec66b8ca9102506c8",
+      "engine": "Web",
+      "kind": "游戏",
+      "observed": "录制开启时当前样本距上次不足 45 毫秒跳过，记录以单圈起始时刻为零点的运动遥测。",
+      "check": "间隔 44 与 45 毫秒，比较是否新增样本。",
+      "limit": "运动遥测用于对照，不足以重建每帧按键。作者明确赛车逻辑原创，外部模型另有 CC 条款，未取用。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/Application/Racing/Ghost/GhostReplay.ts",
+          "lines": 394,
+          "sha256": "3fec4e29ad676900d226ed838bc1ca1432a01bf01b1ae1be66b8e4f0a603a6a5",
+          "url": "https://github.com/yassinsolim/nordschleife-racer/blob/56fd76cc70b5da339c4d630ec66b8ca9102506c8/src/Application/Racing/Ghost/GhostReplay.ts",
+          "range": "6-15,122-140",
+          "links": [
+            "https://github.com/yassinsolim/nordschleife-racer/blob/56fd76cc70b5da339c4d630ec66b8ca9102506c8/src/Application/Racing/Ghost/GhostReplay.ts#L6-L15",
+            "https://github.com/yassinsolim/nordschleife-racer/blob/56fd76cc70b5da339c4d630ec66b8ca9102506c8/src/Application/Racing/Ghost/GhostReplay.ts#L122-L140"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "CREDITS.md",
+          "lines": 46,
+          "sha256": "d095fd09f8ff05f58b3ca28b0d12bc0f54b3ba14a9341464ad797ec29d7838f6",
+          "url": "https://github.com/yassinsolim/nordschleife-racer/blob/56fd76cc70b5da339c4d630ec66b8ca9102506c8/CREDITS.md",
+          "range": "3-11,17-30",
+          "links": [
+            "https://github.com/yassinsolim/nordschleife-racer/blob/56fd76cc70b5da339c4d630ec66b8ca9102506c8/CREDITS.md#L3-L11",
+            "https://github.com/yassinsolim/nordschleife-racer/blob/56fd76cc70b5da339c4d630ec66b8ca9102506c8/CREDITS.md#L17-L30"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "d71e22fa5025b2efcaa6d536638f4e890413762d09354cfa72e4aa685860206c",
+          "url": "https://github.com/yassinsolim/nordschleife-racer/blob/56fd76cc70b5da339c4d630ec66b8ca9102506c8/LICENSE"
+        },
+        "assets": "未引入源代码、第三方库或素材。仅记录根许可，不推定图形、商标、音乐、引擎和依赖可复用。"
+      }
+    },
+    {
+      "id": "diverge",
+      "source": "bazimazi/GhostBounce",
+      "owner": "bazimazi",
+      "version": "ce122bafc095d65981075346a6a0f22e111fbb73",
+      "engine": "Web",
+      "kind": "游戏",
+      "observed": "模拟 60 Hz，每步 4 子步。逐步保留输入掩码，每 30 步存快照。重放中单轴误差严格大于 1.5 像素时只写首次偏离时刻。",
+      "check": "两轴各差 1.4 像素时与仅横向差 1.6 像素对比。",
+      "limit": "不是欧氏误差。本项目不存内部状态，只记公开指标首次差异。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/core/constants.ts",
+          "lines": 73,
+          "sha256": "9818373bd119384f8727c8cb751db799bebac5ced70e5f1059821cffa16a9776",
+          "url": "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/src/core/constants.ts",
+          "range": "5-8,72-73",
+          "links": [
+            "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/src/core/constants.ts#L5-L8",
+            "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/src/core/constants.ts#L72-L73"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/core/session.ts",
+          "lines": 220,
+          "sha256": "fbb118c71f485f669f240bff973500a585bb039ed532d7d1b3100ac765e9f612",
+          "url": "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/src/core/session.ts",
+          "range": "29-33,89-98,116-130",
+          "links": [
+            "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/src/core/session.ts#L29-L33",
+            "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/src/core/session.ts#L89-L98",
+            "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/src/core/session.ts#L116-L130"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 89,
+          "sha256": "e9f0d8613eee034eba3f6e40d80711305234f0b5c4c83dcba9216cd9533b85ac",
+          "url": "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/README.md",
+          "range": "49-51,87-89",
+          "links": [
+            "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/README.md#L49-L51",
+            "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/README.md#L87-L89"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "1e607d19cfdb25d87449f5cb0eedf36bcc203c21904e08b7867b22aef2575a30",
+          "url": "https://github.com/bazimazi/GhostBounce/blob/ce122bafc095d65981075346a6a0f22e111fbb73/LICENSE"
+        },
+        "assets": "未引入源代码、第三方库或素材。仅记录根许可，不推定图形、商标、音乐、引擎和依赖可复用。"
+      }
+    },
+    {
+      "id": "best",
+      "source": "ahmedallam222/moth-game",
+      "owner": "ahmedallam222",
+      "version": "f8364bcd4a219cf3b39558588aa39c4ebd310708",
+      "engine": "Web",
+      "kind": "游戏",
+      "observed": "录制长度不足 8 个数字、用时非正、旧成绩更快或相同都不更新。有效用时按百分之一秒取整保存，位置取整。",
+      "check": "旧记录 10 秒，对照 10.000 与 9.999 秒。后者可能写回同样的显示成绩。",
+      "limit": "榜单与插值轨迹会丢细节，验收必须比较原按键和实际结算帧，不能只比较显示时间。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/ghost.ts",
+          "lines": 78,
+          "sha256": "c7e159cf5e5d420a1e3cfe029b92db4c25553d74a270c53218a26c469cdd60dd",
+          "url": "https://github.com/ahmedallam222/moth-game/blob/f8364bcd4a219cf3b39558588aa39c4ebd310708/src/game/ghost.ts",
+          "range": "37-47,50-76",
+          "links": [
+            "https://github.com/ahmedallam222/moth-game/blob/f8364bcd4a219cf3b39558588aa39c4ebd310708/src/game/ghost.ts#L37-L47",
+            "https://github.com/ahmedallam222/moth-game/blob/f8364bcd4a219cf3b39558588aa39c4ebd310708/src/game/ghost.ts#L50-L76"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 77,
+          "sha256": "549b9bf249a0a7ff88130e9f2d9ce4785bb882e570afdc0ac88defd21bed3ede",
+          "url": "https://github.com/ahmedallam222/moth-game/blob/f8364bcd4a219cf3b39558588aa39c4ebd310708/README.md",
+          "range": "1-4",
+          "links": [
+            "https://github.com/ahmedallam222/moth-game/blob/f8364bcd4a219cf3b39558588aa39c4ebd310708/README.md#L1-L4"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "d2c5830cda14e19f9dd4206ecf768e41bc2485ae585542d3d97e0280bf60f6b6",
+          "url": "https://github.com/ahmedallam222/moth-game/blob/f8364bcd4a219cf3b39558588aa39c4ebd310708/LICENSE"
+        },
+        "assets": "未引入源代码、第三方库或素材。仅记录根许可，不推定图形、商标、音乐、引擎和依赖可复用。"
+      }
+    },
+    {
+      "id": "objective",
+      "source": "TheRealAlexxx/slipway",
+      "owner": "TheRealAlexxx",
+      "version": "00406dd6d5513db74c87264c34b15d3eaeb533f1",
+      "engine": "Web",
+      "kind": "游戏",
+      "observed": "按放置阻挡物数量递增枚举，每套布置用广度优先求最少滑动数。首个有解的数量层收齐该层方案才返回。",
+      "check": "设两种同用一块阻挡物的可行布置，分别 3 与 5 次滑动。应区分布置数与最少滑动数。",
+      "limit": "达到阻挡物上限仍未找到只覆盖所枚举范围。这里区分通关、保留旧决策与新选择，不承诺最优。",
+      "files": [
+        {
+          "http": 200,
+          "path": "sim.js",
+          "lines": 87,
+          "sha256": "8ee0b9c5a8e9ae8fa0e713218b96ea1b43ed44a2e978b8106f81c36a30403915",
+          "url": "https://github.com/TheRealAlexxx/slipway/blob/00406dd6d5513db74c87264c34b15d3eaeb533f1/sim.js",
+          "range": "38-55,60-82",
+          "links": [
+            "https://github.com/TheRealAlexxx/slipway/blob/00406dd6d5513db74c87264c34b15d3eaeb533f1/sim.js#L38-L55",
+            "https://github.com/TheRealAlexxx/slipway/blob/00406dd6d5513db74c87264c34b15d3eaeb533f1/sim.js#L60-L82"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "9c49270079649e9ca5017850706c7c7b6d3e55c87351f50db343c9cf8a3947ac",
+          "url": "https://github.com/TheRealAlexxx/slipway/blob/00406dd6d5513db74c87264c34b15d3eaeb533f1/LICENSE"
+        },
+        "assets": "未引入源代码、第三方库或素材。仅记录根许可，不推定图形、商标、音乐、引擎和依赖可复用。"
+      }
+    },
+    {
+      "id": "cutoff",
+      "source": "chapi1420/depot-dash",
+      "owner": "chapi1420",
+      "version": "9d832c0e459a53b527be4675c223a6e0c2b1adbe",
+      "engine": "Web",
+      "kind": "游戏",
+      "observed": "默认搜索预算 20 万节点，先判成功和死局。超过预算传播耗尽标志，返回未知。提示默认预算 6 万，没有下一步时可能是搜索超限。",
+      "check": "选一个一步可达的非终局，预算从 0 增至 1。检查能否从未知变有解。",
+      "limit": "上游按节点，本演示按完整尝试计费。字体 Fredoka 另属 OFL。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/solver.js",
+          "lines": 62,
+          "sha256": "2a4627d924beeb725754f5a1b0c69b6aa214137ffd005f5c2cd9da14689313b2",
+          "url": "https://github.com/chapi1420/depot-dash/blob/9d832c0e459a53b527be4675c223a6e0c2b1adbe/src/solver.js",
+          "range": "21-61",
+          "links": [
+            "https://github.com/chapi1420/depot-dash/blob/9d832c0e459a53b527be4675c223a6e0c2b1adbe/src/solver.js#L21-L61"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 69,
+          "sha256": "a5919e7abedf0e4f983d6e3c245cb3de675169ef647d7d3df8658d5001177632",
+          "url": "https://github.com/chapi1420/depot-dash/blob/9d832c0e459a53b527be4675c223a6e0c2b1adbe/README.md",
+          "range": "53-57",
+          "links": [
+            "https://github.com/chapi1420/depot-dash/blob/9d832c0e459a53b527be4675c223a6e0c2b1adbe/README.md#L53-L57"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "a8c754a5033f7bfe25f3daa73c37a0d8ec2f21c8956a514a37a47c7070243b99",
+          "url": "https://github.com/chapi1420/depot-dash/blob/9d832c0e459a53b527be4675c223a6e0c2b1adbe/LICENSE"
+        },
+        "assets": "未引入源代码、第三方库或素材。仅记录根许可，不推定图形、商标、音乐、引擎和依赖可复用。"
+      }
+    },
+    {
+      "id": "routes",
+      "source": "jimmyburrow48/lantern-drift",
+      "owner": "jimmyburrow48",
+      "version": "8f8b084253e5173039323e58c3413811e8906b7d",
+      "engine": "Web",
+      "kind": "游戏",
+      "observed": "搜索超过 maxNodes 默认 20 万分支返回空值。达到 maxRoutes 会提前停，所得数是下界。检测环路时同时记坐标和射入方向。",
+      "check": "同一点同方向重访与反方向重访分开，限制只找一解后不能声称唯一。",
+      "limit": "仅处理光路。工作台的可选策略数不是关卡解总数。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/solve.js",
+          "lines": 82,
+          "sha256": "918b06d4ee87b59798fad85423032bfa95817f9b1965a705759a6b47f8a197db",
+          "url": "https://github.com/jimmyburrow48/lantern-drift/blob/8f8b084253e5173039323e58c3413811e8906b7d/src/solve.js",
+          "range": "12-20,37-51,68-81",
+          "links": [
+            "https://github.com/jimmyburrow48/lantern-drift/blob/8f8b084253e5173039323e58c3413811e8906b7d/src/solve.js#L12-L20",
+            "https://github.com/jimmyburrow48/lantern-drift/blob/8f8b084253e5173039323e58c3413811e8906b7d/src/solve.js#L37-L51",
+            "https://github.com/jimmyburrow48/lantern-drift/blob/8f8b084253e5173039323e58c3413811e8906b7d/src/solve.js#L68-L81"
+          ]
+        }
+      ],
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "c953b70823727568ff73ee954642cda125fb7eba191f7c9ab444e39d26d268bd",
+          "url": "https://github.com/jimmyburrow48/lantern-drift/blob/8f8b084253e5173039323e58c3413811e8906b7d/LICENSE"
+        },
+        "assets": "未引入源代码、第三方库或素材。仅记录根许可，不推定图形、商标、音乐、引擎和依赖可复用。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "catalog": 25,
+  "actualEngineCount": 2,
+  "pairedRunsPerEngine": 24,
+  "individualRuns": 96,
+  "discountedButShort": 24,
+  "sample": {
+    "base": {
+      "world": "ink",
+      "seed": 1,
+      "pattern": "pulse",
+      "target": 3,
+      "feel": "snap",
+      "difficulty": "easy"
+    },
+    "story": [
+      {
+        "first": "left",
+        "follow": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ],
+        "carry": 0,
+        "effect": "2/3"
+      },
+      {
+        "first": "right",
+        "follow": [
+          "action",
+          "action",
+          "action",
+          "action"
+        ],
+        "carry": 1,
+        "effect": "3/2"
+      }
+    ],
+    "idle": [
+      {
+        "first": "action",
+        "follow": [
+          "right",
+          "action",
+          "right",
+          "action"
+        ],
+        "carry": 1,
+        "effect": 4
+      },
+      {
+        "first": "wait",
+        "follow": [
+          "right",
+          "action",
+          "right",
+          "action"
+        ],
+        "carry": 0,
+        "effect": 2
+      }
+    ]
+  }
+}

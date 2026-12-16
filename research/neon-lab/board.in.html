@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>玩法追问评审 · 造场</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="bar">
+  <a href="#home" class="brand"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M1 2H29L23 8H1ZM7 10H22L16 16H1ZM7 18H29V24H1Z"/></svg>造场</a>
+  <span class="hall">玩法追问评审</span><span class="flag">内部演练</span>
+  <span id="count" aria-live="polite"></span><button id="save">导出评审</button><button id="restore">恢复</button><input type="file" hidden id="input" accept=".json,application/json">
+</div></header>
+<main id="home">
+<div class="headline">
+  <div><span class="over">三款参考　/　玩法来源 A</span><h1>你最想保留哪种体验？</h1>
+  <p>从 100 组内部样本里挑出 75 组。选一个方向，看看试玩时该怎么验收。</p></div>
+  <div class="figures"><div><b>67</b>只能类比</div><div><b>8</b>缺少匹配</div><div><b>0</b>自动采纳</div></div>
+</div>
+<div class="work">
+<aside>
+ <label for="find">查找参考</label>
+ <input id="find" aria-label="查找参考作品" type="search" placeholder="三款参考名、玩法别称或编号">
+ <div class="menu"><select id="family" aria-label="题组"><option value="">全部题组</option></select><select id="status" aria-label="状态"><option value="">所有状态</option><option value="none">缺少匹配</option><option value="analogy">只能类比</option><option value="hold">暂不归类</option><option value="read">已记录</option><option value="unread">未记录</option></select></div>
+ <div id="hits" class="between"><span id="num"></span><button class="text" id="reset">清除筛选</button></div>
+ <div id="list" role="list" aria-label="历史样本"></div>
+</aside>
+<article aria-live="polite" id="review">
+ <div id="empty" hidden><h2>暂时没有符合条件的样本</h2><p>试试减少一个条件，原评审记录会保留。</p><button class="dark" id="reset-empty">看全部 75 组</button></div>
+ <div id="entry">
+ <div class="between row"><div><span id="serial"></span><span id="group"></span></div><div class="nav"><button id="prev" aria-label="上一条">←</button><button id="next" aria-label="下一条">→</button></div></div>
+ <div class="title"><h2 id="title"></h2><a id="origin" target="_blank" rel="noopener noreferrer">查看资料 ↗</a></div>
+ <div class="tags"><span id="level"></span><span id="tags"></span></div>
+ <div class="refs" id="refs"></div>
+ <div class="question">
+  <div class="between"><span>问玩家一句</span><span id="scope"></span></div>
+  <h3 id="question"></h3>
+  <div class="choices" id="answers"><button id="one" aria-pressed="false"><i>1</i><span></span></button><button id="two" aria-pressed="false"><i>2</i><span></span></button></div>
+  <div class="between foot"><button class="text" id="reject" aria-pressed="false">两个都不贴切</button><button class="text" id="undo-choice">撤回选择</button></div>
+ </div>
+ <div id="outcome" hidden></div>
+ <details id="detail">
+  <summary>查看机制建议与验收方法</summary>
+  <div class="inner"><div id="risk"></div><div id="card"></div><div id="samples"></div></div>
+ </details>
+ <label for="feedback" class="write">评审备注 <small>选填</small></label>
+ <textarea id="feedback" maxlength="220" rows="2" placeholder="这两个选项差在哪里？还需要问什么？"></textarea>
+ <div class="between actions"><span>记录留在当前页面，离开前请导出。</span><button id="advance" class="dark">下一条未记录 →</button></div>
+ </div>
+</article>
+</div>
+<p class="disclaimer">这 75 组来自同一批 100 组内部测试。模型只提供设计建议。选项不会改动游戏、重排参考或提高已支持数量。外部资料链接需要联网。</p>
+<div id="message" role="status" hidden></div></main>
+<script type="application/json" id="incoming">/*DATA*/</script>
+<script>/*JS*/</script>
+</body></html>

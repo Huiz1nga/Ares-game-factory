@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none';object-src 'none'">
+<title>造场 · 两项跨玩法对照</title><style>/*CSS*/</style></head><body><main>
+<header><div class="brand"><i></i>造场　<span>参数对照</span></div><div class="actions"><a href="index.html">回到索引</a><button id="theme">深色</button></div></header>
+<div class="title"><h1>只改一个条件</h1><span class="note">独立演算，不写入游戏</span></div>
+<div class="options"><button id="steady">01　颠簸采样</button><button id="editor">02　改图找路</button></div>
+<div id="trial" class="box">
+<section id="harvest"><p class="kicker">采集 × 驾驶 × 持续施作</p><h2>正在采集时，稍微动一下会怎样？</h2>
+<p>每次入库需连续 3 拍。带 6 格电，开工时至少剩 3 格。工作每拍先用 1 格再查中断，闲置不耗电。两组都只在速度 ≤ 1.10 时开工。</p>
+<div class="controls"><label for="speed">颠簸速度 <output id="value"></output> 格/秒</label><input type="range" id="speed" min="100" max="130" value="115" step="1">
+<button id="constant">切为全程匀速</button><button id="over">试 1.21</button><button id="base">重置</button></div>
+<p id="mode" class="note"></p>
+</section>
+<section id="level" hidden><p class="kicker">地图编辑 × 剩余票数 × 关卡验收</p><h2>原来的最短路不能走，关卡就无解了吗？</h2>
+<p>从港口带 1 票去集市。直达山口花 1 票，绕茶园可省票。改渡费后，先重放原路线，再搜索。每检查一个不同状态花一份预算，起点和终点也计入。</p>
+<svg id="diagram" viewBox="0 0 620 212" role="img" aria-label="从港口直达山口需一票，绕茶园到山口免费。从山口付渡费后可经渡船到集市。">
+<path d="M59 73H565M59 73L156 170 253 73" stroke="var(--line)" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="path" d="" stroke="var(--accent)" fill="none" stroke-width="5" stroke-linejoin="round"/>
+<g font-size="24" font-weight="700" text-anchor="middle" fill="var(--ink)"><text x="156" y="37">1 票</text><text id="cost" x="331" y="37"></text><text x="492" y="37">免费</text><text x="57" y="170">免费</text><text x="254" y="170">免费</text></g>
+<g fill="var(--gold)" stroke="var(--ink)" stroke-width="2"><circle cx="59" cy="73" r="37"/><circle cx="156" cy="170" r="37"/><circle cx="253" cy="73" r="37"/><circle cx="409" cy="73" r="37"/><circle cx="565" cy="73" r="37"/></g>
+<g fill="#182941" text-anchor="middle" font-weight="800" font-size="27"><text x="59" y="82">港口</text><text x="156" y="179">茶园</text><text x="253" y="82">山口</text><text x="409" y="82">渡船</text><text x="565" y="82">集市</text></g></svg>
+<div class="controls"><label for="fee">渡费</label><select id="fee" style="width:auto"><option value="0">0 票</option><option value="1" selected>1 票</option><option value="2">2 票</option></select>
+<label for="budget">预算 <output id="units"></output> 个状态</label><input type="range" min="1" max="8" step="1" value="6" id="budget"><button id="tight">试 5 个</button><button id="again">重置</button></div>
+<p id="replay" class="note"></p>
+</section></div>
+<div aria-live="polite"><div class="dual" id="result"></div><div id="insight" class="callout"></div></div>
+<p class="note" id="limits"></p>
+<footer><a href="SOURCES.md">查看源码与授权记录</a>　/　本页只运行本地原创模型</footer>
+</main><script>/*CODE*/</script></body></html>

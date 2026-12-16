@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "repo": "gschup/ggrs",
+      "commit": "5ad0e634f98ddb7dd80aff9329a4b454e8945b45",
+      "commitUrl": "https://github.com/gschup/ggrs/commit/5ad0e634f98ddb7dd80aff9329a4b454e8945b45",
+      "committed": "2026-11-30T09:48:23.000+01:00",
+      "by": [
+        "multiemu contributors"
+      ],
+      "author": "Georg Schuppe（Cargo.toml 署名）",
+      "engine": "Rust",
+      "kind": "确定性回滚和同步测试库",
+      "license": "MIT OR Apache-2.0",
+      "licenseScope": "仅核 GGRS 核心与文档，双许可可择其一。依赖、图标、示例媒体未采纳。包作者和当前修订提交者分别记录。",
+      "tags": [
+        "固定步",
+        "输入回放",
+        "接手",
+        "校验差异"
+      ],
+      "licenseProof": {
+        "kind": "license",
+        "path": "LICENSE",
+        "url": "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/LICENSE",
+        "links": [
+          "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/LICENSE#L1-L6"
+        ],
+        "http": 200,
+        "lines": 6,
+        "bytes": 215,
+        "sha256": "69dc62585f5a4309872fbfea0b7451d4f607d130eda916748aa6e91710d0c4a3",
+        "blob": "484a661e3b6b26c7977fbda5dd0d6b799823ff54"
+      },
+      "licenseAlternatives": [
+        {
+          "kind": "license",
+          "path": "LICENSE-MIT",
+          "url": "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/LICENSE-MIT",
+          "links": [
+            "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/LICENSE-MIT#L1-L19"
+          ],
+          "http": 200,
+          "lines": 19,
+          "bytes": 1036,
+          "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+          "blob": "9cf106272ac3b56b0c4c80218e8fc10a664ca5f4"
+        },
+        {
+          "kind": "license",
+          "path": "LICENSE-APACHE",
+          "url": "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/LICENSE-APACHE",
+          "links": [
+            "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/LICENSE-APACHE#L1-L3",
+            "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/LICENSE-APACHE#L176"
+          ],
+          "http": 200,
+          "lines": 176,
+          "bytes": 10173,
+          "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+          "blob": "d9a10c0d8e868ebf8da0b3dc95bb0be634c34bfe"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "rebuild",
+          "principle": "回到检查点后按原顺序消费输入，逐步比较状态。只比较最终分数会漏掉暂时的分歧。",
+          "parameter": "0.13.0 的默认帧率参数 60 帧/秒，预测窗口 8 帧，检查距离 2 帧。同步测试会在条件满足时加载较早状态并重新推进，保留相同帧的校验值作对照。",
+          "boundary": "同步测试要求检查距离小于预测窗口，不支持稀疏存档。官方源码注释建议比较校验值时距离至少为 2。循环由使用方驱动，不能推断设备渲染速度。",
+          "risk": "没有指定帧的状态单元时，源码的局部检查会通过。这不构成检验了那一帧的证据。状态需要覆盖会影响下一步的输入锁存、随机源、计时和已发奖励。",
+          "experiment": "在本地短局遍历 0–60 帧，逐步对照全量输入、完整存档、漏按键状态、丢帧号、错版本和版本不符时重算。",
+          "path": "src/sessions/sync_test_session.rs",
+          "url": "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/sync_test_session.rs#L119-L138",
+          "blob": "daa7aba0cf8c6060fb21341e443f0bdceaf323be",
+          "files": [
+            {
+              "kind": "source",
+              "path": "src/sessions/sync_test_session.rs",
+              "url": "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/sync_test_session.rs",
+              "links": [
+                "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/sync_test_session.rs#L119-L138",
+                "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/sync_test_session.rs#L155-L167",
+                "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/sync_test_session.rs#L203-L220",
+                "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/sync_test_session.rs#L222-L246"
+              ],
+              "http": 200,
+              "lines": 248,
+              "bytes": 10242,
+              "sha256": "410b0b09db903bceec583343b4f4b79d88689cac8a62380aa6ccd301ad09f810",
+              "blob": "daa7aba0cf8c6060fb21341e443f0bdceaf323be"
+            },
+            {
+              "kind": "source",
+              "path": "src/sessions/builder.rs",
+              "url": "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/builder.rs",
+              "links": [
+                "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/builder.rs#L17-L19",
+                "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/builder.rs#L424-L435",
+                "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/builder.rs#L447-L456"
+              ],
+              "http": 200,
+              "lines": 486,
+              "bytes": 20662,
+              "sha256": "be34172b86caa3fd1b78848a9b298ba055e183f73d629237d7381b1910b19568",
+              "blob": "4e04c31b2241a2f91d6a213d8c4774d11576622c"
+            },
+            {
+              "kind": "guide",
+              "path": "docs/main-loop.md",
+              "url": "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/docs/main-loop.md",
+              "links": [
+                "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/docs/main-loop.md#L55"
+              ],
+              "http": 200,
+              "lines": 129,
+              "bytes": 5176,
+              "sha256": "765383aabc3f4f40e7fd5e28b3646db4782d9367214dc0d3b5c0e7abbba7372d",
+              "blob": "3a335f433ac341b889e4a4df4bf98f97d599fe34"
+            },
+            {
+              "kind": "manifest",
+              "path": "Cargo.toml",
+              "url": "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/Cargo.toml",
+              "links": [
+                "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/Cargo.toml#L3-L4",
+                "https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/Cargo.toml#L8"
+              ],
+              "http": 200,
+              "lines": 51,
+              "bytes": 1421,
+              "sha256": "b83efbc89dddd7089fb2fa25a68361ce4b9f2df7b58ada54093aecdba23f9c03",
+              "blob": "e5e8312465ffab92758cd6459becf18f4f89fa21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Omercanbasboga/hollowmere-vigil",
+      "commit": "b738ee79cd5d22f2b7a39ab51625afa83585063e",
+      "commitUrl": "https://github.com/Omercanbasboga/hollowmere-vigil/commit/b738ee79cd5d22f2b7a39ab51625afa83585063e",
+      "committed": "2026-12-07T10:51:59.000+03:00",
+      "by": [
+        "Omercanbasboga",
+        "claude"
+      ],
+      "author": "Omercanbasboga",
+      "engine": "Web",
+      "kind": "分支叙事游戏的选择、复算与结局规则",
+      "license": "MIT",
+      "licenseScope": "仅核 MIT 代码的条件和检查点。项目另列 CC0 与 CC BY 3.0 音频。音频、故事、图像、第三方解释器、角色与文本均不移入。",
+      "tags": [
+        "分支剧情",
+        "承诺",
+        "选项恢复",
+        "回放"
+      ],
+      "licenseProof": {
+        "kind": "license",
+        "path": "LICENSE",
+        "url": "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/LICENSE",
+        "links": [
+          "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/LICENSE#L1-L21"
+        ],
+        "http": 200,
+        "lines": 21,
+        "bytes": 1071,
+        "sha256": "1174585c4c70b776900c9064a8893570546cd7d00e156feb948274ba970cc9dc",
+        "blob": "50469ea3a905e7b6e48a12decfca78d8909b63a3"
+      },
+      "licenseAlternatives": [],
+      "lessons": [
+        {
+          "id": "commitment",
+          "principle": "将玩家作出的承诺当作后续规则的输入。复算后要确认原动作仍存在，不能仅核对按钮数量。",
+          "parameter": "以一条优先级 120 的规则为例，需一次特定选择、echoes 至少 3、names_known 至少 5，单位为故事内计数。按优先级从高到低取首条全部条件满足的规则。选择后存状态与随机抽取记录。",
+          "boundary": "更新选项的局部路径会回放旧抽取值，抽取不足或选项数变化走异常回退。它核对数量，未据此证明项目实际会投错选项。",
+          "risk": "两个菜单的数量相同，含义仍可能变。跨版本不能靠旧索引自动选择。应保留稳定动作 ID，消失时停下重选。",
+          "experiment": "两次演练分别承诺只送水果或只送书，发船菜单都是一项。对照用旧序号取第一项和按原动作 ID 恢复。",
+          "path": "src/rules/endings.js",
+          "url": "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/rules/endings.js#L8-L9",
+          "blob": "f84a1a407b512ffeecf52ce81c825e8eb9cbc94a",
+          "files": [
+            {
+              "kind": "source",
+              "path": "src/rules/endings.js",
+              "url": "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/rules/endings.js",
+              "links": [
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/rules/endings.js#L8-L9",
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/rules/endings.js#L23-L24",
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/rules/endings.js#L30-L38",
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/rules/endings.js#L41-L49"
+              ],
+              "http": 200,
+              "lines": 49,
+              "bytes": 3391,
+              "sha256": "0b70981605cfbb16eccfd1af079479545e87d50c7d887c85fe8286ec4efb2d11",
+              "blob": "f84a1a407b512ffeecf52ce81c825e8eb9cbc94a"
+            },
+            {
+              "kind": "source",
+              "path": "src/engine.js",
+              "url": "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/engine.js",
+              "links": [
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/engine.js#L52-L64",
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/engine.js#L138-L155",
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/engine.js#L191-L197",
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/engine.js#L202-L205",
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/src/engine.js#L214-L225"
+              ],
+              "http": 200,
+              "lines": 267,
+              "bytes": 9546,
+              "sha256": "31e6ed50a37c3718c530d313d14fd9352a956b310151a2e327902a82f3376e7b",
+              "blob": "4f6efd6aa1859dcb0cce5a5a9d862809577d8ef5"
+            },
+            {
+              "kind": "guide",
+              "path": "README.md",
+              "url": "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/README.md",
+              "links": [
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/README.md#L37-L39"
+              ],
+              "http": 200,
+              "lines": 39,
+              "bytes": 3984,
+              "sha256": "1c897c82cf0bb529b05701919a60e832355d116eae6b15f8885efa2a6ed246e6",
+              "blob": "3c1bc62f0128f963ec1b9cc73d8739cd4afa054b"
+            },
+            {
+              "kind": "credits",
+              "path": "assets/CREDITS.md",
+              "url": "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/assets/CREDITS.md",
+              "links": [
+                "https://github.com/Omercanbasboga/hollowmere-vigil/blob/b738ee79cd5d22f2b7a39ab51625afa83585063e/assets/CREDITS.md#L12-L17"
+              ],
+              "http": 200,
+              "lines": 25,
+              "bytes": 1887,
+              "sha256": "5fb65ddb79d8043ecde5c6e51d5d5f117b1ec343cadf7b582a9beed9bfbd6a18",
+              "blob": "91201bbed63559b0c2af85fe6259103038d267df"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "bolonio/thea11ygame",
+      "commit": "8e90523680a7a1626f9809eedf47b53a1f369f1a",
+      "commitUrl": "https://github.com/bolonio/thea11ygame/commit/8e90523680a7a1626f9809eedf47b53a1f369f1a",
+      "committed": "2026-11-25T17:30:40.000+01:00",
+      "by": [
+        "bolonio",
+        "claude"
+      ],
+      "author": "Adrián Bolonio",
+      "engine": "Web",
+      "kind": "调查游戏的动作解锁逻辑与一处实配",
+      "license": "MIT",
+      "licenseScope": "仅核 MIT 条件代码与配置中引用关系。没有采纳原始剧情、人物、翻译、声音、场景、素材或依赖。",
+      "tags": [
+        "调查",
+        "收集线索",
+        "解锁选项",
+        "对话条件"
+      ],
+      "licenseProof": {
+        "kind": "license",
+        "path": "LICENSE",
+        "url": "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/LICENSE",
+        "links": [
+          "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/LICENSE#L1-L21"
+        ],
+        "http": 200,
+        "lines": 21,
+        "bytes": 1072,
+        "sha256": "beb68795e80b8615b9884b316a39f49803fee549b06d7b379fa324da9126b18a",
+        "blob": "609107a9a70447d85dfe9cc873f99685a1c10c71"
+      },
+      "licenseAlternatives": [],
+      "lessons": [
+        {
+          "id": "reveal",
+          "principle": "调查和对话都能增加线索，按具体线索标识逐个验证前置条件，再提供新动作。",
+          "parameter": "所核示例第 419 行要求 1 项，第 528 行要求 2 项，后者分别引用第 102 行的物件线索和第 386 行的对话授予项。对话视图对必需集合做全部满足判断，重复收集不会增加同一 ID。",
+          "boundary": "无要求的选项直接可用。这里核的是呈现可用选项的条件，未证明前后两条收集路径一定互斥。",
+          "risk": "若只按已查总数开启，不相关线索也可能错误放行。客户端隐藏按钮仍需提交时再次验证。一次性签发和永久独运在本地演练另行设计。",
+          "experiment": "同样两次输入互换顺序，比较先查秤单再见船长与先见船长再查秤单。记录可选动作、已签许可、交付户数与收入。",
+          "path": "src/components/game/DialogueView.tsx",
+          "url": "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/components/game/DialogueView.tsx#L29-L34",
+          "blob": "dbc709d39b6786b03f40af7e303d55ff8a58f731",
+          "files": [
+            {
+              "kind": "source",
+              "path": "src/components/game/DialogueView.tsx",
+              "url": "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/components/game/DialogueView.tsx",
+              "links": [
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/components/game/DialogueView.tsx#L29-L34",
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/components/game/DialogueView.tsx#L47-L63"
+              ],
+              "http": 200,
+              "lines": 76,
+              "bytes": 2513,
+              "sha256": "dea5dfb64174427d58eeec2be849d6e1fa4a3e3cdf44150db5f5f6d4ed166100",
+              "blob": "dbc709d39b6786b03f40af7e303d55ff8a58f731"
+            },
+            {
+              "kind": "source",
+              "path": "src/engine/reducer.ts",
+              "url": "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/engine/reducer.ts",
+              "links": [
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/engine/reducer.ts#L37-L54",
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/engine/reducer.ts#L65-L70",
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/engine/reducer.ts#L82-L102",
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/engine/reducer.ts#L104-L112"
+              ],
+              "http": 200,
+              "lines": 138,
+              "bytes": 3854,
+              "sha256": "b515de9ca222ea7eb4f32bd4ce7c3b99f5f518d916c5afcbf7f80230c323602f",
+              "blob": "9a9ba3600862ffef2c1859d03c497f852894b514"
+            },
+            {
+              "kind": "source",
+              "path": "src/engine/types.ts",
+              "url": "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/engine/types.ts",
+              "links": [
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/engine/types.ts#L53-L64"
+              ],
+              "http": 200,
+              "lines": 150,
+              "bytes": 3321,
+              "sha256": "a38a010828034a12909f8528e994bfc70fd920ac2930a8431ffc331af1534aa8",
+              "blob": "32372ed24cf798d57fcb995b00d24dc7a0a5c136"
+            },
+            {
+              "kind": "configuration",
+              "path": "src/episodes/the-gathering/en.ts",
+              "url": "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/episodes/the-gathering/en.ts",
+              "links": [
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/episodes/the-gathering/en.ts#L102",
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/episodes/the-gathering/en.ts#L386",
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/episodes/the-gathering/en.ts#L419",
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/src/episodes/the-gathering/en.ts#L524-L528"
+              ],
+              "http": 200,
+              "lines": 970,
+              "bytes": 50225,
+              "sha256": "eb50b45814e4116d8f34309043e450d2e4b750ffd46a35ccd4c107e943970407",
+              "blob": "6b162ec2a18c9cf3c1707fae7aa55f9ea1bdad16"
+            },
+            {
+              "kind": "guide",
+              "path": "README.md",
+              "url": "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/README.md",
+              "links": [
+                "https://github.com/bolonio/thea11ygame/blob/8e90523680a7a1626f9809eedf47b53a1f369f1a/README.md#L93-L95"
+              ],
+              "http": 200,
+              "lines": 99,
+              "bytes": 4216,
+              "sha256": "ec83200a40e4e39786fe347be143462a698438e3e8d7e7df7af58439a3f851c5",
+              "blob": "1cb735932e86196b5767008c49d559dd6dd40851"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

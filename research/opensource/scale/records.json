@@ -1,0 +1,4155 @@
+{
+  "schemaVersion": "scale-1",
+  "checked": "2026-12-15",
+  "base": "1f2755b",
+  "stepHz": 60,
+  "scope": "仅内部研究。33 项按 GitHub 仓库计，含完整游戏、示例、引擎、插件和算法库。",
+  "assetPolicy": "只学习一般机制，禁止直接引入上游代码、媒体、地图、故事、题库、商标或二进制。项目级许可仅为证据索引。",
+  "semantics": {
+    "author": "许可证、README 署名或维护组织，非全体权利人名单。",
+    "observed": "固定版本静态阅读，未经上游运行实测。",
+    "proposal": "独立设计的实验值。step 帧均为 60 Hz 模拟帧，px 默认为 960×540 逻辑像素。",
+    "check": "验收目标和失败条件。模型通过不代表已接入产品。",
+    "tracks": "按规则编号筛选，非游戏条目到玩法的一对一映射。",
+    "xPosts": "六条公开原帖与官方 oEmbed 均 200。只核文字和短链，不复制视频、图片及原文。工具和制作方式均为作者自述。"
+  },
+  "catalog": {
+    "source": "library/live-catalog.mjs",
+    "field": "play",
+    "match": "精确标签并集。仅研究排序，不是可玩数或支持率。",
+    "records": 3341,
+    "any": 1315,
+    "totals": {
+      "puzzle": {
+        "n": 323,
+        "tags": {
+          "解谜": 283,
+          "平台解谜": 41,
+          "推箱子": 6,
+          "逻辑": 17,
+          "隐藏物体": 43
+        }
+      },
+      "economy": {
+        "n": 388,
+        "tags": {
+          "管理": 212,
+          "库存管理": 25,
+          "资源管理": 95,
+          "商店管理": 31,
+          "农场管理": 9,
+          "城市营造": 107,
+          "自动化": 66
+        }
+      },
+      "choice": {
+        "n": 349,
+        "tags": {
+          "互动小说": 74,
+          "选择取向": 121,
+          "多结局": 130,
+          "视觉小说": 198,
+          "自选历险体验": 69
+        }
+      },
+      "space": {
+        "n": 234,
+        "tags": {
+          "回合战略": 104,
+          "回合制战术": 82,
+          "战术": 71,
+          "即时战术": 45,
+          "六角格棋盘": 5,
+          "网格导向移动": 0
+        }
+      },
+      "rhythm": {
+        "n": 35,
+        "tags": {
+          "节奏": 27,
+          "音乐": 30,
+          "音乐游戏": 0
+        }
+      },
+      "feel": {
+        "n": 139,
+        "tags": {
+          "精准平台跳跃": 1,
+          "触控": 5,
+          "控制器": 0,
+          "物理": 133
+        }
+      }
+    }
+  },
+  "tracks": {
+    "puzzle": [
+      "step-pulse",
+      "speculative-save",
+      "solution-budget",
+      "reverse-footing",
+      "search-cap",
+      "merge-lock",
+      "supply-on-move",
+      "history-fork"
+    ],
+    "choice": [
+      "one-visit",
+      "fallback-edge",
+      "choice-token",
+      "branch-memory",
+      "release-to-select",
+      "shared-return"
+    ],
+    "economy": [
+      "stall-cost",
+      "weight-haul",
+      "fresh-batch",
+      "queue-grace",
+      "queue-upgrade",
+      "market-lot",
+      "market-reach",
+      "route-quote",
+      "dock-once",
+      "dock-score"
+    ],
+    "space": [
+      "turn-quota",
+      "corner-pass",
+      "terrain-price",
+      "reachable-budget",
+      "cell-center",
+      "flock-bands",
+      "shortcut",
+      "safe-bend"
+    ],
+    "rhythm": [
+      "beat-grade",
+      "weighted-rate",
+      "audio-horizon",
+      "beat-subdivide",
+      "weak-swing",
+      "tempo-tail",
+      "tempo-ramp",
+      "phrase-grid"
+    ],
+    "feel": [
+      "repeat-turn",
+      "press-hysteresis",
+      "tap-or-hold",
+      "stick-deadzone",
+      "speed-bounds",
+      "camera-frame",
+      "world-heading",
+      "camera-halftime"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "scale-unity-technologies-com-unity-cinemachine",
+      "title": "Cinemachine",
+      "author": "Unity Technologies",
+      "source": "Unity-Technologies/com.unity.cinemachine",
+      "url": "https://github.com/Unity-Technologies/com.unity.cinemachine",
+      "version": "db5799b417f935c83f3035e8bf8e166579d58e06",
+      "engine": "Unity 官方 3.1.9-pre.1",
+      "kind": "引擎包",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "Unity Companion License",
+        "assets": "包内许可标注 Unity 依赖项目。示例场景、模型、商标均不引入。",
+        "evidence": {
+          "path": "com.unity.cinemachine/LICENSE.md",
+          "url": "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/LICENSE.md",
+          "http": 200,
+          "sha256": "d230a6127c9f61f68e34821e6cfb7f2e72a7d1dfe523a5e6da89e37ca5f9fa07",
+          "lines": 5,
+          "ranges": "1-5",
+          "links": [
+            "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/LICENSE.md#L1-L5"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "com.unity.cinemachine/LICENSE.md",
+          "url": "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/LICENSE.md",
+          "http": 200,
+          "sha256": "d230a6127c9f61f68e34821e6cfb7f2e72a7d1dfe523a5e6da89e37ca5f9fa07",
+          "lines": 5,
+          "ranges": "1-5",
+          "links": [
+            "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/LICENSE.md#L1-L5"
+          ]
+        },
+        {
+          "path": "com.unity.cinemachine/Runtime/Core/ScreenComposerSettings.cs",
+          "url": "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Core/ScreenComposerSettings.cs",
+          "http": 200,
+          "sha256": "dc6d2733db664fd3e334aab78a3ff1fc9abb4fb8b0595e5a0701dcb8a37dd9d7",
+          "lines": 190,
+          "ranges": "73-96,184-187",
+          "links": [
+            "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Core/ScreenComposerSettings.cs#L73-L96",
+            "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Core/ScreenComposerSettings.cs#L184-L187"
+          ]
+        },
+        {
+          "path": "com.unity.cinemachine/Runtime/Components/CinemachinePositionComposer.cs",
+          "url": "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Components/CinemachinePositionComposer.cs",
+          "http": 200,
+          "sha256": "c94c59a0dcabf2469ac0389b816b3cda7e2210140394bab080cd1608ae79ffea",
+          "lines": 354,
+          "ranges": "100-105,264-269,312-343",
+          "links": [
+            "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Components/CinemachinePositionComposer.cs#L100-L105",
+            "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Components/CinemachinePositionComposer.cs#L264-L269",
+            "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Components/CinemachinePositionComposer.cs#L312-L343"
+          ]
+        },
+        {
+          "path": "com.unity.cinemachine/package.json",
+          "url": "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/package.json",
+          "http": 200,
+          "sha256": "79d5b39ada9f21d8743b3a8024324e18a6d7c36f17e7fbbc5c38f2d4064d5d92",
+          "lines": 53,
+          "ranges": "1-6",
+          "links": [
+            "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/package.json#L1-L6"
+          ]
+        }
+      ],
+      "recipes": [
+        "camera-frame"
+      ]
+    },
+    {
+      "id": "scale-increpare-puzzlescript",
+      "title": "PuzzleScript",
+      "author": "Stephen Lavelle",
+      "source": "increpare/PuzzleScript",
+      "url": "https://github.com/increpare/PuzzleScript",
+      "version": "8abf7da0ba8a5d183751933387fb23f2be890999",
+      "engine": "HTML5 / JS",
+      "kind": "引擎",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核引擎，社区谜题、脚本、配乐与图像未核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/LICENSE",
+          "http": 200,
+          "sha256": "7939b98dd3e064b686cc3cc60c69686e3359afc8f527a8c0c7713eec312c0470",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/js/engine.js",
+          "url": "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js",
+          "http": 200,
+          "sha256": "ec86cc467b953e259c923a1cd1a9aa443d4fe2506d3bf2f2bf7c05a4c17b2fd9",
+          "lines": 3348,
+          "ranges": "798-809,1195-1213,3051-3061",
+          "links": [
+            "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L798-L809",
+            "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L1195-L1213",
+            "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L3051-L3061"
+          ]
+        }
+      ],
+      "recipes": [
+        "step-pulse",
+        "speculative-save"
+      ]
+    },
+    {
+      "id": "scale-chrisboyle-sgtpuzzles",
+      "title": "Simon Tatham’s Puzzles 安卓移植",
+      "author": "Simon Tatham 等，chrisboyle 维护移植",
+      "source": "chrisboyle/sgtpuzzles",
+      "url": "https://github.com/chrisboyle/sgtpuzzles",
+      "version": "d1e10eb57dd80af4999e698a9ab31f546e9a0b9d",
+      "engine": "C / Android",
+      "kind": "游戏集",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "固定版本 LICENCE 列出多位权利人。未核界面、图标与题库，勿移植原题。",
+        "evidence": {
+          "path": "LICENCE",
+          "url": "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/LICENCE",
+          "http": 200,
+          "sha256": "42ad32e495b10a778fa7c935e07326b40ac8d11b400a0919a623bcf2e048e294",
+          "lines": 32
+        }
+      },
+      "files": [
+        {
+          "path": "app/src/main/jni/flood.c",
+          "url": "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c",
+          "http": 200,
+          "sha256": "9448120cbc2550eb4380bf38ac524843cfdf95cfaf5b07061d30e5f3453775da",
+          "lines": 1410,
+          "ranges": "84-90,98-105,575-590",
+          "links": [
+            "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c#L84-L90",
+            "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c#L98-L105",
+            "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c#L575-L590"
+          ]
+        },
+        {
+          "path": "LICENCE",
+          "url": "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/LICENCE",
+          "http": 200,
+          "sha256": "42ad32e495b10a778fa7c935e07326b40ac8d11b400a0919a623bcf2e048e294",
+          "lines": 32,
+          "ranges": "14-24",
+          "links": [
+            "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/LICENCE#L14-L24"
+          ]
+        }
+      ],
+      "recipes": [
+        "solution-budget"
+      ]
+    },
+    {
+      "id": "scale-inkle-ink",
+      "title": "ink",
+      "author": "inkle Ltd.",
+      "source": "inkle/ink",
+      "url": "https://github.com/inkle/ink",
+      "version": "4011b8c0a01828c61dd2331613c1038a3a5f294b",
+      "engine": "C#",
+      "kind": "引擎",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核叙事运行时，作者故事文本、商业作品与图像不在研究范围。",
+        "evidence": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/LICENSE.txt",
+          "http": 200,
+          "sha256": "8ade0ddc1c3ede9acaf6febf2742400aa0dff808f35b202962fe073a184e8d4a",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "ink-engine-runtime/Story.cs",
+          "url": "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs",
+          "http": 200,
+          "sha256": "10a150e6438360f346bfad4ffd17749bcdc5ae851fd11e4bb957ed27e0604340",
+          "lines": 2961,
+          "ranges": "1077-1086,2750-2764",
+          "links": [
+            "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs#L1077-L1086",
+            "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs#L2750-L2764"
+          ]
+        }
+      ],
+      "recipes": [
+        "one-visit",
+        "fallback-edge"
+      ]
+    },
+    {
+      "id": "scale-yarnspinnertool-yarnspinner",
+      "title": "Yarn Spinner",
+      "author": "Yarn Spinner Pty. Ltd.、Secret Lab Pty. Ltd. 和贡献者",
+      "source": "YarnSpinnerTool/YarnSpinner",
+      "url": "https://github.com/YarnSpinnerTool/YarnSpinner",
+      "version": "96a0e53835d6224cedeacb29f893fc9f8c293138",
+      "engine": "C#",
+      "kind": "引擎",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核核心运行时，剧本、角色和其他集成包另核。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/YarnSpinnerTool/YarnSpinner/blob/96a0e53835d6224cedeacb29f893fc9f8c293138/LICENSE.md",
+          "http": 200,
+          "sha256": "11ccf106992986cf9ca496c0d9c7038ceba5460678465d29e81f9e41dae491eb",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "YarnSpinner/VirtualMachine.cs",
+          "url": "https://github.com/YarnSpinnerTool/YarnSpinner/blob/96a0e53835d6224cedeacb29f893fc9f8c293138/YarnSpinner/VirtualMachine.cs",
+          "http": 200,
+          "sha256": "29e33d983294963107ed155c24c3933278c22d56538e6388e2da586b5f413750",
+          "lines": 1060,
+          "ranges": "645-655,671-683",
+          "links": [
+            "https://github.com/YarnSpinnerTool/YarnSpinner/blob/96a0e53835d6224cedeacb29f893fc9f8c293138/YarnSpinner/VirtualMachine.cs#L645-L655",
+            "https://github.com/YarnSpinnerTool/YarnSpinner/blob/96a0e53835d6224cedeacb29f893fc9f8c293138/YarnSpinner/VirtualMachine.cs#L671-L683"
+          ]
+        }
+      ],
+      "recipes": [
+        "choice-token"
+      ]
+    },
+    {
+      "id": "scale-tmedwards-sugarcube-2",
+      "title": "SugarCube 2",
+      "author": "Thomas Michael Edwards",
+      "source": "tmedwards/sugarcube-2",
+      "url": "https://github.com/tmedwards/sugarcube-2",
+      "version": "ba17b12343728d191b5cc6a82e4dc5713379863d",
+      "engine": "浏览器 / JS",
+      "kind": "引擎",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "BSD-2-Clause",
+        "assets": "仅核格式代码，Twine 用户剧本、音画与依赖独立处理。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/tmedwards/sugarcube-2/blob/ba17b12343728d191b5cc6a82e4dc5713379863d/LICENSE",
+          "http": 200,
+          "sha256": "7000b4745fb7affe384da191471f800ba1ae346f9ab6cd06dd33bf41fadf0644",
+          "lines": 22
+        }
+      },
+      "files": [
+        {
+          "path": "src/config.js",
+          "url": "https://github.com/tmedwards/sugarcube-2/blob/ba17b12343728d191b5cc6a82e4dc5713379863d/src/config.js",
+          "http": 200,
+          "sha256": "157406261dfccd3ade74d3379f93de6055643c2344895e2db04a5809c099c5c6",
+          "lines": 573,
+          "ranges": "23-26,119-133",
+          "links": [
+            "https://github.com/tmedwards/sugarcube-2/blob/ba17b12343728d191b5cc6a82e4dc5713379863d/src/config.js#L23-L26",
+            "https://github.com/tmedwards/sugarcube-2/blob/ba17b12343728d191b5cc6a82e4dc5713379863d/src/config.js#L119-L133"
+          ]
+        }
+      ],
+      "recipes": [
+        "branch-memory"
+      ]
+    },
+    {
+      "id": "scale-dialogic-godot-dialogic",
+      "title": "Dialogic",
+      "author": "Emilio Coppola 和贡献者",
+      "source": "dialogic-godot/dialogic",
+      "url": "https://github.com/dialogic-godot/dialogic",
+      "version": "a16087fc9fdfe1dccda37e2420804eabfc743d3c",
+      "engine": "Godot",
+      "kind": "插件",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "只核选项模块，字体、角色、演示内容另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/dialogic-godot/dialogic/blob/a16087fc9fdfe1dccda37e2420804eabfc743d3c/LICENSE",
+          "http": 200,
+          "sha256": "940c176e43e3bd316b8b981df37fb5e0dbe81500a822e68dfdfb94772801f188",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "addons/dialogic/Modules/Choice/subsystem_choices.gd",
+          "url": "https://github.com/dialogic-godot/dialogic/blob/a16087fc9fdfe1dccda37e2420804eabfc743d3c/addons/dialogic/Modules/Choice/subsystem_choices.gd",
+          "http": 200,
+          "sha256": "eaad17558943e91104862ae82e59830eb89f0610561fafb0c4e12c6702d7010c",
+          "lines": 328,
+          "ranges": "16-23,55-58",
+          "links": [
+            "https://github.com/dialogic-godot/dialogic/blob/a16087fc9fdfe1dccda37e2420804eabfc743d3c/addons/dialogic/Modules/Choice/subsystem_choices.gd#L16-L23",
+            "https://github.com/dialogic-godot/dialogic/blob/a16087fc9fdfe1dccda37e2420804eabfc743d3c/addons/dialogic/Modules/Choice/subsystem_choices.gd#L55-L58"
+          ]
+        }
+      ],
+      "recipes": [
+        "release-to-select"
+      ]
+    },
+    {
+      "id": "scale-boardgameio-boardgame-io",
+      "title": "boardgame.io",
+      "author": "boardgame.io Authors",
+      "source": "boardgameio/boardgame.io",
+      "url": "https://github.com/boardgameio/boardgame.io",
+      "version": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "engine": "Web / TS",
+      "kind": "引擎",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "限回合状态机，游戏规则文本与桌游设计、美术均未引入。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/boardgameio/boardgame.io/blob/47adef2b46e375999931209ba7b41e9654c506e1/LICENSE",
+          "http": 200,
+          "sha256": "516bc5dc1560ba43d2097b5f9b4029a23d073ac7feaa94979ac011f4f959620c",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/core/flow.ts",
+          "url": "https://github.com/boardgameio/boardgame.io/blob/47adef2b46e375999931209ba7b41e9654c506e1/src/core/flow.ts",
+          "http": 200,
+          "sha256": "045149a593f612dd5d77b88f93ff2274e7e035dd2b86db062d490d5e738540f5",
+          "lines": 921,
+          "ranges": "466-477,547-559",
+          "links": [
+            "https://github.com/boardgameio/boardgame.io/blob/47adef2b46e375999931209ba7b41e9654c506e1/src/core/flow.ts#L466-L477",
+            "https://github.com/boardgameio/boardgame.io/blob/47adef2b46e375999931209ba7b41e9654c506e1/src/core/flow.ts#L547-L559"
+          ]
+        }
+      ],
+      "recipes": [
+        "turn-quota"
+      ]
+    },
+    {
+      "id": "scale-qiao-pathfinding-js",
+      "title": "PathFinding.js",
+      "author": "Xueqiao Xu",
+      "source": "qiao/PathFinding.js",
+      "url": "https://github.com/qiao/PathFinding.js",
+      "version": "2904a9afba483c02b5a61eb60fefd63e9b2db78c",
+      "engine": "JS",
+      "kind": "算法库",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "README 末尾含 MIT 全文。演示地图和图标另核。",
+        "evidence": {
+          "path": "README.md",
+          "url": "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/README.md",
+          "http": 200,
+          "sha256": "6517cd3e48cabb16fc55d72613fc0f9ba1988a12bf85911f10fa65d1a18f2f4d",
+          "lines": 264,
+          "ranges": "253-264",
+          "links": [
+            "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/README.md#L253-L264"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/README.md",
+          "http": 200,
+          "sha256": "6517cd3e48cabb16fc55d72613fc0f9ba1988a12bf85911f10fa65d1a18f2f4d",
+          "lines": 264,
+          "ranges": "253-264",
+          "links": [
+            "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/README.md#L253-L264"
+          ]
+        },
+        {
+          "path": "src/core/Grid.js",
+          "url": "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/src/core/Grid.js",
+          "http": 200,
+          "sha256": "9a26470226bce5b8bf49fe7a40141a9eb28c2d6eb4d3ff99c4ca0c44457dd734",
+          "lines": 245,
+          "ranges": "175-203",
+          "links": [
+            "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/src/core/Grid.js#L175-L203"
+          ]
+        }
+      ],
+      "recipes": [
+        "corner-pass"
+      ]
+    },
+    {
+      "id": "scale-prettymuchbryce-easystarjs",
+      "title": "EasyStar.js",
+      "author": "Bryce Neal",
+      "source": "prettymuchbryce/easystarjs",
+      "url": "https://github.com/prettymuchbryce/easystarjs",
+      "version": "10615147add3af46f76a5d86ee7b7e7bebf83ac5",
+      "engine": "JS",
+      "kind": "算法库",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "只核路径成本，示例素材与依赖另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/prettymuchbryce/easystarjs/blob/10615147add3af46f76a5d86ee7b7e7bebf83ac5/LICENSE",
+          "http": 200,
+          "sha256": "dbb23ecd59fbe6d317945837e986daa8a4c9bdf2f228d01c1834db7f109a5f6d",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/easystar.js",
+          "url": "https://github.com/prettymuchbryce/easystarjs/blob/10615147add3af46f76a5d86ee7b7e7bebf83ac5/src/easystar.js",
+          "http": 200,
+          "sha256": "3e0d27f27018708602adc334fb0b7033a2c460d4c2c2b75505e65d9547d175dd",
+          "lines": 556,
+          "ranges": "22-30,104-111",
+          "links": [
+            "https://github.com/prettymuchbryce/easystarjs/blob/10615147add3af46f76a5d86ee7b7e7bebf83ac5/src/easystar.js#L22-L30",
+            "https://github.com/prettymuchbryce/easystarjs/blob/10615147add3af46f76a5d86ee7b7e7bebf83ac5/src/easystar.js#L104-L111"
+          ]
+        }
+      ],
+      "recipes": [
+        "terrain-price"
+      ]
+    },
+    {
+      "id": "scale-gdquest-demos-godot-2d-tactical-rpg-movement",
+      "title": "Grid-based movement",
+      "author": "GDQuest",
+      "source": "gdquest-demos/godot-2d-tactical-rpg-movement",
+      "url": "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement",
+      "version": "40023de94033ee649cd5d90033b7b6e003f0b554",
+      "engine": "Godot 4",
+      "kind": "示例",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "LICENSE 第 3–4 行将脚本等列为 MIT，美术为 CC BY-NC-SA 4.0，禁引入。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/LICENSE",
+          "http": 200,
+          "sha256": "d895723e270f826dbec911c369998e6a9ae2f1e2fa20627002b251d9a3884df1",
+          "lines": 381
+        }
+      },
+      "files": [
+        {
+          "path": "godot4/GameBoard/GameBoard.gd",
+          "url": "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/GameBoard.gd",
+          "http": 200,
+          "sha256": "850543b7a0a8138fe8923b93bda99877faf94eb53d13ab3a78e66d72f0deb379",
+          "lines": 141,
+          "ranges": "7,43-45,59-88",
+          "links": [
+            "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/GameBoard.gd#L7",
+            "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/GameBoard.gd#L43-L45",
+            "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/GameBoard.gd#L59-L88"
+          ]
+        },
+        {
+          "path": "godot4/GameBoard/Grid.gd",
+          "url": "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/Grid.gd",
+          "http": 200,
+          "sha256": "74fd9da8885bd07eda7a2bd20f932cf77cf5478c6b84a698c341b170780c0deb",
+          "lines": 37,
+          "ranges": "8-10,17-23",
+          "links": [
+            "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/Grid.gd#L8-L10",
+            "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/Grid.gd#L17-L23"
+          ]
+        }
+      ],
+      "recipes": [
+        "reachable-budget",
+        "cell-center"
+      ]
+    },
+    {
+      "id": "scale-seblague-boids",
+      "title": "Boids",
+      "author": "Sebastian Lague",
+      "source": "SebLague/Boids",
+      "url": "https://github.com/SebLague/Boids",
+      "version": "fdda4db1368df92fbacd8a644bbe6dc61d705441",
+      "engine": "Unity",
+      "kind": "示例",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "模型、场景、材质、引擎与编辑器资产另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/SebLague/Boids/blob/fdda4db1368df92fbacd8a644bbe6dc61d705441/LICENSE",
+          "http": 200,
+          "sha256": "24f060a992cf2dd33a9b2045645ea70a67380b439a99f121841e84915370d4d7",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/Scripts/BoidSettings.cs",
+          "url": "https://github.com/SebLague/Boids/blob/fdda4db1368df92fbacd8a644bbe6dc61d705441/Assets/Scripts/BoidSettings.cs",
+          "http": 200,
+          "sha256": "470960d7f55246c43f2eb6363644fa079dcd1c9a1ba123d9bd30d3b73b76cb93",
+          "lines": 26,
+          "ranges": "8-18,22-23",
+          "links": [
+            "https://github.com/SebLague/Boids/blob/fdda4db1368df92fbacd8a644bbe6dc61d705441/Assets/Scripts/BoidSettings.cs#L8-L18",
+            "https://github.com/SebLague/Boids/blob/fdda4db1368df92fbacd8a644bbe6dc61d705441/Assets/Scripts/BoidSettings.cs#L22-L23"
+          ]
+        }
+      ],
+      "recipes": [
+        "flock-bands"
+      ]
+    },
+    {
+      "id": "scale-ppy-osu",
+      "title": "osu!",
+      "author": "ppy Pty Ltd 和贡献者",
+      "source": "ppy/osu",
+      "url": "https://github.com/ppy/osu",
+      "version": "1f25c1647e4798712e9b7a7c0fb98e761a696905",
+      "engine": "C#",
+      "kind": "游戏",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "README 第 143–147 行明确排除品牌授权，资源另有许可。音乐、谱面、图像均禁引入。",
+        "evidence": {
+          "path": "LICENCE",
+          "url": "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/LICENCE",
+          "http": 200,
+          "sha256": "2e73c7c4295cc3da18697ac982f64a4ec449e0781e8f4c59318216e13998864a",
+          "lines": 19
+        }
+      },
+      "files": [
+        {
+          "path": "osu.Game.Rulesets.Osu/Scoring/OsuHitWindows.cs",
+          "url": "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/osu.Game.Rulesets.Osu/Scoring/OsuHitWindows.cs",
+          "http": 200,
+          "sha256": "48d12c8356d2f86766bd98c69643fa6dfbd6d1cd7635620eb641dc96fb19bdb0",
+          "lines": 67,
+          "ranges": "12-19,38-44",
+          "links": [
+            "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/osu.Game.Rulesets.Osu/Scoring/OsuHitWindows.cs#L12-L19",
+            "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/osu.Game.Rulesets.Osu/Scoring/OsuHitWindows.cs#L38-L44"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/README.md",
+          "http": 200,
+          "sha256": "69f83ff93108a6fc27f06bc623a73a0d40d62d4f236256c9eaaa73ea0164b1e1",
+          "lines": 147,
+          "ranges": "142-147",
+          "links": [
+            "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/README.md#L142-L147"
+          ]
+        },
+        {
+          "path": "osu.Game/Rulesets/Scoring/HitWindows.cs",
+          "url": "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/osu.Game/Rulesets/Scoring/HitWindows.cs",
+          "http": 200,
+          "sha256": "ec37acc67a4656dddc68dbddce8dc21eea6cd0fee64129dd18c0a977f0583b88",
+          "lines": 120,
+          "ranges": "82-98",
+          "links": [
+            "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/osu.Game/Rulesets/Scoring/HitWindows.cs#L82-L98"
+          ]
+        }
+      ],
+      "recipes": [
+        "beat-grade"
+      ]
+    },
+    {
+      "id": "scale-bemusic-bemuse",
+      "title": "Bemuse",
+      "author": "bemusic 团队及贡献者",
+      "source": "bemusic/bemuse",
+      "url": "https://github.com/bemusic/bemuse",
+      "version": "4bf3e7d98a44841b323741cc403ecb7b41618ade",
+      "engine": "HTML5 / TS",
+      "kind": "游戏",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "AGPL-3.0",
+        "assets": "README 第 171–173 行限定主项目，子项目另授。音乐、谱面、图像均未核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/bemusic/bemuse/blob/4bf3e7d98a44841b323741cc403ecb7b41618ade/LICENSE",
+          "http": 200,
+          "sha256": "06b332e1fa559c005a0fc8099741d88beb63d2433548c23931d2c396ca41aa72",
+          "lines": 662
+        }
+      },
+      "files": [
+        {
+          "path": "bemuse/src/rules/accuracy.ts",
+          "url": "https://github.com/bemusic/bemuse/blob/4bf3e7d98a44841b323741cc403ecb7b41618ade/bemuse/src/rules/accuracy.ts",
+          "http": 200,
+          "sha256": "60267566f1ac9fd636c74c9d7302e81b852020913e82d6849a3d3ba121a8d4a4",
+          "lines": 35,
+          "ranges": "9-24",
+          "links": [
+            "https://github.com/bemusic/bemuse/blob/4bf3e7d98a44841b323741cc403ecb7b41618ade/bemuse/src/rules/accuracy.ts#L9-L24"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/bemusic/bemuse/blob/4bf3e7d98a44841b323741cc403ecb7b41618ade/README.md",
+          "http": 200,
+          "sha256": "23dc204d5f06b640dde7fe82ffac648c1c09485b6f4a17250f8a311544bc84ac",
+          "lines": 173,
+          "ranges": "169-173",
+          "links": [
+            "https://github.com/bemusic/bemuse/blob/4bf3e7d98a44841b323741cc403ecb7b41618ade/README.md#L169-L173"
+          ]
+        }
+      ],
+      "recipes": [
+        "weighted-rate"
+      ]
+    },
+    {
+      "id": "scale-cwilso-metronome",
+      "title": "Web Audio Metronome",
+      "author": "Chris Wilson",
+      "source": "cwilso/metronome",
+      "url": "https://github.com/cwilso/metronome",
+      "version": "28a6e49d9dd75985d67d94fa9f45327d7310d62f",
+      "engine": "浏览器 / JS",
+      "kind": "示例",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "只核调度数值，演示界面与音色不引入。",
+        "evidence": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/LICENSE.txt",
+          "http": 200,
+          "sha256": "c26b8bc74f97d151da4ce32e44bc7f0044055fca622f85f26d78546054152d5b",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "js/metronome.js",
+          "url": "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/js/metronome.js",
+          "http": 200,
+          "sha256": "cc5d3ef430b709ade60f6b34ebc5bc38cf1a969bc452e9f232a9cbba2fa2583f",
+          "lines": 163,
+          "ranges": "6-13,27-36,62-67",
+          "links": [
+            "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/js/metronome.js#L6-L13",
+            "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/js/metronome.js#L27-L36",
+            "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/js/metronome.js#L62-L67"
+          ]
+        }
+      ],
+      "recipes": [
+        "audio-horizon",
+        "beat-subdivide"
+      ]
+    },
+    {
+      "id": "scale-tonejs-tone-js",
+      "title": "Tone.js",
+      "author": "Yotam Mann 和贡献者",
+      "source": "Tonejs/Tone.js",
+      "url": "https://github.com/Tonejs/Tone.js",
+      "version": "ce3ee8004b378ccaa507638e47d86f9b704ce11a",
+      "engine": "Web Audio / TS",
+      "kind": "库",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核运输时钟，不涵盖作品、采样与录音。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/Tonejs/Tone.js/blob/ce3ee8004b378ccaa507638e47d86f9b704ce11a/LICENSE.md",
+          "http": 200,
+          "sha256": "c2f9e2f9fd21639e8f8976e56b7df01d6efcc3b003dfd43ca59d4b10616efce7",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Tone/core/clock/Transport.ts",
+          "url": "https://github.com/Tonejs/Tone.js/blob/ce3ee8004b378ccaa507638e47d86f9b704ce11a/Tone/core/clock/Transport.ts",
+          "http": 200,
+          "sha256": "89e118fc1331f33b5acbd8863f79b853610596d997f2f418addb3da172107d53",
+          "lines": 855,
+          "ranges": "219-227,254-269",
+          "links": [
+            "https://github.com/Tonejs/Tone.js/blob/ce3ee8004b378ccaa507638e47d86f9b704ce11a/Tone/core/clock/Transport.ts#L219-L227",
+            "https://github.com/Tonejs/Tone.js/blob/ce3ee8004b378ccaa507638e47d86f9b704ce11a/Tone/core/clock/Transport.ts#L254-L269"
+          ]
+        }
+      ],
+      "recipes": [
+        "weak-swing"
+      ]
+    },
+    {
+      "id": "scale-yoannmoinet-nipplejs",
+      "title": "NippleJS",
+      "author": "Yoann Moinet",
+      "source": "yoannmoinet/nipplejs",
+      "url": "https://github.com/yoannmoinet/nipplejs",
+      "version": "ea425b3e81deaed14e384a2edcfbbd6a9a50f45b",
+      "engine": "浏览器 / TS",
+      "kind": "库",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核输入阈值，图标、样式和示意图不引入。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/yoannmoinet/nipplejs/blob/ea425b3e81deaed14e384a2edcfbbd6a9a50f45b/LICENSE",
+          "http": 200,
+          "sha256": "937bcca2f361c5da4d8206e33aafccb61ae8d98926c7bfa12f056de9c30e304c",
+          "lines": 22
+        }
+      },
+      "files": [
+        {
+          "path": "packages/nipplejs/src/Joystick.ts",
+          "url": "https://github.com/yoannmoinet/nipplejs/blob/ea425b3e81deaed14e384a2edcfbbd6a9a50f45b/packages/nipplejs/src/Joystick.ts",
+          "http": 200,
+          "sha256": "43dff22c5b9c3a7631a20b69226ce18f62007a944a5d00384acfe0a71b4f9a9b",
+          "lines": 456,
+          "ranges": "43-46,415-423",
+          "links": [
+            "https://github.com/yoannmoinet/nipplejs/blob/ea425b3e81deaed14e384a2edcfbbd6a9a50f45b/packages/nipplejs/src/Joystick.ts#L43-L46",
+            "https://github.com/yoannmoinet/nipplejs/blob/ea425b3e81deaed14e384a2edcfbbd6a9a50f45b/packages/nipplejs/src/Joystick.ts#L415-L423"
+          ]
+        },
+        {
+          "path": "packages/nipplejs/src/Collection.ts",
+          "url": "https://github.com/yoannmoinet/nipplejs/blob/ea425b3e81deaed14e384a2edcfbbd6a9a50f45b/packages/nipplejs/src/Collection.ts",
+          "http": 200,
+          "sha256": "0ee2ee59a02498e7d4ab42b418c0e24212a21e9626db2d9c6743cce275a1eda3",
+          "lines": 657,
+          "ranges": "479-506",
+          "links": [
+            "https://github.com/yoannmoinet/nipplejs/blob/ea425b3e81deaed14e384a2edcfbbd6a9a50f45b/packages/nipplejs/src/Collection.ts#L479-L506"
+          ]
+        }
+      ],
+      "recipes": [
+        "stick-deadzone"
+      ]
+    },
+    {
+      "id": "scale-unity-technologies-inputsystem",
+      "title": "Input System",
+      "author": "Unity Technologies",
+      "source": "Unity-Technologies/InputSystem",
+      "url": "https://github.com/Unity-Technologies/InputSystem",
+      "version": "2fdaceac36f14640cfd84705f6a1066ea8fcc1a8",
+      "engine": "Unity 官方 1.20.3",
+      "kind": "引擎包",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "Unity Companion License",
+        "assets": "根许可写明 Unity 依赖项目。仅研究行为，不移植包、样例或引擎资源。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/LICENSE.md",
+          "http": 200,
+          "sha256": "39278f06d0c05588dc6b81c38a1bfcfbb24d535d8fd4c2d84eb4c10f317c916f",
+          "lines": 5
+        }
+      },
+      "files": [
+        {
+          "path": "Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs",
+          "url": "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs",
+          "http": 200,
+          "sha256": "134b617fbbf6a8bb0425685880f4150edd20b03264e0023ec20c465a94d2abe6",
+          "lines": 1108,
+          "ranges": "313-327,340-351,390-404,783-797",
+          "links": [
+            "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L313-L327",
+            "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L340-L351",
+            "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L390-L404",
+            "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L783-L797"
+          ]
+        },
+        {
+          "path": "Packages/com.unity.inputsystem/package.json",
+          "url": "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/package.json",
+          "http": 200,
+          "sha256": "33c5ee8b4c386bac7c798210af941cd3501923299b2202497afe007a557bee53",
+          "lines": 20,
+          "ranges": "1-5",
+          "links": [
+            "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/package.json#L1-L5"
+          ]
+        }
+      ],
+      "recipes": [
+        "press-hysteresis",
+        "tap-or-hold"
+      ]
+    },
+    {
+      "id": "scale-googlecreativelab-chrome-music-lab",
+      "title": "Chrome Music Lab · Melody Maker",
+      "author": "Google Creative Lab",
+      "source": "googlecreativelab/chrome-music-lab",
+      "url": "https://github.com/googlecreativelab/chrome-music-lab",
+      "version": "e54bb414908da2b6286a6ad6431a5fcf8b68dc3f",
+      "engine": "Web Audio / JS",
+      "kind": "互动实验",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "Apache-2.0",
+        "assets": "只核实验源码，第三方库、录音、图像和品牌另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/googlecreativelab/chrome-music-lab/blob/e54bb414908da2b6286a6ad6431a5fcf8b68dc3f/LICENSE",
+          "http": 200,
+          "sha256": "80fc109293d29d5f46e41391df91fcacaca0ebae68f0167d3f7c69b5be696c2f",
+          "lines": 192
+        }
+      },
+      "files": [
+        {
+          "path": "melodymaker/app/data/Config.js",
+          "url": "https://github.com/googlecreativelab/chrome-music-lab/blob/e54bb414908da2b6286a6ad6431a5fcf8b68dc3f/melodymaker/app/data/Config.js",
+          "http": 200,
+          "sha256": "eb79e188954fed6247ae498b60363477422c4bec81873d21ff50ee0699193ca5",
+          "lines": 24,
+          "ranges": "18-23",
+          "links": [
+            "https://github.com/googlecreativelab/chrome-music-lab/blob/e54bb414908da2b6286a6ad6431a5fcf8b68dc3f/melodymaker/app/data/Config.js#L18-L23"
+          ]
+        },
+        {
+          "path": "melodymaker/app/grid/Grid.js",
+          "url": "https://github.com/googlecreativelab/chrome-music-lab/blob/e54bb414908da2b6286a6ad6431a5fcf8b68dc3f/melodymaker/app/grid/Grid.js",
+          "http": 200,
+          "sha256": "e20221cf52fe8071262000dfb1a1f232a3cc0fffbb1a7b508d599ae87498fec7",
+          "lines": 384,
+          "ranges": "121-129,141-151",
+          "links": [
+            "https://github.com/googlecreativelab/chrome-music-lab/blob/e54bb414908da2b6286a6ad6431a5fcf8b68dc3f/melodymaker/app/grid/Grid.js#L121-L129",
+            "https://github.com/googlecreativelab/chrome-music-lab/blob/e54bb414908da2b6286a6ad6431a5fcf8b68dc3f/melodymaker/app/grid/Grid.js#L141-L151"
+          ]
+        }
+      ],
+      "recipes": [
+        "phrase-grid"
+      ]
+    },
+    {
+      "id": "scale-aureliengmz-cloud-surfing",
+      "title": "Cloud Surfing",
+      "author": "Aurélien / Lumaris",
+      "source": "Aureliengmz/cloud-surfing",
+      "url": "https://github.com/Aureliengmz/cloud-surfing",
+      "version": "3a86fb12e9c078fe390b53e751409460f8a959d6",
+      "engine": "WebGL2",
+      "kind": "互动实验",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "README 第 57–60 行列 NASA 底图及 OFL 1.1 字体。仅核操控，未证实有胜负结算。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Aureliengmz/cloud-surfing/blob/3a86fb12e9c078fe390b53e751409460f8a959d6/LICENSE",
+          "http": 200,
+          "sha256": "43443eda9f19bc42c27bfc877ba233bdebdd0a17a86f3fe4204a1816cfcc3185",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/Aureliengmz/cloud-surfing/blob/3a86fb12e9c078fe390b53e751409460f8a959d6/README.md",
+          "http": 200,
+          "sha256": "59aa8911fb05b51c8426bb228be03975f78c01967fd21fcf6eb9686602b5b4c3",
+          "lines": 62,
+          "ranges": "3-11,16-26,55-62",
+          "links": [
+            "https://github.com/Aureliengmz/cloud-surfing/blob/3a86fb12e9c078fe390b53e751409460f8a959d6/README.md#L3-L11",
+            "https://github.com/Aureliengmz/cloud-surfing/blob/3a86fb12e9c078fe390b53e751409460f8a959d6/README.md#L16-L26",
+            "https://github.com/Aureliengmz/cloud-surfing/blob/3a86fb12e9c078fe390b53e751409460f8a959d6/README.md#L55-L62"
+          ]
+        },
+        {
+          "path": "index.html",
+          "url": "https://github.com/Aureliengmz/cloud-surfing/blob/3a86fb12e9c078fe390b53e751409460f8a959d6/index.html",
+          "http": 200,
+          "sha256": "ef36f8a15a03616ac97d7310205ec24d3a1151593d3447212bda2dcd886c6252",
+          "lines": 3421,
+          "ranges": "3266",
+          "links": [
+            "https://github.com/Aureliengmz/cloud-surfing/blob/3a86fb12e9c078fe390b53e751409460f8a959d6/index.html#L3266"
+          ]
+        }
+      ],
+      "recipes": [
+        "speed-bounds"
+      ]
+    },
+    {
+      "id": "scale-doublespeakgames-adarkroom",
+      "title": "A Dark Room",
+      "author": "doublespeakgames 团队及贡献者",
+      "source": "doublespeakgames/adarkroom",
+      "url": "https://github.com/doublespeakgames/adarkroom",
+      "version": "1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7",
+      "engine": "浏览器 / JS",
+      "kind": "游戏",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MPL-2.0",
+        "assets": "仅核网页版本变量，叙事原文、角色、音乐及其他版本均不引入。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/LICENSE.md",
+          "http": 200,
+          "sha256": "d7fc444cae8da4b95b9d0356b145dfc530d45b16965da953fa02dbb9ce004572",
+          "lines": 376
+        }
+      },
+      "files": [
+        {
+          "path": "script/room.js",
+          "url": "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js",
+          "http": 200,
+          "sha256": "1ab0ba74c5463f451bad9e6d8e5c6e871b3e0301878f0283f779b4d1bc6c5e81",
+          "lines": 1259,
+          "ranges": "5-8,43-57,502-505,561-562",
+          "links": [
+            "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L5-L8",
+            "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L43-L57",
+            "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L502-L505",
+            "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L561-L562"
+          ]
+        }
+      ],
+      "recipes": [
+        "stall-cost"
+      ]
+    },
+    {
+      "id": "scale-toukay-sokoban",
+      "title": "格子推物 Unity 示例",
+      "author": "Youssef Toukabri",
+      "source": "toukay/sokoban",
+      "url": "https://github.com/toukay/sokoban",
+      "version": "ecb9e582ec742f30e530e230b4b94f28256d4c64",
+      "engine": "Unity 2022.3.9f1",
+      "kind": "游戏",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "README 第 26–32 行列 Kenney、code_box、GWriterStudio。音画、关卡分别核权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/LICENSE",
+          "http": 200,
+          "sha256": "aae3e41c650d0a48dbd18a1c8f614d25e746fada866f87348708d371d66e64cc",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/Scripts/PlayerMovementController.cs",
+          "url": "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/PlayerMovementController.cs",
+          "http": 200,
+          "sha256": "7df6984167559127fa0e7ccd98ab8cff5d167d8019feb4a08ecbfc39e5d02078",
+          "lines": 123,
+          "ranges": "16-32,79-113",
+          "links": [
+            "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/PlayerMovementController.cs#L16-L32",
+            "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/PlayerMovementController.cs#L79-L113"
+          ]
+        },
+        {
+          "path": "Assets/Scripts/Commands/CommandHistoryHandler.cs",
+          "url": "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/Commands/CommandHistoryHandler.cs",
+          "http": 200,
+          "sha256": "986b7ab00c4e86083be89b9ce3dcc2bea27c57c94b3405d45de4b34b07cdd9b0",
+          "lines": 73,
+          "ranges": "13,22-62",
+          "links": [
+            "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/Commands/CommandHistoryHandler.cs#L13",
+            "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/Commands/CommandHistoryHandler.cs#L22-L62"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/README.md",
+          "http": 200,
+          "sha256": "95c84c701abb00a77c24186446e10f8863795d6ffb5a1ccbcb459237cfaa842b",
+          "lines": 45,
+          "ranges": "26-32",
+          "links": [
+            "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/README.md#L26-L32"
+          ]
+        },
+        {
+          "path": "ProjectSettings/ProjectVersion.txt",
+          "url": "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/ProjectSettings/ProjectVersion.txt",
+          "http": 200,
+          "sha256": "3d6fcc02606885ea71b456cba72715b93fceccfcd31f01f61a042cb7202c742f",
+          "lines": 2,
+          "ranges": "1",
+          "links": [
+            "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/ProjectSettings/ProjectVersion.txt#L1"
+          ]
+        }
+      ],
+      "recipes": [
+        "history-fork",
+        "repeat-turn"
+      ]
+    },
+    {
+      "id": "scale-ieclisse-gameplaycameratoolset",
+      "title": "GameplayCameraToolset",
+      "author": "iEclisse",
+      "source": "iEclisse/GameplayCameraToolset",
+      "url": "https://github.com/iEclisse/GameplayCameraToolset",
+      "version": "2e918fac086bde4db2b9b30179f98d675f888aaf",
+      "engine": "Unreal Engine / 实验插件 1.0",
+      "kind": "插件",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "描述文件标记不含内容。仅核作者模板生成参数，不复制 UE 代码、引擎资产或蓝图。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/LICENSE",
+          "http": 200,
+          "sha256": "8b99a30c39dadb96a3212bf2d9ee273b326e7e7974ebf9b8796fbd4dc370658b",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Source/GameplayCameraToolset/Private/CameraTemplateToolset.h",
+          "url": "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/Source/GameplayCameraToolset/Private/CameraTemplateToolset.h",
+          "http": 200,
+          "sha256": "80381f9558ae3dc7c59841ae24db9acd830782988b9343d729833e970a8fb405",
+          "lines": 77,
+          "ranges": "44-50",
+          "links": [
+            "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/Source/GameplayCameraToolset/Private/CameraTemplateToolset.h#L44-L50"
+          ]
+        },
+        {
+          "path": "Source/GameplayCameraToolset/Private/CameraTemplateToolset.cpp",
+          "url": "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/Source/GameplayCameraToolset/Private/CameraTemplateToolset.cpp",
+          "http": 200,
+          "sha256": "d55effe9eef654ebaa4c612d7c2e58491d32e55792746a9431282f29e15206fd",
+          "lines": 297,
+          "ranges": "109-116,138-148",
+          "links": [
+            "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/Source/GameplayCameraToolset/Private/CameraTemplateToolset.cpp#L109-L116",
+            "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/Source/GameplayCameraToolset/Private/CameraTemplateToolset.cpp#L138-L148"
+          ]
+        },
+        {
+          "path": "GameplayCameraToolset.uplugin",
+          "url": "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/GameplayCameraToolset.uplugin",
+          "http": 200,
+          "sha256": "54dbb24ac66a0cec144f30671a612946183cffd90fd620c1204d38df552029a4",
+          "lines": 41,
+          "ranges": "4,15-17",
+          "links": [
+            "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/GameplayCameraToolset.uplugin#L4",
+            "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/GameplayCameraToolset.uplugin#L15-L17"
+          ]
+        }
+      ],
+      "recipes": [
+        "world-heading",
+        "camera-halftime"
+      ]
+    },
+    {
+      "id": "scale-sen-ltd-sokoban",
+      "title": "格子推物求解器",
+      "author": "SEN LLC",
+      "source": "sen-ltd/sokoban",
+      "url": "https://github.com/sen-ltd/sokoban",
+      "version": "fb38f850151476809b6c65d86789912a9b0c4776",
+      "engine": "Web / TS",
+      "kind": "游戏与求解器",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核算法，原关卡、图形及名称不复用。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/LICENSE",
+          "http": 200,
+          "sha256": "22f46816349fa9958e42b98d71b7136db97c2e8e5c319dc76c7d5a341e6bc969",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/sokoban.ts",
+          "url": "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts",
+          "http": 200,
+          "sha256": "560b8a2c4f192ce0898fb91c0715d9afa3a2dbe40ac0931dcfa9fa046e6a4d05",
+          "lines": 300,
+          "ranges": "85-111,153-170,195-232",
+          "links": [
+            "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L85-L111",
+            "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L153-L170",
+            "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L195-L232"
+          ]
+        }
+      ],
+      "recipes": [
+        "reverse-footing",
+        "search-cap"
+      ]
+    },
+    {
+      "id": "scale-gabrielecirulli-2048",
+      "title": "2048 网页实现",
+      "author": "Gabriele Cirulli",
+      "source": "gabrielecirulli/2048",
+      "url": "https://github.com/gabrielecirulli/2048",
+      "version": "478b6ec346e3787f589e4af751378d06ded4cbbc",
+      "engine": "浏览器 / JS",
+      "kind": "游戏",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "只研究结算顺序，排除名称、界面、字体、图像、目标与原布局。",
+        "evidence": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/LICENSE.txt",
+          "http": 200,
+          "sha256": "57e12c39a6ad9d98b2e451065bfdfbd15fc9e0c2ed3bf4dc1d09acab41ff02fc",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "js/game_manager.js",
+          "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js",
+          "http": 200,
+          "sha256": "b02baa6b75f8c8cad8606e680b6f73b7c843c61e3a643ee48410022499a649f0",
+          "lines": 272,
+          "ranges": "69-74,116,145-190",
+          "links": [
+            "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L69-L74",
+            "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L116",
+            "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L145-L190"
+          ]
+        }
+      ],
+      "recipes": [
+        "merge-lock",
+        "supply-on-move"
+      ]
+    },
+    {
+      "id": "scale-amirmushichge-pixel-plays",
+      "title": "Pixel Plays",
+      "author": "Amir Mushich",
+      "source": "amirmushichge/pixel-plays",
+      "url": "https://github.com/amirmushichge/pixel-plays",
+      "version": "b2202ba144cf013ddef0f7f310034197961996b0",
+      "engine": "浏览器 / JS",
+      "kind": "游戏集",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "MUSIC.md 明确排除外部 MP3，程序合成部分随代码。所有音频和场景均不取用。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/LICENSE",
+          "http": 200,
+          "sha256": "8ee01d7b14659f2cb90cd33f3f259e039269b384d3970eed41805912c5a0a525",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "laundry/index.html",
+          "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html",
+          "http": 200,
+          "sha256": "8b3a912807459586bcb3df5c0d92887dc45c582c2c6fd24aeb206a7cf8f7eee2",
+          "lines": 689,
+          "ranges": "64-74,99,314-319,373-379,388-395,410,678-680",
+          "links": [
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L64-L74",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L99",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L314-L319",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L373-L379",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L388-L395",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L410",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L678-L680"
+          ]
+        },
+        {
+          "path": "tie-break/index.html",
+          "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html",
+          "http": 200,
+          "sha256": "c3bce9173cfec5e04abcbe18c66948be301cfea571824c6d7d00dc24f50b908f",
+          "lines": 650,
+          "ranges": "74,224,262-264,306-314,326-333,641",
+          "links": [
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L74",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L224",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L262-L264",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L306-L314",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L326-L333",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L641"
+          ]
+        },
+        {
+          "path": "MUSIC.md",
+          "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/MUSIC.md",
+          "http": 200,
+          "sha256": "d88dd1d174fd6deb186da08ecef62ffd8714a925bfebfdb8234f9305525da2b1",
+          "lines": 7,
+          "ranges": "3-7",
+          "links": [
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/MUSIC.md#L3-L7"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/README.md",
+          "http": 200,
+          "sha256": "56613ee04775a1dae4d6debeb61bbfecda410925bdc9805fe22dec07556a59d0",
+          "lines": 75,
+          "ranges": "7,12-17",
+          "links": [
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/README.md#L7",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/README.md#L12-L17"
+          ]
+        }
+      ],
+      "recipes": [
+        "weight-haul",
+        "fresh-batch",
+        "tempo-ramp"
+      ]
+    },
+    {
+      "id": "scale-ncase-trust",
+      "title": "The Evolution of Trust",
+      "author": "Nicky Case",
+      "source": "ncase/trust",
+      "url": "https://github.com/ncase/trust",
+      "version": "6ec45d73befdb922bd40654dd1c1c903a953562f",
+      "engine": "浏览器 / JS",
+      "kind": "互动叙事",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "CC0-1.0",
+        "assets": "仅作者可处置部分。README 列出音乐、音效和外部库，须分别核权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/ncase/trust/blob/6ec45d73befdb922bd40654dd1c1c903a953562f/LICENSE",
+          "http": 200,
+          "sha256": "5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4",
+          "lines": 116
+        }
+      },
+      "files": [
+        {
+          "path": "js/sims/PD.js",
+          "url": "https://github.com/ncase/trust/blob/6ec45d73befdb922bd40654dd1c1c903a953562f/js/sims/PD.js",
+          "http": 200,
+          "sha256": "c99b8192fd8acbea4bba72efdc28239b8c0c8daa1282a78097661650ff8d188f",
+          "lines": 245,
+          "ranges": "16-21,43-64",
+          "links": [
+            "https://github.com/ncase/trust/blob/6ec45d73befdb922bd40654dd1c1c903a953562f/js/sims/PD.js#L16-L21",
+            "https://github.com/ncase/trust/blob/6ec45d73befdb922bd40654dd1c1c903a953562f/js/sims/PD.js#L43-L64"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/ncase/trust/blob/6ec45d73befdb922bd40654dd1c1c903a953562f/README.md",
+          "http": 200,
+          "sha256": "bb0d22c407af4b3388e6da8cade85f6cc0166192e89ae1ed3c7a177ac0d0f82b",
+          "lines": 103,
+          "ranges": "5-30,101-103",
+          "links": [
+            "https://github.com/ncase/trust/blob/6ec45d73befdb922bd40654dd1c1c903a953562f/README.md#L5-L30",
+            "https://github.com/ncase/trust/blob/6ec45d73befdb922bd40654dd1c1c903a953562f/README.md#L101-L103"
+          ]
+        }
+      ],
+      "recipes": [
+        "shared-return"
+      ]
+    },
+    {
+      "id": "scale-qweeqw231-micro-subway",
+      "title": "Linevale",
+      "author": "qweeqw231",
+      "source": "qweeqw231/micro-subway",
+      "url": "https://github.com/qweeqw231/micro-subway",
+      "version": "f8620ce41350e3e3d37c6d79b9cffa611be9bcd0",
+      "engine": "浏览器 / TS",
+      "kind": "游戏",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "LICENSE-ASSETS 另列图像、色板、音频、地图布局与文案为 CC BY-NC-SA 4.0，禁引入。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/LICENSE",
+          "http": 200,
+          "sha256": "e552336260fd2afe004a4caed4df1e0f8bcebe42c0b0edffb990dcbc5bdab259",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "LICENSE-ASSETS",
+          "url": "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/LICENSE-ASSETS",
+          "http": 200,
+          "sha256": "71bd29abca962ed8c5758c6b3dda1175ddb45089155fbbefeab7dd0572936997",
+          "lines": 54,
+          "ranges": "9-14,29",
+          "links": [
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/LICENSE-ASSETS#L9-L14",
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/LICENSE-ASSETS#L29"
+          ]
+        },
+        {
+          "path": "src/game/simulation.ts",
+          "url": "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts",
+          "http": 200,
+          "sha256": "648d5754d00422aab58d030825ac70524b5363373947c20d0322d27748989f68",
+          "lines": 1519,
+          "ranges": "59-64,601-603,620-621,1395-1412",
+          "links": [
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts#L59-L64",
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts#L601-L603",
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts#L620-L621",
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts#L1395-L1412"
+          ]
+        },
+        {
+          "path": "2026-11-03/game-design/outputs/params.v0.1.json",
+          "url": "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/2026-11-03/game-design/outputs/params.v0.1.json",
+          "http": 200,
+          "sha256": "e839886ac39a6831b3b365c7b9327cd30befb987e1f9e024de43a62547cbc4c3",
+          "lines": 256,
+          "ranges": "49-57,133-135",
+          "links": [
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/2026-11-03/game-design/outputs/params.v0.1.json#L49-L57",
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/2026-11-03/game-design/outputs/params.v0.1.json#L133-L135"
+          ]
+        },
+        {
+          "path": "src/game/params.ts",
+          "url": "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/params.ts",
+          "http": 200,
+          "sha256": "afe607d72185ec400bdee3842b0b262e6877a17f25971ac8596c136930be7526",
+          "lines": 9,
+          "ranges": "1-4",
+          "links": [
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/params.ts#L1-L4"
+          ]
+        },
+        {
+          "path": "src/game/demo-map.ts",
+          "url": "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/demo-map.ts",
+          "http": 200,
+          "sha256": "ebd9f72cd3108ee4dd5ba8546b5a0d45c79d8a48a1839f159c88bde5c44d6e33",
+          "lines": 31,
+          "ranges": "20-23",
+          "links": [
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/demo-map.ts#L20-L23"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/README.md",
+          "http": 200,
+          "sha256": "4e91442d2339d7534e5d6908bcba0c3757501bfaad3d4bc1aeef896eb18c9835",
+          "lines": 124,
+          "ranges": "117-120",
+          "links": [
+            "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/README.md#L117-L120"
+          ]
+        }
+      ],
+      "recipes": [
+        "queue-grace",
+        "queue-upgrade"
+      ]
+    },
+    {
+      "id": "scale-e308js-e308",
+      "title": "Wireworks / e308",
+      "author": "e308 contributors",
+      "source": "e308js/e308",
+      "url": "https://github.com/e308js/e308",
+      "version": "e9840d9dc2152f4a56993dc287bd08ff20399450",
+      "engine": "浏览器 / TS",
+      "kind": "游戏示例",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核 Wireworks 经济模块，其他示例和音画资产另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/LICENSE",
+          "http": 200,
+          "sha256": "d4f10712556ea915c972c335077082491a6cfa26d8c6dd4b011df90346d5531c",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "games/wireworks/src/economy.ts",
+          "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts",
+          "http": 200,
+          "sha256": "60a84a0799070283e2ca28874dcc7cd053dacd63a6a2e61fad164e864748a67d",
+          "lines": 116,
+          "ranges": "27-31,95-116",
+          "links": [
+            "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts#L27-L31",
+            "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts#L95-L116"
+          ]
+        },
+        {
+          "path": "games/wireworks/src/view-actions.ts",
+          "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/view-actions.ts",
+          "http": 200,
+          "sha256": "352e0743d6b6c3514d86e144fa1c22cacf9976c7a2f382a67c8a0c811841ea2c",
+          "lines": 182,
+          "ranges": "149-178",
+          "links": [
+            "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/view-actions.ts#L149-L178"
+          ]
+        },
+        {
+          "path": "games/wireworks/src/runtime.ts",
+          "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/runtime.ts",
+          "http": 200,
+          "sha256": "59f3812e5c5fefd53eb453e61092bac35efc79506981b471500bec3c4cc891a4",
+          "lines": 177,
+          "ranges": "139-163",
+          "links": [
+            "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/runtime.ts#L139-L163"
+          ]
+        },
+        {
+          "path": "games/wireworks/src/model.ts",
+          "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/model.ts",
+          "http": 200,
+          "sha256": "0717176074b1d4d98528fa459ebf06e8afe7a7e80563a7e3bb1ffa296d2a2b4c",
+          "lines": 72,
+          "ranges": "39-48",
+          "links": [
+            "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/model.ts#L39-L48"
+          ]
+        }
+      ],
+      "recipes": [
+        "market-lot",
+        "market-reach"
+      ]
+    },
+    {
+      "id": "scale-midgen-aeonixnavigation",
+      "title": "AeonixNavigation",
+      "author": "Chris Ashworth",
+      "source": "midgen/AeonixNavigation",
+      "url": "https://github.com/midgen/AeonixNavigation",
+      "version": "3c752b807a8f4840a304377f47065368354ef971",
+      "engine": "Unreal Engine / Beta 插件 1.0",
+      "kind": "插件",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "描述文件可包含 Content。模型、外部示例、引擎与编辑器资产不引入。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/LICENSE",
+          "http": 200,
+          "sha256": "31862517301d9853b0c4af85a86bd8c9cedcc7e6a51e350632c77a30818986b6",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Source/AeonixNavigation/Public/Pathfinding/AeonixPathFinder.h",
+          "url": "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Public/Pathfinding/AeonixPathFinder.h",
+          "http": 200,
+          "sha256": "4cea92d5f8887865e04e11fbe710f7f3519591ca9db50dcc4df642d57f8a2a5e",
+          "lines": 206,
+          "ranges": "114-128",
+          "links": [
+            "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Public/Pathfinding/AeonixPathFinder.h#L114-L128"
+          ]
+        },
+        {
+          "path": "Source/AeonixNavigation/Private/Pathfinding/AeonixPathFinder.cpp",
+          "url": "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Private/Pathfinding/AeonixPathFinder.cpp",
+          "http": 200,
+          "sha256": "1914b897dd4777327e29845bfbdfd0cc21f22e47c8f7c881469d1711a33f0a4f",
+          "lines": 655,
+          "ranges": "425-436,537-565,587-651",
+          "links": [
+            "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Private/Pathfinding/AeonixPathFinder.cpp#L425-L436",
+            "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Private/Pathfinding/AeonixPathFinder.cpp#L537-L565",
+            "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Private/Pathfinding/AeonixPathFinder.cpp#L587-L651"
+          ]
+        },
+        {
+          "path": "AeonixNavigation.uplugin",
+          "url": "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/AeonixNavigation.uplugin",
+          "http": 200,
+          "sha256": "e868985f62d415957765c728643ca3c2e7801b94730270913788af7a90a2537e",
+          "lines": 44,
+          "ranges": "4,13-14",
+          "links": [
+            "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/AeonixNavigation.uplugin#L4",
+            "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/AeonixNavigation.uplugin#L13-L14"
+          ]
+        }
+      ],
+      "recipes": [
+        "shortcut",
+        "safe-bend"
+      ]
+    },
+    {
+      "id": "scale-circularsquare-trainsworld",
+      "title": "trainsworld",
+      "author": "Anita Chen",
+      "source": "circularsquare/trainsworld",
+      "url": "https://github.com/circularsquare/trainsworld",
+      "version": "b7dece2ced8445f759d34037a077463f9ec13606",
+      "engine": "浏览器 / Rust",
+      "kind": "游戏",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "AGPL-3.0",
+        "assets": "NOTICE 排除品牌、标志、预览图及另授音效。地理数据另受 ODbL 约束，不取用。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/LICENSE",
+          "http": 200,
+          "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+          "lines": 661
+        }
+      },
+      "files": [
+        {
+          "path": "NOTICE.md",
+          "url": "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/NOTICE.md",
+          "http": 200,
+          "sha256": "3b9681fdb34a25c9885bf52af07ecc16a2347e7d39bb575604628f3059cbf5e9",
+          "lines": 99,
+          "ranges": "7-15,20-28",
+          "links": [
+            "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/NOTICE.md#L7-L15",
+            "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/NOTICE.md#L20-L28"
+          ]
+        },
+        {
+          "path": "trainworld/sim/src/track/params.rs",
+          "url": "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/params.rs",
+          "http": 200,
+          "sha256": "8e069e67d2847d5f0332c019b059d183e85771a37fca68c69cdcdd9ec3d3c77f",
+          "lines": 836,
+          "ranges": "119-122,156,360-367",
+          "links": [
+            "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/params.rs#L119-L122",
+            "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/params.rs#L156",
+            "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/params.rs#L360-L367"
+          ]
+        },
+        {
+          "path": "trainworld/sim/src/track/cost.rs",
+          "url": "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/cost.rs",
+          "http": 200,
+          "sha256": "422ca7e62edc2a1d7f5a60d12fe74645ccf1fc263fd6c815bea9e8445766795c",
+          "lines": 1098,
+          "ranges": "685-707",
+          "links": [
+            "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/cost.rs#L685-L707"
+          ]
+        }
+      ],
+      "recipes": [
+        "route-quote"
+      ]
+    },
+    {
+      "id": "scale-deadronos-vibe-train-sim",
+      "title": "Vibe Train Sim",
+      "author": "deadronos",
+      "source": "deadronos/vibe-train-sim",
+      "url": "https://github.com/deadronos/vibe-train-sim",
+      "version": "14ac2848d6317f729cb61685e665d9d37970ce76",
+      "engine": "浏览器 / Three.js",
+      "kind": "游戏",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "README 说明 GLB 由生成工具构建，未核素材权属，不引入模型或脚本。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/LICENSE.md",
+          "http": 200,
+          "sha256": "dc3cf638fcc5a1ecef0734b6c687a517050ed102683d7b2756d13fbaeb06dd40",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/rail/train.ts",
+          "url": "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/train.ts",
+          "http": 200,
+          "sha256": "f497320712190a434e28233986cbaf7c1b094d18d33f62e8141e9f516ef1e482",
+          "lines": 251,
+          "ranges": "26-27",
+          "links": [
+            "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/train.ts#L26-L27"
+          ]
+        },
+        {
+          "path": "src/rail/sim.ts",
+          "url": "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/sim.ts",
+          "http": 200,
+          "sha256": "8cd54311260f015bbea121a6f046ce15f44155ed514fca7a5bcc58bbd12c2b7f",
+          "lines": 854,
+          "ranges": "732-749",
+          "links": [
+            "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/sim.ts#L732-L749"
+          ]
+        },
+        {
+          "path": "src/rail/duty.ts",
+          "url": "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/duty.ts",
+          "http": 200,
+          "sha256": "d7f03102c046dea83843ced9fb332651db8bb2da7cf661761637ea4ed4b1efe5",
+          "lines": 87,
+          "ranges": "4-8,63-72",
+          "links": [
+            "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/duty.ts#L4-L8",
+            "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/duty.ts#L63-L72"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/README.md",
+          "http": 200,
+          "sha256": "dfe4f80255d32b29e3cc14861bffa94714d297e718f38fe0afe49e53298dcb07",
+          "lines": 109,
+          "ranges": "76,96,107-109",
+          "links": [
+            "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/README.md#L76",
+            "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/README.md#L96",
+            "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/README.md#L107-L109"
+          ]
+        }
+      ],
+      "recipes": [
+        "dock-once",
+        "dock-score"
+      ]
+    },
+    {
+      "id": "scale-marcus-robinson-unibeat",
+      "title": "UniBeat",
+      "author": "Marcus Robinson",
+      "source": "marcus-robinson/UniBeat",
+      "url": "https://github.com/marcus-robinson/UniBeat",
+      "version": "0c80cc50999b7476a9a2bee42f34d04c8ba9ab10",
+      "engine": "Unity",
+      "kind": "库",
+      "access": "仓库页、固定版文本与许可均 HTTP 200，静态核验",
+      "license": {
+        "code": "MIT",
+        "assets": "只核时钟与计时参数，音乐、谱面、第三方库及素材另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/LICENSE",
+          "http": 200,
+          "sha256": "f1216e6f9a24599da332ad807f01cf9fa4cc452253547b157a3ae43b1dc5f2bf",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Source/Core/Timeline/TimelineClock.cs",
+          "url": "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Timeline/TimelineClock.cs",
+          "http": 200,
+          "sha256": "51d7a175fdf87255ab78b601fb61233f09a706e9033d206d4a470424b19ae8bc",
+          "lines": 208,
+          "ranges": "17,116-130,190",
+          "links": [
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Timeline/TimelineClock.cs#L17",
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Timeline/TimelineClock.cs#L116-L130",
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Timeline/TimelineClock.cs#L190"
+          ]
+        },
+        {
+          "path": "Source/Core/Model/Music/Tempo.cs",
+          "url": "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Model/Music/Tempo.cs",
+          "http": 200,
+          "sha256": "95ad1d6fcb294bf05005539433aa74d9b0393b21e45315b945b52a35e2383180",
+          "lines": 93,
+          "ranges": "54",
+          "links": [
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Model/Music/Tempo.cs#L54"
+          ]
+        },
+        {
+          "path": "Source/Core/Utils.cs",
+          "url": "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Utils.cs",
+          "http": 200,
+          "sha256": "9f7cdd418de95653e939f6d0dc2025d07b435bb3e57fbfc022615588090a5c2b",
+          "lines": 9,
+          "ranges": "7",
+          "links": [
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Utils.cs#L7"
+          ]
+        },
+        {
+          "path": "Source/Games/Difficulty/GameDifficulty.cs",
+          "url": "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Games/Difficulty/GameDifficulty.cs",
+          "http": 200,
+          "sha256": "8979de0efcb0a75f9d10c8da87f745f00c2e7d11a9cb933bceed2460b1c2d471",
+          "lines": 80,
+          "ranges": "10,39-52,77-78",
+          "links": [
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Games/Difficulty/GameDifficulty.cs#L10",
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Games/Difficulty/GameDifficulty.cs#L39-L52",
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Games/Difficulty/GameDifficulty.cs#L77-L78"
+          ]
+        },
+        {
+          "path": "Source/Games/Scoring/Hits/HitWindows.cs",
+          "url": "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Games/Scoring/Hits/HitWindows.cs",
+          "http": 200,
+          "sha256": "550ec5eff9974c6881c0266c9795bb3bdc58b07cdaf6efa047af2d099bab7b27",
+          "lines": 227,
+          "ranges": "13-21,81-110,121-139",
+          "links": [
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Games/Scoring/Hits/HitWindows.cs#L13-L21",
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Games/Scoring/Hits/HitWindows.cs#L81-L110",
+            "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Games/Scoring/Hits/HitWindows.cs#L121-L139"
+          ]
+        }
+      ],
+      "recipes": [
+        "tempo-tail"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "step-pulse",
+      "title": "输入与连锁分开计时",
+      "track": "puzzle",
+      "system": "puzzle",
+      "source": "increpare/PuzzleScript",
+      "author": "Stephen Lavelle",
+      "version": "8abf7da0ba8a5d183751933387fb23f2be890999",
+      "license": "MIT",
+      "projectId": "scale-increpare-puzzlescript",
+      "url": "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L798-L809",
+      "symbol": "key_repeat_interval / again_interval",
+      "observed": "两个间隔分别从秒换算为毫秒，未指定时各用 150 ms。",
+      "condition": "有自动沉降或链式机关",
+      "proposal": "60 Hz 下长按每 10 帧走一格，机关每 5 帧结算，连锁中暂停移动计时。",
+      "units": {
+        "source": "ms，s",
+        "web": {
+          "repeatTicks": "帧",
+          "chainTicks": "帧"
+        }
+      },
+      "webParams": {
+        "repeatTicks": 10,
+        "chainTicks": 5
+      },
+      "control": "共用一个 10 帧间隔",
+      "check": "两段机关在第 5、10 帧完成，按住也不能插入位移。",
+      "failure": "连锁期间人物又走了一格",
+      "evidence": [
+        "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L798-L809"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "speculative-save",
+      "title": "预览不得污染检查点",
+      "track": "puzzle",
+      "system": "puzzle",
+      "source": "increpare/PuzzleScript",
+      "author": "Stephen Lavelle",
+      "version": "8abf7da0ba8a5d183751933387fb23f2be890999",
+      "license": "MIT",
+      "projectId": "scale-increpare-puzzlescript",
+      "url": "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L3051-L3061",
+      "symbol": "checkpointIndex / dontModify",
+      "observed": "仅命令索引 ≥0 且允许写入时保存重启状态，试算不改存档。",
+      "condition": "存在提示、路径预演或重放",
+      "proposal": "同一落点试算任意次，确认只写 1 次，连种子位置一起保存。",
+      "units": {
+        "source": "命令索引，布尔",
+        "web": {
+          "commitCount": "次"
+        }
+      },
+      "webParams": {
+        "commitCount": 1
+      },
+      "control": "预览也执行提交",
+      "check": "预览两次后回退保持旧位置，确认后重启回到新位置。",
+      "failure": "没确认就跳到下一关或消耗资源",
+      "evidence": [
+        "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L3051-L3061"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "solution-budget",
+      "title": "用可回放解定步数",
+      "track": "puzzle",
+      "system": "puzzle",
+      "source": "chrisboyle/sgtpuzzles",
+      "author": "Simon Tatham 等，chrisboyle 维护移植",
+      "version": "d1e10eb57dd80af4999e698a9ab31f546e9a0b9d",
+      "license": "MIT",
+      "projectId": "scale-chrisboyle-sgtpuzzles",
+      "url": "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c#L84-L90",
+      "symbol": "leniency / moves",
+      "observed": "默认 12×12 格、6 色、余量 5 步。生成器计实际求解步数再加余量，不保证最短。",
+      "condition": "生成关卡能取得一条合法解",
+      "proposal": "先用相同规则回放可行解，再按难度增加 4、2、0 步。无解证据不足时换已验证布局。",
+      "units": {
+        "source": "格，色，步",
+        "web": {
+          "easySlack": "步",
+          "normalSlack": "步",
+          "hardSlack": "步"
+        }
+      },
+      "webParams": {
+        "easySlack": 4,
+        "normalSlack": 2,
+        "hardSlack": 0
+      },
+      "control": "所有种子固定 8 步",
+      "check": "已验证 9 步路径分别给 13、11、9 步，都能回放通关。",
+      "failure": "存在已知解却缩到解长以下",
+      "evidence": [
+        "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c#L84-L90",
+        "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c#L575-L590"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "reverse-footing",
+      "title": "推动前显示不可达角落",
+      "track": "puzzle",
+      "system": "puzzle",
+      "source": "sen-ltd/sokoban",
+      "author": "SEN LLC",
+      "version": "fb38f850151476809b6c65d86789912a9b0c4776",
+      "license": "MIT",
+      "projectId": "scale-sen-ltd-sokoban",
+      "url": "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L85-L111",
+      "symbol": "pull BFS",
+      "observed": "从目标逆推，每步同时检查相邻箱位和再向后一格的站位，静态墙或越界会阻断。",
+      "condition": "只能推且地形固定，不允许传送",
+      "proposal": "对每个目标逆向标记，未覆盖格给警告并保留撤销。已覆盖只代表未被静态排除。",
+      "units": {
+        "source": "格",
+        "web": {
+          "supportCells": "格"
+        }
+      },
+      "webParams": {
+        "supportCells": 2
+      },
+      "control": "只查箱位是否为空",
+      "check": "目标旁箱位空、支撑格为墙时该方向不标绿。",
+      "failure": "把多人占位或动态机关当静态死局",
+      "evidence": [
+        "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L85-L111",
+        "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L153-L170"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "search-cap",
+      "title": "区分无解和搜索未完",
+      "track": "puzzle",
+      "system": "puzzle",
+      "source": "sen-ltd/sokoban",
+      "author": "SEN LLC",
+      "version": "fb38f850151476809b6c65d86789912a9b0c4776",
+      "license": "MIT",
+      "projectId": "scale-sen-ltd-sokoban",
+      "url": "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L195-L232",
+      "symbol": "maxNodes / gaveUp",
+      "observed": "默认预算 500000 次候选推步，超预算 gaveUp 为真，穷尽时才可判无解。",
+      "condition": "小型离线关卡提示",
+      "proposal": "每模拟帧最多扩 160 个候选，总计 3200，超限仍有候选时显示未确定。",
+      "units": {
+        "source": "候选推步",
+        "web": {
+          "perTick": "候选数/帧",
+          "totalNodes": "候选数"
+        }
+      },
+      "webParams": {
+        "perTick": 160,
+        "totalNodes": 3200
+      },
+      "control": "超限直接显示死局",
+      "check": "第 3201 个候选才可成功的合成图必须返回未确定，空队列可判无解。",
+      "failure": "超时被记为玩家失败",
+      "evidence": [
+        "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L195-L232"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "merge-lock",
+      "title": "一批货每回合只合一次",
+      "track": "puzzle",
+      "system": "puzzle",
+      "source": "gabrielecirulli/2048",
+      "author": "Gabriele Cirulli",
+      "version": "478b6ec346e3787f589e4af751378d06ded4cbbc",
+      "license": "MIT",
+      "projectId": "scale-gabrielecirulli-2048",
+      "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L116",
+      "symbol": "mergedFrom",
+      "observed": "合并目标本步若已合成则拒绝再次接收，下一步准备时清除标记。",
+      "condition": "按顺序结算同级货物",
+      "proposal": "两个同级包变为下一档并加本轮锁，下一轮清锁。只处理一条货带。",
+      "units": {
+        "source": "本轮合并状态",
+        "web": {
+          "mergeLimit": "次/物件/回合"
+        }
+      },
+      "webParams": {
+        "mergeLimit": 1
+      },
+      "control": "本轮继续递归合成",
+      "check": "按前到后处理 A、A、B 得 B、B，下一轮才得 C。",
+      "failure": "单步穿过两个升级层级",
+      "evidence": [
+        "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L116",
+        "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L145-L190"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "supply-on-move",
+      "title": "空操作不补货",
+      "track": "puzzle",
+      "system": "puzzle",
+      "source": "gabrielecirulli/2048",
+      "author": "Gabriele Cirulli",
+      "version": "478b6ec346e3787f589e4af751378d06ded4cbbc",
+      "license": "MIT",
+      "projectId": "scale-gabrielecirulli-2048",
+      "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L145-L190",
+      "symbol": "moved",
+      "observed": "发生移动才调用补块流程，未变盘面无需生成新块。",
+      "condition": "随机供给与回放共存",
+      "proposal": "有效位移消费 1 张预排货单，撞墙不推进种子或回合。",
+      "units": {
+        "source": "位移状态",
+        "web": {
+          "drawsPerMove": "次/有效移动"
+        }
+      },
+      "webParams": {
+        "drawsPerMove": 1
+      },
+      "control": "每次按键都抽货",
+      "check": "同种子先撞墙 10 次再移动，与直接移动后的队列完全一致。",
+      "failure": "无效按键能刷出更好货物",
+      "evidence": [
+        "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L145-L190"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "history-fork",
+      "title": "撤销后改走即分叉",
+      "track": "puzzle",
+      "system": "puzzle",
+      "source": "toukay/sokoban",
+      "author": "Youssef Toukabri",
+      "version": "ecb9e582ec742f30e530e230b4b94f28256d4c64",
+      "license": "MIT",
+      "projectId": "scale-toukay-sokoban",
+      "url": "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/Commands/CommandHistoryHandler.cs#L13",
+      "symbol": "MaxHistorySize",
+      "observed": "命令上限 100 条，撤销后追加会删除旧未来，超量移除最早一条。",
+      "condition": "含重做和分支奖励",
+      "proposal": "保留 24 条命令，撤销还原局面与奖励，再移动清空重做。",
+      "units": {
+        "source": "命令条数",
+        "web": {
+          "historyCap": "条"
+        }
+      },
+      "webParams": {
+        "historyCap": 24
+      },
+      "control": "保留已经偏离的重做路径",
+      "check": "甲乙两步后撤乙、改走丙，重做不可用，奖励只计甲丙。",
+      "failure": "旧分支可重复得分",
+      "evidence": [
+        "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/Commands/CommandHistoryHandler.cs#L13",
+        "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/Commands/CommandHistoryHandler.cs#L22-L62"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "one-visit",
+      "title": "领取一次后改变选项",
+      "track": "choice",
+      "system": "choice",
+      "source": "inkle/ink",
+      "author": "inkle Ltd.",
+      "version": "4011b8c0a01828c61dd2331613c1038a3a5f294b",
+      "license": "MIT",
+      "projectId": "scale-inkle-ink",
+      "url": "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs#L1077-L1086",
+      "symbol": "onceOnly / visitCount",
+      "observed": "一次性选项以目标容器访问次数为准，大于 0 时不显示。",
+      "condition": "多条分支共用同一奖励节点",
+      "proposal": "按奖励节点去重，其他入口替换为查看结果，重开清空。",
+      "units": {
+        "source": "访问次数",
+        "web": {
+          "visitCap": "次/节点"
+        }
+      },
+      "webParams": {
+        "visitCap": 1
+      },
+      "control": "按按钮编号各自计数",
+      "check": "从两个入口访问同一节点，总共只入账 1 次。",
+      "failure": "换入口重复领取",
+      "evidence": [
+        "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs#L1077-L1086"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "fallback-edge",
+      "title": "所有可见选项失效时推进",
+      "track": "choice",
+      "system": "choice",
+      "source": "inkle/ink",
+      "author": "inkle Ltd.",
+      "version": "4011b8c0a01828c61dd2331613c1038a3a5f294b",
+      "license": "MIT",
+      "projectId": "scale-inkle-ink",
+      "url": "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs#L2750-L2764",
+      "symbol": "isInvisibleDefault",
+      "observed": "仅当候选全是隐藏默认且数量大于 0 时，取第一个隐藏默认。",
+      "condition": "资源会改变分支可见性",
+      "proposal": "每节点至多 1 条兜底边，连续自动跳转至多 6 次，超过则提供返回。",
+      "units": {
+        "source": "候选条数",
+        "web": {
+          "fallbackEdges": "条/节点",
+          "hopCap": "次"
+        }
+      },
+      "webParams": {
+        "fallbackEdges": 1,
+        "hopCap": 6
+      },
+      "control": "不设回退边",
+      "check": "余额不足时可回退，有合法可见选项时不得自动跳。",
+      "failure": "空白页或无穷跳转",
+      "evidence": [
+        "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs#L2750-L2764"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "choice-token",
+      "title": "拒绝过期和越界选择",
+      "track": "choice",
+      "system": "choice",
+      "source": "YarnSpinnerTool/YarnSpinner",
+      "author": "Yarn Spinner Pty. Ltd.、Secret Lab Pty. Ltd. 和贡献者",
+      "version": "96a0e53835d6224cedeacb29f893fc9f8c293138",
+      "license": "MIT",
+      "projectId": "scale-yarnspinnertool-yarnspinner",
+      "url": "https://github.com/YarnSpinnerTool/YarnSpinner/blob/96a0e53835d6224cedeacb29f893fc9f8c293138/YarnSpinner/VirtualMachine.cs#L645-L655",
+      "symbol": "currentOptions.Count / chosenOption",
+      "observed": "选项数为 0 时终止。常规选项索引须在 0 到数量减 1 之间。",
+      "condition": "面板会被刷新或玩家快速连点",
+      "proposal": "每次展示附版本号，新按下沿提交，校验版本和下标后只扣费一次。",
+      "units": {
+        "source": "选项序号",
+        "web": {
+          "commitsPerRevision": "次/版本"
+        }
+      },
+      "webParams": {
+        "commitsPerRevision": 1
+      },
+      "control": "只看屏幕坐标",
+      "check": "两选项拒绝索引 2，旧版本重复点击不改变余额。",
+      "failure": "同次交互连续跳两幕",
+      "evidence": [
+        "https://github.com/YarnSpinnerTool/YarnSpinner/blob/96a0e53835d6224cedeacb29f893fc9f8c293138/YarnSpinner/VirtualMachine.cs#L645-L655",
+        "https://github.com/YarnSpinnerTool/YarnSpinner/blob/96a0e53835d6224cedeacb29f893fc9f8c293138/YarnSpinner/VirtualMachine.cs#L671-L683"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "branch-memory",
+      "title": "限量回溯保留因果",
+      "track": "choice",
+      "system": "choice",
+      "source": "tmedwards/sugarcube-2",
+      "author": "Thomas Michael Edwards",
+      "version": "ba17b12343728d191b5cc6a82e4dc5713379863d",
+      "license": "BSD-2-Clause",
+      "projectId": "scale-tmedwards-sugarcube-2",
+      "url": "https://github.com/tmedwards/sugarcube-2/blob/ba17b12343728d191b5cc6a82e4dc5713379863d/src/config.js#L23-L26",
+      "symbol": "cfgHistoryMaxStates",
+      "observed": "默认上限 40 个状态，要求正整数，设 1 时关闭历史控制。",
+      "condition": "希望看见短期选择后果",
+      "proposal": "保留含当前在内 4 个完整局面，回溯同步关系、标记和资源，容量 1 隐藏回溯。",
+      "units": {
+        "source": "历史状态数",
+        "web": {
+          "states": "个"
+        }
+      },
+      "webParams": {
+        "states": 4
+      },
+      "control": "只恢复文字",
+      "check": "经历 5 幕能回到第 2 幕，余额与首次到达一致。",
+      "failure": "倒带后关系值与已选记录分离",
+      "evidence": [
+        "https://github.com/tmedwards/sugarcube-2/blob/ba17b12343728d191b5cc6a82e4dc5713379863d/src/config.js#L23-L26",
+        "https://github.com/tmedwards/sugarcube-2/blob/ba17b12343728d191b5cc6a82e4dc5713379863d/src/config.js#L119-L133"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "release-to-select",
+      "title": "翻页与确认分开",
+      "track": "choice",
+      "system": "choice",
+      "source": "dialogic-godot/dialogic",
+      "author": "Emilio Coppola 和贡献者",
+      "version": "a16087fc9fdfe1dccda37e2420804eabfc743d3c",
+      "license": "MIT",
+      "projectId": "scale-dialogic-godot-dialogic",
+      "url": "https://github.com/dialogic-godot/dialogic/blob/a16087fc9fdfe1dccda37e2420804eabfc743d3c/addons/dialogic/Modules/Choice/subsystem_choices.gd#L16-L23",
+      "symbol": "block_delay / reveal_delay",
+      "observed": "默认显现延迟 0 s，可点击延迟 0.2 s，项目设置可覆盖。",
+      "condition": "同一按钮兼任快进和选择",
+      "proposal": "60 Hz 下显示后 9 帧且已抬起，下一次按下才选择。",
+      "units": {
+        "source": "s",
+        "web": {
+          "guardTicks": "帧"
+        }
+      },
+      "webParams": {
+        "guardTicks": 9
+      },
+      "control": "对持续按下直接确认",
+      "check": "保持 30 帧仍无选择，抬起再按恰好选一次。",
+      "failure": "跳过正文时误选第一项",
+      "evidence": [
+        "https://github.com/dialogic-godot/dialogic/blob/a16087fc9fdfe1dccda37e2420804eabfc743d3c/addons/dialogic/Modules/Choice/subsystem_choices.gd#L16-L23",
+        "https://github.com/dialogic-godot/dialogic/blob/a16087fc9fdfe1dccda37e2420804eabfc743d3c/addons/dialogic/Modules/Choice/subsystem_choices.gd#L55-L58"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "shared-return",
+      "title": "选择改变双方下一轮资源",
+      "track": "choice",
+      "system": "choice",
+      "source": "ncase/trust",
+      "author": "Nicky Case",
+      "version": "6ec45d73befdb922bd40654dd1c1c903a953562f",
+      "license": "CC0-1.0",
+      "projectId": "scale-ncase-trust",
+      "url": "https://github.com/ncase/trust/blob/6ec45d73befdb922bd40654dd1c1c903a953562f/js/sims/PD.js#L16-L21",
+      "symbol": "PAYOFFS_DEFAULT",
+      "observed": "默认 P、S、R、T 分别为 0、−1、2、3 币，是否投入改变双方结算。",
+      "condition": "两个工作站互相供给",
+      "proposal": "两站可各付 2 点为对方补 3 点，同时结算后写入下一轮可用量。",
+      "units": {
+        "source": "币",
+        "web": {
+          "cost": "点",
+          "benefit": "点"
+        }
+      },
+      "webParams": {
+        "cost": 2,
+        "benefit": 3
+      },
+      "control": "两个分支只改台词",
+      "check": "双方投入各净增 1 点，单方投入则自身少 2、对方多 3，双方都不投则不变。",
+      "failure": "任一输入顺序改变结果",
+      "evidence": [
+        "https://github.com/ncase/trust/blob/6ec45d73befdb922bd40654dd1c1c903a953562f/js/sims/PD.js#L16-L21"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "stall-cost",
+      "title": "扩建随存量涨价",
+      "track": "economy",
+      "system": "economy",
+      "source": "doublespeakgames/adarkroom",
+      "author": "doublespeakgames 团队及贡献者",
+      "version": "1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7",
+      "license": "MPL-2.0",
+      "projectId": "scale-doublespeakgames-adarkroom",
+      "url": "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L43-L57",
+      "symbol": "hut.cost",
+      "observed": "已有 n 座小屋时新建需要 100+50n 单位木料。",
+      "condition": "永久扩建与一次性订单争用货币",
+      "proposal": "第 n 次已完成扩建后，下次花费 6+3n 币，预览只报价。",
+      "units": {
+        "source": "木料单位",
+        "web": {
+          "baseCoins": "币",
+          "stepCoins": "币/次"
+        }
+      },
+      "webParams": {
+        "baseCoins": 6,
+        "stepCoins": 3
+      },
+      "control": "固定 6 币",
+      "check": "预算 15 币恰好连建 2 次，第 3 次报价 12 且拒付。",
+      "failure": "反复开关菜单导致涨价",
+      "evidence": [
+        "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L43-L57"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "weight-haul",
+      "title": "货重决定搬运耗时",
+      "track": "economy",
+      "system": "economy",
+      "source": "amirmushichge/pixel-plays",
+      "author": "Amir Mushich",
+      "version": "b2202ba144cf013ddef0f7f310034197961996b0",
+      "license": "MIT",
+      "projectId": "scale-amirmushichge-pixel-plays",
+      "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L64-L74",
+      "symbol": "value / speed",
+      "observed": "两种物件分别 5 分与 1 分，速度为 6.5、18 场景单位每秒，按 dt 移动。",
+      "condition": "等路程有快慢两件货",
+      "proposal": "180 逻辑像素距离，大件 5 分需 2 秒，小件 2 分需 1 秒，只有送到才结算。",
+      "units": {
+        "source": "场景单位/s，分",
+        "web": {
+          "heavyPxS": "px/s",
+          "lightPxS": "px/s",
+          "heavyPoints": "分",
+          "lightPoints": "分"
+        }
+      },
+      "webParams": {
+        "heavyPxS": 90,
+        "lightPxS": 180,
+        "heavyPoints": 5,
+        "lightPoints": 2
+      },
+      "control": "两种都用 180 像素每秒",
+      "check": "剩 1.5 秒时只有小件能入账，剩 2 秒大件收益更高。",
+      "failure": "尚在途中便得分",
+      "evidence": [
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L64-L74",
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L410",
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L678-L680"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "fresh-batch",
+      "title": "保鲜损失在交货计价",
+      "track": "economy",
+      "system": "economy",
+      "source": "amirmushichge/pixel-plays",
+      "author": "Amir Mushich",
+      "version": "b2202ba144cf013ddef0f7f310034197961996b0",
+      "license": "MIT",
+      "projectId": "scale-amirmushichge-pixel-plays",
+      "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L64-L74",
+      "symbol": "RAIN_FROM / RAIN_TO / wet",
+      "observed": "28–36 s 渐强，wet 上限 1，满湿时交付价值剩 30%，计分保留 1 位小数。",
+      "condition": "进度条能预告损耗",
+      "proposal": "新货 3 秒内满价，之后 6 秒线性跌到 40%，按累计时长在交货时取整一次。",
+      "units": {
+        "source": "s，湿度比例",
+        "web": {
+          "freeSeconds": "s",
+          "decaySeconds": "s",
+          "floorRatio": "比例"
+        }
+      },
+      "webParams": {
+        "freeSeconds": 3,
+        "decaySeconds": 6,
+        "floorRatio": 0.4
+      },
+      "control": "一超时直接归零",
+      "check": "10 币货在 3、6、9、12 秒交货分别得 10、7、4、4 币。",
+      "failure": "因渲染帧率不同而少收钱",
+      "evidence": [
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L64-L74",
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L99",
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L314-L319",
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L388-L395",
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L678-L680"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "queue-grace",
+      "title": "堵塞可通过疏通修复",
+      "track": "economy",
+      "system": "economy",
+      "source": "qweeqw231/micro-subway",
+      "author": "qweeqw231",
+      "version": "f8620ce41350e3e3d37c6d79b9cffa611be9bcd0",
+      "license": "MIT",
+      "projectId": "scale-qweeqw231-micro-subway",
+      "url": "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts#L1395-L1412",
+      "symbol": "overloadSec / overloadDecayRate",
+      "observed": "队列严格超过容量时累计秒数，回到容量及以下每秒减 0.6 秒，最低 0。示例宽限 18 秒，另加奖励。",
+      "condition": "仓库或运输节点有等待队列",
+      "proposal": "60 Hz 下超 4 件每帧加 1，达到 360 帧失败。其余每帧退 2，钳至零。",
+      "units": {
+        "source": "人数，s，s/s",
+        "web": {
+          "capacity": "件",
+          "failTicks": "帧",
+          "recovery": "帧/帧"
+        }
+      },
+      "webParams": {
+        "capacity": 4,
+        "failTicks": 360,
+        "recovery": 2
+      },
+      "control": "不超载便立即清零",
+      "check": "超载 4 秒后等于容量 1 秒仍余 2 秒，再堵 4 秒恰好失败。",
+      "failure": "在等于容量时继续累积或已经失败却恢复",
+      "evidence": [
+        "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts#L1395-L1412",
+        "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/2026-11-03/game-design/outputs/params.v0.1.json#L49-L57",
+        "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/params.ts#L1-L4",
+        "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/demo-map.ts#L20-L23"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "queue-upgrade",
+      "title": "扩容与延长宽限互斥",
+      "track": "economy",
+      "system": "economy",
+      "source": "qweeqw231/micro-subway",
+      "author": "qweeqw231",
+      "version": "f8620ce41350e3e3d37c6d79b9cffa611be9bcd0",
+      "license": "MIT",
+      "projectId": "scale-qweeqw231-micro-subway",
+      "url": "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts#L59-L64",
+      "symbol": "capacityPerExpansion / graceMaxStacks",
+      "observed": "初始 6 人，每次扩 2，上限 14。宽限奖励每层 5 秒，上限 2 层。",
+      "condition": "同一升级点只能购买一项",
+      "proposal": "二选一，常驻加 2 个空位，或全局宽限加 180 帧，仅购一次。",
+      "units": {
+        "source": "人，s",
+        "web": {
+          "capacityGain": "件",
+          "graceGainTicks": "帧"
+        }
+      },
+      "webParams": {
+        "capacityGain": 2,
+        "graceGainTicks": 180
+      },
+      "control": "同价同时加容量和时间",
+      "check": "基础 4 件与 6 秒。5 件持续 10 秒只扩容能保住，7 件持续 8 秒只延时能保住。",
+      "failure": "两选择在两种负载下一直等价",
+      "evidence": [
+        "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts#L59-L64",
+        "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts#L601-L603",
+        "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/simulation.ts#L620-L621",
+        "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/2026-11-03/game-design/outputs/params.v0.1.json#L49-L57",
+        "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/2026-11-03/game-design/outputs/params.v0.1.json#L133-L135",
+        "https://github.com/qweeqw231/micro-subway/blob/f8620ce41350e3e3d37c6d79b9cffa611be9bcd0/src/game/params.ts#L1-L4"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "market-lot",
+      "title": "整单检查库存与需求",
+      "track": "economy",
+      "system": "economy",
+      "source": "e308js/e308",
+      "author": "e308 contributors",
+      "version": "e9840d9dc2152f4a56993dc287bd08ff20399450",
+      "license": "MIT",
+      "projectId": "scale-e308js-e308",
+      "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts#L27-L31",
+      "symbol": "wireworksMarkets / demandCost",
+      "observed": "三档按钮卖 20、10、5 件，单价 2、5、12 币，需求消耗为整单 5、10、20 点，需求不足可拒绝。",
+      "condition": "库存和需求分开显示",
+      "proposal": "批发用 4 件与 2 需求换 8 币，精选用 2 件与 6 需求换 10 币。库存和需求均满足才整单扣。",
+      "units": {
+        "source": "件，币/件，点/单",
+        "web": {
+          "bulkCount": "件",
+          "bulkDemand": "点",
+          "bulkCoins": "币",
+          "selectCount": "件",
+          "selectDemand": "点",
+          "selectCoins": "币"
+        }
+      },
+      "webParams": {
+        "bulkCount": 4,
+        "bulkDemand": 2,
+        "bulkCoins": 8,
+        "selectCount": 2,
+        "selectDemand": 6,
+        "selectCoins": 10
+      },
+      "control": "只查库存",
+      "check": "有 4 件、5 需求，精选失败且三项不变，批发后为 0 件、3 需求、8 币。",
+      "failure": "失败时扣了货或余额",
+      "evidence": [
+        "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts#L27-L31",
+        "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/view-actions.ts#L149-L178",
+        "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/runtime.ts#L139-L163"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "market-reach",
+      "title": "批发加快下次需求恢复",
+      "track": "economy",
+      "system": "economy",
+      "source": "e308js/e308",
+      "author": "e308 contributors",
+      "version": "e9840d9dc2152f4a56993dc287bd08ff20399450",
+      "license": "MIT",
+      "projectId": "scale-e308js-e308",
+      "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts#L95-L116",
+      "symbol": "demand-recovery / reachGain",
+      "observed": "需求初值 80、上限 100，恢复率 0.2+0.03×reach 点每模拟时间单位。不同单给 reach 加 1、0.25 或 0。未核实际时钟缩放。",
+      "condition": "存在多次卖货机会",
+      "proposal": "每批发一单信誉加 1。每秒补 0.5+0.25×信誉 点，需求最多 8。",
+      "units": {
+        "source": "点，点/时间单位",
+        "web": {
+          "basePerSec": "点/s",
+          "perRankSec": "点/(s·级)",
+          "maxDemand": "点"
+        }
+      },
+      "webParams": {
+        "basePerSec": 0.5,
+        "perRankSec": 0.25,
+        "maxDemand": 8
+      },
+      "control": "恢复不受订单影响",
+      "check": "从 0 需求开始，信誉 0、2 各等 6 秒得到 3、6 点，再等不超过 8。",
+      "failure": "低帧率时需求恢复更慢",
+      "evidence": [
+        "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts#L95-L116",
+        "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/runtime.ts#L139-L163",
+        "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/model.ts#L39-L48"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "route-quote",
+      "title": "短路可能更贵",
+      "track": "economy",
+      "system": "economy",
+      "source": "circularsquare/trainsworld",
+      "author": "Anita Chen",
+      "version": "b7dece2ced8445f759d34037a077463f9ec13606",
+      "license": "AGPL-3.0",
+      "projectId": "scale-circularsquare-trainsworld",
+      "url": "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/params.rs#L119-L122",
+      "symbol": "BASE_COST_PER_KM / WATER_SURCHARGE",
+      "observed": "基础每公里 75 游戏造价单位，第 0 类水平段系数 0.5，水段再加 2.5，单线总乘 0.6。未计坡度等附加项。",
+      "condition": "地形改变建造预算",
+      "proposal": "每格 2 币，水格另加 6，拖动只报价，松开整笔提交，超预算不建。",
+      "units": {
+        "source": "游戏造价单位/km，倍",
+        "web": {
+          "landCoins": "币/格",
+          "waterExtra": "币/水格"
+        }
+      },
+      "webParams": {
+        "landCoins": 2,
+        "waterExtra": 6
+      },
+      "control": "一律按长度计费",
+      "check": "8 格纯陆 16 币，6 格含 1 水为 18。预算 17 时只有前者可建。",
+      "failure": "越过水面不加价或失败残留半条线路",
+      "evidence": [
+        "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/params.rs#L119-L122",
+        "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/params.rs#L156",
+        "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/params.rs#L360-L367",
+        "https://github.com/circularsquare/trainsworld/blob/b7dece2ced8445f759d34037a077463f9ec13606/trainworld/sim/src/track/cost.rs#L685-L707"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "dock-once",
+      "title": "停稳对准才可交付",
+      "track": "economy",
+      "system": "economy",
+      "source": "deadronos/vibe-train-sim",
+      "author": "deadronos",
+      "version": "14ac2848d6317f729cb61685e665d9d37970ce76",
+      "license": "MIT",
+      "projectId": "scale-deadronos-vibe-train-sim",
+      "url": "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/train.ts#L26-L27",
+      "symbol": "DWELL / STOP_SLACK",
+      "observed": "停车中心允许半个非负长度差加 4 m，车速须低于 0.15 m/s，停留设为 22 s。",
+      "condition": "运输与经营可独立操作",
+      "proposal": "中心偏差绝对值 ≤12 逻辑像素且速率 <8 像素每秒连续 24 帧才卸一次，离区重置。",
+      "units": {
+        "source": "m，m/s，s",
+        "web": {
+          "offsetPx": "px",
+          "speedPxS": "px/s",
+          "holdTicks": "帧"
+        }
+      },
+      "webParams": {
+        "offsetPx": 12,
+        "speedPxS": 8,
+        "holdTicks": 24
+      },
+      "control": "经过范围就卸货",
+      "check": "偏差正负 12 均通过，速度恰好 8 时拒绝，停满 48 帧只收一次。",
+      "failure": "擦过即收款或驻留反复收款",
+      "evidence": [
+        "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/train.ts#L26-L27",
+        "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/sim.ts#L732-L749"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "dock-score",
+      "title": "精准与准点独立计分",
+      "track": "economy",
+      "system": "economy",
+      "source": "deadronos/vibe-train-sim",
+      "author": "deadronos",
+      "version": "14ac2848d6317f729cb61685e665d9d37970ce76",
+      "license": "MIT",
+      "projectId": "scale-deadronos-vibe-train-sim",
+      "url": "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/duty.ts#L4-L8",
+      "symbol": "STOP_BASE / ACCURACY_PER_M / LATE_PER_POINT",
+      "observed": "基础 50 分，精准和准点各最多 50 分，偏差每米扣 6 分，迟到每 3 秒扣 1 分，各自下限 0。",
+      "condition": "已经确认交付",
+      "proposal": "基础 20 分，偏差每像素扣精准 1 分，最多扣 12，晚到每秒扣准点 2 分，最多扣 10。",
+      "units": {
+        "source": "分，分/m，s/分",
+        "web": {
+          "base": "分",
+          "accuracy": "分",
+          "onTime": "分",
+          "latePerSec": "分/s"
+        }
+      },
+      "webParams": {
+        "base": 20,
+        "accuracy": 12,
+        "onTime": 10,
+        "latePerSec": 2
+      },
+      "control": "只看是否准点",
+      "check": "偏 3 像素且晚 2 秒得 35 分，超时不会吞掉基础分。",
+      "failure": "早到刷分或两项惩罚重复应用",
+      "evidence": [
+        "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/duty.ts#L4-L8",
+        "https://github.com/deadronos/vibe-train-sim/blob/14ac2848d6317f729cb61685e665d9d37970ce76/src/rail/duty.ts#L63-L72"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "turn-quota",
+      "title": "自主结束与强制换班",
+      "track": "space",
+      "system": "space",
+      "source": "boardgameio/boardgame.io",
+      "author": "boardgame.io Authors",
+      "version": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "license": "MIT",
+      "projectId": "scale-boardgameio-boardgame-io",
+      "url": "https://github.com/boardgameio/boardgame.io/blob/47adef2b46e375999931209ba7b41e9654c506e1/src/core/flow.ts#L466-L477",
+      "symbol": "minMoves / maxMoves",
+      "observed": "常规结束回合受最少动作数约束，已行动次数达到已设最大值时结束。",
+      "condition": "回合轮换且有等待动作",
+      "proposal": "每回合有效操作 1 至 3 次，首次后可提前结束，第 3 次自动换班。无可走格提供等待。",
+      "units": {
+        "source": "次/回合",
+        "web": {
+          "minMoves": "次",
+          "maxMoves": "次"
+        }
+      },
+      "webParams": {
+        "minMoves": 1,
+        "maxMoves": 3
+      },
+      "control": "固定走 3 次",
+      "check": "起手结束被拒，非法移动不扣数，第 1 步可停，第 3 步必换。",
+      "failure": "阻塞时卡在空回合",
+      "evidence": [
+        "https://github.com/boardgameio/boardgame.io/blob/47adef2b46e375999931209ba7b41e9654c506e1/src/core/flow.ts#L466-L477",
+        "https://github.com/boardgameio/boardgame.io/blob/47adef2b46e375999931209ba7b41e9654c506e1/src/core/flow.ts#L547-L559"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "corner-pass",
+      "title": "斜向转角检查两侧",
+      "track": "space",
+      "system": "space",
+      "source": "qiao/PathFinding.js",
+      "author": "Xueqiao Xu",
+      "version": "2904a9afba483c02b5a61eb60fefd63e9b2db78c",
+      "license": "MIT",
+      "projectId": "scale-qiao-pathfinding-js",
+      "url": "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/src/core/Grid.js#L175-L203",
+      "symbol": "DiagonalMovement",
+      "observed": "严格策略要求对角旁的 2 个正交邻格均通，宽松策略只需 1 个，另检查目标格。",
+      "condition": "斜移且角色有体积",
+      "proposal": "允许斜移必须两侧和落点都可走，预览与实际共用判断。",
+      "units": {
+        "source": "邻格数",
+        "web": {
+          "clearSides": "格"
+        }
+      },
+      "webParams": {
+        "clearSides": 2
+      },
+      "control": "只查落点",
+      "check": "两侧 4 种通阻组合中只有全通允许斜移，落点堵住时全部拒绝。",
+      "failure": "预览可达却卡墙",
+      "evidence": [
+        "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/src/core/Grid.js#L175-L203"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "terrain-price",
+      "title": "按路径总成本选路",
+      "track": "space",
+      "system": "space",
+      "source": "prettymuchbryce/easystarjs",
+      "author": "Bryce Neal",
+      "version": "10615147add3af46f76a5d86ee7b7e7bebf83ac5",
+      "license": "MIT",
+      "projectId": "scale-prettymuchbryce-easystarjs",
+      "url": "https://github.com/prettymuchbryce/easystarjs/blob/10615147add3af46f76a5d86ee7b7e7bebf83ac5/src/easystar.js#L22-L30",
+      "symbol": "STRAIGHT_COST / DIAGONAL_COST / setTileCost",
+      "observed": "直步 1.0、斜步 1.4 成本单位，可按地块设置乘数。",
+      "condition": "地图按行动点收费",
+      "proposal": "直走 10、斜走 14 点，泥地乘 3。显示终点最小总成本。",
+      "units": {
+        "source": "成本点，倍",
+        "web": {
+          "straight": "点/步",
+          "diagonal": "点/步",
+          "mudFactor": "倍"
+        }
+      },
+      "webParams": {
+        "straight": 10,
+        "diagonal": 14,
+        "mudFactor": 3
+      },
+      "control": "只按步数选路",
+      "check": "直走 3 步中 2 步泥地需 70 点，绕行 5 步干地只需 50 点。",
+      "failure": "50 点预算错选直达",
+      "evidence": [
+        "https://github.com/prettymuchbryce/easystarjs/blob/10615147add3af46f76a5d86ee7b7e7bebf83ac5/src/easystar.js#L22-L30",
+        "https://github.com/prettymuchbryce/easystarjs/blob/10615147add3af46f76a5d86ee7b7e7bebf83ac5/src/easystar.js#L104-L111"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "reachable-budget",
+      "title": "可走高亮按实际绕行扣步",
+      "track": "space",
+      "system": "space",
+      "source": "gdquest-demos/godot-2d-tactical-rpg-movement",
+      "author": "GDQuest",
+      "version": "40023de94033ee649cd5d90033b7b6e003f0b554",
+      "license": "MIT",
+      "projectId": "scale-gdquest-demos-godot-2d-tactical-rpg-movement",
+      "url": "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/GameBoard.gd#L7",
+      "symbol": "max_distance / DIRECTIONS",
+      "observed": "示例从四邻扩张，过滤已占位，距离限制按当前位置与起点的曼哈顿差，未按绕行步数扣减。",
+      "condition": "回合内有绕路障碍",
+      "proposal": "改用累计成本扩张，剩 3 步只点亮实际 3 步内能抵达的格。",
+      "units": {
+        "source": "格",
+        "web": {
+          "moveSteps": "步"
+        }
+      },
+      "webParams": {
+        "moveSteps": 3
+      },
+      "control": "按起点曼哈顿距离判定",
+      "check": "起点与终点水平相距 2 格，中间堵住，需绕走 4 格。3 步不亮，4 步可达。",
+      "failure": "可点目标实际走不到",
+      "evidence": [
+        "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/GameBoard.gd#L7",
+        "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/GameBoard.gd#L43-L45",
+        "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/GameBoard.gd#L59-L88"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "cell-center",
+      "title": "格子选择与中心严格互逆",
+      "track": "space",
+      "system": "space",
+      "source": "gdquest-demos/godot-2d-tactical-rpg-movement",
+      "author": "GDQuest",
+      "version": "40023de94033ee649cd5d90033b7b6e003f0b554",
+      "license": "MIT",
+      "projectId": "scale-gdquest-demos-godot-2d-tactical-rpg-movement",
+      "url": "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/Grid.gd#L8-L10",
+      "symbol": "size / cell_size",
+      "observed": "示例网格默认 20×20 格、80×80 像素。格中心用半格偏移，反算向下取整。",
+      "condition": "响应式格盘含留白",
+      "proposal": "在 960×540 内居中 12×6 格，每格 72 像素。先还原显示缩放，再扣左右 48 与上下 54 留白。",
+      "units": {
+        "source": "格，px",
+        "web": {
+          "columns": "列",
+          "rows": "行",
+          "cellPx": "px"
+        }
+      },
+      "webParams": {
+        "columns": 12,
+        "rows": 6,
+        "cellPx": 72
+      },
+      "control": "直接除客户端坐标",
+      "check": "每格中心在 1 倍及半倍显示下回点均还原，右下边缘外不得选中。",
+      "failure": "留白区误选第一格",
+      "evidence": [
+        "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/Grid.gd#L8-L10",
+        "https://github.com/gdquest-demos/godot-2d-tactical-rpg-movement/blob/40023de94033ee649cd5d90033b7b6e003f0b554/godot4/GameBoard/Grid.gd#L17-L23"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "flock-bands",
+      "title": "邻近协调与近距分离",
+      "track": "space",
+      "system": "space",
+      "source": "SebLague/Boids",
+      "author": "Sebastian Lague",
+      "version": "fdda4db1368df92fbacd8a644bbe6dc61d705441",
+      "license": "MIT",
+      "projectId": "scale-seblague-boids",
+      "url": "https://github.com/SebLague/Boids/blob/fdda4db1368df92fbacd8a644bbe6dc61d705441/Assets/Scripts/BoidSettings.cs#L8-L18",
+      "symbol": "perceptionRadius / avoidanceRadius",
+      "observed": "设置初值的感知半径 2.5、避让半径 1，单位为场景长度，未核场景覆盖。",
+      "condition": "非碰撞人流或引导小队",
+      "proposal": "18 像素以内优先分开，18 到 54 像素内跟随，外圈保持自身方向，重合时按稳定编号错开。",
+      "units": {
+        "source": "场景长度单位",
+        "web": {
+          "nearPx": "px",
+          "farPx": "px"
+        }
+      },
+      "webParams": {
+        "nearPx": 18,
+        "farPx": 54
+      },
+      "control": "只向群体中心靠拢",
+      "check": "间距 0、12、36、60 像素分别产生可重复的分离、分离、跟随、独行。",
+      "failure": "重合后散开方向随机或位置无效",
+      "evidence": [
+        "https://github.com/SebLague/Boids/blob/fdda4db1368df92fbacd8a644bbe6dc61d705441/Assets/Scripts/BoidSettings.cs#L8-L18"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "shortcut",
+      "title": "直巷压缩折线路点",
+      "track": "space",
+      "system": "space",
+      "source": "midgen/AeonixNavigation",
+      "author": "Chris Ashworth",
+      "version": "3c752b807a8f4840a304377f47065368354ef971",
+      "license": "MIT",
+      "projectId": "scale-midgen-aeonixnavigation",
+      "url": "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Public/Pathfinding/AeonixPathFinder.h#L114-L128",
+      "symbol": "bUseStringPulling",
+      "observed": "默认启用，依次跳到视线通畅的最远后续节点。单位为路径节点。",
+      "condition": "点地后沿折线路径移动",
+      "proposal": "把障碍外扩角色半径 8 像素，再跳到最远可直达点，不能直走则保留转角。",
+      "units": {
+        "source": "路径节点",
+        "web": {
+          "clearancePx": "px"
+        }
+      },
+      "webParams": {
+        "clearancePx": 8
+      },
+      "control": "直接连起终点",
+      "check": "直廊 5 点压成 2 点，拐角有墙时至少 3 点。",
+      "failure": "中心通过但身体擦入墙",
+      "evidence": [
+        "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Public/Pathfinding/AeonixPathFinder.h#L114-L128",
+        "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Private/Pathfinding/AeonixPathFinder.cpp#L425-L436",
+        "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Private/Pathfinding/AeonixPathFinder.cpp#L537-L565"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "safe-bend",
+      "title": "圆滑转角要重查两段",
+      "track": "space",
+      "system": "space",
+      "source": "midgen/AeonixNavigation",
+      "author": "Chris Ashworth",
+      "version": "3c752b807a8f4840a304377f47065368354ef971",
+      "license": "MIT",
+      "projectId": "scale-midgen-aeonixnavigation",
+      "url": "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Public/Pathfinding/AeonixPathFinder.h#L114-L128",
+      "symbol": "SmoothingFactor",
+      "observed": "平滑参数 0.7 无量纲，投影位移有格尺度上限，新点与前后两段都畅通才采纳。",
+      "condition": "转弯动线已找到可走折线",
+      "proposal": "内点朝投影移动偏差的 35%，最多 0.2 格，任一相邻段被阻断则保留原点。",
+      "units": {
+        "source": "比例",
+        "web": {
+          "fraction": "比例",
+          "maxCellRatio": "格"
+        }
+      },
+      "webParams": {
+        "fraction": 0.35,
+        "maxCellRatio": 0.2
+      },
+      "control": "只看新点能否落地",
+      "check": "偏差 1 格最多移 0.2 格，后一段切墙时移动量为 0。",
+      "failure": "平滑后越过禁行格",
+      "evidence": [
+        "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Public/Pathfinding/AeonixPathFinder.h#L114-L128",
+        "https://github.com/midgen/AeonixNavigation/blob/3c752b807a8f4840a304377f47065368354ef971/Source/AeonixNavigation/Private/Pathfinding/AeonixPathFinder.cpp#L587-L651"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "beat-grade",
+      "title": "按事件时间判断早晚",
+      "track": "rhythm",
+      "system": "rhythm",
+      "source": "ppy/osu",
+      "author": "ppy Pty Ltd 和贡献者",
+      "version": "1f25c1647e4798712e9b7a7c0fb98e761a696905",
+      "license": "MIT",
+      "projectId": "scale-ppy-osu",
+      "url": "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/osu.Game.Rulesets.Osu/Scoring/OsuHitWindows.cs#L12-L19",
+      "symbol": "GREAT_WINDOW_RANGE / WindowFor",
+      "observed": "严格档取 80、50、20 ms 难度锚点，计算后向下取整再减 0.5 ms。按时间差绝对值比较，边界含等号。",
+      "condition": "一个拍点允许一次命中",
+      "proposal": "记录输入时间减目标时间的有符号差，绝对值 ≤45 ms 精准、≤100 ms 合格，其余落空，保留早晚提示。",
+      "units": {
+        "source": "ms 单侧",
+        "web": {
+          "tightMs": "ms 单侧",
+          "wideMs": "ms 单侧"
+        }
+      },
+      "webParams": {
+        "tightMs": 45,
+        "wideMs": 100
+      },
+      "control": "以绘制帧号代替输入时刻",
+      "check": "±45 精准，±46 与 ±100 合格，±101 落空，同一次按下只消耗一拍。",
+      "failure": "早晚不对称或长按连得",
+      "evidence": [
+        "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/osu.Game.Rulesets.Osu/Scoring/OsuHitWindows.cs#L12-L19",
+        "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/osu.Game.Rulesets.Osu/Scoring/OsuHitWindows.cs#L38-L44",
+        "https://github.com/ppy/osu/blob/1f25c1647e4798712e9b7a7c0fb98e761a696905/osu.Game/Rulesets/Scoring/HitWindows.cs#L82-L98"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "weighted-rate",
+      "title": "连击之外另算完成率",
+      "track": "rhythm",
+      "system": "rhythm",
+      "source": "bemusic/bemuse",
+      "author": "bemusic 团队及贡献者",
+      "version": "4bf3e7d98a44841b323741cc403ecb7b41618ade",
+      "license": "AGPL-3.0",
+      "projectId": "scale-bemusic-bemuse",
+      "url": "https://github.com/bemusic/bemuse/blob/4bf3e7d98a44841b323741cc403ecb7b41618ade/bemuse/src/rules/accuracy.ts#L9-L24",
+      "symbol": "calculateAccuracy",
+      "observed": "三个判定计数按 1、0.8、0.5 加权，分母为可判定总数，结果以比例表示。",
+      "condition": "精确、合格和错过三种反馈",
+      "proposal": "精准权重 1，合格 0.6，漏拍 0，除以应判拍数。无拍显示待开始。",
+      "units": {
+        "source": "比例",
+        "web": {
+          "perfectWeight": "权重",
+          "okWeight": "权重"
+        }
+      },
+      "webParams": {
+        "perfectWeight": 1,
+        "okWeight": 0.6
+      },
+      "control": "只除以按过的拍数",
+      "check": "2 精准、1 合格、1 漏拍得 65%，空谱不产生无效数。",
+      "failure": "跳过难拍反而满分",
+      "evidence": [
+        "https://github.com/bemusic/bemuse/blob/4bf3e7d98a44841b323741cc403ecb7b41618ade/bemuse/src/rules/accuracy.ts#L9-L24"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "audio-horizon",
+      "title": "前置排拍且避免重排",
+      "track": "rhythm",
+      "system": "rhythm",
+      "source": "cwilso/metronome",
+      "author": "Chris Wilson",
+      "version": "28a6e49d9dd75985d67d94fa9f45327d7310d62f",
+      "license": "MIT",
+      "projectId": "scale-cwilso-metronome",
+      "url": "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/js/metronome.js#L6-L13",
+      "symbol": "lookahead / scheduleAheadTime",
+      "observed": "示例每 25 ms 检查并提前 0.1 s 排音，调度跨度大于检查间隔。",
+      "condition": "浏览器允许音频且玩家已主动开始",
+      "proposal": "用音频时钟每 20 ms 检查未来 90 ms，按拍序号去重。暂停使旧代事件失效。",
+      "units": {
+        "source": "ms，s",
+        "web": {
+          "pollMs": "ms",
+          "aheadMs": "ms"
+        }
+      },
+      "webParams": {
+        "pollMs": 20,
+        "aheadMs": 90
+      },
+      "control": "到点才排音",
+      "check": "0、20、40、80 ms 四次轮询对 50、125 ms 只各排一次，暂停后无旧音事件。",
+      "failure": "重叠窗口重复发音或恢复时补播旧拍",
+      "evidence": [
+        "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/js/metronome.js#L6-L13",
+        "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/js/metronome.js#L62-L67"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "beat-subdivide",
+      "title": "从拍速推导分拍间隔",
+      "track": "rhythm",
+      "system": "rhythm",
+      "source": "cwilso/metronome",
+      "author": "Chris Wilson",
+      "version": "28a6e49d9dd75985d67d94fa9f45327d7310d62f",
+      "license": "MIT",
+      "projectId": "scale-cwilso-metronome",
+      "url": "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/js/metronome.js#L6-L13",
+      "symbol": "tempo / current16thNote",
+      "observed": "默认 120 BPM，每十六分音符间隔为四分之一拍，即 125 ms，16 格回绕。",
+      "condition": "有预告与重拍标记",
+      "proposal": "每分钟 100 拍，每拍 2 格，按起点和格序计算目标时刻，不累加舍入误差。",
+      "units": {
+        "source": "BPM，格/拍",
+        "web": {
+          "bpm": "BPM",
+          "subdivisions": "格/拍"
+        }
+      },
+      "webParams": {
+        "bpm": 100,
+        "subdivisions": 2
+      },
+      "control": "每格间隔先取整到整帧",
+      "check": "100 BPM 下第 8 个间隔是 2400 ms，改 110 BPM 后 11 个间隔为 3000 ms。",
+      "failure": "换速后继续沿用旧间隔",
+      "evidence": [
+        "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/js/metronome.js#L6-L13",
+        "https://github.com/cwilso/metronome/blob/28a6e49d9dd75985d67d94fa9f45327d7310d62f/js/metronome.js#L27-L36"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "weak-swing",
+      "title": "只移动弱拍不拖动小节",
+      "track": "rhythm",
+      "system": "rhythm",
+      "source": "Tonejs/Tone.js",
+      "author": "Yotam Mann 和贡献者",
+      "version": "ce3ee8004b378ccaa507638e47d86f9b704ce11a",
+      "license": "MIT",
+      "projectId": "scale-tonejs-tone-js",
+      "url": "https://github.com/Tonejs/Tone.js/blob/ce3ee8004b378ccaa507638e47d86f9b704ce11a/Tone/core/clock/Transport.ts#L219-L227",
+      "symbol": "swing / swingSubdivision / ppq",
+      "observed": "默认每四分音符 192 tick，摇摆量 0，细分为八分音符。启用后排除四分音符边界等位置。",
+      "condition": "两格一拍且用了摇摆",
+      "proposal": "每拍第二格延后半拍时长的 12%，下一强拍仍锚定原位置。",
+      "units": {
+        "source": "tick/拍，比例",
+        "web": {
+          "delayRatio": "比例"
+        }
+      },
+      "webParams": {
+        "delayRatio": 0.12
+      },
+      "control": "整条时间轴都加延迟",
+      "check": "每拍 500 ms 时前三格时刻为 0、280、500 ms，8 拍边界仍为 4000 ms。",
+      "failure": "强拍持续后移",
+      "evidence": [
+        "https://github.com/Tonejs/Tone.js/blob/ce3ee8004b378ccaa507638e47d86f9b704ce11a/Tone/core/clock/Transport.ts#L219-L227",
+        "https://github.com/Tonejs/Tone.js/blob/ce3ee8004b378ccaa507638e47d86f9b704ce11a/Tone/core/clock/Transport.ts#L254-L269"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "tempo-tail",
+      "title": "变速保留跨界余时",
+      "track": "rhythm",
+      "system": "rhythm",
+      "source": "marcus-robinson/UniBeat",
+      "author": "Marcus Robinson",
+      "version": "0c80cc50999b7476a9a2bee42f34d04c8ba9ab10",
+      "license": "MIT",
+      "projectId": "scale-marcus-robinson-unibeat",
+      "url": "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Timeline/TimelineClock.cs#L17",
+      "symbol": "timeOverrun / beatOverrun",
+      "observed": "默认四分音符 120 BPM，每拍 4 个十六分索引。先把越界索引按旧速还原为秒，再换算成新拍数。",
+      "condition": "歌曲或传送带中途换速",
+      "proposal": "换速点左右分别积分，120→90 BPM 后的真实余时只用新速度换算。",
+      "units": {
+        "source": "BPM，s，拍",
+        "web": {
+          "newBpm": "BPM",
+          "oldBpm": "BPM"
+        }
+      },
+      "webParams": {
+        "newBpm": 90,
+        "oldBpm": 120
+      },
+      "control": "把越界帧直接对齐新段起点",
+      "check": "越界 100 ms 为 0.15 新拍，分帧与一次跨过结果一致。",
+      "failure": "切速时丢半帧或重复计拍",
+      "evidence": [
+        "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Timeline/TimelineClock.cs#L17",
+        "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Timeline/TimelineClock.cs#L116-L130",
+        "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Timeline/TimelineClock.cs#L190",
+        "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Model/Music/Tempo.cs#L54",
+        "https://github.com/marcus-robinson/UniBeat/blob/0c80cc50999b7476a9a2bee42f34d04c8ba9ab10/Source/Core/Utils.cs#L7"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "tempo-ramp",
+      "title": "逐轮缩窄有效窗口",
+      "track": "rhythm",
+      "system": "rhythm",
+      "source": "amirmushichge/pixel-plays",
+      "author": "Amir Mushich",
+      "version": "b2202ba144cf013ddef0f7f310034197961996b0",
+      "license": "MIT",
+      "projectId": "scale-amirmushichge-pixel-plays",
+      "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L74",
+      "symbol": "PACE_RALLY / SLOW_WINDOW / FAST_WINDOW",
+      "observed": "回合数除以 14 后限幅，全窗上限从 0.70 缩到 0.42 秒，还要取与轨迹可用时宽的较小者。",
+      "condition": "物体穿过可交互区",
+      "proposal": "连续 8 次成功后全窗从 360 ms 降至 200 ms，物体可见时宽更短则以可见时长为准。",
+      "units": {
+        "source": "次，s 全窗",
+        "web": {
+          "startMs": "ms 全窗",
+          "endMs": "ms 全窗",
+          "rampSteps": "次"
+        }
+      },
+      "webParams": {
+        "startMs": 360,
+        "endMs": 200,
+        "rampSteps": 8
+      },
+      "control": "一直用 360 ms",
+      "check": "成功 0、4、8、12 次分别为 360、280、200、200 ms，可见 150 ms 时全窗只给 150。",
+      "failure": "把全窗误作单侧允许误差",
+      "evidence": [
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L74",
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L224",
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L262-L264",
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L306-L314",
+        "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L641"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "phrase-grid",
+      "title": "先编短句再照着输入",
+      "track": "rhythm",
+      "system": "rhythm",
+      "source": "googlecreativelab/chrome-music-lab",
+      "author": "Google Creative Lab",
+      "version": "e54bb414908da2b6286a6ad6431a5fcf8b68dc3f",
+      "license": "Apache-2.0",
+      "projectId": "scale-googlecreativelab-chrome-music-lab",
+      "url": "https://github.com/googlecreativelab/chrome-music-lab/blob/e54bb414908da2b6286a6ad6431a5fcf8b68dc3f/melodymaker/app/data/Config.js#L18-L23",
+      "symbol": "gridWidth / gridHeight",
+      "observed": "旋律实验网格为 8 列、14 行，指针定位换算成离散格。",
+      "condition": "玩家可编辑短节拍",
+      "proposal": "用 8 列时间和 3 行动作，每列最多一个动作，可设休止。播放和判定读取同一序列。",
+      "units": {
+        "source": "列，行",
+        "web": {
+          "steps": "列",
+          "lanes": "行"
+        }
+      },
+      "webParams": {
+        "steps": 8,
+        "lanes": 3
+      },
+      "control": "编辑只改显示",
+      "check": "第 3 列从上改下，只有第 3 个时间槽目标改变，空列不扣分。",
+      "failure": "可视节奏和判定序列不一致",
+      "evidence": [
+        "https://github.com/googlecreativelab/chrome-music-lab/blob/e54bb414908da2b6286a6ad6431a5fcf8b68dc3f/melodymaker/app/data/Config.js#L18-L23",
+        "https://github.com/googlecreativelab/chrome-music-lab/blob/e54bb414908da2b6286a6ad6431a5fcf8b68dc3f/melodymaker/app/grid/Grid.js#L121-L129",
+        "https://github.com/googlecreativelab/chrome-music-lab/blob/e54bb414908da2b6286a6ad6431a5fcf8b68dc3f/melodymaker/app/grid/Grid.js#L141-L151"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "repeat-turn",
+      "title": "点按、长按与换向",
+      "track": "feel",
+      "system": "feel",
+      "source": "toukay/sokoban",
+      "author": "Youssef Toukabri",
+      "version": "ecb9e582ec742f30e530e230b4b94f28256d4c64",
+      "license": "MIT",
+      "projectId": "scale-toukay-sokoban",
+      "url": "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/PlayerMovementController.cs#L16-L32",
+      "symbol": "CommandRepeatDelay / CommandRepeatRate",
+      "observed": "首次移动后长按等待 0.4 秒，再每 0.2 秒重复，输入改变会重设。",
+      "condition": "连续移动但需精确停格",
+      "proposal": "60 Hz 下按下即走，第 18 帧起每 8 帧连走，换向立即执行并重计时。",
+      "units": {
+        "source": "s",
+        "web": {
+          "delayTicks": "帧",
+          "repeatTicks": "帧"
+        }
+      },
+      "webParams": {
+        "delayTicks": 18,
+        "repeatTicks": 8
+      },
+      "control": "每帧持续移动",
+      "check": "从帧 0 持有至 26 恰好走 3 格，17 帧处换向则 18 帧不能多走。",
+      "failure": "反向后旧方向仍触发",
+      "evidence": [
+        "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/PlayerMovementController.cs#L16-L32",
+        "https://github.com/toukay/sokoban/blob/ecb9e582ec742f30e530e230b4b94f28256d4c64/Assets/Scripts/PlayerMovementController.cs#L79-L113"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "press-hysteresis",
+      "title": "按下与松开分设阈值",
+      "track": "feel",
+      "system": "feel",
+      "source": "Unity-Technologies/InputSystem",
+      "author": "Unity Technologies",
+      "version": "2fdaceac36f14640cfd84705f6a1066ea8fcc1a8",
+      "license": "Unity Companion License",
+      "projectId": "scale-unity-technologies-inputsystem",
+      "url": "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L313-L327",
+      "symbol": "defaultButtonPressPoint / buttonReleaseThreshold",
+      "observed": "默认按下量 0.5，释放门槛是该值的 0.75，即归一化量 0.375。",
+      "condition": "原始输入为模拟量，尚未转成布尔",
+      "proposal": "上升至 0.58 按下，下降至 0.36 松开。已经是布尔输入时跳过此层。",
+      "units": {
+        "source": "归一化量，比例",
+        "web": {
+          "down": "归一化量",
+          "up": "归一化量"
+        }
+      },
+      "webParams": {
+        "down": 0.58,
+        "up": 0.36
+      },
+      "control": "按放都取 0.58",
+      "check": "0、0.6、0.57、0.6、0.36 只产生一次按下与一次抬起。",
+      "failure": "轻微波动重复触发",
+      "evidence": [
+        "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L313-L327",
+        "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L783-L797"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "tap-or-hold",
+      "title": "短点与蓄力互斥",
+      "track": "feel",
+      "system": "feel",
+      "source": "Unity-Technologies/InputSystem",
+      "author": "Unity Technologies",
+      "version": "2fdaceac36f14640cfd84705f6a1066ea8fcc1a8",
+      "license": "Unity Companion License",
+      "projectId": "scale-unity-technologies-inputsystem",
+      "url": "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L340-L351",
+      "symbol": "defaultTapTime / defaultHoldTime",
+      "observed": "默认短点上限 0.2 秒，长按时长 0.4 秒。这两个设置本身未定义组合动作。",
+      "condition": "动作有轻放和持续两类结果",
+      "proposal": "60 Hz 下未满 21 帧释放只做轻动作，满 21 帧触发一次重动作，抬起不再追加。",
+      "units": {
+        "source": "s",
+        "web": {
+          "holdTicks": "帧"
+        }
+      },
+      "webParams": {
+        "holdTicks": 21
+      },
+      "control": "按下立即轻动作再补重动作",
+      "check": "按 20 帧与 21 帧的结果互斥，保持 60 帧也只有一次重动作。",
+      "failure": "一键结算两次",
+      "evidence": [
+        "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L340-L351",
+        "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L390-L404",
+        "https://github.com/Unity-Technologies/InputSystem/blob/2fdaceac36f14640cfd84705f6a1066ea8fcc1a8/Packages/com.unity.inputsystem/InputSystem/Runtime/InputSettings.cs#L783-L797"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "stick-deadzone",
+      "title": "触控杆中心去抖",
+      "track": "feel",
+      "system": "feel",
+      "source": "yoannmoinet/nipplejs",
+      "author": "Yoann Moinet",
+      "version": "ea425b3e81deaed14e384a2edcfbbd6a9a50f45b",
+      "license": "MIT",
+      "projectId": "scale-yoannmoinet-nipplejs",
+      "url": "https://github.com/yoannmoinet/nipplejs/blob/ea425b3e81deaed14e384a2edcfbbd6a9a50f45b/packages/nipplejs/src/Joystick.ts#L43-L46",
+      "symbol": "threshold / force",
+      "observed": "方向事件要求归一化 force 严格大于默认 0.1，初始 size 100，淡出时间 250 ms。",
+      "condition": "指针位移先于方向量化",
+      "proposal": "半径取 50 CSS 像素，8 像素内不动，外圈按剩余行程归一化并限幅。",
+      "units": {
+        "source": "归一化量，px，ms",
+        "web": {
+          "radiusPx": "CSS px",
+          "deadRatio": "比例"
+        }
+      },
+      "webParams": {
+        "radiusPx": 50,
+        "deadRatio": 0.16
+      },
+      "control": "任意非零位移都响应",
+      "check": "位移 8、29、65 像素对应 0、0.5、1。松手立刻归零。",
+      "failure": "视觉淡出期间继续移动",
+      "evidence": [
+        "https://github.com/yoannmoinet/nipplejs/blob/ea425b3e81deaed14e384a2edcfbbd6a9a50f45b/packages/nipplejs/src/Joystick.ts#L43-L46",
+        "https://github.com/yoannmoinet/nipplejs/blob/ea425b3e81deaed14e384a2edcfbbd6a9a50f45b/packages/nipplejs/src/Joystick.ts#L415-L423",
+        "https://github.com/yoannmoinet/nipplejs/blob/ea425b3e81deaed14e384a2edcfbbd6a9a50f45b/packages/nipplejs/src/Collection.ts#L479-L506"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "speed-bounds",
+      "title": "滑行调速两端限幅",
+      "track": "feel",
+      "system": "feel",
+      "source": "Aureliengmz/cloud-surfing",
+      "author": "Aurélien / Lumaris",
+      "version": "3a86fb12e9c078fe390b53e751409460f8a959d6",
+      "license": "MIT",
+      "projectId": "scale-aureliengmz-cloud-surfing",
+      "url": "https://github.com/Aureliengmz/cloud-surfing/blob/3a86fb12e9c078fe390b53e751409460f8a959d6/index.html#L3266",
+      "symbol": "S.speed / deltaY",
+      "observed": "滚轮采用指数响应，内部速度标量限制在 0–3000。未把它解释为现实速度。",
+      "condition": "转向与调速分别控制",
+      "proposal": "每次独立调速事件乘或除 1.15，限 90 至 270 逻辑像素每秒。键盘和触控可用同一离散步。",
+      "units": {
+        "source": "内部标量，无物理单位",
+        "web": {
+          "lowPxS": "px/s",
+          "highPxS": "px/s",
+          "ratio": "倍"
+        }
+      },
+      "webParams": {
+        "lowPxS": 90,
+        "highPxS": 270,
+        "ratio": 1.15
+      },
+      "control": "每帧乘 1.15",
+      "check": "中段 150 加一档再减一档回到 150，持续调低不低于 90。",
+      "failure": "不同渲染帧率导致调速幅度不同",
+      "evidence": [
+        "https://github.com/Aureliengmz/cloud-surfing/blob/3a86fb12e9c078fe390b53e751409460f8a959d6/index.html#L3266",
+        "https://github.com/Aureliengmz/cloud-surfing/blob/3a86fb12e9c078fe390b53e751409460f8a959d6/README.md#L16-L26"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "camera-frame",
+      "title": "构图静区与硬边分开",
+      "track": "feel",
+      "system": "feel",
+      "source": "Unity-Technologies/com.unity.cinemachine",
+      "author": "Unity Technologies",
+      "version": "db5799b417f935c83f3035e8bf8e166579d58e06",
+      "license": "Unity Companion License",
+      "projectId": "scale-unity-technologies-com-unity-cinemachine",
+      "url": "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Core/ScreenComposerSettings.cs#L73-L96",
+      "symbol": "DeadZone.Size / HardLimits.Size",
+      "observed": "视口宽高占比初值分别 0.2×0.2、0.8×0.8，两个 Enabled 默认均为假。预测参与平滑，硬限启用且满足跟随条件时以实际目标校正。",
+      "condition": "横向跟随且快速转向",
+      "proposal": "开启居中静区全宽 16%，硬边全宽 76%。预测只引导平滑，真实目标不得出硬边。",
+      "units": {
+        "source": "视口宽高占比",
+        "web": {
+          "quietWidth": "全宽占比",
+          "hardWidth": "全宽占比"
+        }
+      },
+      "webParams": {
+        "quietWidth": 0.16,
+        "hardWidth": 0.76
+      },
+      "control": "始终锁死屏幕中心",
+      "check": "960 宽时偏 70 像素不动，突然偏 400 像素，当帧校正至不超 364.8。",
+      "failure": "把全宽当半宽或预测把目标推离画面",
+      "evidence": [
+        "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Core/ScreenComposerSettings.cs#L73-L96",
+        "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Core/ScreenComposerSettings.cs#L184-L187",
+        "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Components/CinemachinePositionComposer.cs#L100-L105",
+        "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Components/CinemachinePositionComposer.cs#L264-L269",
+        "https://github.com/Unity-Technologies/com.unity.cinemachine/blob/db5799b417f935c83f3035e8bf8e166579d58e06/com.unity.cinemachine/Runtime/Components/CinemachinePositionComposer.cs#L312-L343"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "world-heading",
+      "title": "规划视角固定朝向",
+      "track": "feel",
+      "system": "feel",
+      "source": "iEclisse/GameplayCameraToolset",
+      "author": "iEclisse",
+      "version": "2e918fac086bde4db2b9b30179f98d675f888aaf",
+      "license": "MIT",
+      "projectId": "scale-ieclisse-gameplaycameratoolset",
+      "url": "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/Source/GameplayCameraToolset/Private/CameraTemplateToolset.h#L44-L50",
+      "symbol": "TopDown / FieldOfView",
+      "observed": "模板参数单位为厘米和水平视角度，TopDown 仅随位置，世界俯角 −70°。",
+      "condition": "俯视规划，需要维持地图方向",
+      "proposal": "2D 规划模式世界朝上固定，角色朝向变化对地图偏航增益为 0，不把俯角换算成屏幕缩放。",
+      "units": {
+        "source": "cm，度",
+        "web": {
+          "yawGain": "倍"
+        }
+      },
+      "webParams": {
+        "yawGain": 0
+      },
+      "control": "始终随角色旋转",
+      "check": "角色原地转 90° 后北侧地标仍在屏幕上方，坐标点选一致。",
+      "failure": "转身改变方向键含义",
+      "evidence": [
+        "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/Source/GameplayCameraToolset/Private/CameraTemplateToolset.h#L44-L50",
+        "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/Source/GameplayCameraToolset/Private/CameraTemplateToolset.cpp#L109-L116"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    },
+    {
+      "id": "camera-halftime",
+      "title": "平移与转向分设响应速度",
+      "track": "feel",
+      "system": "feel",
+      "source": "iEclisse/GameplayCameraToolset",
+      "author": "iEclisse",
+      "version": "2e918fac086bde4db2b9b30179f98d675f888aaf",
+      "license": "MIT",
+      "projectId": "scale-ieclisse-gameplaycameratoolset",
+      "url": "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/Source/GameplayCameraToolset/Private/CameraTemplateToolset.cpp#L138-L148",
+      "symbol": "SmoothFollow / DampingFactor",
+      "observed": "模板平移三轴和俯仰偏航阻尼因子均 0.4，原文件未声明为秒。",
+      "condition": "动态跟随模式，可独立于规划视角选择",
+      "proposal": "重新设定位置误差半衰期 100 ms、角度误差半衰期 150 ms，以真实经过时间衰减。",
+      "units": {
+        "source": "阻尼因子，未声明时间单位",
+        "web": {
+          "positionMs": "ms",
+          "headingMs": "ms"
+        }
+      },
+      "webParams": {
+        "positionMs": 100,
+        "headingMs": 150
+      },
+      "control": "每绘制帧固定乘 0.9",
+      "check": "300 ms 后位置误差剩 1/8，角度误差剩 1/4，30、60、120 Hz 相同。",
+      "failure": "刷新率改变镜头追赶速度",
+      "evidence": [
+        "https://github.com/iEclisse/GameplayCameraToolset/blob/2e918fac086bde4db2b9b30179f98d675f888aaf/Source/GameplayCameraToolset/Private/CameraTemplateToolset.cpp#L138-L148"
+      ],
+      "state": "proposal",
+      "path": null,
+      "assetScope": "no-import"
+    }
+  ],
+  "xSearch": {
+    "queries": [
+      "site:x.com 'vibe coded' open source puzzle game github rhythm game developer 2026",
+      "site:x.com 游戏 开源 github 游戏 解谜 vibe coding 网页游戏 开发者",
+      "site:x.com vibe coding game jam open source puzzle javascript github puzzle game demos"
+    ],
+    "direct": "https://x.com/search?q=vibe%20coding%20games%20github%20puzzle&src=typed_query",
+    "outcome": "检索结果以资料页为主。直接搜索页返回 200，但匿名 HTML 未见状态链接。借公开目录和网页索引发现原帖，再读原帖、官方 oEmbed 与短链首跳。",
+    "secondary": {
+      "path": "data/games.yaml",
+      "url": "https://github.com/theolundqvist/frontier-games/blob/1cc053384200f5f935917230974c29f0955cd981/data/games.yaml",
+      "http": 200,
+      "sha256": "7abecaa7192a50602874ce847a4f4a0f7e08a28935c1def22b5eae4130e1f04b",
+      "lines": 13465,
+      "ranges": "4385,6544,9862,12941",
+      "links": [
+        "https://github.com/theolundqvist/frontier-games/blob/1cc053384200f5f935917230974c29f0955cd981/data/games.yaml#L4385",
+        "https://github.com/theolundqvist/frontier-games/blob/1cc053384200f5f935917230974c29f0955cd981/data/games.yaml#L6544",
+        "https://github.com/theolundqvist/frontier-games/blob/1cc053384200f5f935917230974c29f0955cd981/data/games.yaml#L9862",
+        "https://github.com/theolundqvist/frontier-games/blob/1cc053384200f5f935917230974c29f0955cd981/data/games.yaml#L12941"
+      ]
+    }
+  },
+  "xPosts": [
+    {
+      "url": "https://x.com/Aurelien_Gz/status/2128890930107208027",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FAurelien_Gz%2Fstatus%2F2128890930107208027",
+      "http": 200,
+      "author": "Aurelien",
+      "profile": "https://x.com/Aurelien_Gz",
+      "date": "December 4, 2026",
+      "bodySha256": "49db356074f816cd957f37b3213b64ebbc951b7b2e742d0d6ccfb68e8f4a7bc0",
+      "links": [
+        {
+          "from": "https://t.co/8JOFxgAxfD",
+          "http": 301,
+          "to": "https://github.com/Aureliengmz/cloud-surfing"
+        },
+        {
+          "from": "https://t.co/rN4JiEMVam",
+          "http": 301,
+          "to": "https://aureliengmz.github.io/cloud-surfing/"
+        },
+        {
+          "from": "https://t.co/eYFH7NEnyB",
+          "http": 301,
+          "to": "https://twitter.com/Aurelien_Gz/status/2128890930107208027/video/1"
+        }
+      ],
+      "source": "Aureliengmz/cloud-surfing",
+      "observed": "作者称借助 Fable 制作飞越云层的实验，原帖直链仓库，README 反链作者。",
+      "proposal": "先拖出弧线，再单独调速，看同一弯道的通过时间。",
+      "directPageHttp": 200,
+      "origin": "https://github.com/theolundqvist/frontier-games/blob/1cc053384200f5f935917230974c29f0955cd981/data/games.yaml#L9862",
+      "linkType": "原帖直链仓库",
+      "license": "MIT",
+      "media": "同帖视频链接，未观看",
+      "mediaScope": "no-import"
+    },
+    {
+      "url": "https://x.com/futsalOORer/status/2131525983291478266",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FfutsalOORer%2Fstatus%2F2131525983291478266",
+      "http": 200,
+      "author": "メロソ(コズミック)",
+      "profile": "https://x.com/futsalOORer",
+      "date": "December 11, 2026",
+      "bodySha256": "bdbe78d18e33715f959fba72e425ff5031a32f3003eb4dc2a8974c7f6700ec39",
+      "links": [
+        {
+          "from": "https://t.co/DtAYIyQc7A",
+          "http": 301,
+          "to": "https://futsalife24-bot.github.io/echo-play/"
+        },
+        {
+          "from": "https://t.co/cfn5KjmRb8",
+          "http": 301,
+          "to": "https://twitter.com/futsalOORer/status/2131525983291478266/photo/1"
+        }
+      ],
+      "source": null,
+      "observed": "作者称记录 60 秒并回溯，与旧轨迹配合开门。作品站与同名仓库相符，无根许可，仅作线索。",
+      "proposal": "录下第一次停在踏板的时刻，让第二轮只改变玩家路线。",
+      "directPageHttp": 200,
+      "origin": "https://github.com/theolundqvist/frontier-games/blob/1cc053384200f5f935917230974c29f0955cd981/data/games.yaml#L6544",
+      "linkType": "作品线索",
+      "license": "未核实，无素材许可",
+      "media": "同帖图片链接",
+      "possibleSiteSource": {
+        "path": "index.html",
+        "url": "https://github.com/futsalife24-bot/echo-play/blob/f1537ad10fb27f6f9d58bfcf659f362f8255f550/index.html",
+        "http": 200,
+        "sha256": "008cd87265e246721c3979a25bfb5f4ac5a32940fcf3d46937204fbdb3843c26",
+        "lines": 4241,
+        "ranges": "7-9",
+        "links": [
+          "https://github.com/futsalife24-bot/echo-play/blob/f1537ad10fb27f6f9d58bfcf659f362f8255f550/index.html#L7-L9"
+        ]
+      },
+      "mediaScope": "no-import"
+    },
+    {
+      "url": "https://x.com/hassanhorbane/status/2131917626687336501",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fhassanhorbane%2Fstatus%2F2131917626687336501",
+      "http": 200,
+      "author": "Hassan Horbane",
+      "profile": "https://x.com/hassanhorbane",
+      "date": "December 13, 2026",
+      "bodySha256": "d6cd2041c5eb9270516dafd0a8d1b7d1c75e9a4f3b039e574b362a598871aefb",
+      "links": [
+        {
+          "from": "https://t.co/7BtOIkO0uG",
+          "http": 301,
+          "to": "https://keyfloow.netlify.app/"
+        },
+        {
+          "from": "https://t.co/IKvSBgIKHa",
+          "http": 301,
+          "to": "https://twitter.com/hassanhorbane/status/2131917626687336501/video/1"
+        }
+      ],
+      "source": null,
+      "observed": "作者提到按节奏键入、连击和自适应训练。媒体自称动效预告，未证实为游玩录屏，未查明仓库。",
+      "proposal": "只练一个节拍，先演示提前和落后的方向再要求连按。",
+      "directPageHttp": 200,
+      "origin": "https://github.com/theolundqvist/frontier-games/blob/1cc053384200f5f935917230974c29f0955cd981/data/games.yaml#L12941",
+      "linkType": "作品线索",
+      "license": "未核实，无素材许可",
+      "media": "同帖视频链接，未观看",
+      "mediaScope": "no-import"
+    },
+    {
+      "url": "https://x.com/nateliason/status/2131740942574973122",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fnateliason%2Fstatus%2F2131740942574973122",
+      "http": 200,
+      "author": "Nat Eliason",
+      "profile": "https://x.com/nateliason",
+      "date": "December 12, 2026",
+      "bodySha256": "56181438ed158aa3fc7cdeb52bf16d7a3236001455aebef8a39e0d85ed561498",
+      "links": [
+        {
+          "from": "https://t.co/j0MYYhFtRq",
+          "http": 301,
+          "to": "https://summit-valley.vercel.app/"
+        },
+        {
+          "from": "https://t.co/c57j5Nnef3",
+          "http": 301,
+          "to": "https://twitter.com/nateliason/status/2131740942574973122/video/1"
+        }
+      ],
+      "source": null,
+      "observed": "作者自述滑道建设、资金、游客和亲自滑行，未核实代码许可。",
+      "proposal": "铺设两条不同造价的线后，可用一次试跑检查转弯代价。",
+      "directPageHttp": 200,
+      "origin": "https://github.com/theolundqvist/frontier-games/blob/1cc053384200f5f935917230974c29f0955cd981/data/games.yaml#L4385",
+      "linkType": "作品线索",
+      "license": "未核实，无素材许可",
+      "media": "同帖视频链接，未观看",
+      "mediaScope": "no-import"
+    },
+    {
+      "url": "https://x.com/AmirMushich/status/2116509069477621819",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FAmirMushich%2Fstatus%2F2116509069477621819",
+      "http": 200,
+      "author": "AmirMušić",
+      "profile": "https://x.com/AmirMushich",
+      "date": "October 31, 2026",
+      "bodySha256": "a8c6ebe1ba4dde209fc1d319b3df49e5fba90f977467fbf32d7a5480a1a26b95",
+      "links": [
+        {
+          "from": "https://t.co/rWDe0bKCyp",
+          "http": 301,
+          "to": "https://github.com/amirmushichge/pixel-plays"
+        },
+        {
+          "from": "https://t.co/J9GgkqbXnJ",
+          "http": 301,
+          "to": "https://pixel-plays-ruby.vercel.app/"
+        },
+        {
+          "from": "https://t.co/jKnii7KtpJ",
+          "http": 301,
+          "to": "https://twitter.com/AmirMushich/status/2116509069477621819/video/1"
+        }
+      ],
+      "source": "amirmushichge/pixel-plays",
+      "observed": "作者自述使用 Claude 并列创意致谢，原帖直链仓库。",
+      "proposal": "先让两件不同重量的货物同时接近截止线，显出取舍。",
+      "directPageHttp": 200,
+      "origin": "公开网页检索后回查原帖",
+      "linkType": "原帖直链仓库",
+      "license": "MIT",
+      "media": "同帖视频链接，未观看",
+      "mediaScope": "no-import"
+    },
+    {
+      "url": "https://x.com/ncasenmare/status/889928694516645890",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fncasenmare%2Fstatus%2F889928694516645890",
+      "http": 200,
+      "author": "Nicky Case",
+      "profile": "https://x.com/ncasenmare",
+      "date": "July 25, 2017",
+      "bodySha256": "09e335f02a40f02502633f15e238105a543d5c53b6c3a5778a270573ef22950c",
+      "links": [
+        {
+          "from": "https://t.co/2x7BfWehpJ",
+          "http": 301,
+          "to": "https://ncase.me/trust/"
+        },
+        {
+          "from": "https://t.co/AjDBJ0w6OB",
+          "http": 301,
+          "to": "https://twitter.com/ncasenmare/status/889928694516645890/video/1"
+        }
+      ],
+      "source": "ncase/trust",
+      "observed": "Nicky Case 发布互动博弈指南，作者站返链仓库。非 AI 开发声明。",
+      "proposal": "先选一次分配，在下一轮让另一方记住上轮是否兑现。",
+      "directPageHttp": 200,
+      "origin": "公开网页检索后回查原帖",
+      "linkType": "作者站反链仓库",
+      "license": "CC0-1.0",
+      "media": "同帖视频链接，未观看",
+      "authorPage": {
+        "url": "https://ncase.me/trust/",
+        "http": 200,
+        "repository": "https://github.com/ncase/trust"
+      },
+      "mediaScope": "no-import"
+    }
+  ],
+  "official": [
+    {
+      "title": "Top Down Template · Strategy",
+      "source": "Epic Games",
+      "version": "Unreal Engine 5.6",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/top-down-template-in-unreal-engine?application_version=5.6",
+      "location": "Strategy Variant / Camera · BP_StrategyPlayerController、BP_StrategyPawn",
+      "observed": "官方模板用正交投影，可平移缩放，支持成组选择移动。文档未给出这里建议的数值。",
+      "license": "官方文档线索。未核样例源码与内容再使用许可，不计固定仓库。",
+      "check": "两档缩放后选择同一格，反投影坐标应一致。",
+      "assetScope": "no-import"
+    }
+  ],
+  "bundles": [
+    {
+      "track": "economy",
+      "title": "集市换班",
+      "rules": [
+        "market-lot",
+        "market-reach",
+        "queue-grace",
+        "queue-upgrade"
+      ],
+      "action": "左右选订单，确认成交。货在排队时可用一次升级点。",
+      "start": "库存 4、需求 5。精选暂不可付，批发立即可做。",
+      "tradeoff": "批发提升需求恢复，精选换更多现钱。队伍常超一点优先扩容，短时峰值优先延时。",
+      "snapshot": [
+        "stock",
+        "demand",
+        "coins",
+        "reach",
+        "queue",
+        "pressureTicks",
+        "upgrade"
+      ],
+      "test": "相同货流下改选一个升级，复现 5 件排 10 秒与 7 件排 8 秒两种相反结果。",
+      "state": "proposal"
+    },
+    {
+      "track": "choice",
+      "title": "两岸灯站",
+      "rules": [
+        "release-to-select",
+        "choice-token",
+        "one-visit",
+        "shared-return",
+        "fallback-edge",
+        "branch-memory"
+      ],
+      "action": "左右选留存或供给，松开翻页键后重新确认。",
+      "start": "两站各有 2 点，结算同时完成，下一幕只有达到 3 点的一侧可开航。",
+      "tradeoff": "双方各给 2 点时各得 3 点。单边给出仅对站可通行。无可见选项时回到换班。",
+      "snapshot": [
+        "node",
+        "revision",
+        "chargeA",
+        "chargeB",
+        "claimIds",
+        "history",
+        "armed",
+        "age"
+      ],
+      "test": "回到上一次选择，改变供给方向后通路变化，旧领取记录与过期点击均不能重复结算。",
+      "state": "proposal"
+    },
+    {
+      "track": "puzzle",
+      "title": "归仓机关",
+      "rules": [
+        "solution-budget",
+        "reverse-footing",
+        "search-cap",
+        "speculative-save",
+        "history-fork",
+        "repeat-turn"
+      ],
+      "action": "方向键逐格推动货箱，确认键撤销上一步。",
+      "start": "先生成并回放一条合法路线，根据路线长度增加不同难度的余量。",
+      "tradeoff": "允许探索静态墙角并给预警，试算不提交。提示搜索耗尽预算时保留重试和撤销。",
+      "snapshot": [
+        "tiles",
+        "agent",
+        "budget",
+        "turn",
+        "seedCursor",
+        "history",
+        "hintStatus",
+        "repeatAge"
+      ],
+      "test": "同一局面分别打开两次提示或直接走，最终得分、剩余步数与下一次随机抽取一致。",
+      "state": "proposal"
+    },
+    {
+      "track": "space",
+      "title": "绕行送达",
+      "rules": [
+        "reachable-budget",
+        "cell-center",
+        "turn-quota",
+        "world-heading"
+      ],
+      "action": "方向键移动选格框，确认走一条高亮路径，停在原格可等待。",
+      "start": "起点与目标间隔一道矮墙，起始 3 步，转角让路线实际需要 4 步。",
+      "tradeoff": "提前结束换班获得下一次步数预算，或利用本回合剩余动作转运。",
+      "snapshot": [
+        "cell",
+        "cursor",
+        "remaining",
+        "moves",
+        "shift",
+        "delivery"
+      ],
+      "test": "四邻等权才用 walkable。改用泥地或斜移时同步替换为累计成本搜索，不能沿用等权高亮。",
+      "state": "proposal"
+    },
+    {
+      "track": "rhythm",
+      "title": "回声编排",
+      "rules": [
+        "phrase-grid",
+        "beat-subdivide",
+        "beat-grade",
+        "weighted-rate"
+      ],
+      "action": "八列中编入上下或确认键，再按显示的时刻复现。",
+      "start": "每分钟 100 拍、每拍两格，第一遍演示，第二遍接手。保留静音视觉提示。",
+      "tradeoff": "每拍有精准和合格两档，漏拍会降低完成率。空列不算漏拍。",
+      "snapshot": [
+        "slots",
+        "phase",
+        "elapsedMs",
+        "consumedIndices",
+        "grades",
+        "lastEdge"
+      ],
+      "test": "100 ms 边界可命中，101 ms 不可。相同按下时间重放不因渲染帧率变分，暂停后输入重新对齐。",
+      "state": "proposal"
+    },
+    {
+      "track": "feel",
+      "title": "精确靠站",
+      "rules": [
+        "speed-bounds",
+        "dock-once",
+        "dock-score",
+        "camera-frame",
+        "camera-halftime"
+      ],
+      "action": "上下逐档调速，确认键独立制动，可刹至零。",
+      "start": "巡航低档 90 px/s，制动单独接管实际速度。接近站点时同时显示位置和速度。",
+      "tradeoff": "为准点保速会压缩停车时间，进站后要稳定保持 24 帧。",
+      "snapshot": [
+        "cruise",
+        "speed",
+        "offset",
+        "braking",
+        "hold",
+        "paid",
+        "camera"
+      ],
+      "test": "制动可越过巡航下限，否则永远无法达到 8 px/s 以下。停满 48 帧不得多结一次。",
+      "state": "proposal"
+    }
+  ],
+  "testedModels": {
+    "solution-budget": "planBudget",
+    "release-to-select": "choiceEdge",
+    "queue-grace": "queuePressure",
+    "market-lot": "offerLot",
+    "reachable-budget": "walkable",
+    "beat-grade": "gradeBeat",
+    "repeat-turn": "turnStep",
+    "dock-once": "dockStep"
+  }
+}

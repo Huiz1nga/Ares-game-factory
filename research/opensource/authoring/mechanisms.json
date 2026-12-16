@@ -1,0 +1,1008 @@
+{
+  "base": "1f2755b",
+  "scope": "仅以固定公开文本核对机制。所有建议、测试输入、判定和阈值由本包独立设计，第三方资源全部排除。",
+  "mechanisms": [
+    {
+      "id": "seed",
+      "ref": "reg-tileSeed",
+      "source": "saarsena/dungeon_generator",
+      "url": "https://github.com/saarsena/dungeon_generator/blob/6aae1d06a0e7d4ad83009dc8d740af0c8409b88a/example_wfc.gd#L12-L19",
+      "symbol": "set_size / set_seed / set_periodic",
+      "observed": "示例 20×20、固定种子 12345、非周期，另一段用 15×15 和随机种子。这些是调用例。"
+    },
+    {
+      "id": "retry",
+      "ref": "reg-budget",
+      "source": "BenPyton/ProceduralDungeon",
+      "url": "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/Source/ProceduralDungeon/Private/DungeonGenerator.cpp#L257-L283",
+      "symbol": "MaxGenerationTry / MaxRoomPlacementTry / RoomLimit",
+      "observed": "配置值分别为 500、10 和 100，放房间重试与整体生成重试分开，房间数使用超出上限的分支。"
+    },
+    {
+      "id": "cap",
+      "ref": "search-cap",
+      "source": "sen-ltd/sokoban",
+      "url": "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L195-L232",
+      "symbol": "maxNodes / gaveUp",
+      "observed": "默认预算 500000 次候选推步，超预算 gaveUp 为真，穷尽时才可判无解。"
+    },
+    {
+      "id": "solution",
+      "ref": "solution-budget",
+      "source": "chrisboyle/sgtpuzzles",
+      "url": "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c#L575-L590",
+      "symbol": "leniency / moves",
+      "observed": "默认 12×12 格、6 色、余量 5 步。生成器计实际求解步数再加余量，不保证最短。"
+    },
+    {
+      "id": "push",
+      "ref": "reverse-footing",
+      "source": "sen-ltd/sokoban",
+      "url": "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L85-L111",
+      "symbol": "pull BFS",
+      "observed": "从目标逆推，每步同时检查相邻箱位和再向后一格的站位，静态墙或越界会阻断。"
+    },
+    {
+      "id": "window",
+      "ref": "tempo-ramp",
+      "source": "amirmushichge/pixel-plays",
+      "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L262-L264",
+      "symbol": "PACE_RALLY / SLOW_WINDOW / FAST_WINDOW",
+      "observed": "回合数除以 14 后限幅，全窗上限从 0.70 缩到 0.42 秒，还要取与轨迹可用时宽的较小者。"
+    },
+    {
+      "id": "order",
+      "ref": "market-lot",
+      "source": "e308js/e308",
+      "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/runtime.ts#L139-L163",
+      "symbol": "wireworksMarkets / demandCost",
+      "observed": "三档按钮卖 20、10、5 件，单价 2、5、12 币，需求消耗为整单 5、10、20 点，需求不足可拒绝。"
+    },
+    {
+      "id": "price",
+      "ref": "stall-cost",
+      "source": "doublespeakgames/adarkroom",
+      "url": "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L43-L57",
+      "symbol": "hut.cost",
+      "observed": "已有 n 座小屋时新建需要 100+50n 单位木料。"
+    },
+    {
+      "id": "story",
+      "ref": "fallback-edge",
+      "source": "inkle/ink",
+      "url": "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs#L2750-L2764",
+      "symbol": "isInvisibleDefault",
+      "observed": "仅当候选全是隐藏默认且数量大于 0 时，取第一个隐藏默认。"
+    },
+    {
+      "id": "preview",
+      "ref": "speculative-save",
+      "source": "increpare/PuzzleScript",
+      "url": "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L3051-L3061",
+      "symbol": "checkpointIndex / dontModify",
+      "observed": "仅命令索引 ≥0 且允许写入时保存重启状态，试算不改存档。"
+    },
+    {
+      "id": "deal",
+      "ref": "pb-237",
+      "source": "rjroy/shattered-worlds",
+      "url": "https://github.com/rjroy/shattered-worlds/blob/f0b1bc40736818bff01c3621a3780eafe8859030/src/core/engine/draw.ts#L191-L224",
+      "symbol": "draw.ts / world.ts",
+      "observed": "基础手牌 6，世界牌目标 2。保留后在有容量和牌源时至少再补 1 张世界牌，其余补玩家牌。弃牌可回洗。"
+    },
+    {
+      "id": "replay",
+      "ref": "pb-226",
+      "source": "monotio/agi",
+      "url": "https://github.com/monotio/agi/blob/1a258f730af2a175d6b409ba1522151773c5a896/app/src/authoring/gameRecording.ts#L36-L54",
+      "symbol": "gameRecording.ts",
+      "observed": "按周期记录方向或释放等事件，精确的执行步及宿主回复另存有界记录。"
+    },
+    {
+      "id": "branch",
+      "ref": "pb-247",
+      "source": "CharlesHoskinson/selune",
+      "url": "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/world_store_idb.mbt#L2693-L2728",
+      "symbol": "world_store_idb / physics / bridge",
+      "observed": "导入先校验，默认新槽位版本 1，覆盖需匹配预期修订。运动样例步长截到 0.1 s 并分段至不超 0.05 s，只在首段发跳跃。"
+    },
+    {
+      "id": "connect",
+      "ref": "new-connect",
+      "source": "BorisTheBrave/DeBroglie",
+      "url": "https://github.com/BorisTheBrave/DeBroglie/blob/27b37fa7a54f7c532b52634622f36eddd2a3c7da/DeBroglie/Constraints/Path/ConnectedConstraint.cs#L42-L74",
+      "symbol": "ConnectedConstraint.Check",
+      "observed": "必要格子分属多个连通分量即报告冲突，若某格为连通必经点便选为路径。"
+    },
+    {
+      "id": "quota",
+      "ref": "new-quota",
+      "source": "BorisTheBrave/DeBroglie",
+      "url": "https://github.com/BorisTheBrave/DeBroglie/blob/27b37fa7a54f7c532b52634622f36eddd2a3c7da/DeBroglie/Constraints/CountConstraint.cs#L53-L99",
+      "symbol": "CountConstraint",
+      "observed": "计数分为已选、排除与未定。已选超上限或已选加未定仍不足下限时失败。恰达边界可固定余下格。"
+    },
+    {
+      "id": "pack",
+      "ref": "new-pack",
+      "source": "firebelley/godot-export",
+      "url": "https://github.com/firebelley/godot-export/blob/615a6f7afc22d6266bf55c17748fb07447e8bdab/src/godot.ts#L317-L335",
+      "symbol": "exportBuilds / main",
+      "observed": "逐预设生成独立目录，记录目录项数量。非零退出时中断，无有效导出结果也判失败，之后才可选择归档。"
+    },
+    {
+      "id": "failure",
+      "ref": "new-failure",
+      "source": "game-ci/unity-builder",
+      "url": "https://github.com/game-ci/unity-builder/blob/0f5bb589bc44895b88a5ce023182e4271420cf54/src/index.ts#L49-L64",
+      "symbol": "engineExitCode",
+      "observed": "记录构建子进程退出码，非零时标为失败。构建名、路径与版本策略另作参数映射。"
+    },
+    {
+      "id": "undo",
+      "ref": "new-undo",
+      "source": "mapeditor/tiled",
+      "url": "https://github.com/mapeditor/tiled/blob/e165dd459355c40c0448ce7e0bcc0160ea4b4383/src/tiled/painttilelayer.cpp#L122-L139",
+      "symbol": "PaintTileLayer.mergeWith",
+      "observed": "合并同文档可合并操作时，对重叠区域保留最早旧值与最新涂改值。撤销恢复受影响区域。"
+    },
+    {
+      "id": "jump",
+      "ref": "new-jump",
+      "source": "erkan612/GMNav",
+      "url": "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_Platformer/GMNav_Platformer.gml#L270-L293",
+      "symbol": "jump_levels / jump_min",
+      "observed": "按最低初速比例的平方到 1 插值后开方，再与左、中、右三方向组合。碰撞检查角色尺寸与单向台。"
+    },
+    {
+      "id": "complete",
+      "ref": "new-complete",
+      "source": "Grzybojad/Pingo",
+      "url": "https://github.com/Grzybojad/Pingo/blob/a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5/src/level.cpp#L552-L605",
+      "symbol": "checkWinCondition / getStarRating",
+      "observed": "双层地格两次涂满。染透数等于地板数才完成，三星与两星再分别按步数小于等于各自门槛判断。"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "saarsena/dungeon_generator",
+      "version": "6aae1d06a0e7d4ad83009dc8d740af0c8409b88a",
+      "origin": "regimes",
+      "license": {
+        "code": "MIT",
+        "assets": "fast-wfc、godot-cpp 以及示例图不能由根许可推定。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/saarsena/dungeon_generator/blob/6aae1d06a0e7d4ad83009dc8d740af0c8409b88a/LICENSE",
+          "http": 200,
+          "sha256": "80ab196691f800648d6ce1400e49c54c33408ed6297080f0353a530f8a09293d",
+          "lines": 35
+        }
+      },
+      "files": [
+        {
+          "path": "example_wfc.gd",
+          "url": "https://github.com/saarsena/dungeon_generator/blob/6aae1d06a0e7d4ad83009dc8d740af0c8409b88a/example_wfc.gd",
+          "http": 200,
+          "sha256": "6095edb65687f57091399d53fe106f0a29a944b4df567d2cb3e4e44f6248f102",
+          "lines": 120,
+          "ranges": "12-19,44-52,85-88",
+          "links": [
+            "https://github.com/saarsena/dungeon_generator/blob/6aae1d06a0e7d4ad83009dc8d740af0c8409b88a/example_wfc.gd#L12-L19",
+            "https://github.com/saarsena/dungeon_generator/blob/6aae1d06a0e7d4ad83009dc8d740af0c8409b88a/example_wfc.gd#L44-L52",
+            "https://github.com/saarsena/dungeon_generator/blob/6aae1d06a0e7d4ad83009dc8d740af0c8409b88a/example_wfc.gd#L85-L88"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "BenPyton/ProceduralDungeon",
+      "version": "982adab76dcec4317a83cc0ce8b9823525a95999",
+      "origin": "regimes",
+      "license": {
+        "code": "CeCILL-C",
+        "assets": "GitHub 根许可 CeCILL-C，LICENSE.md 明确 Fab 渠道另有 Fab EULA，UE 和示例内容单查。",
+        "evidence": {
+          "path": "LICENSE-CeCILL-C",
+          "url": "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/LICENSE-CeCILL-C",
+          "http": 200,
+          "sha256": "8acd3f570e603beab03a86b5c1922afa1230deeaa911701a38d351a9760e62dc",
+          "lines": 489
+        }
+      },
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "url": "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/LICENSE.md",
+          "http": 200,
+          "sha256": "f35dd39fd5a2820eb3eb3938ed565009d6579e6de16f7f5cb34b5f99849e0c23",
+          "lines": 11,
+          "ranges": "7-9",
+          "links": [
+            "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/LICENSE.md#L7-L9"
+          ]
+        },
+        {
+          "path": "Source/ProceduralDungeon/Private/ProceduralDungeonSettings.cpp",
+          "url": "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/Source/ProceduralDungeon/Private/ProceduralDungeonSettings.cpp",
+          "http": 200,
+          "sha256": "33019070b7b6750b6aa75af02fa5b739811384bf4649fbaedd924d9d5183541a",
+          "lines": 101,
+          "ranges": "1-6,23-25",
+          "links": [
+            "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/Source/ProceduralDungeon/Private/ProceduralDungeonSettings.cpp#L1-L6",
+            "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/Source/ProceduralDungeon/Private/ProceduralDungeonSettings.cpp#L23-L25"
+          ]
+        },
+        {
+          "path": "Source/ProceduralDungeon/Private/DungeonGenerator.cpp",
+          "url": "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/Source/ProceduralDungeon/Private/DungeonGenerator.cpp",
+          "http": 200,
+          "sha256": "04f98054a967dbab86fca8a56e77f9c46f6e90d935c58da875d81d0533002cf7",
+          "lines": 357,
+          "ranges": "37-42,130-143,186-192,257-283",
+          "links": [
+            "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/Source/ProceduralDungeon/Private/DungeonGenerator.cpp#L37-L42",
+            "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/Source/ProceduralDungeon/Private/DungeonGenerator.cpp#L130-L143",
+            "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/Source/ProceduralDungeon/Private/DungeonGenerator.cpp#L186-L192",
+            "https://github.com/BenPyton/ProceduralDungeon/blob/982adab76dcec4317a83cc0ce8b9823525a95999/Source/ProceduralDungeon/Private/DungeonGenerator.cpp#L257-L283"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "sen-ltd/sokoban",
+      "version": "fb38f850151476809b6c65d86789912a9b0c4776",
+      "origin": "scale",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核算法，原关卡、图形及名称不复用。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/LICENSE",
+          "http": 200,
+          "sha256": "22f46816349fa9958e42b98d71b7136db97c2e8e5c319dc76c7d5a341e6bc969",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/sokoban.ts",
+          "url": "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts",
+          "http": 200,
+          "sha256": "560b8a2c4f192ce0898fb91c0715d9afa3a2dbe40ac0931dcfa9fa046e6a4d05",
+          "lines": 300,
+          "ranges": "85-111,153-170,195-232",
+          "links": [
+            "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L85-L111",
+            "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L153-L170",
+            "https://github.com/sen-ltd/sokoban/blob/fb38f850151476809b6c65d86789912a9b0c4776/src/sokoban.ts#L195-L232"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "chrisboyle/sgtpuzzles",
+      "version": "d1e10eb57dd80af4999e698a9ab31f546e9a0b9d",
+      "origin": "scale",
+      "license": {
+        "code": "MIT",
+        "assets": "固定版本 LICENCE 列出多位权利人。未核界面、图标与题库，勿移植原题。",
+        "evidence": {
+          "path": "LICENCE",
+          "url": "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/LICENCE",
+          "http": 200,
+          "sha256": "42ad32e495b10a778fa7c935e07326b40ac8d11b400a0919a623bcf2e048e294",
+          "lines": 32
+        }
+      },
+      "files": [
+        {
+          "path": "app/src/main/jni/flood.c",
+          "url": "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c",
+          "http": 200,
+          "sha256": "9448120cbc2550eb4380bf38ac524843cfdf95cfaf5b07061d30e5f3453775da",
+          "lines": 1410,
+          "ranges": "84-90,98-105,575-590",
+          "links": [
+            "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c#L84-L90",
+            "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c#L98-L105",
+            "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/app/src/main/jni/flood.c#L575-L590"
+          ]
+        },
+        {
+          "path": "LICENCE",
+          "url": "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/LICENCE",
+          "http": 200,
+          "sha256": "42ad32e495b10a778fa7c935e07326b40ac8d11b400a0919a623bcf2e048e294",
+          "lines": 32,
+          "ranges": "14-24",
+          "links": [
+            "https://github.com/chrisboyle/sgtpuzzles/blob/d1e10eb57dd80af4999e698a9ab31f546e9a0b9d/LICENCE#L14-L24"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "amirmushichge/pixel-plays",
+      "version": "b2202ba144cf013ddef0f7f310034197961996b0",
+      "origin": "scale",
+      "license": {
+        "code": "MIT",
+        "assets": "MUSIC.md 明确排除外部 MP3，程序合成部分随代码。所有音频和场景均不取用。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/LICENSE",
+          "http": 200,
+          "sha256": "8ee01d7b14659f2cb90cd33f3f259e039269b384d3970eed41805912c5a0a525",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "laundry/index.html",
+          "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html",
+          "http": 200,
+          "sha256": "8b3a912807459586bcb3df5c0d92887dc45c582c2c6fd24aeb206a7cf8f7eee2",
+          "lines": 689,
+          "ranges": "64-74,99,314-319,373-379,388-395,410,678-680",
+          "links": [
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L64-L74",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L99",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L314-L319",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L373-L379",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L388-L395",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L410",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/laundry/index.html#L678-L680"
+          ]
+        },
+        {
+          "path": "tie-break/index.html",
+          "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html",
+          "http": 200,
+          "sha256": "c3bce9173cfec5e04abcbe18c66948be301cfea571824c6d7d00dc24f50b908f",
+          "lines": 650,
+          "ranges": "74,224,262-264,306-314,326-333,641",
+          "links": [
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L74",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L224",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L262-L264",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L306-L314",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L326-L333",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/tie-break/index.html#L641"
+          ]
+        },
+        {
+          "path": "MUSIC.md",
+          "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/MUSIC.md",
+          "http": 200,
+          "sha256": "d88dd1d174fd6deb186da08ecef62ffd8714a925bfebfdb8234f9305525da2b1",
+          "lines": 7,
+          "ranges": "3-7",
+          "links": [
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/MUSIC.md#L3-L7"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/README.md",
+          "http": 200,
+          "sha256": "56613ee04775a1dae4d6debeb61bbfecda410925bdc9805fe22dec07556a59d0",
+          "lines": 75,
+          "ranges": "7,12-17",
+          "links": [
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/README.md#L7",
+            "https://github.com/amirmushichge/pixel-plays/blob/b2202ba144cf013ddef0f7f310034197961996b0/README.md#L12-L17"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "e308js/e308",
+      "version": "e9840d9dc2152f4a56993dc287bd08ff20399450",
+      "origin": "scale",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核 Wireworks 经济模块，其他示例和音画资产另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/LICENSE",
+          "http": 200,
+          "sha256": "d4f10712556ea915c972c335077082491a6cfa26d8c6dd4b011df90346d5531c",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "games/wireworks/src/economy.ts",
+          "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts",
+          "http": 200,
+          "sha256": "60a84a0799070283e2ca28874dcc7cd053dacd63a6a2e61fad164e864748a67d",
+          "lines": 116,
+          "ranges": "27-31,95-116",
+          "links": [
+            "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts#L27-L31",
+            "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/economy.ts#L95-L116"
+          ]
+        },
+        {
+          "path": "games/wireworks/src/view-actions.ts",
+          "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/view-actions.ts",
+          "http": 200,
+          "sha256": "352e0743d6b6c3514d86e144fa1c22cacf9976c7a2f382a67c8a0c811841ea2c",
+          "lines": 182,
+          "ranges": "149-178",
+          "links": [
+            "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/view-actions.ts#L149-L178"
+          ]
+        },
+        {
+          "path": "games/wireworks/src/runtime.ts",
+          "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/runtime.ts",
+          "http": 200,
+          "sha256": "59f3812e5c5fefd53eb453e61092bac35efc79506981b471500bec3c4cc891a4",
+          "lines": 177,
+          "ranges": "139-163",
+          "links": [
+            "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/runtime.ts#L139-L163"
+          ]
+        },
+        {
+          "path": "games/wireworks/src/model.ts",
+          "url": "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/model.ts",
+          "http": 200,
+          "sha256": "0717176074b1d4d98528fa459ebf06e8afe7a7e80563a7e3bb1ffa296d2a2b4c",
+          "lines": 72,
+          "ranges": "39-48",
+          "links": [
+            "https://github.com/e308js/e308/blob/e9840d9dc2152f4a56993dc287bd08ff20399450/games/wireworks/src/model.ts#L39-L48"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "doublespeakgames/adarkroom",
+      "version": "1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7",
+      "origin": "scale",
+      "license": {
+        "code": "MPL-2.0",
+        "assets": "仅核网页版本变量，叙事原文、角色、音乐及其他版本均不引入。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/LICENSE.md",
+          "http": 200,
+          "sha256": "d7fc444cae8da4b95b9d0356b145dfc530d45b16965da953fa02dbb9ce004572",
+          "lines": 376
+        }
+      },
+      "files": [
+        {
+          "path": "script/room.js",
+          "url": "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js",
+          "http": 200,
+          "sha256": "1ab0ba74c5463f451bad9e6d8e5c6e871b3e0301878f0283f779b4d1bc6c5e81",
+          "lines": 1259,
+          "ranges": "5-8,43-57,502-505,561-562",
+          "links": [
+            "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L5-L8",
+            "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L43-L57",
+            "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L502-L505",
+            "https://github.com/doublespeakgames/adarkroom/blob/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7/script/room.js#L561-L562"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "inkle/ink",
+      "version": "4011b8c0a01828c61dd2331613c1038a3a5f294b",
+      "origin": "scale",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核叙事运行时，作者故事文本、商业作品与图像不在研究范围。",
+        "evidence": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/LICENSE.txt",
+          "http": 200,
+          "sha256": "8ade0ddc1c3ede9acaf6febf2742400aa0dff808f35b202962fe073a184e8d4a",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "ink-engine-runtime/Story.cs",
+          "url": "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs",
+          "http": 200,
+          "sha256": "10a150e6438360f346bfad4ffd17749bcdc5ae851fd11e4bb957ed27e0604340",
+          "lines": 2961,
+          "ranges": "1077-1086,2750-2764",
+          "links": [
+            "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs#L1077-L1086",
+            "https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/Story.cs#L2750-L2764"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "increpare/PuzzleScript",
+      "version": "8abf7da0ba8a5d183751933387fb23f2be890999",
+      "origin": "scale",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核引擎，社区谜题、脚本、配乐与图像未核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/LICENSE",
+          "http": 200,
+          "sha256": "7939b98dd3e064b686cc3cc60c69686e3359afc8f527a8c0c7713eec312c0470",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/js/engine.js",
+          "url": "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js",
+          "http": 200,
+          "sha256": "ec86cc467b953e259c923a1cd1a9aa443d4fe2506d3bf2f2bf7c05a4c17b2fd9",
+          "lines": 3348,
+          "ranges": "798-809,1195-1213,3051-3061",
+          "links": [
+            "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L798-L809",
+            "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L1195-L1213",
+            "https://github.com/increpare/PuzzleScript/blob/8abf7da0ba8a5d183751933387fb23f2be890999/src/js/engine.js#L3051-L3061"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "rjroy/shattered-worlds",
+      "version": "f0b1bc40736818bff01c3621a3780eafe8859030",
+      "origin": "playbook",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/rjroy/shattered-worlds/blob/f0b1bc40736818bff01c3621a3780eafe8859030/LICENSE",
+          "http": 200,
+          "sha256": "6eb7b0a7e1b837df66b19221f7b4f148c51cf0a631f0781ee57f00b6950921f7",
+          "lines": 21
+        },
+        "assets": "牌种与费用是两个维度，保留不等于保证可支付。卡面与文字排除。"
+      },
+      "files": [
+        {
+          "path": "src/core/engine/draw.ts",
+          "url": "https://github.com/rjroy/shattered-worlds/blob/f0b1bc40736818bff01c3621a3780eafe8859030/src/core/engine/draw.ts",
+          "http": 200,
+          "sha256": "0ae20681be75192d91d260defa3a323c4be595f04f1feb09f15a7bede2e33a68",
+          "lines": 318,
+          "ranges": "191-224,27-54",
+          "links": [
+            "https://github.com/rjroy/shattered-worlds/blob/f0b1bc40736818bff01c3621a3780eafe8859030/src/core/engine/draw.ts#L191-L224",
+            "https://github.com/rjroy/shattered-worlds/blob/f0b1bc40736818bff01c3621a3780eafe8859030/src/core/engine/draw.ts#L27-L54"
+          ]
+        },
+        {
+          "path": "src/core/engine/world.ts",
+          "url": "https://github.com/rjroy/shattered-worlds/blob/f0b1bc40736818bff01c3621a3780eafe8859030/src/core/engine/world.ts",
+          "http": 200,
+          "sha256": "634578a9fd970e0fea91a49722432af639cb26e3762bfe75b5db78d9136237f9",
+          "lines": 163,
+          "ranges": "17-25",
+          "links": [
+            "https://github.com/rjroy/shattered-worlds/blob/f0b1bc40736818bff01c3621a3780eafe8859030/src/core/engine/world.ts#L17-L25"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/rjroy/shattered-worlds/blob/f0b1bc40736818bff01c3621a3780eafe8859030/README.md",
+          "http": 200,
+          "sha256": "3a1c0f9bb6727a4d04468c9b5eefd5bd5cc5fc4949bf1aca0c68134784c0221e",
+          "lines": 47,
+          "ranges": "39",
+          "links": [
+            "https://github.com/rjroy/shattered-worlds/blob/f0b1bc40736818bff01c3621a3780eafe8859030/README.md#L39"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "monotio/agi",
+      "version": "1a258f730af2a175d6b409ba1522151773c5a896",
+      "origin": "playbook",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/monotio/agi/blob/1a258f730af2a175d6b409ba1522151773c5a896/LICENSE",
+          "http": 200,
+          "sha256": "73aee71578d6eee8f5c49f88b58fc929067007d6844cb3ff0f3e0a612867701f",
+          "lines": 21
+        },
+        "assets": "界面动作列表不保证确定性。排除用户文本、游戏数据及外部解释器资源。"
+      },
+      "files": [
+        {
+          "path": "app/src/authoring/gameRecording.ts",
+          "url": "https://github.com/monotio/agi/blob/1a258f730af2a175d6b409ba1522151773c5a896/app/src/authoring/gameRecording.ts",
+          "http": 200,
+          "sha256": "ed002ec7e262cca3ab2a4c2510a081a94fca349c7574818b5904d6e69fc061c6",
+          "lines": 256,
+          "ranges": "36-54,7-24",
+          "links": [
+            "https://github.com/monotio/agi/blob/1a258f730af2a175d6b409ba1522151773c5a896/app/src/authoring/gameRecording.ts#L36-L54",
+            "https://github.com/monotio/agi/blob/1a258f730af2a175d6b409ba1522151773c5a896/app/src/authoring/gameRecording.ts#L7-L24"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CharlesHoskinson/selune",
+      "version": "1c8219db01198e62acaa7e918b0b5ef8df3e8218",
+      "origin": "playbook",
+      "license": {
+        "code": "Apache-2.0",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/LICENSE",
+          "http": 200,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "lines": 202
+        },
+        "assets": "创作仓里的演示场景，分段不代表可补任意掉帧。场景内容与服务另查。"
+      },
+      "files": [
+        {
+          "path": "games/selunecraft/src/web/world_store_idb.mbt",
+          "url": "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/world_store_idb.mbt",
+          "http": 200,
+          "sha256": "6cb41ca691861d0c2b0b3f6ec51a9bbc48661bf76c1cfe93dc975b0b0f41eef6",
+          "lines": 3124,
+          "ranges": "2693-2728,2791-2807,2825-2828",
+          "links": [
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/world_store_idb.mbt#L2693-L2728",
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/world_store_idb.mbt#L2791-L2807",
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/world_store_idb.mbt#L2825-L2828"
+          ]
+        },
+        {
+          "path": "games/selunecraft/src/web/browser_host.mbt",
+          "url": "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/browser_host.mbt",
+          "http": 200,
+          "sha256": "c45c47e64132edfe3c2464fbeb78fadbad1e10883af31cbad80c0261ab11833f",
+          "lines": 4825,
+          "ranges": "1833-1850,4463-4482",
+          "links": [
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/browser_host.mbt#L1833-L1850",
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/browser_host.mbt#L4463-L4482"
+          ]
+        },
+        {
+          "path": "games/selunecraft/src/physics/physics.mbt",
+          "url": "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/physics/physics.mbt",
+          "http": 200,
+          "sha256": "72fba509dbbbdc7fa50565a298ee4c70247d7258dd876fea32590c9658f0910b",
+          "lines": 957,
+          "ranges": "802-864,15-42,885-931",
+          "links": [
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/physics/physics.mbt#L802-L864",
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/physics/physics.mbt#L15-L42",
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/physics/physics.mbt#L885-L931"
+          ]
+        },
+        {
+          "path": "games/selunecraft/src/web/bridge.mbt",
+          "url": "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/bridge.mbt",
+          "http": 200,
+          "sha256": "9641474eec0f1193790fa584698462b61e8e5e8c9153da64ab1207f4cdbd7fdb",
+          "lines": 5931,
+          "ranges": "25,2599-2600,2632-2655",
+          "links": [
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/bridge.mbt#L25",
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/bridge.mbt#L2599-L2600",
+            "https://github.com/CharlesHoskinson/selune/blob/1c8219db01198e62acaa7e918b0b5ef8df3e8218/games/selunecraft/src/web/bridge.mbt#L2632-L2655"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "BorisTheBrave/DeBroglie",
+      "version": "27b37fa7a54f7c532b52634622f36eddd2a3c7da",
+      "origin": "authoring",
+      "license": {
+        "code": "MIT",
+        "assets": "只看约束语义。样片、图块和导入内容排除。",
+        "evidence": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/BorisTheBrave/DeBroglie/blob/27b37fa7a54f7c532b52634622f36eddd2a3c7da/LICENSE.txt",
+          "http": 200,
+          "sha256": "6103df16e853ff02b51dcec7d987c42bca94a926a9ccf45b98d00b8dd35cc767",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "DeBroglie/Constraints/Path/ConnectedConstraint.cs",
+          "url": "https://github.com/BorisTheBrave/DeBroglie/blob/27b37fa7a54f7c532b52634622f36eddd2a3c7da/DeBroglie/Constraints/Path/ConnectedConstraint.cs",
+          "http": 200,
+          "sha256": "11634f02f111ff8b232fbd48b7f4ab60db3b5b71864dd2965b0a98d0bfa8505f",
+          "lines": 178,
+          "ranges": "42-74",
+          "links": [
+            "https://github.com/BorisTheBrave/DeBroglie/blob/27b37fa7a54f7c532b52634622f36eddd2a3c7da/DeBroglie/Constraints/Path/ConnectedConstraint.cs#L42-L74"
+          ]
+        },
+        {
+          "path": "DeBroglie/Constraints/CountConstraint.cs",
+          "url": "https://github.com/BorisTheBrave/DeBroglie/blob/27b37fa7a54f7c532b52634622f36eddd2a3c7da/DeBroglie/Constraints/CountConstraint.cs",
+          "http": 200,
+          "sha256": "280a4fb68dcac6b3c5c1b8dc451ab2ce61bb4304f731023a33ed64cca502e994",
+          "lines": 267,
+          "ranges": "53-99",
+          "links": [
+            "https://github.com/BorisTheBrave/DeBroglie/blob/27b37fa7a54f7c532b52634622f36eddd2a3c7da/DeBroglie/Constraints/CountConstraint.cs#L53-L99"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "firebelley/godot-export",
+      "version": "615a6f7afc22d6266bf55c17748fb07447e8bdab",
+      "origin": "authoring",
+      "license": {
+        "code": "MIT",
+        "assets": "导出工具许可不涵盖 Godot 模板、项目或发布内容。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/firebelley/godot-export/blob/615a6f7afc22d6266bf55c17748fb07447e8bdab/LICENSE",
+          "http": 200,
+          "sha256": "6b71a047492537b07b66ca86c02d15d3b59e8a75a5b11503e0f8c23f059e26e2",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/godot.ts",
+          "url": "https://github.com/firebelley/godot-export/blob/615a6f7afc22d6266bf55c17748fb07447e8bdab/src/godot.ts",
+          "http": 200,
+          "sha256": "4e0a65aaaab85890111cdb3a53eb6d93b1b6e159f1a49dde8e22bc334131690f",
+          "lines": 468,
+          "ranges": "274-288,317-335",
+          "links": [
+            "https://github.com/firebelley/godot-export/blob/615a6f7afc22d6266bf55c17748fb07447e8bdab/src/godot.ts#L274-L288",
+            "https://github.com/firebelley/godot-export/blob/615a6f7afc22d6266bf55c17748fb07447e8bdab/src/godot.ts#L317-L335"
+          ]
+        },
+        {
+          "path": "src/main.ts",
+          "url": "https://github.com/firebelley/godot-export/blob/615a6f7afc22d6266bf55c17748fb07447e8bdab/src/main.ts",
+          "http": 200,
+          "sha256": "82cf8e389b4143a9f01595032603d93769fe660b9b89cc5586294fd34d766465",
+          "lines": 36,
+          "ranges": "12-29",
+          "links": [
+            "https://github.com/firebelley/godot-export/blob/615a6f7afc22d6266bf55c17748fb07447e8bdab/src/main.ts#L12-L29"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "game-ci/unity-builder",
+      "version": "0f5bb589bc44895b88a5ce023182e4271420cf54",
+      "origin": "authoring",
+      "license": {
+        "code": "MIT",
+        "assets": "仅指构建工具。Unity 编辑器、服务和生成内容另受各自条款约束。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/game-ci/unity-builder/blob/0f5bb589bc44895b88a5ce023182e4271420cf54/LICENSE",
+          "http": 200,
+          "sha256": "dd69e9723b7a5c18d193ebd55ffdae5ce44d3f7980865ba12b6533541d9dd297",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/index.ts",
+          "url": "https://github.com/game-ci/unity-builder/blob/0f5bb589bc44895b88a5ce023182e4271420cf54/src/index.ts",
+          "http": 200,
+          "sha256": "e4bc3e9a94ffa7059c4816a2e00dc6d7460a3deba050572076fbd8f517965f19",
+          "lines": 74,
+          "ranges": "49-64",
+          "links": [
+            "https://github.com/game-ci/unity-builder/blob/0f5bb589bc44895b88a5ce023182e4271420cf54/src/index.ts#L49-L64"
+          ]
+        },
+        {
+          "path": "src/build-args.ts",
+          "url": "https://github.com/game-ci/unity-builder/blob/0f5bb589bc44895b88a5ce023182e4271420cf54/src/build-args.ts",
+          "http": 200,
+          "sha256": "0d32f1f2cc7ed8d7d70130ce1a7ce774d82e18545a86de83e5a450077f072193",
+          "lines": 272,
+          "ranges": "26-32",
+          "links": [
+            "https://github.com/game-ci/unity-builder/blob/0f5bb589bc44895b88a5ce023182e4271420cf54/src/build-args.ts#L26-L32"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mapeditor/tiled",
+      "version": "e165dd459355c40c0448ce7e0bcc0160ea4b4383",
+      "origin": "authoring",
+      "license": {
+        "code": "GPL-2.0-or-later",
+        "assets": "仅 src/tiled 指定文件，库、插件和美术各有独立条款。",
+        "evidence": {
+          "path": "COPYING",
+          "url": "https://github.com/mapeditor/tiled/blob/e165dd459355c40c0448ce7e0bcc0160ea4b4383/COPYING",
+          "http": 200,
+          "sha256": "e18e839116ec0da1d50bd71a942509b31a07d00bd25529e9f8340c43b83a636f",
+          "lines": 17
+        }
+      },
+      "files": [
+        {
+          "path": "src/tiled/painttilelayer.cpp",
+          "url": "https://github.com/mapeditor/tiled/blob/e165dd459355c40c0448ce7e0bcc0160ea4b4383/src/tiled/painttilelayer.cpp",
+          "http": 200,
+          "sha256": "d7a3ff15fb9341fac0ed99aeefb0ade00bdb1c9e63113d0c1672b7c5cf1f1607",
+          "lines": 140,
+          "ranges": "80-98,122-139,7-10",
+          "links": [
+            "https://github.com/mapeditor/tiled/blob/e165dd459355c40c0448ce7e0bcc0160ea4b4383/src/tiled/painttilelayer.cpp#L80-L98",
+            "https://github.com/mapeditor/tiled/blob/e165dd459355c40c0448ce7e0bcc0160ea4b4383/src/tiled/painttilelayer.cpp#L122-L139",
+            "https://github.com/mapeditor/tiled/blob/e165dd459355c40c0448ce7e0bcc0160ea4b4383/src/tiled/painttilelayer.cpp#L7-L10"
+          ]
+        },
+        {
+          "path": "COPYING",
+          "url": "https://github.com/mapeditor/tiled/blob/e165dd459355c40c0448ce7e0bcc0160ea4b4383/COPYING",
+          "http": 200,
+          "sha256": "e18e839116ec0da1d50bd71a942509b31a07d00bd25529e9f8340c43b83a636f",
+          "lines": 17,
+          "ranges": "1-11",
+          "links": [
+            "https://github.com/mapeditor/tiled/blob/e165dd459355c40c0448ce7e0bcc0160ea4b4383/COPYING#L1-L11"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "erkan612/GMNav",
+      "version": "245ad5e3fe6766196f827ce4355aa7ce22d2c2ce",
+      "origin": "authoring",
+      "license": {
+        "code": "MIT",
+        "assets": "GameMaker 和样例素材排除。固定初速模型不能证明主动空中转向可达。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/LICENSE",
+          "http": 200,
+          "sha256": "960af60cb97f85dc9c18ef7dc16f53c11ba0570f72e33ec2f62438e1b8982aa8",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "GMNav/scripts/GMNav_Platformer/GMNav_Platformer.gml",
+          "url": "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_Platformer/GMNav_Platformer.gml",
+          "http": 200,
+          "sha256": "7db6db226b874f091061fea636ca1c07896a93a08a96859a4da6eb4e9b20ee7a",
+          "lines": 569,
+          "ranges": "270-293,329-379,424-455,1-23",
+          "links": [
+            "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_Platformer/GMNav_Platformer.gml#L270-L293",
+            "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_Platformer/GMNav_Platformer.gml#L329-L379",
+            "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_Platformer/GMNav_Platformer.gml#L424-L455",
+            "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_Platformer/GMNav_Platformer.gml#L1-L23"
+          ]
+        },
+        {
+          "path": "GMNav/scripts/GMNav_Core/GMNav_Core.gml",
+          "url": "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_Core/GMNav_Core.gml",
+          "http": 200,
+          "sha256": "3c9fba8c4973e43bf09227f9abad571085bb3caca96bdf681048e9c44231f20c",
+          "lines": 77,
+          "ranges": "41,48",
+          "links": [
+            "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_Core/GMNav_Core.gml#L41",
+            "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_Core/GMNav_Core.gml#L48"
+          ]
+        },
+        {
+          "path": "GMNav/scripts/GMNav_SearchGraph/GMNav_SearchGraph.gml",
+          "url": "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_SearchGraph/GMNav_SearchGraph.gml",
+          "http": 200,
+          "sha256": "64b77d1c021186ac7a6975fc8dd458dfb23a1dd8324de7b7ba9d785686833e3e",
+          "lines": 245,
+          "ranges": "123-179",
+          "links": [
+            "https://github.com/erkan612/GMNav/blob/245ad5e3fe6766196f827ce4355aa7ce22d2c2ce/GMNav/scripts/GMNav_SearchGraph/GMNav_SearchGraph.gml#L123-L179"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Grzybojad/Pingo",
+      "version": "a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5",
+      "origin": "authoring",
+      "license": {
+        "code": "GPL v3 文本",
+        "assets": "只记录游戏代码声明。美术另署 JumboCube，不取用素材、关卡和其他编辑器。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Grzybojad/Pingo/blob/a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5/LICENSE",
+          "http": 200,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "lines": 674
+        }
+      },
+      "files": [
+        {
+          "path": "src/level.cpp",
+          "url": "https://github.com/Grzybojad/Pingo/blob/a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5/src/level.cpp",
+          "http": 200,
+          "sha256": "961935c55098d3968e53bc842903f4aa7519ff31afb3fd40db079657d7424bb3",
+          "lines": 996,
+          "ranges": "552-605,671-681,70-81,168-179",
+          "links": [
+            "https://github.com/Grzybojad/Pingo/blob/a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5/src/level.cpp#L552-L605",
+            "https://github.com/Grzybojad/Pingo/blob/a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5/src/level.cpp#L671-L681",
+            "https://github.com/Grzybojad/Pingo/blob/a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5/src/level.cpp#L70-L81",
+            "https://github.com/Grzybojad/Pingo/blob/a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5/src/level.cpp#L168-L179"
+          ]
+        },
+        {
+          "path": "credits.md",
+          "url": "https://github.com/Grzybojad/Pingo/blob/a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5/credits.md",
+          "http": 200,
+          "sha256": "6b4b3ca02a5889e53012f142162d046f931625de5334cf4924e5dce1b0df7435",
+          "lines": 9,
+          "ranges": "1-5",
+          "links": [
+            "https://github.com/Grzybojad/Pingo/blob/a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5/credits.md#L1-L5"
+          ]
+        }
+      ]
+    }
+  ],
+  "xPosts": [
+    {
+      "url": "https://x.com/_grzybojad/status/1160191940266266625",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2F_grzybojad%2Fstatus%2F1160191940266266625",
+      "http": 200,
+      "author": "Grzybojad (Adam)",
+      "profile": "https://x.com/_grzybojad",
+      "date": "August 10, 2019",
+      "bodySha256": "17e7c64b266e197651ca78cc618ced42edeb51c8c218924a446f8964de75e363",
+      "redirect": {
+        "from": "https://t.co/TIs6IsrjHf",
+        "http": 301,
+        "to": "https://github.com/Grzybojad/Pingo/releases/tag/2.0"
+      },
+      "source": "Grzybojad/Pingo",
+      "version": "a8051f7c6fe5361f3efa0e009ebb47ef1f87a3f5",
+      "origin": "authoring",
+      "scope": "2019 年发行说明。仅能支持版本与关卡更新，计分规则须看源码。"
+    },
+    {
+      "url": "https://x.com/IOHK_Charles/status/2127289975658172827",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FIOHK_Charles%2Fstatus%2F2127289975658172827",
+      "http": 200,
+      "author": "Charles Hoskinson",
+      "profile": "https://x.com/IOHK_Charles",
+      "date": "November 30, 2026",
+      "bodySha256": "77841f804e15ecaa97f24da052de21e1afb55128f052bba6db050482fb1424a2",
+      "id": "pb-247",
+      "source": "CharlesHoskinson/selune",
+      "version": "1c8219db01198e62acaa7e918b0b5ef8df3e8218",
+      "scope": "创作引擎发布，首跳指向 v0.2.0 发行页",
+      "redirect": {
+        "from": "https://t.co/fMPr10QcDf",
+        "http": 301,
+        "to": "https://github.com/CharlesHoskinson/selune/releases/tag/v0.2.0"
+      },
+      "origin": "playbook"
+    }
+  ]
+}

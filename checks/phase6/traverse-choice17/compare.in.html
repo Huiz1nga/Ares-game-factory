@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>松手之后 · 双屏试手感</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b151c;color:#f4f8ff;font:16px/1.5 system-ui,'Microsoft YaHei UI',sans-serif}
+main{width:min(1150px,95vw);margin:clamp(12px,3vh,32px) auto}
+header,section,nav,.scrub,.meter,footer,.pick,.label{display:flex;gap:10px;align-items:center}
+header,.meter,footer,.label{justify-content:space-between}
+header{border-bottom:1px solid #334752;padding-bottom:12px}
+header b{letter-spacing:.14em;color:#b7dca9;font-size:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:6px 15px;cursor:pointer;color:inherit;background:#20333e;border:none;border-radius:12px}
+button:hover{background:#304a59}
+button[aria-pressed=true],#download:enabled{background:#b8f890;color:#122719}
+button:disabled{opacity:.58;cursor:default}
+h1{margin:16px 0 4px;font-size:clamp(22px,2.6vw,32px);letter-spacing:.015em}
+p{margin:0 0 10px;color:#bdd0df}
+section{align-items:stretch;gap:16px}
+article{flex:1 1 0;min-width:0;--accent:#83e8ec}
+article+article{--accent:#ffcc80}
+canvas{width:100%;aspect-ratio:16/9;display:block;border-radius:14px;background:#132531}
+.label{padding:5px 2px 9px}
+.label b{font-size:19px;color:var(--accent)}
+.label span{color:#b5c9d3;font-size:14px}
+.meter{margin:7px 2px 10px;font-size:14px;font-variant-numeric:tabular-nums}
+.meter i{background:#31434d;height:6px;border-radius:3px;flex:1;overflow:hidden}
+.meter em{display:block;height:100%;background:var(--accent);transform-origin:left}
+.meter output{min-width:51px;text-align:end}
+.pick{justify-content:space-between;font-size:15px}
+.pick button{width:37%;font-weight:650}
+.scrub{padding:14px 0;border-bottom:1px solid #334752}
+#time{flex:1;min-width:0;accent-color:#acf594;height:28px;cursor:ew-resize}
+#step{min-width:135px;font-size:14px;color:#d2e1ea;font-variant-numeric:tabular-nums}
+#start{min-width:104px}
+#limit{font-size:14px;line-height:1.6;margin:12px 0}
+footer{flex-wrap:wrap}
+#selected{flex:1;font-size:15px}
+#download{min-width:164px;font-weight:700}
+#base{font-size:14px}
+@media(max-width:760px){
+main{width:min(95vw,500px)}
+header{padding-bottom:6px}header b{font-size:12px;letter-spacing:0}button{font-size:14px;padding:6px 10px}
+h1{margin:10px 0 5px;font-size:20px}p{font-size:13px;margin-bottom:4px}
+section{display:grid;gap:6px}
+article{display:grid;align-items:center;grid-template-columns:60% 1fr;column-gap:8px}
+.label{grid-column:1/-1;padding:4px 0}.label b{font-size:16px}.label span{font-size:12px}
+canvas{border-radius:10px}
+.meter{grid-column:2;font-size:12px;margin:0;gap:4px;align-self:start}
+.pick{grid-column:2;display:grid;grid-template-columns:1fr;gap:6px;font-size:13px;align-self:end;line-height:1.3}
+canvas{grid-row:2/4}.pick button{width:100%;min-height:44px}
+.meter output{min-width:36px}.scrub{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:10px 0}
+.scrub button{min-width:0!important;font-size:13px;padding:4px 2px}
+#step{grid-column:1/3;grid-row:1;font-size:13px}
+#time{grid-column:2/4;grid-row:1;width:70%;justify-self:end;z-index:1}
+#limit{margin:8px 0;font-size:12px}
+footer{gap:6px}#base,#download{min-width:0;flex:1;font-size:13px}
+#selected{flex:0 0 100%;order:2;font-size:13px}
+}
+@media(max-width:355px){article{grid-template-columns:56% 1fr}.pick{font-size:12px}.meter{font-size:11px}.pick button{padding:4px}.scrub{gap:4px}#time{width:64%}header b{font-size:11px}}
+</style>
+<main>
+<header><b>造场　/　试手感</b><nav><button data-engine="traverse">雪峰巡灯</button><button data-engine="fly">越岭听风</button></nav></header>
+<h1>松手后，收住还是再滑一段？</h1>
+<p>一起向右上加速两次，看松手后横速还剩多少。</p>
+<section></section>
+<div class="scrub">
+<button id="start">同步播放</button><span id="step"></span><input aria-label="查看同一时刻" type="range" id="time" min="0" max="270" value="0" step="1">
+<button id="stop">松手后 0.1 秒</button><button id="end">看结果</button>
+</div>
+<p id="limit"></p>
+<footer><button id="base" data-choice="keep">保留原选 · 平顺</button>
+<span id="selected" role="status">选定手感，再下载从头玩的单局。</span>
+<button id="download" disabled>下载这版 ↓</button></footer>
+</main>
+<script type="module">
+const {facts,native}=/*DATA*/null
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const tape=facts.runs.flatMap(([bits,n])=>Array(n).fill(Object.fromEntries(
+  Object.entries(facts.bits).map(([key,bit])=>[key,Boolean(bits&bit)]))))
+const names={keep:'平顺',snap:'灵敏',weight:'惯性'}
+const sides=['snap','weight'].map(key=>{
+  const card=document.createElement('article')
+  card.innerHTML='<div class="label"><b>'+facts.answers[key]+'</b><span></span></div><canvas width="960" height="540"></canvas><div class="meter">横速<i><em></em></i><output></output></div><div class="pick"><span></span><button data-choice="'+key+'">选'+names[key]+'</button></div>'
+  $('section').append(card)
+  const get=s=>card.querySelector(s)
+  get('canvas').setAttribute('aria-label',names[key]+'操控回放')
+  return {key,ctx:get('canvas').getContext('2d'),label:get('.label span'),bar:get('em'),output:get('output'),result:get('.pick span')}
+})
+let engine,entry,selected,tick=0,raf=0
+function choose(key){
+  selected=key
+  for(const el of all('[data-choice]'))el.setAttribute('aria-pressed',String(el.dataset.choice===key))
+  $('#selected').textContent=!key?'选定手感，再下载从头玩的单局。':
+    key==='keep'?entry.title+' · 保留原选平顺，'+entry.choices.keep.reading.result:
+    native[engine].items[key].title+' · 你选了'+names[key]+'，其余设置保留。'
+  $('#download').disabled=!key
+}
+function draw(t){
+  if(t<tick){for(const side of sides)side.scene.reset();tick=0}
+  while(tick<t){
+    for(const side of sides)side.scene.step(1/60,tape[tick])
+    tick++
+  }
+  for(const side of sides){
+    const s=side.scene.snapshot()
+    side.scene.draw(side.ctx)
+    side.output.textContent=Math.abs(s.vx).toFixed(2)
+    side.bar.style.transform='scaleX('+Math.min(1,Math.abs(s.vx)/(engine==='fly'?19:5))+')'
+    side.result.textContent=engine==='fly'?(s.gateIndex?s.score?'已穿过首门':'漏掉首门':'对准第一道门'):
+      s.visited?'蓝泉已补油':tick===270?'停在泉外':'还没到蓝泉'
+  }
+  const state=tick===0?'同一起点':tick===270?'演示结束':tape[tick].action?'右上加速':'已松手'
+  $('#step').textContent=(tick/60).toFixed(2)+' 秒 · '+state
+  $('#time').value=tick
+}
+function pause(){
+  cancelAnimationFrame(raf)
+  raf=0
+  $('#start').textContent=tick===270?'再看一次':tick?'继续播放':'同步播放'
+}
+function seek(t){draw(t);pause()}
+function play(){
+  if(raf)return pause()
+  if(tick===270)draw(0)
+  const start=performance.now(),from=tick
+  $('#start').textContent='暂停'
+  const next=now=>{
+    draw(Math.min(tape.length,from+Math.floor(Math.max(0,now-start)*.06)))
+    if(tick===tape.length)return pause()
+    raf=requestAnimationFrame(next)
+  }
+  raf=requestAnimationFrame(next)
+}
+async function active(key){
+  pause();engine=key;entry=facts.engines[engine];choose(null)
+  for(const b of all('[data-engine]'))b.setAttribute('aria-pressed',String(b.dataset.engine===key))
+  const src=native[key].prefix.match(/import \{createScene\} from "([^"]+)"/)[1]
+  const {createScene}=await import(src)
+  if(engine!==key)return
+  for(const side of sides){
+    const {config,reading}=entry.choices[side.key]
+    side.scene=createScene({...config})
+    side.label.textContent='松手 0.1 秒后横速剩 '+reading.remainingPct100+'%'
+  }
+  $('#limit').textContent=entry.limit+' 只改本局操控，不代表参考原作的手感。'
+  tick=0;seek(0)
+}
+for(const b of all('[data-engine]'))b.onclick=()=>active(b.dataset.engine)
+for(const b of all('[data-choice]'))b.onclick=()=>choose(b.dataset.choice)
+$('#start').onclick=play
+$('#time').oninput=e=>seek(+e.target.value)
+$('#stop').onclick=()=>seek(55)
+$('#end').onclick=()=>seek(tape.length)
+$('#download').onclick=async()=>{
+  if(!selected)return
+  const kit=native[engine],item=kit.items[selected],cfg=entry.choices[selected].config
+  const html=kit.prefix.replaceAll("{{title}}",item.title)+JSON.stringify(cfg)+kit.suffix
+  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(html))
+  const hex=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')
+  if(hex!==item.sha256){$('#selected').textContent='文件校验未通过，请重新打开。';return}
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([html],{type:'text/html'}))
+  link.download=item.filename;link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+await active('traverse')
+</script>
+</html>

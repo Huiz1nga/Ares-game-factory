@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "repo": "IamSebastianDev/tackle-tactics",
+      "commit": "7fe7790683808da7f181cecc6ba04705d886ab7d",
+      "author": "Sebastian Heinz",
+      "by": [
+        "IamSebastianDev"
+      ],
+      "commitUrl": "https://github.com/IamSebastianDev/tackle-tactics/commit/7fe7790683808da7f181cecc6ba04705d886ab7d",
+      "committed": "2026-11-27T15:26:19.000+01:00",
+      "engine": "Web",
+      "kind": "回合制阵容与生涯选择模块",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "kind": "license",
+        "url": "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/LICENSE",
+        "links": [
+          "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/LICENSE#L1-L12",
+          "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/LICENSE#L25-L30"
+        ],
+        "lines": 30,
+        "displaySha256": "762213f44217ee23ddf8d1f0b3291d125859c104a75e0a3e0306d633c0d6075c",
+        "short": "0d6cc89",
+        "blob": "0d6cc89e3598e6d22f52cd3e2639008a05bf68cc",
+        "bytes": 1496,
+        "separator": "LF",
+        "finalNewline": true
+      },
+      "licenseScope": "MIT 限仓内代码。发行版的美术、歌曲和字体有独立条款，全部排除。",
+      "tags": [
+        "阵容",
+        "疲劳",
+        "轮换",
+        "承诺",
+        "剧情选择"
+      ],
+      "lessons": [
+        {
+          "id": "capacity",
+          "principle": "让余力改变下一步能做的事，先测阈值两边，再决定何时换人。",
+          "parameter": "默认每格消耗 0.32 点、每轮 0.4 点，突进行动另耗 3 点。按年龄和赛长修正，赛长项为 30 除以 max(6,设定轮数)。stamina 低于 50 时少 1 移动点，低于 25 时少 2 点。",
+          "boundary": "基准按 29 岁及以下、30 轮理解，移动基值设有下限 2，另叠加职业、速度、状态。换入者以 100 点进入原位置，沿用原行动序号，受名额和换人时机约束。",
+          "risk": "25、50 恰好落在较宽松一侧。不要把单场格数、比赛轮数或冷却秒数当作经营日。",
+          "experiment": "保持后续动作相同，只交换首夜岗位，逐人追踪余力和末夜能否达标。",
+          "path": "src/engine/rules.ts",
+          "url": "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/engine/rules.ts#L11-L18",
+          "blob": "14b4ef5b1f072ddcb9dc66cdae7de2aeb3a53c89",
+          "files": [
+            {
+              "path": "src/engine/rules.ts",
+              "kind": "source",
+              "url": "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/engine/rules.ts",
+              "links": [
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/engine/rules.ts#L11-L18",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/engine/rules.ts#L40-L41"
+              ],
+              "lines": 88,
+              "displaySha256": "f055822ebca058730707aeb199d6508c51250e54aedea643414b84485b1cde40",
+              "short": "14b4ef5",
+              "blob": "14b4ef5b1f072ddcb9dc66cdae7de2aeb3a53c89",
+              "bytes": 4886,
+              "separator": "LF",
+              "finalNewline": true
+            },
+            {
+              "path": "src/config.ts",
+              "kind": "source",
+              "url": "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/config.ts",
+              "links": [
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/config.ts#L808-L824",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/config.ts#L825-L831"
+              ],
+              "lines": 989,
+              "displaySha256": "df38aa7cb43c7ae7e7550962005fd8b313daebeeaea762498b152c2379cbbb16",
+              "short": "cd0b45c",
+              "blob": "cd0b45c7b7a18bf104e5b079f85fd66e2da7e65b",
+              "bytes": 42747,
+              "separator": "LF",
+              "finalNewline": true
+            },
+            {
+              "path": "src/engine/match.ts",
+              "kind": "source",
+              "url": "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/engine/match.ts",
+              "links": [
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/engine/match.ts#L504-L506",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/engine/match.ts#L586-L596",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/engine/match.ts#L738-L747",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/engine/match.ts#L749-L767",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/engine/match.ts#L769-L797"
+              ],
+              "lines": 1522,
+              "displaySha256": "9dce35ef3cdcd37cd26a41d09e6dadfd0af8c4d44d5faf0b3cb2ce6731d77227",
+              "short": "06adf6b",
+              "blob": "06adf6b3bdee4bde0aebdc9864c53f17c62f06d7",
+              "bytes": 73102,
+              "separator": "LF",
+              "finalNewline": true
+            }
+          ]
+        },
+        {
+          "id": "promise",
+          "principle": "承诺按角色身份和具体岗位结算。接受任务与真正兑现是两个时刻。",
+          "parameter": "有关出场的候选条件包括至少一人的符合条件替补计数达到 3，且没有未结承诺。答应会记录目标 ID，拒绝即时士气 −3。后续按首发名单查 ID，兑现士气 +4、未兑现 −10，然后清除承诺。",
+          "boundary": "候选条件不保证事件出现。士气起始 60，取整且夹在 10 至 100 之间。非首发计数还筛选年龄、可用状态、岗位及能力门槛。",
+          "risk": "只核了局部增减，没有隔离整场其余士气变动。上场替补不满足首发要求。",
+          "experiment": "次夜让同一人领航或掌灯，分别对照先答应与不承诺。未兑现与未承诺要有不同后果。",
+          "path": "src/meta/story.ts",
+          "url": "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/meta/story.ts#L50-L51",
+          "blob": "52552d11a5852086550bda9b2ef0c8959231d847",
+          "files": [
+            {
+              "path": "src/meta/story.ts",
+              "kind": "source",
+              "url": "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/meta/story.ts",
+              "links": [
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/meta/story.ts#L50-L51",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/meta/story.ts#L57",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/meta/story.ts#L91-L94",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/meta/story.ts#L490",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/meta/story.ts#L493-L505",
+                "https://github.com/IamSebastianDev/tackle-tactics/blob/7fe7790683808da7f181cecc6ba04705d886ab7d/src/meta/story.ts#L843-L864"
+              ],
+              "lines": 933,
+              "displaySha256": "4226837d7bdbc4964810ff39b8f3f26fc94c24c33e3c4c1ea75d3e991414198f",
+              "short": "52552d1",
+              "blob": "52552d11a5852086550bda9b2ef0c8959231d847",
+              "bytes": 42457,
+              "separator": "LF",
+              "finalNewline": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "FabianZettl/calciom",
+      "commit": "50eb66bae5bc535a60db76f71fda207a5f0b0a14",
+      "author": "Fabian Zettl",
+      "by": [
+        "FabianZettl",
+        "claude"
+      ],
+      "commitUrl": "https://github.com/FabianZettl/calciom/commit/50eb66bae5bc535a60db76f71fda207a5f0b0a14",
+      "committed": "2026-12-14T23:22:58.000+01:00",
+      "engine": "Rust",
+      "kind": "经营模拟的赛后负荷模块",
+      "license": "MIT",
+      "licenseProof": {
+        "path": "LICENSE",
+        "kind": "license",
+        "url": "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/LICENSE",
+        "links": [
+          "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/LICENSE#L1-L12"
+        ],
+        "lines": 21,
+        "displaySha256": "be3dc3d410698d10a5ae1330192b721aa6fdade774995b033ba2f9edbcedf95d",
+        "short": "5dd36f3",
+        "blob": "5dd36f30032b23cd5a7de8f6541891e98263a0dc",
+        "bytes": 1069,
+        "separator": "LF",
+        "finalNewline": true
+      },
+      "licenseScope": "只核 MIT 代码和规则字段。字体、音效及资料另列来源，外部比赛程序和数据库不在授权推定内，不读取或移植。",
+      "tags": [
+        "人员调度",
+        "负荷",
+        "跨回合恢复"
+      ],
+      "lessons": [
+        {
+          "id": "load",
+          "principle": "即时余力和积累负荷分两笔记。连班后休一天，恢复量可能仍比平常少。",
+          "parameter": "一次出场按分钟/90 累加负荷，同步消耗 16×分钟/90 点体能，赛后此路径下限 20。日更新先给负荷乘 0.93，启用密度规则时，超过 2.6 的部分每单位降低 0.25 恢复系数，最低 0.5。基础每日恢复 5 点。",
+          "boundary": "负荷是等效整场数，体能是游戏点数。假设无上限截断、符合日恢复条件且开关已开，日初负荷 4，衰减后 3.72，当日恢复 3.60 点。",
+          "risk": "只核所列赛后和日更新路径，真实增量还受上限、条件和配置影响。不能拿它指导现实人员训练。",
+          "experiment": "只切换连班后休整恢复 1 点或 2 点，其余人员、顺序和承诺不变，核对末夜是否仍能送达。",
+          "path": "src/world.rs",
+          "url": "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/src/world.rs#L64-L67",
+          "blob": "6d43404de0d97676bca8529b837b996b8837cf49",
+          "files": [
+            {
+              "path": "src/world.rs",
+              "kind": "source",
+              "url": "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/src/world.rs",
+              "links": [
+                "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/src/world.rs#L64-L67",
+                "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/src/world.rs#L1829-L1835",
+                "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/src/world.rs#L1907-L1911",
+                "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/src/world.rs#L1943-L1948"
+              ],
+              "lines": 2497,
+              "displaySha256": "ab88e7a8f3a3f77d815d9b0f0edef85a65b27c2310e144e97aaf882e3db87707",
+              "short": "6d43404",
+              "blob": "6d43404de0d97676bca8529b837b996b8837cf49",
+              "bytes": 155618,
+              "separator": "LF",
+              "finalNewline": true
+            },
+            {
+              "path": "assets/regeln/belastung.toml",
+              "kind": "rules",
+              "url": "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/assets/regeln/belastung.toml",
+              "links": [
+                "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/assets/regeln/belastung.toml#L13-L18"
+              ],
+              "lines": 28,
+              "displaySha256": "7f8096f5bc6f6b88f403055fe1233e00671e074c32630f469cba1fa06dcf366f",
+              "short": "1ab8991",
+              "blob": "1ab8991eef2c41e799ca0e2772a5e0c33355dce8",
+              "bytes": 1510,
+              "separator": "LF",
+              "finalNewline": true
+            },
+            {
+              "path": "CREDITS.md",
+              "kind": "credits",
+              "url": "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/CREDITS.md",
+              "links": [
+                "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/CREDITS.md#L5-L12",
+                "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/CREDITS.md#L13-L17"
+              ],
+              "lines": 22,
+              "displaySha256": "5395628b79e71224cc326f0228b6346a24b2a05082dd5d51dab2d124a5d48d5b",
+              "short": "aeabba3",
+              "blob": "aeabba33b86262946753f72784bcc85c537f49b2",
+              "bytes": 2184,
+              "separator": "LF",
+              "finalNewline": true
+            },
+            {
+              "path": "README.md",
+              "kind": "guide",
+              "url": "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/README.md",
+              "links": [
+                "https://github.com/FabianZettl/calciom/blob/50eb66bae5bc535a60db76f71fda207a5f0b0a14/README.md#L97"
+              ],
+              "lines": 97,
+              "displaySha256": "c807dd3047a124c1899ab27a922d3c8dbb50e130670b3925742f198b0e4cc176",
+              "short": "9a266f6",
+              "blob": "9a266f6c40840880b47f9e0a8a79d6b57ae443bc",
+              "bytes": 8643,
+              "separator": "LF",
+              "finalNewline": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

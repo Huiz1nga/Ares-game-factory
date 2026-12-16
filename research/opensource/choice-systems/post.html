@@ -1,0 +1,279 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"><title>落潮邮渡 · 造场实验室</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Microsoft YaHei UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;font-weight:700;touch-action:manipulation;min-height:44px}
+button:disabled{cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+main{max-width:1040px;margin:auto;padding:clamp(12px,3.6vw,44px)}
+header,nav,.stripe,.dock,.buttons{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{border-bottom:1px solid var(--edge);padding-bottom:13px}
+.mark{font-size:14px;letter-spacing:.16em;font-weight:800}
+.mark:before{content:"";display:inline-block;width:13px;height:13px;background:var(--hot);margin-right:9px;transform:rotate(45deg);border-radius:3px}
+.tag{font:700 13px/1.5 Consolas,monospace;letter-spacing:.08em}
+h1{font-size:clamp(29px,5vw,46px);letter-spacing:.035em;margin:0;line-height:1.24}
+section{display:grid;grid-template-columns: minmax(0,1.53fr) minmax(305px,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.title{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:25px 0 18px}
+p{margin:0}
+.lead{color:var(--muted);font-size:16px}
+.panel{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.art{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--edge);isolation:isolate;box-shadow:0 13px 34px #0b254515}
+.art>svg{display:block;width:100%;height:auto}
+.stripe{font-size:14px;font-weight:bold}
+.meter{background:var(--card);padding:6px 12px;border-radius:20px;color:var(--ink)}
+.report{background:var(--card);border-radius:18px;padding:16px 18px;min-height:135px;border:1px solid var(--edge)}
+h2{margin:0 0 6px;font-size:21px;line-height:1.38}
+#explain{color:var(--muted);font-size:15px;line-height:1.65}
+.primary,.secondary{border-radius:14px;padding:9px 12px;min-height:48px}
+.primary{background:var(--act);color:var(--on);flex:1;font-size:16px}
+.secondary{border:1px solid var(--edge);background:var(--card);font-size:14px}
+.primary:disabled,.secondary:disabled{background:var(--edge);color:var(--muted)}
+nav button{font-size:14px;color:var(--muted);padding:4px}
+nav{border-top:1px solid var(--edge)}
+[hidden]{display:none!important}
+.help{margin-top:22px;font-size:14px;line-height:1.75;color:var(--muted)}
+summary{cursor:pointer;font-weight:700}
+.help p{margin:9px 0}
+.history{display:flex;align-items:center;gap:8px}
+.history span{flex:1;text-align:center;border-radius:11px;font-size:14px;padding:7px 0;border:1px dashed var(--edge)}
+.history .used{background:var(--card);border-style:solid}
+.history b{font-size:16px}
+@media (max-width:740px){
+ main{max-width:510px}
+ section{display:flex;flex-direction:column;align-items:stretch;gap:13px}
+ .title{gap:5px;display:block;margin:13px 0}
+ .lead{margin-top:4px;font-size:14px}
+ header{padding-bottom:9px}
+ .panel{gap:10px}
+ .art{border-radius:19px}
+ .report{padding:12px 14px;min-height:0}
+ #explain{font-size:14px}
+ h2{font-size:18px}
+ .primary{font-size:15px;padding:8px}
+ .help{margin-top:9px}
+ .stripe{font-size:13px}
+ .mark{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><style>
+:root{--ink:#173c42;--paper:#fff9e9;--card:#fffef7;--edge:#d7d9c5;--muted:#4b655f;--hot:#ed6638;--act:#00675f;--on:#fffdeb}
+.art{background:#f8e6c4}
+#helm{touch-action:none;user-select:none;-webkit-user-select:none;min-height:65px;font-size:19px;box-shadow:0 4px #103d40}
+#helm.held{background:#984522;transform:translateY(2px);box-shadow:0 2px #68351a}
+#helm.busy{background:#456461}
+#guide{min-height:65px;line-height:1.5;padding:6px 12px}
+#guide b{display:block}
+#plot{font-weight:bold}
+.key{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:bold;padding:10px 0 0;flex-wrap:wrap}
+.chip:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;background:#10786c}
+.chip.rich:before{background:#ef922b}
+.key em{font-style:normal;color:var(--muted);margin-left:auto}
+#report[data-phase=won]{border-color:var(--act)}#report[data-phase=lost]{border-color:var(--hot)}
+.history span{font-size:13px}#life{font-weight:700}#history .double{background:#ffedb5}#history .miss{color:#9b3a18}
+@media(max-width:740px){.buttons{order:-1}#helm{min-height:56px}.key{gap:8px;font-size:13px}#guide{min-height:56px}}
+</style>
+<main>
+<header><span class="mark">造场 · 玩法实验室</span><span id="issue" class="tag"></span></header>
+<div class="title"><h1>落潮邮渡</h1><p class="lead">四趟收满 5 枚邮戳。进橙区，下趟更重。</p></div>
+<section><div>
+<div class="art">
+<svg viewBox="0 0 1000 656" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f4906b"/><stop offset="1" stop-color="#fff2b6"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#76c4be"/><stop offset="1" stop-color="#237178"/></linearGradient>
+<pattern id="waves" width="143" height="55" patternUnits="userSpaceOnUse"><path d="M10 13q38-5 69 1m9 25h42" stroke="#def4e3" opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/></pattern>
+<pattern id="stripe" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="10" height="24" fill="#fff0ae" opacity=".25"/></pattern>
+<g id="gull" fill="none" stroke="#743931" stroke-width="6" stroke-linecap="round"><path d="M-24-10Q-7-10 0 0Q7-10 24-10"/></g>
+<g id="mail"><rect x="-28" y="-18" width="56" height="36" rx="4" fill="#fff5dd" stroke="#643d33" stroke-width="4"/><path d="M-27-16L0 4L27-16" fill="none" stroke="#e25631" stroke-width="5"/></g>
+</defs>
+<rect width="1000" height="320" fill="url(#sky)"/>
+<circle cx="678" cy="179" r="108" fill="#ffefac"/>
+<path d="M10 115h293q-10-28-57-25-17-54-75-31-33-15-63 31-54-2-98 25M618 160h208q-20-25-65-23-35-49-74-9-37-1-69 32" fill="#fff8dd" opacity=".69"/>
+<use href="#gull" x="385" y="89"/><use href="#gull" x="438" y="128"/><use href="#gull" x="511" y="68"/>
+<path fill="#bc7266" d="M0 178Q76 158 226 208T369 220Q443 183 531 228T698 251Q821 191 1000 196V318H0"/>
+<path fill="#645567" d="M0 218L103 199 170 238 292 227 341 263 421 269 526 288 717 266 840 227 942 231 1000 200V318H0"/>
+<path fill="#2c4b53" d="M0 214H52V175L95 148 134 175V248H155V215H237V267H406V316H0M767 307L803 264 921 223 1000 233V320Z"/>
+<path fill="#e99353" d="M67 185h18v21H67zm38 0h18v21h-18zm68 42h39v17h-39z"/>
+<g transform="translate(876 65)">
+<path d="M-38 190l20-148h36l20 148Z" fill="#fff2ca"/>
+<path d="M-24 85h48l5 35h-58zm-10 65h68l4 30h-76z" fill="#e15940"/>
+<path d="M-24 44V10L0-6 24 10v34Z" fill="#233945"/><path d="M-12 18h24v18h-24z" fill="#ffd979"/>
+<path d="M-34 45h68M0 0v-26" stroke="#233945" stroke-width="7"/>
+</g>
+<rect y="303" width="1000" height="353" fill="url(#sea)"/><rect y="303" width="1000" height="353" fill="url(#waves)"/>
+<path d="M606 318h142m-123 14h71m-61 17h96" stroke="#feefb0" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+<g id="dock"><rect id="safe" x="0" y="521" height="92" fill="#00675f" rx="14"/><rect id="bonus" y="521" height="92" width="120" fill="#f59d39" rx="8"/><rect id="bars" y="521" width="120" height="92" fill="url(#stripe)"/>
+<path id="posts" fill="none" stroke="#fffbd7" stroke-width="6"/>
+<text id="one" y="585" font-size="54" fill="#fffbea" font-weight="900" text-anchor="middle">+1</text><text id="two" y="585" font-size="54" fill="#4d2a20" font-weight="900" text-anchor="middle">+2</text></g>
+<g id="boat">
+<path d="M-94 478l-34-7m51 21-76-2m55-34-43-8" stroke="#ecf6dc" stroke-width="8" stroke-linecap="round"/>
+<path d="M-52 438l18-45h37l27 45z" fill="#fff6d6" stroke="#532e29" stroke-width="5"/><path d="M-31 407h28l12 22h-45z" fill="#315a64"/>
+<path d="M-61 435h124l-26 39h-74z" fill="#e75c3b" stroke="#552b28" stroke-width="6"/><path d="M-51 446h100" stroke="#fff5d7" stroke-width="6"/>
+<path d="M0 475v39" stroke="#fff6cf" stroke-width="7"/><path d="M-16 497H16L0 519Z" fill="#fff6cf"/>
+<use href="#mail" x="-15" y="376"/><use id="extra" href="#mail" x="-15" y="335"/>
+</g>
+<g id="aim"><path id="trail" fill="none" stroke-dasharray="12 9" stroke="#fff5cc" stroke-width="6"/>
+<path id="pole" stroke="#1d3343" stroke-width="7"/>
+<path id="pin" stroke="#fffdf5" stroke-width="6" fill="#243646"/>
+</g>
+<g transform="translate(28 26)"><rect width="288" height="74" fill="#16383f" rx="37"/><text id="cargo" x="144" y="51" font-size="37" font-weight="800" text-anchor="middle" fill="#fff8d9"></text></g>
+</svg>
+</div>
+<div class="key"><span class="chip">普通泊位</span><span class="chip rich">加急重件</span><em id="plot"></em></div>
+</div>
+<div class="panel">
+<div class="stripe"><span id="marks" class="meter"></span><span id="life"></span></div>
+<div id="history" class="history"></div>
+<div class="report" id="report" aria-live="polite"><h2 id="headline"></h2><p id="explain"></p></div>
+<div class="buttons"><button id="helm" class="primary">按住启航</button><button id="guide" class="secondary">落点线<b id="mode">开</b></button></div>
+<nav><button id="reset">同线重来</button><button id="next">换条航线 →</button></nav></div>
+</section>
+<details class="help"><summary>操作、计分与航线</summary>
+<p>按住启航键或空格加速。菱形标记预报此刻松手后的船心落点。落点四舍五入到最近一格。将菱形送进泊位再放手。船靠稳才能再次出发。按 Esc 取消蓄力，R 重开，N 换线，G 切换落点线。</p>
+<p>绿区得一枚邮戳。橙区得两枚，并给下一趟装上重件。重船减速更慢，需提前松手。再中橙会续重，落空或进绿区卸重。越界算损伤，累计两次立刻停航。四趟均进绿区也只得 4 枚。重件有时能帮你够到远港，下一港近时要早点松手。</p>
+<p>每条航线按不同次序经过四座码头。切换预报仅改变引导，目标和物理不变。重开保留落点线设置。</p>
+</details></main>
+<script>
+'use strict'
+
+// 落潮邮渡。时间以秒计，水道全长为 1000 个逻辑单位。
+function ferry(day=0,guide=true){
+  return {day,guide,phase:'ready',x:60,v:0,heavy:false,marks:0,boats:[],damage:0}
+}
+function berth(s){
+  const i=(Math.min(s.boats.length,3)+s.day)%4
+  const left=[385,600,210,555][i],right=left+[335,348,290,306][i]
+  return {left,right,gold:right-120}
+}
+function drag(s){return s.heavy?225:440}
+function coast(s){return s.x+s.v*s.v/(2*drag(s))}
+function launch(s){return s.phase!=='ready'?s:{...s,x:60,v:0,phase:'hold'}}
+function letGo(s){return s.phase!=='hold'?s:{...s,phase:'coast'}}
+function cancel(s){return s.phase!=='hold'?s:{...s,phase:'ready',x:60,v:0}}
+function toggle(s){return s.phase==='ready'?{...s,guide:!s.guide}:s}
+function settle(s){
+  const {left,right,gold}=berth(s)
+  const x=Math.round(s.x + 1e-9)
+  const grade=x<left||x>right?0:x>=gold?2:1
+  const damage=s.damage+ +(grade===0),marks=s.marks+grade
+  const boats=[...s.boats,{grade,x,heavy:s.heavy,left,right,gold}]
+  const phase=damage===2?'lost':boats.length===4?(marks>=5?'won':'lost'):'ready'
+  return {...s,x,v:0,damage,marks,boats,phase,heavy:grade===2}
+}
+function move(s,t){
+  if(!Number.isFinite(t)||t<=0)return s
+  if(s.phase==='hold'){
+    const a=375,cap=275,rise=Math.min(t,(cap-s.v)/a),v=Math.min(cap,s.v+a*rise)
+    const x=s.x+s.v*rise+0.5*a*rise*rise+v*(t-rise)
+    return {...s,v,x:Math.min(1000,x)}
+  }
+  if(s.phase==='coast'){
+    const stop=s.v/drag(s)
+    if(t>=stop-1e-10)return settle({...s,x:coast(s)})
+    return {...s,x:s.x+s.v*t-0.5*drag(s)*t*t,v:s.v-drag(s)*t}
+  }
+  return s
+}
+
+const $=id=>document.getElementById(id)
+let s=ferry(),held=null,stamp=null
+function attr(id,k,v){$(id).setAttribute(k,v)}
+function draw(){
+ const last=s.boats.at(-1),end=['won','lost'].includes(s.phase),port=end?last:berth(s)
+ const {left,right,gold}=port
+ attr('safe','x',left);attr('safe','width',right-left)
+ for(const part of ['bonus','bars'])attr(part,'x',gold)
+ attr('one','x',(left+gold)/2);attr('two','x',gold+60)
+ attr('posts','d','M'+left+' 518H'+right+'M'+left+' 502v124M'+right+' 502v124')
+ const rest=s.phase==='ready',x=rest?60:Math.min(960,s.x)
+ attr('boat','transform','translate('+x+' 0)')
+ const load=end?last.heavy:s.heavy
+ $('extra').style.display=load?'':'none'
+ $('cargo').textContent=(load?'重件':'轻件')+' · '+(end?s.boats.length:s.boats.length+1)+' / 4'
+ const est=rest?60:Math.round(coast(s)+1e-9),aim=Math.min(976,est)
+ $('aim').style.display=s.guide&&!end?'':'none'
+ attr('trail','d','M'+x+' 488H'+aim)
+ attr('pole','d','M'+aim+' 456V528')
+ attr('pin','d','M'+aim+' 433l24 24 -24 24 -24 -24Z')
+ attr('pin','fill',est<left||est>right?'#243646':est>=gold?'#dc5c15':'#058367')
+ $('plot').textContent=end?'停在 '+Math.round(last.x):rest?'预报'+(s.guide?'开启':'关闭'):s.guide?'预停 '+Math.round(est):'船位 '+Math.round(s.x)
+}
+function render(){
+  draw()
+  const n=s.boats.length,last=s.boats.at(-1),live=s.phase==='ready',end=['won','lost'].includes(s.phase)
+  $('issue').textContent='02  /  线 0'+(s.day+1)
+  $('marks').textContent=s.marks+' / 5 枚邮戳'
+  $('life').textContent='船损 '+s.damage+' / 2'
+  $('history').innerHTML=[0,1,2,3].map((_,i)=>{
+    const a=s.boats[i]
+    return a?'<span class="used '+['miss','','double'][a.grade]+'">'+['失手','+1','+2'][a.grade]+'<br>'+Math.round(a.x)+'</span>':'<span>第 '+(i+1)+' 趟<br>—</span>'
+  }).join('')
+  $('mode').textContent=s.guide?'开':'关';$('guide').disabled=!live
+  $('guide').setAttribute('aria-pressed',s.guide)
+  $('helm').className='primary'+(s.phase==='hold'?' held':s.phase==='coast'?' busy':'')
+  $('helm').textContent=end?'再跑同一线':live?'按住启航':s.phase==='hold'?'松手 · 滑行靠岸':'滑行中…'
+  $('report').dataset.phase=s.phase
+  const {left,right,gold}=berth(s)
+  let h=(s.heavy?'重件要早松手':'按住加速，松手滑行'),p=s.guide?'按住到菱形进入橙区再松手，首趟就能拿两枚。':'落点线已关。看船身位置，在目标前松手。'
+  const reason=last?(last.x<last.left?'早了 '+Math.ceil(last.left-last.x):last.x>last.right?'晚了 '+Math.ceil(last.x-last.right):'收下 '+last.grade+' 枚'):''
+  if(end){
+    h=s.phase==='won'?'送达！收齐 '+s.marks+' 枚':s.damage===2?'船损两次 · 停航':'错过末班 · 还缺 '+(5-s.marks)+' 枚'
+    p='末趟'+reason+'。'+(s.phase==='won'?(s.guide?'关掉落点线，试试凭船速判断。':'不用预报也送到了。换条航线吧。'):s.damage===2?'先瞄绿区中央，稳住再追橙区。':'至少有一趟要进橙区，空过一趟就得两次进橙。')
+  }else{
+    if(n){h=reason+' · '+(s.heavy?'重件提前松':'下一趟轻件');p=s.heavy?'满速比轻船多滑约 82 格。':last.grade===0?'让船心停进码头。':'轻件滑行较短。'}
+    if(s.phase==='hold'){h=s.guide?'看菱形，入区就松手':'看船位，入区前松手';p=s.heavy?'重件满速多滑约 82 格。':'轻件满速滑约 86 格。'}
+    if(s.phase==='coast'){h='正在滑行';p='靠稳后结算。'}
+    p+=' 绿 '+left+'–'+(gold-1)+'，橙 '+gold+'–'+right+'。'
+  }
+  $('headline').textContent=h;$('explain').textContent=p
+}
+function advance(now){
+  if(stamp!==null&&now>=stamp){
+    const prev=s.phase
+    s=move(s,(now-stamp)/1000);stamp=now
+    if(prev!==s.phase){stamp=null;render()}else draw()
+  }
+}
+function frame(){advance(performance.now());requestAnimationFrame(frame)}
+function start(id){
+  if(held!==null||s.phase==='coast')return
+  if(s.phase==='lost'||s.phase==='won'){reset(0);return}
+  if(s.phase!=='ready')return
+  held=id;s=launch(s);stamp=performance.now();render()
+}
+function stop(id,abort=false){
+  if(held!==id||id===null)return
+  advance(performance.now());held=null;s=abort?cancel(s):letGo(s)
+  if(abort)stamp=null
+  render()
+}
+function reset(change){stamp=held=null;s=ferry((s.day+change)%4,s.guide);render()}
+const key=$('helm')
+key.addEventListener('pointerdown',e=>{
+  if(e.button||!e.isPrimary||held!==null)return
+  e.preventDefault()
+  if(e.isTrusted)key.setPointerCapture(e.pointerId)
+  start(e.pointerId)
+})
+window.addEventListener('pointerup',e=>stop(e.pointerId))
+for(const evt of ['pointercancel','lostpointercapture'])key.addEventListener(evt,e=>stop(e.pointerId,true))
+key.addEventListener('contextmenu',e=>e.preventDefault())
+key.addEventListener('click',e=>{if(e.detail===0){if(held==='click')stop('click');else start('click')}})
+window.addEventListener('blur',()=>stop(held,true))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop(held,true)})
+$('reset').onclick=()=>reset(0)
+$('next').onclick=()=>reset(1)
+$('guide').onclick=()=>{s=toggle(s);render()}
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.code==='Space'){
+    e.preventDefault();if(!e.repeat)start('space')
+  }else if(!e.repeat){
+    if(e.code==='Escape')stop(held,true)
+    if(e.code==='KeyR')reset(0)
+    if(e.code==='KeyN')reset(1)
+    if(e.code==='KeyG')$('guide').click()
+  }
+})
+window.addEventListener('keyup',e=>{if(e.code==='Space')stop('space')})
+render();requestAnimationFrame(frame)
+</script></body></html>

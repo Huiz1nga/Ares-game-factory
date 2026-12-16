@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "repo": "Mugen87/yuka",
+      "commit": "10591304811222d6856020d5de129b39ef43b58d",
+      "commitUrl": "https://github.com/Mugen87/yuka/commit/10591304811222d6856020d5de129b39ef43b58d",
+      "committed": "2023-01-16T11:09:21.000+01:00",
+      "by": [
+        "Mugen87"
+      ],
+      "author": "Yuka authors",
+      "engine": "Web",
+      "kind": "转向库与到达演示",
+      "license": "MIT",
+      "licenseScope": "只核 Yuka 转向逻辑及参数。演示依赖、渲染资源与第三方内容另核，素材不移植。",
+      "licenseProof": {
+        "kind": "license",
+        "path": "LICENSE",
+        "url": "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/LICENSE",
+        "links": [
+          "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/LICENSE#L1-L21"
+        ],
+        "http": 200,
+        "lines": 21,
+        "bytes": 1072,
+        "sha256": "2b75427a84abb4a68e331d02d14f61ba7405c0e0bbab2aea8d6afe3803580d83",
+        "blob": "ae665aadbb9b0cd884d8d72556dce0689db9a611"
+      },
+      "tags": [
+        "第三人称",
+        "到站减速",
+        "到达容差",
+        "速度上限"
+      ],
+      "lessons": [
+        {
+          "id": "arrival",
+          "principle": "把接近目标时的减速和停稳判定分开。接近时降低期望速度，进入范围后仍要检查实际速度。",
+          "parameter": "ArriveBehavior 默认 deceleration=3，tolerance=0 世界单位。示例传 2.5 与 0.1。容差外以距离除以前项并受 maxSpeed 封顶，容差内期望速度为 0。基础 maxSpeed=1 世界单位/秒，Time.getDelta() 以秒计。",
+          "units": "deceleration 按距离除以速度推得为时间尺度，示例中相当于 2.5 秒。名称不能按减速度读。tolerance 为世界单位，未指定米。",
+          "risk": "这是自动转向。期望速度与当前速度的差用于转向，之后还要积分，进入半径不能直接算停稳。手动移动持续给方向时不要强制吸附。",
+          "experiment": "固定相同目标，分别看第一次进圈与最终停下的位置。只在速度足够低且人还在圈内时亮交互。",
+          "use": "第三人称任务点、同伴自动到位；仅把到达检查转到手动模式。",
+          "path": "src/steering/behaviors/ArriveBehavior.js",
+          "url": "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/behaviors/ArriveBehavior.js#L19-L23",
+          "blob": "a51e7c1d388cf8e58d006c9064539bf80a18124c",
+          "files": [
+            {
+              "kind": "source",
+              "path": "src/steering/behaviors/ArriveBehavior.js",
+              "url": "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/behaviors/ArriveBehavior.js",
+              "links": [
+                "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/behaviors/ArriveBehavior.js#L19-L23",
+                "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/behaviors/ArriveBehavior.js#L60-L88"
+              ],
+              "http": 200,
+              "lines": 127,
+              "bytes": 3007,
+              "sha256": "c3b687534ba7f8a17f3d2991317deb419322e14a091ac77bab2b0f38aab4b31f",
+              "blob": "a51e7c1d388cf8e58d006c9064539bf80a18124c"
+            },
+            {
+              "kind": "source",
+              "path": "src/steering/Vehicle.js",
+              "url": "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/Vehicle.js",
+              "links": [
+                "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/Vehicle.js#L31-L42",
+                "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/Vehicle.js#L66-L92"
+              ],
+              "http": 200,
+              "lines": 180,
+              "bytes": 4057,
+              "sha256": "d6300be887cc7d20ce247ee4448d82e9caa02584350159dc63c5d35d104b1e28",
+              "blob": "d6f724a911d4ede76fcf71cc8d92bfe86677e087"
+            },
+            {
+              "kind": "source",
+              "path": "src/core/MovingEntity.js",
+              "url": "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/core/MovingEntity.js",
+              "links": [
+                "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/core/MovingEntity.js#L29-L33",
+                "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/core/MovingEntity.js#L52-L63"
+              ],
+              "http": 200,
+              "lines": 144,
+              "bytes": 2692,
+              "sha256": "2914f33242918b765f1b073363deabf7431c4a4d151fbf159ea78e7e059e15bb",
+              "blob": "d76a0f90ef43a74f40e7fe19a67dc8ae6fe26b3f"
+            },
+            {
+              "kind": "source",
+              "path": "src/core/Time.js",
+              "url": "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/core/Time.js",
+              "links": [
+                "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/core/Time.js#L82-L90"
+              ],
+              "http": 200,
+              "lines": 215,
+              "bytes": 3649,
+              "sha256": "c90b1f8959ddd10a7f5255d9451520a4218a8e2fdd877b343b340caeda513932",
+              "blob": "bd71387765f39a0b8f9e31f3fe854eeb6d9071ab"
+            },
+            {
+              "kind": "example",
+              "path": "examples/steering/arrive/index.html",
+              "url": "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/examples/steering/arrive/index.html",
+              "links": [
+                "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/examples/steering/arrive/index.html#L76-L85",
+                "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/examples/steering/arrive/index.html#L107-L109"
+              ],
+              "http": 200,
+              "lines": 138,
+              "bytes": 3651,
+              "sha256": "183b2385c44e9e08b4cb7987e7be4538dcd7cef0bd3f0e477ae79e4c12d228b0",
+              "blob": "42a62f07086bd4e018a5f076339dd5ab258c6f9a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Unity-Technologies/CharacterControllerSamples",
+      "commit": "08b0dc9289faf7456c042b39efbf2a9087295411",
+      "commitUrl": "https://github.com/Unity-Technologies/CharacterControllerSamples/commit/08b0dc9289faf7456c042b39efbf2a9087295411",
+      "committed": "2026-08-24T11:50:25.000-04:00",
+      "by": [
+        "Philippe StAmand"
+      ],
+      "author": "Unity Technologies ApS",
+      "engine": "Unity",
+      "kind": "第三人称官方教学样例",
+      "license": "Unity Companion License",
+      "licenseScope": "根许可指定 Unity 依赖项目。只作位置、条件和反例核对，不移植实现、预制体、引擎包或资产到网页。",
+      "licenseProof": {
+        "kind": "license",
+        "path": "LICENSE.md",
+        "url": "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/LICENSE.md",
+        "links": [
+          "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/LICENSE.md#L1-L5"
+        ],
+        "http": 200,
+        "lines": 5,
+        "bytes": 494,
+        "sha256": "06fbe690adad50917e3cfe78a20e60665ef39f08267684c283fb9b80d47bc861",
+        "blob": "15666abce866e6c666a398178fc4fa7704da30ee"
+      },
+      "tags": [
+        "第三人称",
+        "冲刺",
+        "输入生效",
+        "反例"
+      ],
+      "lessons": [
+        {
+          "id": "sprint",
+          "principle": "验冲刺要跟到水平目标速度，再比较相同路线上的实际位移。只看到按键状态还不能判定提速。",
+          "parameter": "GetDefault 给 GroundMaxSpeed=10，地面以长度上限 1 的 MoveVector 乘该值生成目标速度。输入系统读取左 Shift 并写入 Sprint。这个提交的 ThirdPersonCharacterProcessor.cs 未读取 Sprint。教程另建议 SprintSpeedMultiplier=2。",
+          "units": "地面目标上限按场景单位/秒理解，满输入为 10。2 是无量纲教学倍率，未在这条处理路径实装，不能宣称实测速度为 20。",
+          "risk": "只核 Tutorial 地面路径。可序列化参数会改写初值，空中、其他场景和其他系统未覆盖。该样例有许可范围限制。",
+          "experiment": "同一起点、方向、地面与帧数，记录冲刺标志、目标水平速度和实际停点。标志变、其余都不变时回查输入到速度的连接。",
+          "use": "第三人称到站、手动移动功能复验。",
+          "path": "Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterProcessor.cs",
+          "url": "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterProcessor.cs#L138-L142",
+          "blob": "e2804a08c54683e1b7ce4d93c3bba93ff786c62a",
+          "files": [
+            {
+              "kind": "source",
+              "path": "Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterProcessor.cs",
+              "url": "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterProcessor.cs",
+              "links": [
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterProcessor.cs#L138-L142"
+              ],
+              "http": 200,
+              "lines": 308,
+              "bytes": 13714,
+              "sha256": "a811d098ebfc237e2112c9b198d444cab81e9b4e53472b53a54e895225ea1d7c",
+              "blob": "e2804a08c54683e1b7ce4d93c3bba93ff786c62a"
+            },
+            {
+              "kind": "source",
+              "path": "Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterComponent.cs",
+              "url": "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterComponent.cs",
+              "links": [
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterComponent.cs#L13-L16",
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterComponent.cs#L30-L37",
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterComponent.cs#L53"
+              ],
+              "http": 200,
+              "lines": 54,
+              "bytes": 1636,
+              "sha256": "e94714bb96f90cd9abf36e636afdb8a2b566dc925a678b7e8735b002ebb7e73f",
+              "blob": "d671f27a03d6dcfa27a9934a407469492d0d889c"
+            },
+            {
+              "kind": "source",
+              "path": "Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterAuthoring.cs",
+              "url": "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterAuthoring.cs",
+              "links": [
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonCharacterAuthoring.cs#L12-L13"
+              ],
+              "http": 200,
+              "lines": 28,
+              "bytes": 984,
+              "sha256": "5092393cf4f78a79158b342976f3a4367e7c1185d45307f4f5d9c78d8baf5b97",
+              "blob": "3a4eedeba7f1591ba1f2a6491abea1299f3aee7c"
+            },
+            {
+              "kind": "source",
+              "path": "Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonPlayerSystems.cs",
+              "url": "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonPlayerSystems.cs",
+              "links": [
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonPlayerSystems.cs#L42",
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonPlayerSystems.cs#L121-L126",
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/Tutorial/Assets/Scripts/StandardCharacter/ThirdPerson/Scripts/ThirdPersonPlayerSystems.cs#L133-L134"
+              ],
+              "http": 200,
+              "lines": 140,
+              "bytes": 6276,
+              "sha256": "c70069364f8e13823ff498cacc155512661a7385f85009b5407aa70a7bcf5879",
+              "blob": "1527b353ed6198f557d76671dada0cea5da960b9"
+            },
+            {
+              "kind": "guide",
+              "path": "_Documentation/Tutorial/tutorial-sprint.md",
+              "url": "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/_Documentation/Tutorial/tutorial-sprint.md",
+              "links": [
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/_Documentation/Tutorial/tutorial-sprint.md#L86-L92",
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/_Documentation/Tutorial/tutorial-sprint.md#L106-L112",
+                "https://github.com/Unity-Technologies/CharacterControllerSamples/blob/08b0dc9289faf7456c042b39efbf2a9087295411/_Documentation/Tutorial/tutorial-sprint.md#L126"
+              ],
+              "http": 200,
+              "lines": 128,
+              "bytes": 4953,
+              "sha256": "8400d548162cc5ad2f47a70cbba6d35842d45cf4a8385721a54db97b6e496718",
+              "blob": "ea29d4a6ee13eaeed4771b4bc934f92f3a681e35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "paul-mcnamee/2DTopDownCharacterController",
+      "commit": "a4189010b8d428e634f90706a1ee9cfd58a04e46",
+      "commitUrl": "https://github.com/paul-mcnamee/2DTopDownCharacterController/commit/a4189010b8d428e634f90706a1ee9cfd58a04e46",
+      "committed": "2023-10-08T13:37:51.000-06:00",
+      "by": [
+        "paul-mcnamee"
+      ],
+      "author": "Paul McNamee",
+      "engine": "Godot",
+      "kind": "Godot 4 俯视角色移动控制器",
+      "license": "MIT",
+      "licenseScope": "只核控制器脚本。引擎、示例场景、字体、动画和其他内容不取用。",
+      "licenseProof": {
+        "kind": "license",
+        "path": "LICENSE",
+        "url": "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/LICENSE",
+        "links": [
+          "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/LICENSE#L1-L21"
+        ],
+        "http": 200,
+        "lines": 21,
+        "bytes": 1069,
+        "sha256": "f2753db407af317978c8d5501d702c2b0d39936af97bd7566972da4414dde89a",
+        "blob": "3b5216404c0d51fae97f1a5b02edaf4ef3400668"
+      },
+      "tags": [
+        "俯视生存",
+        "移动",
+        "松手",
+        "斜向速度"
+      ],
+      "lessons": [
+        {
+          "id": "axes",
+          "principle": "把轴向和斜向分开验。逐轴限制速度会让斜走更快，按轴扣速也不保证所有方向的停距相等。",
+          "parameter": "MAX_WALK_SPEED=100、MAX_SPRINT_SPEED=200 px/s。ACCELERATION=300、FRICTION=100，按轴随 delta 改变速度。ENABLE_SPRINT 默认 false。开启且触发时 SPRINT_MULTIPLIER=1.5 用于加速项。JOYSTICK_MOVEMENT 默认 false，键盘方向按轴取符号。",
+          "units": "速度为 px/s。脚本注释笼统标为 px/sec，实际把数值乘秒后加减速度，故两个变化率按 px/s² 解释。倍率无量纲。",
+          "risk": "有方向时也会扣摩擦。无冲刺、无碰撞、零重力下，两轴等幅的斜向速度模可为单轴的 √2 倍。上限并非实测巡航速度。",
+          "experiment": "同持续时间比较向右、右上位移，放开后比较滑行。若设计要求各向等速，先把输入长度限制到 1，再测合速度与停距。",
+          "use": "俯视采集或躲避的移动检查，不推定触屏表现。",
+          "path": "addons/2d_top_down_character_controller/2d_top_down_character_controller.gd",
+          "url": "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/addons/2d_top_down_character_controller/2d_top_down_character_controller.gd#L44-L52",
+          "blob": "1fe9918ade3e84a154d5b6efd0f03febb5c0a601",
+          "files": [
+            {
+              "kind": "source",
+              "path": "addons/2d_top_down_character_controller/2d_top_down_character_controller.gd",
+              "url": "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/addons/2d_top_down_character_controller/2d_top_down_character_controller.gd",
+              "links": [
+                "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/addons/2d_top_down_character_controller/2d_top_down_character_controller.gd#L44-L52",
+                "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/addons/2d_top_down_character_controller/2d_top_down_character_controller.gd#L61-L66",
+                "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/addons/2d_top_down_character_controller/2d_top_down_character_controller.gd#L81-L95",
+                "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/addons/2d_top_down_character_controller/2d_top_down_character_controller.gd#L130-L152",
+                "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/addons/2d_top_down_character_controller/2d_top_down_character_controller.gd#L155-L161",
+                "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/addons/2d_top_down_character_controller/2d_top_down_character_controller.gd#L170-L187",
+                "https://github.com/paul-mcnamee/2DTopDownCharacterController/blob/a4189010b8d428e634f90706a1ee9cfd58a04e46/addons/2d_top_down_character_controller/2d_top_down_character_controller.gd#L190-L196"
+              ],
+              "http": 200,
+              "lines": 213,
+              "bytes": 8979,
+              "sha256": "e53b5c8f4973c764351b8f4f4ce96b8b7cfe773477274115766d788312d3cb9a",
+              "blob": "1fe9918ade3e84a154d5b6efd0f03febb5c0a601"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "misbah2121/godot-farming-kit",
+      "commit": "d295f0e7954318321c3b9652fd28c2d4c90cbb83",
+      "commitUrl": "https://github.com/misbah2121/godot-farming-kit/commit/d295f0e7954318321c3b9652fd28c2d4c90cbb83",
+      "committed": "2026-11-18T14:29:28.000+07:00",
+      "by": [
+        "misbah2121",
+        "claude"
+      ],
+      "author": "Misbah Hunnasik",
+      "engine": "Godot",
+      "kind": "种植系统插件与示例作物",
+      "license": "MIT",
+      "licenseScope": "只核田块状态、作物配置字段及取值。独立资源的纹理、图标、场景与展示媒体不取用。",
+      "licenseProof": {
+        "kind": "license",
+        "path": "LICENSE",
+        "url": "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/LICENSE",
+        "links": [
+          "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/LICENSE#L1-L21"
+        ],
+        "http": 200,
+        "lines": 21,
+        "bytes": 1072,
+        "sha256": "057c287ca387ad01e0407a106f48a64b6f4dad6e7667417c6778a99be9c9923b",
+        "blob": "112ed39a85195840a044eca5867530b8f7beaf43"
+      },
+      "tags": [
+        "采收经营",
+        "复收",
+        "浇水",
+        "库存"
+      ],
+      "lessons": [
+        {
+          "id": "regrow",
+          "principle": "成熟看有效生长日。采收后的复收周期与首次生长周期分开计算，给订单预留未浇水日。",
+          "parameter": "番茄示例 grow_days=6、regrow_days=3、yield_min=2、yield_max=3。needs_water 默认 true。收获后生长进度回到 6−3=3。advance_day 先检查季节与浇水再结算，清除水分后才处理 rain。",
+          "units": "前两项为有效生长日，产量为每次采收 2–3 份。sell_price=25 是元数据，未核到成交单位，不折作收入。",
+          "risk": "限定季节适合、无额外催熟、采收后水分按日重新安排。advance_day(true) 最后补水，不能把这次雨追算进正在结算的干日。",
+          "experiment": "同样刚采收的田块，后续结算日按湿湿湿和湿干湿对照。第一组可再收，第二组仍缺 1 个有效日，不能预支产量。",
+          "use": "经营订单临期提示、采收计划与缺货原因。",
+          "path": "addons/farming_kit/core/farm_field.gd",
+          "url": "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/core/farm_field.gd#L302-L318",
+          "blob": "488483c2c23db0fc334facf772896cb5159ef4cc",
+          "files": [
+            {
+              "kind": "source",
+              "path": "addons/farming_kit/core/farm_field.gd",
+              "url": "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/core/farm_field.gd",
+              "links": [
+                "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/core/farm_field.gd#L302-L318",
+                "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/core/farm_field.gd#L355-L375",
+                "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/core/farm_field.gd#L384-L395"
+              ],
+              "http": 200,
+              "lines": 513,
+              "bytes": 15985,
+              "sha256": "f7aacb03cd030058b1771f24b7059fb001a0189b5d0035b323b925da148609b1",
+              "blob": "488483c2c23db0fc334facf772896cb5159ef4cc"
+            },
+            {
+              "kind": "source",
+              "path": "addons/farming_kit/core/farm_crop.gd",
+              "url": "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/core/farm_crop.gd",
+              "links": [
+                "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/core/farm_crop.gd#L18-L28",
+                "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/core/farm_crop.gd#L32-L39",
+                "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/core/farm_crop.gd#L56-L61",
+                "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/core/farm_crop.gd#L76-L80"
+              ],
+              "http": 200,
+              "lines": 92,
+              "bytes": 3679,
+              "sha256": "a8277447721d1c4a75bdfa9b258948c00bb407afbb6f56d651ed24bcc71ed466",
+              "blob": "15c244f4c11a0de772e5b50489bcaa23cfc3e80a"
+            },
+            {
+              "kind": "data",
+              "path": "addons/farming_kit/examples/crops/tomato.tres",
+              "url": "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/examples/crops/tomato.tres",
+              "links": [
+                "https://github.com/misbah2121/godot-farming-kit/blob/d295f0e7954318321c3b9652fd28c2d4c90cbb83/addons/farming_kit/examples/crops/tomato.tres#L16-L23"
+              ],
+              "http": 200,
+              "lines": 23,
+              "bytes": 1187,
+              "sha256": "42bff566db5dbfeb2e2cbcdab2d40d9350ea71d56b673f5cc45ef8de14d39dc3",
+              "blob": "5c157a9fa52125c02c854d5c105270e936ad2944"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

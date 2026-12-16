@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>最后一桨 · 造场挑战实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--sea:#126958;--ink:#102d3b;--paper:#fffef9;--edge:#c7d7d5;--dim:#4b6570;--yellow:#f7cf79;--red:#9b4028;--mint:#d5f3df}
+body{margin:0;background:#edf3ef;color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;padding:22px 18px}
+h1,h2,h3,p{margin:0}
+header{position:relative;isolation:isolate;background:#102d3b;color:white;border-radius:22px;padding:22px 26px;overflow:hidden}
+header svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
+header small{font-weight:bold;color:#ffda8b;letter-spacing:.13em}
+header p{color:#e2f5ee}
+h1{letter-spacing:.06em;font-size:35px;margin:2px 0}
+h2{font-size:19px;line-height:1.5}
+h3{font-size:17px}
+small,footer,.note{font-size:14px;color:var(--dim)}
+strong{font-weight:750}
+button{font:inherit;font-weight:670;color:var(--ink);padding:9px 11px;min-height:44px;line-height:1.4;background:var(--paper);cursor:pointer;touch-action:manipulation;border:1px solid #acc7c3;border-radius:12px}
+button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+button:hover:enabled{outline:2px solid #79b19e}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #de8b2d;outline-offset:2px}
+button:disabled{opacity:.42;cursor:default}
+.card{background:var(--paper);border:1px solid var(--edge);border-radius:18px;padding:18px}
+.grid,.duo,.row,.choice,.step,.tips,.control{display:grid;gap:10px}
+.grid{grid-template-columns:1.03fr 1fr;margin-top:12px;align-items:start}
+.duo{grid-template-columns:1fr 1fr;margin:12px 0}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.choice{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0}
+.choice button{font-size:14px;padding:7px 4px}
+.row,.control{grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.note{margin:6px 0}
+#policyText{min-height:44px}
+.step{grid-template-columns:auto 1fr auto;margin-top:10px;align-items:center}
+.step button{width:44px;font-size:20px}
+.step output{text-align:center;font-size:25px;font-weight:750}
+#ruler{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));align-items:end;gap:3px;height:35px;padding:0 8px;margin-top:7px}
+#ruler i{border-radius:4px 4px 0 0;height:12px;background:#c9d5d5}
+#ruler .clear{height:24px;background:#32977f}
+#ruler .gold{height:30px;background:#e7b039}
+#ruler .wait{height:19px;background:#c16d45}
+#ruler .here{outline:2px solid var(--ink);outline-offset:1px}
+input{width:100%;accent-color:var(--ink);height:32px;margin:0;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.keys button{font-size:14px;padding:8px 2px}
+.keys button[aria-pressed=true]{background:#163e4d}
+article{padding:13px 12px;background:#edf3f2;border-radius:14px;min-width:0}
+article.success{background:#e1f3e7}
+article.fail{background:#fcebe2}
+article b{display:block;font-size:15px}
+article strong{display:block;font-size:23px;color:var(--sea);line-height:1.4;margin:6px 0 3px}
+article.fail strong{color:var(--red)}
+article span{font-size:14px;display:block}
+#verdict{font-size:20px}
+#explain{margin-top:7px}
+.summary{background:#15394a;color:white;border-radius:14px;padding:15px;margin-top:10px}
+.summary h3{color:#ffda8b}
+#reason{margin:13px 0;line-height:1.6}
+#quick{display:none}#cutBadge{padding:4px 9px;background:#ffefc8;border-radius:10px;font-weight:700;font-size:14px;color:#67440c}
+#shortcut{margin-top:12px;border-color:#247563;color:var(--sea);width:100%}
+hr{border:0;border-top:1px solid var(--edge);margin:15px 0}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding:9px 0}
+.tips{grid-template-columns:repeat(3,1fr)}
+.tips b{display:block;color:var(--sea);font-size:24px}
+footer{text-align:center;margin:12px 0 0}
+@media(max-width:850px){.choice{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}header svg{right:-54px}}
+@media(max-width:700px){#quick{display:block;margin-top:9px;border-radius:9px;padding:8px 10px;font-weight:700;font-size:14px;background:#e1f3e7;color:var(--sea)}#quick.fail{background:#fcebe2;color:var(--red)}main{padding:10px}.grid{grid-template-columns:1fr}.card{padding:13px}header{padding:16px;height:146px}header p{font-size:14px;max-width:60%}header svg{right:-38px;height:87%;mask-image:linear-gradient(90deg,transparent 20%,#000 64%)}h1{font-size:28px}h2{font-size:18px}.choice,.keys{grid-template-columns:repeat(4,minmax(0,1fr))}.choice button,.keys button{font-size:13px;padding:7px 1px}.note{font-size:13px}#policyText{min-height:0}.summary{padding:12px}article{padding:10px}article strong{font-size:20px}.tips b{font-size:21px}}
+@media(max-width:365px){.choice button,.keys button{font-size:12px}header svg{right:-32px;height:75%}header{padding:13px}header p{max-width:58%}.duo{gap:7px}article b{font-size:13px}article span{font-size:13px}article strong{font-size:18px}.row button,.control button{font-size:14px}}
+</style>
+<main>
+<header><small>造场 · 双桨灯会</small><h1>最后一桨</h1><p>两桨连中点亮首灯。<br>最后挥出的桨算不算？</p>
+<svg viewBox="0 0 472 162" aria-hidden="true">
+<defs><linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#234b57"/><stop offset="1" stop-color="#107669"/></linearGradient><linearGradient id="edge"><stop stop-color="#102d3b"/><stop offset="1" stop-color="#102d3b" stop-opacity="0"/></linearGradient></defs>
+<circle cx="344" cy="55" r="42" fill="#ffe2a4"/>
+<path d="M0 107 93 48 177 86 248 27 351 110 434 39 472 58V115H0Z" fill="#285362"/>
+<path d="m224 47 24-20 27 22-15-4-9 8-7-14Z" fill="#c2ebde"/>
+<path d="M0 118 93 86 164 110 296 67 352 94 438 75 472 84V130H0Z" fill="#173f4b"/>
+<path d="M0 106H472V162H0Z" fill="url(#river)"/>
+<path d="M309 106H399L325 114H355V118H276L362 109H309Z" fill="#ffd282"/>
+<g fill="#ffe3aa"><circle cx="190" cy="27" r="2"/><circle cx="97" cy="22" r="2"/><circle cx="408" cy="35" r="1.8"/><circle cx="261" cy="10" r="1.5"/></g>
+<path d="M131 128H185M332 144H433M114 151H237M284 153H340M399 116H446" stroke="#84cbbb" stroke-width="2" stroke-linecap="round"/>
+<path d="M162 113Q210 125 298 112L277 136H188Z" fill="#0b2636"/>
+<path d="M182 125 285 124 280 130H188Z" fill="#e78656"/>
+<path d="M213 95 176 141M263 97 236 141" stroke="#efc380" stroke-width="5" stroke-linecap="round"/>
+<g id="lamp"><path d="M385 108V42M358 42H403" fill="none" stroke="#153041" stroke-width="5"/>
+<path d="M362 42V58" stroke="#ffc879" stroke-width="2"/>
+<rect id="glow" x="345" y="54" width="34" height="39" rx="13" fill="#ffb647"/>
+<path d="M354 54H370M354 94H370M362 94V101" stroke="#ff9159" stroke-width="4"/>
+<path id="shine" d="M362 62V84M352 73H372" stroke="#fff2b4" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M0 0H180V162H0Z" fill="url(#edge)"/>
+</svg></header>
+<div class="grid">
+<section class="card">
+<div class="line"><h2>什么时候关门？</h2><span id="cutBadge"></span></div>
+<div class="choice" id="policy"></div>
+<p class="note" id="policyText"></p>
+<hr>
+<h2>把第二桨放在第几步？</h2>
+<p class="note">第一桨固定在第 27 步。每秒 60 步，点加减或拖动滑杆改变第二桨。</p>
+<div class="step"><button id="minus" aria-label="提前一步">−</button><output id="number" for="time"></output><button id="plus" aria-label="晚一步">+</button></div>
+<div id="ruler" aria-hidden="true"></div>
+<input type="range" min="33" max="49" value="46" step="1" id="time" aria-label="第二桨按下步数">
+<div class="scale"><span>33 步</span><span>绿为点亮 · 金为双金心</span><span>49 步</span></div>
+<div class="keys" id="input">
+<button data-mode="0">两次点按</button><button data-mode="1">完全不按</button><button data-mode="2">持续按住</button><button data-mode="3">只按休息</button></div>
+<div class="note" id="controlNote"></div><output id="quick" for="time"></output>
+</section>
+<section class="card">
+<h2>能刷新原成绩吗？</h2>
+<div class="control"><button data-rank="0">金心优先</button><button data-rank="1">只比用时</button></div>
+<p class="note" id="ranking"></p>
+<div class="duo"><article id="a"></article><article id="b"></article></div>
+<div class="summary" aria-live="polite"><h3 id="verdict"></h3><p id="explain"></p></div>
+<p id="reason"></p>
+<button id="shortcut">试一条更快但少了金心的路线</button>
+</section>
+</div>
+<details class="card">
+<summary>换种手感，等 4 步还够吗？</summary>
+<p>把第二桨都放在各自最后一个可输入步，三种手感各测 30 组。以下是首灯被正确认出的组数。</p>
+<div class="tips"><div><b>30 / 90</b>立即停</div><div><b>60 / 90</b>固定等 4 步</div><div><b>90 / 90</b>等桨落地</div></div>
+<p class="note">灵敏、平顺、厚重的起手分别为 0、4、9 步。等待只允许已经挥出的桨落下。晚一步才按不会补收。即使桨已挥出，落点不对仍会失败。</p>
+</details>
+<footer>本机合成演练 · 种子 822 · 平顺手感 · 原引擎预先复算<br>本页查看有限对照，无真实好友、账号或网络排名。</footer>
+</main>
+<script>
+'use strict'
+const data={"columnNames":["ok","reason","finish","extra","pendingAtCut","perfect","energy","strokes","contacts","opened"],"reference":[27,44],"first":27,"values":[33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49],"policies":[{"deadline":46,"settle":0,"title":"立即停","a":[false,"still-pending",null,0,2,null,7,1,2,2],"rows":[{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[true,"lit",41,0,0,1,6,2,2,2],"byOrder":["unranked","unranked"]},{"b":[true,"lit",42,0,0,1,6,2,2,2],"byOrder":["unranked","unranked"]},{"b":[true,"lit",43,0,0,1,6,2,2,2],"byOrder":["unranked","unranked"]},{"b":[true,"lit",44,0,0,1,6,2,2,2],"byOrder":["unranked","unranked"]},{"b":[true,"lit",45,0,0,1,6,2,2,2],"byOrder":["unranked","unranked"]},{"b":[true,"lit",46,0,0,1,6,2,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"still-pending",null,0,1,null,7,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"still-pending",null,0,2,null,7,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"still-pending",null,0,3,null,7,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"still-pending",null,0,4,null,7,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"empty",null,0,0,null,7,0,0,0],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"no-stroke",null,0,0,null,7,0,1,0],"byOrder":["unranked","unranked"]}]},{"deadline":46,"settle":3,"title":"等 3 步","a":[true,"lit",48,2,2,2,7,2,2,2],"rows":[{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[true,"lit",41,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",42,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",43,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",44,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",45,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",46,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",47,1,1,2,7,2,2,2],"byOrder":["new-best","new-best"]},{"b":[true,"lit",48,2,2,2,7,2,2,2],"byOrder":["tie","tie"]},{"b":[true,"lit",49,3,3,2,7,2,2,2],"byOrder":["kept","kept"]},{"b":[false,"still-pending",null,3,4,null,7,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"empty",null,0,0,null,7,0,0,0],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"no-stroke",null,0,0,null,7,0,1,0],"byOrder":["unranked","unranked"]}]},{"deadline":46,"settle":4,"title":"等 4 步","a":[true,"lit",48,2,2,2,7,2,2,2],"rows":[{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[true,"lit",41,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",42,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",43,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",44,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",45,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",46,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",47,1,1,2,7,2,2,2],"byOrder":["new-best","new-best"]},{"b":[true,"lit",48,2,2,2,7,2,2,2],"byOrder":["tie","tie"]},{"b":[true,"lit",49,3,3,2,7,2,2,2],"byOrder":["kept","kept"]},{"b":[true,"lit",50,4,4,2,7,2,2,2],"byOrder":["kept","kept"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"empty",null,0,0,null,7,0,0,0],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"no-stroke",null,0,0,null,7,0,1,0],"byOrder":["unranked","unranked"]}]},{"deadline":47,"settle":4,"title":"晚关 1 步","a":[true,"lit",48,1,1,2,7,2,2,2],"rows":[{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[false,"missed",null,0,0,null,5,1,2,2],"byOrder":["unranked","unranked"]},{"b":[true,"lit",41,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",42,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",43,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",44,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",45,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",46,0,0,1,6,2,2,2],"byOrder":["kept","new-best"]},{"b":[true,"lit",47,0,0,2,7,2,2,2],"byOrder":["new-best","new-best"]},{"b":[true,"lit",48,1,1,2,7,2,2,2],"byOrder":["tie","tie"]},{"b":[true,"lit",49,2,2,2,7,2,2,2],"byOrder":["kept","kept"]},{"b":[true,"lit",50,3,3,2,7,2,2,2],"byOrder":["kept","kept"]},{"b":[true,"lit",51,4,4,2,7,2,2,2],"byOrder":["kept","kept"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"empty",null,0,0,null,7,0,0,0],"byOrder":["unranked","unranked"]},{"b":[false,"not-linked",null,0,0,null,7,1,1,1],"byOrder":["unranked","unranked"]},{"b":[false,"no-stroke",null,0,0,null,7,0,1,0],"byOrder":["unranked","unranked"]}]}]}
+const el=id=>document.getElementById(id)
+const put=(k,v)=>el(k).textContent=v
+let policy=2,mode=0,rank=0
+const inputNotes=['金心是正中目标的好桨。褐色表示出手了，但结算太早。','两次都不按。走过时间不会自动点亮。','从第 27 步一直按到关门。没有松开重按，就没有第二桨。','第 1 步只按休息键。换手不算划中。']
+const labels={'lit':'点亮','empty':'没有输入','missed':'划偏了','still-pending':'还没落桨','not-linked':'少一桨','no-stroke':'没有划桨'}
+const verdicts={'new-best':'刷新原成绩','kept':'保留原成绩','tie':'两次打平','unranked':'暂不比较名次'}
+const read=row=>Object.fromEntries(data.columnNames.map((k,i)=>[k,row[i]]))
+el('policy').innerHTML=data.policies.map((p,i)=>'<button data-policy="'+i+'">'+p.title+'</button>').join('')
+function card(id,title,who,r){
+  el(id).className=r.ok?'success':'fail'
+  el(id).innerHTML='<b>'+title+'</b><span>'+who+'</span><strong>'+(r.ok?r.finish+' 步亮灯':labels[r.reason])+'</strong><span>'+(r.ok?'金心 '+r.perfect+' 次 <span style="display:inline-block">'+(r.finish/60).toFixed(3)+' 秒</span>':'划中 '+r.strokes+' 桨')+'</span>'
+}
+function render(){
+  const p=data.policies[policy],n=+el('time').value
+  const row=p.rows[mode?16+mode:n-33],a=read(p.a),b=read(row.b),v=row.byOrder[rank]
+  for(const k of ['policy','mode','rank'])for(const btn of document.querySelectorAll('[data-'+k+']'))btn.setAttribute('aria-pressed',String(+btn.dataset[k]==={policy,mode,rank}[k]))
+  put('cutBadge','收键到第 '+p.deadline+' 步')
+  put('policyText',policy===0?'第 46 步收完按键就停。还没落下的这一桨来不及结算。':(policy===3?'改为收键到第 47 步。':'第 46 步之后不再收按键。')+'只给已挥出的桨最多 '+p.settle+' 步落地。')
+  put('number',mode?['','没有动作','从 27 步按住','只休息'][mode]:'第 '+n+' 步')
+  put('controlNote',inputNotes[mode])
+  el('minus').disabled=!mode&&n===33;el('plus').disabled=!mode&&n===49
+  el('ruler').innerHTML=p.rows.slice(0,17).map((arr,i)=>{
+    const x=read(arr.b),kind=x.ok?x.perfect===2?'gold':'clear':x.pendingAtCut?'wait':''
+    return '<i class="'+kind+(!mode&&n===33+i?' here':'')+'"></i>'
+  }).join('')
+  put('ranking',rank?'两次都点亮后，谁更早亮灯谁赢。相同则保留原记录。':'两次都点亮后，先比金心次数，再比谁更快。打平保留原记录。')
+  card('a','原成绩','第 27、44 步按',a)
+  card('b','这一次',mode?['','全程松开','第 27 步起按住','第 1 步休息'][mode]:'第 27、'+n+' 步按',b)
+  el('glow').setAttribute('fill',b.ok?'#ffb647':'#748493')
+  el('shine').setAttribute('stroke',b.ok?'#fff2b4':'#9db1ae')
+  put('verdict',verdicts[v])
+  put('quick',(b.ok?b.finish+' 步亮灯':labels[b.reason])+' · '+verdicts[v])
+  el('quick').className=b.ok?'':'fail'
+  put('explain',v==='unranked'?(!a.ok?'原成绩在这套规则下也没亮灯。':'这一次没点亮，不会覆盖原成绩。'):
+    (rank===0&&a.perfect!==b.perfect?'这一次金心少 '+(a.perfect-b.perfect)+' 次。':'')+
+    (b.finish===a.finish?'两船同时亮灯。':'这一次'+(b.finish<a.finish?'快':'慢')+Math.abs(b.finish-a.finish)+' 步。'))
+  put('reason',mode?['','双方都要点亮首灯才会比较名次。','持续按住只记一次起手，还需要再按一次。','休息可以换手，但没有形成两次连续命中。'][mode]:n>p.deadline?'第二桨按得晚了。收键后只等已挥出的桨，这次新按键不会生效。':
+    b.reason==='missed'?'两桨都出手了，但第二桨没划进目标。等待不能把失误变成命中。':
+    b.pendingAtCut?'关门时还差 '+b.pendingAtCut+' 步落桨。实际等了 '+b.extra+' 步，'+(b.ok?'这桨已落地，按亮灯时刻记成绩。':'这桨仍没落地，不能先算成功。'):
+    '第二桨在关门前或关门时已落地，没有使用额外等待。')
+}
+function frame(n){mode=0;el('time').value=String(n);render()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b||b.disabled)return
+ const d=b.dataset
+ if(d.policy!==undefined)policy=+d.policy
+ if(d.mode!==undefined)mode=+d.mode
+ if(d.rank!==undefined)rank=+d.rank
+ if(b.id==='minus'||b.id==='plus')return frame(+el('time').value+(b.id==='minus'?-1:1))
+ if(b.id==='shortcut'){policy=2;rank=0;return frame(37)}
+ render()
+})
+el('time').addEventListener('input',()=>frame(el('time').value))
+render()
+</script></html>

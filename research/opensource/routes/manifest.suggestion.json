@@ -1,0 +1,74 @@
+{
+  "status": "proposal-only",
+  "source": "research/opensource/routes",
+  "entries": [
+    {
+      "id": "route-bridge",
+      "engineHints": [
+        "construct/sweep",
+        "expedition/sweep",
+        "traverse"
+      ],
+      "name": "拆桥货栈",
+      "singleFile": "../routes/bridge.html",
+      "decision": "保留便桥或拆桥扩舱",
+      "step": "单页直达。比较同样装满走快路，换成 7 格油看优劣是否反转。",
+      "effect": "回程油耗与交货量",
+      "defaults": [
+        "4 币",
+        "0 币"
+      ],
+      "changed": [
+        "4 币",
+        "12 币"
+      ]
+    },
+    {
+      "id": "route-night",
+      "engineHints": [
+        "workshop",
+        "idle",
+        "dispatch/switch"
+      ],
+      "name": "月光奶铺",
+      "singleFile": "../routes/night.html",
+      "decision": "买奶前占格装冰或保留空间",
+      "step": "单页直达。选炎夜或凉夜，保持买满和全部煮汤。",
+      "effect": "夜间可做的菜与现金",
+      "defaults": [
+        "10 币",
+        "6 币"
+      ],
+      "changed": [
+        "10 币",
+        "12 币"
+      ]
+    },
+    {
+      "id": "route-signal",
+      "engineHints": [
+        "quest",
+        "story/pulse",
+        "dispatch/pulse"
+      ],
+      "name": "云港双铃",
+      "singleFile": "../routes/signal.html",
+      "decision": "呼叫伙伴或独自出发",
+      "step": "单页直达。统一顺接小件、优先重单，把关门时间由第 4 拍改成第 3 拍。",
+      "effect": "按时到岗人数与可交订单",
+      "defaults": [
+        "11 分",
+        "7 分"
+      ],
+      "changed": [
+        "2 分",
+        "7 分"
+      ]
+    }
+  ],
+  "notes": [
+    "仅供总控挑选，不更新旧页和旧清单。每项只需复制 singleFile 指向的一个 HTML。",
+    "均为新单页，不能按旧版五册的顶部页签处理。建议使用路径字段直达。",
+    "建议只按相似决策排序，不声明生产组件支持页面全部规则。"
+  ]
+}

@@ -1,0 +1,1621 @@
+{
+  "date": "2026-12-15",
+  "base": "d82e151",
+  "dedup": {
+    "prior": 310,
+    "new": 29,
+    "total": 339
+  },
+  "scope": "仅核公开仓固定版本源码、说明与许可正文。observed 记录分支事实，check 为本地设计的反证输入，未运行原仓。只取机制，未引入上游代码和资产。图片、角色、音频、字体、依赖与引擎条款不推定随根许可授权。",
+  "candidates": [
+    {
+      "id": "split",
+      "axis": "store",
+      "kind": "component",
+      "engine": "Godot",
+      "source": "openclawaimac/godot-factory-core-lite",
+      "owner": "openclawaimac",
+      "aliases": [],
+      "version": "01700421d5a043fb0708a1209b87836790a38991",
+      "url": "https://github.com/openclawaimac/godot-factory-core-lite/blob/01700421d5a043fb0708a1209b87836790a38991/addons/factory_core/nodes/factory_splitter.gd#L11-L26",
+      "symbol": "try_accept / tick",
+      "observed": "分流节点只暂存一件，推出失败则保留并标记阻塞。",
+      "check": "下游堵住再连续送两件，检验第二件被拒，疏通后第一件仍能输出。",
+      "limit": "只计 Lite 节点，未使用商业版或演示素材。",
+      "files": [
+        {
+          "http": 200,
+          "path": "addons/factory_core/nodes/factory_splitter.gd",
+          "lines": 35,
+          "sha256": "6acb8a31f50ba43c2f216220a6b1e9ac24ceca01b0603602312de6f83ffe4638",
+          "url": "https://github.com/openclawaimac/godot-factory-core-lite/blob/01700421d5a043fb0708a1209b87836790a38991/addons/factory_core/nodes/factory_splitter.gd",
+          "ranges": "11-26",
+          "links": [
+            "https://github.com/openclawaimac/godot-factory-core-lite/blob/01700421d5a043fb0708a1209b87836790a38991/addons/factory_core/nodes/factory_splitter.gd#L11-L26"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 110,
+        "sha256": "b767feaa4329e4461fc400ee4533666106458cffdac24e6a29d5d90cfbd6cebb",
+        "url": "https://github.com/openclawaimac/godot-factory-core-lite/blob/01700421d5a043fb0708a1209b87836790a38991/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/openclawaimac/godot-factory-core-lite/blob/01700421d5a043fb0708a1209b87836790a38991/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "97212522d6713ce78b7c20097efc03bdfd5452f0cdf53757b1f792a97caf2aa7",
+          "url": "https://github.com/openclawaimac/godot-factory-core-lite/blob/01700421d5a043fb0708a1209b87836790a38991/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/openclawaimac/godot-factory-core-lite/blob/01700421d5a043fb0708a1209b87836790a38991/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kiln",
+      "axis": "store",
+      "kind": "game",
+      "engine": "Godot",
+      "source": "chandanritvik/factory-game",
+      "owner": "chandanritvik",
+      "aliases": [],
+      "version": "7d0374433a08eec31ab996f61b5d564127741470",
+      "url": "https://github.com/chandanritvik/factory-game/blob/7d0374433a08eec31ab996f61b5d564127741470/scripts/factory_sim.gd#L290-L314",
+      "symbol": "_update_furnace",
+      "observed": "断电暂停，缺矿清进度，出口满则卡在一个生产周期。成功出货才扣矿。",
+      "check": "完成前断电、取矿、堵出口分别试一次，比较恢复后的进度和耗料。",
+      "limit": "仅熔炉分支，秒数由建筑定义给出。",
+      "files": [
+        {
+          "http": 200,
+          "path": "scripts/factory_sim.gd",
+          "lines": 514,
+          "sha256": "9dc605f784092db06eba7191c8390f3e6ec2b509266a856dc05fee7a2c69723c",
+          "url": "https://github.com/chandanritvik/factory-game/blob/7d0374433a08eec31ab996f61b5d564127741470/scripts/factory_sim.gd",
+          "ranges": "290-314",
+          "links": [
+            "https://github.com/chandanritvik/factory-game/blob/7d0374433a08eec31ab996f61b5d564127741470/scripts/factory_sim.gd#L290-L314"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 98,
+        "sha256": "f580ff81a708af81f3812c2f189c1d2e5cf5c2fb9a6085438156e965f1d4deb6",
+        "url": "https://github.com/chandanritvik/factory-game/blob/7d0374433a08eec31ab996f61b5d564127741470/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/chandanritvik/factory-game/blob/7d0374433a08eec31ab996f61b5d564127741470/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "ced28402e2da551905f35bae6a383142a8130e9f833ffff014edc27ce6de16b8",
+          "url": "https://github.com/chandanritvik/factory-game/blob/7d0374433a08eec31ab996f61b5d564127741470/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/chandanritvik/factory-game/blob/7d0374433a08eec31ab996f61b5d564127741470/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "arm",
+      "axis": "store",
+      "kind": "game",
+      "engine": "Godot",
+      "source": "rlwq/FlowControl",
+      "owner": "rlwq",
+      "aliases": [],
+      "version": "045e0b2043deb3dddd03450840f11c69f8751a0a",
+      "url": "https://github.com/rlwq/FlowControl/blob/045e0b2043deb3dddd03450840f11c69f8751a0a/FlowControlBusiness/Machines/Manipulator.cs#L21-L26",
+      "symbol": "Manipulator.Tick",
+      "observed": "半圈门槛 10 进度单位，每次更新加收到的供电量。拿到一件才转送，送出后才返回。",
+      "check": "供电量从 1 减至 0.5，比较半圈的累积更新数，再堵住下游验证没有重复取料。",
+      "limit": "进度更新次数不含状态切换开销。",
+      "files": [
+        {
+          "http": 200,
+          "path": "FlowControlBusiness/Machines/Manipulator.cs",
+          "lines": 73,
+          "sha256": "45059619166acc7f61f9c647958f34b506832e3099a2a4fbd9129c21ebda28ce",
+          "url": "https://github.com/rlwq/FlowControl/blob/045e0b2043deb3dddd03450840f11c69f8751a0a/FlowControlBusiness/Machines/Manipulator.cs",
+          "ranges": "21-26,39-67",
+          "links": [
+            "https://github.com/rlwq/FlowControl/blob/045e0b2043deb3dddd03450840f11c69f8751a0a/FlowControlBusiness/Machines/Manipulator.cs#L21-L26",
+            "https://github.com/rlwq/FlowControl/blob/045e0b2043deb3dddd03450840f11c69f8751a0a/FlowControlBusiness/Machines/Manipulator.cs#L39-L67"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 42,
+        "sha256": "943721b8f0aef12bbd902c156f81f53d9e041687bbac4bee9ddf8a59e57eb7f2",
+        "url": "https://github.com/rlwq/FlowControl/blob/045e0b2043deb3dddd03450840f11c69f8751a0a/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/rlwq/FlowControl/blob/045e0b2043deb3dddd03450840f11c69f8751a0a/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 22,
+          "sha256": "e841d32b6879cc612187acd0fb010b10bcc73fd68a80cf2819db8a9210f3dbdd",
+          "url": "https://github.com/rlwq/FlowControl/blob/045e0b2043deb3dddd03450840f11c69f8751a0a/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/rlwq/FlowControl/blob/045e0b2043deb3dddd03450840f11c69f8751a0a/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "slots",
+      "axis": "store",
+      "kind": "game",
+      "engine": "Web",
+      "source": "zerone0x/beltworks",
+      "owner": "zerone0x",
+      "aliases": [],
+      "version": "93c41c20ccccbba304b1e445109251a6171a2187",
+      "url": "https://github.com/zerone0x/beltworks/blob/93c41c20ccccbba304b1e445109251a6171a2187/src/sim/inventory.ts#L14",
+      "symbol": "spaceFor",
+      "observed": "玩家库存常量 40 格。可容件数按空格的整叠容量加同种物品余量计算。",
+      "check": "合成叠上限 5，空一格且同种已有 3 件，空位为 7 件。换作异种只剩 5 件。",
+      "limit": "只算堆叠容量，不含负重。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/sim/inventory.ts",
+          "lines": 185,
+          "sha256": "41ae379cfdeb1dd786b4406fa3bff55c04aab9f303af063ac504167f5af509b8",
+          "url": "https://github.com/zerone0x/beltworks/blob/93c41c20ccccbba304b1e445109251a6171a2187/src/sim/inventory.ts",
+          "ranges": "14,74-89",
+          "links": [
+            "https://github.com/zerone0x/beltworks/blob/93c41c20ccccbba304b1e445109251a6171a2187/src/sim/inventory.ts#L14",
+            "https://github.com/zerone0x/beltworks/blob/93c41c20ccccbba304b1e445109251a6171a2187/src/sim/inventory.ts#L74-L89"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 224,
+        "sha256": "c8981ac33403e2dced71d9ebbd8935578bd3ae0bf25944c960b35ef211e5b74a",
+        "url": "https://github.com/zerone0x/beltworks/blob/93c41c20ccccbba304b1e445109251a6171a2187/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/zerone0x/beltworks/blob/93c41c20ccccbba304b1e445109251a6171a2187/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "48704404c705c06f51f46309b38c6c520130fa1508f0d29319d05557068df585",
+          "url": "https://github.com/zerone0x/beltworks/blob/93c41c20ccccbba304b1e445109251a6171a2187/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/zerone0x/beltworks/blob/93c41c20ccccbba304b1e445109251a6171a2187/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chain",
+      "axis": "store",
+      "kind": "game",
+      "engine": "Web",
+      "source": "BuggedButPlayable/seed118",
+      "owner": "BuggedButPlayable",
+      "aliases": [],
+      "version": "d066ff9c5bbac6e3280fa29657fccbb92763edab",
+      "url": "https://github.com/BuggedButPlayable/seed118/blob/d066ff9c5bbac6e3280fa29657fccbb92763edab/game/packages/sim/src/systems/transfer_system.ts#L29-L56",
+      "symbol": "pushChain",
+      "observed": "上游被占时收集阻塞链，倒序执行搬运，下游先腾位。",
+      "check": "同一条链先清尾端和先塞头部，比较本次更新可移交的件数。",
+      "limit": "不推断闭环吞吐率。",
+      "files": [
+        {
+          "http": 200,
+          "path": "game/packages/sim/src/systems/transfer_system.ts",
+          "lines": 169,
+          "sha256": "6c34a8a921c79eb5c0d19b75b5b2610c5f3fcc42159db684da5c3f0003daa17a",
+          "url": "https://github.com/BuggedButPlayable/seed118/blob/d066ff9c5bbac6e3280fa29657fccbb92763edab/game/packages/sim/src/systems/transfer_system.ts",
+          "ranges": "29-56,80-101",
+          "links": [
+            "https://github.com/BuggedButPlayable/seed118/blob/d066ff9c5bbac6e3280fa29657fccbb92763edab/game/packages/sim/src/systems/transfer_system.ts#L29-L56",
+            "https://github.com/BuggedButPlayable/seed118/blob/d066ff9c5bbac6e3280fa29657fccbb92763edab/game/packages/sim/src/systems/transfer_system.ts#L80-L101"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 32,
+        "sha256": "4659e50e49eeb572926304e3dc75fbd01a874d03b0ecbd54e8ea92943e275e20",
+        "url": "https://github.com/BuggedButPlayable/seed118/blob/d066ff9c5bbac6e3280fa29657fccbb92763edab/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/BuggedButPlayable/seed118/blob/d066ff9c5bbac6e3280fa29657fccbb92763edab/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "dbdcd25969f8ddf7e46544c9cb2384295034dc85b634ca2c6d1a76bb125fec2d",
+          "url": "https://github.com/BuggedButPlayable/seed118/blob/d066ff9c5bbac6e3280fa29657fccbb92763edab/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/BuggedButPlayable/seed118/blob/d066ff9c5bbac6e3280fa29657fccbb92763edab/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "relay",
+      "axis": "map",
+      "kind": "game",
+      "engine": "Web",
+      "source": "technicallycarson/cinderline",
+      "owner": "technicallycarson",
+      "aliases": [],
+      "version": "72dedca906e8c428f9bee9758f3fd4196b8ee1eb",
+      "url": "https://github.com/technicallycarson/cinderline/blob/72dedca906e8c428f9bee9758f3fd4196b8ee1eb/src/game/power-topology.ts#L10-L16",
+      "symbol": "POWER_MAX_LINKS_PER_RELAY",
+      "observed": "电缆可达距离常量 7.5 格。中继连接上限 5，连边时检查两端度数。",
+      "check": "固定两端距离很近，先占满其中一端的 5 个连接，再尝试接第六条。",
+      "limit": "发电覆盖范围与接线距离分开。项目自述使用生成工具。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/power-topology.ts",
+          "lines": 2406,
+          "sha256": "a1870af9fcff7e3d8bcebd2cfea31f494c2f58e77796c449090e0979638e42cf",
+          "url": "https://github.com/technicallycarson/cinderline/blob/72dedca906e8c428f9bee9758f3fd4196b8ee1eb/src/game/power-topology.ts",
+          "ranges": "10-16,1172-1183,1190-1202",
+          "links": [
+            "https://github.com/technicallycarson/cinderline/blob/72dedca906e8c428f9bee9758f3fd4196b8ee1eb/src/game/power-topology.ts#L10-L16",
+            "https://github.com/technicallycarson/cinderline/blob/72dedca906e8c428f9bee9758f3fd4196b8ee1eb/src/game/power-topology.ts#L1172-L1183",
+            "https://github.com/technicallycarson/cinderline/blob/72dedca906e8c428f9bee9758f3fd4196b8ee1eb/src/game/power-topology.ts#L1190-L1202"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 152,
+        "sha256": "e9784550f76dfc8706c4ecc729b10875b922db529560e97dc30e80d3ac3b6f5a",
+        "url": "https://github.com/technicallycarson/cinderline/blob/72dedca906e8c428f9bee9758f3fd4196b8ee1eb/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/technicallycarson/cinderline/blob/72dedca906e8c428f9bee9758f3fd4196b8ee1eb/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "f1256f6dc91a4456298488e00d37d837d2b20f2042014db05a64aa8a58a14d5a",
+          "url": "https://github.com/technicallycarson/cinderline/blob/72dedca906e8c428f9bee9758f3fd4196b8ee1eb/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/technicallycarson/cinderline/blob/72dedca906e8c428f9bee9758f3fd4196b8ee1eb/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "market",
+      "axis": "pay",
+      "kind": "game",
+      "engine": "Web",
+      "source": "shkarsmode/infinity-factory",
+      "owner": "shkarsmode",
+      "aliases": [],
+      "version": "61c3037e25ac29c2647546a1bde428aa7553b231",
+      "url": "https://github.com/shkarsmode/infinity-factory/blob/61c3037e25ac29c2647546a1bde428aa7553b231/src/game/sim/economy.ts#L28-L48",
+      "symbol": "Market.sell / tick",
+      "observed": "售价除以 1 加饱和量与深度的比值，整单按出货前价格，卖后增加饱和，随时间指数衰减。",
+      "check": "价格修正固定，饱和从 0 起。一次卖满一份深度与分两次各卖一半比较第二张小票。",
+      "limit": "排除事件与升级干扰。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/sim/economy.ts",
+          "lines": 309,
+          "sha256": "73b4c8847d23edb4926ebd74fa6daa8b4dd7c7ac888a4accd1e80ed2a9318481",
+          "url": "https://github.com/shkarsmode/infinity-factory/blob/61c3037e25ac29c2647546a1bde428aa7553b231/src/game/sim/economy.ts",
+          "ranges": "28-48",
+          "links": [
+            "https://github.com/shkarsmode/infinity-factory/blob/61c3037e25ac29c2647546a1bde428aa7553b231/src/game/sim/economy.ts#L28-L48"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 204,
+        "sha256": "f182d4c2b547029d6650820077913f3493631f417c317171f0ad76aa9355aaf2",
+        "url": "https://github.com/shkarsmode/infinity-factory/blob/61c3037e25ac29c2647546a1bde428aa7553b231/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/shkarsmode/infinity-factory/blob/61c3037e25ac29c2647546a1bde428aa7553b231/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "30fcb514e2ca7d19e9d7c2cbe13269784d2df5068226b9326604d28d5b9ecc53",
+          "url": "https://github.com/shkarsmode/infinity-factory/blob/61c3037e25ac29c2647546a1bde428aa7553b231/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/shkarsmode/infinity-factory/blob/61c3037e25ac29c2647546a1bde428aa7553b231/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recipe",
+      "axis": "store",
+      "kind": "component",
+      "engine": "Unreal",
+      "source": "QuantumMidnightStudio/InventorySystemPlugin",
+      "owner": "QuantumMidnightStudio",
+      "aliases": [],
+      "version": "58aa3bf0b399e173f0e05ad86075bcbbaec910fb",
+      "url": "https://github.com/QuantumMidnightStudio/InventorySystemPlugin/blob/58aa3bf0b399e173f0e05ad86075bcbbaec910fb/Source/InventorySystem/Private/Crafting/CraftingUtils.cpp#L24-L51",
+      "symbol": "getCraftableRecipesForAvailableItems",
+      "observed": "配方逐项查库存，缺项或数量不足就排除该配方。",
+      "check": "用两种原料各缺一件，再刚好补足。额外构造同名需求两行，检查是否需要先合并。",
+      "limit": "插件描述为 UE 4.25。这里只检查可做清单，未证明扣料原子性，不取用二进制。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Source/InventorySystem/Private/Crafting/CraftingUtils.cpp",
+          "lines": 60,
+          "sha256": "b1273e6133cd04ce0f276258dd6ca23b73b683a10071738c6691ce8b51794eff",
+          "url": "https://github.com/QuantumMidnightStudio/InventorySystemPlugin/blob/58aa3bf0b399e173f0e05ad86075bcbbaec910fb/Source/InventorySystem/Private/Crafting/CraftingUtils.cpp",
+          "ranges": "24-51",
+          "links": [
+            "https://github.com/QuantumMidnightStudio/InventorySystemPlugin/blob/58aa3bf0b399e173f0e05ad86075bcbbaec910fb/Source/InventorySystem/Private/Crafting/CraftingUtils.cpp#L24-L51"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "InventorySystem.uplugin",
+        "lines": 23,
+        "sha256": "5deb9199666b304d3e0f0c5f4b1ef498d4a99fd4f6289bbc8bfc99f1fc64194d",
+        "url": "https://github.com/QuantumMidnightStudio/InventorySystemPlugin/blob/58aa3bf0b399e173f0e05ad86075bcbbaec910fb/InventorySystem.uplugin",
+        "ranges": "3-7,13",
+        "links": [
+          "https://github.com/QuantumMidnightStudio/InventorySystemPlugin/blob/58aa3bf0b399e173f0e05ad86075bcbbaec910fb/InventorySystem.uplugin#L3-L7",
+          "https://github.com/QuantumMidnightStudio/InventorySystemPlugin/blob/58aa3bf0b399e173f0e05ad86075bcbbaec910fb/InventorySystem.uplugin#L13"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "12f9d8d182e00f9780cbf6ed193d2f379f03f0712d34b473a56378e442a1538b",
+          "url": "https://github.com/QuantumMidnightStudio/InventorySystemPlugin/blob/58aa3bf0b399e173f0e05ad86075bcbbaec910fb/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/QuantumMidnightStudio/InventorySystemPlugin/blob/58aa3bf0b399e173f0e05ad86075bcbbaec910fb/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "level",
+      "axis": "pay",
+      "kind": "game",
+      "engine": "Godot",
+      "source": "heinrichAdams/Niu-Petra",
+      "owner": "heinrichAdams",
+      "aliases": [],
+      "version": "57f47e9b882cfda45731e944a11c1e2a81d96dbb",
+      "url": "https://github.com/heinrichAdams/Niu-Petra/blob/57f47e9b882cfda45731e944a11c1e2a81d96dbb/Resources/persistent_player_data.gd#L3-L6",
+      "symbol": "add_xp",
+      "observed": "升级要求严格超过经验线，初始门槛 18。升级后经验重置为 1，新门槛为等级乘 18。",
+      "check": "初始经验 1，加 17 仍在原级，再加 1 升级。大额一次与分批输入比较溢出损失。",
+      "limit": "只核经验算术，不推断整局成长速度。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Resources/persistent_player_data.gd",
+          "lines": 34,
+          "sha256": "a3bca451bc3f4898e63b25e6d83f6a6f7459d532139d394d348e05468f93fccb",
+          "url": "https://github.com/heinrichAdams/Niu-Petra/blob/57f47e9b882cfda45731e944a11c1e2a81d96dbb/Resources/persistent_player_data.gd",
+          "ranges": "3-6,28-34",
+          "links": [
+            "https://github.com/heinrichAdams/Niu-Petra/blob/57f47e9b882cfda45731e944a11c1e2a81d96dbb/Resources/persistent_player_data.gd#L3-L6",
+            "https://github.com/heinrichAdams/Niu-Petra/blob/57f47e9b882cfda45731e944a11c1e2a81d96dbb/Resources/persistent_player_data.gd#L28-L34"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 4,
+        "sha256": "e91fea52625501ab2ff8c30b7e31f1633af6aff24f6ec693e01ed00622e50d81",
+        "url": "https://github.com/heinrichAdams/Niu-Petra/blob/57f47e9b882cfda45731e944a11c1e2a81d96dbb/README.md",
+        "ranges": "1-4",
+        "links": [
+          "https://github.com/heinrichAdams/Niu-Petra/blob/57f47e9b882cfda45731e944a11c1e2a81d96dbb/README.md#L1-L4"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "dedc3bac92b0db3d6918450f5616edeae795cf570a7e1b126c781e3cd2968ac5",
+          "url": "https://github.com/heinrichAdams/Niu-Petra/blob/57f47e9b882cfda45731e944a11c1e2a81d96dbb/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/heinrichAdams/Niu-Petra/blob/57f47e9b882cfda45731e944a11c1e2a81d96dbb/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "merge",
+      "axis": "map",
+      "kind": "game",
+      "engine": "Godot",
+      "source": "Josefinolis/mobile-civ-merging-game",
+      "owner": "Josefinolis",
+      "aliases": [],
+      "version": "2fc23785481f9ccea2f8ef36d9c4231b530855c1",
+      "url": "https://github.com/Josefinolis/mobile-civ-merging-game/blob/2fc23785481f9ccea2f8ef36d9c4231b530855c1/scripts/game_grid.gd#L120-L153",
+      "symbol": "can_merge / _perform_merge",
+      "observed": "相同正等级且低于上限才能合并。清空来源格，在目标格升级。",
+      "check": "固定普通升级，互换拖动方向，比较空出的格和下一次能操作的对象。",
+      "limit": "不把随机额外升级当作必然结果。",
+      "files": [
+        {
+          "http": 200,
+          "path": "scripts/game_grid.gd",
+          "lines": 240,
+          "sha256": "97c7bda93bf7a4eac96740322a02ec99adedf5bf82d32f8e02622b21a099f63a",
+          "url": "https://github.com/Josefinolis/mobile-civ-merging-game/blob/2fc23785481f9ccea2f8ef36d9c4231b530855c1/scripts/game_grid.gd",
+          "ranges": "120-153",
+          "links": [
+            "https://github.com/Josefinolis/mobile-civ-merging-game/blob/2fc23785481f9ccea2f8ef36d9c4231b530855c1/scripts/game_grid.gd#L120-L153"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "scripts/autoload/game_manager.gd",
+          "lines": 187,
+          "sha256": "ef18ff33fb4613cc145041f8abbc4dbb1470bd17b8b51a514ecc10f2ca14d157",
+          "url": "https://github.com/Josefinolis/mobile-civ-merging-game/blob/2fc23785481f9ccea2f8ef36d9c4231b530855c1/scripts/autoload/game_manager.gd",
+          "ranges": "127-138",
+          "links": [
+            "https://github.com/Josefinolis/mobile-civ-merging-game/blob/2fc23785481f9ccea2f8ef36d9c4231b530855c1/scripts/autoload/game_manager.gd#L127-L138"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 124,
+        "sha256": "cd27fb0c9311a06f18ca2d0b508b0bc838100f8d494914613e3523faa08b902f",
+        "url": "https://github.com/Josefinolis/mobile-civ-merging-game/blob/2fc23785481f9ccea2f8ef36d9c4231b530855c1/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/Josefinolis/mobile-civ-merging-game/blob/2fc23785481f9ccea2f8ef36d9c4231b530855c1/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",
+          "url": "https://github.com/Josefinolis/mobile-civ-merging-game/blob/2fc23785481f9ccea2f8ef36d9c4231b530855c1/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/Josefinolis/mobile-civ-merging-game/blob/2fc23785481f9ccea2f8ef36d9c4231b530855c1/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "busy",
+      "axis": "map",
+      "kind": "prototype",
+      "engine": "Unity",
+      "source": "sromic1990/CityBuilder",
+      "owner": "sromic1990",
+      "aliases": [],
+      "version": "6670eac221b1dcaa9911a88eee147892105d0eab",
+      "url": "https://github.com/sromic1990/CityBuilder/blob/6670eac221b1dcaa9911a88eee147892105d0eab/Assets/_CityBuilder/_Scripts/BuildingManager.cs#L16-L35",
+      "symbol": "PlaceStructureAt / IsCellTaken",
+      "observed": "位置映射至网格，放置先检查目标是否占用。",
+      "check": "落在同一格的两次放置应互斥，移除后重试。",
+      "limit": "编程练习，只核占位，不计美术包与第三方插件。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Assets/_CityBuilder/_Scripts/BuildingManager.cs",
+          "lines": 35,
+          "sha256": "b9899a6b10da797e9b2f2145ce252b029c4845a63c149d94e3dbf9d184d92ccc",
+          "url": "https://github.com/sromic1990/CityBuilder/blob/6670eac221b1dcaa9911a88eee147892105d0eab/Assets/_CityBuilder/_Scripts/BuildingManager.cs",
+          "ranges": "16-35",
+          "links": [
+            "https://github.com/sromic1990/CityBuilder/blob/6670eac221b1dcaa9911a88eee147892105d0eab/Assets/_CityBuilder/_Scripts/BuildingManager.cs#L16-L35"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "Assets/_CityBuilder/_Scripts/GridStructure.cs",
+          "lines": 85,
+          "sha256": "d1bb178c212f485c8e5ce257f6d6eb3ec156bd571de46d6fd98b76422fd23216",
+          "url": "https://github.com/sromic1990/CityBuilder/blob/6670eac221b1dcaa9911a88eee147892105d0eab/Assets/_CityBuilder/_Scripts/GridStructure.cs",
+          "ranges": "26-49",
+          "links": [
+            "https://github.com/sromic1990/CityBuilder/blob/6670eac221b1dcaa9911a88eee147892105d0eab/Assets/_CityBuilder/_Scripts/GridStructure.cs#L26-L49"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 5,
+        "sha256": "600d8dbb3ffb3c8fd24c70a605b3771eaebd2068a048a684ebd6a6f8b0f35f51",
+        "url": "https://github.com/sromic1990/CityBuilder/blob/6670eac221b1dcaa9911a88eee147892105d0eab/README.md",
+        "ranges": "1-5",
+        "links": [
+          "https://github.com/sromic1990/CityBuilder/blob/6670eac221b1dcaa9911a88eee147892105d0eab/README.md#L1-L5"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "619af3724f5e894bfc483d5aa9a55b82de1687b81da7a32cff66cc586d447b35",
+          "url": "https://github.com/sromic1990/CityBuilder/blob/6670eac221b1dcaa9911a88eee147892105d0eab/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/sromic1990/CityBuilder/blob/6670eac221b1dcaa9911a88eee147892105d0eab/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "town",
+      "axis": "store",
+      "kind": "prototype",
+      "engine": "Unity",
+      "source": "MatijaMasek/CityBuilder",
+      "owner": "MatijaMasek",
+      "aliases": [],
+      "version": "f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc",
+      "url": "https://github.com/MatijaMasek/CityBuilder/blob/f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc/RayCastController.cs#L340-L354",
+      "symbol": "BuildBuilding",
+      "observed": "小农场用 1 木换 1 粮。小屋用 1 粮和 1 木增 1 工，小市场消耗 1 工和 1 粮增 1 币。",
+      "check": "从 3 木起，用两个小农场、一间小屋、一座小市场逐步记录余量。",
+      "limit": "片段只描述建成后的增减，不证明在任意地形都能放置。",
+      "files": [
+        {
+          "http": 200,
+          "path": "RayCastController.cs",
+          "lines": 503,
+          "sha256": "82f9e47f019b5932aa9ad17c16a16c397e05e1a8ba6644695ecf04afcdc5e9a1",
+          "url": "https://github.com/MatijaMasek/CityBuilder/blob/f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc/RayCastController.cs",
+          "ranges": "340-354,370-374,392-396",
+          "links": [
+            "https://github.com/MatijaMasek/CityBuilder/blob/f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc/RayCastController.cs#L340-L354",
+            "https://github.com/MatijaMasek/CityBuilder/blob/f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc/RayCastController.cs#L370-L374",
+            "https://github.com/MatijaMasek/CityBuilder/blob/f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc/RayCastController.cs#L392-L396"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "Inventory.cs",
+        "lines": 26,
+        "sha256": "4a677ba9ec0b7ed3ace829a74610c8381653a7a3d98d2c1c3ecfa1ac9743b35f",
+        "url": "https://github.com/MatijaMasek/CityBuilder/blob/f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc/Inventory.cs",
+        "ranges": "1-6,13-16",
+        "links": [
+          "https://github.com/MatijaMasek/CityBuilder/blob/f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc/Inventory.cs#L1-L6",
+          "https://github.com/MatijaMasek/CityBuilder/blob/f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc/Inventory.cs#L13-L16"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "a8dc18ad154ecd885009854673b783bfefb84c09a22ea27b5cee5c650a65db7a",
+          "url": "https://github.com/MatijaMasek/CityBuilder/blob/f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/MatijaMasek/CityBuilder/blob/f32476ba9ead5bbd64b3d20d3a4e0b86300c43bc/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bag",
+      "axis": "queue",
+      "kind": "game",
+      "engine": "Web",
+      "source": "vib80/baseball-deck-game",
+      "owner": "vib80",
+      "aliases": [],
+      "version": "2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8",
+      "url": "https://github.com/vib80/baseball-deck-game/blob/2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8/src/engine/rng.ts#L21-L39",
+      "symbol": "drawN",
+      "observed": "牌袋还有牌就继续拿，空时才把弃牌洗回，双空则提前停止。",
+      "check": "袋余 1、弃 2，请求 4 张，核对只得到 3 张且首张是袋中旧牌。",
+      "limit": "仅借资源回流条件，不复用牌面或角色。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/engine/rng.ts",
+          "lines": 39,
+          "sha256": "effd6cf5e46f7c863504d145b9d80dd0b006051f95e796c130c3f6ea19ab8d58",
+          "url": "https://github.com/vib80/baseball-deck-game/blob/2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8/src/engine/rng.ts",
+          "ranges": "21-39",
+          "links": [
+            "https://github.com/vib80/baseball-deck-game/blob/2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8/src/engine/rng.ts#L21-L39"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/engine/game.ts",
+          "lines": 805,
+          "sha256": "d88c5029cdc1feb9c099464ac5d20a1611548c702976856074e51e6acfcd6618",
+          "url": "https://github.com/vib80/baseball-deck-game/blob/2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8/src/engine/game.ts",
+          "ranges": "52-69,103-114",
+          "links": [
+            "https://github.com/vib80/baseball-deck-game/blob/2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8/src/engine/game.ts#L52-L69",
+            "https://github.com/vib80/baseball-deck-game/blob/2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8/src/engine/game.ts#L103-L114"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 33,
+        "sha256": "9203567611a537b985891e08db4c5d0b7ca9d357454e5140a7152a553ba14ba1",
+        "url": "https://github.com/vib80/baseball-deck-game/blob/2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/vib80/baseball-deck-game/blob/2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "c45223e60c2cb7f9e0591da678d22f9ea717724725db2f5ed8b1724c0921fa7f",
+          "url": "https://github.com/vib80/baseball-deck-game/blob/2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/vib80/baseball-deck-game/blob/2f8bb923808047bf5117c8a7ed3bd4bfe9ec46e8/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "forced",
+      "axis": "proof",
+      "kind": "game",
+      "engine": "Web",
+      "source": "JamesPortman/beyond-doubt",
+      "owner": "JamesPortman",
+      "aliases": [],
+      "version": "a670452ac647b26a25e765833b65b97f2318c689",
+      "url": "https://github.com/JamesPortman/beyond-doubt/blob/a670452ac647b26a25e765833b65b97f2318c689/engine/src/core/solver.ts#L62-L75",
+      "symbol": "forcedFrom / filterModels",
+      "observed": "按条件保留符合的模型，跨模型交集得到必然成立的格。",
+      "check": "三种解释中两种都满足的选项仍不应被认作必然。再加入一条能排除反例的证据。",
+      "limit": "NOTICE 明确排除画廊绘画，未使用。零解要另报矛盾。",
+      "files": [
+        {
+          "http": 200,
+          "path": "engine/src/core/solver.ts",
+          "lines": 107,
+          "sha256": "b48917903090e756a2779a51f8e850e12925cb1dd638c49c87237103493cdf8b",
+          "url": "https://github.com/JamesPortman/beyond-doubt/blob/a670452ac647b26a25e765833b65b97f2318c689/engine/src/core/solver.ts",
+          "ranges": "62-75,95-104",
+          "links": [
+            "https://github.com/JamesPortman/beyond-doubt/blob/a670452ac647b26a25e765833b65b97f2318c689/engine/src/core/solver.ts#L62-L75",
+            "https://github.com/JamesPortman/beyond-doubt/blob/a670452ac647b26a25e765833b65b97f2318c689/engine/src/core/solver.ts#L95-L104"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "NOTICE",
+          "lines": 7,
+          "sha256": "a02a9cd3d335849186586beb4e9726a31547a9c778e98ee311c0051cc53a6c12",
+          "url": "https://github.com/JamesPortman/beyond-doubt/blob/a670452ac647b26a25e765833b65b97f2318c689/NOTICE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/JamesPortman/beyond-doubt/blob/a670452ac647b26a25e765833b65b97f2318c689/NOTICE#L1-L7"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 22,
+        "sha256": "d535832b5709aeea41872f68a743eb5af07114ab943b4b4d29fd379ec6ca2773",
+        "url": "https://github.com/JamesPortman/beyond-doubt/blob/a670452ac647b26a25e765833b65b97f2318c689/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/JamesPortman/beyond-doubt/blob/a670452ac647b26a25e765833b65b97f2318c689/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "4a938b1e8f52bce8c440baa97e31d2dc0d1b73e0f24825fd072ac981f5417187",
+          "url": "https://github.com/JamesPortman/beyond-doubt/blob/a670452ac647b26a25e765833b65b97f2318c689/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/JamesPortman/beyond-doubt/blob/a670452ac647b26a25e765833b65b97f2318c689/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "unique",
+      "axis": "proof",
+      "kind": "tool",
+      "engine": "Python",
+      "source": "NPLMSHJTR/nonogram-lab",
+      "owner": "NPLMSHJTR",
+      "aliases": [],
+      "version": "0a6d5a5a4d0dcf04008f8d79428d21ea7442dccf",
+      "url": "https://github.com/NPLMSHJTR/nonogram-lab/blob/0a6d5a5a4d0dcf04008f8d79428d21ea7442dccf/python/src/nonogram/solver.py#L8-L26",
+      "symbol": "unique_puzzle",
+      "observed": "求解至多找 2 个解，搜索预算 50000。只收恰好一解并且与预设解一致的题。",
+      "check": "隐藏一条条件后重跑唯一性。找到第二解直接拒收，耗尽预算不判唯一。",
+      "limit": "只计生成验证工具，附带网页不另算。",
+      "files": [
+        {
+          "http": 200,
+          "path": "python/src/nonogram/solver.py",
+          "lines": 34,
+          "sha256": "42f99155fe530f3170b60528e15054cdfd407ed37fca129eea072162a935ef8b",
+          "url": "https://github.com/NPLMSHJTR/nonogram-lab/blob/0a6d5a5a4d0dcf04008f8d79428d21ea7442dccf/python/src/nonogram/solver.py",
+          "ranges": "8-26",
+          "links": [
+            "https://github.com/NPLMSHJTR/nonogram-lab/blob/0a6d5a5a4d0dcf04008f8d79428d21ea7442dccf/python/src/nonogram/solver.py#L8-L26"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 103,
+        "sha256": "c8da03874038be1e5f4217f85e03b6ff104c8567364f0d3323a7b11cdd90946c",
+        "url": "https://github.com/NPLMSHJTR/nonogram-lab/blob/0a6d5a5a4d0dcf04008f8d79428d21ea7442dccf/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/NPLMSHJTR/nonogram-lab/blob/0a6d5a5a4d0dcf04008f8d79428d21ea7442dccf/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "3ea6ee936926d5e13cb04c7bd85148c1dc90d3ab1a0f61ee7db5120ebed6e7c7",
+          "url": "https://github.com/NPLMSHJTR/nonogram-lab/blob/0a6d5a5a4d0dcf04008f8d79428d21ea7442dccf/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/NPLMSHJTR/nonogram-lab/blob/0a6d5a5a4d0dcf04008f8d79428d21ea7442dccf/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "line",
+      "axis": "proof",
+      "kind": "tool",
+      "engine": "Web",
+      "source": "VideoGameOutlaw/tessera",
+      "owner": "VideoGameOutlaw",
+      "aliases": [],
+      "version": "3f0e295b2183c72b79a0f39dac90f4b88812da96",
+      "url": "https://github.com/VideoGameOutlaw/tessera/blob/3f0e295b2183c72b79a0f39dac90f4b88812da96/src/core/line.ts#L19-L24",
+      "symbol": "solveLine",
+      "observed": "逐格计算填与空是否有可行前缀和后缀支撑。",
+      "check": "长 3 的行要求连续 2 格，中心必填，两端单独都不能确定。",
+      "limit": "一行局部可行不代表全图可解。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/core/line.ts",
+          "lines": 180,
+          "sha256": "1577a4b556e35fe03b814b3ccc23081cf18932caf5e0aec113ca1f8f004c1e1c",
+          "url": "https://github.com/VideoGameOutlaw/tessera/blob/3f0e295b2183c72b79a0f39dac90f4b88812da96/src/core/line.ts",
+          "ranges": "19-24,149-177",
+          "links": [
+            "https://github.com/VideoGameOutlaw/tessera/blob/3f0e295b2183c72b79a0f39dac90f4b88812da96/src/core/line.ts#L19-L24",
+            "https://github.com/VideoGameOutlaw/tessera/blob/3f0e295b2183c72b79a0f39dac90f4b88812da96/src/core/line.ts#L149-L177"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 215,
+        "sha256": "1eba52ff4a6eaa195bda463e49cac16c13907c016e92d9f1e04a40c6638e7d9e",
+        "url": "https://github.com/VideoGameOutlaw/tessera/blob/3f0e295b2183c72b79a0f39dac90f4b88812da96/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/VideoGameOutlaw/tessera/blob/3f0e295b2183c72b79a0f39dac90f4b88812da96/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "957fa850e8aac2c602d6e55f0fb86ef323570561e5227963a1488072044d2b93",
+          "url": "https://github.com/VideoGameOutlaw/tessera/blob/3f0e295b2183c72b79a0f39dac90f4b88812da96/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/VideoGameOutlaw/tessera/blob/3f0e295b2183c72b79a0f39dac90f4b88812da96/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bridge",
+      "axis": "map",
+      "kind": "game",
+      "engine": "Web",
+      "source": "acroca/pwagames",
+      "owner": "acroca",
+      "aliases": [],
+      "version": "9d23ff4fbf7fdd8f5748865aff3b30f5f4295254",
+      "url": "https://github.com/acroca/pwagames/blob/9d23ff4fbf7fdd8f5748865aff3b30f5f4295254/src/games/bridges/logic.ts#L57-L69",
+      "symbol": "crosses",
+      "observed": "两条桥在内部正交相交就形成排斥，先架一条会约束另一条。",
+      "check": "四个端点摆成十字，先连横向再试纵向，再改为共用端点验证边界。",
+      "limit": "只看一个合集中的交叉约束，不把每种谜题分别计数。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/games/bridges/logic.ts",
+          "lines": 390,
+          "sha256": "a5691b3f3789efe9e2c544861f5326bf13d1fc99b9fc9473ac78619ede983465",
+          "url": "https://github.com/acroca/pwagames/blob/9d23ff4fbf7fdd8f5748865aff3b30f5f4295254/src/games/bridges/logic.ts",
+          "ranges": "57-69,118-128",
+          "links": [
+            "https://github.com/acroca/pwagames/blob/9d23ff4fbf7fdd8f5748865aff3b30f5f4295254/src/games/bridges/logic.ts#L57-L69",
+            "https://github.com/acroca/pwagames/blob/9d23ff4fbf7fdd8f5748865aff3b30f5f4295254/src/games/bridges/logic.ts#L118-L128"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 62,
+        "sha256": "5fa1d5029109ae03fd93bbfb3ac636c6886f3e142019c13b5323f106f286c208",
+        "url": "https://github.com/acroca/pwagames/blob/9d23ff4fbf7fdd8f5748865aff3b30f5f4295254/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/acroca/pwagames/blob/9d23ff4fbf7fdd8f5748865aff3b30f5f4295254/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "c38332b403b439f0bb3a7e922cfa15c0b30263d180b5096c8f7e03d8a46e3685",
+          "url": "https://github.com/acroca/pwagames/blob/9d23ff4fbf7fdd8f5748865aff3b30f5f4295254/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/acroca/pwagames/blob/9d23ff4fbf7fdd8f5748865aff3b30f5f4295254/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rails",
+      "axis": "map",
+      "kind": "game",
+      "engine": "Web",
+      "source": "Wsh7Ash/rail-tangle",
+      "owner": "Wsh7Ash",
+      "aliases": [],
+      "version": "3ef2df42489bfc43e6623569bea252738c56ffc2",
+      "url": "https://github.com/Wsh7Ash/rail-tangle/blob/3ef2df42489bfc43e6623569bea252738c56ffc2/src/engine.js#L65-L96",
+      "symbol": "followRoute",
+      "observed": "逐格追踪轨道，进入端口不匹配或重复经过坐标则拒绝这条路线。",
+      "check": "把中段转成背向入口，再恢复并做回环，两种都不能抵达。",
+      "limit": "适合静态轨道核验，有状态的探索不能只按坐标去重。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/engine.js",
+          "lines": 392,
+          "sha256": "d24ba7b4593effe0eeee0cf5036ef3b62ebc7c2e3160a3f04b4ee216011e14d5",
+          "url": "https://github.com/Wsh7Ash/rail-tangle/blob/3ef2df42489bfc43e6623569bea252738c56ffc2/src/engine.js",
+          "ranges": "65-96",
+          "links": [
+            "https://github.com/Wsh7Ash/rail-tangle/blob/3ef2df42489bfc43e6623569bea252738c56ffc2/src/engine.js#L65-L96"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 139,
+        "sha256": "dff595addaebe13252a5b19702efa76639812a8e0a0ce5d2092191d63417751d",
+        "url": "https://github.com/Wsh7Ash/rail-tangle/blob/3ef2df42489bfc43e6623569bea252738c56ffc2/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/Wsh7Ash/rail-tangle/blob/3ef2df42489bfc43e6623569bea252738c56ffc2/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "3228146aabaf9906410a8199f4c969ac6a612aeb6687a17de82a91eaa960481e",
+          "url": "https://github.com/Wsh7Ash/rail-tangle/blob/3ef2df42489bfc43e6623569bea252738c56ffc2/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/Wsh7Ash/rail-tangle/blob/3ef2df42489bfc43e6623569bea252738c56ffc2/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "signal",
+      "axis": "map",
+      "kind": "game",
+      "engine": "Web",
+      "source": "The-XSS-Rat/railyard",
+      "owner": "The-XSS-Rat",
+      "aliases": [],
+      "version": "d336ff2da0b165619103c7f79824e972a564dc90",
+      "url": "https://github.com/The-XSS-Rat/railyard/blob/d336ff2da0b165619103c7f79824e972a564dc90/src/core/sim.ts#L79-L106",
+      "symbol": "tick",
+      "observed": "待发车辆到指定时刻后移动，目标格红灯会留在原格等待。",
+      "check": "先关闭一条路两拍再开放，与持续畅通比较同一拍的占格。",
+      "limit": "只取离散等待，非现实交通建议。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/core/sim.ts",
+          "lines": 167,
+          "sha256": "3f702561c15f9cfe3d2213f09186c55d3019e204c2b610793499f15608d7c5bb",
+          "url": "https://github.com/The-XSS-Rat/railyard/blob/d336ff2da0b165619103c7f79824e972a564dc90/src/core/sim.ts",
+          "ranges": "79-106",
+          "links": [
+            "https://github.com/The-XSS-Rat/railyard/blob/d336ff2da0b165619103c7f79824e972a564dc90/src/core/sim.ts#L79-L106"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 56,
+        "sha256": "36c00fc410f64a82f308be8682da1244be3a5b4c98099e340d41daf18b0aa438",
+        "url": "https://github.com/The-XSS-Rat/railyard/blob/d336ff2da0b165619103c7f79824e972a564dc90/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/The-XSS-Rat/railyard/blob/d336ff2da0b165619103c7f79824e972a564dc90/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "cbb93d380850a16cbffda2f2ac153ee5f7e6cbeb00a34ae92fde1b772c70e1c0",
+          "url": "https://github.com/The-XSS-Rat/railyard/blob/d336ff2da0b165619103c7f79824e972a564dc90/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/The-XSS-Rat/railyard/blob/d336ff2da0b165619103c7f79824e972a564dc90/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "light",
+      "axis": "map",
+      "kind": "game",
+      "engine": "C++",
+      "source": "mauArtavia/FairyLights",
+      "owner": "mauArtavia",
+      "aliases": [],
+      "version": "7fcb7c9a7a2a634dd3c1fc9977acbc2635f55126",
+      "url": "https://github.com/mauArtavia/FairyLights/blob/7fcb7c9a7a2a634dd3c1fc9977acbc2635f55126/src/game/Lantern.cpp#L157-L170",
+      "symbol": "Lantern.update / recharge",
+      "observed": "移动时钟消耗能量，补给按缺口的比例恢复。比例为零或非法值不加能量。",
+      "check": "上限 100、初始 40，每次恢复缺口一半，连续两次理论值 70 和 85。",
+      "limit": "只推导舍入前数值，不把缺口比例当固定加法。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/Lantern.cpp",
+          "lines": 297,
+          "sha256": "335891857136fb91e3ec30995157ef6f691a09346929f7029991fa7bfa970c09",
+          "url": "https://github.com/mauArtavia/FairyLights/blob/7fcb7c9a7a2a634dd3c1fc9977acbc2635f55126/src/game/Lantern.cpp",
+          "ranges": "157-170,199-223",
+          "links": [
+            "https://github.com/mauArtavia/FairyLights/blob/7fcb7c9a7a2a634dd3c1fc9977acbc2635f55126/src/game/Lantern.cpp#L157-L170",
+            "https://github.com/mauArtavia/FairyLights/blob/7fcb7c9a7a2a634dd3c1fc9977acbc2635f55126/src/game/Lantern.cpp#L199-L223"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 508,
+        "sha256": "5ac21aadeab529db4ce48339299955a4c8f6f26cfc7550d6c7f546f36a6f58f7",
+        "url": "https://github.com/mauArtavia/FairyLights/blob/7fcb7c9a7a2a634dd3c1fc9977acbc2635f55126/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/mauArtavia/FairyLights/blob/7fcb7c9a7a2a634dd3c1fc9977acbc2635f55126/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "6fb89bd3f8ba69189a1f48379efc6650c1fcd72a1eb1b22233f066885aeb721c",
+          "url": "https://github.com/mauArtavia/FairyLights/blob/7fcb7c9a7a2a634dd3c1fc9977acbc2635f55126/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/mauArtavia/FairyLights/blob/7fcb7c9a7a2a634dd3c1fc9977acbc2635f55126/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "distance",
+      "axis": "map",
+      "kind": "game",
+      "engine": "Python",
+      "source": "navyoo2006/chestQuest",
+      "owner": "navyoo2006",
+      "aliases": [],
+      "version": "3e5a74020f66ff118d4c592284530357f2f61f7d",
+      "url": "https://github.com/navyoo2006/chestQuest/blob/3e5a74020f66ff118d4c592284530357f2f61f7d/chestQuest.pyw#L25-L36",
+      "symbol": "lose_energy",
+      "observed": "位移按欧氏距离算，消耗为距离乘能量系数。",
+      "check": "固定系数 1，走直线位移 3、4 耗 5，拆成横纵两段耗 7。",
+      "limit": "不纳入天气、奖励或地图阻挡。",
+      "files": [
+        {
+          "http": 200,
+          "path": "chestQuest.pyw",
+          "lines": 934,
+          "sha256": "3fbed338168413df7f98a0079acff7913891631e72cc3f394b7472be2f4239e6",
+          "url": "https://github.com/navyoo2006/chestQuest/blob/3e5a74020f66ff118d4c592284530357f2f61f7d/chestQuest.pyw",
+          "ranges": "25-36",
+          "links": [
+            "https://github.com/navyoo2006/chestQuest/blob/3e5a74020f66ff118d4c592284530357f2f61f7d/chestQuest.pyw#L25-L36"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 87,
+        "sha256": "cd67a232b76afcefbd7503e906cbea05ef491614415345c50520f843c06915b3",
+        "url": "https://github.com/navyoo2006/chestQuest/blob/3e5a74020f66ff118d4c592284530357f2f61f7d/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/navyoo2006/chestQuest/blob/3e5a74020f66ff118d4c592284530357f2f61f7d/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "3bde7df9305f85e8805b10d46f88e8ea47c0c70d0cb3359338169bc401fc5441",
+          "url": "https://github.com/navyoo2006/chestQuest/blob/3e5a74020f66ff118d4c592284530357f2f61f7d/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/navyoo2006/chestQuest/blob/3e5a74020f66ff118d4c592284530357f2f61f7d/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "exclude",
+      "axis": "proof",
+      "kind": "game",
+      "engine": "Web",
+      "source": "bstnfrmry/hanabi",
+      "owner": "bstnfrmry",
+      "aliases": [],
+      "version": "9a9ce26ab14680cc48f7a105c32faec0cf002804",
+      "url": "https://github.com/bstnfrmry/hanabi/blob/9a9ce26ab14680cc48f7a105c32faec0cf002804/src/lib/actions.ts#L41-L79",
+      "symbol": "applyHint",
+      "observed": "提示既标记符合的牌，也把未命中牌的对应属性排除。",
+      "check": "给出同一提示两次，对比剩余属性集合。第二次不能凭空多排除。",
+      "limit": "只看普通分支，不推广到附加顺序规则。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/lib/actions.ts",
+          "lines": 468,
+          "sha256": "4a10379a4ea06f67f85aad2ee02ceaad56515a2a32f45fc2ce248fe04d57b15e",
+          "url": "https://github.com/bstnfrmry/hanabi/blob/9a9ce26ab14680cc48f7a105c32faec0cf002804/src/lib/actions.ts",
+          "ranges": "41-79",
+          "links": [
+            "https://github.com/bstnfrmry/hanabi/blob/9a9ce26ab14680cc48f7a105c32faec0cf002804/src/lib/actions.ts#L41-L79"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 202,
+        "sha256": "8a0e80edc80a514425e68cc63f7ffd247d528b9be699d2b9180b34f870bcef4d",
+        "url": "https://github.com/bstnfrmry/hanabi/blob/9a9ce26ab14680cc48f7a105c32faec0cf002804/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/bstnfrmry/hanabi/blob/9a9ce26ab14680cc48f7a105c32faec0cf002804/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "licence",
+          "lines": 21,
+          "sha256": "15926a84b25e5dd79fa66eafe352e4ec6ae955a281d84323fbf225c385705538",
+          "url": "https://github.com/bstnfrmry/hanabi/blob/9a9ce26ab14680cc48f7a105c32faec0cf002804/licence",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/bstnfrmry/hanabi/blob/9a9ce26ab14680cc48f7a105c32faec0cf002804/licence#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "token",
+      "axis": "queue",
+      "kind": "game",
+      "engine": "Web",
+      "source": "laichao2018/HanabiGame",
+      "owner": "laichao2018",
+      "aliases": [],
+      "version": "e790d2a5c58ce7cc2076672348b60efd9087b912",
+      "url": "https://github.com/laichao2018/HanabiGame/blob/e790d2a5c58ce7cc2076672348b60efd9087b912/packages/game-engine/src/index.ts#L81-L112",
+      "symbol": "state.clues",
+      "observed": "问提示花 1，弃牌回 1，提示满 8 时禁止弃牌。",
+      "check": "初始满额先弃与先花 1 次再弃对照，观察后续合法动作变化。",
+      "limit": "与 exclude 是同类桌游的不同代码库，只分别统计仓库，不宣称独立玩法。",
+      "files": [
+        {
+          "http": 200,
+          "path": "packages/game-engine/src/index.ts",
+          "lines": 146,
+          "sha256": "b68c2530f9e78e52af5c482554831a4440ae44141eccec858ef7f6e02c40ce4c",
+          "url": "https://github.com/laichao2018/HanabiGame/blob/e790d2a5c58ce7cc2076672348b60efd9087b912/packages/game-engine/src/index.ts",
+          "ranges": "81-112",
+          "links": [
+            "https://github.com/laichao2018/HanabiGame/blob/e790d2a5c58ce7cc2076672348b60efd9087b912/packages/game-engine/src/index.ts#L81-L112"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 77,
+        "sha256": "ca8938aca84428dc96280a6e1bb90082dfbe53eece205c82169ebac7f576992b",
+        "url": "https://github.com/laichao2018/HanabiGame/blob/e790d2a5c58ce7cc2076672348b60efd9087b912/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/laichao2018/HanabiGame/blob/e790d2a5c58ce7cc2076672348b60efd9087b912/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "8d53e43d792be64feefe59966b23f94521dd39adcb9b37928fe31695cd4a4a15",
+          "url": "https://github.com/laichao2018/HanabiGame/blob/e790d2a5c58ce7cc2076672348b60efd9087b912/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/laichao2018/HanabiGame/blob/e790d2a5c58ce7cc2076672348b60efd9087b912/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cancel",
+      "axis": "store",
+      "kind": "component",
+      "engine": "Godot",
+      "source": "ExpressoBits/inventory-system",
+      "owner": "ExpressoBits",
+      "aliases": [],
+      "version": "f716e2c1d762988ca37bdc92a2fdc4df29a7835c",
+      "url": "https://github.com/ExpressoBits/inventory-system/blob/f716e2c1d762988ca37bdc92a2fdc4df29a7835c/src/craft/craft_station.cpp#L232-L251",
+      "symbol": "_on_input_inventory_contents_changed",
+      "observed": "在完成才扣料的模式下，输入变化会复核配方，缺料取消排队制作。",
+      "check": "在进度未满时挪走配料再补回，比较任务是否仍在队列。",
+      "limit": "只核指定开关打开的分支，不搬运扩展或框架代码。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/craft/craft_station.cpp",
+          "lines": 620,
+          "sha256": "a7d603c1d3b7eba240ca46fc39ba923ad886dc97f6b49167e7f4712c51a1dd15",
+          "url": "https://github.com/ExpressoBits/inventory-system/blob/f716e2c1d762988ca37bdc92a2fdc4df29a7835c/src/craft/craft_station.cpp",
+          "ranges": "232-251",
+          "links": [
+            "https://github.com/ExpressoBits/inventory-system/blob/f716e2c1d762988ca37bdc92a2fdc4df29a7835c/src/craft/craft_station.cpp#L232-L251"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 112,
+        "sha256": "542340461dffcb75c0728fa1635c2c6616573e261e1d96c6cfd3fce903aff5a5",
+        "url": "https://github.com/ExpressoBits/inventory-system/blob/f716e2c1d762988ca37bdc92a2fdc4df29a7835c/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/ExpressoBits/inventory-system/blob/f716e2c1d762988ca37bdc92a2fdc4df29a7835c/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "6d9b7e58d57b3e77061c9f72398be68e453f83ac791ce8a8e9c00b61d9ff0d45",
+          "url": "https://github.com/ExpressoBits/inventory-system/blob/f716e2c1d762988ca37bdc92a2fdc4df29a7835c/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/ExpressoBits/inventory-system/blob/f716e2c1d762988ca37bdc92a2fdc4df29a7835c/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ice",
+      "axis": "pay",
+      "kind": "game",
+      "engine": "Web",
+      "source": "quangphung218/coffee-shop-tycoon-3d",
+      "owner": "quangphung218",
+      "aliases": [],
+      "version": "68b4de44a761a682a6b9dcf5aa9965454b2f4832",
+      "url": "https://github.com/quangphung218/coffee-shop-tycoon-3d/blob/68b4de44a761a682a6b9dcf5aa9965454b2f4832/src/sim/inventory.ts#L19-L29",
+      "symbol": "effectiveUnitPrice / servingCost",
+      "observed": "制冰升级仅对冰生效，成本降幅上限 90%。合计材料成本后取整。",
+      "check": "冰与其他原料原价各 10，升级超过上限时总成本仍为 11。",
+      "limit": "固定当天价格系数为 1。依赖与素材另见项目通知。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/sim/inventory.ts",
+          "lines": 358,
+          "sha256": "0a49d1627b9e932938997872380bba31f860f21db9b94d5a02600c4a7daaefe1",
+          "url": "https://github.com/quangphung218/coffee-shop-tycoon-3d/blob/68b4de44a761a682a6b9dcf5aa9965454b2f4832/src/sim/inventory.ts",
+          "ranges": "19-29",
+          "links": [
+            "https://github.com/quangphung218/coffee-shop-tycoon-3d/blob/68b4de44a761a682a6b9dcf5aa9965454b2f4832/src/sim/inventory.ts#L19-L29"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "THIRD_PARTY_NOTICES.md",
+          "lines": 134,
+          "sha256": "b9b7f38a6ec848c214a879dd12df173ee7c770c52ae5340a1c31002d42ea4b43",
+          "url": "https://github.com/quangphung218/coffee-shop-tycoon-3d/blob/68b4de44a761a682a6b9dcf5aa9965454b2f4832/THIRD_PARTY_NOTICES.md",
+          "ranges": "1-6",
+          "links": [
+            "https://github.com/quangphung218/coffee-shop-tycoon-3d/blob/68b4de44a761a682a6b9dcf5aa9965454b2f4832/THIRD_PARTY_NOTICES.md#L1-L6"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 255,
+        "sha256": "68258f30e86f721322fdaf259e66ae20fb5d81f577f4c0bded27f29983c0a1fd",
+        "url": "https://github.com/quangphung218/coffee-shop-tycoon-3d/blob/68b4de44a761a682a6b9dcf5aa9965454b2f4832/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/quangphung218/coffee-shop-tycoon-3d/blob/68b4de44a761a682a6b9dcf5aa9965454b2f4832/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "b30ad71f8d6ae7192e4041c7d3e7e03b2b9750a01cdadc77997889fa57dc7ffe",
+          "url": "https://github.com/quangphung218/coffee-shop-tycoon-3d/blob/68b4de44a761a682a6b9dcf5aa9965454b2f4832/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/quangphung218/coffee-shop-tycoon-3d/blob/68b4de44a761a682a6b9dcf5aa9965454b2f4832/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "price",
+      "axis": "pay",
+      "kind": "game",
+      "engine": "Web",
+      "source": "artinbahmani/merchant-tycoon",
+      "owner": "artinbahmani",
+      "aliases": [],
+      "version": "e167c1d680cdfef039f481237ec395e3af46013f",
+      "url": "https://github.com/artinbahmani/merchant-tycoon/blob/e167c1d680cdfef039f481237ec395e3af46013f/app.js#L86-L110",
+      "symbol": "costOfNext / milestoneMultiplier",
+      "observed": "下一间成本按倍率的已拥有次数增长。达到每个里程碑时收益倍率再翻倍。",
+      "check": "合成基价 4、倍率 2，连续三次购入需 4、8、16。记录跨档前后净值。",
+      "limit": "示例倍率为自设，不代表默认商店。",
+      "files": [
+        {
+          "http": 200,
+          "path": "app.js",
+          "lines": 975,
+          "sha256": "3c5fcf89d882066de13b7446bd066120bfb6ade6921af2107156fe5e11d4e355",
+          "url": "https://github.com/artinbahmani/merchant-tycoon/blob/e167c1d680cdfef039f481237ec395e3af46013f/app.js",
+          "ranges": "86-110",
+          "links": [
+            "https://github.com/artinbahmani/merchant-tycoon/blob/e167c1d680cdfef039f481237ec395e3af46013f/app.js#L86-L110"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 49,
+        "sha256": "39fe4052bd42e39fc71c240c978522862e200e608275593e3e78b2e215f6ec11",
+        "url": "https://github.com/artinbahmani/merchant-tycoon/blob/e167c1d680cdfef039f481237ec395e3af46013f/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/artinbahmani/merchant-tycoon/blob/e167c1d680cdfef039f481237ec395e3af46013f/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "bbf440650bb86af9a893df3cdd6d2ab2ae5ce979b83aae06ad452d92b73c35e3",
+          "url": "https://github.com/artinbahmani/merchant-tycoon/blob/e167c1d680cdfef039f481237ec395e3af46013f/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/artinbahmani/merchant-tycoon/blob/e167c1d680cdfef039f481237ec395e3af46013f/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shelf",
+      "axis": "pay",
+      "kind": "prototype",
+      "engine": "Web",
+      "source": "ChrisAkridge/Supermarket",
+      "owner": "ChrisAkridge",
+      "aliases": [],
+      "version": "cafe88b0a9b61ba0d49102a2fb77bd18e83b0709",
+      "url": "https://github.com/ChrisAkridge/Supermarket/blob/cafe88b0a9b61ba0d49102a2fb77bd18e83b0709/src/supermarket/src/Core/Department.js#L16-L24",
+      "symbol": "levelUp",
+      "observed": "每次升级等级加一，价格乘倍率。对应产出量用等级线性计算。",
+      "check": "假设初价 5 倍率 2，三次升级后下次要 40，对照每级固定增量。",
+      "limit": "组件片段，未核完整经济循环。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/supermarket/src/Core/Department.js",
+          "lines": 59,
+          "sha256": "5a8548b6c2edeac886c530397e5284ccb7df044b662c76a18fb45d616797d8d7",
+          "url": "https://github.com/ChrisAkridge/Supermarket/blob/cafe88b0a9b61ba0d49102a2fb77bd18e83b0709/src/supermarket/src/Core/Department.js",
+          "ranges": "16-24,30-41",
+          "links": [
+            "https://github.com/ChrisAkridge/Supermarket/blob/cafe88b0a9b61ba0d49102a2fb77bd18e83b0709/src/supermarket/src/Core/Department.js#L16-L24",
+            "https://github.com/ChrisAkridge/Supermarket/blob/cafe88b0a9b61ba0d49102a2fb77bd18e83b0709/src/supermarket/src/Core/Department.js#L30-L41"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 6,
+        "sha256": "f6ad6eebbb691b719712dad1d24ca0ce4bf681b9744a07c59bdf61bf7c6e2b15",
+        "url": "https://github.com/ChrisAkridge/Supermarket/blob/cafe88b0a9b61ba0d49102a2fb77bd18e83b0709/README.md",
+        "ranges": "1-6",
+        "links": [
+          "https://github.com/ChrisAkridge/Supermarket/blob/cafe88b0a9b61ba0d49102a2fb77bd18e83b0709/README.md#L1-L6"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "35fa696bfde58ba0460f0990c9b8a8eebc4aa1b25c33fa0574e3c517ce1b4507",
+          "url": "https://github.com/ChrisAkridge/Supermarket/blob/cafe88b0a9b61ba0d49102a2fb77bd18e83b0709/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/ChrisAkridge/Supermarket/blob/cafe88b0a9b61ba0d49102a2fb77bd18e83b0709/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "refund",
+      "axis": "pay",
+      "kind": "game",
+      "engine": "Web",
+      "source": "traderxael/pueblo-loco",
+      "owner": "traderxael",
+      "aliases": [],
+      "version": "527ed49cfa665c65951abf483d7584e275c1f69f",
+      "url": "https://github.com/traderxael/pueblo-loco/blob/527ed49cfa665c65951abf483d7584e275c1f69f/core/economy.js#L365-L374",
+      "symbol": "sellBuilding",
+      "observed": "卖掉建筑返成本一半向下取整，随后移除实体并更新任务。",
+      "check": "合成成本 15，卖后返 7，再卖同一编号应无效。",
+      "limit": "不据此认定所有建筑都允许购买。",
+      "files": [
+        {
+          "http": 200,
+          "path": "core/economy.js",
+          "lines": 629,
+          "sha256": "986214f5af4b2e857ace142605461c36c4dac26b290e3b196986c0b09e09031f",
+          "url": "https://github.com/traderxael/pueblo-loco/blob/527ed49cfa665c65951abf483d7584e275c1f69f/core/economy.js",
+          "ranges": "365-374",
+          "links": [
+            "https://github.com/traderxael/pueblo-loco/blob/527ed49cfa665c65951abf483d7584e275c1f69f/core/economy.js#L365-L374"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 96,
+        "sha256": "3015e864bc6fe050596b158429748bc1dcae804b9a37e73244df1343ff936b42",
+        "url": "https://github.com/traderxael/pueblo-loco/blob/527ed49cfa665c65951abf483d7584e275c1f69f/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/traderxael/pueblo-loco/blob/527ed49cfa665c65951abf483d7584e275c1f69f/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "96bdc371f62f5ccd031f91ce219142cc06161c3c5290203621b8ed664f70a66b",
+          "url": "https://github.com/traderxael/pueblo-loco/blob/527ed49cfa665c65951abf483d7584e275c1f69f/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/traderxael/pueblo-loco/blob/527ed49cfa665c65951abf483d7584e275c1f69f/LICENSE#L1-L7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "weight",
+      "axis": "store",
+      "kind": "component",
+      "engine": "Unreal",
+      "source": "peroksai2-arch/Stockpile",
+      "owner": "peroksai2-arch",
+      "aliases": [],
+      "version": "54afae7b62dfd77ad8ed2c02ae65d72cd2502ed5",
+      "url": "https://github.com/peroksai2-arch/Stockpile/blob/54afae7b62dfd77ad8ed2c02ae65d72cd2502ed5/Source/Stockpile/Private/StockpileInventoryComponent.cpp#L78-L87",
+      "symbol": "WeightAllows",
+      "observed": "正重量上限下，根据剩余重量与单位重量算可装的整件数，并受请求量限制。",
+      "check": "余重 5、单件重 2，请求 4 件且格足够，最多装 2 件。把单位重量置零再试。",
+      "limit": "说明指向 UE5，未加载插件、引擎或网络功能。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Source/Stockpile/Private/StockpileInventoryComponent.cpp",
+          "lines": 460,
+          "sha256": "d4c864010757c98c9884da5f8a4e15a9accc4f65bac8fbe087fcc2ea8d69d977",
+          "url": "https://github.com/peroksai2-arch/Stockpile/blob/54afae7b62dfd77ad8ed2c02ae65d72cd2502ed5/Source/Stockpile/Private/StockpileInventoryComponent.cpp",
+          "ranges": "78-87,117-135",
+          "links": [
+            "https://github.com/peroksai2-arch/Stockpile/blob/54afae7b62dfd77ad8ed2c02ae65d72cd2502ed5/Source/Stockpile/Private/StockpileInventoryComponent.cpp#L78-L87",
+            "https://github.com/peroksai2-arch/Stockpile/blob/54afae7b62dfd77ad8ed2c02ae65d72cd2502ed5/Source/Stockpile/Private/StockpileInventoryComponent.cpp#L117-L135"
+          ]
+        }
+      ],
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 124,
+        "sha256": "07e17c84f755b03124565a6e99c1d71c8c2fd1b2c5fd228119ac14e39594e4b8",
+        "url": "https://github.com/peroksai2-arch/Stockpile/blob/54afae7b62dfd77ad8ed2c02ae65d72cd2502ed5/README.md",
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/peroksai2-arch/Stockpile/blob/54afae7b62dfd77ad8ed2c02ae65d72cd2502ed5/README.md#L1-L10"
+        ]
+      },
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "8ad9a9c60c8108f969918b4d16421aea841132890d6a85a86bc4952a053c83bd",
+          "url": "https://github.com/peroksai2-arch/Stockpile/blob/54afae7b62dfd77ad8ed2c02ae65d72cd2502ed5/LICENSE",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/peroksai2-arch/Stockpile/blob/54afae7b62dfd77ad8ed2c02ae65d72cd2502ed5/LICENSE#L1-L7"
+          ]
+        }
+      }
+    }
+  ]
+}

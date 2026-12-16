@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>多派一艇？ · 造场</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2ef;color:#133842;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:982px;margin:auto;padding:22px 18px}h1,h2,h3,p{margin:0}
+header{background:#133745;color:#fff;border-radius:21px;isolation:isolate;position:relative;overflow:hidden;padding:23px}
+header small{color:#ffd380;font-weight:700;letter-spacing:.12em}
+header p{color:#e2f2ef}header svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
+h1{font-size:34px;margin:1px 0 5px}h2{font-size:19px}h3{font-size:16px}
+.layout,.pair,.adjust,.pick{display:grid;gap:11px}.layout{grid-template-columns:1.08fr 1fr;margin:12px 0}
+section,details{border:1px solid #c6d7d3;border-radius:18px;background:#fffef8;padding:18px;min-width:0}
+button{font:inherit;line-height:1.3;min-height:45px;border-radius:12px;border:1px solid #9ab9b8;padding:9px 7px;background:#fffef8;color:#123e43;cursor:pointer;font-weight:650;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:#176659}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d87a22;outline-offset:2px}
+button[aria-pressed=true]{background:#136c61;color:white;border-color:#136c61}
+.pair,.pick{grid-template-columns:1fr 1fr;margin:11px 0}
+.pick{gap:7px}.pick button{font-size:15px;background:#edf6f1}
+.line{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+small,.note,footer{color:#506874;font-size:14px}
+.note{margin:8px 0}hr{border:0;border-top:1px solid #d5dfda;margin:15px 0}
+.adjust{grid-template-columns:46px auto 46px;align-items:center;text-align:center;margin:10px 0}
+.adjust button{font-size:20px}
+#now{font-size:24px;font-weight:700}
+#band{display:flex;position:relative;height:29px;margin:18px 8px 2px}
+#band span{background:#b8cbc8}
+#band .reversed{background:#0d7963}#band .same-outcome{background:#ebaa48}
+#band i{position:absolute;width:4px;border-radius:4px;background:#11333e;box-shadow:0 0 0 2px white;top:-5px;bottom:-5px;transform:translateX(-2px)}
+input{width:100%;margin:0;height:35px;accent-color:#123945;cursor:pointer}
+#legend{font-size:13px;line-height:1.6;color:#496369}
+#story{background:#153c4a;color:white;padding:12px 15px;border-radius:13px;margin:12px 0}
+#story h3{font-size:20px;color:#ffda85}
+article{border-radius:13px;background:#e0f2eb;padding:12px}
+article.loss{background:#fcebe0}article strong{color:#0b6759;font-size:22px;display:block}
+article.loss strong{color:#974125}article span{display:block;font-size:14px}
+#events{display:grid;gap:8px}
+.event{display:grid;gap:10px;grid-template-columns:82px 1fr;align-items:center;padding:6px 0;border-top:1px solid #dde7e2}
+.event b{font-size:15px;color:#17675e}.event div{font-size:15px}
+summary{font-weight:700;min-height:44px;cursor:pointer;padding:10px 0}
+details{padding:6px 17px}details p{margin:5px 0 12px}
+footer{text-align:center;padding-top:12px}
+@media(max-width:780px){main{padding:11px}.layout{grid-template-columns:1fr}header{padding:15px}header p{max-width:60%;font-size:14px}header svg{height:84%;right:-16px;mask-image:linear-gradient(90deg,transparent 34%,black 62%)}h1{font-size:27px}section{padding:14px}#now{font-size:21px}}
+@media(max-width:365px){section{padding:12px}button,.pick button{font-size:14px}header svg{height:69%;right:-12px}header p{max-width:57%}h1{font-size:25px}.pair{gap:6px}.event{grid-template-columns:71px 1fr}article strong{font-size:19px}article{padding:10px}article span{font-size:13px}}
+</style>
+<main>
+<header><small>造场 · 云集日</small><h1>多派一艇？</h1><p>开航时艇数要正好。<br>只改一步，看谁赶上。</p>
+<svg aria-hidden="true" viewBox="0 0 450 172">
+<defs><linearGradient id="sun"><stop stop-color="#133745"/><stop offset="1" stop-color="#28676b"/></linearGradient></defs>
+<path d="M0 0H450V172H0Z" fill="url(#sun)"/><circle cx="334" cy="68" r="52" fill="#f6d49b"/>
+<path d="M40 146 123 65 215 123 252 88 348 132 416 54 462 83V176H40Z" fill="#3f8585"/>
+<path d="M140 144 207 95 262 112 328 82 420 120 458 94V175H140Z" fill="#20515c"/>
+<path d="M0 173 105 132 236 154 287 129 372 148 463 121V176Z" fill="#102f40"/>
+<g stroke="#b8e3d3" fill="none" stroke-linecap="round"><path d="M99 98h50m-40 5h67M290 135h94m36 4h-72M147 148h81M184 32h50m-28 5h45"/></g>
+<g transform="translate(302 15)">
+<path d="M35 88Q-12 44 12 16Q35 -8 58 16Q82 44 35 88" fill="#ef9861" stroke="#9c5844" stroke-width="2"/>
+<path d="M35 88Q10 43 28 12Q35 3 42 12Q60 43 35 88" fill="#fff1bf"/>
+<path d="M18 66 28 91M52 66 42 91" stroke="#754935" stroke-width="2"/>
+<path d="M22 84H48L42 99H28Z" fill="#814740"/><path d="M22 84H48" stroke="#ffd388" stroke-width="4"/></g>
+<g transform="translate(222 61) scale(.68)"><path d="M35 88Q-12 44 12 16Q35 -8 58 16Q82 44 35 88" fill="#76d8bc"/><path d="M35 88Q10 43 28 12Q35 3 42 12Q60 43 35 88" fill="#eaf3d6"/><path d="M22 84H48L42 99H28Z" fill="#fcbd62"/></g>
+</svg></header>
+<div class="layout">
+<section>
+<h2>选一局，改一次确认</h2>
+<div class="pair"><button data-select="0">末班需要 2 艘</button><button data-select="1">末班只要 1 艘</button></div>
+<div class="line"><b id="scenario"></b><small id="limit"></small></div>
+<div class="adjust"><button id="minus" aria-label="前一步">−</button><output id="now" for="t"></output><button id="plus" aria-label="后一步">+</button></div>
+<div id="band" aria-hidden="true"></div>
+<input id="t" type="range" min="1" step="1" aria-label="修改的操作步号">
+<div id="legend">绿色改变胜负 · 橙色只改过程分数或机会 · 灰色两者都没变</div>
+<p class="note" id="counter"></p>
+<div class="pick"><button data-jump="0">最晚能赶上</button><button data-jump="1">再晚一步</button><button data-jump="2">连着按两步</button><button data-jump="3">切岛后再派</button></div>
+<div id="story" aria-live="polite"><h3 id="headline"></h3><p id="explain"></p></div>
+<p class="note">仅翻转所选步的确认键。此前和此后的按键不变，保留同时按下的方向。</p>
+</section>
+<section>
+<h2>从派单到结算</h2>
+<div class="pair"><article id="old"></article><article id="fresh"></article></div>
+<div id="events"></div>
+<p class="note" id="verdict"></p>
+</section>
+</div>
+<details><summary>为什么点了派艇，分数还没变？</summary>
+<p>切换航线时，确认会先进入队列。等切换结束才占用一艘闲艇。平顺手感的飞行共 56 步，派出当步就推进一次，第 55 个步间隔后才到站。</p>
+<p>开航当步先计算到站，再按实际到站数判分。提前占用闲艇却没赶上，分数可能完全相同。若上一刻也按住确认，下一步接着按不会再次派艇。</p>
+<p>两条合成路线分别有 1,256 和 1,214 个可改步。改动位置的比例仅描述这些路线，不代表真人胜率。</p></details>
+<footer>本机合成复盘 · 原组件预先复算 · 60 步／秒<br>没有修改你的游戏</footer>
+</main>
+<script>
+'use strict'
+const runs=/*DATA*/
+const el=id=>document.getElementById(id),put=(k,s)=>el(k).textContent=s
+let run=0
+const names=['西港','云桥','东港']
+function render(step){
+ const s=runs[run],t=el('t'),limit=s.trace.length
+ t.max=limit;t.value=step
+ const n=+t.value
+ const [need,due,selected,port,was,pressed,cue,cost,dock,pay,a,b,status,end,points,lives,pa,pb,la,lb,next,arrPort,arrNeed,aa,ab]=s.points[n-1]
+ const old=s.need===1?1:0
+ for(const b of document.querySelectorAll('[data-select]'))b.setAttribute('aria-pressed',String(Number(b.dataset.select)===run))
+ put('scenario',names[port]+'第 '+due+' 步要 '+need+' 艘');put('limit','共 '+limit+' 步')
+ el('minus').disabled=n===1;el('plus').disabled=n===limit
+ put('now','第 '+n+' 步')
+ el('band').innerHTML=s.intervals.map(o=>'<span class="'+o.label+'" style="flex:'+ (o.end-o.start+1)+'"></span>').join('')+'<i style="left:'+100*(n-1)/(limit-1)+'%"></i>'
+ put('counter',s.totals.reversed+' 步改变胜负，'+s.totals['same-outcome']+' 步只改过程，'+s.totals['same-payoff']+' 步均未改变。')
+ put('headline',was?'取消这一步确认':pressed?'给'+names[selected]+'补一次确认':'确认键仍然按着')
+ put('explain',!was&&!pressed?'上一刻也按住了，没有新的按下动作。':next?'这次按下连到下一步。原本下一步的按下不再单独触发。':status!==old?(status===1?'这一次让失败变成胜利。':'这一次反而失去最后的机会。'):pay?'中途得分或机会发生了变化，胜负相同。':cost?'用艇发生变化，得分和机会没有改变。':'得分和机会没有改变。')
+ const card=(k,title,won,finish,score,life)=>{
+   const article=el(k);article.className=won?'':'loss'
+   article.innerHTML='<b>'+title+'</b><strong>'+(won?'完成':'失败')+' · '+score+' 分</strong><span>第 '+finish+' 步结束</span><span>剩余机会 '+life+'</span>'
+ }
+ card('old','原路线',old,limit,old?3:2,old)
+ card('fresh','改这一步',status,end,points,lives)
+ const row=(name,tick,body)=>'<div class="event"><b>'+name+'</b><div>'+(tick?'第 '+tick+' 步 · ':'')+body+'</div></div>'
+ el('events').innerHTML=row('提示变化',cue,cue?'操作提示、排队或选择出现差异':'未观察到差异')+row('用艇变化',cost,cost?(a===b?'闲艇数相同，派遣或去向变了':'闲艇从原路 '+a+' 艘变为 '+b+' 艘'):'未观察到差异')+row('到站变化',dock,dock?'首次出现停泊数量差异':'到站数量未改变')+row('结算变化',pay,pay?'原路 '+pa+' 分余 '+la+' 次，改后 '+pb+' 分余 '+lb+' 次':'未观察到差异')
+ put('verdict',pay?names[arrPort]+'要 '+arrNeed+' 艘。原路到 '+aa+' 艘，改后到 '+ab+' 艘。从改键到首次结算差异，相隔 '+(pay-n)+' 步，约 '+Math.round((pay-n)*1000/60)+' 毫秒。':n===s.latest+1?'这次艇已出发，但开航时还差一步才到港。':'两路按相同的后续输入运行，分别在各自的终点停下。')
+}
+el('t').oninput=e=>render(e.target.value)
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return
+ if(b.dataset.select!==undefined){run=+b.dataset.select;return render(runs[run].latest)}
+ const s=runs[run]
+ if(b.dataset.jump!==undefined)return render([s.latest,s.latest+1,s.first+1,13][b.dataset.jump])
+ if(b.id==='minus'||b.id==='plus')render(+el('t').value+(b.id==='minus'?-1:1))
+})
+render(runs[0].latest)
+</script>
+</html>

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "tool": "zaochang-authoring",
+  "stage": "local-prototype",
+  "review": "9e68c69025cb99d05f0be65c0acd6a7ed2b7434249558ed41e36a42f30d61910",
+  "partial": false,
+  "changed": [],
+  "locked": [],
+  "protected": [],
+  "rows": [
+    {
+      "id": "B4",
+      "title": "幻兽帕鲁",
+      "role": "玩法",
+      "quality": "author",
+      "proof": "由你指定",
+      "key": "~promise.sweep",
+      "effect": "承诺与代价 · 决定灯油去留，再选路送信"
+    },
+    {
+      "id": "A3",
+      "title": "空洞骑士",
+      "role": "画面",
+      "quality": "author",
+      "proof": "由你指定",
+      "key": "~dusk.base",
+      "effect": "落日沙海 · 暖调天空与沙色远景"
+    },
+    {
+      "id": "F2",
+      "title": "极限竞速 地平线 5",
+      "role": "手感",
+      "quality": "author",
+      "proof": "由你指定",
+      "key": "~flow.standard",
+      "effect": "平顺 · 轻点移动一次，按住约 533 毫秒开始连移"
+    }
+  ],
+  "scope": [],
+  "deferredCount": 0,
+  "decision": {
+    "verb": "决定灯油去留，再选路送信",
+    "choice": "灯油要自己留着吗？",
+    "cost": "留油只能点灯，送油只能请船。绕岸要花余时。",
+    "next": "雾天留油，涨潮时送给船家，再选路送信。",
+    "other": "愿意花一次余时的话，绕岸能把资源留给下一封。",
+    "first": "左右选择，确认承诺。留油能点灯，送油能请船。",
+    "limit": "一封信两次选择。资源和余时跨信延续，没有长篇分支剧情或原作人物。"
+  },
+  "config": {
+    "engine": "promise",
+    "world": "dusk",
+    "feel": "flow",
+    "pattern": "sweep",
+    "seed": 42,
+    "target": 5,
+    "difficulty": "normal"
+  },
+  "proof": {
+    "scope": "diagnostic",
+    "frequency": 60,
+    "frames": 92,
+    "guide": "按住向右，看选框何时换边。确认才算答应。",
+    "reset": true,
+    "replay": true,
+    "changed": true,
+    "readable": true,
+    "observation": {
+      "frame": 8,
+      "active": "选中送给船队",
+      "idle": "选中留下灯油"
+    },
+    "active": {
+      "score": 0,
+      "firstPoint": null,
+      "status": "playing",
+      "trace": "94c7b06ad5417522676f29d23e7de955a27d52e56174446d0c3d71460ab4fa68"
+    },
+    "idle": {
+      "score": 0,
+      "firstPoint": null,
+      "status": "playing",
+      "trace": "7e0e058cbbe31ddeb3e6d34cf4b92d441d4e2322f727424c7dd16fa9a601a8ac"
+    },
+    "humanAcceptance": null,
+    "status": "observed"
+  },
+  "feedback": {
+    "version": 1,
+    "source": "demo",
+    "engine": "promise",
+    "pattern": "sweep",
+    "frames": 92,
+    "ticks": 92,
+    "seconds": 1.533333,
+    "status": "playing",
+    "score": 0,
+    "target": 5,
+    "idleAtTick": {
+      "status": "playing",
+      "score": 0
+    },
+    "levels": {
+      "response": {
+        "status": "observed",
+        "frame": 8,
+        "tick": 8,
+        "seconds": 0.133333,
+        "change": "选中送给船队"
+      },
+      "feedback": {
+        "status": "unknown",
+        "reason": "not-observed"
+      },
+      "point": {
+        "status": "unknown",
+        "reason": "not-observed"
+      },
+      "win": {
+        "status": "unknown",
+        "reason": "not-observed"
+      }
+    }
+  },
+  "sha256": {
+    "play.html": "6b1b56511a3d6b6717a96da91005aa1e484f9bf48250b5ade837d36bfa84b3fc",
+    "remix.html": "16357c40b3d443b7966c1756d10450fd972c6831dc21d407e5eed591231b576a",
+    "recipe.json": "7571c46af7708ee875fd8b1ce2a882101ceb7217b7f674ef9a56c41f9803f3d0",
+    "production.md": "47fed7b8026ece74986f08c90aa9c92651fc7ca64ec780c53f3903d85fba3b04"
+  },
+  "humanAcceptance": null,
+  "paidModelCall": false,
+  "published": false
+}

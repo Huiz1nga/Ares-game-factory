@@ -1,0 +1,2698 @@
+{
+  "base": "d82e151",
+  "date": "2026-12-15",
+  "scope": "固定公开文本静态复核。未执行上游、访问游戏服务、下载媒体或验证授权链。所有 proposal 和 check 均为原创假设，不属于上游测量。",
+  "dedup": {
+    "prior": 225,
+    "added": 41,
+    "total": 266
+  },
+  "candidates": [
+    {
+      "id": "grove",
+      "title": "The Free Game",
+      "kind": "game",
+      "engine": "Godot",
+      "loop": "route",
+      "owner": "LucasMarquesShiva",
+      "source": "LucasMarquesShiva/the-free-game",
+      "version": "7798cd9771f99d5c99422789a9b94a69df6c3e3e",
+      "aliases": [],
+      "url": "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/game/simulation/harvest_map.gd#L82-L119",
+      "symbol": "nearest_standing_tree",
+      "observed": "每块16格，向外最多8环。排除已伐及未通过可达检查的树，用格距平方择近，同距按横再纵坐标。",
+      "proposal": "比较先抢最近与先筛可达，后者多一次判路却避免原地选死目标。",
+      "check": "堵住最近点，再解除封锁。不可达时改选，恢复后才重回近点。",
+      "license": {
+        "code": "MIT",
+        "assets": "作者有权的原创画面另列 CC BY 4.0，第三方声明另核。作者自述移动端意图，README 明示桌面浏览器测试版。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/LICENSE",
+          "http": 200,
+          "sha256": "d65740f4d4ac2cf6f77aa996264cc6b77c7a8ec03d663da1a524af7c90658778",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "game/simulation/harvest_map.gd",
+          "url": "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/game/simulation/harvest_map.gd",
+          "http": 200,
+          "sha256": "2cae57ee1034180d323bb740addeee0d727a9d60b607f366659440bf1188deb2",
+          "lines": 142,
+          "ranges": "82-119,14-16,62-68",
+          "links": [
+            "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/game/simulation/harvest_map.gd#L82-L119",
+            "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/game/simulation/harvest_map.gd#L14-L16",
+            "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/game/simulation/harvest_map.gd#L62-L68"
+          ]
+        },
+        {
+          "path": "LICENSE-ASSETS.md",
+          "url": "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/LICENSE-ASSETS.md",
+          "http": 200,
+          "sha256": "0f3c8f73b09f726494a6691911fc393afba96eb9b8fa743deb1ede5b4f913fd2",
+          "lines": 24,
+          "ranges": "1-8",
+          "links": [
+            "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/LICENSE-ASSETS.md#L1-L8"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/README.md",
+        "http": 200,
+        "sha256": "ec959b6bdfe559f96ba59f3819aba862b9cd4130b0adc4c2eebfbfad2ae28aa5",
+        "lines": 101,
+        "ranges": "3-5,53-54,67-68",
+        "links": [
+          "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/README.md#L3-L5",
+          "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/README.md#L53-L54",
+          "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/README.md#L67-L68"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "queue",
+      "title": "OpenRCT2",
+      "kind": "reimplementation",
+      "engine": "C++",
+      "loop": "dispatch",
+      "owner": "OpenRCT2",
+      "source": "OpenRCT2/OpenRCT2",
+      "version": "8c2557f4f441610aaf0af8db7c308115725d32bc",
+      "aliases": [],
+      "url": "https://github.com/OpenRCT2/OpenRCT2/blob/8c2557f4f441610aaf0af8db7c308115725d32bc/src/openrct2/ride/Ride.cpp#L351-L366",
+      "symbol": "getTotalQueueLength / getMaxQueueTime",
+      "observed": "仅统计有入口的站。人数求和，等待时间取最大，方法本身未换算时间单位。",
+      "proposal": "并排显示总积压件和最长等待拍，避免平均值掩盖慢线，额外占用一项显示位。",
+      "check": "同为6件，最长等待由2拍改为5拍。总积压不变，紧急程度变化。",
+      "license": {
+        "code": "GPL-3.0 许可正文",
+        "assets": "运行需另备原作数据。只研究队列统计，不取得原作数据。",
+        "evidence": {
+          "path": "licence.txt",
+          "url": "https://github.com/OpenRCT2/OpenRCT2/blob/8c2557f4f441610aaf0af8db7c308115725d32bc/licence.txt",
+          "http": 200,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "lines": 674,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/OpenRCT2/OpenRCT2/blob/8c2557f4f441610aaf0af8db7c308115725d32bc/licence.txt#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/openrct2/ride/Ride.cpp",
+          "url": "https://github.com/OpenRCT2/OpenRCT2/blob/8c2557f4f441610aaf0af8db7c308115725d32bc/src/openrct2/ride/Ride.cpp",
+          "http": 200,
+          "sha256": "8904cdeacb80850265110761302f894241cfd86f8d2e86dc4c4344edf69e6758",
+          "lines": 5802,
+          "ranges": "351-366",
+          "links": [
+            "https://github.com/OpenRCT2/OpenRCT2/blob/8c2557f4f441610aaf0af8db7c308115725d32bc/src/openrct2/ride/Ride.cpp#L351-L366"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "readme.md",
+        "url": "https://github.com/OpenRCT2/OpenRCT2/blob/8c2557f4f441610aaf0af8db7c308115725d32bc/readme.md",
+        "http": 200,
+        "sha256": "07cead9cc35e45ed7f841a0363e42e387e5e0bdbd510fdbf14d238102c6da1df",
+        "lines": 175,
+        "ranges": "11,74",
+        "links": [
+          "https://github.com/OpenRCT2/OpenRCT2/blob/8c2557f4f441610aaf0af8db7c308115725d32bc/readme.md#L11",
+          "https://github.com/OpenRCT2/OpenRCT2/blob/8c2557f4f441610aaf0af8db7c308115725d32bc/readme.md#L74"
+        ]
+      },
+      "evidenceLevel": "R"
+    },
+    {
+      "id": "arrive",
+      "title": "CorsixTH",
+      "kind": "reimplementation",
+      "engine": "Lua",
+      "loop": "dispatch",
+      "owner": "CorsixTH",
+      "source": "CorsixTH/CorsixTH",
+      "version": "9df6638fa702bcf22fd86a116a8f601102ba3a3b",
+      "aliases": [],
+      "url": "https://github.com/CorsixTH/CorsixTH/blob/9df6638fa702bcf22fd86a116a8f601102ba3a3b/CorsixTH/Lua/queue.lua#L55-L75",
+      "symbol": "Queue:expect / unexpect / reportedSize",
+      "observed": "预计到达者按对象登记，可撤销。等候总人数、实际排队者和预计人数分开计。",
+      "proposal": "将已派、在途、已到分栏，预派可减少等待，提前记作到岗会虚增产量。",
+      "check": "同一艇重复登记后取消，预计数归零，实际到岗数始终不变。",
+      "license": {
+        "code": "MIT 主程序条款，附多项独立条款",
+        "assets": "README 列明原画面与声音需要另备。许可文件中其他库按各自条款。",
+        "evidence": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/CorsixTH/CorsixTH/blob/9df6638fa702bcf22fd86a116a8f601102ba3a3b/LICENSE.txt",
+          "http": 200,
+          "sha256": "846e2607f4e2696e39f90bedcd566bf972973b02688b62f6e811c4ae17f06cf6",
+          "lines": 1658,
+          "ranges": "140-156",
+          "links": [
+            "https://github.com/CorsixTH/CorsixTH/blob/9df6638fa702bcf22fd86a116a8f601102ba3a3b/LICENSE.txt#L140-L156"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "CorsixTH/Lua/queue.lua",
+          "url": "https://github.com/CorsixTH/CorsixTH/blob/9df6638fa702bcf22fd86a116a8f601102ba3a3b/CorsixTH/Lua/queue.lua",
+          "http": 200,
+          "sha256": "85326fa0494541baaaa2476787a53163a107fe4fd379335127b962d52282141a",
+          "lines": 385,
+          "ranges": "55-75,100-126",
+          "links": [
+            "https://github.com/CorsixTH/CorsixTH/blob/9df6638fa702bcf22fd86a116a8f601102ba3a3b/CorsixTH/Lua/queue.lua#L55-L75",
+            "https://github.com/CorsixTH/CorsixTH/blob/9df6638fa702bcf22fd86a116a8f601102ba3a3b/CorsixTH/Lua/queue.lua#L100-L126"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/CorsixTH/CorsixTH/blob/9df6638fa702bcf22fd86a116a8f601102ba3a3b/README.md",
+        "http": 200,
+        "sha256": "9adc4c033cf82e27cd2806b632199e1e5ee1e0ee81cfec0c69c795dfe9790486",
+        "lines": 99,
+        "ranges": "3,23-25",
+        "links": [
+          "https://github.com/CorsixTH/CorsixTH/blob/9df6638fa702bcf22fd86a116a8f601102ba3a3b/README.md#L3",
+          "https://github.com/CorsixTH/CorsixTH/blob/9df6638fa702bcf22fd86a116a8f601102ba3a3b/README.md#L23-L25"
+        ]
+      },
+      "evidenceLevel": "R"
+    },
+    {
+      "id": "freight",
+      "title": "OpenLoco",
+      "kind": "reimplementation",
+      "engine": "C++",
+      "loop": "dispatch",
+      "owner": "OpenLoco",
+      "source": "OpenLoco/OpenLoco",
+      "version": "4333159abcff8a11ed22bc8795847850f4f28b9e",
+      "aliases": [],
+      "url": "https://github.com/OpenLoco/OpenLoco/blob/4333159abcff8a11ed22bc8795847850f4f28b9e/src/OpenLoco/src/World/CompanyManager.cpp#L847-L874",
+      "symbol": "calculateDeliveredCargoPayment",
+      "observed": "按运输天数分优待、普通、额外降价期。额外天数最多按255天参与扣减。",
+      "proposal": "小局改为截止前、晚一拍、晚两拍三档，允许挽救急单但压低晚交收益。",
+      "check": "让同一单在截止、晚1、晚2拍完成，比较收益差，不能再扣超出封顶的部分。",
+      "license": {
+        "code": "MIT",
+        "assets": "原作资源需另备，MIT 仅作重实现源码的证据。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/OpenLoco/OpenLoco/blob/4333159abcff8a11ed22bc8795847850f4f28b9e/LICENSE",
+          "http": 200,
+          "sha256": "4b802543d874d846571bfc27cca0f530eef4aad9d48b051ff2965ce6a1754e18",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/OpenLoco/OpenLoco/blob/4333159abcff8a11ed22bc8795847850f4f28b9e/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/OpenLoco/src/World/CompanyManager.cpp",
+          "url": "https://github.com/OpenLoco/OpenLoco/blob/4333159abcff8a11ed22bc8795847850f4f28b9e/src/OpenLoco/src/World/CompanyManager.cpp",
+          "http": 200,
+          "sha256": "f05f9c09c4a8ea99a37fc95579f696a85fddc6de6c4348ad56c2bebd514b62ef",
+          "lines": 1482,
+          "ranges": "847-874",
+          "links": [
+            "https://github.com/OpenLoco/OpenLoco/blob/4333159abcff8a11ed22bc8795847850f4f28b9e/src/OpenLoco/src/World/CompanyManager.cpp#L847-L874"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/OpenLoco/OpenLoco/blob/4333159abcff8a11ed22bc8795847850f4f28b9e/README.md",
+        "http": 200,
+        "sha256": "98359f89d1f80d051cb4e97d56635c827dcfab464577d04d7f005924816ffba8",
+        "lines": 181,
+        "ranges": "1-3,47",
+        "links": [
+          "https://github.com/OpenLoco/OpenLoco/blob/4333159abcff8a11ed22bc8795847850f4f28b9e/README.md#L1-L3",
+          "https://github.com/OpenLoco/OpenLoco/blob/4333159abcff8a11ed22bc8795847850f4f28b9e/README.md#L47"
+        ]
+      },
+      "evidenceLevel": "R"
+    },
+    {
+      "id": "pier",
+      "title": "IsoCity",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "route",
+      "owner": "amilich",
+      "source": "amilich/isometric-city",
+      "version": "b774dd7913103e9dd9ec51b2151893c22683886e",
+      "aliases": [],
+      "url": "https://github.com/amilich/isometric-city/blob/b774dd7913103e9dd9ec51b2151893c22683886e/src/lib/simulation.ts#L2854-L2862",
+      "symbol": "getWaterAdjacency",
+      "observed": "特定水岸建筑按占地边缘判邻水，不满足返回原状态。方向由检查结果决定。",
+      "proposal": "从只看中心改为检查全部边缘格，允许大建筑靠岸，需多检查外围。",
+      "check": "同一地块水域从边缘移开一格，非法放置不得扣钱或写地图。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/amilich/isometric-city/blob/b774dd7913103e9dd9ec51b2151893c22683886e/LICENSE",
+          "http": 200,
+          "sha256": "1a8373cf1f2f6f1474a0af184fe4627ce6752297731ca77b20c131cd607e8f53",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/amilich/isometric-city/blob/b774dd7913103e9dd9ec51b2151893c22683886e/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/lib/simulation.ts",
+          "url": "https://github.com/amilich/isometric-city/blob/b774dd7913103e9dd9ec51b2151893c22683886e/src/lib/simulation.ts",
+          "http": 200,
+          "sha256": "fec226c354db1bff69988721272923218b6457ad5d64e445637b37bcc121c5ee",
+          "lines": 4341,
+          "ranges": "2854-2862,601-625",
+          "links": [
+            "https://github.com/amilich/isometric-city/blob/b774dd7913103e9dd9ec51b2151893c22683886e/src/lib/simulation.ts#L2854-L2862",
+            "https://github.com/amilich/isometric-city/blob/b774dd7913103e9dd9ec51b2151893c22683886e/src/lib/simulation.ts#L601-L625"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/amilich/isometric-city/blob/b774dd7913103e9dd9ec51b2151893c22683886e/README.md",
+        "http": 200,
+        "sha256": "2abeb782bfbba209aeed2ed91221d2a6591841de441518c9390f75ac72883b27",
+        "lines": 76,
+        "ranges": "1,25-29",
+        "links": [
+          "https://github.com/amilich/isometric-city/blob/b774dd7913103e9dd9ec51b2151893c22683886e/README.md#L1",
+          "https://github.com/amilich/isometric-city/blob/b774dd7913103e9dd9ec51b2151893c22683886e/README.md#L25-L29"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "air",
+      "title": "Air Honcho",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "dispatch",
+      "owner": "mattcone",
+      "source": "mattcone/air-honcho",
+      "version": "19210f3585a138d3f0740abbaa74496e631669cf",
+      "aliases": [],
+      "url": "https://github.com/mattcone/air-honcho/blob/19210f3585a138d3f0740abbaa74496e631669cf/src/sim/demand.ts#L133-L149",
+      "symbol": "attractiveness",
+      "observed": "每周班次不大于0时吸引力归零，正班次受频次、单班座数与定价姿态共同影响。",
+      "proposal": "固定每周总座位，比较2班大艇和4班小艇。频次高可少等，飞行次数也多。",
+      "check": "停航即零。改变频次时记录实际等待和航次数，勿将吸引力当收入。",
+      "license": {
+        "code": "MIT",
+        "assets": "字体 Inter 另按 OFL 1.1。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/mattcone/air-honcho/blob/19210f3585a138d3f0740abbaa74496e631669cf/LICENSE",
+          "http": 200,
+          "sha256": "c5b84f947742f99e5194c6ec1f1c02d7cb4fa2b6051201484b0032bc1bbe369b",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/mattcone/air-honcho/blob/19210f3585a138d3f0740abbaa74496e631669cf/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/sim/demand.ts",
+          "url": "https://github.com/mattcone/air-honcho/blob/19210f3585a138d3f0740abbaa74496e631669cf/src/sim/demand.ts",
+          "http": 200,
+          "sha256": "2653bb63f1022f579174266e40e9a5d57dbdaa3fe9a911a9c80e3439e9ff6e09",
+          "lines": 305,
+          "ranges": "133-149",
+          "links": [
+            "https://github.com/mattcone/air-honcho/blob/19210f3585a138d3f0740abbaa74496e631669cf/src/sim/demand.ts#L133-L149"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/mattcone/air-honcho/blob/19210f3585a138d3f0740abbaa74496e631669cf/README.md",
+        "http": 200,
+        "sha256": "a86c72e4eb7f0857acaedb0d882778a84eab83446eb00237ea3f55fd24feafce",
+        "lines": 246,
+        "ranges": "1-4,236-240",
+        "links": [
+          "https://github.com/mattcone/air-honcho/blob/19210f3585a138d3f0740abbaa74496e631669cf/README.md#L1-L4",
+          "https://github.com/mattcone/air-honcho/blob/19210f3585a138d3f0740abbaa74496e631669cf/README.md#L236-L240"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "wharf",
+      "title": "Evolve",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "chain",
+      "owner": "pmotschmann",
+      "source": "pmotschmann/Evolve",
+      "version": "3436358dcd03d9f9e071d51ea071e0a78c0322e4",
+      "aliases": [],
+      "url": "https://github.com/pmotschmann/Evolve/blob/3436358dcd03d9f9e071d51ea071e0a78c0322e4/src/resources.js#L1960-L1982",
+      "symbol": "tradeSellPrice",
+      "observed": "售出价初始除数为4，多种修正叠加。码头数每座贡献0.01的同项乘数增量，最终保留一位小数。",
+      "proposal": "把一次性扩仓与持续售价加成分开，短局可能回不了本。",
+      "check": "锁定其他项，比较0座和2座时取整前倍率，重复卖货不应重复增建。",
+      "license": {
+        "code": "MPL-2.0",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/pmotschmann/Evolve/blob/3436358dcd03d9f9e071d51ea071e0a78c0322e4/LICENSE",
+          "http": 200,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "lines": 373,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/pmotschmann/Evolve/blob/3436358dcd03d9f9e071d51ea071e0a78c0322e4/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/resources.js",
+          "url": "https://github.com/pmotschmann/Evolve/blob/3436358dcd03d9f9e071d51ea071e0a78c0322e4/src/resources.js",
+          "http": 200,
+          "sha256": "6af32e1cbb02483ab17106fcbc83de124abcec70a8e92046ec20948c9b763aed",
+          "lines": 3309,
+          "ranges": "1960-1982,1999-2002",
+          "links": [
+            "https://github.com/pmotschmann/Evolve/blob/3436358dcd03d9f9e071d51ea071e0a78c0322e4/src/resources.js#L1960-L1982",
+            "https://github.com/pmotschmann/Evolve/blob/3436358dcd03d9f9e071d51ea071e0a78c0322e4/src/resources.js#L1999-L2002"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/pmotschmann/Evolve/blob/3436358dcd03d9f9e071d51ea071e0a78c0322e4/README.md",
+        "http": 200,
+        "sha256": "f2692c8c2be2e60bb6cbc00655d7df3724b53a72eb36ec2e83779a5ac39ac68e",
+        "lines": 82,
+        "ranges": "1-9",
+        "links": [
+          "https://github.com/pmotschmann/Evolve/blob/3436358dcd03d9f9e071d51ea071e0a78c0322e4/README.md#L1-L9"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "assist",
+      "title": "Trimps",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "chain",
+      "owner": "Trimps",
+      "source": "Trimps/Trimps.github.io",
+      "version": "b9edb1dfee270ebf81bef8d934dc71276bf8d963",
+      "aliases": [],
+      "url": "https://github.com/Trimps/Trimps.github.io/blob/b9edb1dfee270ebf81bef8d934dc71276bf8d963/main.js#L4897-L4922",
+      "symbol": "craftBuildings",
+      "observed": "有建造队列才启动。常规推进量按自动修正与玩家协助之和除以设置中的速度基数计算。",
+      "proposal": "空闲产线和手动协助分开调，手动提速会占用采集机会。",
+      "check": "关自动且不协助时停工，启用任一后剩余量递减，空队列不得生产品。",
+      "license": {
+        "code": "GPL-2.0 许可正文",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "license.txt",
+          "url": "https://github.com/Trimps/Trimps.github.io/blob/b9edb1dfee270ebf81bef8d934dc71276bf8d963/license.txt",
+          "http": 200,
+          "sha256": "c03cea027b4b40e4402fabd08557736727ec3d5bc54ad64ab6472de432198cad",
+          "lines": 340,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/Trimps/Trimps.github.io/blob/b9edb1dfee270ebf81bef8d934dc71276bf8d963/license.txt#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "main.js",
+          "url": "https://github.com/Trimps/Trimps.github.io/blob/b9edb1dfee270ebf81bef8d934dc71276bf8d963/main.js",
+          "http": 200,
+          "sha256": "67d91e10bf3d202d573ca7c55f9822f7452c1d297cbdc011e14558a60a4feb94",
+          "lines": 20601,
+          "ranges": "4897-4922",
+          "links": [
+            "https://github.com/Trimps/Trimps.github.io/blob/b9edb1dfee270ebf81bef8d934dc71276bf8d963/main.js#L4897-L4922"
+          ]
+        },
+        {
+          "path": "index.html",
+          "url": "https://github.com/Trimps/Trimps.github.io/blob/b9edb1dfee270ebf81bef8d934dc71276bf8d963/index.html",
+          "http": 200,
+          "sha256": "2a0fab0954c888ea798836d723cdd16d96d9af713e787070beeda265f4762a5c",
+          "lines": 1399,
+          "ranges": "366-382",
+          "links": [
+            "https://github.com/Trimps/Trimps.github.io/blob/b9edb1dfee270ebf81bef8d934dc71276bf8d963/index.html#L366-L382"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/Trimps/Trimps.github.io/blob/b9edb1dfee270ebf81bef8d934dc71276bf8d963/README.md",
+        "http": 200,
+        "sha256": "a1dd7c628e619665d42c8a6aa701543acb3aca370dbef2cb08e7e95a70c96671",
+        "lines": 1,
+        "ranges": "1",
+        "links": [
+          "https://github.com/Trimps/Trimps.github.io/blob/b9edb1dfee270ebf81bef8d934dc71276bf8d963/README.md#L1"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "tide",
+      "title": "Naev",
+      "kind": "game",
+      "engine": "C",
+      "loop": "chain",
+      "owner": "naev",
+      "source": "naev/naev",
+      "version": "7dfea56b50406a8983c048dc23b1fcd7cdfc6399",
+      "aliases": [],
+      "url": "https://github.com/naev/naev/blob/7dfea56b50406a8983c048dc23b1fcd7cdfc6399/src/economy.c#L143-L151",
+      "symbol": "economy_getPriceAtTime",
+      "observed": "一般商品价格叠加两个不同周期的变化，结果四舍五入且至少1信用点。引用价、固定价另走分支。",
+      "proposal": "小局只给可预见的高低两期，囤货可多赚但多压一格库存。",
+      "check": "用固定商品做对照，跨同一周期波动商品复位，固定商品不跟随。",
+      "license": {
+        "code": "GPL-3.0，部分贡献可选后续版本",
+        "assets": "GitHub 为公开镜像，按锁定版本记录。部分源文件和供应商库例外，媒体许可另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/naev/naev/blob/7dfea56b50406a8983c048dc23b1fcd7cdfc6399/LICENSE",
+          "http": 200,
+          "sha256": "c68d2e210cb73e77bb7c33b5371c3afc2aedccdeab19f3e1c2d2cadae325b175",
+          "lines": 47,
+          "ranges": "1-8",
+          "links": [
+            "https://github.com/naev/naev/blob/7dfea56b50406a8983c048dc23b1fcd7cdfc6399/LICENSE#L1-L8"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/economy.c",
+          "url": "https://github.com/naev/naev/blob/7dfea56b50406a8983c048dc23b1fcd7cdfc6399/src/economy.c",
+          "http": 200,
+          "sha256": "1dc17f9e4c1be8706c651f31cd54ee475fdda8945cabc108b1514f6de44acbc6",
+          "lines": 1153,
+          "ranges": "143-151,87-106",
+          "links": [
+            "https://github.com/naev/naev/blob/7dfea56b50406a8983c048dc23b1fcd7cdfc6399/src/economy.c#L143-L151",
+            "https://github.com/naev/naev/blob/7dfea56b50406a8983c048dc23b1fcd7cdfc6399/src/economy.c#L87-L106"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "Readme.md",
+        "url": "https://github.com/naev/naev/blob/7dfea56b50406a8983c048dc23b1fcd7cdfc6399/Readme.md",
+        "http": 200,
+        "sha256": "928b964f9c1b781693609fb0b733a636f6e998635748e88ac5631534a58c1922",
+        "lines": 334,
+        "ranges": "1-12",
+        "links": [
+          "https://github.com/naev/naev/blob/7dfea56b50406a8983c048dc23b1fcd7cdfc6399/Readme.md#L1-L12"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "route",
+      "title": "Endless Sky",
+      "kind": "game",
+      "engine": "C++",
+      "loop": "route",
+      "owner": "endless-sky",
+      "source": "endless-sky/endless-sky",
+      "version": "71ff96cc136e81e357ce333eee9642fad4a0f722",
+      "aliases": [],
+      "url": "https://github.com/endless-sky/endless-sky/blob/71ff96cc136e81e357ce333eee9642fad4a0f722/source/RouteEdge.cpp#L27-L39",
+      "symbol": "RouteEdge::operator<",
+      "observed": "候选路径按燃料、天数、风险依次比较。天数达到扩展上限后不再从该记录继续扩边。",
+      "proposal": "比较省油优先和限时优先，省一单位燃料可能多走一天。",
+      "check": "同油选短天数，再同天数选低风险。超出允许天数的后续路径不得展开。",
+      "license": {
+        "code": "GPL-3.0 许可正文",
+        "assets": "README 另列素材范围，分项见仓内 copyright。",
+        "evidence": {
+          "path": "license.txt",
+          "url": "https://github.com/endless-sky/endless-sky/blob/71ff96cc136e81e357ce333eee9642fad4a0f722/license.txt",
+          "http": 200,
+          "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+          "lines": 674,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/endless-sky/endless-sky/blob/71ff96cc136e81e357ce333eee9642fad4a0f722/license.txt#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "source/RouteEdge.cpp",
+          "url": "https://github.com/endless-sky/endless-sky/blob/71ff96cc136e81e357ce333eee9642fad4a0f722/source/RouteEdge.cpp",
+          "http": 200,
+          "sha256": "a0364f2d97011016ce5078bec0e0f0d489193b63f526c5d2395b51ac1b7215da",
+          "lines": 39,
+          "ranges": "27-39",
+          "links": [
+            "https://github.com/endless-sky/endless-sky/blob/71ff96cc136e81e357ce333eee9642fad4a0f722/source/RouteEdge.cpp#L27-L39"
+          ]
+        },
+        {
+          "path": "source/DistanceMap.cpp",
+          "url": "https://github.com/endless-sky/endless-sky/blob/71ff96cc136e81e357ce333eee9642fad4a0f722/source/DistanceMap.cpp",
+          "http": 200,
+          "sha256": "6f6708399da54f1edecfd0abd06ddf13f2dc5853b0fa075f9596242ee7fd5e50",
+          "lines": 386,
+          "ranges": "315-335",
+          "links": [
+            "https://github.com/endless-sky/endless-sky/blob/71ff96cc136e81e357ce333eee9642fad4a0f722/source/DistanceMap.cpp#L315-L335"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/endless-sky/endless-sky/blob/71ff96cc136e81e357ce333eee9642fad4a0f722/README.md",
+        "http": 200,
+        "sha256": "190cf9d7b8eabfd2c87af5f602822a6a88f3f6f29cdf1f8ed9ed4efb70e2ba89",
+        "lines": 50,
+        "ranges": "7,50",
+        "links": [
+          "https://github.com/endless-sky/endless-sky/blob/71ff96cc136e81e357ce333eee9642fad4a0f722/README.md#L7",
+          "https://github.com/endless-sky/endless-sky/blob/71ff96cc136e81e357ce333eee9642fad4a0f722/README.md#L50"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "strike",
+      "title": "CodeBeat",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "music",
+      "owner": "dFLPp",
+      "source": "dFLPp/codebeat",
+      "version": "18efc8be9dd62ff4729d57415252ee56cf71214d",
+      "aliases": [],
+      "url": "https://github.com/dFLPp/codebeat/blob/18efc8be9dd62ff4729d57415252ee56cf71214d/src/game/judge.ts#L3-L17",
+      "symbol": "gradeForError",
+      "observed": "对正负偏差取绝对值，40、80、120毫秒半窗含边界。更远返回空判定。",
+      "proposal": "扩大外窗能收回晚按，但相邻音符要限制一次消费。",
+      "check": "输入正负120和121毫秒。前者有级别，后者该函数无结果，不直接等同断连。",
+      "license": {
+        "code": "MIT",
+        "assets": "内附曲目 README 提及 CC BY 4.0，录音、片段和编辑器依赖均不纳入。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/dFLPp/codebeat/blob/18efc8be9dd62ff4729d57415252ee56cf71214d/LICENSE",
+          "http": 200,
+          "sha256": "41c4ba07cee79c13ed72a93a3f5c7c7e75d8f625f59d0c33e93f55e01b3c0823",
+          "lines": 31,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/dFLPp/codebeat/blob/18efc8be9dd62ff4729d57415252ee56cf71214d/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/game/judge.ts",
+          "url": "https://github.com/dFLPp/codebeat/blob/18efc8be9dd62ff4729d57415252ee56cf71214d/src/game/judge.ts",
+          "http": 200,
+          "sha256": "e804b7056d9f53381abc653b3acaad2f6a3fe58b4cce97250f2354b8d4f731f1",
+          "lines": 17,
+          "ranges": "3-17",
+          "links": [
+            "https://github.com/dFLPp/codebeat/blob/18efc8be9dd62ff4729d57415252ee56cf71214d/src/game/judge.ts#L3-L17"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/dFLPp/codebeat/blob/18efc8be9dd62ff4729d57415252ee56cf71214d/README.md",
+        "http": 200,
+        "sha256": "31178ed17cdbf3e4d1d7f36da81997d7cdcf3abf3660f88fb33c6b566365ca50",
+        "lines": 173,
+        "ranges": "1-5,84-87",
+        "links": [
+          "https://github.com/dFLPp/codebeat/blob/18efc8be9dd62ff4729d57415252ee56cf71214d/README.md#L1-L5",
+          "https://github.com/dFLPp/codebeat/blob/18efc8be9dd62ff4729d57415252ee56cf71214d/README.md#L84-L87"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "keys",
+      "title": "Pianotes",
+      "kind": "tool",
+      "engine": "Web",
+      "loop": "music",
+      "owner": "Sourish25",
+      "source": "Sourish25/Pianotes",
+      "version": "0773d9dd1dff3ac3c846c3c61909ca0f2aa57759",
+      "aliases": [],
+      "url": "https://github.com/Sourish25/Pianotes/blob/0773d9dd1dff3ac3c846c3c61909ca0f2aa57759/src/utils/scoringSystem.ts#L25-L41",
+      "symbol": "evaluateStrikeTiming",
+      "observed": "钢琴应用的评分分区先判±30、±70毫秒，再判早150、晚200毫秒，两侧宽度不同。",
+      "proposal": "比较对称与偏晚容忍窗口，可救晚按但过宽会挤到下一拍。",
+      "check": "同样绝对偏差170毫秒，早按错过、晚按仍在末档。",
+      "license": {
+        "code": "MIT",
+        "assets": "钢琴练习应用含计分机制，不算游戏。MIDI、声音、字体需另审。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Sourish25/Pianotes/blob/0773d9dd1dff3ac3c846c3c61909ca0f2aa57759/LICENSE",
+          "http": 200,
+          "sha256": "983a289dc588cdc7e1a647ae901a1cfabb39cf959c82d560ebcba095b3ec2d5c",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/Sourish25/Pianotes/blob/0773d9dd1dff3ac3c846c3c61909ca0f2aa57759/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/utils/scoringSystem.ts",
+          "url": "https://github.com/Sourish25/Pianotes/blob/0773d9dd1dff3ac3c846c3c61909ca0f2aa57759/src/utils/scoringSystem.ts",
+          "http": 200,
+          "sha256": "45722873bf4b2e3385e1f20813e0fa74690079d3a021edd35a9fe89e53324730",
+          "lines": 172,
+          "ranges": "25-41,3-16",
+          "links": [
+            "https://github.com/Sourish25/Pianotes/blob/0773d9dd1dff3ac3c846c3c61909ca0f2aa57759/src/utils/scoringSystem.ts#L25-L41",
+            "https://github.com/Sourish25/Pianotes/blob/0773d9dd1dff3ac3c846c3c61909ca0f2aa57759/src/utils/scoringSystem.ts#L3-L16"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/Sourish25/Pianotes/blob/0773d9dd1dff3ac3c846c3c61909ca0f2aa57759/README.md",
+        "http": 200,
+        "sha256": "daec5e8027d61aee9cc2a4d3bcf10a0664415bdace431081b604ccc78db5b48d",
+        "lines": 353,
+        "ranges": "18,33",
+        "links": [
+          "https://github.com/Sourish25/Pianotes/blob/0773d9dd1dff3ac3c846c3c61909ca0f2aa57759/README.md#L18",
+          "https://github.com/Sourish25/Pianotes/blob/0773d9dd1dff3ac3c846c3c61909ca0f2aa57759/README.md#L33"
+        ]
+      },
+      "evidenceLevel": "T"
+    },
+    {
+      "id": "print",
+      "title": "3DP Tycoon",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "chain",
+      "owner": "TheBooleanJulian",
+      "source": "TheBooleanJulian/3dp-tycoon",
+      "version": "b22baddad08dcd1b9c8d44e27cacdd3843d49dc5",
+      "aliases": [],
+      "url": "https://github.com/TheBooleanJulian/3dp-tycoon/blob/b22baddad08dcd1b9c8d44e27cacdd3843d49dc5/game.js#L726-L741",
+      "symbol": "tryStartPrint",
+      "observed": "检查主色和所有辅色克数后才逐项扣料，开印即标记工作。",
+      "proposal": "先检查整份配方再预扣，能避免半扣，取消时必须另定退料规则。",
+      "check": "仅缺最后一色，其他库存不动。补足后开工仅扣一次。",
+      "license": {
+        "code": "AGPL-3.0，另售商业许可",
+        "assets": "另有商业许可与商标政策，未购买，未取得其品牌或图像。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/TheBooleanJulian/3dp-tycoon/blob/b22baddad08dcd1b9c8d44e27cacdd3843d49dc5/LICENSE",
+          "http": 200,
+          "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+          "lines": 661,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/TheBooleanJulian/3dp-tycoon/blob/b22baddad08dcd1b9c8d44e27cacdd3843d49dc5/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "game.js",
+          "url": "https://github.com/TheBooleanJulian/3dp-tycoon/blob/b22baddad08dcd1b9c8d44e27cacdd3843d49dc5/game.js",
+          "http": 200,
+          "sha256": "18aa9729d88713943471c2421cef5b540398df9f99254d259504688ed232b49a",
+          "lines": 3229,
+          "ranges": "726-741",
+          "links": [
+            "https://github.com/TheBooleanJulian/3dp-tycoon/blob/b22baddad08dcd1b9c8d44e27cacdd3843d49dc5/game.js#L726-L741"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/TheBooleanJulian/3dp-tycoon/blob/b22baddad08dcd1b9c8d44e27cacdd3843d49dc5/README.md",
+        "http": 200,
+        "sha256": "f616aa65347c9b86a89fcee97e18a61a42fd4f2ea6bc6baaeef2d747953a0451",
+        "lines": 472,
+        "ranges": "14-16,28-30",
+        "links": [
+          "https://github.com/TheBooleanJulian/3dp-tycoon/blob/b22baddad08dcd1b9c8d44e27cacdd3843d49dc5/README.md#L14-L16",
+          "https://github.com/TheBooleanJulian/3dp-tycoon/blob/b22baddad08dcd1b9c8d44e27cacdd3843d49dc5/README.md#L28-L30"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "expiry",
+      "title": "Bal Tycoon Online",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "dispatch",
+      "owner": "xandru582",
+      "source": "xandru582/Bal-Tycoon-Online",
+      "version": "a7937084d4438e8e353ede38938fdea9a08cdf4e",
+      "aliases": [],
+      "url": "https://github.com/xandru582/Bal-Tycoon-Online/blob/a7937084d4438e8e353ede38938fdea9a08cdf4e/src/core/economy/Contracts.ts#L487-L506",
+      "symbol": "acceptContract",
+      "observed": "接受后从报价列表移除，以开工日加合同长度乘30算到期日，已违约项目不进入普通完成分支。",
+      "proposal": "把接单截止与履约期拆开，早接可锁定订单也提前占用能力。",
+      "check": "重复接受同一编号失败。核对到期日前一天及当天，已违约不能再结为成功。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/xandru582/Bal-Tycoon-Online/blob/a7937084d4438e8e353ede38938fdea9a08cdf4e/LICENSE",
+          "http": 200,
+          "sha256": "4ea5917b4ad18def42ff6ce94e9435ab35f9b30c031073f96c1bb4ff1849235d",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/xandru582/Bal-Tycoon-Online/blob/a7937084d4438e8e353ede38938fdea9a08cdf4e/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/core/economy/Contracts.ts",
+          "url": "https://github.com/xandru582/Bal-Tycoon-Online/blob/a7937084d4438e8e353ede38938fdea9a08cdf4e/src/core/economy/Contracts.ts",
+          "http": 200,
+          "sha256": "cafc9e766d705863ddca88f8e96a92773c9e88c4dbf6b7bc4b6e80df38c1ff9a",
+          "lines": 993,
+          "ranges": "487-506,543-556",
+          "links": [
+            "https://github.com/xandru582/Bal-Tycoon-Online/blob/a7937084d4438e8e353ede38938fdea9a08cdf4e/src/core/economy/Contracts.ts#L487-L506",
+            "https://github.com/xandru582/Bal-Tycoon-Online/blob/a7937084d4438e8e353ede38938fdea9a08cdf4e/src/core/economy/Contracts.ts#L543-L556"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/xandru582/Bal-Tycoon-Online/blob/a7937084d4438e8e353ede38938fdea9a08cdf4e/README.md",
+        "http": 200,
+        "sha256": "0f05ee877f8aeea14dfe5c892dca2eb60677ca7eb7b16852b9eb44d84701e850",
+        "lines": 182,
+        "ranges": "1-4",
+        "links": [
+          "https://github.com/xandru582/Bal-Tycoon-Online/blob/a7937084d4438e8e353ede38938fdea9a08cdf4e/README.md#L1-L4"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "market",
+      "title": "El Almojarife",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "chain",
+      "owner": "HALCONDEORO",
+      "source": "HALCONDEORO/almojarife-game",
+      "version": "d26763a28ce413f64fb2d5fadec2942b691f1d23",
+      "aliases": [],
+      "url": "https://github.com/HALCONDEORO/almojarife-game/blob/d26763a28ce413f64fb2d5fadec2942b691f1d23/src/sim/market.mjs#L33-L37",
+      "symbol": "price",
+      "observed": "缺省弹性0.6，目标库存与至少1单位现货的比值参与倍率，限制在0.4至3倍后取整。",
+      "proposal": "收窄价格倍率可缓和短缺暴利，也削弱择时意义。",
+      "check": "现货为0、等于目标、远超目标三次报价均有限，等于目标时回到基准。",
+      "license": {
+        "code": "MIT",
+        "assets": "README 对代码和游戏数据列 MIT，对原创画面和文档另列 CC BY 4.0，第三方另查。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/HALCONDEORO/almojarife-game/blob/d26763a28ce413f64fb2d5fadec2942b691f1d23/LICENSE",
+          "http": 200,
+          "sha256": "b4471fd18190788021b30f32520239051b54d7e375323f0386a69544233b561e",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/HALCONDEORO/almojarife-game/blob/d26763a28ce413f64fb2d5fadec2942b691f1d23/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/sim/market.mjs",
+          "url": "https://github.com/HALCONDEORO/almojarife-game/blob/d26763a28ce413f64fb2d5fadec2942b691f1d23/src/sim/market.mjs",
+          "http": 200,
+          "sha256": "6347e3a9a28ad48ba96e4ea11a0f37abeb049185a2a7d2fc66560e91bf95324c",
+          "lines": 141,
+          "ranges": "33-37",
+          "links": [
+            "https://github.com/HALCONDEORO/almojarife-game/blob/d26763a28ce413f64fb2d5fadec2942b691f1d23/src/sim/market.mjs#L33-L37"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/HALCONDEORO/almojarife-game/blob/d26763a28ce413f64fb2d5fadec2942b691f1d23/README.md",
+        "http": 200,
+        "sha256": "fd740b994b18c2f599fb885ad04ae491f673c1c93b15e6ae85e03a4ad5660941",
+        "lines": 168,
+        "ranges": "3-6,168",
+        "links": [
+          "https://github.com/HALCONDEORO/almojarife-game/blob/d26763a28ce413f64fb2d5fadec2942b691f1d23/README.md#L3-L6",
+          "https://github.com/HALCONDEORO/almojarife-game/blob/d26763a28ce413f64fb2d5fadec2942b691f1d23/README.md#L168"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "import",
+      "title": "Openpolis",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "chain",
+      "owner": "cbulock",
+      "source": "cbulock/townward",
+      "version": "d066b1b8dcdbf40bffa09320e56696845b421ed9",
+      "aliases": [],
+      "url": "https://github.com/cbulock/townward/blob/d066b1b8dcdbf40bffa09320e56696845b421ed9/src/sim/systems/materials.ts#L62-L85",
+      "symbol": "MaterialStock.take",
+      "observed": "启用材料规则时按吨算缺口，超过当日剩余进口额度就等待，否则补缺并记费用后消耗。",
+      "proposal": "进口额度从1调到2吨，减少停工但可能花光预算。",
+      "check": "差2吨而额度仅1时不得半扣，升到2后当日额度和资金同步减少。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/cbulock/townward/blob/d066b1b8dcdbf40bffa09320e56696845b421ed9/LICENSE",
+          "http": 200,
+          "sha256": "af65f947cebd7cba304e809727431c840d5e97d4f5defe76d646ddae551eb091",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/cbulock/townward/blob/d066b1b8dcdbf40bffa09320e56696845b421ed9/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/sim/systems/materials.ts",
+          "url": "https://github.com/cbulock/townward/blob/d066b1b8dcdbf40bffa09320e56696845b421ed9/src/sim/systems/materials.ts",
+          "http": 200,
+          "sha256": "553cd277903b8e915a6659ad6494e40ed06ff07fc1adc727e2a072b32cde8e0c",
+          "lines": 113,
+          "ranges": "62-85",
+          "links": [
+            "https://github.com/cbulock/townward/blob/d066b1b8dcdbf40bffa09320e56696845b421ed9/src/sim/systems/materials.ts#L62-L85"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/cbulock/townward/blob/d066b1b8dcdbf40bffa09320e56696845b421ed9/README.md",
+        "http": 200,
+        "sha256": "33ff4419175cdf48243d9aef26e3bdf79884fce59f191493c31f83c0e6af85e1",
+        "lines": 92,
+        "ranges": "3-8",
+        "links": [
+          "https://github.com/cbulock/townward/blob/d066b1b8dcdbf40bffa09320e56696845b421ed9/README.md#L3-L8"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "labor",
+      "title": "Cimulity",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "dispatch",
+      "owner": "zeikar",
+      "source": "zeikar/cimulity",
+      "version": "efc2aba82be962f485315305273592a922dfb941",
+      "aliases": [],
+      "url": "https://github.com/zeikar/cimulity/blob/efc2aba82be962f485315305273592a922dfb941/game/core/laborMarket.ts#L174-L191",
+      "symbol": "computeLaborMarket",
+      "observed": "按固定来源顺序寻找有剩余职位的道路节点，按跳数再按节点编号分配，近点满额后才向远处分流。",
+      "proposal": "从纯最近改为按剩余岗位分流，路程略长却可减少拥堵。",
+      "check": "近岛1位、远岛2位，派2人应各1人。把近岛容量改为2后两人都去近岛。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/zeikar/cimulity/blob/efc2aba82be962f485315305273592a922dfb941/LICENSE",
+          "http": 200,
+          "sha256": "e52630fe2544df75e2815ec23b4f461aa9be9d86596ce0bd662b7f4fba4e0e63",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/zeikar/cimulity/blob/efc2aba82be962f485315305273592a922dfb941/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "game/core/laborMarket.ts",
+          "url": "https://github.com/zeikar/cimulity/blob/efc2aba82be962f485315305273592a922dfb941/game/core/laborMarket.ts",
+          "http": 200,
+          "sha256": "4db2ac07a0eb8790a6ab7f7ecbd0d1eea3e878c2c4cf638f4f2e3ec145e6d13e",
+          "lines": 205,
+          "ranges": "174-191,120-125,141-158",
+          "links": [
+            "https://github.com/zeikar/cimulity/blob/efc2aba82be962f485315305273592a922dfb941/game/core/laborMarket.ts#L174-L191",
+            "https://github.com/zeikar/cimulity/blob/efc2aba82be962f485315305273592a922dfb941/game/core/laborMarket.ts#L120-L125",
+            "https://github.com/zeikar/cimulity/blob/efc2aba82be962f485315305273592a922dfb941/game/core/laborMarket.ts#L141-L158"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/zeikar/cimulity/blob/efc2aba82be962f485315305273592a922dfb941/README.md",
+        "http": 200,
+        "sha256": "c0ba6e09929ab1e3bf5cd1fd499e1c101436ca1a02933c0fef4ccc918358983e",
+        "lines": 111,
+        "ranges": "1-10",
+        "links": [
+          "https://github.com/zeikar/cimulity/blob/efc2aba82be962f485315305273592a922dfb941/README.md#L1-L10"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "junction",
+      "title": "System City",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "route",
+      "owner": "MattTheBot",
+      "source": "MattTheBot/System-City",
+      "version": "be2a3c5f9f1069fd074ab62acc7036aa7a7a8978",
+      "aliases": [],
+      "url": "https://github.com/MattTheBot/System-City/blob/be2a3c5f9f1069fd074ab62acc7036aa7a7a8978/src/roads.js#L308-L327",
+      "symbol": "buildRoad",
+      "observed": "曲线分64段，两端复用或创建节点，中间按累计长度每2倍UNIT设节点，登记相连道路。",
+      "proposal": "弯道可视长度与逻辑交点分开，连接更明确但要维护节点引用。",
+      "check": "两路共享同一端点应共用节点，仅从画面交叉不能自动断言连通。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/MattTheBot/System-City/blob/be2a3c5f9f1069fd074ab62acc7036aa7a7a8978/LICENSE",
+          "http": 200,
+          "sha256": "5ce11e17145250baaa5400c64d781a028bca1bf41bc32a5972b12f2a82bfb85c",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/MattTheBot/System-City/blob/be2a3c5f9f1069fd074ab62acc7036aa7a7a8978/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/roads.js",
+          "url": "https://github.com/MattTheBot/System-City/blob/be2a3c5f9f1069fd074ab62acc7036aa7a7a8978/src/roads.js",
+          "http": 200,
+          "sha256": "ac919d6805c5e042d9552c2f581e3fe89495f42be13f3931efba0a025ba86133",
+          "lines": 422,
+          "ranges": "308-327,282-290",
+          "links": [
+            "https://github.com/MattTheBot/System-City/blob/be2a3c5f9f1069fd074ab62acc7036aa7a7a8978/src/roads.js#L308-L327",
+            "https://github.com/MattTheBot/System-City/blob/be2a3c5f9f1069fd074ab62acc7036aa7a7a8978/src/roads.js#L282-L290"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/MattTheBot/System-City/blob/be2a3c5f9f1069fd074ab62acc7036aa7a7a8978/README.md",
+        "http": 200,
+        "sha256": "df0fc5a98fd69907444dd6d5cb46b70ff04df6089dcee3f338a97a445ae6a3d4",
+        "lines": 171,
+        "ranges": "1,16",
+        "links": [
+          "https://github.com/MattTheBot/System-City/blob/be2a3c5f9f1069fd074ab62acc7036aa7a7a8978/README.md#L1",
+          "https://github.com/MattTheBot/System-City/blob/be2a3c5f9f1069fd074ab62acc7036aa7a7a8978/README.md#L16"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "statement",
+      "title": "Coming Out Simulator 2014",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "story",
+      "owner": "ncase",
+      "source": "ncase/coming-out-simulator-2014",
+      "version": "69918f33e749117586ebd0fb57d9ec6ab047e7a3",
+      "aliases": [],
+      "url": "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/js/game/dinner_2.js#L344-L362",
+      "symbol": "studying_subject / Grades_Start",
+      "observed": "两轮相同主题的答案顺序不同，保存语义值。前后不符会置矛盾标志，已有其他矛盾时有后续追问。",
+      "proposal": "把记录从按钮位置改成事实编号，重排不会误报，需维护事实映射。",
+      "check": "只换选项顺序仍选同一事实，应一致。位置不变但改事实时才报冲突。",
+      "license": {
+        "code": "Unlicense，说明另列 CC0",
+        "assets": "只用事实标志原理，半自传内容、音效和图像均不复用。",
+        "evidence": {
+          "path": "UNLICENSE",
+          "url": "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/UNLICENSE",
+          "http": 200,
+          "sha256": "79d0fc44716007dddc375601bca8879ad45bc1165bf9342b7a16572b4f41abe8",
+          "lines": 24,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/UNLICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "js/game/dinner_2.js",
+          "url": "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/js/game/dinner_2.js",
+          "http": 200,
+          "sha256": "8ee9724cb329ac4c4cc3b45f7be8de9f01851f1ba5b469d15f5ebc3014808cc8",
+          "lines": 384,
+          "ranges": "344-362,65-73,324-332",
+          "links": [
+            "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/js/game/dinner_2.js#L344-L362",
+            "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/js/game/dinner_2.js#L65-L73",
+            "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/js/game/dinner_2.js#L324-L332"
+          ]
+        },
+        {
+          "path": "js/game/dinner_5.js",
+          "url": "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/js/game/dinner_5.js",
+          "http": 200,
+          "sha256": "7e19e474ed4da8bace3424464dfb11b3a82db77c13c86f66778f76ded391fc69",
+          "lines": 575,
+          "ranges": "110-122",
+          "links": [
+            "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/js/game/dinner_5.js#L110-L122"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/README.md",
+        "http": 200,
+        "sha256": "2d0758f5ba91ccbd15cbec414dd92a1dd36e3d92864ccc982e9c9ad3a25733fd",
+        "lines": 43,
+        "ranges": "1-4,23-30",
+        "links": [
+          "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/README.md#L1-L4",
+          "https://github.com/ncase/coming-out-simulator-2014/blob/69918f33e749117586ebd0fb57d9ec6ab047e7a3/README.md#L23-L30"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "choice",
+      "title": "六合奏",
+      "kind": "game",
+      "engine": "RenPy",
+      "loop": "story",
+      "owner": "cuiocuio",
+      "source": "cuiocuio/six-harmonies",
+      "version": "dac89ea6641904fc4d177fe477e6163897e0ab3c",
+      "aliases": [],
+      "url": "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/game/chapter4.rpy#L667-L708",
+      "symbol": "timed_choice / team_cohesion_score",
+      "observed": "三次选择各6秒，分别可增1、不变或超时减1，累计至少2、0至1、负值走不同结局。",
+      "proposal": "将硬超时改成扣一档，保留故事进展，迟疑会改变后续选项。",
+      "check": "前两次均加1，最后一次不变和超时分别落在2与1，走向应不同。",
+      "license": {
+        "code": "MulanPSL-2.0",
+        "assets": "第三方音轨与字体在说明中明确另计。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/LICENSE",
+          "http": 200,
+          "sha256": "6f692a03faa5bfb7ec2fe0e57b27b6689d7ac6d2b7cd9311992cf58489be2059",
+          "lines": 194,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "game/chapter4.rpy",
+          "url": "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/game/chapter4.rpy",
+          "http": 200,
+          "sha256": "e55f9c596c377fc1eee99906c2d268c913d7b2ed6870e27cd2a08508803215d9",
+          "lines": 1000,
+          "ranges": "667-708",
+          "links": [
+            "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/game/chapter4.rpy#L667-L708"
+          ]
+        },
+        {
+          "path": "game/screens.rpy",
+          "url": "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/game/screens.rpy",
+          "http": 200,
+          "sha256": "3d15fdf56d47b6a41914a2ebaa9c78487925568a368dd1b0ccf5818529816fbf",
+          "lines": 1876,
+          "ranges": "210-222,245-246",
+          "links": [
+            "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/game/screens.rpy#L210-L222",
+            "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/game/screens.rpy#L245-L246"
+          ]
+        },
+        {
+          "path": "game/chapter2.rpy",
+          "url": "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/game/chapter2.rpy",
+          "http": 200,
+          "sha256": "9c6b708f3b069ce470f3808aec873b1f365b918ab8df46f5d78b46dc4dfe5b87",
+          "lines": 993,
+          "ranges": "692-711",
+          "links": [
+            "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/game/chapter2.rpy#L692-L711"
+          ]
+        },
+        {
+          "path": "game/chapter3.rpy",
+          "url": "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/game/chapter3.rpy",
+          "http": 200,
+          "sha256": "04d4f3c4e39da7d240bffb7e9c51cdac8c3726b6041adcf1036a2e00b733dc79",
+          "lines": 617,
+          "ranges": "226-245",
+          "links": [
+            "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/game/chapter3.rpy#L226-L245"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/README.md",
+        "http": 200,
+        "sha256": "bee21c1763cb91fda02381b4bd6de522ac33e04b6591055b039088d1ebd8aecd",
+        "lines": 185,
+        "ranges": "3,182-185",
+        "links": [
+          "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/README.md#L3",
+          "https://github.com/cuiocuio/six-harmonies/blob/dac89ea6641904fc4d177fe477e6163897e0ab3c/README.md#L182-L185"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "topics",
+      "title": "Adventures With Anxiety!",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "story",
+      "owner": "ncase",
+      "source": "ncase/anxiety",
+      "version": "ba2421f7bc46125f0fedfebcc3171c73ef0e01f4",
+      "aliases": [],
+      "url": "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/scenes/act4.md#L1495-L1527",
+      "symbol": "a4_fears_discussed",
+      "observed": "三个话题分开记布尔状态及已谈数量。未满时仅列未谈项或提前离开，满3转场。",
+      "proposal": "把固定三问改成自选顺序，提前离开能省步但失去补证。",
+      "check": "两条不同顺序抵达相同已谈集合，可选项应一致，重复话题不能刷进度。",
+      "license": {
+        "code": "CC0-1.0",
+        "assets": "原作部分声明 CC0，说明列有受版权约束的音频，不复用。",
+        "evidence": {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/LICENSE.txt",
+          "http": 200,
+          "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+          "lines": 116,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/LICENSE.txt#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "scenes/act4.md",
+          "url": "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/scenes/act4.md",
+          "http": 200,
+          "sha256": "0eee857f3d57c55dbf9a8e48bf9d1a59080284e1c2721a5f051b50061468da41",
+          "lines": 1997,
+          "ranges": "1495-1527,443-460,849-850,1144-1145",
+          "links": [
+            "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/scenes/act4.md#L1495-L1527",
+            "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/scenes/act4.md#L443-L460",
+            "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/scenes/act4.md#L849-L850",
+            "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/scenes/act4.md#L1144-L1145"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/README.md",
+        "http": 200,
+        "sha256": "edb5e57f8c7f2dccee00c9fa3d3b658f33b0dc3db536abd50bb31cafcdde081c",
+        "lines": 258,
+        "ranges": "3-11,90-92",
+        "links": [
+          "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/README.md#L3-L11",
+          "https://github.com/ncase/anxiety/blob/ba2421f7bc46125f0fedfebcc3171c73ef0e01f4/README.md#L90-L92"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "case",
+      "title": "Casefile",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "deduce",
+      "owner": "TobilobaLucas",
+      "source": "TobilobaLucas/casefile",
+      "version": "b74d9cf21633a678a1df80f16507f50e8e450300",
+      "aliases": [],
+      "url": "https://github.com/TobilobaLucas/casefile/blob/b74d9cf21633a678a1df80f16507f50e8e450300/backend/src/main/java/dev/casefile/GameService.java#L137-L159",
+      "symbol": "GameService / accuse",
+      "observed": "多人逻辑要求目标已询问，恰好两条不同且查过的证据。无序集合和对象均正确才成立，完整误判达3次终止。",
+      "proposal": "缺证回到空槽，完整误判才付代价。减少误触惩罚，仍需防乱试。",
+      "check": "同一编号重复两次、未检查的编号、两条有效证据但地点错分别判定。只在最后一组计完整误判。",
+      "license": {
+        "code": "MIT",
+        "assets": "单人演示与多人玩法只计一个游戏，以服务端逻辑为主。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/TobilobaLucas/casefile/blob/b74d9cf21633a678a1df80f16507f50e8e450300/LICENSE",
+          "http": 200,
+          "sha256": "27092772b1f3cefc5b837b55a4c4936020cc67c4d9d6c880fab23307d5b7d9c7",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/TobilobaLucas/casefile/blob/b74d9cf21633a678a1df80f16507f50e8e450300/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "backend/src/main/java/dev/casefile/GameService.java",
+          "url": "https://github.com/TobilobaLucas/casefile/blob/b74d9cf21633a678a1df80f16507f50e8e450300/backend/src/main/java/dev/casefile/GameService.java",
+          "http": 200,
+          "sha256": "5354a22e5fb149cfbe6fb92689e2d075b0322bf8c39d0ab45c89133b221bcf8b",
+          "lines": 201,
+          "ranges": "137-159",
+          "links": [
+            "https://github.com/TobilobaLucas/casefile/blob/b74d9cf21633a678a1df80f16507f50e8e450300/backend/src/main/java/dev/casefile/GameService.java#L137-L159"
+          ]
+        },
+        {
+          "path": "src/game/demo.ts",
+          "url": "https://github.com/TobilobaLucas/casefile/blob/b74d9cf21633a678a1df80f16507f50e8e450300/src/game/demo.ts",
+          "http": 200,
+          "sha256": "1f7c4797336bc825439a3c89eafbe743be940c3998d9d16802e78e02a192c7ed",
+          "lines": 66,
+          "ranges": "53-61",
+          "links": [
+            "https://github.com/TobilobaLucas/casefile/blob/b74d9cf21633a678a1df80f16507f50e8e450300/src/game/demo.ts#L53-L61"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/TobilobaLucas/casefile/blob/b74d9cf21633a678a1df80f16507f50e8e450300/README.md",
+        "http": 200,
+        "sha256": "11a38d50b829271ee54713a0b5c0117356746533fd37062062a0bb194f050bb5",
+        "lines": 203,
+        "ranges": "31-46",
+        "links": [
+          "https://github.com/TobilobaLucas/casefile/blob/b74d9cf21633a678a1df80f16507f50e8e450300/README.md#L31-L46"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "paid",
+      "title": "Rebirth: Break the Box",
+      "kind": "game",
+      "engine": "Godot",
+      "loop": "chain",
+      "owner": "Neil2222",
+      "source": "Neil2222/rebirth",
+      "version": "e14e650ff431a20cc44fe1559f2fd466cd722c11",
+      "aliases": [],
+      "url": "https://github.com/Neil2222/rebirth/blob/e14e650ff431a20cc44fe1559f2fd466cd722c11/src/Building/BlockGrid.Fabrication.cs#L102-L139",
+      "symbol": "UpdateFabrication",
+      "observed": "队首材料检查容差0.5千克。支付后按时间和供电推进，输出堵塞保留付款标记，下一次仅重试出货。",
+      "proposal": "分开预扣和交付，堵住出口不重复扣料，代价是增加待交库存。",
+      "check": "关出口两拍后再开，记录扣料次数和成品件数均为1。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Neil2222/rebirth/blob/e14e650ff431a20cc44fe1559f2fd466cd722c11/LICENSE",
+          "http": 200,
+          "sha256": "fdabcadc80dff59b1472c15edb06ff4e103fbc751b6550c138c1118d56f83ce9",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/Neil2222/rebirth/blob/e14e650ff431a20cc44fe1559f2fd466cd722c11/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/Building/BlockGrid.Fabrication.cs",
+          "url": "https://github.com/Neil2222/rebirth/blob/e14e650ff431a20cc44fe1559f2fd466cd722c11/src/Building/BlockGrid.Fabrication.cs",
+          "http": 200,
+          "sha256": "9ef1dffe950e23941f1782dddf8f25fe023a5a1f782dd26c182e208e81bc2c1d",
+          "lines": 190,
+          "ranges": "102-139,23-24,47-54",
+          "links": [
+            "https://github.com/Neil2222/rebirth/blob/e14e650ff431a20cc44fe1559f2fd466cd722c11/src/Building/BlockGrid.Fabrication.cs#L102-L139",
+            "https://github.com/Neil2222/rebirth/blob/e14e650ff431a20cc44fe1559f2fd466cd722c11/src/Building/BlockGrid.Fabrication.cs#L23-L24",
+            "https://github.com/Neil2222/rebirth/blob/e14e650ff431a20cc44fe1559f2fd466cd722c11/src/Building/BlockGrid.Fabrication.cs#L47-L54"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/Neil2222/rebirth/blob/e14e650ff431a20cc44fe1559f2fd466cd722c11/README.md",
+        "http": 200,
+        "sha256": "602e57a3e815e93841b39d76b17025cb431a3697c9b7990e0dd793babeb6b2cb",
+        "lines": 140,
+        "ranges": "1-4,62-64",
+        "links": [
+          "https://github.com/Neil2222/rebirth/blob/e14e650ff431a20cc44fe1559f2fd466cd722c11/README.md#L1-L4",
+          "https://github.com/Neil2222/rebirth/blob/e14e650ff431a20cc44fe1559f2fd466cd722c11/README.md#L62-L64"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "handoff",
+      "title": "Dangerous Delivery",
+      "kind": "game",
+      "engine": "Godot",
+      "loop": "dispatch",
+      "owner": "zees-games",
+      "source": "zees-games/mg-dangerous-delivery",
+      "version": "5f53b172c0a8740850da4f97dd3a326c3ad010b8",
+      "aliases": [],
+      "url": "https://github.com/zees-games/mg-dangerous-delivery/blob/5f53b172c0a8740850da4f97dd3a326c3ad010b8/game/dd_trip.gd#L132-L148",
+      "symbol": "pay_now",
+      "observed": "零跌落且零跳段才获得完整奖励。每次跳段在脚本缺省值下扣0.25倍率，扣后不低于0。",
+      "proposal": "允许跳过一个中转点节时，但取消完整奖励，防止捷径没有代价。",
+      "check": "固定货况，分别跳0、1、4次，核对完整奖励条件与非负下限。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅核当前开放客户端，不假设网站后端同样开放。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/zees-games/mg-dangerous-delivery/blob/5f53b172c0a8740850da4f97dd3a326c3ad010b8/LICENSE",
+          "http": 200,
+          "sha256": "70d67be7c9d9f3a5f1c55e69a6724771b9f4b0c121746e174c596476d132f1c0",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/zees-games/mg-dangerous-delivery/blob/5f53b172c0a8740850da4f97dd3a326c3ad010b8/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "game/dd_trip.gd",
+          "url": "https://github.com/zees-games/mg-dangerous-delivery/blob/5f53b172c0a8740850da4f97dd3a326c3ad010b8/game/dd_trip.gd",
+          "http": 200,
+          "sha256": "d8c70c81c6f22870b96b9f02d8f2cb1a84f0a44311bc6f45ec9c874547cfb592",
+          "lines": 164,
+          "ranges": "132-148",
+          "links": [
+            "https://github.com/zees-games/mg-dangerous-delivery/blob/5f53b172c0a8740850da4f97dd3a326c3ad010b8/game/dd_trip.gd#L132-L148"
+          ]
+        },
+        {
+          "path": "game/dd_config.gd",
+          "url": "https://github.com/zees-games/mg-dangerous-delivery/blob/5f53b172c0a8740850da4f97dd3a326c3ad010b8/game/dd_config.gd",
+          "http": 200,
+          "sha256": "9ae3a6b586669b3eeae0f135a54c8ba4f4e39eb1ded87be6300de21f694bdc5b",
+          "lines": 338,
+          "ranges": "63-76,34",
+          "links": [
+            "https://github.com/zees-games/mg-dangerous-delivery/blob/5f53b172c0a8740850da4f97dd3a326c3ad010b8/game/dd_config.gd#L63-L76",
+            "https://github.com/zees-games/mg-dangerous-delivery/blob/5f53b172c0a8740850da4f97dd3a326c3ad010b8/game/dd_config.gd#L34"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/zees-games/mg-dangerous-delivery/blob/5f53b172c0a8740850da4f97dd3a326c3ad010b8/README.md",
+        "http": 200,
+        "sha256": "0faf0fb6a7212b814d60cb789818fb3d3bd2b371d00b736d289096c1f371c9c2",
+        "lines": 285,
+        "ranges": "3-15",
+        "links": [
+          "https://github.com/zees-games/mg-dangerous-delivery/blob/5f53b172c0a8740850da4f97dd3a326c3ad010b8/README.md#L3-L15"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "trail",
+      "title": "Dot Hop",
+      "kind": "game",
+      "engine": "Godot",
+      "loop": "route",
+      "owner": "russmatney",
+      "source": "russmatney/dothop",
+      "version": "f0bae8086419d5f57016e628b1070376300e7e39",
+      "aliases": [],
+      "url": "https://github.com/russmatney/dothop/blob/f0bae8086419d5f57016e628b1070376300e7e39/src/dothop/PuzzleState.gd#L292-L334",
+      "symbol": "check_move / check_win",
+      "observed": "扫描方向线上可用格，区分历史回退、已走点和被占格。默认目标格全占且无未走点才胜。",
+      "proposal": "把经过的点改成可跳过节点，缩短后程，也会改变回退路线。",
+      "check": "相同方向在首次和重走时比较落点，仍有未走点时不能提前判胜。",
+      "license": {
+        "code": "MIT 仅代码与文档",
+        "assets": "其余素材通常 CC BY-NC-SA 4.0，不能由代码 MIT 推定可商用。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/russmatney/dothop/blob/f0bae8086419d5f57016e628b1070376300e7e39/LICENSE",
+          "http": 200,
+          "sha256": "c04a8fdbae10bc6fdd86359319f289bc889f9012c9ddf441aa51adb62617291d",
+          "lines": 23,
+          "ranges": "1-6",
+          "links": [
+            "https://github.com/russmatney/dothop/blob/f0bae8086419d5f57016e628b1070376300e7e39/LICENSE#L1-L6"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/dothop/PuzzleState.gd",
+          "url": "https://github.com/russmatney/dothop/blob/f0bae8086419d5f57016e628b1070376300e7e39/src/dothop/PuzzleState.gd",
+          "http": 200,
+          "sha256": "6696b09a0185645ad9fbc70c06038e721992623890f2427014d0031ad953300c",
+          "lines": 553,
+          "ranges": "292-334,197-233",
+          "links": [
+            "https://github.com/russmatney/dothop/blob/f0bae8086419d5f57016e628b1070376300e7e39/src/dothop/PuzzleState.gd#L292-L334",
+            "https://github.com/russmatney/dothop/blob/f0bae8086419d5f57016e628b1070376300e7e39/src/dothop/PuzzleState.gd#L197-L233"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "readme.org",
+        "url": "https://github.com/russmatney/dothop/blob/f0bae8086419d5f57016e628b1070376300e7e39/readme.org",
+        "http": 200,
+        "sha256": "5a2c5c0c99f2d305fc469498b06e31e9ac148e55abd1c21d47466e192e3288c2",
+        "lines": 113,
+        "ranges": "36-40,45-52",
+        "links": [
+          "https://github.com/russmatney/dothop/blob/f0bae8086419d5f57016e628b1070376300e7e39/readme.org#L36-L40",
+          "https://github.com/russmatney/dothop/blob/f0bae8086419d5f57016e628b1070376300e7e39/readme.org#L45-L52"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "repair",
+      "title": "Cypress Motel",
+      "kind": "game",
+      "engine": "Godot",
+      "loop": "dispatch",
+      "owner": "ObsidianBlk",
+      "source": "ObsidianBlk/TheMotel",
+      "version": "a6c436d512a5d696da34e763e7d12a8f54701f4c",
+      "aliases": [],
+      "url": "https://github.com/ObsidianBlk/TheMotel/blob/a6c436d512a5d696da34e763e7d12a8f54701f4c/scenes/the_motel/the_motel.gd#L126-L154",
+      "symbol": "_on_clock_tick",
+      "observed": "局内到6点检查空调与灯的未处理故障数，合计超过3失败。按索引加入，恢复后移除。",
+      "proposal": "从累计故障改成结账时的未结单数，允许补救但不再反映早期等待。",
+      "check": "4个不同问题修好1个，与同一问题报4次区分。核对3和4的边界。",
+      "license": {
+        "code": "MIT",
+        "assets": "角色模型、音乐、效果音需逐项复核，未使用。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/ObsidianBlk/TheMotel/blob/a6c436d512a5d696da34e763e7d12a8f54701f4c/LICENSE.md",
+          "http": 200,
+          "sha256": "ea6bf880a3c3670659af79a664301437244063de2511818ed6496f34d387c82b",
+          "lines": 7,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/ObsidianBlk/TheMotel/blob/a6c436d512a5d696da34e763e7d12a8f54701f4c/LICENSE.md#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "scenes/the_motel/the_motel.gd",
+          "url": "https://github.com/ObsidianBlk/TheMotel/blob/a6c436d512a5d696da34e763e7d12a8f54701f4c/scenes/the_motel/the_motel.gd",
+          "http": 200,
+          "sha256": "999ba9be87cbf85941a3a7acbe1a433c8a1ffbb0f99646b9d96f7dea953a2900",
+          "lines": 154,
+          "ranges": "126-154",
+          "links": [
+            "https://github.com/ObsidianBlk/TheMotel/blob/a6c436d512a5d696da34e763e7d12a8f54701f4c/scenes/the_motel/the_motel.gd#L126-L154"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/ObsidianBlk/TheMotel/blob/a6c436d512a5d696da34e763e7d12a8f54701f4c/README.md",
+        "http": 200,
+        "sha256": "6b32891a653fe6ee50462a5e8d06eef961b705fe5ee96fb8e11b99a49ae01cdf",
+        "lines": 52,
+        "ranges": "3-13,43-52",
+        "links": [
+          "https://github.com/ObsidianBlk/TheMotel/blob/a6c436d512a5d696da34e763e7d12a8f54701f4c/README.md#L3-L13",
+          "https://github.com/ObsidianBlk/TheMotel/blob/a6c436d512a5d696da34e763e7d12a8f54701f4c/README.md#L43-L52"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "quota",
+      "title": "RoC-eX",
+      "kind": "game",
+      "engine": "Godot",
+      "loop": "deduce",
+      "owner": "FARSCOPE-UKRAS-Festival-Game-Dev",
+      "source": "FARSCOPE-UKRAS-Festival-Game-Dev/Robot-Explore-Game",
+      "version": "3a485ce8530bac913720eea12ef02c6732dfa2c7",
+      "aliases": [],
+      "url": "https://github.com/FARSCOPE-UKRAS-Festival-Game-Dev/Robot-Explore-Game/blob/3a485ce8530bac913720eea12ef02c6732dfa2c7/Scripting/MissionSystem/MultiObjective.gd#L48-L69",
+      "symbol": "MultiObjective.on_component_complete",
+      "observed": "默认全部子目标，支持设总数阈值，完成后禁用子项。剩1项时可关闭未完成项的结束对白。",
+      "proposal": "把多地点收集改成任取两项可减步数，但证据关联必须另验。",
+      "check": "三取二按不同顺序达标都只完成一次，重复编号不能替代两条证据。",
+      "license": {
+        "code": "MIT",
+        "assets": "原作者在说明中要求保留作品链接，见项目说明。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/FARSCOPE-UKRAS-Festival-Game-Dev/Robot-Explore-Game/blob/3a485ce8530bac913720eea12ef02c6732dfa2c7/LICENSE",
+          "http": 200,
+          "sha256": "59883927405d521362a9459cf922075cbf405e3be4ff10950f60860b41b659a5",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/FARSCOPE-UKRAS-Festival-Game-Dev/Robot-Explore-Game/blob/3a485ce8530bac913720eea12ef02c6732dfa2c7/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "Scripting/MissionSystem/MultiObjective.gd",
+          "url": "https://github.com/FARSCOPE-UKRAS-Festival-Game-Dev/Robot-Explore-Game/blob/3a485ce8530bac913720eea12ef02c6732dfa2c7/Scripting/MissionSystem/MultiObjective.gd",
+          "http": 200,
+          "sha256": "970b34f2f55a1f83bb5bc6f9e1f6270670cee20bf58cf9eddc093a688a739ee9",
+          "lines": 69,
+          "ranges": "48-69,22-41",
+          "links": [
+            "https://github.com/FARSCOPE-UKRAS-Festival-Game-Dev/Robot-Explore-Game/blob/3a485ce8530bac913720eea12ef02c6732dfa2c7/Scripting/MissionSystem/MultiObjective.gd#L48-L69",
+            "https://github.com/FARSCOPE-UKRAS-Festival-Game-Dev/Robot-Explore-Game/blob/3a485ce8530bac913720eea12ef02c6732dfa2c7/Scripting/MissionSystem/MultiObjective.gd#L22-L41"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/FARSCOPE-UKRAS-Festival-Game-Dev/Robot-Explore-Game/blob/3a485ce8530bac913720eea12ef02c6732dfa2c7/README.md",
+        "http": 200,
+        "sha256": "7c3a5db365e9f96d2410fddcc6b093824175b01651c684d9e3cbfeb63be61e6c",
+        "lines": 81,
+        "ranges": "12-14,22-23",
+        "links": [
+          "https://github.com/FARSCOPE-UKRAS-Festival-Game-Dev/Robot-Explore-Game/blob/3a485ce8530bac913720eea12ef02c6732dfa2c7/README.md#L12-L14",
+          "https://github.com/FARSCOPE-UKRAS-Festival-Game-Dev/Robot-Explore-Game/blob/3a485ce8530bac913720eea12ef02c6732dfa2c7/README.md#L22-L23"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "unlock",
+      "title": "Cold Truth",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "deduce",
+      "owner": "elliefox-ai",
+      "source": "elliefox-ai/cold-truth",
+      "version": "deb60295980f6cdf06c4b26f2e0d0e31f47802b8",
+      "aliases": [],
+      "url": "https://github.com/elliefox-ai/cold-truth/blob/deb60295980f6cdf06c4b26f2e0d0e31f47802b8/server.py#L84-L121",
+      "symbol": "investigate / requires_clue",
+      "observed": "同地点仅取第一条前提全满足的未查线索。查得一条才增1回合，仍有未解锁内容时可给提示。",
+      "proposal": "前提未齐给缺口提示并留在现场，降低盲搜成本，也要避免直接泄露答案。",
+      "check": "在同处先查、补前提再查、重复查。仅实际新增证据耗回合。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/elliefox-ai/cold-truth/blob/deb60295980f6cdf06c4b26f2e0d0e31f47802b8/LICENSE",
+          "http": 200,
+          "sha256": "642d4b5128e087f8674d9a2aa7c8ba2d521ff6fc35c138cfa7a96b772aa3e5e0",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/elliefox-ai/cold-truth/blob/deb60295980f6cdf06c4b26f2e0d0e31f47802b8/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "server.py",
+          "url": "https://github.com/elliefox-ai/cold-truth/blob/deb60295980f6cdf06c4b26f2e0d0e31f47802b8/server.py",
+          "http": 200,
+          "sha256": "90add106751086ad8434857de428c55abce202c95ac9add52274b4c087a7340c",
+          "lines": 403,
+          "ranges": "84-121,158-189,287-303",
+          "links": [
+            "https://github.com/elliefox-ai/cold-truth/blob/deb60295980f6cdf06c4b26f2e0d0e31f47802b8/server.py#L84-L121",
+            "https://github.com/elliefox-ai/cold-truth/blob/deb60295980f6cdf06c4b26f2e0d0e31f47802b8/server.py#L158-L189",
+            "https://github.com/elliefox-ai/cold-truth/blob/deb60295980f6cdf06c4b26f2e0d0e31f47802b8/server.py#L287-L303"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/elliefox-ai/cold-truth/blob/deb60295980f6cdf06c4b26f2e0d0e31f47802b8/README.md",
+        "http": 200,
+        "sha256": "28b1be5086a951051a8d5e1baa3dd4032ca2bb9a2cbed8643a6e8155772470cb",
+        "lines": 50,
+        "ranges": "1-5,22-27",
+        "links": [
+          "https://github.com/elliefox-ai/cold-truth/blob/deb60295980f6cdf06c4b26f2e0d0e31f47802b8/README.md#L1-L5",
+          "https://github.com/elliefox-ai/cold-truth/blob/deb60295980f6cdf06c4b26f2e0d0e31f47802b8/README.md#L22-L27"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "grid",
+      "title": "0h h1",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "deduce",
+      "owner": "florisluiten",
+      "source": "florisluiten/0hh1",
+      "version": "25910e580d6ea6bc1dfbfd29b2637e47844a96f9",
+      "aliases": [
+        "Q42/0hh1"
+      ],
+      "url": "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/js/grid.js#L427-L460",
+      "symbol": "isValid / getWrongTiles",
+      "observed": "局部合法检查涉及连续同色、单色数量和完整行列重复。终局还要满盘并与保存的解核对。",
+      "proposal": "将局部合法和完整证明分开，能即时纠错，但局部条件不能充当唯一解证明。",
+      "check": "有空格、填满但冲突、完整一致各验一次，只有最后状态结算。",
+      "license": {
+        "code": "MIT",
+        "assets": "作者署名 Q42，仓主为 florisluiten。未确认当前官方主仓，只计这一个实现。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/LICENSE",
+          "http": 200,
+          "sha256": "214c398de18d1bce3caa1660ba92dff5fde9818956129cf27278e0e380f05edf",
+          "lines": 22,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "js/grid.js",
+          "url": "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/js/grid.js",
+          "http": 200,
+          "sha256": "1264debc16906853b8cfb2810ae8cfb90e0a5567fc764a37c5006fba8567778f",
+          "lines": 700,
+          "ranges": "427-460,466-513,624-633",
+          "links": [
+            "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/js/grid.js#L427-L460",
+            "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/js/grid.js#L466-L513",
+            "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/js/grid.js#L624-L633"
+          ]
+        },
+        {
+          "path": "js/game.js",
+          "url": "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/js/game.js",
+          "http": 200,
+          "sha256": "865377d12c0326dd3567485fea1fd0fb4d55557cee25b42a81b63f6fc0f99559",
+          "lines": 595,
+          "ranges": "458-467",
+          "links": [
+            "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/js/game.js#L458-L467"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/README.md",
+        "http": 200,
+        "sha256": "ec7b63266b44e9ff71825b98c7c947e90b28189e554e8b5e696ad1acef649509",
+        "lines": 4,
+        "ranges": "1-4",
+        "links": [
+          "https://github.com/florisluiten/0hh1/blob/25910e580d6ea6bc1dfbfd29b2637e47844a96f9/README.md#L1-L4"
+        ]
+      },
+      "evidenceLevel": "B"
+    },
+    {
+      "id": "placed",
+      "title": "Crypt Raider",
+      "kind": "game",
+      "engine": "UE5",
+      "loop": "deduce",
+      "owner": "KARNB24",
+      "source": "KARNB24/CryptRaider",
+      "version": "71b4bfb8027d35c8561cf422a57ef73714196e37",
+      "aliases": [],
+      "url": "https://github.com/KARNB24/CryptRaider/blob/71b4bfb8027d35c8561cf422a57ef73714196e37/CryptRaider/Source/CryptRaider/TriggerComponent.cpp#L27-L48",
+      "symbol": "UTriggerComponent",
+      "observed": "候选物要符合标签且不处于抓取状态，满足才触发移动条件。",
+      "proposal": "由擦过即触发改成松手落位才成立，避免误触但多一次确认。",
+      "check": "同一对象经过、悬停、松开三种状态，只在有效落位触发。",
+      "license": {
+        "code": "MIT",
+        "assets": "仓内作者代码与 Unreal 引擎、关卡、资源包授权分离。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/KARNB24/CryptRaider/blob/71b4bfb8027d35c8561cf422a57ef73714196e37/LICENSE",
+          "http": 200,
+          "sha256": "845c8c02b159620a51f228f40c91cdfd6698c830f644de1be243145c1547c2a3",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/KARNB24/CryptRaider/blob/71b4bfb8027d35c8561cf422a57ef73714196e37/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "CryptRaider/Source/CryptRaider/TriggerComponent.cpp",
+          "url": "https://github.com/KARNB24/CryptRaider/blob/71b4bfb8027d35c8561cf422a57ef73714196e37/CryptRaider/Source/CryptRaider/TriggerComponent.cpp",
+          "http": 200,
+          "sha256": "543b91899122effad94a751cd8b15fc514ad658d6a0ce159f029c6ad42cf5907",
+          "lines": 76,
+          "ranges": "27-48,60-70",
+          "links": [
+            "https://github.com/KARNB24/CryptRaider/blob/71b4bfb8027d35c8561cf422a57ef73714196e37/CryptRaider/Source/CryptRaider/TriggerComponent.cpp#L27-L48",
+            "https://github.com/KARNB24/CryptRaider/blob/71b4bfb8027d35c8561cf422a57ef73714196e37/CryptRaider/Source/CryptRaider/TriggerComponent.cpp#L60-L70"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/KARNB24/CryptRaider/blob/71b4bfb8027d35c8561cf422a57ef73714196e37/README.md",
+        "http": 200,
+        "sha256": "f2ad68d07ee6ccc8ec35d87f8288159adfda7f0f1d764503674d5bbe50b13212",
+        "lines": 43,
+        "ranges": "1-3",
+        "links": [
+          "https://github.com/KARNB24/CryptRaider/blob/71b4bfb8027d35c8561cf422a57ef73714196e37/README.md#L1-L3"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "echo",
+      "title": "recurse",
+      "kind": "game",
+      "engine": "C++",
+      "loop": "story",
+      "owner": "AXaViaN",
+      "source": "AXaViaN/recurse_gmtk2025",
+      "version": "6bbd9fb47d7382495a0b037517fceff889520485",
+      "aliases": [],
+      "url": "https://github.com/AXaViaN/recurse_gmtk2025/blob/6bbd9fb47d7382495a0b037517fceff889520485/Source/Client/Game/Gameplay/PlayerEchoController.cpp#L15-L36",
+      "symbol": "PlayerEchoController.AddEcho",
+      "observed": "新轨迹插入队首，超过3条则移除末条。过去操作由回声参与后续解题。",
+      "proposal": "允许多轮记录但只留两条，节省记忆成本，也限制多点协作。",
+      "check": "加入第三条后最旧轨迹退出，余下记录顺序稳定，重开清空。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/AXaViaN/recurse_gmtk2025/blob/6bbd9fb47d7382495a0b037517fceff889520485/LICENSE",
+          "http": 200,
+          "sha256": "09d53363b9f3aa319a8db812435c49f4c0e0dac488a1b337d3561a58fbec640a",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/AXaViaN/recurse_gmtk2025/blob/6bbd9fb47d7382495a0b037517fceff889520485/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "Source/Client/Game/Gameplay/PlayerEchoController.cpp",
+          "url": "https://github.com/AXaViaN/recurse_gmtk2025/blob/6bbd9fb47d7382495a0b037517fceff889520485/Source/Client/Game/Gameplay/PlayerEchoController.cpp",
+          "http": 200,
+          "sha256": "d0e326e2fcc71fcc116f249cd967eb5d7a3afd1a0cafe27e6095208d5b8fb860",
+          "lines": 179,
+          "ranges": "15-36",
+          "links": [
+            "https://github.com/AXaViaN/recurse_gmtk2025/blob/6bbd9fb47d7382495a0b037517fceff889520485/Source/Client/Game/Gameplay/PlayerEchoController.cpp#L15-L36"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/AXaViaN/recurse_gmtk2025/blob/6bbd9fb47d7382495a0b037517fceff889520485/README.md",
+        "http": 200,
+        "sha256": "487f8649b7d2981a0e2551e65f0244d2023440eb4c023e90877368d0ba8aab91",
+        "lines": 86,
+        "ranges": "5-18",
+        "links": [
+          "https://github.com/AXaViaN/recurse_gmtk2025/blob/6bbd9fb47d7382495a0b037517fceff889520485/README.md#L5-L18"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "fog",
+      "title": "Dark Lab",
+      "kind": "game",
+      "engine": "UE4",
+      "loop": "route",
+      "owner": "rinial",
+      "source": "rinial/DarkLab",
+      "version": "82d29368d8b009eec02522706f368c1545fa3514",
+      "aliases": [],
+      "url": "https://github.com/rinial/DarkLab/blob/82d29368d8b009eec02522706f368c1545fa3514/Source/DarkLab/MainGameMode.cpp#L849-L876",
+      "symbol": "ReshapeAllDarkness",
+      "observed": "房间重组时玩家位置与亮室进入修整集合，其他房间还要检查出口连接再决定是否回收。",
+      "proposal": "更新未见区域，固定已确认站和玩家所在站，减少路线突变但降低随机性。",
+      "check": "重抽远处支线时起点与已确认交接点应保留，另验出口仍可达。",
+      "license": {
+        "code": "MIT",
+        "assets": "只核 UE 4.19 项目中的房间逻辑，未核引擎和关卡资产。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/rinial/DarkLab/blob/82d29368d8b009eec02522706f368c1545fa3514/LICENSE",
+          "http": 200,
+          "sha256": "e9ce66de2e50efc5ea61c86d8d81636d3c00c100273bf99e945c5ed2ea7c9642",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/rinial/DarkLab/blob/82d29368d8b009eec02522706f368c1545fa3514/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "Source/DarkLab/MainGameMode.cpp",
+          "url": "https://github.com/rinial/DarkLab/blob/82d29368d8b009eec02522706f368c1545fa3514/Source/DarkLab/MainGameMode.cpp",
+          "http": 200,
+          "sha256": "d32847a28328371281335134ade6edf3e7cb7ed8e37e5173a87cd01cab1b39e6",
+          "lines": 3092,
+          "ranges": "849-876",
+          "links": [
+            "https://github.com/rinial/DarkLab/blob/82d29368d8b009eec02522706f368c1545fa3514/Source/DarkLab/MainGameMode.cpp#L849-L876"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/rinial/DarkLab/blob/82d29368d8b009eec02522706f368c1545fa3514/README.md",
+        "http": 200,
+        "sha256": "22d4f9fecce393daed6f978bcf26789780d7ab0f90ce559df8993e1642fab073",
+        "lines": 55,
+        "ranges": "3,12",
+        "links": [
+          "https://github.com/rinial/DarkLab/blob/82d29368d8b009eec02522706f368c1545fa3514/README.md#L3",
+          "https://github.com/rinial/DarkLab/blob/82d29368d8b009eec02522706f368c1545fa3514/README.md#L12"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "trust",
+      "title": "BLACKOUT",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "story",
+      "owner": "MichaelWave369",
+      "source": "MichaelWave369/Blackout",
+      "version": "9637d43679c8608a5697edc4c9d461ecb10229ec",
+      "aliases": [],
+      "url": "https://github.com/MichaelWave369/Blackout/blob/9637d43679c8608a5697edc4c9d461ecb10229ec/src/chapter9.js#L258-L288",
+      "symbol": "freshSilhouetteCase / chooseNora",
+      "observed": "前章选择使初始信任为0或1。问答不重复计分，缺指定道具撤销提问标志供稍后再问，取得证物才放行相应分支。",
+      "proposal": "把好感和证据分为两个条件，降低刷分绕过证物的风险，玩家需回访。",
+      "check": "高信任缺证、补证再问、重复问同一项，分别检查资格、放行和去重。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/MichaelWave369/Blackout/blob/9637d43679c8608a5697edc4c9d461ecb10229ec/LICENSE",
+          "http": 200,
+          "sha256": "a71a045e3320cb43d2d52da41f48eb49f43fa8feb8a362518287c312b1357fe8",
+          "lines": 25,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/MichaelWave369/Blackout/blob/9637d43679c8608a5697edc4c9d461ecb10229ec/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/chapter9.js",
+          "url": "https://github.com/MichaelWave369/Blackout/blob/9637d43679c8608a5697edc4c9d461ecb10229ec/src/chapter9.js",
+          "http": 200,
+          "sha256": "5853d7dff23fc3aa67eaf568fb2bb3cee6e4f21effe6e5f14c7e4d0aee8980a8",
+          "lines": 345,
+          "ranges": "258-288,64-69,190",
+          "links": [
+            "https://github.com/MichaelWave369/Blackout/blob/9637d43679c8608a5697edc4c9d461ecb10229ec/src/chapter9.js#L258-L288",
+            "https://github.com/MichaelWave369/Blackout/blob/9637d43679c8608a5697edc4c9d461ecb10229ec/src/chapter9.js#L64-L69",
+            "https://github.com/MichaelWave369/Blackout/blob/9637d43679c8608a5697edc4c9d461ecb10229ec/src/chapter9.js#L190"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/MichaelWave369/Blackout/blob/9637d43679c8608a5697edc4c9d461ecb10229ec/README.md",
+        "http": 200,
+        "sha256": "c607e1601da0bf606d16176758a30f5b7e417ef06c834a6f3c1b398c7b23387a",
+        "lines": 376,
+        "ranges": "1-8",
+        "links": [
+          "https://github.com/MichaelWave369/Blackout/blob/9637d43679c8608a5697edc4c9d461ecb10229ec/README.md#L1-L8"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "fork",
+      "title": "egg.exe",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "story",
+      "owner": "henriquek-btdg",
+      "source": "henriquek-btdg/egg-exe",
+      "version": "31db173ae3f5d6195f43ddc38d10349f137fb3a7",
+      "aliases": [],
+      "url": "https://github.com/henriquek-btdg/egg-exe/blob/31db173ae3f5d6195f43ddc38d10349f137fb3a7/src/index.twee#L1534-L1558",
+      "symbol": "Dia5-Decisao",
+      "observed": "结局条件分层。光至少8、暗不大于0且虚空不大于1时开放亮与隐藏两条，仍需玩家选择。",
+      "proposal": "将奖励从自动切结局改成额外选项，保留主动权但增加一步。",
+      "check": "保持其他维度0，把光从7调到8。旧选择保留，新选项出现且不自动执行。",
+      "license": {
+        "code": "MIT",
+        "assets": "Twine 运行环境、曲目等另计，不使用故事内容。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/henriquek-btdg/egg-exe/blob/31db173ae3f5d6195f43ddc38d10349f137fb3a7/LICENSE",
+          "http": 200,
+          "sha256": "e16a2e7b0565f4f6e547df4df06f21d8fc21d574f44cf19ff3e1a592cb899d6c",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/henriquek-btdg/egg-exe/blob/31db173ae3f5d6195f43ddc38d10349f137fb3a7/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "src/index.twee",
+          "url": "https://github.com/henriquek-btdg/egg-exe/blob/31db173ae3f5d6195f43ddc38d10349f137fb3a7/src/index.twee",
+          "http": 200,
+          "sha256": "7fc6561bfaa68bd65e1ee77c3db39212d1c67844b9c90d2050f456805078a49c",
+          "lines": 2560,
+          "ranges": "1534-1558,1897-1901",
+          "links": [
+            "https://github.com/henriquek-btdg/egg-exe/blob/31db173ae3f5d6195f43ddc38d10349f137fb3a7/src/index.twee#L1534-L1558",
+            "https://github.com/henriquek-btdg/egg-exe/blob/31db173ae3f5d6195f43ddc38d10349f137fb3a7/src/index.twee#L1897-L1901"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/henriquek-btdg/egg-exe/blob/31db173ae3f5d6195f43ddc38d10349f137fb3a7/README.md",
+        "http": 200,
+        "sha256": "f978d8a10756be8ce3d1875d174a3d5b5fe13f64085075d449d554eada121048",
+        "lines": 271,
+        "ranges": "34,72-73,102-105",
+        "links": [
+          "https://github.com/henriquek-btdg/egg-exe/blob/31db173ae3f5d6195f43ddc38d10349f137fb3a7/README.md#L34",
+          "https://github.com/henriquek-btdg/egg-exe/blob/31db173ae3f5d6195f43ddc38d10349f137fb3a7/README.md#L72-L73",
+          "https://github.com/henriquek-btdg/egg-exe/blob/31db173ae3f5d6195f43ddc38d10349f137fb3a7/README.md#L102-L105"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "priority",
+      "title": "一念之差",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "story",
+      "owner": "drhycheung",
+      "source": "drhycheung/Choices",
+      "version": "51ed7aac45f53b881584d076ad02f004860dfccb",
+      "aliases": [],
+      "url": "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/engine.js#L97-L103",
+      "symbol": "selectEnding / matchAll",
+      "observed": "按声明顺序取首个满足所有阈值的结局。一个条件组合要求两维分别至少5和6，较宽者只要求第一维至少5。",
+      "proposal": "把窄条件放到宽条件之前，避免隐藏分支被截走，顺序变成需维护的规则。",
+      "check": "比较两维5与6、5与5，再交换判定顺序，检查首个命中是否改变。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/LICENSE",
+          "http": 200,
+          "sha256": "d085ee90ff20e9acfe44b17121206cf8279cf2ef5ba6bbc8432c0e1c0f6e1ff6",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "engine.js",
+          "url": "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/engine.js",
+          "http": 200,
+          "sha256": "580a665ea33badb5171a5c7d45267341d7f4ab42016b2d6e7a1c93b5f0985624",
+          "lines": 195,
+          "ranges": "97-103,43-48,82-91,148-180",
+          "links": [
+            "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/engine.js#L97-L103",
+            "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/engine.js#L43-L48",
+            "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/engine.js#L82-L91",
+            "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/engine.js#L148-L180"
+          ]
+        },
+        {
+          "path": "scenarios/endings-core.json",
+          "url": "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/scenarios/endings-core.json",
+          "http": 200,
+          "sha256": "00001676596aaac451f2185854fcea9a81e1be5670af6350db7dde6c80b7547c",
+          "lines": 864,
+          "ranges": "3-12,86-94",
+          "links": [
+            "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/scenarios/endings-core.json#L3-L12",
+            "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/scenarios/endings-core.json#L86-L94"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/README.md",
+        "http": 200,
+        "sha256": "08f6d575f0373729b7ba2efda4634c701617daf8a6262113b5a0e27a08794f59",
+        "lines": 301,
+        "ranges": "3-7",
+        "links": [
+          "https://github.com/drhycheung/Choices/blob/51ed7aac45f53b881584d076ad02f004860dfccb/README.md#L3-L7"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "order",
+      "title": "Unmasked",
+      "kind": "game",
+      "engine": "UE5",
+      "loop": "story",
+      "owner": "Vishesh1305",
+      "source": "Vishesh1305/Unmasked",
+      "version": "2439d80d28ba9243c2408f14d6a65becbef25b66",
+      "aliases": [],
+      "url": "https://github.com/Vishesh1305/Unmasked/blob/2439d80d28ba9243c2408f14d6a65becbef25b66/Source/TheLastMask/MazeSystem/MazeManager.cpp#L565-L585",
+      "symbol": "CanExitMaze / UpdateHollowMaskState",
+      "observed": "出口已见和钥匙已得两项都真才能离开。先得钥匙会锁旁支，先见出口可在未拿钥匙时解锁旁支。",
+      "proposal": "主线核对集合，额外帮助按首次发现顺序授予，先后有影响但不封死主线。",
+      "check": "互换发现顺序，检查两次主线均可完成，仅一条获得帮助。",
+      "license": {
+        "code": "MIT",
+        "assets": "作者 C++ 机制，UE5.5 引擎与蓝图、商店资产另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Vishesh1305/Unmasked/blob/2439d80d28ba9243c2408f14d6a65becbef25b66/LICENSE",
+          "http": 200,
+          "sha256": "a09c633d0113a4083b09fc3272ef85df85b8a493d644a382c404c6b740082ead",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/Vishesh1305/Unmasked/blob/2439d80d28ba9243c2408f14d6a65becbef25b66/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "Source/TheLastMask/MazeSystem/MazeManager.cpp",
+          "url": "https://github.com/Vishesh1305/Unmasked/blob/2439d80d28ba9243c2408f14d6a65becbef25b66/Source/TheLastMask/MazeSystem/MazeManager.cpp",
+          "http": 200,
+          "sha256": "50b2e6caeabd9b741293575c9bd8fcd1762e3f0b1786b7812601982a9fe254b4",
+          "lines": 734,
+          "ranges": "565-585,444-486",
+          "links": [
+            "https://github.com/Vishesh1305/Unmasked/blob/2439d80d28ba9243c2408f14d6a65becbef25b66/Source/TheLastMask/MazeSystem/MazeManager.cpp#L565-L585",
+            "https://github.com/Vishesh1305/Unmasked/blob/2439d80d28ba9243c2408f14d6a65becbef25b66/Source/TheLastMask/MazeSystem/MazeManager.cpp#L444-L486"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/Vishesh1305/Unmasked/blob/2439d80d28ba9243c2408f14d6a65becbef25b66/README.md",
+        "http": 200,
+        "sha256": "e7974f8beb124b8ce38265a6113bf079449f8e6aecc099850cfe30394bebd9b9",
+        "lines": 243,
+        "ranges": "2-15",
+        "links": [
+          "https://github.com/Vishesh1305/Unmasked/blob/2439d80d28ba9243c2408f14d6a65becbef25b66/README.md#L2-L15"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "search",
+      "title": "Detective 96",
+      "kind": "game",
+      "engine": "Unity",
+      "loop": "deduce",
+      "owner": "miventech",
+      "source": "miventech/Detective-96-Unity-Game-2D",
+      "version": "6f9d55e8032fdee063baa005a3abdac22dc91c06",
+      "aliases": [],
+      "url": "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/Assets/Libs/SistemaDeEvidencia/BuscadorEvidencia.cs#L28-L46",
+      "symbol": "InitBusqueda / TimeLoop",
+      "observed": "场景给15次、半径1.35引擎单位。每次有额度时搜范围内全部隐藏项，空搜也扣1次。每15游戏秒推进10局内分钟，跨整点恢复一次。",
+      "proposal": "增加搜索半径可省步但会降低定位难度。空搜是否耗次须先告知。",
+      "check": "半径外、半径内两件、余次为0分别验证扣次与发现数。不要把这些次数套给读票题。",
+      "license": {
+        "code": "MIT",
+        "assets": "Unity 工程脚本及序列化数值，未用引擎、插件、字体或音乐。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/LICENSE",
+          "http": 200,
+          "sha256": "93ff35f4f3fbc277b63d74e8e6fb7f7c0849caee698c555e73dfcc25da0984aa",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/Libs/SistemaDeEvidencia/BuscadorEvidencia.cs",
+          "url": "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/Assets/Libs/SistemaDeEvidencia/BuscadorEvidencia.cs",
+          "http": 200,
+          "sha256": "db5190208f173fbd02c9d04f90a311d3a9bc30d0a50b7fb538b8a7f62acc93d7",
+          "lines": 53,
+          "ranges": "28-46",
+          "links": [
+            "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/Assets/Libs/SistemaDeEvidencia/BuscadorEvidencia.cs#L28-L46"
+          ]
+        },
+        {
+          "path": "Assets/Tiempo.cs",
+          "url": "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/Assets/Tiempo.cs",
+          "http": 200,
+          "sha256": "449e9f4a39e4c18deb2525eadf47b0d917964c94f895d10027a13c07c086703e",
+          "lines": 45,
+          "ranges": "21-37",
+          "links": [
+            "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/Assets/Tiempo.cs#L21-L37"
+          ]
+        },
+        {
+          "path": "Assets/Scenes/HouseDetect.unity",
+          "url": "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/Assets/Scenes/HouseDetect.unity",
+          "http": 200,
+          "sha256": "d75ef686c1f2ee8d5f38f04459919c500957042e9670f1a665c9c78ccd01e4d2",
+          "lines": 89247,
+          "ranges": "41165-41168,58285-58289",
+          "links": [
+            "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/Assets/Scenes/HouseDetect.unity#L41165-L41168",
+            "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/Assets/Scenes/HouseDetect.unity#L58285-L58289"
+          ]
+        },
+        {
+          "path": "Assets/Libs/SistemaDeEvidencia/EvidenciaHidden.cs",
+          "url": "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/Assets/Libs/SistemaDeEvidencia/EvidenciaHidden.cs",
+          "http": 200,
+          "sha256": "3ac6461250b933415105e396908b7d46dfeb3e87c9ce7671283346c959561553",
+          "lines": 20,
+          "ranges": "15-19",
+          "links": [
+            "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/Assets/Libs/SistemaDeEvidencia/EvidenciaHidden.cs#L15-L19"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/README.md",
+        "http": 200,
+        "sha256": "f9f860d4633303850760744bed16666cbbf5cb90478faca978da56602faec893",
+        "lines": 372,
+        "ranges": "15-29,221-225",
+        "links": [
+          "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/README.md#L15-L29",
+          "https://github.com/miventech/Detective-96-Unity-Game-2D/blob/6f9d55e8032fdee063baa005a3abdac22dc91c06/README.md#L221-L225"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "supply",
+      "title": "Cook or Cooked",
+      "kind": "game",
+      "engine": "Godot",
+      "loop": "chain",
+      "owner": "A-Aquiro",
+      "source": "A-Aquiro/Cook-or-Cooked",
+      "version": "38d1aa8f2196a5c0ea8a0685db32e3ca56c86861",
+      "aliases": [],
+      "url": "https://github.com/A-Aquiro/Cook-or-Cooked/blob/38d1aa8f2196a5c0ea8a0685db32e3ca56c86861/Scripts/ingredient_manager.gd#L61-L100",
+      "symbol": "_pick_weighted_ingredient_name",
+      "observed": "每种未满足的食材放入3份权重，已齐各1份，暂停或容器满停供。缺的数量不改变单种权重。",
+      "proposal": "增大缺料权重能减轻卡单，过高会削弱预备下一单的价值。",
+      "check": "仅两种且一缺一齐时权重3比1，仍可抽到已齐项，不能保证下一抽必补。",
+      "license": {
+        "code": "MIT",
+        "assets": "根 MIT 署名与仓主不同，未核完整权利链，不建议复用文件。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/A-Aquiro/Cook-or-Cooked/blob/38d1aa8f2196a5c0ea8a0685db32e3ca56c86861/LICENSE",
+          "http": 200,
+          "sha256": "c5d227d8b570e9bcba9a5bbbbcdacd04bd7b7ae17d97df7675d06c576e9920a9",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/A-Aquiro/Cook-or-Cooked/blob/38d1aa8f2196a5c0ea8a0685db32e3ca56c86861/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "Scripts/ingredient_manager.gd",
+          "url": "https://github.com/A-Aquiro/Cook-or-Cooked/blob/38d1aa8f2196a5c0ea8a0685db32e3ca56c86861/Scripts/ingredient_manager.gd",
+          "http": 200,
+          "sha256": "6e3c0ee5c6fbbd926119408c07e7ea83cbf595ca29f26fa10b515990790e3d29",
+          "lines": 158,
+          "ranges": "61-100",
+          "links": [
+            "https://github.com/A-Aquiro/Cook-or-Cooked/blob/38d1aa8f2196a5c0ea8a0685db32e3ca56c86861/Scripts/ingredient_manager.gd#L61-L100"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/A-Aquiro/Cook-or-Cooked/blob/38d1aa8f2196a5c0ea8a0685db32e3ca56c86861/README.md",
+        "http": 200,
+        "sha256": "56b1e2b2e0245f8321d871fcad56214f5f98512dede4f639ff71eae15bc383b9",
+        "lines": 28,
+        "ranges": "3-13",
+        "links": [
+          "https://github.com/A-Aquiro/Cook-or-Cooked/blob/38d1aa8f2196a5c0ea8a0685db32e3ca56c86861/README.md#L3-L13"
+        ]
+      },
+      "evidenceLevel": "B"
+    },
+    {
+      "id": "phase",
+      "title": "Polyrhythmia",
+      "kind": "game",
+      "engine": "Godot",
+      "loop": "music",
+      "owner": "taylorbrook",
+      "source": "taylorbrook/polyrhythmia",
+      "version": "f9fdd84eb647838044820d2b08ac76a0e51954bc",
+      "aliases": [],
+      "url": "https://github.com/taylorbrook/polyrhythmia/blob/f9fdd84eb647838044820d2b08ac76a0e51954bc/scripts/Rhythm3d.gd#L20-L31",
+      "symbol": "Rhythm3d._physics_process",
+      "observed": "累计秒数乘每秒拍数后取整并按拍数取余。拍号变化才更新标签，播放开关开启时才播对应声音。",
+      "proposal": "画面与拍号共用一条时间轴，低帧率跨多拍时须另定漏拍策略。",
+      "check": "同一拍内重复更新不得重播，跨拍及一轮回到首拍时记录触发次数。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/taylorbrook/polyrhythmia/blob/f9fdd84eb647838044820d2b08ac76a0e51954bc/LICENSE",
+          "http": 200,
+          "sha256": "3014b5d249b7e71f23f7d9a1eaacab882ccbfd4f0672aa8ef6ce10bfedb6ecc3",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/taylorbrook/polyrhythmia/blob/f9fdd84eb647838044820d2b08ac76a0e51954bc/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "scripts/Rhythm3d.gd",
+          "url": "https://github.com/taylorbrook/polyrhythmia/blob/f9fdd84eb647838044820d2b08ac76a0e51954bc/scripts/Rhythm3d.gd",
+          "http": 200,
+          "sha256": "93ee628b1e9d902b089098e7d821153dbd1e50f87898c07d4633662b7efb3b18",
+          "lines": 61,
+          "ranges": "20-31",
+          "links": [
+            "https://github.com/taylorbrook/polyrhythmia/blob/f9fdd84eb647838044820d2b08ac76a0e51954bc/scripts/Rhythm3d.gd#L20-L31"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/taylorbrook/polyrhythmia/blob/f9fdd84eb647838044820d2b08ac76a0e51954bc/README.md",
+        "http": 200,
+        "sha256": "54783e738eb97a1a9d0a9191540278194b5106034970094c31932e73a8898f0c",
+        "lines": 48,
+        "ranges": "5-8,30-39",
+        "links": [
+          "https://github.com/taylorbrook/polyrhythmia/blob/f9fdd84eb647838044820d2b08ac76a0e51954bc/README.md#L5-L8",
+          "https://github.com/taylorbrook/polyrhythmia/blob/f9fdd84eb647838044820d2b08ac76a0e51954bc/README.md#L30-L39"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "release",
+      "title": "PULSEGRID",
+      "kind": "game",
+      "engine": "Web",
+      "loop": "music",
+      "owner": "ctbot000",
+      "source": "ctbot000/rhythm-game",
+      "version": "1a42d2e082cdf3890b4fca886484973db49df0e2",
+      "aliases": [],
+      "url": "https://github.com/ctbot000/rhythm-game/blob/1a42d2e082cdf3890b4fca886484973db49df0e2/js/game.js#L308-L313",
+      "symbol": "_release / HOLD_TICK_GRACE",
+      "observed": "长音尾部有0.12秒提前松开容差，在容差内完成，过早松开中断。",
+      "proposal": "单独调尾部容差，照顾松手延迟，但过宽会让短按替代长按。",
+      "check": "分别提前119与121毫秒松手，记录长音成立与中断，短触不得吃完长音。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅确认仓内许可正文，不推定图像、声音、字体、第三方依赖或商标已获授权。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/ctbot000/rhythm-game/blob/1a42d2e082cdf3890b4fca886484973db49df0e2/LICENSE",
+          "http": 200,
+          "sha256": "7c84389d450cc96f2fac61088da0938dcb5631bf7ec26790a22adaecd0c62ec3",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/ctbot000/rhythm-game/blob/1a42d2e082cdf3890b4fca886484973db49df0e2/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "js/game.js",
+          "url": "https://github.com/ctbot000/rhythm-game/blob/1a42d2e082cdf3890b4fca886484973db49df0e2/js/game.js",
+          "http": 200,
+          "sha256": "2ca0f0c9d44060e130ff9cf4cd38fc776d82e6f7c5c54af9bed1d6ee6af15448",
+          "lines": 884,
+          "ranges": "308-313,28,144,396",
+          "links": [
+            "https://github.com/ctbot000/rhythm-game/blob/1a42d2e082cdf3890b4fca886484973db49df0e2/js/game.js#L308-L313",
+            "https://github.com/ctbot000/rhythm-game/blob/1a42d2e082cdf3890b4fca886484973db49df0e2/js/game.js#L28",
+            "https://github.com/ctbot000/rhythm-game/blob/1a42d2e082cdf3890b4fca886484973db49df0e2/js/game.js#L144",
+            "https://github.com/ctbot000/rhythm-game/blob/1a42d2e082cdf3890b4fca886484973db49df0e2/js/game.js#L396"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/ctbot000/rhythm-game/blob/1a42d2e082cdf3890b4fca886484973db49df0e2/README.md",
+        "http": 200,
+        "sha256": "6749abe3269660eacea1583cd3fc69ba7520279c346de0c56a93a4950da81c71",
+        "lines": 148,
+        "ranges": "1-5",
+        "links": [
+          "https://github.com/ctbot000/rhythm-game/blob/1a42d2e082cdf3890b4fca886484973db49df0e2/README.md#L1-L5"
+        ]
+      },
+      "evidenceLevel": "A"
+    },
+    {
+      "id": "depot",
+      "title": "The Dragon Valley",
+      "kind": "game",
+      "engine": "Unity",
+      "loop": "dispatch",
+      "owner": "kmh00047",
+      "source": "kmh00047/The-Dragon-Valley",
+      "version": "740be479a55a639353993001beb07701073c869c",
+      "aliases": [],
+      "url": "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/__Scripts/GamePlay/VillagerAgent.cs#L78-L115",
+      "symbol": "VillagerAgent.GatherResource",
+      "observed": "按种类找近点，采集后返仓才入账。采集预制体速度2.5单位每秒、采集10秒，木材节点总量150、每次5。",
+      "proposal": "分开取货和到仓，改长回程便会延后可用库存，不能用直线距离冒充实际路长。",
+      "check": "只加长返程，核对采集时点不变、入账推迟。多人同时抢末批还需额外验预留。",
+      "license": {
+        "code": "MIT",
+        "assets": "作者列出自制和外部画面，Unity 与素材不在本次授权结论内。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/LICENSE",
+          "http": 200,
+          "sha256": "7c6610f5e792d8552e0950a8920311bf634c8c67eb2ed540dcd4d441dbb7e9bb",
+          "lines": 21,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/LICENSE#L1-L3"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/__Scripts/GamePlay/VillagerAgent.cs",
+          "url": "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/__Scripts/GamePlay/VillagerAgent.cs",
+          "http": 200,
+          "sha256": "3c71afcd04273755d859e518bb19a2737071da278bb49d3f93ae99b75aeceed1",
+          "lines": 126,
+          "ranges": "78-115,46-74",
+          "links": [
+            "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/__Scripts/GamePlay/VillagerAgent.cs#L78-L115",
+            "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/__Scripts/GamePlay/VillagerAgent.cs#L46-L74"
+          ]
+        },
+        {
+          "path": "Assets/__Scripts/_Game Management/ResourceManager.cs",
+          "url": "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/__Scripts/_Game%20Management/ResourceManager.cs",
+          "http": 200,
+          "sha256": "a32c49d0a967acade848bf2af51ff835635cc986914fc500c8589325ecceff9d",
+          "lines": 81,
+          "ranges": "48-72",
+          "links": [
+            "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/__Scripts/_Game%20Management/ResourceManager.cs#L48-L72"
+          ]
+        },
+        {
+          "path": "Assets/Prefabs/Wood Cutter.prefab",
+          "url": "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/Prefabs/Wood%20Cutter.prefab",
+          "http": 200,
+          "sha256": "d0040993bec83186a905ce5fe54054c087681b857447d9e81886d9fc9f86b965",
+          "lines": 227,
+          "ranges": "102-108",
+          "links": [
+            "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/Prefabs/Wood%20Cutter.prefab#L102-L108"
+          ]
+        },
+        {
+          "path": "Assets/__Scripts/GamePlay/VillagerAgent.cs.meta",
+          "url": "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/__Scripts/GamePlay/VillagerAgent.cs.meta",
+          "http": 200,
+          "sha256": "7a17d445c75ddb35f37420fb7b5ce92bcdefb4700ec8f2e43ae00cd2937b7220",
+          "lines": 2,
+          "ranges": "2",
+          "links": [
+            "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/__Scripts/GamePlay/VillagerAgent.cs.meta#L2"
+          ]
+        },
+        {
+          "path": "Assets/Prefabs/Wood.prefab",
+          "url": "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/Prefabs/Wood.prefab",
+          "http": 200,
+          "sha256": "aef05cc58460321a7bf308dfe52af5be6ee8efef164be415a20f5578053ac2a7",
+          "lines": 236,
+          "ranges": "105-106",
+          "links": [
+            "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/Assets/Prefabs/Wood.prefab#L105-L106"
+          ]
+        }
+      ],
+      "overview": {
+        "path": "README.md",
+        "url": "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/README.md",
+        "http": 200,
+        "sha256": "882e7d8f070d382106dace6ae8148339551182d86028d761a4aa3c28be2623a1",
+        "lines": 68,
+        "ranges": "14-19,25-35",
+        "links": [
+          "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/README.md#L14-L19",
+          "https://github.com/kmh00047/The-Dragon-Valley/blob/740be479a55a639353993001beb07701073c869c/README.md#L25-L35"
+        ]
+      },
+      "evidenceLevel": "A"
+    }
+  ],
+  "xPosts": [
+    {
+      "url": "https://x.com/LucasMarquesSv/status/2096772160404504583",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FLucasMarquesSv%2Fstatus%2F2096772160404504583",
+      "http": 200,
+      "author": "Lucas Marques",
+      "profile": "https://x.com/LucasMarquesSv",
+      "date": "September 7, 2026",
+      "bodySha256": "a26fd2dbcd663b974c3788370ec1c5e1d725c0bbf30c79b3138a877bd82b8c67",
+      "redirect": {
+        "short": "https://t.co/vm0lKwu9ep",
+        "status": 301,
+        "to": "https://github.com/LucasMarquesShiva/the-free-game"
+      },
+      "source": "LucasMarquesShiva/the-free-game",
+      "version": "7798cd9771f99d5c99422789a9b94a69df6c3e3e",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/README.md",
+          "http": 200,
+          "sha256": "ec959b6bdfe559f96ba59f3819aba862b9cd4130b0adc4c2eebfbfad2ae28aa5",
+          "lines": 101,
+          "ranges": "3-5,53-54,67-68",
+          "links": [
+            "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/README.md#L3-L5",
+            "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/README.md#L53-L54",
+            "https://github.com/LucasMarquesShiva/the-free-game/blob/7798cd9771f99d5c99422789a9b94a69df6c3e3e/README.md#L67-L68"
+          ]
+        }
+      ],
+      "associated": "grove",
+      "note": "作者自述用 GPT ASTRA 开发，短链直达仓。桌面测试版，未据帖推断移动控制已完成。"
+    },
+    {
+      "url": "https://x.com/clockendbader/status/2121251400533631304",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fclockendbader%2Fstatus%2F2121251400533631304",
+      "http": 200,
+      "author": "bader",
+      "profile": "https://x.com/clockendbader",
+      "date": "November 13, 2026",
+      "bodySha256": "e550518ac961c736517c70bf15ed36fd1299bb5d9c5d689ce15df814d8293060",
+      "redirect": {
+        "short": "https://t.co/PDIK80Pcwg",
+        "status": 301,
+        "to": "https://clockendbader.github.io/fable-builds/go-for-launch/"
+      },
+      "source": "clockendbader/fable-builds",
+      "version": "5936ff421cf944f3bfe9ffb3cc83ea67f7626f33",
+      "files": [
+        {
+          "path": "go-for-launch/index.html",
+          "url": "https://github.com/clockendbader/fable-builds/blob/5936ff421cf944f3bfe9ffb3cc83ea67f7626f33/go-for-launch/index.html",
+          "http": 200,
+          "sha256": "975a6e8ddd43ff7ff0a71a217db93a2b417289bce2ed5046b165104bbedbf221",
+          "lines": 2655,
+          "ranges": "7,197-201",
+          "links": [
+            "https://github.com/clockendbader/fable-builds/blob/5936ff421cf944f3bfe9ffb3cc83ea67f7626f33/go-for-launch/index.html#L7",
+            "https://github.com/clockendbader/fable-builds/blob/5936ff421cf944f3bfe9ffb3cc83ea67f7626f33/go-for-launch/index.html#L197-L201"
+          ]
+        }
+      ],
+      "associated": null,
+      "note": "作者自述用 Claude Fable 5.2，从短链接到 Pages，标题与难度一致。未见整仓许可，不计开源。"
+    },
+    {
+      "url": "https://x.com/PaniaThong/status/2123306922971656549",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FPaniaThong%2Fstatus%2F2123306922971656549",
+      "http": 200,
+      "author": "Pania Thong",
+      "profile": "https://x.com/PaniaThong",
+      "date": "November 19, 2026",
+      "bodySha256": "771a839e31fcf9c074988f7b0767363b24096547533e658e862d7144270186dc",
+      "redirect": {
+        "short": "https://t.co/28Iv6e6DAV",
+        "status": 301,
+        "to": "https://coco3271.github.io/nova-football-26/"
+      },
+      "source": "coco3271/nova-football-26",
+      "version": "4791f8084fb711c0482b26249f0415842b672cd2",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/coco3271/nova-football-26/blob/4791f8084fb711c0482b26249f0415842b672cd2/README.md",
+          "http": 200,
+          "sha256": "4357020f900f24be269b20351b418625ea106a9e5d31b56c592ee8e6e0f7a763",
+          "lines": 3,
+          "ranges": "1-3",
+          "links": [
+            "https://github.com/coco3271/nova-football-26/blob/4791f8084fb711c0482b26249f0415842b672cd2/README.md#L1-L3"
+          ]
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "url": "https://github.com/coco3271/nova-football-26/blob/4791f8084fb711c0482b26249f0415842b672cd2/THIRD_PARTY_NOTICES.txt",
+          "http": 200,
+          "sha256": "72fb8f6ce23a6752d9f11dd56dbbf69bc109ed18e3046a806727596069ef2f7b",
+          "lines": 36,
+          "ranges": "1-6",
+          "links": [
+            "https://github.com/coco3271/nova-football-26/blob/4791f8084fb711c0482b26249f0415842b672cd2/THIRD_PARTY_NOTICES.txt#L1-L6"
+          ]
+        }
+      ],
+      "associated": null,
+      "note": "作者自述 AI 辅助开发，Pages 与 README 互证。仅见第三方声明，不计开源。"
+    }
+  ],
+  "excluded": [
+    [
+      "fazal305/factoryforge",
+      "根文件为 PolyForm Noncommercial，未作为开源游戏。"
+    ],
+    [
+      "EdjayDev/MansionOfPeculiarities",
+      "说明和根许可的项目使用口径待厘清。"
+    ],
+    [
+      "FahimKamal/UE5_MazeEscape",
+      "未取得可逐行复查的玩法源码。"
+    ]
+  ]
+}

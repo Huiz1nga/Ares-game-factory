@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "question": "松开方向后，想让横移很快收住，还是再滑一段？",
+  "answers": {
+    "snap": "很快收住",
+    "weight": "再滑一段",
+    "keep": "保留原选"
+  },
+  "instruction": "右上加速，松开，再往右上加速一次。第一段松手后只看横向移动。",
+  "hz": 60,
+  "bits": {
+    "left": 1,
+    "right": 2,
+    "up": 4,
+    "down": 8,
+    "action": 16
+  },
+  "runs": [
+    [
+      22,
+      49
+    ],
+    [
+      0,
+      131
+    ],
+    [
+      22,
+      45
+    ],
+    [
+      0,
+      45
+    ]
+  ],
+  "measurement": "第 49 步后全松。remainingPct100 为 0.1 秒后横速剩余百分比，coastX500 为 0.5 秒内继续向右的场景距离。slow90Ticks 为横速降至松手时一成所用的步数。",
+  "control": "timingControl 依次只把第一次松手改成第 46、49、52 步，第二次始终从第 181 步开始。巡灯记录补给次数，滑翔记录分数。",
+  "limit": "只比较生成原型。手选后操控归作者指定。加速和起步也会变化，滑得久不保证走得远。数字仅适用于列出的配方和输入。",
+  "engines": {
+    "traverse": {
+      "title": "雪峰巡灯",
+      "sourceKeys": [
+        "traverse.sweep",
+        "alpine.base",
+        "flow.standard"
+      ],
+      "original": {
+        "version": 1,
+        "ids": [
+          "console-ghost-of-tsushima",
+          "A1",
+          "G7"
+        ],
+        "options": {
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "limit": "蓝泉只补油，金灯旁停稳才得分。惯性档起步较慢，松开后继续走得久。",
+      "choices": {
+        "keep": {
+          "recipe": {
+            "version": 1,
+            "ids": [
+              "console-ghost-of-tsushima",
+              "A1",
+              "G7"
+            ],
+            "options": {
+              "seed": 42,
+              "target": 5,
+              "difficulty": "normal"
+            }
+          },
+          "config": {
+            "engine": "traverse",
+            "world": "alpine",
+            "feel": "flow",
+            "pattern": "sweep",
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal"
+          },
+          "key": "flow.standard",
+          "changed": false,
+          "reading": {
+            "releaseX": 3.19,
+            "releaseVx": 4.596,
+            "remainingPct100": 39,
+            "coastX500": 0.376,
+            "slow90Ticks": 9,
+            "springVisits": 0,
+            "oil": 50.577,
+            "score": 0,
+            "result": "停在蓝泉外，没补油",
+            "timingControl": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "snap": {
+          "recipe": {
+            "version": 1,
+            "ids": [
+              "console-ghost-of-tsushima",
+              "A1",
+              "G7"
+            ],
+            "options": {
+              "seed": 42,
+              "target": 5,
+              "difficulty": "normal",
+              "picks": [
+                null,
+                null,
+                "~snap.standard"
+              ]
+            }
+          },
+          "config": {
+            "engine": "traverse",
+            "world": "alpine",
+            "feel": "snap",
+            "pattern": "sweep",
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal"
+          },
+          "key": "~snap.standard",
+          "changed": true,
+          "reading": {
+            "releaseX": 3.471,
+            "releaseVx": 4.596,
+            "remainingPct100": 0,
+            "coastX500": 0.188,
+            "slow90Ticks": 5,
+            "springVisits": 1,
+            "oil": 65.959,
+            "score": 0,
+            "result": "擦到蓝泉，补过油",
+            "timingControl": [
+              0,
+              1,
+              1
+            ]
+          }
+        },
+        "weight": {
+          "recipe": {
+            "version": 1,
+            "ids": [
+              "console-ghost-of-tsushima",
+              "A1",
+              "G7"
+            ],
+            "options": {
+              "seed": 42,
+              "target": 5,
+              "difficulty": "normal",
+              "picks": [
+                null,
+                null,
+                "~weight.standard"
+              ]
+            }
+          },
+          "config": {
+            "engine": "traverse",
+            "world": "alpine",
+            "feel": "weight",
+            "pattern": "sweep",
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal"
+          },
+          "key": "~weight.standard",
+          "changed": true,
+          "reading": {
+            "releaseX": 2.814,
+            "releaseVx": 4.596,
+            "remainingPct100": 69,
+            "coastX500": 0.752,
+            "slow90Ticks": 18,
+            "springVisits": 0,
+            "oil": 51.834,
+            "score": 0,
+            "result": "停在蓝泉外，没补油",
+            "timingControl": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "fly": {
+      "title": "越岭听风",
+      "sourceKeys": [
+        "fly.sweep",
+        "alpine.base",
+        "flow.standard"
+      ],
+      "original": {
+        "version": 1,
+        "ids": [
+          "SKY",
+          "A1",
+          "G7"
+        ],
+        "options": {
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "limit": "松手后仍向前飞。平顺档的过门范围更宽，灵敏和惯性两档的范围相同。只测首门。",
+      "choices": {
+        "keep": {
+          "recipe": {
+            "version": 1,
+            "ids": [
+              "SKY",
+              "A1",
+              "G7"
+            ],
+            "options": {
+              "seed": 42,
+              "target": 5,
+              "difficulty": "normal"
+            }
+          },
+          "config": {
+            "engine": "fly",
+            "world": "alpine",
+            "feel": "flow",
+            "pattern": "sweep",
+            "difficulty": "normal",
+            "seed": 42,
+            "target": 5
+          },
+          "key": "flow.standard",
+          "changed": false,
+          "reading": {
+            "releaseX": 9.541,
+            "releaseVx": 14.051,
+            "remainingPct100": 35,
+            "coastX500": 1.218,
+            "slow90Ticks": 14,
+            "misses": 0,
+            "score": 1,
+            "result": "穿过首门，得 1 分",
+            "timingControl": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "snap": {
+          "recipe": {
+            "version": 1,
+            "ids": [
+              "SKY",
+              "A1",
+              "G7"
+            ],
+            "options": {
+              "seed": 42,
+              "target": 5,
+              "difficulty": "normal",
+              "picks": [
+                null,
+                null,
+                "~snap.standard"
+              ]
+            }
+          },
+          "config": {
+            "engine": "fly",
+            "world": "alpine",
+            "feel": "snap",
+            "pattern": "sweep",
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal"
+          },
+          "key": "~snap.standard",
+          "changed": true,
+          "reading": {
+            "releaseX": 14.186,
+            "releaseVx": 18.26,
+            "remainingPct100": 14,
+            "coastX500": 0.769,
+            "slow90Ticks": 7,
+            "misses": 1,
+            "score": 0,
+            "result": "越过门边，漏掉首门",
+            "timingControl": [
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        "weight": {
+          "recipe": {
+            "version": 1,
+            "ids": [
+              "SKY",
+              "A1",
+              "G7"
+            ],
+            "options": {
+              "seed": 42,
+              "target": 5,
+              "difficulty": "normal",
+              "picks": [
+                null,
+                null,
+                "~weight.standard"
+              ]
+            }
+          },
+          "config": {
+            "engine": "fly",
+            "world": "alpine",
+            "feel": "weight",
+            "pattern": "sweep",
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal"
+          },
+          "key": "~weight.standard",
+          "changed": true,
+          "reading": {
+            "releaseX": 8.853,
+            "releaseVx": 14.936,
+            "remainingPct100": 76,
+            "coastX500": 3.926,
+            "slow90Ticks": 50,
+            "misses": 0,
+            "score": 1,
+            "result": "穿过首门，得 1 分",
+            "timingControl": [
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>改一帧，走两路 · 造场实验</title>
+<style>
+:root{--ink:#163736;--sub:#496463;--green:#126856;--a:#9aefcf;--b:#ffd190;--edge:#cddcd6;--cream:#fcfdf9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.52 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:#eef3ed}
+h1,h2,h3,p,figure{margin:0}
+main{max-width:1160px;margin:auto;padding:22px}
+header,.inline,.choices,.stepper,.switch,.nav,.marks,.line,.editKeys{display:flex;align-items:center;gap:10px}
+header,.line{justify-content:space-between;flex-wrap:wrap}
+header{margin:0 0 14px}
+h1{font-size:30px;letter-spacing:.02em}
+h2{font-size:21px}
+h3{font-size:17px}
+.brand{font-size:13px;font-weight:750;letter-spacing:.15em;color:var(--green)}
+.brand i{display:inline-block;vertical-align:-1px;border-radius:2px;width:11px;height:11px;background:var(--green);box-shadow:6px -3px #e0a052;margin-right:10px}
+button,select{appearance:none;border-radius:11px;border:1px solid #afc3bc;min-height:44px;color:var(--ink);font:inherit;font-weight:680;padding:8px 14px;line-height:1.35;background:#fff;cursor:pointer;touch-action:manipulation}
+button:hover:enabled{outline:2px solid #77baaa;outline-offset:1px}
+:focus-visible{outline:3px solid #eb9139;outline-offset:2px}
+button:disabled{opacity:.58;cursor:default}
+button[aria-pressed=true],.main{background:var(--green);border-color:var(--green);color:#fff}
+.board{padding:17px;background:#122c2d;border-radius:21px;color:#f6fcf7;box-shadow:0 8px 20px #00221510}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1b3a3a;border-radius:10px}
+figcaption{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:650}
+figcaption small{margin-left:auto;color:inherit;font-variant-numeric:tabular-nums;font-weight:500}
+figcaption b{background:var(--a);border-radius:6px;color:var(--ink);padding:1px 10px;font-weight:800}
+figure:last-child figcaption b{background:var(--b)}
+figure p{margin-top:8px;color:var(--a);font-weight:650;font-size:15px}
+figure:last-child p{color:var(--b)}
+.stepper{margin:12px 0 1px;border-top:1px solid #32504f;padding-top:14px}
+.scrub{display:flex;align-items:center;flex:1;gap:10px}
+.stepper button{background:#214547;color:#fbfffc;border-color:#49716c}
+.stepper #play{background:#e3fbef;color:var(--ink);min-width:106px}
+input[type=range]{cursor:pointer;flex:1;min-width:0;width:100%;height:38px;accent-color:#a4efd3}
+output{white-space:nowrap;font-weight:700;font-size:15px}
+.marks{margin:11px 0;gap:9px}
+.marks button{text-align:left;flex:1;background:var(--cream);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:14px;border:1px solid var(--edge)}
+.marks button b{font-size:17px;color:var(--green)}
+.marks button[aria-current=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.panels{display:grid;grid-template-columns:1.22fr 1fr;gap:12px}
+section{background:var(--cream);padding:18px;border:1px solid var(--edge);border-radius:17px}
+.summary{border-radius:12px;background:#e0f1e8;padding:13px 15px;margin-top:9px;color:#164e43}
+.note,footer,small{color:var(--sub);font-size:14px}
+.note{margin:8px 0}
+.choices,.editKeys{display:grid;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+.choices button,.editKeys button{font-size:14px;padding:8px 4px;height:100%}
+.editKeys{grid-template-columns:repeat(5,minmax(0,1fr));margin:8px 0}
+.editKeys button[aria-pressed=true]{color:#603508;background:#ffe2ad;border:1px solid #b77b38}
+.editor{margin-top:14px;border-top:1px solid var(--edge);padding-top:12px}
+.badge{border-radius:9px;font-size:14px;font-weight:bold;background:#e7edeb;color:#355d57;padding:5px 10px}
+#state[data-code=outcome]{background:#caefdf;color:#135845}
+#state[data-code=timing-only],#state[data-code=pending]{background:#ffe8bf;color:#7c4414}
+#story{margin:8px 0}
+#about{border-top:1px solid var(--edge);padding-top:10px;margin-top:10px}
+details summary{cursor:pointer;min-height:44px;padding:10px 0}
+details p{margin-bottom:9px}
+#jump{font-size:14px}
+#warning{padding:10px;background:#fff0d1;color:#785024;margin-bottom:14px}
+textarea{resize:vertical;display:block;width:100%;height:86px;font:12px/1.4 monospace;color:var(--ink);background:white;border:1px solid var(--edge);border-radius:9px;padding:8px}
+footer{text-align:center;margin:20px 0}
+.switch{gap:7px}
+[hidden]{display:none!important}
+@media(max-width:900px){
+main{padding:15px}.panels{grid-template-columns:1fr}.marks button{padding:9px;min-height:68px;flex-direction:column;align-items:start}
+figcaption,figure p{font-size:14px}
+section{padding:14px}
+}
+@media(max-width:650px){
+main{padding:9px}header{gap:4px;margin:0 0 8px}h1{font-size:23px}h2{font-size:18px}.brand{font-size:11px}
+nav{width:100%}nav button{flex:1;font-size:15px}
+.board{padding:10px;border-radius:15px}.twin{grid-template-columns:1fr;gap:10px}
+canvas{border-radius:7px}figcaption{margin:0 0 4px}figure p{margin-top:3px;line-height:1.3}
+.stepper{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:9px;padding-top:4px}
+.scrub{grid-column:1/-1;grid-row:1;height:33px}
+.stepper #play{min-width:0}
+.stepper button{font-size:14px;padding:5px}
+.marks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.marks button{flex-direction:row;align-items:center;padding:6px 9px;min-height:46px;font-size:14px;gap:2px}
+.marks button b{font-size:14px}
+.choices{grid-template-columns:1fr 1fr;margin-bottom:6px}
+section{padding:12px}.summary{padding:10px 12px}.inline{gap:6px;flex-wrap:wrap}.line{gap:5px}
+}
+@media(max-width:356px){.marks button{font-size:13px;padding:6px}.editKeys{gap:4px}.switch button{font-size:14px;padding:6px}.stepper button{font-size:13px}}
+</style>
+<main>
+<header>
+<div><div class="brand"><i></i>造场　/　分歧试玩 19</div><h1>改一帧，走两路</h1></div>
+<nav class="switch"><button data-engine="roster">轮换球场</button><button data-engine="pulse">节奏长音</button></nav>
+</header>
+<div id="warning">请通过已有站点打开本目录的 index.html，以便加载本机游戏组件。</div>
+<div class="board">
+<div class="twin">
+<figure><figcaption><b>A</b>原路线<small id="keyA"></small></figcaption><canvas width="960" height="540" id="a" aria-label="原路线画面"></canvas><p id="readA"></p></figure>
+<figure><figcaption><b>B</b>改一帧<small id="keyB"></small></figcaption><canvas width="960" height="540" id="b" aria-label="改动后画面"></canvas><p id="readB"></p></figure>
+</div>
+<div class="stepper">
+<button id="play">重看分歧</button>
+<div class="scrub"><input type="range" min="0" value="0" id="tick" aria-label="两局共同模拟帧"><output for="tick" id="counter"></output></div>
+<button id="prev">前一帧</button><button id="next">后一帧</button>
+</div>
+</div>
+<div class="marks">
+<button id="first">改按键<b></b></button><button id="outcome">确认分歧<b></b></button><button id="cost">资源差<b></b></button><button id="final">片段末尾<b></b></button>
+</div>
+<div class="panels">
+<section>
+<div class="line"><h2 id="question"></h2><span id="state" class="badge" role="status"></span></div>
+<p id="story"></p><div class="choices" id="options"></div><p id="rule" class="note"></p>
+<div class="summary" id="explain" aria-live="polite"></div>
+</section>
+<section>
+<div class="line"><h3>亲手改 B 的一帧</h3><button id="jump">选用当前帧</button></div>
+<p id="editInfo" class="note"></p>
+<div class="editKeys" id="keys">
+<button data-bit="0">左</button><button data-bit="1">右</button><button data-bit="2">上</button><button data-bit="3">下</button><button data-bit="4">确认</button>
+</div>
+<p class="note">拖动时间条，点“选用当前帧”，再改这帧的按键。橙色表示按住，其他帧沿用 A。每次更换编辑帧都会撤销旧改动。</p>
+<details id="about"><summary>怎样判断两条路线真的不同？</summary>
+<p class="note">同一场景、同一种子和起点。两边每 1/60 秒读一次按键，按 A、B、B、A 四次重跑。换选中项和按住提示单独记录。结果只看通关、得分、轮休、心数、命中等公开字段。</p>
+<p class="note">同一时刻有差，不代表结算不同。逐次结果完全一致、只差时间时会标明。若只多出一次尚无对应的结算，保留为待观察。两段都是短片段，不推断整局胜负。</p>
+</details>
+<details><summary>保留这两段按键</summary>
+<p class="note">点下方文本全选，再自行复制。包含开局配置和每一帧，不含游戏源码或存档。</p>
+<textarea readonly id="tapes" aria-label="本次两段输入 JSON" spellcheck="false"></textarea></details>
+</section>
+</div>
+<footer id="meta"></footer>
+</main>
+<script type="module" src="view.mjs"></script>
+</html>

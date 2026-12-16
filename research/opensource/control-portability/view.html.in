@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>同一串按键，改完还能赢吗？ · 造场</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f4ef;--ink:#183730;--dim:#50675e;--paper:#fffffd;--ok:#087359;--soft:#def2e9;--warn:#9b401a;--apricot:#ffe9d6;--line:#d9e0d9;--gold:#eab372}
+body{margin:0;font:15px/1.58 system-ui,'Microsoft YaHei UI',sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:25px 26px 42px}
+header,.row,.q{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:0 0 16px;border-bottom:1px solid var(--line);font-weight:bold}
+.logo{font-size:18px;letter-spacing:1px}.logo svg{vertical-align:middle;margin-right:11px}
+h1{text-wrap:balance;font-size:clamp(26px,4.3vw,40px);letter-spacing:-.8px;margin:24px 0 4px;line-height:1.23}
+p{margin:0;color:var(--dim)}small,.sm{font-size:13px;color:var(--dim)}.lead{margin-bottom:20px}
+.layout{display:grid;grid-template-columns:212px 1fr;gap:22px}
+nav{display:grid;gap:5px;align-self:start}nav small{padding:0 0 6px 9px}
+button,select{background:var(--paper);color:inherit;font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:10px 12px;text-align:left;min-height:44px}
+button b{display:inline-flex;color:var(--dim);font:13px/1.6 monospace;width:28px}button:hover{border-color:var(--ok)}
+button[aria-pressed=true]{background:#115344;color:#fff;border-color:#115344;font-weight:600}
+button[aria-pressed=true] b{color:#b5f6d4} button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label.mobile,select{display:none}
+article{min-width:0}.box{border:1px solid var(--line);border-radius:17px;background:var(--paper);padding:19px 22px;margin-bottom:14px}
+.kicker{font-size:14px;font-weight:650;color:var(--ok)}
+h2{font-size:clamp(19px,2.7vw,25px);line-height:1.4;margin:5px 0}
+h3{font-size:18px;margin:0}.steps{display:flex;align-items:center;gap:8px}.steps button{padding:4px 8px;font-size:13px;min-height:38px;background:var(--bg)}.steps button:disabled{opacity:.5;cursor:default}
+#pair{padding:7px 12px;color:var(--ok);background:var(--soft);border:0;font-size:14px;font-weight:600}
+#note{margin:4px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.card{padding:12px 13px;background:var(--bg);border-radius:11px;color:var(--dim)}
+.card.ok{background:var(--soft);color:var(--ok)}.card.alert{background:var(--apricot);color:var(--warn)}
+.card strong{display:block;font-size:20px}.card span{font-size:13px;color:inherit}
+#frame{font-weight:700;color:var(--ok)}
+#chart{display:block;width:100%;height:94px;margin:16px 0 0;border-radius:8px;background:var(--bg)}
+#cursor{display:block;width:100%;accent-color:var(--ok);margin:0;height:33px;cursor:ew-resize}
+.trace{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 0}
+.trace div{border-left:3px solid var(--ok);padding-left:11px}.trace div+div{border-color:var(--gold)}
+.trace b{display:block;font-size:16px}.trace small{display:block}
+#cause{margin-top:12px;color:var(--dim);font-size:14px}
+#solutions{display:grid;gap:14px;margin-top:15px}
+.line{display:grid;grid-template-columns:146px 1fr;gap:13px;border-top:1px solid var(--line);padding-top:12px}
+.line strong,.line small{display:block}
+.chips{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--soft);color:var(--ok);padding:4px 9px;border-radius:7px;font-size:14px}
+.chip.diff{background:var(--apricot);color:var(--warn)}
+details{margin-top:15px;color:var(--dim);font-size:14px}summary{cursor:pointer;padding:5px 0}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:13px}
+@media(prefers-color-scheme:dark){:root{--bg:#11201f;--ink:#eaf6f1;--dim:#abc0b7;--paper:#1c2f2c;--line:#374e48;--ok:#82e8bf;--soft:#203f37;--warn:#ffbd91;--apricot:#4b3128}}
+@media(max-width:820px){
+main{padding:14px}.layout{display:block}nav{display:none}label.mobile,select{display:block;width:100%}select{margin:5px 0 12px}
+.box{padding:15px}h1{margin-top:15px}.lead{font-size:14px;margin-bottom:12px}
+}
+@media(max-width:540px){
+header{padding-bottom:9px}.logo{font-size:16px}.logo svg{width:25px}.cards,.trace{grid-template-columns:1fr;gap:6px}
+.card{display:grid;grid-template-columns:90px 1fr;align-items:center;padding:7px 10px}
+.card strong{font-size:17px}.card span:last-child{grid-column:1/-1}
+.line{grid-template-columns:1fr;gap:5px}.q{gap:5px}.row{gap:3px}#note{font-size:14px;margin:6px 0 10px}
+}
+</style>
+<main>
+<header><div class="logo"><svg viewBox="0 0 36 36" width="32" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#115344"/><path d="M6 23h7v-9h9V8h8M6 28h13v-8h11" fill="none" stroke="#adebd0" stroke-width="3"/><circle cx="29" cy="20" r="3.5" fill="#f5b676"/></svg>造场 · 按键复演</div><small>本地记录　60 帧 / 秒</small></header>
+<h1>同一串按键，改完还能赢吗？</h1>
+<p class="lead">选一组实测，比较原来怎么玩、改动后发生什么，以及能不能换个按法保住原选择。</p>
+<div class="layout">
+<nav id="rail" aria-label="实测案例"><small>九组同种子对照</small></nav>
+<article>
+<label class="mobile" for="pick">选择实测案例</label><select id="pick"></select>
+<section class="box" aria-live="polite">
+<div class="row"><span class="kicker" id="recipe"></span><span class="sm" id="seed"></span></div>
+<div class="q"><h2 id="headline"></h2><button id="pair" hidden></button></div>
+<p id="note"></p>
+<div id="cards" class="cards"></div>
+</section>
+<section class="box">
+<div class="row"><h3>把两局对到同一帧</h3><span id="frame"></span></div>
+<div class="q"><p class="sm" id="input"></p><div class="steps"><button id="prev">− 1 帧</button><button id="next">+ 1 帧</button><button id="jump">下个决定</button></div></div>
+<svg id="chart" viewBox="0 0 750 94" preserveAspectRatio="none" role="img" aria-label="上半部为原版得分，下半部为改版得分。点表示决策。"></svg>
+<input id="cursor" type="range" min="1" value="1" aria-label="逐帧查按键与得分">
+<div class="trace" id="trace"></div>
+<div id="cause"></div>
+</section>
+<section class="box">
+<div class="row"><h3>每局做了哪些决定</h3><small id="tries"></small></div>
+<div id="solutions"></div>
+<details><summary>逐次查看换按法的结果</summary><div id="log"></div></details>
+</section>
+</article>
+</div>
+<footer>本页读取内嵌的合成按键复算结果，不改动工作台。公开指标首次不同的帧未必有操作错误。结论只适用于当前种子、输入和尝试范围。更换配方请在本目录用 run.mjs 重新计算。</footer>
+</main>
+<script>
+const data=/*CASES*/
+const $=id=>document.getElementById(id)
+const name={workshop:'采果经营',traverse:'远行补给',survive:'俯视生存',weight:'惯性',snap:'灵敏',normal:'普通',hard:'困难',alpine:'雪岭',dusk:'沙海'}
+const status={lost:'失利',playing:'按键结束，局未完',won:'通关'}
+const headline={'original-kept':'原按键过关，选择顺序相同','original-changed':'都交了五单，改版却买了精酿','unknown-budget':'四次没找到解，还不能下结论','alternative-won':'换一种按法，保住了原选择','baseline-unproven':'原按键未通关，暂不比较'}
+const paired={shift:['held','改为不松手'],held:['shift','改为松一帧'],four:['five','再试一种按法'],five:['four','只看前四次']}
+let shown
+function keyAt(tape,t){
+  for(const [key,count] of tape){if(t<=count)return ['左','右','上','下','动作'].filter((_,i)=>key&(1<<i)).join(' + ')||'全松开';t-=count}
+  return '输入结束'
+}
+function draw(){
+  const {base,old}=shown,t=Number($('cursor').value)
+  const future=[...base.events,...(old?.events||[])].map(e=>e.tick).filter(n=>n>t)
+  $('prev').disabled=t===1
+  $('next').disabled=t>=base.ticks
+  $('jump').disabled=!future.length
+  $('prev').onclick=()=>{$('cursor').value=t-1;draw()}
+  $('next').onclick=()=>{$('cursor').value=t+1;draw()}
+  $('jump').onclick=()=>{$('cursor').value=Math.min(...future);draw()}
+  $('frame').textContent='第 '+t+' / '+base.ticks+' 帧'
+  $('input').textContent='原按键　'+keyAt(base.tape,t)+'　·　'+(t/60).toFixed(2)+' 秒'
+  const x=t=>8+734*(t-1)/Math.max(1,base.ticks-1)
+  const line=(r,y,color)=>{
+    if(!r)return ''
+    const v=a=>y-29*a/r.target
+    const top=r.events.map(e=>'H'+x(e.tick)+'V'+v(e.score)).join('')
+    const dots=r.events.map(e=>'<circle cx="'+x(e.tick)+'" cy="'+v(e.score)+'" r="4.7" fill="'+(e.decision.includes('升级')?'var(--warn)':color)+'"/>').join('')
+    return '<path d="M8 '+y+'H742" stroke="var(--line)"/><path d="M8 '+y+top+'H'+x(r.ticks)+'" stroke="'+color+'" stroke-width="3" fill="none"/>'+dots
+  }
+  $('chart').innerHTML=line(base,38,'var(--ok)')+line(old,85,'var(--gold)')+'<path stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3" d="M'+x(t)+' 1V93"/>'
+  $('trace').innerHTML=[base,old].map((r,i)=>{
+    if(!r)return '<div>改版未比较</div>'
+    const e=r.events.filter(e=>e.tick<=t).at(-1)
+    return '<div><b>'+(i?'下 · 改版':'上 · 原版')+'　'+(e?.score||0)+' / '+r.target+'</b><small>'+(t>=r.ticks?status[r.status]+' · ':'')+(e?'第 '+e.tick+' 帧 '+e.decision:'尚无选择')+'</small></div>'
+  }).join('')
+}
+function choose(id){
+  const item=data.find(d=>d.id===id)
+  const r=shown=item.result,{before:b,after:a,old:o,search:s,base}=r,k=Object.keys(r.change)[0]
+  $('pick').value=id
+  for(const btn of $('rail').querySelectorAll('button'))btn.setAttribute('aria-pressed',btn.value===id)
+  $('recipe').textContent=name[b.engine]+'　/　'+name[b[k]]+' → '+name[a[k]]
+  $('seed').textContent='种子 '+b.seed+'　目标 '+b.target
+  $('headline').textContent=headline[r.status]
+  $('note').textContent=item.note
+  const p=paired[id];$('pair').hidden=!p
+  if(p){$('pair').textContent=p[1];$('pair').onclick=()=>choose(p[0])}
+  const card=(a,b,c,kind='')=>'<div class="card '+kind+'"><span>'+a+'</span><strong>'+b+'</strong><span>'+c+'</span></div>'
+  $('cards').innerHTML=!o?card('原版','尚未过关','只输入了 '+base.ticks+' 帧')+card('改版','暂不判定','须先提供原胜局')+card('换按法','未尝试','没有比较起点'):
+    card('改版用旧键',o.won?'仍能通关':o.status==='lost'?'已失利':'还没过关',o.score+' / '+o.target+' · '+status[o.status],o.won?'ok':'alert')+
+    card('旧键的选择',!o.won?'尚不完整':o.decisions==='same'?'保持顺序':'多一次升级',!o.won?'不判等价':o.decisions==='same'?'仅比较已记录的选择':'第 '+o.firstChoiceDifference.after.tick+' 帧触发',!o.won?'':o.decisions==='same'?'ok':'alert')+
+    card('换按法',s.kept?'已保住选择':s.other?'另有胜局':'仍未知',s.kept?s.kept.ticks+' 帧通关':s.other?'保留原选择仍未知':s.used+' 次尝试均未胜出',s.kept?'ok':'')
+  $('cause').textContent=!o?'先取得原版胜局，才把相同按键用到改版。':(o.firstMetricDifference?'第 '+o.firstMetricDifference+' 帧首次出现指标差异。':'记录的指标逐帧相同。')+
+    (id==='shift'||id==='held'?'换站从 18 帧缩至 5 帧。动作键只有刚按下时才排队，换向会取消尚未完成的动作。':'圆点代表完成的决定。原按键播完后不自动补等待。')
+  $('cursor').max=base.ticks
+  $('cursor').value=id==='shift'||id==='held'?47:o?.ticks||base.ticks
+  draw()
+  $('tries').textContent=s?'尝试 '+s.used+' / '+r.budget+' 路':'未尝试'
+  // 插入一次升级后，后续小单仍可与原版逐件对应。
+  const chips=z=>{
+    let i=0
+    return z.choices.map(c=>{
+      const same=c===base.choices[i]
+      if(same||!c.startsWith('升级'))i++
+      return '<span class="chip '+(same?'':'diff')+'">'+c+'</span>'
+    }).join('')
+  }
+  const row=(label,z,missing)=>'<div class="line"><div><strong>'+label+'</strong><small>'+(z?status[z.status]+' · '+z.ticks+' 帧':'尚无记录')+'</small></div><div class="chips">'+(z?chips(z)||'未完成选择':missing)+'</div></div>'
+  $('solutions').innerHTML=row('原版',base)+(s?row('改版 · 原按键',o)+row('新按键 · 同选择',s.kept,'本次未找到，能否保留未知')+row('新按键 · 异选择',s.other,'本次未找到，是否存在未知'):'')
+  $('log').innerHTML=s?s.trials.map(t=>'<p>尝试 '+(t.option+1)+'　'+(t.status==='playing'?'到达帧数上限':status[t.status])+'　'+t.score+' / '+a.target+' · '+t.ticks+' 帧'+(!t.distinct?' · 未计为新按法':'')+'</p>').join(''):'未运行'
+}
+for(const [i,d] of data.entries()){
+  const n=String(i+1).padStart(2,'0'),b=document.createElement('button')
+  b.innerHTML='<b>'+n+'</b>'+d.title;b.value=d.id;b.onclick=()=>choose(d.id)
+  $('rail').append(b);$('pick').add(new Option(n+'　'+d.title,d.id))
+}
+$('pick').onchange=()=>choose($('pick').value)
+$('cursor').oninput=draw
+choose(data.find(d=>d.id===location.hash.slice(1))?.id||data[0].id)
+</script></html>

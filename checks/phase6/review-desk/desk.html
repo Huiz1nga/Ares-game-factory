@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' data:; img-src data:; frame-src blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>造场 · 三款参考复审台</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><nav><span class="logo"><svg aria-hidden="true" viewBox="0 0 44 28"><path d="M7 1H43L12 23H37L31 28H0L29 6H1Z"/><path d="M2 12H13L7 17H2ZM32 11H42L36 16H26Z"/></svg>造场</span><span class="bar">内部复审</span><span class="stamp">第十五轮　/　2026.12.15</span><button id="export" disabled>导出批注</button></nav></header>
+<main>
+<div class="intro"><div><p class="eyebrow">三款参考 　/　 固定样本</p><h1>做出来的，保留了多少？</h1></div>
+<p class="sub">在同一批题里切换分工，逐题试玩。<br>全部为内部演练，未采集真人满意度。</p></div>
+<div id="policies" class="tabs" aria-label="分工方式"></div>
+<div id="policy-help"></div>
+<section id="counts" aria-label="复验结果" aria-live="polite"></section>
+<div class="workspace">
+<section class="sheet" id="table">
+  <div class="between"><h2 id="grid-title">固定 100 题</h2><button id="pick">随机试玩一题 ↗</button></div>
+  <div class="tools"><input type="search" id="search" placeholder="搜题号、游戏或动作" aria-label="搜题号、游戏或动作" maxlength="90" autocomplete="off">
+   <select id="filter" aria-label="按复验结果筛选"><option value="all">全部结果</option><option value="partial">含局部依据</option><option value="core">保留核心</option><option value="good">三项依据通过</option><option value="unsure">需要确认</option><option value="missing">暂时缺项</option><option value="changed">换了玩法来源</option><option value="peak">最常出现的规则</option><option value="marked">已有批注</option></select></div>
+  <div id="legend"><span class="partial">有局部依据</span><span class="good">三项有据</span><span class="unsure">需确认</span><span class="missing">缺项</span></div>
+  <div id="cells" aria-label="按题号选择"></div>
+  <div id="empty" hidden>当前条件没有匹配项。<button id="reset">查看全部</button></div>
+  <p id="row-count" role="status"></p>
+</section>
+<div class="details">
+<section class="sheet" id="detail" aria-live="polite">
+  <div class="between"><div id="num"></div><div id="indicator"></div></div>
+  <p id="warning" hidden></p>
+  <h2 id="name"></h2><p id="question"></p><p id="source"></p>
+  <div id="roles"></div><p id="limit"></p>
+  <div id="actions"><button id="play">试玩这一版 ▶</button><button id="change">改这一局 ↗</button></div>
+  <p id="tip"></p>
+  <div class="navigate"><button id="prev">← 上一题</button><button id="back">返回题号</button><button id="next">下一题 →</button></div>
+</section>
+<section id="feedback" class="sheet">
+  <section id="clarify" hidden>
+    <div class="between"><strong>先追问玩法</strong><small>内部草稿</small></div>
+    <p id="ask"></p><div id="answers"></div>
+    <p id="outcome"></p>
+    <button id="switch-try" hidden>按第二种回答试作 · 留人开桥 ↗</button>
+    <button id="market" hidden>独立试玩 · 九步备货 ↗</button>
+    <button id="price" hidden>独立试玩 · 定价与客流 ↗</button>
+    <small>回答会保留在本页。另行试玩不会修改原题或提高评分。</small>
+  </section>
+  <div class="between"><label for="text">给这题留批注</label><span id="saved"></span></div>
+  <textarea id="text" rows="2" maxlength="500" placeholder="哪项一玩就能认出来？哪里还不像？"></textarea>
+  <small>批注只留在本页，关闭前可导出。不计入成绩。</small>
+</section>
+</div>
+</div>
+<section class="sheet notes"><h2>怎么读这组数字</h2><p id="detail-note"></p>
+<p>“技术可玩”要求实际导出的游戏能断网启动、按输入达标、重置后复演一致，静置或一直按确认不能过关。它无法判断好不好玩。</p>
+<p>“三项有据”要求玩法、画面、操控三项都通过依据检查。只有其中能指出原作具体选择的，才计为“局部或核心”。仅有题材联想、编辑指定，都不计入这项。</p>
+<p>目标为至少 80 份有意义的方案、60 份可玩作品，同一规则的最高占比在可玩题内不超过 10%。有意义须由作者验证。换位方案需要作者同意。</p>
+</section>
+<footer><span>造场原创网页试作 · 文件内可独立试玩</span><span id="draw"></span></footer>
+</main>
+<dialog id="viewer" aria-labelledby="view-title">
+  <header class="between"><strong id="view-title"></strong><button id="close" aria-label="关闭试玩">关闭 ×</button></header>
+  <div id="modes" class="tabs"><button>复验原件</button><button>换画面</button><button>换操控</button><button>改这一局</button></div>
+  <p id="explain"></p>
+  <div id="screen"></div>
+  <div class="between bottom"><small id="status" role="status"></small><button id="save-game" disabled>下载当前版本 ↓</button></div>
+</dialog>
+<script type="application/json" id="payload"><!--FILES--></script>
+<script>/*PROGRAM*/</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+{
+  "dispatch": {
+    "A": {
+      "accepted": [
+        "regular"
+      ],
+      "firstFree": 2,
+      "log": [
+        {
+          "minute": 1,
+          "key": "rush",
+          "event": "blocked",
+          "busy": true
+        },
+        {
+          "minute": 2,
+          "key": "clear",
+          "event": "released",
+          "busy": false
+        },
+        {
+          "minute": 3,
+          "key": "rush",
+          "event": "expired",
+          "busy": false
+        },
+        {
+          "minute": 4,
+          "key": "regular",
+          "event": "accepted",
+          "busy": true
+        }
+      ]
+    },
+    "B": {
+      "accepted": [
+        "rush",
+        "regular"
+      ],
+      "firstFree": 1,
+      "log": [
+        {
+          "minute": 1,
+          "key": "clear",
+          "event": "released",
+          "busy": false
+        },
+        {
+          "minute": 2,
+          "key": "rush",
+          "event": "accepted",
+          "busy": true
+        },
+        {
+          "minute": 3,
+          "key": "clear",
+          "event": "released",
+          "busy": false
+        },
+        {
+          "minute": 4,
+          "key": "regular",
+          "event": "accepted",
+          "busy": true
+        }
+      ]
+    }
+  },
+  "linked": {
+    "A": {
+      "depart": 2,
+      "arrive": 4,
+      "loaded": 1,
+      "onTime": 0,
+      "net": -1
+    },
+    "B": {
+      "depart": 1,
+      "arrive": 3,
+      "loaded": 1,
+      "onTime": 1,
+      "net": 4
+    }
+  },
+  "freight": {
+    "A": {
+      "depart": 3,
+      "arrive": 5,
+      "loaded": 2,
+      "onTime": 1,
+      "net": 1
+    },
+    "B": {
+      "depart": 1,
+      "arrive": 3,
+      "loaded": 1,
+      "onTime": 1,
+      "net": 4
+    },
+    "C": {
+      "depart": 1,
+      "arrive": 5,
+      "loaded": 1,
+      "onTime": 0,
+      "net": 0
+    },
+    "D": {
+      "depart": 1,
+      "arrive": 3,
+      "loaded": 1,
+      "onTime": 1,
+      "net": 5
+    }
+  },
+  "bounce": {
+    "A": {
+      "elasticity": 0.64,
+      "seconds": 0.64,
+      "landing": 5.12,
+      "error": -0.88,
+      "hit": false
+    },
+    "B": {
+      "elasticity": 0.76,
+      "seconds": 0.76,
+      "landing": 6.08,
+      "error": 0.08,
+      "hit": true
+    },
+    "C": {
+      "elasticity": 0.52,
+      "seconds": 0.52,
+      "landing": 4.16,
+      "error": -1.84,
+      "hit": false
+    }
+  },
+  "calendar": {
+    "A": {
+      "work": 2,
+      "social": 0,
+      "energy": 3,
+      "met": false,
+      "log": [
+        {
+          "slot": 1,
+          "event": "absent",
+          "energy": 4,
+          "work": 0,
+          "social": 0
+        },
+        {
+          "slot": 2,
+          "event": "work",
+          "energy": 2,
+          "work": 1,
+          "social": 0
+        },
+        {
+          "slot": 3,
+          "event": "rest",
+          "energy": 5,
+          "work": 1,
+          "social": 0
+        },
+        {
+          "slot": 4,
+          "event": "work",
+          "energy": 3,
+          "work": 2,
+          "social": 0
+        }
+      ]
+    },
+    "B": {
+      "work": 2,
+      "social": 1,
+      "energy": 1,
+      "met": true,
+      "log": [
+        {
+          "slot": 1,
+          "event": "work",
+          "energy": 2,
+          "work": 1,
+          "social": 0
+        },
+        {
+          "slot": 2,
+          "event": "meet",
+          "energy": 0,
+          "work": 1,
+          "social": 1
+        },
+        {
+          "slot": 3,
+          "event": "rest",
+          "energy": 3,
+          "work": 1,
+          "social": 1
+        },
+        {
+          "slot": 4,
+          "event": "work",
+          "energy": 1,
+          "work": 2,
+          "social": 1
+        }
+      ]
+    }
+  },
+  "drift": {
+    "A": {
+      "seconds": 0.5,
+      "angle": 1.25,
+      "need": 2,
+      "energyOk": true,
+      "inside": false,
+      "settled": 1,
+      "score": 0
+    },
+    "B": {
+      "seconds": 1,
+      "angle": 1.5,
+      "need": 3,
+      "energyOk": true,
+      "inside": true,
+      "settled": 1,
+      "score": 2
+    },
+    "C": {
+      "seconds": 2,
+      "angle": 2,
+      "need": 5,
+      "energyOk": false,
+      "inside": false,
+      "settled": 0,
+      "score": 0
+    },
+    "D": {
+      "seconds": 1.2,
+      "angle": 1.6,
+      "need": 3.4,
+      "energyOk": true,
+      "inside": true,
+      "settled": 1,
+      "score": 3
+    }
+  },
+  "perform": {
+    "A": {
+      "hits": 2,
+      "extras": 0,
+      "combo": 1,
+      "best": 1,
+      "events": [
+        {
+          "type": "hit",
+          "offset": 0,
+          "combo": 1
+        },
+        {
+          "type": "early-tail",
+          "offset": -91,
+          "combo": 0
+        },
+        {
+          "type": "hit",
+          "offset": 0,
+          "combo": 1
+        }
+      ]
+    },
+    "B": {
+      "hits": 3,
+      "extras": 0,
+      "combo": 3,
+      "best": 3,
+      "events": [
+        {
+          "type": "hit",
+          "offset": 0,
+          "combo": 1
+        },
+        {
+          "type": "hit",
+          "offset": 0,
+          "combo": 2
+        },
+        {
+          "type": "hit",
+          "offset": 0,
+          "combo": 3
+        }
+      ]
+    },
+    "C": {
+      "hits": 0,
+      "extras": 0,
+      "combo": 0,
+      "best": 0,
+      "events": [
+        {
+          "type": "miss",
+          "offset": null,
+          "combo": 0
+        },
+        {
+          "type": "miss",
+          "offset": null,
+          "combo": 0
+        },
+        {
+          "type": "miss",
+          "offset": null,
+          "combo": 0
+        }
+      ]
+    }
+  }
+}

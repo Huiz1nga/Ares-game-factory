@@ -1,0 +1,1419 @@
+{
+  "synthetic": true,
+  "started": "2026-12-14T10:56:20.966Z",
+  "origin": "http://127.0.0.1:47361",
+  "mode": "migration",
+  "node": "v24.16.0",
+  "head": "8b3e50610eacba1acca1e0c402b51111a06eb368",
+  "workingTree": true,
+  "input": {
+    "baseline": "54ec55a9ac098b34d020e832cec9a78c8efe1148",
+    "sha256": "482df79239f973124180b8c84f379db4d423ebfa5c392780385c55078492c9d2",
+    "shelf": "zaochang.studio.v1.shelf"
+  },
+  "samples": {
+    "legacy-grid": {
+      "text": "走方格，收集三颗晶石。",
+      "visibleSaves": 3,
+      "preview": "返回创作\n融合预览\n保存作品\n造场原创概念图\n方格拾光\n\n初版设定 · 避开裂石，在方格里规划走法，目标是 3 颗晶石。暮色配色，有更多步数可用，失误后还有重试机会。\n\n配色 暮色\n节奏 舒缓\n失误后 允许重试\n目标数 7\n\n当前为第 2 版。相对初版，目标数 3 → 7。\n\n你的原话\n修改\n\n走方格，收集三颗晶石。\n\n添加参考时刻\n对照参考的影响 ↗\n初版采用的内容\n原话「走方格」 → 走方格、解谜收集。\n原话「收集三颗」 → 目标 3 个。\n开始试玩\n下载参考设计单 ↓\n看看其他灵感",
+      "v2": {
+        "name": "造场-参考设计单.json",
+        "bytes": 600,
+        "sha256": "325dd7264237300589887e87ab7c8a6f91032e776d0e502721ffaafbeb7a8ed2",
+        "doc": {
+          "format": "zaochang/reference-brief/1",
+          "intent": "走方格，收集三颗晶石。",
+          "sourceCount": 0,
+          "references": [],
+          "picks": [],
+          "prototype": {
+            "engine": "grid",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            },
+            "applied": [
+              "原话「走方格」 → 走方格、解谜收集。",
+              "原话「收集三颗」 → 目标 3 个。"
+            ],
+            "conflicts": [],
+            "questions": [],
+            "gaps": []
+          },
+          "note": "仅记录参考方向和玩法参数。未附带原作素材或相关使用许可。"
+        },
+        "cli": {
+          "exit": 0,
+          "operation": "edition",
+          "mode": "selected",
+          "status": "ready",
+          "format": "zaochang/reference-brief/1",
+          "source": "unverified",
+          "humanEvidence": false,
+          "kind": "standard",
+          "choice": null,
+          "initialParams": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 3
+          },
+          "config": {
+            "engine": "grid",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            }
+          },
+          "version": null,
+          "win": {
+            "status": "won",
+            "score": 7,
+            "reason": "",
+            "steps": 4,
+            "retries": 2
+          },
+          "losses": [
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "踩到裂石",
+              "steps": 17,
+              "retries": 0
+            },
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "步数用完",
+              "steps": 0,
+              "retries": 0
+            }
+          ],
+          "sha256": "17904a628f9a8040dd82c93aec069bcc2dadf412220eeda0c20844128bcf09e9",
+          "standalone": {
+            "sha256": "85b29044d866bb98fab71d7d2bac26bfa396982d61246bf8909f39228cc4aefc",
+            "bytes": 70578
+          }
+        },
+        "html": {
+          "name": "造场-花影迷宫-85b29044.html",
+          "bytes": 70578,
+          "sha256": "85b29044d866bb98fab71d7d2bac26bfa396982d61246bf8909f39228cc4aefc",
+          "offline": true,
+          "initial": "晶石 0 / 7",
+          "actions": [
+            "up",
+            "up"
+          ],
+          "earned": "晶石 1 / 7",
+          "reset": "晶石 0 / 7"
+        },
+        "check": {
+          "sameBytes": true,
+          "sameHash": true,
+          "sameConfig": true
+        }
+      },
+      "opened": "晶石 0 / 7",
+      "history": [
+        "第 2 版 · 正在试玩\n配色 暮色 · 节奏 舒缓 · 失误后 允许重试 · 目标数 7\n与初版相比，目标数 3 → 7",
+        "第 1 版\n配色 暮色 · 节奏 舒缓 · 失误后 允许重试 · 目标数 3"
+      ],
+      "v1Score": "晶石 0 / 3",
+      "v1": {
+        "name": "造场-参考设计单.json",
+        "bytes": 600,
+        "sha256": "2e36008a316c5ad9d7c2c6946227c96660b39734925557a7a3e95fb252a0d965",
+        "doc": {
+          "format": "zaochang/reference-brief/1",
+          "intent": "走方格，收集三颗晶石。",
+          "sourceCount": 0,
+          "references": [],
+          "picks": [],
+          "prototype": {
+            "engine": "grid",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 3
+            },
+            "applied": [
+              "原话「走方格」 → 走方格、解谜收集。",
+              "原话「收集三颗」 → 目标 3 个。"
+            ],
+            "conflicts": [],
+            "questions": [],
+            "gaps": []
+          },
+          "note": "仅记录参考方向和玩法参数。未附带原作素材或相关使用许可。"
+        },
+        "cli": {
+          "exit": 0,
+          "operation": "edition",
+          "mode": "selected",
+          "status": "ready",
+          "format": "zaochang/reference-brief/1",
+          "source": "unverified",
+          "humanEvidence": false,
+          "kind": "standard",
+          "choice": null,
+          "initialParams": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 3
+          },
+          "config": {
+            "engine": "grid",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 3
+            }
+          },
+          "version": null,
+          "win": {
+            "status": "won",
+            "score": 3,
+            "reason": "",
+            "steps": 4,
+            "retries": 2
+          },
+          "losses": [
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "踩到裂石",
+              "steps": 13,
+              "retries": 0
+            },
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "步数用完",
+              "steps": 0,
+              "retries": 0
+            }
+          ],
+          "sha256": "8d5692991ec0423f398cc5ce83bf3304527d971f5ee457daa38d9b266fda052b",
+          "standalone": {
+            "sha256": "e9a006151ace9436c890c5e619a5604a7005a587559e704de24e7287759d2050",
+            "bytes": 70578
+          }
+        },
+        "html": {
+          "name": "造场-花影迷宫-e9a00615.html",
+          "bytes": 70578,
+          "sha256": "e9a006151ace9436c890c5e619a5604a7005a587559e704de24e7287759d2050"
+        },
+        "check": {
+          "sameBytes": true,
+          "sameHash": true,
+          "sameConfig": true
+        }
+      },
+      "roundTrip": "晶石 0 / 7",
+      "afterReload": "晶石 0 / 7",
+      "sourceUnchanged": true,
+      "matchesLegacy": {
+        "v1": false,
+        "v2": false
+      }
+    },
+    "legacy-garden": {
+      "text": "按订单采摘水果，手动发货，完成5笔订单。",
+      "visibleSaves": 3,
+      "preview": "返回创作\n融合预览\n保存作品\n造场原创概念图\n小园接单日\n\n初版设定 · 看订单采收，再按要求配货交单，目标是 5 笔订单。暮色配色，每单时间更宽裕，失误后还有重试机会。\n\n配色 暮色\n节奏 舒缓\n失误后 允许重试\n目标数 7\n\n当前为第 2 版。相对初版，目标数 5 → 7。\n\n你的原话\n修改\n\n按订单采摘水果，手动发货，完成5笔订单。\n\n添加参考时刻\n对照参考的影响 ↗\n初版采用的内容\n原话「按订单」 → 采收配货、完成订单。\n原话「完成5笔订单」 → 目标 5 个。\n原话「手动发货」 → 订单需要手动发货。\n开始试玩\n下载参考设计单 ↓\n看看其他灵感",
+      "v2": {
+        "name": "造场-参考设计单.json",
+        "bytes": 700,
+        "sha256": "a9cbcc57ee8b6671764d3e25b656b73687d4baf41836bcb837db05b6e38641c4",
+        "doc": {
+          "format": "zaochang/reference-brief/1",
+          "intent": "按订单采摘水果，手动发货，完成5笔订单。",
+          "sourceCount": 0,
+          "references": [],
+          "picks": [],
+          "prototype": {
+            "engine": "garden",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            },
+            "applied": [
+              "原话「按订单」 → 采收配货、完成订单。",
+              "原话「完成5笔订单」 → 目标 5 个。",
+              "原话「手动发货」 → 订单需要手动发货。"
+            ],
+            "conflicts": [],
+            "questions": [],
+            "gaps": []
+          },
+          "note": "仅记录参考方向和玩法参数。未附带原作素材或相关使用许可。"
+        },
+        "cli": {
+          "exit": 0,
+          "operation": "edition",
+          "mode": "selected",
+          "status": "ready",
+          "format": "zaochang/reference-brief/1",
+          "source": "unverified",
+          "humanEvidence": false,
+          "kind": "standard",
+          "choice": null,
+          "initialParams": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 5
+          },
+          "config": {
+            "engine": "garden",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            }
+          },
+          "version": null,
+          "win": {
+            "status": "won",
+            "score": 7,
+            "reason": "",
+            "coins": 93,
+            "retries": 2
+          },
+          "losses": [
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "配货不符",
+              "coins": 0,
+              "retries": 0
+            },
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "订单超时",
+              "coins": 0,
+              "retries": 0
+            }
+          ],
+          "sha256": "c8744b643c637d5744d98c46a09ec7e6a36d7f5e0663a3063ea383946d370a04",
+          "standalone": {
+            "sha256": "1eb5cc87f5b24cbc2effc69151e01a67a47b33fd95608596531bfff725e02946",
+            "bytes": 70580
+          }
+        },
+        "html": {
+          "name": "造场-山间果市-1eb5cc87.html",
+          "bytes": 70580,
+          "sha256": "1eb5cc87f5b24cbc2effc69151e01a67a47b33fd95608596531bfff725e02946",
+          "offline": true,
+          "initial": "发货 0 / 7",
+          "actions": [
+            "berry",
+            "pear",
+            "ship"
+          ],
+          "earned": "发货 1 / 7",
+          "reset": "发货 0 / 7"
+        },
+        "check": {
+          "sameBytes": true,
+          "sameHash": true,
+          "sameConfig": true
+        }
+      },
+      "opened": "发货 0 / 7",
+      "history": [
+        "第 2 版 · 正在试玩\n配色 暮色 · 节奏 舒缓 · 失误后 允许重试 · 目标数 7\n与初版相比，目标数 5 → 7",
+        "第 1 版\n配色 暮色 · 节奏 舒缓 · 失误后 允许重试 · 目标数 5"
+      ],
+      "v1Score": "发货 0 / 5",
+      "v1": {
+        "name": "造场-参考设计单.json",
+        "bytes": 700,
+        "sha256": "40eb0208011d45b8539a3e4f9bf2fab356d2bb2adc64d6f057b8223d042b0f8f",
+        "doc": {
+          "format": "zaochang/reference-brief/1",
+          "intent": "按订单采摘水果，手动发货，完成5笔订单。",
+          "sourceCount": 0,
+          "references": [],
+          "picks": [],
+          "prototype": {
+            "engine": "garden",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 5
+            },
+            "applied": [
+              "原话「按订单」 → 采收配货、完成订单。",
+              "原话「完成5笔订单」 → 目标 5 个。",
+              "原话「手动发货」 → 订单需要手动发货。"
+            ],
+            "conflicts": [],
+            "questions": [],
+            "gaps": []
+          },
+          "note": "仅记录参考方向和玩法参数。未附带原作素材或相关使用许可。"
+        },
+        "cli": {
+          "exit": 0,
+          "operation": "edition",
+          "mode": "selected",
+          "status": "ready",
+          "format": "zaochang/reference-brief/1",
+          "source": "unverified",
+          "humanEvidence": false,
+          "kind": "standard",
+          "choice": null,
+          "initialParams": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 5
+          },
+          "config": {
+            "engine": "garden",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 5
+            }
+          },
+          "version": null,
+          "win": {
+            "status": "won",
+            "score": 5,
+            "reason": "",
+            "coins": 62,
+            "retries": 2
+          },
+          "losses": [
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "配货不符",
+              "coins": 0,
+              "retries": 0
+            },
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "订单超时",
+              "coins": 0,
+              "retries": 0
+            }
+          ],
+          "sha256": "06507770de3d8a4508ae3a518aed1d44e878654e26621b0ca9a1b37a5c15e504",
+          "standalone": {
+            "sha256": "c8a4e06e3888414882cb66bd9566d79d0709cbcf1c4fff6e743c18cd47ed9dcd",
+            "bytes": 70580
+          }
+        },
+        "html": {
+          "name": "造场-山间果市-c8a4e06e.html",
+          "bytes": 70580,
+          "sha256": "c8a4e06e3888414882cb66bd9566d79d0709cbcf1c4fff6e743c18cd47ed9dcd"
+        },
+        "check": {
+          "sameBytes": true,
+          "sameHash": true,
+          "sameConfig": true
+        }
+      },
+      "roundTrip": "发货 0 / 7",
+      "afterReload": "发货 0 / 7",
+      "sourceUnchanged": true,
+      "matchesLegacy": {
+        "v1": false,
+        "v2": false
+      }
+    },
+    "legacy-route": {
+      "text": "选航线，控制速度，穿过3个光环。",
+      "visibleSaves": 3,
+      "preview": "返回创作\n融合预览\n保存作品\n造场原创概念图\n逐风航线\n\n初版设定 · 遇到岔路选方向，调整速度过关，目标是 3 道光环。暮色配色，航速较慢，失误后还有重试机会。\n\n配色 暮色\n节奏 舒缓\n失误后 允许重试\n目标数 7\n\n当前为第 2 版。相对初版，目标数 3 → 7。\n\n你的原话\n修改\n\n选航线，控制速度，穿过3个光环。\n\n添加参考时刻\n对照参考的影响 ↗\n初版采用的内容\n原话「选航线」 → 选航线、控速度。\n原话「穿过3个光环」 → 目标 3 个。\n开始试玩\n下载参考设计单 ↓\n看看其他灵感",
+      "v2": {
+        "name": "造场-参考设计单.json",
+        "bytes": 615,
+        "sha256": "6408d43d9acb6a10cda54c64004b034a89c21d0eadc5c261d8ca2a903a053ac0",
+        "doc": {
+          "format": "zaochang/reference-brief/1",
+          "intent": "选航线，控制速度，穿过3个光环。",
+          "sourceCount": 0,
+          "references": [],
+          "picks": [],
+          "prototype": {
+            "engine": "route",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            },
+            "applied": [
+              "原话「选航线」 → 选航线、控速度。",
+              "原话「穿过3个光环」 → 目标 3 个。"
+            ],
+            "conflicts": [],
+            "questions": [],
+            "gaps": []
+          },
+          "note": "仅记录参考方向和玩法参数。未附带原作素材或相关使用许可。"
+        },
+        "cli": {
+          "exit": 0,
+          "operation": "edition",
+          "mode": "selected",
+          "status": "ready",
+          "format": "zaochang/reference-brief/1",
+          "source": "unverified",
+          "humanEvidence": false,
+          "kind": "standard",
+          "choice": null,
+          "initialParams": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 3
+          },
+          "config": {
+            "engine": "route",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            }
+          },
+          "version": null,
+          "win": {
+            "status": "won",
+            "score": 7,
+            "reason": "",
+            "retries": 2
+          },
+          "losses": [
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "错过航道",
+              "retries": 0
+            },
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "速度不符",
+              "retries": 0
+            }
+          ],
+          "sha256": "6940d6c334553380327f5385ebd5400d99e6217bf826fe409a5c98ba99c8e644",
+          "standalone": {
+            "sha256": "0d213ade6c43518a5118502cb1858ef0eb917974a1b480e6265f0c29344c26fa",
+            "bytes": 70579
+          }
+        },
+        "html": {
+          "name": "造场-极光航道-0d213ade.html",
+          "bytes": 70579,
+          "sha256": "0d213ade6c43518a5118502cb1858ef0eb917974a1b480e6265f0c29344c26fa",
+          "offline": true,
+          "initial": "穿环 0 / 7",
+          "actions": [
+            "left"
+          ],
+          "earned": "穿环 1 / 7",
+          "reset": "穿环 0 / 7"
+        },
+        "check": {
+          "sameBytes": true,
+          "sameHash": true,
+          "sameConfig": true
+        }
+      },
+      "opened": "穿环 0 / 7",
+      "history": [
+        "第 2 版 · 正在试玩\n配色 暮色 · 节奏 舒缓 · 失误后 允许重试 · 目标数 7\n与初版相比，目标数 3 → 7",
+        "第 1 版\n配色 暮色 · 节奏 舒缓 · 失误后 允许重试 · 目标数 3"
+      ],
+      "v1Score": "穿环 0 / 3",
+      "v1": {
+        "name": "造场-参考设计单.json",
+        "bytes": 615,
+        "sha256": "4d2ac16dbec474a2aac856d68e15fb09b1a7e93d20d61d2077026ff0c25ed0b8",
+        "doc": {
+          "format": "zaochang/reference-brief/1",
+          "intent": "选航线，控制速度，穿过3个光环。",
+          "sourceCount": 0,
+          "references": [],
+          "picks": [],
+          "prototype": {
+            "engine": "route",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 3
+            },
+            "applied": [
+              "原话「选航线」 → 选航线、控速度。",
+              "原话「穿过3个光环」 → 目标 3 个。"
+            ],
+            "conflicts": [],
+            "questions": [],
+            "gaps": []
+          },
+          "note": "仅记录参考方向和玩法参数。未附带原作素材或相关使用许可。"
+        },
+        "cli": {
+          "exit": 0,
+          "operation": "edition",
+          "mode": "selected",
+          "status": "ready",
+          "format": "zaochang/reference-brief/1",
+          "source": "unverified",
+          "humanEvidence": false,
+          "kind": "standard",
+          "choice": null,
+          "initialParams": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 3
+          },
+          "config": {
+            "engine": "route",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 3
+            }
+          },
+          "version": null,
+          "win": {
+            "status": "won",
+            "score": 3,
+            "reason": "",
+            "retries": 2
+          },
+          "losses": [
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "错过航道",
+              "retries": 0
+            },
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "速度不符",
+              "retries": 0
+            }
+          ],
+          "sha256": "9f88be25c96af4c09b2845b4f07f0fc682354b7f4605835f209ac28158bf02e8",
+          "standalone": {
+            "sha256": "5b4ed5769cab48b450d6675eb6a54831ea1e26e0a32a87f9f9a4befa9ff8f03d",
+            "bytes": 70579
+          }
+        },
+        "html": {
+          "name": "造场-极光航道-5b4ed576.html",
+          "bytes": 70579,
+          "sha256": "5b4ed5769cab48b450d6675eb6a54831ea1e26e0a32a87f9f9a4befa9ff8f03d"
+        },
+        "check": {
+          "sameBytes": true,
+          "sameHash": true,
+          "sameConfig": true
+        }
+      },
+      "roundTrip": "穿环 0 / 7",
+      "afterReload": "穿环 0 / 7",
+      "sourceUnchanged": true,
+      "matchesLegacy": {
+        "v1": false,
+        "v2": false
+      }
+    },
+    "fresh-grid": {
+      "text": "走方格，收集三颗晶石。",
+      "original": "晶石 0 / 3",
+      "applied": "晶石 0 / 7",
+      "chosen": {
+        "name": "造场-参考设计单.json",
+        "bytes": 600,
+        "sha256": "325dd7264237300589887e87ab7c8a6f91032e776d0e502721ffaafbeb7a8ed2",
+        "doc": {
+          "format": "zaochang/reference-brief/1",
+          "intent": "走方格，收集三颗晶石。",
+          "sourceCount": 0,
+          "references": [],
+          "picks": [],
+          "prototype": {
+            "engine": "grid",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            },
+            "applied": [
+              "原话「走方格」 → 走方格、解谜收集。",
+              "原话「收集三颗」 → 目标 3 个。"
+            ],
+            "conflicts": [],
+            "questions": [],
+            "gaps": []
+          },
+          "note": "仅记录参考方向和玩法参数。未附带原作素材或相关使用许可。"
+        },
+        "cli": {
+          "exit": 0,
+          "operation": "edition",
+          "mode": "selected",
+          "status": "ready",
+          "format": "zaochang/reference-brief/1",
+          "source": "unverified",
+          "humanEvidence": false,
+          "kind": "standard",
+          "choice": null,
+          "initialParams": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 3
+          },
+          "config": {
+            "engine": "grid",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            }
+          },
+          "version": null,
+          "win": {
+            "status": "won",
+            "score": 7,
+            "reason": "",
+            "steps": 4,
+            "retries": 2
+          },
+          "losses": [
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "踩到裂石",
+              "steps": 17,
+              "retries": 0
+            },
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "步数用完",
+              "steps": 0,
+              "retries": 0
+            }
+          ],
+          "sha256": "17904a628f9a8040dd82c93aec069bcc2dadf412220eeda0c20844128bcf09e9",
+          "standalone": {
+            "sha256": "85b29044d866bb98fab71d7d2bac26bfa396982d61246bf8909f39228cc4aefc",
+            "bytes": 70578
+          }
+        }
+      },
+      "html": {
+        "name": "造场-花影迷宫-85b29044.html",
+        "bytes": 70578,
+        "sha256": "85b29044d866bb98fab71d7d2bac26bfa396982d61246bf8909f39228cc4aefc"
+      },
+      "check": {
+        "sameBytes": true,
+        "sameHash": true,
+        "sameConfig": true
+      },
+      "sameAsMigrated": true,
+      "outOfRange": {
+        "exit": 1,
+        "error": "{\"error\":\"预览参数不在真实引擎范围\"}"
+      },
+      "otherLegal": {
+        "exit": 0,
+        "operation": "edition",
+        "mode": "selected",
+        "status": "ready",
+        "format": "zaochang/reference-brief/1",
+        "source": "unverified",
+        "humanEvidence": false,
+        "kind": "standard",
+        "choice": null,
+        "initialParams": {
+          "palette": "dusk",
+          "pace": "calm",
+          "forgiving": true,
+          "target": 3
+        },
+        "config": {
+          "engine": "grid",
+          "params": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 5
+          }
+        },
+        "version": null,
+        "win": {
+          "status": "won",
+          "score": 5,
+          "reason": "",
+          "steps": 4,
+          "retries": 2
+        },
+        "losses": [
+          {
+            "status": "lost",
+            "score": 0,
+            "reason": "踩到裂石",
+            "steps": 17,
+            "retries": 0
+          },
+          {
+            "status": "lost",
+            "score": 0,
+            "reason": "步数用完",
+            "steps": 0,
+            "retries": 0
+          }
+        ],
+        "sha256": "2bc228e46f5659b6810357dc3ab6925fcbcd5f8e5b86f41f4ac06b5d2be21739",
+        "standalone": {
+          "sha256": "bea2e90882ed6657288c90bac89a5bda3894a16e9e51b26c175570c98c75b463",
+          "bytes": 70578
+        }
+      }
+    },
+    "fresh-garden": {
+      "text": "按订单采摘水果，手动发货，完成5笔订单。",
+      "original": "发货 0 / 5",
+      "applied": "发货 0 / 7",
+      "chosen": {
+        "name": "造场-参考设计单.json",
+        "bytes": 700,
+        "sha256": "a9cbcc57ee8b6671764d3e25b656b73687d4baf41836bcb837db05b6e38641c4",
+        "doc": {
+          "format": "zaochang/reference-brief/1",
+          "intent": "按订单采摘水果，手动发货，完成5笔订单。",
+          "sourceCount": 0,
+          "references": [],
+          "picks": [],
+          "prototype": {
+            "engine": "garden",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            },
+            "applied": [
+              "原话「按订单」 → 采收配货、完成订单。",
+              "原话「完成5笔订单」 → 目标 5 个。",
+              "原话「手动发货」 → 订单需要手动发货。"
+            ],
+            "conflicts": [],
+            "questions": [],
+            "gaps": []
+          },
+          "note": "仅记录参考方向和玩法参数。未附带原作素材或相关使用许可。"
+        },
+        "cli": {
+          "exit": 0,
+          "operation": "edition",
+          "mode": "selected",
+          "status": "ready",
+          "format": "zaochang/reference-brief/1",
+          "source": "unverified",
+          "humanEvidence": false,
+          "kind": "standard",
+          "choice": null,
+          "initialParams": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 5
+          },
+          "config": {
+            "engine": "garden",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            }
+          },
+          "version": null,
+          "win": {
+            "status": "won",
+            "score": 7,
+            "reason": "",
+            "coins": 93,
+            "retries": 2
+          },
+          "losses": [
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "配货不符",
+              "coins": 0,
+              "retries": 0
+            },
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "订单超时",
+              "coins": 0,
+              "retries": 0
+            }
+          ],
+          "sha256": "c8744b643c637d5744d98c46a09ec7e6a36d7f5e0663a3063ea383946d370a04",
+          "standalone": {
+            "sha256": "1eb5cc87f5b24cbc2effc69151e01a67a47b33fd95608596531bfff725e02946",
+            "bytes": 70580
+          }
+        }
+      },
+      "html": {
+        "name": "造场-山间果市-1eb5cc87.html",
+        "bytes": 70580,
+        "sha256": "1eb5cc87f5b24cbc2effc69151e01a67a47b33fd95608596531bfff725e02946"
+      },
+      "check": {
+        "sameBytes": true,
+        "sameHash": true,
+        "sameConfig": true
+      },
+      "sameAsMigrated": true
+    },
+    "fresh-route": {
+      "text": "选航线，控制速度，穿过3个光环。",
+      "original": "穿环 0 / 3",
+      "applied": "穿环 0 / 7",
+      "chosen": {
+        "name": "造场-参考设计单.json",
+        "bytes": 615,
+        "sha256": "6408d43d9acb6a10cda54c64004b034a89c21d0eadc5c261d8ca2a903a053ac0",
+        "doc": {
+          "format": "zaochang/reference-brief/1",
+          "intent": "选航线，控制速度，穿过3个光环。",
+          "sourceCount": 0,
+          "references": [],
+          "picks": [],
+          "prototype": {
+            "engine": "route",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            },
+            "applied": [
+              "原话「选航线」 → 选航线、控速度。",
+              "原话「穿过3个光环」 → 目标 3 个。"
+            ],
+            "conflicts": [],
+            "questions": [],
+            "gaps": []
+          },
+          "note": "仅记录参考方向和玩法参数。未附带原作素材或相关使用许可。"
+        },
+        "cli": {
+          "exit": 0,
+          "operation": "edition",
+          "mode": "selected",
+          "status": "ready",
+          "format": "zaochang/reference-brief/1",
+          "source": "unverified",
+          "humanEvidence": false,
+          "kind": "standard",
+          "choice": null,
+          "initialParams": {
+            "palette": "dusk",
+            "pace": "calm",
+            "forgiving": true,
+            "target": 3
+          },
+          "config": {
+            "engine": "route",
+            "params": {
+              "palette": "dusk",
+              "pace": "calm",
+              "forgiving": true,
+              "target": 7
+            }
+          },
+          "version": null,
+          "win": {
+            "status": "won",
+            "score": 7,
+            "reason": "",
+            "retries": 2
+          },
+          "losses": [
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "错过航道",
+              "retries": 0
+            },
+            {
+              "status": "lost",
+              "score": 0,
+              "reason": "速度不符",
+              "retries": 0
+            }
+          ],
+          "sha256": "6940d6c334553380327f5385ebd5400d99e6217bf826fe409a5c98ba99c8e644",
+          "standalone": {
+            "sha256": "0d213ade6c43518a5118502cb1858ef0eb917974a1b480e6265f0c29344c26fa",
+            "bytes": 70579
+          }
+        }
+      },
+      "html": {
+        "name": "造场-极光航道-0d213ade.html",
+        "bytes": 70579,
+        "sha256": "0d213ade6c43518a5118502cb1858ef0eb917974a1b480e6265f0c29344c26fa"
+      },
+      "check": {
+        "sameBytes": true,
+        "sameHash": true,
+        "sameConfig": true
+      },
+      "sameAsMigrated": true
+    }
+  },
+  "issues": [],
+  "failedRequests": [],
+  "blocked": [
+    [
+      "GET",
+      "http:",
+      "/covers/cod-bo6.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/F2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-space-marine-ii.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/console-horizon-forbidden-west.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-no-mans-sky.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cyberpunk-2077.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/B1.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-rdr-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/E2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/SKY.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/GTA.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/BAL.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cs-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/cod-bo6.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/F2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-space-marine-ii.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/console-horizon-forbidden-west.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-no-mans-sky.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cyberpunk-2077.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/B1.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-rdr-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/E2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/SKY.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/GTA.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/BAL.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cs-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/cod-bo6.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/F2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-space-marine-ii.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/console-horizon-forbidden-west.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-no-mans-sky.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cyberpunk-2077.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/B1.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-rdr-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/E2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/SKY.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/GTA.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/BAL.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cs-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/cod-bo6.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/F2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-space-marine-ii.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/console-horizon-forbidden-west.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-no-mans-sky.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cyberpunk-2077.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/B1.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-rdr-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/E2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/SKY.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/GTA.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/BAL.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cs-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/cod-bo6.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/F2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-space-marine-ii.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/console-horizon-forbidden-west.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-no-mans-sky.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cyberpunk-2077.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/B1.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-rdr-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/E2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/SKY.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/GTA.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/BAL.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cs-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/cod-bo6.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/F2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-space-marine-ii.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/console-horizon-forbidden-west.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/lore-no-mans-sky.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cyberpunk-2077.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/B1.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-rdr-2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/E2.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/SKY.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/GTA.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/BAL.jpg"
+    ],
+    [
+      "GET",
+      "http:",
+      "/covers/west-cs-2.jpg"
+    ]
+  ],
+  "files": {
+    "studio/studio.mjs": "519b548fccc39aed15e2e01d7fdd725c16679a59bfee3edb56557cbc53e36cb6",
+    "studio/model.mjs": "c3904e4ba313a5f977fc1cd9ed36721dd6e2f3c8f47c3f8e0729a1ce60b68132",
+    "production/choice.mjs": "d84e62d8f7bb1c78460cd9acc66cd470e2c827c64260a7fe0cecf63dde1b1a44",
+    "production/pipeline/edition.mjs": "808dd19af9f59491b731f12aee557c25d4b28191dd54e6de59a0a5222ab60694",
+    "production/pipeline/harness.mjs": "a122a659ac8e7d29508a9db365c458cda8476d32daf0074b060ce467e4d38c0e",
+    "lab/export.mjs": "55b9561a59ade5db260866778c7aebf159b8125a330a26be2d9b8a8ef45d5946",
+    "production/deck/page.mjs": "0d2cbad5b33f924232fd97684d32fc97d94ed61d3ae07f712e5987786cc2deba",
+    "production/deck/compiler.mjs": "f4c4332738c2bd2780f3082225d9a84e11af431e1714b5c542a727995e6cf394",
+    "production/deck/api.mjs": "fd4799260fe099941ff5cad3275169e48bbed427349f4093348213723c6c1e15"
+  },
+  "browser": "159.0.4402.55",
+  "changed": [],
+  "finished": "2026-12-14T10:56:40.330Z"
+}

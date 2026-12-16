@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "repo": "rdhakan13/CoffeeShop-Simulation",
+      "commit": "c8469c512812443f9881b7e804833ebcfcc50fda",
+      "commitUrl": "https://github.com/rdhakan13/CoffeeShop-Simulation/commit/c8469c512812443f9881b7e804833ebcfcc50fda",
+      "committed": "2024-08-04T18:15:48.000+01:00",
+      "by": [
+        "rdhakan13"
+      ],
+      "author": "Raj Dhakan",
+      "engine": "Python",
+      "kind": "咖啡店经营模拟",
+      "license": "MIT",
+      "licenseScope": "只阅读经营计算路径。依赖、品牌和美术不在本研究使用范围。",
+      "licenseProof": {
+        "kind": "license",
+        "path": "LICENSE",
+        "url": "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/LICENSE",
+        "links": [
+          "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/LICENSE#L1-L21"
+        ],
+        "http": 200,
+        "lines": 21,
+        "bytes": 1067,
+        "sha256": "8f821e0c7427ce23b68eb824b3f30657ab1a738e284b6fca18e7afe18fe4e778",
+        "blob": "18de8f5a52a0e29ea7c1750de658d837d8a325f1"
+      },
+      "tags": [
+        "经营",
+        "备货成本",
+        "交单",
+        "资金周转"
+      ],
+      "lessons": [
+        {
+          "id": "stock",
+          "principle": "把进货、占用库存、交付和回款分开。销量相同也要验手上现金够不够支撑首笔订单。",
+          "parameter": "初始现金 £10,000。Milk 容量 300 L，月耗损比例 0.4，供应价 £0.30/L。补货量为已用量加剩余量损耗向上取整，最多补至容量。输入需求按售价除以制作分钟数降序排。",
+          "derived": "假设月末用了 100 L，尚余 200 L，则需补 180 L，支出 £54。只算奶这一项，未含其他原料、员工、库存费用或租金。",
+          "risk": "按售价/分钟排不等于按利润或现金排。原作按月补货且依次扣款，可能在后续原料前破产，不能推断整篮交易回滚。",
+          "experiment": "内测改成每份预付，起始 5 币。按同样按钮回放单价 2 与 3 币，观察第二次进货能否完成，再调换小单和大单的交付先后。",
+          "path": "CoffeeShop.py",
+          "url": "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeShop.py#L39-L58",
+          "blob": "7a13a1b455fba5f2dcc987f5147204c816706e91",
+          "files": [
+            {
+              "kind": "source",
+              "path": "CoffeeShop.py",
+              "url": "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeShop.py",
+              "links": [
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeShop.py#L39-L58",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeShop.py#L108-L148",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeShop.py#L442-L455",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeShop.py#L466-L474",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeShop.py#L541-L552",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeShop.py#L599-L624"
+              ],
+              "http": 200,
+              "lines": 625,
+              "bytes": 20091,
+              "sha256": "0702cd1e9acd0fb8c4953f75da10599fe25fc34bc9c0388eda472081f39e42bc",
+              "blob": "7a13a1b455fba5f2dcc987f5147204c816706e91"
+            },
+            {
+              "kind": "source",
+              "path": "CoffeeType.py",
+              "url": "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeType.py",
+              "links": [
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeType.py#L15-L26",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeType.py#L32-L41",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/CoffeeType.py#L61-L71"
+              ],
+              "http": 200,
+              "lines": 263,
+              "bytes": 8900,
+              "sha256": "2751d19281993ab2fe6cad9db6a95d5d01363f135fec7e99fe5b710ab628a51b",
+              "blob": "45ac56aab338cfae6bcc6f01711e83b9c0cd003c"
+            },
+            {
+              "kind": "source",
+              "path": "Ingredient.py",
+              "url": "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/Ingredient.py",
+              "links": [
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/Ingredient.py#L86-L96",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/Ingredient.py#L108-L130"
+              ],
+              "http": 200,
+              "lines": 130,
+              "bytes": 3739,
+              "sha256": "83fdb066a846f5086864b58628d08053383378204f73548dcdcd575e9672d804",
+              "blob": "07489b1104d8f998629203b82c5f924540756d2f"
+            },
+            {
+              "kind": "source",
+              "path": "Supplier.py",
+              "url": "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/Supplier.py",
+              "links": [
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/Supplier.py#L12-L24"
+              ],
+              "http": 200,
+              "lines": 36,
+              "bytes": 1112,
+              "sha256": "c6407a32839fbb7b40aea220fdd6e3d84cb478567deb66754d8ff04875de8c7e",
+              "blob": "74765d35b1032e9c54c2e800c9a86e6feaf48d50"
+            },
+            {
+              "kind": "source",
+              "path": "main.py",
+              "url": "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/main.py",
+              "links": [
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/main.py#L76-L79",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/main.py#L217-L223",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/main.py#L332",
+                "https://github.com/rdhakan13/CoffeeShop-Simulation/blob/c8469c512812443f9881b7e804833ebcfcc50fda/main.py#L362-L373"
+              ],
+              "http": 200,
+              "lines": 429,
+              "bytes": 15564,
+              "sha256": "6d912a79c292a150e05f8425def1e02a70a4100c75475a2bb21c9fa42fac50f5",
+              "blob": "92c4d09120be8375e91b26afeb4c62b512d57c1f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Kelvis123456/detective-game",
+      "commit": "5b61f69e267f7ec795560b118f8bf42f6a068108",
+      "commitUrl": "https://github.com/Kelvis123456/detective-game/commit/5b61f69e267f7ec795560b118f8bf42f6a068108",
+      "committed": "2026-10-01T19:08:37.000-04:00",
+      "by": [
+        "Kelvis123456"
+      ],
+      "author": "Kelvis Guerrero",
+      "engine": "Web",
+      "kind": "剧情推理游戏的证据与判定逻辑",
+      "license": "MIT",
+      "licenseScope": "只核收集去重、引用条件和评分。剧情、叙事文本、角色、图像及音乐均未取用。",
+      "licenseProof": {
+        "kind": "license",
+        "path": "LICENSE",
+        "url": "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/LICENSE",
+        "links": [
+          "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/LICENSE#L1-L21"
+        ],
+        "http": 200,
+        "lines": 21,
+        "bytes": 1072,
+        "sha256": "3153ef3ec5fb5a9f13bb18c185e29028c804f3c621d460a9d9dfcd72fd6797cf",
+        "blob": "a49770a2cc47a40e4f5796072636252411992a2d"
+      },
+      "tags": [
+        "检查证物",
+        "重试",
+        "推理",
+        "引用条件"
+      ],
+      "lessons": [
+        {
+          "id": "proof",
+          "principle": "将目标是否正确、证物是否已检查、证物是否支持结论分开核验。重试应保留已经做完的检查。",
+          "parameter": "CaseEngine 用集合存已收证物 ID。非空类别须引用已收集且在允许列表内的 ID。目标正确后检查 3 类，3/3 才进完整推理分支。未配置或空列表的类别直接通过。同一来源的连线可覆盖。",
+          "derived": "3 是类别数，非证物件数。空表使类别自动通过，不能推出所有章节都必须逐条查看。",
+          "risk": "上游可能接受目标正确但推理不全的结局。拒绝后原地补证再验是本次演练设定。未复制原作剧情和任何具体案件。",
+          "experiment": "同一个失物退件场景，切换只核目的站与要求两件已查证物。拒绝时保留进度，不泄漏答案。补证或改投后能完成，重复检查不增加件数。",
+          "path": "src/engine/CaseEngine.ts",
+          "url": "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/src/engine/CaseEngine.ts#L132-L148",
+          "blob": "72aee83128257747c4e6b9770c146d910edad24f",
+          "files": [
+            {
+              "kind": "source",
+              "path": "src/engine/CaseEngine.ts",
+              "url": "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/src/engine/CaseEngine.ts",
+              "links": [
+                "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/src/engine/CaseEngine.ts#L132-L148",
+                "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/src/engine/CaseEngine.ts#L170-L182",
+                "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/src/engine/CaseEngine.ts#L32-L35",
+                "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/src/engine/CaseEngine.ts#L99-L101"
+              ],
+              "http": 200,
+              "lines": 217,
+              "bytes": 7988,
+              "sha256": "2e41f8d5305f985917bcbfb4145486796cdd5cdfb6d5b7cb251cc0608ee6c7ab",
+              "blob": "72aee83128257747c4e6b9770c146d910edad24f"
+            },
+            {
+              "kind": "source",
+              "path": "src/engine/EvidenceEngine.ts",
+              "url": "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/src/engine/EvidenceEngine.ts",
+              "links": [
+                "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/src/engine/EvidenceEngine.ts#L73-L84",
+                "https://github.com/Kelvis123456/detective-game/blob/5b61f69e267f7ec795560b118f8bf42f6a068108/src/engine/EvidenceEngine.ts#L87-L100"
+              ],
+              "http": 200,
+              "lines": 101,
+              "bytes": 3387,
+              "sha256": "6b3dfd5c011d8fa71fd77fc0dc1a45ed1898970139f9d1e7d7af917a94169ed5",
+              "blob": "828f50e46d87ebbdc0a2c258cbdaf1ca6aff2eb7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "TLongzuize/Rhythm-Forge",
+      "commit": "1896537a1a63a50dcc47a70aebeee40d07ebe2ae",
+      "commitUrl": "https://github.com/TLongzuize/Rhythm-Forge/commit/1896537a1a63a50dcc47a70aebeee40d07ebe2ae",
+      "committed": "2026-12-11T21:26:35.000+07:00",
+      "by": [
+        "TLongzuize"
+      ],
+      "author": "TLongzuize",
+      "engine": "Web",
+      "kind": "四键节奏游戏的时差与轨道判定",
+      "license": "MIT",
+      "licenseScope": "只核单次按键的时间窗与轨道筛选。音乐、谱面、主题素材、商标、依赖均不取用。",
+      "licenseProof": {
+        "kind": "license",
+        "path": "LICENSE",
+        "url": "https://github.com/TLongzuize/Rhythm-Forge/blob/1896537a1a63a50dcc47a70aebeee40d07ebe2ae/LICENSE",
+        "links": [
+          "https://github.com/TLongzuize/Rhythm-Forge/blob/1896537a1a63a50dcc47a70aebeee40d07ebe2ae/LICENSE#L1-L21"
+        ],
+        "http": 200,
+        "lines": 21,
+        "bytes": 1067,
+        "sha256": "ee7593bc275212261ca5db3bdc042a70021c4a9c3c596b27324ff1a72b4dd655",
+        "blob": "1afdd856b36de9bce5a9ee07a12f9bce440c083a"
+      },
+      "tags": [
+        "节奏",
+        "按键时差",
+        "轨道",
+        "空间通过"
+      ],
+      "lessons": [
+        {
+          "id": "gate",
+          "principle": "把时间误差与空间资格分开检查并说明失败原因。命中时间窗，仍然可能在错误位置。",
+          "parameter": "普通按键候选查找窗为 ±220 ms，排除已判音符，按轨道或映射后的输入位置筛选，再择最近。judgeDelta 按绝对时差以 ≤ 45、70、100、135、170、220 ms 分为六档，超过才落到 miss 档。",
+          "derived": "不同轨道的更近音符可能不是合法候选。超窗时可能根本没有候选，不能把每次空按都解释为立刻记 miss。",
+          "risk": "上游用离散轨道。内测改用连续横坐标和门宽，没有音频设备、输入延迟、长按或录制回放路径的校准。",
+          "experiment": "固定按键时差，比较仅判时间和时间加位置。每秒横移 5 米，正拍在门心左侧 60 厘米，时间窗 ±90 ms，空间半宽 30 厘米，检查正拍、边缘及过界。",
+          "path": "src/app.js",
+          "url": "https://github.com/TLongzuize/Rhythm-Forge/blob/1896537a1a63a50dcc47a70aebeee40d07ebe2ae/src/app.js#L2171-L2181",
+          "blob": "fcce4bc8c7a4067b20f0f1e9127b18ac3c88a1a2",
+          "files": [
+            {
+              "kind": "source",
+              "path": "src/app.js",
+              "url": "https://github.com/TLongzuize/Rhythm-Forge/blob/1896537a1a63a50dcc47a70aebeee40d07ebe2ae/src/app.js",
+              "links": [
+                "https://github.com/TLongzuize/Rhythm-Forge/blob/1896537a1a63a50dcc47a70aebeee40d07ebe2ae/src/app.js#L2171-L2181",
+                "https://github.com/TLongzuize/Rhythm-Forge/blob/1896537a1a63a50dcc47a70aebeee40d07ebe2ae/src/app.js#L2204-L2211"
+              ],
+              "http": 200,
+              "lines": 4296,
+              "bytes": 351499,
+              "sha256": "082c3aedeb5596e57559d047a22e8fef83d0d6ae5272723d94cab7293f39516d",
+              "blob": "fcce4bc8c7a4067b20f0f1e9127b18ac3c88a1a2"
+            },
+            {
+              "kind": "source",
+              "path": "src/core.js",
+              "url": "https://github.com/TLongzuize/Rhythm-Forge/blob/1896537a1a63a50dcc47a70aebeee40d07ebe2ae/src/core.js",
+              "links": [
+                "https://github.com/TLongzuize/Rhythm-Forge/blob/1896537a1a63a50dcc47a70aebeee40d07ebe2ae/src/core.js#L448-L460"
+              ],
+              "http": 200,
+              "lines": 466,
+              "bytes": 47285,
+              "sha256": "6f89e9faaee169a75332a3ad680c22216e7622be330bc6a60439b0462b8de9ff",
+              "blob": "1c491651de22fb6f60d85aa7eafe39408b8647d1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

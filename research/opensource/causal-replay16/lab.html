@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>渡口回放室 · 造场内测</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#203a38;background:#eef2ea;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:840px;margin:auto;padding:22px 18px}
+header,nav,.row,.buttons,.counts,.split{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{color:#47665d;font-size:14px}
+header strong{display:flex;align-items:center;gap:9px;color:#184f42;letter-spacing:.04em}
+nav{border-radius:15px;background:#dbe6dc;padding:5px;margin:18px 0}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px}
+button{border:1px solid #bcd3ca;border-radius:12px;background:#f6faf4;font-weight:650;color:#185646;padding:7px 13px}
+button[aria-pressed=true],.primary{background:#165442;color:white;border-color:#165442}
+nav button{flex:1;border:0;background:none}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #df893a;outline-offset:3px}
+button:hover:not(:disabled){filter:brightness(.95)}
+button:disabled{opacity:.42;cursor:default}
+h1{font-size:clamp(23px,5vw,34px);line-height:1.28;margin:16px 0 8px}
+h2{font-size:18px;margin:0 0 10px}p{margin:0 0 12px}
+small,.dim,footer{color:#4c6a62;font-size:14px}footer{font-size:13px;margin:18px 0}
+.card{background:#fffef9;border:1px solid #d8e2d8;border-radius:19px;margin:12px 0;padding:18px}
+#mark{width:100%;accent-color:#165442;margin:0}
+#number{font-size:24px;color:#17533e}
+#bar{height:38px;position:relative;border-radius:9px;background:#e7efe9;margin:8px 0 4px}
+#bar b{background:#a7d9bd;position:absolute;height:100%;display:grid;place-items:center;border-radius:6px;font-size:13px}
+#bar i{height:calc(100% + 8px);width:3px;position:absolute;top:-4px;background:#a94921;border-radius:2px;transform:translateX(-50%)}
+.buttons{margin-top:10px}
+.buttons button{font-size:15px;flex:1;white-space:nowrap}
+.split{display:grid;grid-template-columns:1fr 1fr}
+#lanes{display:grid;gap:12px}
+.metric{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:10px}
+.metric small{font-size:14px;display:block}
+.water{background:#daedea;height:28px;position:relative;border-radius:7px;margin:5px 8px}
+.water i{position:absolute;background:#73c497;left:53.54839%;width:3.2258%;height:100%;border-left:1px solid #288e68;border-right:1px solid #288e68}
+.water svg{width:27px;height:24px;position:absolute;top:0;transform:translateX(-50%)}
+.delta{color:#9b491c}#demoHint,#comment,#feedback{border-radius:12px;background:#f8ecd7;color:#78431e;padding:11px 14px;font-size:15px;margin:12px 0}
+#feedback{background:#e5f3e8;color:#175442}
+#comment{margin-bottom:0}
+#summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#summary div{padding:10px 6px;text-align:center;border-radius:10px;background:#edf3ef}
+#summary b{display:block}
+#summary div.set{background:#d4efd9;color:#164e37}
+#freight{background:#173f39;color:#f2f8ec}
+#freight small{color:#d7e5e1}
+#freight button{background:#ebc584;color:#412d0f;border-color:#ebc584}
+#freight h2{margin-bottom:5px}
+#result{font-size:21px;font-weight:700}
+#history{overflow-wrap:anywhere;margin-top:9px}
+#risk{padding:10px 0 0;border-top:1px solid #d4dfd7}
+#risk summary{cursor:pointer;font-weight:700;padding:5px 0}
+#risk p{margin:4px 0 9px}
+[hidden]{display:none!important}
+@media(max-width:550px){
+main{padding:13px 12px}body{font-size:15px}header{font-size:12px}nav{margin:12px 0}button{font-size:14px;padding:6px 9px}
+.card{padding:12px;border-radius:16px}.buttons{gap:6px}.buttons button{font-size:14px;padding:6px 5px}
+.metric{grid-template-columns:1.21fr 1fr;gap:3px}.metric b{font-size:14px}.metric small,small,.dim{font-size:13px}
+#demoHint,#feedback,#comment{font-size:14px;padding:9px 11px}#number{font-size:20px}
+#summary{font-size:14px;gap:5px}#summary div{padding:8px 3px}
+#lanes{gap:10px}#storyPresets{display:grid;grid-template-columns:repeat(2,1fr)}#storyPresets button:last-child{grid-column:1/-1}
+}
+</style>
+<main>
+<header><strong><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#155442" rx="10"/><path d="M5 18h22l-5 7H10Z" fill="#a6e2be"/><path d="M10 16h7V5Z" fill="#fff8e8"/><path d="M19 16h6l-6-8Z" fill="#fdbe64"/></svg>造场 · 渡口回放室</strong><span>第十六轮　内部试验</span></header>
+<nav><button id="navReplay">接手时机</button><button id="navStory">承诺与线索</button></nav>
+<section id="replay">
+<h1>为什么接手后多划了一桨？</h1>
+<p>同一秒内按住两次。只在刚按下时划桨，持续按住不会再划。把接手点从绿色按住区拖到松手后，看看哪种回放能停准。</p>
+<div class="card">
+<div class="row"><label for="mark"><b>在哪一帧后接手</b></label><output for="mark" id="number"></output></div>
+<div id="bar"><b style="left:6.6667%;width:21.6667%">5–17</b><b style="left:56.6667%;width:21.6667%">35–47</b><i id="cursor"></i></div>
+<input type="range" id="mark" min="0" max="60" value="10" step="1">
+<div id="at" class="dim"></div>
+<div class="buttons"><button data-mark="10">按住中</button><button data-mark="17">松手前</button><button data-mark="18">松手后</button><button data-mark="0">起点</button></div>
+<div class="buttons"><button data-boost="18">原版 · 18</button><button data-boost="19">改版 · 19</button></div>
+</div>
+<div class="card">
+<div class="row"><h2>停点对照</h2><small>绿色泊位 332–352 像素</small></div>
+<div id="lanes"></div>
+<div id="comment" role="status"></div>
+</div>
+<details><summary>怎样读这次对照？</summary>
+<p>每秒 60 个固定逻辑步，位置从 0 起。划桨将当帧速度设为 18 或 19 像素/帧，移动后每帧减 1，最低为 0。必须在第 60 帧停稳且在泊位内。</p>
+<p>完整存档取当前版，恢复时保留上帧按键。漏存按键一栏把上一帧当松手。丢帧号一栏把四次按下与松开事件都塞到首帧，本模型只采该帧最终电平。旧档栏始终沿用 18 的进度，之后按当前速度档推进。检测到版本变化时，应重新跑输入。</p>
+</details>
+</section>
+<section id="story" hidden>
+<h1>船长只来一次，先做什么？</h1>
+<p>普通单运得 4 币。先查秤单，再见船长，可合运两家得 6 币。答应独运可得 7 币，但从此只能送这一家。发船即结算。</p>
+<div id="storyPresets" class="buttons"><button data-demo="0">先查再见</button><button data-demo="1">先见再查</button><button data-demo="2">查齐后承诺独运</button></div>
+<div class="card">
+<div id="summary"></div>
+<div class="buttons split" id="options"></div>
+<div id="feedback" role="status"></div>
+<div class="row"><small>试验可撤一步，局内承诺不能更换</small><div><button id="undo">撤一步</button> <button id="reset">重开</button></div></div>
+<div id="history" class="dim"></div>
+</div>
+<div id="freight" class="card"><h2>现在能发哪班船？</h2><small id="why"></small><div id="send" class="buttons"></div><div id="result" role="status"></div></div>
+<div id="risk"><h2>续玩时还能按原来那一项吗？</h2>
+<p>旧记录里答应果园独运，发船菜单只有“运水果”。下一版改为答应书屋，菜单仍只有一项。</p>
+<div class="buttons"><button id="slot">沿用第一项</button><button id="stable">核对原动作</button></div><div id="demoHint" role="status"></div>
+</div>
+</section>
+<footer>造场原创参数 · 可离线复算。切换页签保留本次试验，刷新清空。不读取你的游戏或改动存档。源码定位与限制见同目录 RESULT.md。</footer>
+</main>
+<script src="lab.js"></script>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>潮汐邮局 · 五个多步策略实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#123e45;background:#fbf4de;font:16px/1.55 system-ui,"Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#123e45;color:#fff7df}main,.head{width:min(1080px,94vw);margin:auto}
+.head,.brand,nav,.row,.variants,.recap,.buttons,.op,.examples,.score{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.head{padding:14px 0}.brand{font-weight:850;letter-spacing:.06em;font-size:22px}
+.logo{width:42px;height:30px;border-radius:4px;background:linear-gradient(145deg,transparent 46%,#123e45 47% 52%,transparent 53%) left top/50% 68% no-repeat,linear-gradient(215deg,transparent 46%,#123e45 47% 52%,transparent 53%) right top/50% 68% no-repeat,#ffd154;transform:rotate(-9deg)}
+button{font:inherit;cursor:pointer;color:inherit;background:none;min-height:44px;border:0;border-radius:9px;font-weight:690;touch-action:manipulation;line-height:1.35;padding:4px 12px}
+button:focus-visible,summary:focus-visible{outline:3px solid #ed7539;outline-offset:3px}
+button:disabled{cursor:default;opacity:.54}button:hover:not(:disabled){filter:brightness(1.08)}
+button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}
+nav{gap:6px}nav button{color:#f8f4dc;padding:5px 21px}nav button[aria-pressed=true]{background:#ffd154;color:#123e45}
+#explain{display:none}h1,h2,p{margin:0}h1{font-size:34px;letter-spacing:-.025em}h2{font-size:19px}.row{padding:20px 0 14px}
+.eyebrow{font-size:13px;font-weight:720;color:#a13d22;letter-spacing:.1em}
+.variants{gap:3px;border:1px solid #95a89a;padding:4px;border-radius:12px}
+.variants button{font-size:15px;min-height:39px}
+.variants [aria-pressed=true]{background:#123e45;color:#fff9e2}
+.stage{display:grid;grid-template-columns:1.22fr 1fr;gap:22px;align-items:start}
+.art{border-radius:17px;overflow:hidden;background:#123e45;color:#fff9e2}
+#picture svg{width:100%;display:block}
+.score{font-weight:720;padding:12px 17px}.score span{color:#ffdb68;white-space:nowrap}
+.play{display:flex;flex-direction:column;gap:11px}.goal{font-size:18px;font-weight:730;line-height:1.45}.rule{font-size:15px}
+#actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+#actions button{background:#ffd154;min-height:66px;border-bottom:3px solid #ce923a;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-size:18px}
+#actions button small{font-size:13px;font-weight:550}#actions button:disabled{background:#dfdecb;color:#536261;opacity:.84;border-color:#cecfbf}
+#actions button:nth-child(odd):last-child{grid-column:span 2}
+#actions button.best{box-shadow:0 0 0 3px #168977 inset}
+#result{background:#e7eed8;padding:13px;border-radius:10px;font-weight:720}
+.buttons{justify-content:flex-start;gap:6px;flex-wrap:wrap}.buttons button,.examples button{border:1px solid #87a194;min-height:40px;font-size:14px}
+#assist[aria-pressed=true]{background:#155e57;color:#fff}
+#callout{background:#fffbec;border-left:5px solid #ea6949;padding:10px 15px;font-size:15px}
+#why,.quiet,#help,.recap{font-size:14px;color:#425e5c}
+#help{margin-top:7px}
+.history{margin-top:18px;border-top:1px dashed #789986;padding-top:16px}
+#tape{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+#tape button{font-size:14px;min-height:37px;border:1px solid #90aa97}
+#tape button:last-child{color:#fff;background:#2a7e77}
+#tape button b{font-size:12px;opacity:.8;margin-right:4px}
+.examples{justify-content:flex-start;flex-wrap:wrap}
+.bottom{margin-top:15px;padding:15px 0 32px;border-top:1px solid #96a898;display:grid;grid-template-columns:1.22fr 1fr;gap:22px}
+#why{margin-top:8px}
+summary{font-weight:720;cursor:pointer;min-height:38px}
+details{font-size:15px;overflow-wrap:anywhere}
+details p{margin-bottom:10px}
+#ticket{background:#f7dfac;border-radius:8px;user-select:all;padding:12px}
+#refs p{font-size:14px}
+#new{background:#e8dcc0}
+@media(max-width:850px){
+ .stage,.bottom{grid-template-columns:1fr;gap:14px}main,.head{width:min(94vw,620px)}
+ .head{flex-wrap:wrap;gap:5px;padding:10px 0}nav{width:100%;gap:1px}nav button{flex:1;padding:0 5px;min-height:40px;font-size:15px}
+ .row{flex-wrap:wrap;gap:6px;padding:12px 0}.brand{font-size:18px}.logo{width:32px;height:23px}
+ .variants{padding:2px}.variants button{min-height:38px}h1{font-size:26px}
+}
+@media(max-width:510px){
+ .row{padding:9px 0}.eyebrow{font-size:12px}
+ .variants{width:100%}.variants button{flex:1;padding:3px 6px;font-size:14px}
+ h1{font-size:23px}.goal{font-size:16px}
+ .score{font-size:14px;padding:9px;gap:5px}
+ .stage,.play{gap:9px}
+ main.ongoing .rule{display:none}main.ongoing.showrules .rule{display:block}
+ main.ongoing #explain{display:inline-block;font-size:13px;min-height:32px;padding:1px 7px;border:1px solid #87a194;white-space:nowrap}
+ .aim{display:flex;align-items:center;gap:7px;justify-content:space-between}
+ .art #picture{min-height:118px}
+ .history .op h2{font-size:16px}.history .op .quiet{font-size:12px}.rule,#callout{font-size:14px}
+ #callout{padding:8px 10px}.quiet,.recap,#help,#why{font-size:13px}
+ #actions{gap:6px}#actions button{min-height:57px;padding:6px 9px;font-size:16px}
+ .buttons button,.examples button{padding:5px 8px;font-size:14px;flex-grow:1}
+ .history,.bottom{margin-top:12px;padding-top:11px}.op{align-items:start}
+ #tape button{padding:4px 7px;font-size:13px}
+ .examples{gap:6px}.examples strong{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){#picture svg{animation:show .17s ease-out}@keyframes show{from{opacity:.83;transform:translateY(3px)}}}
+</style>
+<header><div class="head"><div class="brand"><i class="logo"></i>潮汐邮局</div><nav aria-label="选玩法"></nav></div></header>
+<main>
+<div class="row"><div><p id="tag" class="eyebrow"></p><h1></h1></div><div class="variants"><button id="v0"></button><button id="v1"></button></div></div>
+<section class="stage"><div>
+<div class="art"><div id="picture"></div><div class="score"><b id="status"></b><span id="turn"></span></div></div>
+<p id="help"></p>
+</div>
+<div class="play"><div class="aim"><p class="goal"></p><button id="explain" aria-expanded="false">规则</button></div><p class="rule"></p>
+<div id="actions"></div><p id="result" hidden></p>
+<div class="buttons"><button id="undo">撤一步</button><button id="reset">重来</button><button id="assist" aria-pressed="false">看后果</button><button id="new" hidden>换封信</button></div>
+<div id="callout" aria-live="polite"></div>
+</div>
+</section>
+<section class="history"><div class="op"><h2>我的走法</h2><span class="quiet">点已走步骤，回到这一步结束时</span></div>
+<div id="tape"></div><div id="recap" class="recap"></div></section>
+<div class="bottom">
+<div><div class="examples"><strong>两种走法</strong><button id="a"></button><button id="b"></button></div><p id="why"></p></div>
+<details><summary>制作单与规则来源</summary><p id="ticket"></p><p id="author"></p><div id="refs"></div><p class="quiet">本页为原创模拟。原仓未运行。证据行号与授权说明见同目录的 SOURCES.md。</p></details></div>
+</main>
+<script>
+/*RULES*/
+/*ART*/
+/*REFERENCES*/
+/*UI*/
+</script></html>

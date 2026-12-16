@@ -1,0 +1,185 @@
+{
+  "base": "1f2755b",
+  "type": "local-synthetic",
+  "examples": {
+    "axis": {
+      "single": 3,
+      "dual": 1,
+      "equalResidual": [
+        0.5,
+        0.35
+      ]
+    },
+    "fingers": {
+      "global": [
+        [
+          "right"
+        ],
+        [
+          "right"
+        ],
+        [],
+        []
+      ],
+      "owned": [
+        [
+          "right"
+        ],
+        [
+          "right"
+        ],
+        [
+          "right"
+        ],
+        []
+      ]
+    },
+    "steering": {
+      "instant": {
+        "reach": 1,
+        "reverse": 1
+      },
+      "limited": {
+        "reach": 10,
+        "reverse": 20
+      }
+    },
+    "jump": {
+      "direct": [
+        0
+      ],
+      "buffered": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "cue": {
+      "instant": [
+        1,
+        3,
+        6
+      ],
+      "stable": [
+        4
+      ]
+    },
+    "resource": {
+      "splitA": 10,
+      "splitB": 11,
+      "batch": 11
+    },
+    "deal": {
+      "total": 720,
+      "unaffordableA": 36,
+      "unaffordableB": 0,
+      "swapped": 36
+    },
+    "retry": {
+      "syntheticOnly": true,
+      "control": {
+        "eligible": 7,
+        "incomplete": 1,
+        "manual": 3,
+        "acted": 1,
+        "same": 1,
+        "branch": 0,
+        "other": 0,
+        "kept": 0,
+        "assisted": 1,
+        "rate": 0.14285714285714285
+      },
+      "variant": {
+        "eligible": 7,
+        "incomplete": 1,
+        "manual": 4,
+        "acted": 2,
+        "same": 1,
+        "branch": 1,
+        "other": 0,
+        "kept": 1,
+        "assisted": 1,
+        "rate": 0.2857142857142857
+      }
+    }
+  },
+  "scene": {
+    "hz": 60,
+    "axis": 210,
+    "drive": {
+      "snap": [
+        4,
+        6
+      ],
+      "flow": [
+        8,
+        13
+      ],
+      "weight": [
+        12,
+        18
+      ]
+    },
+    "jump": {
+      "snap/easy": [
+        8,
+        7
+      ],
+      "snap/normal": [
+        7,
+        6
+      ],
+      "snap/hard": [
+        5,
+        5
+      ],
+      "flow/easy": [
+        10,
+        9
+      ],
+      "flow/normal": [
+        9,
+        8
+      ],
+      "flow/hard": [
+        8,
+        7
+      ],
+      "weight/easy": [
+        9,
+        7
+      ],
+      "weight/normal": [
+        7,
+        6
+      ],
+      "weight/hard": [
+        6,
+        5
+      ]
+    },
+    "deck": {
+      "total": 1620,
+      "zeroDirect": 0,
+      "zeroChoice": 0,
+      "minDirect": 2,
+      "maxDirect": 3
+    }
+  },
+  "inputSha256": {
+    "studio/forge/runtime.mjs": "f6e1d87a8a332ae429c36e85aafe6b03fb074a3b28d06be5e8c2e0a02532b203",
+    "production/forge/deck/index.mjs": "b6e37a2a3c40a0f54727fdb033187f570a8975b6706a4a0e8dc102aa5326ecd4",
+    "production/forge/drive/index.mjs": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+    "production/forge/jump/index.mjs": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89"
+  }
+}

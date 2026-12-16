@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>__TITLE__ · 造场</title>
+<style>
+:root{color-scheme:light;--ink:#192f45;--mint:#136a61;--paper:#fffdf6;--edge:#bdcfc7;--tone:#e2f3eb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:linear-gradient(115deg,#f8f2dd,#d3eae8);font:16px/1.55 "Microsoft YaHei UI",sans-serif;min-height:100vh}
+main{width:min(100%,1070px);padding:28px 18px;margin:auto}h1,h2,p{margin:0}
+header,.line,.tabs,.stats,.buttons,.compare,.ops,.steps{display:flex;align-items:center;gap:9px}
+.line,header{justify-content:space-between}header{margin-bottom:18px;flex-wrap:wrap}
+header span{font-size:14px;color:var(--mint);font-weight:bold}
+h1{font-size:29px}h2{font-size:21px;line-height:1.35}button,summary{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+button{border-radius:11px;border:1px solid var(--edge);background:var(--paper);padding:8px 14px;min-height:45px;font-weight:bold}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #0278bf;outline-offset:3px}
+button:hover:enabled{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:white}
+.tabs{background:#ffffff85;padding:5px;border-radius:15px;gap:5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:15px}
+section{padding:19px;border:1px solid var(--edge);background:var(--paper);box-shadow:0 5px 0 #21504b0b;border-radius:21px}
+#picture svg{border-radius:14px;display:block;width:100%;margin:12px 0}
+.stats{gap:6px;flex-wrap:wrap}.stats b{background:var(--tone);font-size:15px;color:var(--mint);padding:5px 10px;border-radius:10px}
+#goal{font-size:15px;margin-top:6px}
+#turn{font-weight:bold;color:var(--mint)}
+.ops{gap:6px}.ops button{font-size:14px;padding:6px 10px}
+#prompt{margin:14px 0}
+.buttons{align-items:stretch}.buttons button{flex:1;background:#ffda7c;border:1px solid #d7a74f;border-bottom:3px solid #b07234;padding:9px 4px;font-size:18px}
+.buttons small{display:block;font-size:14px;font-weight:500}
+#message{border-left:4px solid #e69a46;padding-left:10px;margin:16px 0;font-weight:bold}
+#tip{font-size:15px;background:#f4efdc;border-radius:12px;padding:11px 13px}
+.steps{flex-wrap:wrap;margin:12px 0;gap:5px}
+.steps button{font-size:14px;padding:4px 8px;min-height:38px;border-style:dashed}
+#done{padding:8px 10px;background:var(--tone);border-radius:11px;color:var(--mint);font-weight:bold}
+details{font-size:15px;margin-top:12px}summary{font-weight:bold;color:var(--mint)}details p{margin-top:7px}
+.lower{margin-top:16px}.lower .line{flex-wrap:wrap}
+.lower small{font-size:14px;color:#486460}.compare{margin:12px 0;align-items:stretch}
+.route{flex:1;min-width:0;background:#edf3eb;border-radius:14px;padding:14px}
+.route+ .route{background:#e4edf9}
+.route .line{flex-wrap:wrap}
+.route b{font-size:20px}.route p{font-size:15px;margin:6px 0}
+.route button{width:100%;margin-top:5px;color:var(--mint);font-size:15px}
+#effect{font-size:15px;font-weight:bold}
+footer{font-size:14px;color:#435963;margin-top:17px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:780px){
+main{max-width:615px;padding:15px 11px}header{margin-bottom:10px;gap:6px}h1{font-size:23px}
+.tabs{width:100%;padding:4px}.tabs button{flex:1;padding:6px 5px;font-size:15px}
+.grid{grid-template-columns:100%;gap:10px}section{padding:13px;border-radius:16px}
+h2{font-size:19px}.stats b{font-size:14px;padding:4px 7px}
+#picture svg{margin:9px 0}.ops button{min-height:40px}#prompt{margin:8px 0}
+#message{margin:11px 0;font-size:15px}.buttons button{font-size:16px}#tip{font-size:14px}
+.compare{flex-wrap:wrap;gap:7px}.route{padding:9px}.route p{font-size:14px}
+.route b{font-size:17px}.route button{padding:5px 2px;font-size:14px}.lower{margin-top:11px}
+}
+</style></head>
+<body><main>
+<header><div><span id="theme"></span><h1>__TITLE__</h1></div><div class="tabs" role="group" aria-label="换条件并重开"><button id="m0"></button><button id="m1"></button></div></header>
+<div class="grid"><section>
+<h2 id="question"></h2><p id="goal"></p>
+<div id="picture" role="img"></div><div class="stats" id="stats"></div>
+</section><section id="play">
+<div class="line"><span id="turn"></span><div class="ops"><button id="undo">撤一步</button><button id="reset">重开</button></div></div>
+<h2 id="prompt"></h2><div class="buttons" id="buttons"></div>
+<p id="done" hidden></p><p role="status" id="message"></p>
+<p id="tip"></p><div class="steps" id="history" aria-label="点击已走动作退回该步之前"></div>
+<details><summary>结算规则</summary><p id="rule"></p></details>
+</section></div>
+<section class="lower"><div class="line"><h2>同一起点，只改第一步</h2><small>点上方条件切换并重开，两路同步重算</small></div>
+<div class="compare"><div class="route" id="r0"></div><div class="route" id="r1"></div></div>
+<p id="effect"></p></section>
+<footer>造场 · 独立玩法实验　只在本页试玩，不会改动你的游戏</footer>
+</main><script>
+'use strict'
+;(()=>{
+/*CODE*/
+})()
+</script></body></html>

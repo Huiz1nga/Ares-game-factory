@@ -1,0 +1,855 @@
+{
+  "batch": "L",
+  "dedup": {
+    "prior": 339,
+    "new": 16,
+    "total": 355
+  },
+  "directory": {
+    "source": "lappemic/awesome-ai-built-games",
+    "owner": "lappemic",
+    "version": "41fa283e5f09889a6ab76bcaf66ca56dd21bda8b",
+    "license": {
+      "code": "CC0-1.0",
+      "evidence": {
+        "http": 200,
+        "path": "LICENSE",
+        "lines": 122,
+        "sha256": "7179683e8000e6bdc9bbc60d85edf0a4ac8e76f951857f54fcb775d5886f1309",
+        "url": "https://github.com/lappemic/awesome-ai-built-games/blob/41fa283e5f09889a6ab76bcaf66ca56dd21bda8b/LICENSE"
+      }
+    },
+    "overview": {
+      "http": 200,
+      "path": "README.md",
+      "lines": 241,
+      "sha256": "cae4506cfa6e937969a5f63e37252277b08b7c7c915a40c50762d9105aba85a6",
+      "url": "https://github.com/lappemic/awesome-ai-built-games/blob/41fa283e5f09889a6ab76bcaf66ca56dd21bda8b/README.md"
+    }
+  },
+  "scope": "只读固定提交正文与根许可。A 另有作者账号自述和清单行。B 只计源码实证。均未执行上游或获取素材。",
+  "candidates": [
+    {
+      "source": "SandroMaglione/inkline-town",
+      "owner": "SandroMaglione",
+      "version": "e67c0e6205695ebaac134d59b8210ec660754e34",
+      "license": {
+        "code": "Apache-2.0",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 176,
+          "sha256": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec",
+          "url": "https://github.com/SandroMaglione/inkline-town/blob/e67c0e6205695ebaac134d59b8210ec660754e34/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 175,
+        "sha256": "9e4169262b6d016b5c64fe32df5d9fd1da55918c2ea8c2d67d5d1125b26ed2da",
+        "url": "https://github.com/SandroMaglione/inkline-town/blob/e67c0e6205695ebaac134d59b8210ec660754e34/README.md"
+      },
+      "id": "town",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "林地与工坊",
+      "observed": "先取四邻空位，树邻数达到 2 才能繁殖。耗工具却无工具与设备磨损各乘 0.5，非捕鱼叠加后为 0.25 倍。",
+      "check": "保留候选失败分支。比较少一棵母树与缺一种工具的下一拍。",
+      "limit": "有 NOTICE。实验改成并行结籽，不保留上游的候选抽取。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/rules/land.ts",
+          "lines": 9,
+          "sha256": "2084d7e063f5016f50d4c44f268d057108d761333f104265a3e1b96f9c37a20b",
+          "url": "https://github.com/SandroMaglione/inkline-town/blob/e67c0e6205695ebaac134d59b8210ec660754e34/src/game/rules/land.ts",
+          "ranges": "5-9",
+          "links": [
+            "https://github.com/SandroMaglione/inkline-town/blob/e67c0e6205695ebaac134d59b8210ec660754e34/src/game/rules/land.ts#L5-L9"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/game/world/grid.ts",
+          "lines": 219,
+          "sha256": "4c1bd33751f2f10de7da63f819357f85d389ed519951a42575b0e573ea1a98a6",
+          "url": "https://github.com/SandroMaglione/inkline-town/blob/e67c0e6205695ebaac134d59b8210ec660754e34/src/game/world/grid.ts",
+          "ranges": "13-14",
+          "links": [
+            "https://github.com/SandroMaglione/inkline-town/blob/e67c0e6205695ebaac134d59b8210ec660754e34/src/game/world/grid.ts#L13-L14"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "src/game/rules/production.ts",
+          "lines": 41,
+          "sha256": "9f43092f596d74eb2b4f737f5757eb82ae765f38fea8fb1a769a7bb350724af6",
+          "url": "https://github.com/SandroMaglione/inkline-town/blob/e67c0e6205695ebaac134d59b8210ec660754e34/src/game/rules/production.ts",
+          "ranges": "4-9",
+          "links": [
+            "https://github.com/SandroMaglione/inkline-town/blob/e67c0e6205695ebaac134d59b8210ec660754e34/src/game/rules/production.ts#L4-L9"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "NOTICE",
+          "lines": 14,
+          "sha256": "ddef31ef47aead78c796249c0e5baf926e7b17c6f8a5cef2b956cabd5b01df62",
+          "url": "https://github.com/SandroMaglione/inkline-town/blob/e67c0e6205695ebaac134d59b8210ec660754e34/NOTICE",
+          "ranges": "1-14",
+          "links": [
+            "https://github.com/SandroMaglione/inkline-town/blob/e67c0e6205695ebaac134d59b8210ec660754e34/NOTICE#L1-L14"
+          ]
+        }
+      ],
+      "level": "A",
+      "claim": {
+        "post": {
+          "url": "https://github.com/lappemic/awesome-ai-built-games/issues/106",
+          "number": 106,
+          "http": 200,
+          "author": "SandroMaglione",
+          "posted": "2026-10-24T06:25:24Z",
+          "sha256": "c9d1014abbdbf01e44e999c5edb51f5dba205bc88e2b92997293d31b4d56a9a7"
+        },
+        "tools": "Claude Code + Codex",
+        "listing": "https://github.com/lappemic/awesome-ai-built-games/blob/41fa283e5f09889a6ab76bcaf66ca56dd21bda8b/README.md#L115"
+      }
+    },
+    {
+      "source": "billpwchan/utsuroi",
+      "owner": "billpwchan",
+      "version": "4d8754dbb023508fa0b7c20de758ce928477d19c",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 25,
+          "sha256": "c87efc7649fbc0b8639866111c40fe6a90e0e99c203badf143fa3cef7b440108",
+          "url": "https://github.com/billpwchan/utsuroi/blob/4d8754dbb023508fa0b7c20de758ce928477d19c/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 205,
+        "sha256": "a7af232cd4cd1fef3f981f43c4a1bdfd24f833b5f5ec1b9a254dce80e43be8d7",
+        "url": "https://github.com/billpwchan/utsuroi/blob/4d8754dbb023508fa0b7c20de758ce928477d19c/README.md"
+      },
+      "id": "garden",
+      "engine": "Web JS",
+      "kind": "交互景观",
+      "axis": "读图与过渡",
+      "observed": "滚动目标限制在站点区间，跟随的阻尼系数参数 w 为 5.5，按更新间隔积分。",
+      "check": "来回滑过两站，验目标被夹住，资源账不随镜头继续变化。",
+      "limit": "只借镜头与逻辑分离的思路。素材逐项另授，排除 public/assets。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/journey/journey.js",
+          "lines": 175,
+          "sha256": "0285b09083617207ad473bf083da962ebbc015946e855f2a1cf3d7f6226f6eaa",
+          "url": "https://github.com/billpwchan/utsuroi/blob/4d8754dbb023508fa0b7c20de758ce928477d19c/src/journey/journey.js",
+          "ranges": "127-145",
+          "links": [
+            "https://github.com/billpwchan/utsuroi/blob/4d8754dbb023508fa0b7c20de758ce928477d19c/src/journey/journey.js#L127-L145"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "CREDITS.md",
+          "lines": 80,
+          "sha256": "c4e1cb18e6440b28a48a223e71101cb29cb45a04070f51b641e575c96c6d22b0",
+          "url": "https://github.com/billpwchan/utsuroi/blob/4d8754dbb023508fa0b7c20de758ce928477d19c/CREDITS.md",
+          "ranges": "1-7",
+          "links": [
+            "https://github.com/billpwchan/utsuroi/blob/4d8754dbb023508fa0b7c20de758ce928477d19c/CREDITS.md#L1-L7"
+          ]
+        }
+      ],
+      "level": "A",
+      "claim": {
+        "post": {
+          "url": "https://github.com/lappemic/awesome-ai-built-games/issues/167",
+          "number": 167,
+          "http": 200,
+          "author": "billpwchan",
+          "posted": "2026-11-17T06:04:53Z",
+          "sha256": "1970d231fcbbe563f804608935592cf978430805b569c24885281f3dde9d403f"
+        },
+        "tools": "Claude Code",
+        "listing": "https://github.com/lappemic/awesome-ai-built-games/blob/41fa283e5f09889a6ab76bcaf66ca56dd21bda8b/README.md#L90"
+      }
+    },
+    {
+      "source": "yjin94606-art/deepmine",
+      "owner": "yjin94606-art",
+      "version": "558f8bc5bf74518cdd8c775f66ef496415f43ec6",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 22,
+          "sha256": "c064e12a9ef075f439b57d61225998d5c3f34fbee3dfff814832505ed0739060",
+          "url": "https://github.com/yjin94606-art/deepmine/blob/558f8bc5bf74518cdd8c775f66ef496415f43ec6/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 66,
+        "sha256": "dca764c1a4c223dddc87e1daebb25cd27471ed43e695dcf7f5b989e9e2fe91ef",
+        "url": "https://github.com/yjin94606-art/deepmine/blob/558f8bc5bf74518cdd8c775f66ef496415f43ec6/README.md"
+      },
+      "id": "dig",
+      "engine": "Web JS",
+      "kind": "游戏",
+      "axis": "达成与兑现",
+      "observed": "公开 demo 分支中已挖深度封顶于已赚深度。待掘米数不低于 0。20、80、160 米的播报阈值读截断前差量。",
+      "check": "预告越过 20 米但实际只余 5 米时，奖励必须跟随实际量。",
+      "limit": "仅看公开构建文本中的演示分支。未接入数据、服务或本地记录。",
+      "files": [
+        {
+          "http": 200,
+          "path": "dist/expedition-app.js",
+          "lines": 1106,
+          "sha256": "df4da5d2db7afdb77bfc4f56e24ca305b26372698ce770b62f6efbfa08a272b9",
+          "url": "https://github.com/yjin94606-art/deepmine/blob/558f8bc5bf74518cdd8c775f66ef496415f43ec6/dist/expedition-app.js",
+          "ranges": "183-187",
+          "links": [
+            "https://github.com/yjin94606-art/deepmine/blob/558f8bc5bf74518cdd8c775f66ef496415f43ec6/dist/expedition-app.js#L183-L187"
+          ]
+        }
+      ],
+      "level": "A",
+      "claim": {
+        "post": {
+          "url": "https://github.com/lappemic/awesome-ai-built-games/issues/170",
+          "number": 170,
+          "http": 200,
+          "author": "yjin94606-art",
+          "posted": "2026-11-19T07:54:07Z",
+          "sha256": "1e30a61eb66d3311406afcede1430babaa7e0a6c8de3837a3a672e2f9c0ee353"
+        },
+        "tools": "OpenAI Codex",
+        "listing": "https://github.com/lappemic/awesome-ai-built-games/blob/41fa283e5f09889a6ab76bcaf66ca56dd21bda8b/README.md#L168"
+      }
+    },
+    {
+      "source": "lancerlsy/life-crossroads",
+      "owner": "lancerlsy",
+      "version": "b504b4b207e59b456a0e5c122e3773c1fa2210fc",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "ab402b02b6f8399203670b1e58979cffa59c891c654de65a758de14cbab24986",
+          "url": "https://github.com/lancerlsy/life-crossroads/blob/b504b4b207e59b456a0e5c122e3773c1fa2210fc/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 123,
+        "sha256": "e47209d4e959a2b4279d2ae5e5c0fd65208739951e40d1bb1e2e9d6befbdbeba",
+        "url": "https://github.com/lancerlsy/life-crossroads/blob/b504b4b207e59b456a0e5c122e3773c1fa2210fc/README.md"
+      },
+      "id": "life",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "转产机会成本",
+      "observed": "游戏再培训成本为模拟 GDP 的 3.5%，休息让收入因子乘 0.85。",
+      "check": "将一次性费用和每拍收益拆账，连续两次决策检查扣款次数。",
+      "limit": "仅抽象游戏成本。数据集与依赖条款独立。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/simulation/core.ts",
+          "lines": 708,
+          "sha256": "05eb6746fc1a349aae4920a127532fe86d5970d71b2044fc2e75d2e930550d2b",
+          "url": "https://github.com/lancerlsy/life-crossroads/blob/b504b4b207e59b456a0e5c122e3773c1fa2210fc/src/simulation/core.ts",
+          "ranges": "263-267,300-307",
+          "links": [
+            "https://github.com/lancerlsy/life-crossroads/blob/b504b4b207e59b456a0e5c122e3773c1fa2210fc/src/simulation/core.ts#L263-L267",
+            "https://github.com/lancerlsy/life-crossroads/blob/b504b4b207e59b456a0e5c122e3773c1fa2210fc/src/simulation/core.ts#L300-L307"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "NOTICE.md",
+          "lines": 9,
+          "sha256": "569ede3cbc4eaf642b2fb3dc40a8487d394ca61b04e72bb1988e8b77f4c4d967",
+          "url": "https://github.com/lancerlsy/life-crossroads/blob/b504b4b207e59b456a0e5c122e3773c1fa2210fc/NOTICE.md",
+          "ranges": "1-9",
+          "links": [
+            "https://github.com/lancerlsy/life-crossroads/blob/b504b4b207e59b456a0e5c122e3773c1fa2210fc/NOTICE.md#L1-L9"
+          ]
+        }
+      ],
+      "level": "A",
+      "claim": {
+        "post": {
+          "url": "https://github.com/lappemic/awesome-ai-built-games/issues/110",
+          "number": 110,
+          "http": 200,
+          "author": "LancerLSY",
+          "posted": "2026-10-24T12:36:24Z",
+          "sha256": "2bb9882603105bfcbab58856f0c1e3090fe94878c4c7c9fa04fdc47f9b8a84d4"
+        },
+        "tools": "Codex",
+        "listing": "https://github.com/lappemic/awesome-ai-built-games/blob/41fa283e5f09889a6ab76bcaf66ca56dd21bda8b/README.md#L121"
+      }
+    },
+    {
+      "source": "jason-c-dev/backroad-rally",
+      "owner": "jason-c-dev",
+      "version": "e5542f96b9a9a2912fdaa160396054e81f022f23",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "882aac3d7c17cc4581b88665311949b58c99b196fa56ae9c21507df4fded8a51",
+          "url": "https://github.com/jason-c-dev/backroad-rally/blob/e5542f96b9a9a2912fdaa160396054e81f022f23/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 175,
+        "sha256": "84a4df17ced9fc004857a3ce380131a6b8e22c003e7685c9165171e66676cda5",
+        "url": "https://github.com/jason-c-dev/backroad-rally/blob/e5542f96b9a9a2912fdaa160396054e81f022f23/README.md"
+      },
+      "id": "road",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "越界与恢复",
+      "observed": "默认连续越界超过 0.4 秒触发，回到道内清计时，重置投影沿行驶反方向退 4 米并夹到路线范围。",
+      "check": "两次孤立的 0.25 秒越界与连续 0.5 秒应当有不同结果。",
+      "limit": "默认值可覆盖，赛道距离不能当成网格数。库与字体另授。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/sim/road.ts",
+          "lines": 264,
+          "sha256": "237ed12374d4f6bd83d843932590227a8bf7783d5cdeedbe643881a9f6760b7a",
+          "url": "https://github.com/jason-c-dev/backroad-rally/blob/e5542f96b9a9a2912fdaa160396054e81f022f23/src/sim/road.ts",
+          "ranges": "196-202,235-261",
+          "links": [
+            "https://github.com/jason-c-dev/backroad-rally/blob/e5542f96b9a9a2912fdaa160396054e81f022f23/src/sim/road.ts#L196-L202",
+            "https://github.com/jason-c-dev/backroad-rally/blob/e5542f96b9a9a2912fdaa160396054e81f022f23/src/sim/road.ts#L235-L261"
+          ]
+        },
+        {
+          "http": 200,
+          "path": "README.md",
+          "lines": 175,
+          "sha256": "84a4df17ced9fc004857a3ce380131a6b8e22c003e7685c9165171e66676cda5",
+          "url": "https://github.com/jason-c-dev/backroad-rally/blob/e5542f96b9a9a2912fdaa160396054e81f022f23/README.md",
+          "ranges": "170-175",
+          "links": [
+            "https://github.com/jason-c-dev/backroad-rally/blob/e5542f96b9a9a2912fdaa160396054e81f022f23/README.md#L170-L175"
+          ]
+        }
+      ],
+      "level": "A",
+      "claim": {
+        "post": {
+          "url": "https://github.com/lappemic/awesome-ai-built-games/issues/89",
+          "number": 89,
+          "http": 200,
+          "author": "jason-c-dev",
+          "posted": "2026-10-17T14:28:22Z",
+          "sha256": "66c443b5d8355e59a9cef2f2b8f1860ed7d881747b9a0bdde043a1d8df9a72ee"
+        },
+        "tools": "Claude Code",
+        "listing": "https://github.com/lappemic/awesome-ai-built-games/blob/41fa283e5f09889a6ab76bcaf66ca56dd21bda8b/README.md#L51"
+      }
+    },
+    {
+      "source": "heisencoder/farm-game",
+      "owner": "heisencoder",
+      "version": "6b3751151c4f3b12f123b726ca88b0aff5c76f94",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "509157cd9108f64c9c8a6b7805c56c5d762205118baa1ca54ef08eb683864cbb",
+          "url": "https://github.com/heisencoder/farm-game/blob/6b3751151c4f3b12f123b726ca88b0aff5c76f94/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 122,
+        "sha256": "b4da4ace7718a0a17afb9f6149832d55b431a6bd3e01c4cd227b2e627a52fbda",
+        "url": "https://github.com/heisencoder/farm-game/blob/6b3751151c4f3b12f123b726ca88b0aff5c76f94/README.md"
+      },
+      "id": "plot",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "农田生命周期",
+      "observed": "只允许已播种格浇水并记时，只有成熟格可收，收后清除作物与两种时标。",
+      "check": "同格连点浇水不重置首个时标。收后立刻再收不得多产。",
+      "limit": "时间取游戏时钟，未认定为墙钟秒。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/Grid.ts",
+          "lines": 169,
+          "sha256": "7c001d5dafcef0343ad79e6543bbc33dc5c30ade56c899440e674b7311afa36a",
+          "url": "https://github.com/heisencoder/farm-game/blob/6b3751151c4f3b12f123b726ca88b0aff5c76f94/src/game/Grid.ts",
+          "ranges": "86-94,101-112",
+          "links": [
+            "https://github.com/heisencoder/farm-game/blob/6b3751151c4f3b12f123b726ca88b0aff5c76f94/src/game/Grid.ts#L86-L94",
+            "https://github.com/heisencoder/farm-game/blob/6b3751151c4f3b12f123b726ca88b0aff5c76f94/src/game/Grid.ts#L101-L112"
+          ]
+        }
+      ],
+      "level": "B"
+    },
+    {
+      "source": "Thundbirdok/3DVoxelSandboxGame",
+      "owner": "Thundbirdok",
+      "version": "6a85d766147ca48f4a7e66e58ef5d61a59788874",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "6e6ab61cb27daf22a9c9e3cffeec713d308570da4e53baa9237600ab2f03346e",
+          "url": "https://github.com/Thundbirdok/3DVoxelSandboxGame/blob/6a85d766147ca48f4a7e66e58ef5d61a59788874/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 2,
+        "sha256": "16b1c7465ebd5692aae0d15e1584bddcbaedea848623c49a88172a3968047fe8",
+        "url": "https://github.com/Thundbirdok/3DVoxelSandboxGame/blob/6a85d766147ca48f4a7e66e58ef5d61a59788874/README.md"
+      },
+      "id": "chunk",
+      "engine": "Unity C#",
+      "kind": "游戏",
+      "axis": "地形边界",
+      "observed": "编辑后写本地体素并检查 6 个面邻居，跨块时通知邻块更新，再请求本块更新。",
+      "check": "沿块边缘填一格，检查两侧通行与显示同步。",
+      "limit": "只看空间更新。二维版按四邻重算，不照用三维索引或资产。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Game/Assets/Scripts/Chunk.cs",
+          "lines": 352,
+          "sha256": "ae6cf66e9046b3e695bfc960fa781ad49b845201c688ab30bf255fe675aa292e",
+          "url": "https://github.com/Thundbirdok/3DVoxelSandboxGame/blob/6a85d766147ca48f4a7e66e58ef5d61a59788874/Game/Assets/Scripts/Chunk.cs",
+          "ranges": "202-235",
+          "links": [
+            "https://github.com/Thundbirdok/3DVoxelSandboxGame/blob/6a85d766147ca48f4a7e66e58ef5d61a59788874/Game/Assets/Scripts/Chunk.cs#L202-L235"
+          ]
+        }
+      ],
+      "level": "B"
+    },
+    {
+      "source": "Albizu189/eco-masters",
+      "owner": "Albizu189",
+      "version": "3fc96d3f4d21d8037df5279065f0edbd2eef741d",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "1bd6074afb759bdc3cf11fa6c0999cfe62be0e5fa546e63d0b40233bf0afcf1e",
+          "url": "https://github.com/Albizu189/eco-masters/blob/3fc96d3f4d21d8037df5279065f0edbd2eef741d/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 90,
+        "sha256": "fab96e42c4a3e025c76a1a18e2e8082bb6ef5f7c967c9d6a39c6c3dfec24c6b5",
+        "url": "https://github.com/Albizu189/eco-masters/blob/3fc96d3f4d21d8037df5279065f0edbd2eef741d/README.md"
+      },
+      "id": "water",
+      "engine": "Godot GDScript",
+      "kind": "游戏",
+      "axis": "河网跨度",
+      "observed": "六邻接，从各水格广搜，按最远最短距离加 1 算长度。长度 3 与 5 分别映射 5 与 11 分。",
+      "check": "在一条河的中点添短支流，验证总格数增加但跨度可以不变。",
+      "limit": "实验用四邻。跨度、湿地面积和围合是三种不同的目标。",
+      "files": [
+        {
+          "http": 200,
+          "path": "scripts/rules.gd",
+          "lines": 313,
+          "sha256": "f77b19ea82582b8111c82b3c4a2f5747e617717bbfe028e1780922a093a03605",
+          "url": "https://github.com/Albizu189/eco-masters/blob/3fc96d3f4d21d8037df5279065f0edbd2eef741d/scripts/rules.gd",
+          "ranges": "5-6,178-201",
+          "links": [
+            "https://github.com/Albizu189/eco-masters/blob/3fc96d3f4d21d8037df5279065f0edbd2eef741d/scripts/rules.gd#L5-L6",
+            "https://github.com/Albizu189/eco-masters/blob/3fc96d3f4d21d8037df5279065f0edbd2eef741d/scripts/rules.gd#L178-L201"
+          ]
+        }
+      ],
+      "level": "B"
+    },
+    {
+      "source": "karak/sim-bio",
+      "owner": "karak",
+      "version": "0d57eb062595eec4a345bd3a25f76541830d27fa",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "6331ac98ec868cf18926dc49c8197fee66a054a58551143e1feae0013a7c76cc",
+          "url": "https://github.com/karak/sim-bio/blob/0d57eb062595eec4a345bd3a25f76541830d27fa/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 169,
+        "sha256": "18dee26b0e36487dbe33897f8badcbc2323a322122033bc13c511ec10661e898",
+        "url": "https://github.com/karak/sim-bio/blob/0d57eb062595eec4a345bd3a25f76541830d27fa/README.md"
+      },
+      "id": "shade",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "植被耦合",
+      "observed": "遮蔽读取其他物种的密度快照，各倍率的下限为 0，增长扣活力，枯落回补可选的凋落物池。",
+      "check": "交换两格遍历顺序，要求同一代遮蔽输入保持相同。",
+      "limit": "只确认遮蔽读快照，无证据表明所有生态量都同步。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/simulation/vegetation.ts",
+          "lines": 127,
+          "sha256": "9051868f327168df31a65617af1a0b893bc30e4d10e02e6c2ffb4724f16634e8",
+          "url": "https://github.com/karak/sim-bio/blob/0d57eb062595eec4a345bd3a25f76541830d27fa/src/simulation/vegetation.ts",
+          "ranges": "68-94",
+          "links": [
+            "https://github.com/karak/sim-bio/blob/0d57eb062595eec4a345bd3a25f76541830d27fa/src/simulation/vegetation.ts#L68-L94"
+          ]
+        }
+      ],
+      "level": "B"
+    },
+    {
+      "source": "AlexDaProgrammer/cellarium",
+      "owner": "AlexDaProgrammer",
+      "version": "b26a529b227be7eb040aaf1fb7fb6f3b4a4209ee",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "9b2f7bb7c33b68f7eb06fe34cf1e17324c831559fbc69c9ef65b2cdb4953bdff",
+          "url": "https://github.com/AlexDaProgrammer/cellarium/blob/b26a529b227be7eb040aaf1fb7fb6f3b4a4209ee/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 234,
+        "sha256": "95ceb3b84a7954ee36d2098a2c4e3d84cab47ee1f5f33f00d3c8d6d28d9add38",
+        "url": "https://github.com/AlexDaProgrammer/cellarium/blob/b26a529b227be7eb040aaf1fb7fb6f3b4a4209ee/README.md"
+      },
+      "id": "cells",
+      "engine": "Web TS",
+      "kind": "模拟工具",
+      "axis": "邻域阈值",
+      "observed": "邻居阈值四舍五入后限定 1 至 8，默认 3。跨阈值可转成另一物种或清空。",
+      "check": "同等密度只改转化方式，比较次代空格而非只看当代变化总量。",
+      "limit": "八邻阈值不能直接移入四邻林地。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/core/ecosystem.ts",
+          "lines": 424,
+          "sha256": "4ef7df3cfeabf6c548f08fd9896aa8275d3174e762b8d097ab2083c1dce5f006",
+          "url": "https://github.com/AlexDaProgrammer/cellarium/blob/b26a529b227be7eb040aaf1fb7fb6f3b4a4209ee/src/core/ecosystem.ts",
+          "ranges": "117-118,141,266-291",
+          "links": [
+            "https://github.com/AlexDaProgrammer/cellarium/blob/b26a529b227be7eb040aaf1fb7fb6f3b4a4209ee/src/core/ecosystem.ts#L117-L118",
+            "https://github.com/AlexDaProgrammer/cellarium/blob/b26a529b227be7eb040aaf1fb7fb6f3b4a4209ee/src/core/ecosystem.ts#L141",
+            "https://github.com/AlexDaProgrammer/cellarium/blob/b26a529b227be7eb040aaf1fb7fb6f3b4a4209ee/src/core/ecosystem.ts#L266-L291"
+          ]
+        }
+      ],
+      "level": "B"
+    },
+    {
+      "source": "zernonia/hivebound",
+      "owner": "zernonia",
+      "version": "be10166e44f3d89db922ebb90671c10b89cd3e62",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "d142469487ccfd1046cbf1fd1ba76605f6cdf679ac8543a560edab7705f6618a",
+          "url": "https://github.com/zernonia/hivebound/blob/be10166e44f3d89db922ebb90671c10b89cd3e62/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 210,
+        "sha256": "f749d96c8450a304f0cb009898435e9dafbb90783eda1b33f7b9c1ae72f4d10b",
+        "url": "https://github.com/zernonia/hivebound/blob/be10166e44f3d89db922ebb90671c10b89cd3e62/README.md"
+      },
+      "id": "hive",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "混合货仓与转产",
+      "observed": "各原料共享背包上限。单批毫秒数按基础秒数乘 1000，再除以含在岗工人的速率因子。外出者不计。",
+      "check": "装混合物到边界，工人外出与归岗各测一次批时。",
+      "limit": "只说明容量判据和批时，不能据此断言在途自动卸货。",
+      "files": [
+        {
+          "http": 200,
+          "path": "app/stores/hive.ts",
+          "lines": 540,
+          "sha256": "285bc7e389b3769e7cba97f0840ff15e2575fef7fc3d0009f3f3a1ad2fe220d2",
+          "url": "https://github.com/zernonia/hivebound/blob/be10166e44f3d89db922ebb90671c10b89cd3e62/app/stores/hive.ts",
+          "ranges": "112-120,426-437",
+          "links": [
+            "https://github.com/zernonia/hivebound/blob/be10166e44f3d89db922ebb90671c10b89cd3e62/app/stores/hive.ts#L112-L120",
+            "https://github.com/zernonia/hivebound/blob/be10166e44f3d89db922ebb90671c10b89cd3e62/app/stores/hive.ts#L426-L437"
+          ]
+        }
+      ],
+      "level": "B"
+    },
+    {
+      "source": "Deseteral/cargo-trek",
+      "owner": "Deseteral",
+      "version": "027de278a4642076a988c408ff79c8d881bff925",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 9,
+          "sha256": "3fa48adc770a7e69dc66c9dd45fad4b0837a2615704294745f91e3ec957b671f",
+          "url": "https://github.com/Deseteral/cargo-trek/blob/027de278a4642076a988c408ff79c8d881bff925/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 41,
+        "sha256": "f2857205d4e07ff644762d9e447398e47e1c7c906f504d1f2b861eb426a78c96",
+        "url": "https://github.com/Deseteral/cargo-trek/blob/027de278a4642076a988c408ff79c8d881bff925/README.md"
+      },
+      "id": "truck",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "道路收益",
+      "observed": "道路倍率 2，行进向量按地表倍率放大，每次有效驱动耗电为 0.1 或 0.04 除以倍率。",
+      "check": "同调用次数下，普通模式走倍率 2 的路，单次耗电 0.05。按相同距离复验，分清两种口径。",
+      "limit": "按调用扣电，不能写成每秒或每米。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/truck.ts",
+          "lines": 104,
+          "sha256": "7a0aa714cf28d161fe68238eb31d451281e669ea7d9edf430d551f3b680cfc38",
+          "url": "https://github.com/Deseteral/cargo-trek/blob/027de278a4642076a988c408ff79c8d881bff925/src/game/truck.ts",
+          "ranges": "35-68",
+          "links": [
+            "https://github.com/Deseteral/cargo-trek/blob/027de278a4642076a988c408ff79c8d881bff925/src/game/truck.ts#L35-L68"
+          ]
+        }
+      ],
+      "level": "B"
+    },
+    {
+      "source": "AksharP5/pocket-orbit",
+      "owner": "AksharP5",
+      "version": "0e038b67f3cb5b472f0f4b3752f4da189ae6a735",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "1f9b29bca45562ceb744891478e2dac179a2e3bd1ec5c5d5420abaff8c738eca",
+          "url": "https://github.com/AksharP5/pocket-orbit/blob/0e038b67f3cb5b472f0f4b3752f4da189ae6a735/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 188,
+        "sha256": "47717dbce27d22c36ef82e5b0f254f2f89e7895a9fce64a99f842b6a0e167595",
+        "url": "https://github.com/AksharP5/pocket-orbit/blob/0e038b67f3cb5b472f0f4b3752f4da189ae6a735/README.md"
+      },
+      "id": "orbit",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "抵达判据",
+      "observed": "目标星接触还需速度不大于关卡阈值，未配置时用游戏内部速度 330，过快会失败。",
+      "check": "分别以默认上限和上限加 1 触达，看是否相反。",
+      "limit": "没有换算成真实米每秒。潜运实验用余量与位置双条件，未移植轨道。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/game/rules.ts",
+          "lines": 367,
+          "sha256": "a87a7d1e5773dddf9ca8cdea67c9339ff9804d4a8990e1ce4a29d0f39dbb43fc",
+          "url": "https://github.com/AksharP5/pocket-orbit/blob/0e038b67f3cb5b472f0f4b3752f4da189ae6a735/src/game/rules.ts",
+          "ranges": "252-284",
+          "links": [
+            "https://github.com/AksharP5/pocket-orbit/blob/0e038b67f3cb5b472f0f4b3752f4da189ae6a735/src/game/rules.ts#L252-L284"
+          ]
+        }
+      ],
+      "level": "B"
+    },
+    {
+      "source": "Kiril-P/floating-island-factory",
+      "owner": "Kiril-P",
+      "version": "4a94a53cd193c9cef33f638c32d68d12a968d7ef",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "d7cfa522e8b7c4416637edba8414119149a7409b7c0abd16adf6080c9f8a9d33",
+          "url": "https://github.com/Kiril-P/floating-island-factory/blob/4a94a53cd193c9cef33f638c32d68d12a968d7ef/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 33,
+        "sha256": "d5b680f030c6f98035828c2b23fa922855c1eed76bae61c260e443f3180fd6c9",
+        "url": "https://github.com/Kiril-P/floating-island-factory/blob/4a94a53cd193c9cef33f638c32d68d12a968d7ef/README.md"
+      },
+      "id": "factory",
+      "engine": "Web TS",
+      "kind": "游戏",
+      "axis": "缺料与进度",
+      "observed": "分片推进，暂停或不足料则不推进，已存进度保留。达到周期后每批重新查料、扣料与入库。",
+      "check": "半批断供，恢复后再做半批，仅有一次产出。连续够两批时间但一批料不能多领。",
+      "limit": "以周期比例作单位。实验改成整数工序，不移植物流。",
+      "files": [
+        {
+          "http": 200,
+          "path": "src/simulation.ts",
+          "lines": 151,
+          "sha256": "db26623296e6deafc5a42e1410e48742462c75689daeb4d26b5b5019bb0ae28a",
+          "url": "https://github.com/Kiril-P/floating-island-factory/blob/4a94a53cd193c9cef33f638c32d68d12a968d7ef/src/simulation.ts",
+          "ranges": "99-108",
+          "links": [
+            "https://github.com/Kiril-P/floating-island-factory/blob/4a94a53cd193c9cef33f638c32d68d12a968d7ef/src/simulation.ts#L99-L108"
+          ]
+        }
+      ],
+      "level": "B"
+    },
+    {
+      "source": "straker/terraform",
+      "owner": "straker",
+      "version": "01de149d380b28229136e44a2e2e15fdf85c8938",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "9583915109b2add493491b4ac1731205a5cf0a9ead792f639a8fd68c6082167b",
+          "url": "https://github.com/straker/terraform/blob/01de149d380b28229136e44a2e2e15fdf85c8938/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 9,
+        "sha256": "656c579c7832b50444fea7f4524d5bf8a62fa54116b3002a5a28f1bf0d11fb3b",
+        "url": "https://github.com/straker/terraform/blob/01de149d380b28229136e44a2e2e15fdf85c8938/README.md"
+      },
+      "id": "soil",
+      "engine": "Web JS",
+      "kind": "游戏",
+      "axis": "土地收益递减",
+      "observed": "适居分按目标配比截开。超额部分的实际系数是 0.3，和旁注的三分之一不同。",
+      "check": "超目标 10 格且单格权重 1，实际增量应为 3。",
+      "limit": "只研究评分。不取音乐与原关卡。",
+      "files": [
+        {
+          "http": 200,
+          "path": "js/game.js",
+          "lines": 532,
+          "sha256": "9dbeaf0772a8c9b37046ddfa4483ba3b221c4ff59bbb06e4eda3e570a81c3f8a",
+          "url": "https://github.com/straker/terraform/blob/01de149d380b28229136e44a2e2e15fdf85c8938/js/game.js",
+          "ranges": "484-499",
+          "links": [
+            "https://github.com/straker/terraform/blob/01de149d380b28229136e44a2e2e15fdf85c8938/js/game.js#L484-L499"
+          ]
+        }
+      ],
+      "level": "B"
+    },
+    {
+      "source": "ArtemIyX/VoxelLandUnreal",
+      "owner": "ArtemIyX",
+      "version": "441e7fe80ed8771a03c75f0373639c7562e99401",
+      "license": {
+        "code": "MIT",
+        "evidence": {
+          "http": 200,
+          "path": "LICENSE",
+          "lines": 21,
+          "sha256": "e6b2fa6f820891b85dc7c7e0ad950802e3cf13650408723be0db4697e0fc8e93",
+          "url": "https://github.com/ArtemIyX/VoxelLandUnreal/blob/441e7fe80ed8771a03c75f0373639c7562e99401/LICENSE"
+        }
+      },
+      "overview": {
+        "http": 200,
+        "path": "README.md",
+        "lines": 91,
+        "sha256": "78966e82a6e4989f5ffbd72fd5f425834388b37efe5a5a4d0d4f74a0abbd6a71",
+        "url": "https://github.com/ArtemIyX/VoxelLandUnreal/blob/441e7fe80ed8771a03c75f0373639c7562e99401/README.md"
+      },
+      "id": "voxel",
+      "engine": "Unreal 5.7 C++",
+      "kind": "引擎插件",
+      "axis": "地形参数校验",
+      "observed": "图参数声明和覆盖项各自超过 128 会被拒绝。区间、非有限浮点、越限默认值进入校验。",
+      "check": "交换上下界或让默认值越界，在预览前返回错误，旧地图应保持。",
+      "limit": "只确认校验分支。上限不代表地形尺寸，无 UE 运行验证，未使用引擎内容。",
+      "files": [
+        {
+          "http": 200,
+          "path": "Source/VoxelLand/Private/World/Terrain/Controls/VoxelLandOverrideValidation.cpp",
+          "lines": 213,
+          "sha256": "e4379339dae81776417b9e4088201e85f75bb7993c19964a7984ed4684db5119",
+          "url": "https://github.com/ArtemIyX/VoxelLandUnreal/blob/441e7fe80ed8771a03c75f0373639c7562e99401/Source/VoxelLand/Private/World/Terrain/Controls/VoxelLandOverrideValidation.cpp",
+          "ranges": "7-12,35-44",
+          "links": [
+            "https://github.com/ArtemIyX/VoxelLandUnreal/blob/441e7fe80ed8771a03c75f0373639c7562e99401/Source/VoxelLand/Private/World/Terrain/Controls/VoxelLandOverrideValidation.cpp#L7-L12",
+            "https://github.com/ArtemIyX/VoxelLandUnreal/blob/441e7fe80ed8771a03c75f0373639c7562e99401/Source/VoxelLand/Private/World/Terrain/Controls/VoxelLandOverrideValidation.cpp#L35-L44"
+          ]
+        }
+      ],
+      "level": "B"
+    }
+  ]
+}

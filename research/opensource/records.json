@@ -1,0 +1,2283 @@
+{
+  "schemaVersion": 1,
+  "checked": "2026-12-14",
+  "base": "6c57f04",
+  "scope": "仅公开文本静态核对。未运行上游，未取用代码与素材。深读只表示有固定实现与网页建议。其余为研究线索。",
+  "method": {
+    "github": "匿名 API 返回 403 限流，改读公开 HTML 默认分支 currentOid，按 40 位提交读取 raw 文本。哈希覆盖响应原始字节。",
+    "x": "普通页未取得可核正文。公开检索及索引发现帖号，X 官方 oEmbed 读取可见段落。仅保存摘要和段落哈希。短链单独记录首次跳转。",
+    "queries": [
+      "site:x.com \"open source\" \"vibe coded\" game racing webgl github three.js",
+      "site:x.com 小游戏 开源 vibe coding github three.js 赛车 游戏",
+      "site:x.com \"github.com\" \"game feel\" platformer \"open source\"",
+      "site:x.com 开源 游戏 手感 github \"WebGL\"",
+      "\"twitter.com/MaddyThorson/status\" game feel platformer coyote time",
+      "\"x.com/bruno_simon/status\" portfolio open source github threejs",
+      "\"pixelfx\" \"patch-gg\" 发布 244 \"x.com\" github 像素特效",
+      "\"WebGL\" \"x.com\" \"open-sourced\" \"github.com\" demo project Three.js car game"
+    ],
+    "discovery": [
+      "https://github.com/theolundqvist/frontier-games/blob/main/data/games.yaml",
+      "https://news.ycombinator.com/item?id=46206531"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "grace",
+      "title": "Ultimate-2D-Controller",
+      "system": "Unity 独立",
+      "focus": "离沿起跳和提前按跳分开计时",
+      "source": "Matthew-J-Spencer/Ultimate-2D-Controller",
+      "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller",
+      "version": "31b4ee189ed3e0e7ff85ce09db276bda96903d3e",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/LICENSE",
+          "http": 200,
+          "sha256": "0d1d09bc19433fd28e242a52f757d8d99ba538061ec47660d5c9531014b19ca8",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Scripts/ScriptableStats.cs",
+          "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/ScriptableStats.cs",
+          "http": 200,
+          "sha256": "54d0be19f41d83a09b977689d9e0331cfdf1073f678a69aff73adc77463f8882",
+          "lines": 56,
+          "ranges": "38-54",
+          "anchors": [
+            "#L38-L54"
+          ]
+        },
+        {
+          "path": "Scripts/PlayerController.cs",
+          "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/PlayerController.cs",
+          "http": 200,
+          "sha256": "875f105384e58c2efdd39f9c1c141679f7501da4d69a05cbc2e373c1a640b305",
+          "lines": 212,
+          "ranges": "43,98-109,127-148,180-182",
+          "anchors": [
+            "#L43",
+            "#L98-L109",
+            "#L127-L148",
+            "#L180-L182"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "edge-jump"
+      ]
+    },
+    {
+      "id": "jump",
+      "title": "godot-demo-projects",
+      "system": "Godot 官方",
+      "focus": "松手截短跳跃，空中第二跳消耗独立资格",
+      "source": "godotengine/godot-demo-projects",
+      "url": "https://github.com/godotengine/godot-demo-projects",
+      "version": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "本条仅 2d/platformer。README 另列配乐，未逐件核对音画。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/LICENSE.md",
+          "http": 200,
+          "sha256": "0339177149b474f7ff676d32218ecb3a8f2538955610023c3769763720d09e4c",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "2d/platformer/player/player.gd",
+          "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/platformer/player/player.gd",
+          "http": 200,
+          "sha256": "48820dec4ffa62fc0432f891bad027b81d0e4d8f8cb5fdb50fb3ca58f95031c9",
+          "lines": 88,
+          "ranges": "7-11,27-48,78-88",
+          "anchors": [
+            "#L7-L11",
+            "#L27-L48",
+            "#L78-L88"
+          ]
+        },
+        {
+          "path": "2d/platformer/README.md",
+          "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/platformer/README.md",
+          "http": 200,
+          "sha256": "0bea2336f460e14c14c9c27991e893d0406272d140ffdc3e0c7c497ad286b681",
+          "lines": 45,
+          "ranges": "39-45",
+          "anchors": [
+            "#L39-L45"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "jump-cut"
+      ]
+    },
+    {
+      "id": "run",
+      "title": "javascript-tiny-platformer",
+      "system": "HTML5",
+      "focus": "起跑慢、刹停快，离地时保留惯性",
+      "source": "jakesgordon/javascript-tiny-platformer",
+      "url": "https://github.com/jakesgordon/javascript-tiny-platformer",
+      "version": "50cbd06c410efe768b7c76f4458387a194130339",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/jakesgordon/javascript-tiny-platformer/blob/50cbd06c410efe768b7c76f4458387a194130339/LICENSE",
+          "http": 200,
+          "sha256": "127d037a038179131264d54a0cd2d49419d824a4545d2337a3d208dd5be05295",
+          "lines": 20
+        }
+      },
+      "files": [
+        {
+          "path": "platformer.js",
+          "url": "https://github.com/jakesgordon/javascript-tiny-platformer/blob/50cbd06c410efe768b7c76f4458387a194130339/platformer.js",
+          "http": 200,
+          "sha256": "c67966aae382f2e87fca56d864a252a01f80434b9028b18886a7eb3b932671e4",
+          "lines": 384,
+          "ranges": "53-58,149-177,336-341",
+          "anchors": [
+            "#L53-L58",
+            "#L149-L177",
+            "#L336-L341"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "run-stop"
+      ]
+    },
+    {
+      "id": "ledge",
+      "title": "Foothold-Core",
+      "system": "Unreal 社区",
+      "focus": "挂边、横挪、攀上、松手冷却四种状态",
+      "source": "gregorik/Foothold-Core",
+      "url": "https://github.com/gregorik/Foothold-Core",
+      "version": "2a8577c9b411c5a402558c5aa317b2167e5f5dca",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "仅 Core 0.1.1，UE 5.8 beta。引擎、Pro 和动画另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/gregorik/Foothold-Core/blob/2a8577c9b411c5a402558c5aa317b2167e5f5dca/LICENSE",
+          "http": 200,
+          "sha256": "81a18c9d9c2c829d782fa19b1ffd9b5718f76d4b69cfd98cd26025003168c3c5",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Source/Foothold/Public/Modes/FootholdLedgeHangMode.h",
+          "url": "https://github.com/gregorik/Foothold-Core/blob/2a8577c9b411c5a402558c5aa317b2167e5f5dca/Source/Foothold/Public/Modes/FootholdLedgeHangMode.h",
+          "http": 200,
+          "sha256": "370cf0b1c284fd9de95b7007add2fd66d1fa503746742227919d496c00d8cc05",
+          "lines": 72,
+          "ranges": "30-52",
+          "anchors": [
+            "#L30-L52"
+          ]
+        },
+        {
+          "path": "Source/Foothold/Private/Modes/FootholdLedgeHangMode.cpp",
+          "url": "https://github.com/gregorik/Foothold-Core/blob/2a8577c9b411c5a402558c5aa317b2167e5f5dca/Source/Foothold/Private/Modes/FootholdLedgeHangMode.cpp",
+          "http": 200,
+          "sha256": "3d7d568466cadbbbe62632963cb10ddb78fb36bdef96ddc3d94560891e52a997",
+          "lines": 216,
+          "ranges": "85-89,142-155,174-189,203-215",
+          "anchors": [
+            "#L85-L89",
+            "#L142-L155",
+            "#L174-L189",
+            "#L203-L215"
+          ]
+        },
+        {
+          "path": "FootholdCore.uplugin",
+          "url": "https://github.com/gregorik/Foothold-Core/blob/2a8577c9b411c5a402558c5aa317b2167e5f5dca/FootholdCore.uplugin",
+          "http": 200,
+          "sha256": "badac53d41e3c2673e20fe2d1c29cf0fcbe87a0521d57a090dfbe11984b8e58f",
+          "lines": 25,
+          "ranges": "4,13-15",
+          "anchors": [
+            "#L4",
+            "#L13-L15"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "hang"
+      ]
+    },
+    {
+      "id": "drift",
+      "title": "UniKart",
+      "system": "Unity 独立",
+      "focus": "转弯时进入漂移，降低侧向抓地并锁方向",
+      "source": "eviltwo/UniKart",
+      "url": "https://github.com/eviltwo/UniKart",
+      "version": "619b3ec92cfe0b77c4571b0f70bf133c5af1b399",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "车模及道路套件另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/eviltwo/UniKart/blob/619b3ec92cfe0b77c4571b0f70bf133c5af1b399/LICENSE",
+          "http": 200,
+          "sha256": "303f4b91d04822011a58c84dd7e1f6f9d4ccbb713e3566aa467389a378b7b165",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "UniKart/Assets/UniKart/Scripts/Runtime/Kart.cs",
+          "url": "https://github.com/eviltwo/UniKart/blob/619b3ec92cfe0b77c4571b0f70bf133c5af1b399/UniKart/Assets/UniKart/Scripts/Runtime/Kart.cs",
+          "http": 200,
+          "sha256": "98aa6be4db69921dcc93f4780f19fd752cf45f42ae2d81af9d03180dde5efbef",
+          "lines": 412,
+          "ranges": "20-38,147-166,180-219",
+          "anchors": [
+            "#L20-L38",
+            "#L147-L166",
+            "#L180-L219"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/eviltwo/UniKart/blob/619b3ec92cfe0b77c4571b0f70bf133c5af1b399/README.md",
+          "http": 200,
+          "sha256": "85873fe50387138828f07c78fa3b98cf5d47cb8b38aef04b610c1a8c7da6aa30",
+          "lines": 34,
+          "ranges": "1-10",
+          "anchors": [
+            "#L1-L10"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "kart-slide"
+      ]
+    },
+    {
+      "id": "racer",
+      "title": "javascript-racer",
+      "system": "HTML5",
+      "focus": "过弯外推、冲出路肩后丢速",
+      "source": "jakesgordon/javascript-racer",
+      "url": "https://github.com/jakesgordon/javascript-racer",
+      "version": "3e8a060b5900755db27f899612a74a77427c853e",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "README 99–111 明示音乐仅限该项目，借用的精灵图排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/jakesgordon/javascript-racer/blob/3e8a060b5900755db27f899612a74a77427c853e/LICENSE",
+          "http": 200,
+          "sha256": "ae8effccf4eb09d2abc39d9e5b087bc728c6147292f5139fce75a02b99ae4294",
+          "lines": 22
+        }
+      },
+      "files": [
+        {
+          "path": "v4.final.html",
+          "url": "https://github.com/jakesgordon/javascript-racer/blob/3e8a060b5900755db27f899612a74a77427c853e/v4.final.html",
+          "http": 200,
+          "sha256": "a70be3caa7eb4fece5ea5ac8c9f6b873ceaba788e142fb909a2c47b8e9db2535",
+          "lines": 688,
+          "ranges": "93-98,127-132,158-184",
+          "anchors": [
+            "#L93-L98",
+            "#L127-L132",
+            "#L158-L184"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/jakesgordon/javascript-racer/blob/3e8a060b5900755db27f899612a74a77427c853e/README.md",
+          "http": 200,
+          "sha256": "7c7abfb637207da833a39adc63c83562b62c7b167937a2dc7c77cea105d5a2ca",
+          "lines": 111,
+          "ranges": "99-111",
+          "anchors": [
+            "#L99-L111"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "shoulder"
+      ]
+    },
+    {
+      "id": "folio",
+      "title": "folio-2025",
+      "system": "Three.js",
+      "focus": "反向油门先制动，随焦点速度拉远镜头",
+      "source": "brunosimon/folio-2025",
+      "url": "https://github.com/brunosimon/folio-2025",
+      "version": "70764a94756cc4de564e493c8ba46c4b5fe03ed1",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "只研究驾驶与镜头。作品内容、标志、音画未授权引入。",
+        "evidence": {
+          "path": "license.md",
+          "url": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/license.md",
+          "http": 200,
+          "sha256": "fda1c3e29d000f6ab28bf60a438ab759e1bc2efce7642254f7f0dc8b2e0ba5d3",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "sources/Game/Physics/PhysicsVehicle.js",
+          "url": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/sources/Game/Physics/PhysicsVehicle.js",
+          "http": 200,
+          "sha256": "cf3256438ebc8230bd190799a058542e9b5d9d4c0b87af287d3bbbbbc42b847d",
+          "lines": 591,
+          "ranges": "14-21,460-494,526-531",
+          "anchors": [
+            "#L14-L21",
+            "#L460-L494",
+            "#L526-L531"
+          ]
+        },
+        {
+          "path": "sources/Game/View.js",
+          "url": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/sources/Game/View.js",
+          "http": 200,
+          "sha256": "544c4df04fab339b5ade5fb5487f5f8108928c9e178571de141280b52cd155eb",
+          "lines": 789,
+          "ranges": "287-291,679-708",
+          "anchors": [
+            "#L287-L291",
+            "#L679-L708"
+          ]
+        },
+        {
+          "path": "sources/Game/Ticker.js",
+          "url": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/sources/Game/Ticker.js",
+          "http": 200,
+          "sha256": "1cf6fe4d9cddc059fd609d22e29c33204db1b7eb704c5a22b1e87f0b82225499",
+          "lines": 72,
+          "ranges": "13-16,30-35",
+          "anchors": [
+            "#L13-L16",
+            "#L30-L35"
+          ]
+        },
+        {
+          "path": "sources/index.html",
+          "url": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/sources/index.html",
+          "http": 200,
+          "sha256": "3f135efcdaaa35e1464534092d0602a1351609be5b104194897bef3fc6812d4f",
+          "lines": 891,
+          "ranges": "1-30",
+          "anchors": [
+            "#L1-L30"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "brake",
+        "pullback"
+      ]
+    },
+    {
+      "id": "boat",
+      "title": "BoatAttack",
+      "system": "Unity 官方",
+      "focus": "推进器离水时停止推进和转向",
+      "source": "Unity-Technologies/BoatAttack",
+      "url": "https://github.com/Unity-Technologies/BoatAttack",
+      "version": "6acf5f773a440030489cb5e2b3c009fb5fe1e8ce",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "Unity Companion License",
+        "assets": "引擎关联许可，独立网页只取规则思路，不取水面、船体或脚本。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/Unity-Technologies/BoatAttack/blob/6acf5f773a440030489cb5e2b3c009fb5fe1e8ce/LICENSE.md",
+          "http": 200,
+          "sha256": "afdf72c9db000993090eda9f2e53f3b7ff768b57e03080ee3e8b298ea1d3974d",
+          "lines": 5
+        },
+        "terms": "https://unity.com/legal/licenses/unity-companion-license"
+      },
+      "files": [
+        {
+          "path": "Assets/Scripts/Boat/Engine.cs",
+          "url": "https://github.com/Unity-Technologies/BoatAttack/blob/6acf5f773a440030489cb5e2b3c009fb5fe1e8ce/Assets/Scripts/Boat/Engine.cs",
+          "http": 200,
+          "sha256": "0358613708a3ab811cbdd898ae8117299cc4f11ddf75f118bf12f1c84133a384",
+          "lines": 106,
+          "ranges": "18-19,45-52,63-95",
+          "anchors": [
+            "#L18-L19",
+            "#L45-L52",
+            "#L63-L95"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "wet-drive"
+      ]
+    },
+    {
+      "id": "rc",
+      "title": "raycast-vehicle",
+      "system": "Three.js",
+      "focus": "接地与冷却共同决定车辆能否跳起",
+      "source": "icurtis1/raycast-vehicle",
+      "url": "https://github.com/icurtis1/raycast-vehicle",
+      "version": "f9d2457e94c18f71a8eca5884c68d943b6f1e9e5",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "GLB、音效和其他依赖另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/icurtis1/raycast-vehicle/blob/f9d2457e94c18f71a8eca5884c68d943b6f1e9e5/LICENSE",
+          "http": 200,
+          "sha256": "9bbe609dee9a7c096d64dee1a97eebf3464ba3b615071c3fdff010ed5c8855cd",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/Vehicle.js",
+          "url": "https://github.com/icurtis1/raycast-vehicle/blob/f9d2457e94c18f71a8eca5884c68d943b6f1e9e5/src/Vehicle.js",
+          "http": 200,
+          "sha256": "ab2b9e6e8fa1120006de63e4fc065f63089c3144a03b8730859234b513e07a61",
+          "lines": 1211,
+          "ranges": "36-49,777-816,825-843",
+          "anchors": [
+            "#L36-L49",
+            "#L777-L816",
+            "#L825-L843"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "wheel-hop"
+      ]
+    },
+    {
+      "id": "steer",
+      "title": "Sketchbook",
+      "system": "Three.js",
+      "focus": "速度上升后缩小正常转角，保留侧滑修正",
+      "source": "swift502/Sketchbook",
+      "url": "https://github.com/swift502/Sketchbook",
+      "version": "62f4b7986fd1ce1e4f91daba89ef032c20a6ce55",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/swift502/Sketchbook/blob/62f4b7986fd1ce1e4f91daba89ef032c20a6ce55/LICENSE",
+          "http": 200,
+          "sha256": "f9f0faf3551775a17e11b52d704130e28af652af54bab47b70b5a185693b005f",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/ts/vehicles/Car.ts",
+          "url": "https://github.com/swift502/Sketchbook/blob/62f4b7986fd1ce1e4f91daba89ef032c20a6ce55/src/ts/vehicles/Car.ts",
+          "http": 200,
+          "sha256": "aba9eb55616e39ee52b28d1caf482eb3bb9eb042be1e0e4ac014d2c5a84f761d",
+          "lines": 345,
+          "ranges": "63,138-141,188-189,236-254,280-286",
+          "anchors": [
+            "#L63",
+            "#L138-L141",
+            "#L188-L189",
+            "#L236-L254",
+            "#L280-L286"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "air",
+      "title": "three.js",
+      "system": "Three.js 官方",
+      "focus": "用子步降低穿透风险，空中转向弱于地面",
+      "source": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "version": "3aa5a9dd62b4f17087edbcc8a60a2477f12662d5",
+      "branch": "dev",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/mrdoob/three.js/blob/3aa5a9dd62b4f17087edbcc8a60a2477f12662d5/LICENSE",
+          "http": 200,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "examples/games_fps.html",
+          "url": "https://github.com/mrdoob/three.js/blob/3aa5a9dd62b4f17087edbcc8a60a2477f12662d5/examples/games_fps.html",
+          "http": 200,
+          "sha256": "693a33bedc395d5a5b3f9f08108c9d14df8604db30e3cdcf47ebbc501b399cc3",
+          "lines": 504,
+          "ranges": "90-95,232-243,383-414,479-489",
+          "anchors": [
+            "#L90-L95",
+            "#L232-L243",
+            "#L383-L414",
+            "#L479-L489"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "air-control"
+      ]
+    },
+    {
+      "id": "tick",
+      "title": "matter-js",
+      "system": "JS 物理",
+      "focus": "固定物理步长，限制卡顿后的回补",
+      "source": "liabru/matter-js",
+      "url": "https://github.com/liabru/matter-js",
+      "version": "b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/liabru/matter-js/blob/b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5/LICENSE",
+          "http": 200,
+          "sha256": "ed182087be5b26734aa6d4789743de3a97417950e8c1e3ff2e3d19c6462720d3",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/core/Runner.js",
+          "url": "https://github.com/liabru/matter-js/blob/b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5/src/core/Runner.js",
+          "http": 200,
+          "sha256": "9a1a11021e4e8dcaa6aec97c9a32af5e9263678452e78161ed34f7ad5f48c352",
+          "lines": 453,
+          "ranges": "25-48,137-179",
+          "anchors": [
+            "#L25-L48",
+            "#L137-L179"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "fixed-step"
+      ]
+    },
+    {
+      "id": "digger",
+      "title": "rot.js",
+      "system": "JS 关卡",
+      "focus": "房间与走廊长度约束，挖掘占比分母扣边界",
+      "source": "ondras/rot.js",
+      "url": "https://github.com/ondras/rot.js",
+      "version": "46782e248c2db9d379a5e4f13bb8323f18dff04b",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "BSD-3-Clause",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "license.txt",
+          "url": "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/license.txt",
+          "http": 200,
+          "sha256": "3631775a89d4c07e804baedcc91b61c01b55f50d5715168099d6daf61f67763b",
+          "lines": 25
+        }
+      },
+      "files": [
+        {
+          "path": "src/map/digger.ts",
+          "url": "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/map/digger.ts",
+          "http": 200,
+          "sha256": "393392589869a14d6a298f3c4bc9196744b9f4aca7f4687895e24a77107bc246",
+          "lines": 259,
+          "ranges": "39-43,66-107",
+          "anchors": [
+            "#L39-L43",
+            "#L66-L107"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "room-budget"
+      ]
+    },
+    {
+      "id": "reel",
+      "title": "tidewater",
+      "system": "WebGPU",
+      "focus": "张力控制、持仓上限、按唯一编号售出和扩容",
+      "source": "dgreenheck/tidewater",
+      "url": "https://github.com/dgreenheck/tidewater",
+      "version": "4811ba48d795197de5621985f404e765c0b7c0ef",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "CREDITS 分列部分 CC0 声音和模型、Apache/OFL 字体、Rocketbox 角色等，均排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/dgreenheck/tidewater/blob/4811ba48d795197de5621985f404e765c0b7c0ef/LICENSE",
+          "http": 200,
+          "sha256": "413204504456b6b29e99d565629023e9aeee5916907e41fe8ffe8549219348ec",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/game/CatchMinigame.js",
+          "url": "https://github.com/dgreenheck/tidewater/blob/4811ba48d795197de5621985f404e765c0b7c0ef/src/game/CatchMinigame.js",
+          "http": 200,
+          "sha256": "d1d0d6e4db854bdefa5a5b40a7a4ddc210ac52f8fd2396e1c8389cca0619a4d2",
+          "lines": 88,
+          "ranges": "27-32,58-80",
+          "anchors": [
+            "#L27-L32",
+            "#L58-L80"
+          ]
+        },
+        {
+          "path": "src/game/Gear.js",
+          "url": "https://github.com/dgreenheck/tidewater/blob/4811ba48d795197de5621985f404e765c0b7c0ef/src/game/Gear.js",
+          "http": 200,
+          "sha256": "e6f013e20ff37e7031bc6c83ffb80b590b786a6ba109093b579e0789825b4284",
+          "lines": 89,
+          "ranges": "25-29",
+          "anchors": [
+            "#L25-L29"
+          ]
+        },
+        {
+          "path": "src/game/GameState.js",
+          "url": "https://github.com/dgreenheck/tidewater/blob/4811ba48d795197de5621985f404e765c0b7c0ef/src/game/GameState.js",
+          "http": 200,
+          "sha256": "685f094a70be6b576ee2e8d50ff500922a494da27a60444d3915ec2cb91b0c4e",
+          "lines": 264,
+          "ranges": "48-101,126-136",
+          "anchors": [
+            "#L48-L101",
+            "#L126-L136"
+          ]
+        },
+        {
+          "path": "CREDITS.md",
+          "url": "https://github.com/dgreenheck/tidewater/blob/4811ba48d795197de5621985f404e765c0b7c0ef/CREDITS.md",
+          "http": 200,
+          "sha256": "49706aaa01bc73b678bed06aaa456e01924299e6ee109a5cdccd2e6a07fe5fcd",
+          "lines": 92,
+          "ranges": "3-66",
+          "anchors": [
+            "#L3-L66"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/dgreenheck/tidewater/blob/4811ba48d795197de5621985f404e765c0b7c0ef/README.md",
+          "http": 200,
+          "sha256": "0a5a26ad725bd653943b18bd435426d8f1c96eb3a8459d26f90e1a4a21856899",
+          "lines": 155,
+          "ranges": "1-10",
+          "anchors": [
+            "#L1-L10"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "tension",
+        "capacity"
+      ]
+    },
+    {
+      "id": "grow",
+      "title": "godot-farming",
+      "system": "Godot 独立",
+      "focus": "作物缺水与过熟分开，入库先于飞入动画",
+      "source": "dongyu-games/godot-farming",
+      "url": "https://github.com/dongyu-games/godot-farming",
+      "version": "3d4e81df40e7c21468b0b89f65d2f3964edf5384",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "GPL-3.0",
+        "assets": "README 45–50 列 PNG 为 CC BY-SA 4.0，编辑插件 MIT，声音待核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/dongyu-games/godot-farming/blob/3d4e81df40e7c21468b0b89f65d2f3964edf5384/LICENSE",
+          "http": 200,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "lines": 674
+        }
+      },
+      "files": [
+        {
+          "path": "prefabs/crop/crop.gd",
+          "url": "https://github.com/dongyu-games/godot-farming/blob/3d4e81df40e7c21468b0b89f65d2f3964edf5384/prefabs/crop/crop.gd",
+          "http": 200,
+          "sha256": "519696a8c6162a29f5a3ae76f81cfef02fb323b5a65eff4b620cb2a8237b7a8b",
+          "lines": 232,
+          "ranges": "5-11,73-102,152-185,225-232",
+          "anchors": [
+            "#L5-L11",
+            "#L73-L102",
+            "#L152-L185",
+            "#L225-L232"
+          ]
+        },
+        {
+          "path": "autoloads/game/game.gd",
+          "url": "https://github.com/dongyu-games/godot-farming/blob/3d4e81df40e7c21468b0b89f65d2f3964edf5384/autoloads/game/game.gd",
+          "http": 200,
+          "sha256": "a8557806e3bab78ef283bfaa060a3e2c77ac01d072b0839b530ca538bb95f9bb",
+          "lines": 831,
+          "ranges": "636-645",
+          "anchors": [
+            "#L636-L645"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/dongyu-games/godot-farming/blob/3d4e81df40e7c21468b0b89f65d2f3964edf5384/README.md",
+          "http": 200,
+          "sha256": "1521a5d4ed083f0ebfc7a694374b59eeeb897c8d3d303c77849b7829f44917e1",
+          "lines": 54,
+          "ranges": "27,45-50",
+          "anchors": [
+            "#L27",
+            "#L45-L50"
+          ]
+        },
+        {
+          "path": "LICENSE-assets.txt",
+          "url": "https://github.com/dongyu-games/godot-farming/blob/3d4e81df40e7c21468b0b89f65d2f3964edf5384/LICENSE-assets.txt",
+          "http": 200,
+          "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+          "lines": 427,
+          "ranges": "1-5",
+          "anchors": [
+            "#L1-L5"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "water"
+      ]
+    },
+    {
+      "id": "ripe",
+      "title": "farmsim",
+      "system": "HTML5",
+      "focus": "成熟时机和质量共同决定作物价格",
+      "source": "msakuta/farmsim",
+      "url": "https://github.com/msakuta/farmsim",
+      "version": "645d6d63e93512bc24bfb5af890c687f8caf4812",
+      "branch": "no-pixi",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/msakuta/farmsim/blob/645d6d63e93512bc24bfb5af890c687f8caf4812/LICENSE",
+          "http": 200,
+          "sha256": "54e889cc11bc67e37143613a9af282a4bfee8f3fb23b1cd27555603b26c84937",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "FarmGame.js",
+          "url": "https://github.com/msakuta/farmsim/blob/645d6d63e93512bc24bfb5af890c687f8caf4812/FarmGame.js",
+          "http": 200,
+          "sha256": "de3b6df8f8dcc6844d977addf4649180d65c2b2c6744445e048a6df7a3b7421c",
+          "lines": 605,
+          "ranges": "93-102,183-189,501-529",
+          "anchors": [
+            "#L93-L102",
+            "#L183-L189",
+            "#L501-L529"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "quality"
+      ]
+    },
+    {
+      "id": "craft",
+      "title": "open-project-1",
+      "system": "Unity 官方",
+      "focus": "配方持有和原料数量双检查，可复用工具保留",
+      "source": "UnityTechnologies/open-project-1",
+      "url": "https://github.com/UnityTechnologies/open-project-1",
+      "version": "608eac98df29cd97821a6115cd52dfb9027345b1",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "Apache-2.0",
+        "assets": "项目根许可，外部包、商标、画面与音频另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/UnityTechnologies/open-project-1/blob/608eac98df29cd97821a6115cd52dfb9027345b1/LICENSE",
+          "http": 200,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "lines": 201
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/UnityTechnologies/open-project-1/blob/608eac98df29cd97821a6115cd52dfb9027345b1/README.md",
+          "http": 200,
+          "sha256": "6ff3699ab8ebd5ae3e73476539cde31cd8b73c4f9568711d7504c5ded134ef2f",
+          "lines": 37,
+          "ranges": "1-15",
+          "anchors": [
+            "#L1-L15"
+          ]
+        },
+        {
+          "path": "UOP1_Project/Assets/Scripts/Inventory/InventoryManager.cs",
+          "url": "https://github.com/UnityTechnologies/open-project-1/blob/608eac98df29cd97821a6115cd52dfb9027345b1/UOP1_Project/Assets/Scripts/Inventory/InventoryManager.cs",
+          "http": 200,
+          "sha256": "9db73140c45f08efe49b36e5ca62909bd3b89717de69f320db597c43ef387560",
+          "lines": 112,
+          "ranges": "80-95",
+          "anchors": [
+            "#L80-L95"
+          ]
+        },
+        {
+          "path": "UOP1_Project/Assets/Scripts/Inventory/ItemStack.cs",
+          "url": "https://github.com/UnityTechnologies/open-project-1/blob/608eac98df29cd97821a6115cd52dfb9027345b1/UOP1_Project/Assets/Scripts/Inventory/ItemStack.cs",
+          "http": 200,
+          "sha256": "d006ade3b03ccd78b64c72b19a87871e6ef7c13feeda61767c05cad99af19edb",
+          "lines": 27,
+          "ranges": "11",
+          "anchors": [
+            "#L11"
+          ]
+        },
+        {
+          "path": "UOP1_Project/Assets/Scripts/Inventory/ScriptableObjects/InventorySO.cs",
+          "url": "https://github.com/UnityTechnologies/open-project-1/blob/608eac98df29cd97821a6115cd52dfb9027345b1/UOP1_Project/Assets/Scripts/Inventory/ScriptableObjects/InventorySO.cs",
+          "http": 200,
+          "sha256": "beb5de356865950134608e6dac812325b2c359d366711b3eaaa76cdfa9fdf595",
+          "lines": 124,
+          "ranges": "29-50,115-120",
+          "anchors": [
+            "#L29-L50",
+            "#L115-L120"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "process"
+      ]
+    },
+    {
+      "id": "route",
+      "title": "HarvestChain",
+      "system": "浏览器 WASM",
+      "focus": "货品加工倍率和运款回程延迟",
+      "source": "vithushanms/HarvestChain",
+      "url": "https://github.com/vithushanms/HarvestChain",
+      "version": "74c0d164bcfc60122b99766f8fbef5c5ce17e628",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "仅看 WAT 表与运输状态，未取构建产物。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/vithushanms/HarvestChain/blob/74c0d164bcfc60122b99766f8fbef5c5ce17e628/LICENSE",
+          "http": 200,
+          "sha256": "c13b0d23302f4f2926fda121d630a87aa5c705caae7c6f6af6605f38ec556168",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/03_balance.wat",
+          "url": "https://github.com/vithushanms/HarvestChain/blob/74c0d164bcfc60122b99766f8fbef5c5ce17e628/src/03_balance.wat",
+          "http": 200,
+          "sha256": "909b90ead288fcae2c87b47a0aeb7e88928c24b950176f790c614dd0c1e3ddaa",
+          "lines": 300,
+          "ranges": "179-184",
+          "anchors": [
+            "#L179-L184"
+          ]
+        },
+        {
+          "path": "src/13_pricing.wat",
+          "url": "https://github.com/vithushanms/HarvestChain/blob/74c0d164bcfc60122b99766f8fbef5c5ce17e628/src/13_pricing.wat",
+          "http": 200,
+          "sha256": "63b8395330fbec3bf4bf86d8df854450bd969f5c16a1c6beb06d48ab5f32e39f",
+          "lines": 121,
+          "ranges": "26-28",
+          "anchors": [
+            "#L26-L28"
+          ]
+        },
+        {
+          "path": "src/16_trucks.wat",
+          "url": "https://github.com/vithushanms/HarvestChain/blob/74c0d164bcfc60122b99766f8fbef5c5ce17e628/src/16_trucks.wat",
+          "http": 200,
+          "sha256": "eb90ea30f4aeb79fd78a29437fd3508e895d2742b9c6fd464752972ab1ae2237",
+          "lines": 352,
+          "ranges": "208-217,312-351",
+          "anchors": [
+            "#L208-L217",
+            "#L312-L351"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "freight-trip"
+      ]
+    },
+    {
+      "id": "shake",
+      "title": "phaser",
+      "system": "HTML5 Phaser",
+      "focus": "视口比例、缩放与震动幅度关联",
+      "source": "phaserjs/phaser",
+      "url": "https://github.com/phaserjs/phaser",
+      "version": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/LICENSE.md",
+          "http": 200,
+          "sha256": "c3a9ba7e38d4ef33dccf5fdd1046655c63df06714f84776118fe406f43db5cf2",
+          "lines": 20
+        }
+      },
+      "files": [
+        {
+          "path": "src/cameras/2d/effects/Shake.js",
+          "url": "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/cameras/2d/effects/Shake.js",
+          "http": 200,
+          "sha256": "da1fe4a4bec8e1fa21e7d1e5a6d45cb233f1d60e50299e90e070a5bc2c725351",
+          "lines": 314,
+          "ranges": "152-165,209,231-251,269",
+          "anchors": [
+            "#L152-L165",
+            "#L209",
+            "#L231-L251",
+            "#L269"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "view-shake"
+      ]
+    },
+    {
+      "id": "bump",
+      "title": "EZ-Camera-Shake-Unity",
+      "system": "Unity 独立",
+      "focus": "落地镜头冲量拥有独立渐入渐出",
+      "source": "andersonaddo/EZ-Camera-Shake-Unity",
+      "url": "https://github.com/andersonaddo/EZ-Camera-Shake-Unity",
+      "version": "d3189b9b347b50078b216efda6d9727cbb66e0c9",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/andersonaddo/EZ-Camera-Shake-Unity/blob/d3189b9b347b50078b216efda6d9727cbb66e0c9/LICENSE",
+          "http": 200,
+          "sha256": "57d8b0bcfaa6e6b9f406ea881d4fcc0949990fc249bce13d88cef32041733c31",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/EZ Camera Shake/Scripts/CameraShakePresets.cs",
+          "url": "https://github.com/andersonaddo/EZ-Camera-Shake-Unity/blob/d3189b9b347b50078b216efda6d9727cbb66e0c9/Assets/EZ%20Camera%20Shake/Scripts/CameraShakePresets.cs",
+          "http": 200,
+          "sha256": "6f2cc6b93082b04a2cdbe826eb1c1e0eda8e9932ed3ca161ae5e950e232a0c83",
+          "lines": 106,
+          "ranges": "11-18",
+          "anchors": [
+            "#L11-L18"
+          ]
+        },
+        {
+          "path": "Assets/EZ Camera Shake/Scripts/CameraShakeInstance.cs",
+          "url": "https://github.com/andersonaddo/EZ-Camera-Shake-Unity/blob/d3189b9b347b50078b216efda6d9727cbb66e0c9/Assets/EZ%20Camera%20Shake/Scripts/CameraShakeInstance.cs",
+          "http": 200,
+          "sha256": "687fb68e9ed8e74122b5012531f628a131c06bc0c332de4f91bfd9020e72d6bf",
+          "lines": 186,
+          "ranges": "43-58,84-104",
+          "anchors": [
+            "#L43-L58",
+            "#L84-L104"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "land"
+      ]
+    },
+    {
+      "id": "ahead",
+      "title": "2DPlatformer-Tutorial",
+      "system": "Unity 独立",
+      "focus": "焦点框越界再前看，松手不立即反向",
+      "source": "sebLague/2DPlatformer-Tutorial",
+      "url": "https://github.com/sebLague/2DPlatformer-Tutorial",
+      "version": "625ad074399d0a026f5c3f618daa39d5d1555d25",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/sebLague/2DPlatformer-Tutorial/blob/625ad074399d0a026f5c3f618daa39d5d1555d25/LICENSE",
+          "http": 200,
+          "sha256": "a45330036d3e07c999c4e19b119b3db96a97eb699f859dbca0b880a1ba0d2639",
+          "lines": 22
+        }
+      },
+      "files": [
+        {
+          "path": "Platformer E13/Assets/Scripts/CameraFollow.cs",
+          "url": "https://github.com/sebLague/2DPlatformer-Tutorial/blob/625ad074399d0a026f5c3f618daa39d5d1555d25/Platformer%20E13/Assets/Scripts/CameraFollow.cs",
+          "http": 200,
+          "sha256": "db3ca4ea2295f9ddb672fefb17d1d8d50a468df2e1cc7c227a382bc93cdde9d3",
+          "lines": 99,
+          "ranges": "8-11,24-51,66-97",
+          "anchors": [
+            "#L8-L11",
+            "#L24-L51",
+            "#L66-L97"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/sebLague/2DPlatformer-Tutorial/blob/625ad074399d0a026f5c3f618daa39d5d1555d25/README.md",
+          "http": 200,
+          "sha256": "86b488f1e7a55548e7860b91ad00892f8b7c3bcc802ab298eac34bf1721384ba",
+          "lines": 7,
+          "ranges": "1-4",
+          "anchors": [
+            "#L1-L4"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "look"
+      ]
+    },
+    {
+      "id": "evap",
+      "title": "lofi-valley-engine",
+      "system": "网页 TypeScript",
+      "focus": "空地先浇后种的有效期",
+      "source": "Leoocast/lofi-valley-engine",
+      "url": "https://github.com/Leoocast/lofi-valley-engine",
+      "version": "b7c4e62ffece0d19661fad236ce2f0e463004ac4",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Leoocast/lofi-valley-engine/blob/b7c4e62ffece0d19661fad236ce2f0e463004ac4/LICENSE",
+          "http": 200,
+          "sha256": "7ec32f4bf50ece6bf868b582804ee493763484fb59a1895d4636e6d5efda1588",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/engine/waterEvaporation.ts",
+          "url": "https://github.com/Leoocast/lofi-valley-engine/blob/b7c4e62ffece0d19661fad236ce2f0e463004ac4/src/engine/waterEvaporation.ts",
+          "http": 200,
+          "sha256": "ac51911ea51d8525f462134612b9d021b501cd21dd09643b862f30c21f813a4b",
+          "lines": 40,
+          "ranges": "7-39",
+          "anchors": [
+            "#L7-L39"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "dry-soil"
+      ]
+    },
+    {
+      "id": "light",
+      "title": "minetest_game",
+      "system": "Luanti 模组",
+      "focus": "发芽和生长分开，湿度与光照影响生长",
+      "source": "luanti-org/minetest_game",
+      "url": "https://github.com/luanti-org/minetest_game",
+      "version": "9e895af6e9feb98332fa1a778001442f5669bc20",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT（仅 farming 模组）",
+        "assets": "mods/farming/license.txt 分列纹理 CC BY 3.0 与 CC BY-SA 3.0。不能推及整个游戏。",
+        "evidence": {
+          "path": "mods/farming/license.txt",
+          "url": "https://github.com/luanti-org/minetest_game/blob/9e895af6e9feb98332fa1a778001442f5669bc20/mods/farming/license.txt",
+          "http": 200,
+          "sha256": "00bfbb0c36af3263451c8354ac31d7dcd00582a43709a10895017d7c4aa2b777",
+          "lines": 95,
+          "ranges": "1-7,29-36,65-67",
+          "anchors": [
+            "#L1-L7",
+            "#L29-L36",
+            "#L65-L67"
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "mods/farming/init.lua",
+          "url": "https://github.com/luanti-org/minetest_game/blob/9e895af6e9feb98332fa1a778001442f5669bc20/mods/farming/init.lua",
+          "http": 200,
+          "sha256": "a5ca496cd098f1d183a8c63b8877b3ff102c701e9d058c922452d69010362735",
+          "lines": 171,
+          "ranges": "21-58",
+          "anchors": [
+            "#L21-L58"
+          ]
+        },
+        {
+          "path": "mods/farming/api.lua",
+          "url": "https://github.com/luanti-org/minetest_game/blob/9e895af6e9feb98332fa1a778001442f5669bc20/mods/farming/api.lua",
+          "http": 200,
+          "sha256": "8b050f0b614e776292c6ba015d67279245e9cc70b6f15f043cad84e7db73f585",
+          "lines": 406,
+          "ranges": "192-255",
+          "anchors": [
+            "#L192-L255"
+          ]
+        },
+        {
+          "path": "mods/farming/license.txt",
+          "url": "https://github.com/luanti-org/minetest_game/blob/9e895af6e9feb98332fa1a778001442f5669bc20/mods/farming/license.txt",
+          "http": 200,
+          "sha256": "00bfbb0c36af3263451c8354ac31d7dcd00582a43709a10895017d7c4aa2b777",
+          "lines": 95,
+          "ranges": "1-7,29-36,65-67",
+          "anchors": [
+            "#L1-L7",
+            "#L29-L36",
+            "#L65-L67"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "sun"
+      ]
+    },
+    {
+      "id": "week",
+      "title": "Farm-Simulator-Game",
+      "system": "HTML5",
+      "focus": "周末按商品类别更新价格，保留两轮历史",
+      "source": "ErenElagz/Farm-Simulator-Game",
+      "url": "https://github.com/ErenElagz/Farm-Simulator-Game",
+      "version": "1b1964ddc642e28941fcfa5d2b8ab1f22d0eaf01",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "售卖附近表名需复核，暂只研究调价。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/ErenElagz/Farm-Simulator-Game/blob/1b1964ddc642e28941fcfa5d2b8ab1f22d0eaf01/LICENSE",
+          "http": 200,
+          "sha256": "4cbb35254a6acc954faa6c85f63841af3d779411fa4a07e50a704861887cdcc1",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/js/functions.js",
+          "url": "https://github.com/ErenElagz/Farm-Simulator-Game/blob/1b1964ddc642e28941fcfa5d2b8ab1f22d0eaf01/src/js/functions.js",
+          "http": 200,
+          "sha256": "12b54b55b2de4753fc7dde3e9d6901cec83ce905d323d6a49c02ca047f9fe4e5",
+          "lines": 268,
+          "ranges": "3-20,127-134,260-268",
+          "anchors": [
+            "#L3-L20",
+            "#L127-L134",
+            "#L260-L268"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "freight",
+      "title": "OpenTTD",
+      "system": "C++ 经营",
+      "focus": "货物老化周期影响延迟收入",
+      "source": "OpenTTD/OpenTTD",
+      "url": "https://github.com/OpenTTD/OpenTTD",
+      "version": "50b841db5f88ed47305e5d8b6c1770ed19dae58e",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "GPL-2.0",
+        "assets": "COPYING 及 README 指出第三方例外，图像音效包、原商业数据排除。",
+        "evidence": {
+          "path": "COPYING.md",
+          "url": "https://github.com/OpenTTD/OpenTTD/blob/50b841db5f88ed47305e5d8b6c1770ed19dae58e/COPYING.md",
+          "http": 200,
+          "sha256": "50ac792e113700dd23ecb25ed6f341eb383bed36cb8fd87aa164f4e44f2760b3",
+          "lines": 338
+        }
+      },
+      "files": [
+        {
+          "path": "src/economy.cpp",
+          "url": "https://github.com/OpenTTD/OpenTTD/blob/50b841db5f88ed47305e5d8b6c1770ed19dae58e/src/economy.cpp",
+          "http": 200,
+          "sha256": "43ccf37ca744d9cb2e5e5521b9ba3037f9503f3f403789a45c76a8d87ac9ab4e",
+          "lines": 2042,
+          "ranges": "942-1003",
+          "anchors": [
+            "#L942-L1003"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/OpenTTD/OpenTTD/blob/50b841db5f88ed47305e5d8b6c1770ed19dae58e/README.md",
+          "http": 200,
+          "sha256": "7b3ab2344bbc6b5276e2141b4472ee7f37d3d77286b8f663d782c91ffd0a0aa2",
+          "lines": 208,
+          "ranges": "68-88,172-204",
+          "anchors": [
+            "#L68-L88",
+            "#L172-L204"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "spring",
+      "title": "cannon-es",
+      "system": "JS 物理",
+      "focus": "将悬架压缩、回弹与轮胎打滑分开调试",
+      "source": "pmndrs/cannon-es",
+      "url": "https://github.com/pmndrs/cannon-es",
+      "version": "dd971c4a604acdbb211955382e7a80de1f31edfb",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/pmndrs/cannon-es/blob/dd971c4a604acdbb211955382e7a80de1f31edfb/LICENSE",
+          "http": 200,
+          "sha256": "4714d0272f50cb21fe46fe29333c7c600d3c85b5ebd2a80f4db07e8cfccbf5b2",
+          "lines": 22
+        }
+      },
+      "files": [
+        {
+          "path": "src/objects/WheelInfo.ts",
+          "url": "https://github.com/pmndrs/cannon-es/blob/dd971c4a604acdbb211955382e7a80de1f31edfb/src/objects/WheelInfo.ts",
+          "http": 200,
+          "sha256": "a9de5b07963015a9784619c4c4ac7cbde82dd7d0083ff455cca71b8cfab3c065",
+          "lines": 429,
+          "ranges": "21-24,336-357",
+          "anchors": [
+            "#L21-L24",
+            "#L336-L357"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "grace-note",
+      "title": "Celeste",
+      "system": "公开代码片段",
+      "focus": "作者说明与计时逻辑交叉核对离沿宽限",
+      "source": "NoelFB/Celeste",
+      "url": "https://github.com/NoelFB/Celeste",
+      "version": "1b0ce45c75e05649ae91b44a8bb6b196684e4352",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT（仅仓库代码）",
+        "assets": "README 第 11 行明确排除商业游戏和资产。仅交叉印证通用输入规则。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/NoelFB/Celeste/blob/1b0ce45c75e05649ae91b44a8bb6b196684e4352/LICENSE",
+          "http": 200,
+          "sha256": "096b580c9b4f487596eeda22964610685018525a5af7bbb1518f2b5e442661d6",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/NoelFB/Celeste/blob/1b0ce45c75e05649ae91b44a8bb6b196684e4352/README.md",
+          "http": 200,
+          "sha256": "87615045926a881a764adfea769dcc6aea998838533af70ad133acb33c432825",
+          "lines": 11,
+          "ranges": "8-11",
+          "anchors": [
+            "#L8-L11"
+          ]
+        },
+        {
+          "path": "Source/Player/Player.cs",
+          "url": "https://github.com/NoelFB/Celeste/blob/1b0ce45c75e05649ae91b44a8bb6b196684e4352/Source/Player/Player.cs",
+          "http": 200,
+          "sha256": "7a8606d886c083b1f16932c919564a612e17d5c8418aec01421f877e9e92be5b",
+          "lines": 5471,
+          "ranges": "48,713-720,1660-1664,2969-2976",
+          "anchors": [
+            "#L48",
+            "#L713-L720",
+            "#L1660-L1664",
+            "#L2969-L2976"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "coop",
+      "title": "com.unity.multiplayer.samples.coop",
+      "system": "Unity 官方",
+      "focus": "多人加载时按参与者显示准备进度",
+      "source": "Unity-Technologies/com.unity.multiplayer.samples.coop",
+      "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop",
+      "version": "1299ba4fc97d83b634e7d32a86c438ba668d7f9c",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "Unity Companion License",
+        "assets": "第三方声明另列，联网和资产均不接入。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/LICENSE.md",
+          "http": 200,
+          "sha256": "b7bd774e693d010a22386460b6f0e2544f1b496c735e746d80cb94e54b0a07ce",
+          "lines": 5
+        },
+        "terms": "https://unity.com/legal/licenses/unity-companion-license"
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop/blob/1299ba4fc97d83b634e7d32a86c438ba668d7f9c/README.md",
+          "http": 200,
+          "sha256": "412a5a4db1f46cfd6dcc2eaddf9bf636b5a960b5fed225c8623af537a815a06d",
+          "lines": 314,
+          "ranges": "1-10",
+          "anchors": [
+            "#L1-L10"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "tile",
+      "title": "2d-extras",
+      "system": "Unity 官方",
+      "focus": "用相邻格条件表达路沿与转角，碰撞按地块定义",
+      "source": "Unity-Technologies/2d-extras",
+      "url": "https://github.com/Unity-Technologies/2d-extras",
+      "version": "8de698ac55b7ed01ec95a43e714c6358505b8110",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "Unity Companion License",
+        "assets": "不引入 Tilemap 包或图集。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/Unity-Technologies/2d-extras/blob/8de698ac55b7ed01ec95a43e714c6358505b8110/LICENSE.md",
+          "http": 200,
+          "sha256": "535470c6fe358a27a41adaca02db5061dc95836a65b4f29accb5ae4a859d4715",
+          "lines": 5
+        },
+        "terms": "https://unity.com/legal/licenses/unity-companion-license"
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/Unity-Technologies/2d-extras/blob/8de698ac55b7ed01ec95a43e714c6358505b8110/README.md",
+          "http": 200,
+          "sha256": "ecf463b97d459d63d30e2ac6252c143ad129d4c36e31a8e1b3d65f882a4d23df",
+          "lines": 93,
+          "ranges": "1-10",
+          "anchors": [
+            "#L1-L10"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "locomotion",
+      "title": "ALS-Refactored",
+      "system": "Unreal 社区",
+      "focus": "移动方向和朝向分离，验证横移时角色朝向",
+      "source": "Sixze/ALS-Refactored",
+      "url": "https://github.com/Sixze/ALS-Refactored",
+      "version": "25201895ab2e65ee775762244fdd64e4a4838626",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE.md",
+          "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/LICENSE.md",
+          "http": 200,
+          "sha256": "2200b906c62e0c0e87ea5d6f9f62dea13f92837e8ac3a059b269c4aea9d5a84b",
+          "lines": 9
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/Sixze/ALS-Refactored/blob/25201895ab2e65ee775762244fdd64e4a4838626/README.md",
+          "http": 200,
+          "sha256": "f143b103c94c27b665104484cfcdb67bccd9ed0878d3841c6240eb2cbfb2c877",
+          "lines": 70,
+          "ranges": "1-14",
+          "anchors": [
+            "#L1-L14"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "predict",
+      "title": "PredictedMovement",
+      "system": "Unreal 社区",
+      "focus": "按住加速和松手恢复的移动状态，网络预测暂不接入",
+      "source": "Vaei/PredictedMovement",
+      "url": "https://github.com/Vaei/PredictedMovement",
+      "version": "b4a298ba4939532583560a0ca72849b34a942167",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Vaei/PredictedMovement/blob/b4a298ba4939532583560a0ca72849b34a942167/LICENSE",
+          "http": 200,
+          "sha256": "90abacccb4131c600523960d34648bc7477d796e7f5f31ee6f6bfc1dd8cc8601",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/Vaei/PredictedMovement/blob/b4a298ba4939532583560a0ca72849b34a942167/README.md",
+          "http": 200,
+          "sha256": "6a0a35e0b5ae997871c1f509520427c27ba6bac1ed109625cec3528956e80eec",
+          "lines": 202,
+          "ranges": "1-10",
+          "anchors": [
+            "#L1-L10"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "starter",
+      "title": "UltimateStarterKit",
+      "system": "Unreal 社区",
+      "focus": "不同设备按键提示与变高跳",
+      "source": "hfjooste/UltimateStarterKit",
+      "url": "https://github.com/hfjooste/UltimateStarterKit",
+      "version": "f8ba35499f4f9a0053abad502ff808d7a8c898ec",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/LICENSE",
+          "http": 200,
+          "sha256": "69de232fcd109fa5d936d332a6d7ba11d964584f09761004382fa79a38fd4a3f",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/hfjooste/UltimateStarterKit/blob/f8ba35499f4f9a0053abad502ff808d7a8c898ec/README.md",
+          "http": 200,
+          "sha256": "71eac1e744cc6962745d0e0f91d214a36202b01646a38ac73f88e8e6a15a8b60",
+          "lines": 145,
+          "ranges": "1-8",
+          "anchors": [
+            "#L1-L8"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "proc",
+      "title": "godot-4-procedural-generation",
+      "system": "Godot 独立",
+      "focus": "分离随机布局与图块表现",
+      "source": "gdquest-demos/godot-4-procedural-generation",
+      "url": "https://github.com/gdquest-demos/godot-4-procedural-generation",
+      "version": "19c98cee16ed18e642b3ce178f4c649d56b334b2",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "LICENSE 分列美术和音频 CC BY 4.0。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/gdquest-demos/godot-4-procedural-generation/blob/19c98cee16ed18e642b3ce178f4c649d56b334b2/LICENSE",
+          "http": 200,
+          "sha256": "571ec1d87f266565d599dbeff1ba59ad24416b6c2703fe8cd70f867e4ce4dc8a",
+          "lines": 32
+        }
+      },
+      "files": [],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "steering-ai",
+      "title": "godot-steering-ai-framework",
+      "system": "Godot 独立",
+      "focus": "伙伴靠近目标时减速，避免来回穿越",
+      "source": "GDQuest/godot-steering-ai-framework",
+      "url": "https://github.com/GDQuest/godot-steering-ai-framework",
+      "version": "9d7cf0deff805d8f2a5316c33f3c85cffa3376a7",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/GDQuest/godot-steering-ai-framework/blob/9d7cf0deff805d8f2a5316c33f3c85cffa3376a7/LICENSE",
+          "http": 200,
+          "sha256": "7b7d2c7bd988121d2ffcfb98e48a662c1df1f4634d3d2003b2fac60883fea0e6",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/GDQuest/godot-steering-ai-framework/blob/9d7cf0deff805d8f2a5316c33f3c85cffa3376a7/README.md",
+          "http": 200,
+          "sha256": "1f5ec0e288b013fe9a03daee96d1cb277a9bbdb7dfba91f6a6872bb43de4b566",
+          "lines": 68,
+          "ranges": "1-10",
+          "anchors": [
+            "#L1-L10"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "behave",
+      "title": "beehave",
+      "system": "Godot 独立",
+      "focus": "把跟随与回家条件排优先级，失败改走备选",
+      "source": "bitbrain/beehave",
+      "url": "https://github.com/bitbrain/beehave",
+      "version": "fe589153fa780a3f88989578ceb5f539afffb7c2",
+      "branch": "godot-4.x",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/bitbrain/beehave/blob/fe589153fa780a3f88989578ceb5f539afffb7c2/LICENSE",
+          "http": 200,
+          "sha256": "b7b01f5f34016e8be5ba15ec3cbf88d64de580727647e6789986f11686e7a299",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/bitbrain/beehave/blob/fe589153fa780a3f88989578ceb5f539afffb7c2/README.md",
+          "http": 200,
+          "sha256": "12ed0f6547377502f2b73984b2197bf9c101c8efce6999ee3c253e7cabf7bf25",
+          "lines": 85,
+          "ranges": "1-10",
+          "anchors": [
+            "#L1-L10"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "path",
+      "title": "Path-Creator",
+      "system": "Unity 独立",
+      "focus": "按路径里程取点，验证弯道前方提示位置",
+      "source": "sebLague/Path-Creator",
+      "url": "https://github.com/sebLague/Path-Creator",
+      "version": "619c4c39d8a5a5d85914cc4c315121c288c32327",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/sebLague/Path-Creator/blob/619c4c39d8a5a5d85914cc4c315121c288c32327/LICENSE",
+          "http": 200,
+          "sha256": "00987bdc8168bb41f62aad9bc3ee7ab8ed85d4203bf27127d468ebc9404e2c33",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/sebLague/Path-Creator/blob/619c4c39d8a5a5d85914cc4c315121c288c32327/README.md",
+          "http": 200,
+          "sha256": "c69c7e1c62b9cd46ff410d121de13ff0f2ec13a978d48592cdbfb5cdf1877f89",
+          "lines": 9,
+          "ranges": "1-5",
+          "anchors": [
+            "#L1-L5"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "sat",
+      "title": "sat-js",
+      "system": "JS 几何",
+      "focus": "倾斜碰撞框的重叠与分离方向",
+      "source": "jriecken/sat-js",
+      "url": "https://github.com/jriecken/sat-js",
+      "version": "20e612681d1f9eabc9ea34dc98c4d27f985ffec6",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/jriecken/sat-js/blob/20e612681d1f9eabc9ea34dc98c4d27f985ffec6/LICENSE",
+          "http": 200,
+          "sha256": "de2ab62cb212dfbfe403a2f7e8b7de9b7e74e33d12bdbe8854bf324ab00fd2a2",
+          "lines": 19
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/jriecken/sat-js/blob/20e612681d1f9eabc9ea34dc98c4d27f985ffec6/README.md",
+          "http": 200,
+          "sha256": "ce364e5c359cf146f2c1d1868a233973ea611950d475a17719e77170a37ddca9",
+          "lines": 315,
+          "ranges": "1-8",
+          "anchors": [
+            "#L1-L8"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "loop",
+      "title": "kontra",
+      "system": "HTML5",
+      "focus": "小体积浏览器游戏的输入和循环管理",
+      "source": "Straker/kontra",
+      "url": "https://github.com/Straker/kontra",
+      "version": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Straker/kontra/blob/a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48/LICENSE",
+          "http": 200,
+          "sha256": "d0336c6366f27726fa732ac33f15c444e95223483b660fbd97ae32e9a2930fa7",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/Straker/kontra/blob/a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48/README.md",
+          "http": 200,
+          "sha256": "0d2f353d60b8d88102fe8b059bd184e8866ea2bca4cd180eef83421b66ce9e3c",
+          "lines": 31,
+          "ranges": "1-8",
+          "anchors": [
+            "#L1-L8"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "vibe",
+      "title": "vibe-jet",
+      "system": "Three.js",
+      "focus": "作者记录 AI 迭代流程，分辨灵感原帖和衍生作品",
+      "source": "cedrickchee/vibe-jet",
+      "url": "https://github.com/cedrickchee/vibe-jet",
+      "version": "ba08f6e0533f757de4a5d0f8b019d15343edde8d",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "README 329 明示部分几何设计归另一作者，不纳入。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/cedrickchee/vibe-jet/blob/ba08f6e0533f757de4a5d0f8b019d15343edde8d/LICENSE",
+          "http": 200,
+          "sha256": "6ef7900d72a38effa6dd457e915cc4bdd5c3bc31a63c361ac5e6cc74b9e8435e",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/cedrickchee/vibe-jet/blob/ba08f6e0533f757de4a5d0f8b019d15343edde8d/README.md",
+          "http": 200,
+          "sha256": "2b5fea76ae51ec15e48ea32a2185b29730c22e5ab022289a4ad60178f8e01290",
+          "lines": 330,
+          "ranges": "9,42-58,329",
+          "anchors": [
+            "#L9",
+            "#L42-L58",
+            "#L329"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "mini",
+      "title": "mini-games",
+      "system": "Three.js",
+      "focus": "作者自述代理辅助开发的拉力赛与触屏小品",
+      "source": "DeniSpasovski/mini-games",
+      "url": "https://github.com/DeniSpasovski/mini-games",
+      "version": "d9b726042013d74095ebcb9a504823027313538e",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "PolyForm Noncommercial 1.0.0",
+        "assets": "非商业限制，非宽松开源，地图数据和模型另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/DeniSpasovski/mini-games/blob/d9b726042013d74095ebcb9a504823027313538e/LICENSE",
+          "http": 200,
+          "sha256": "2a453a895e0cc15bf8d7c5b18689389e0148c1e1a6272ce28a7c88c35fd207c0",
+          "lines": 75
+        }
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/DeniSpasovski/mini-games/blob/d9b726042013d74095ebcb9a504823027313538e/README.md",
+          "http": 200,
+          "sha256": "d332e492d5c7ef18fd977d5030eb0ad0323d48923670f96f59ad9872ea4dd1da",
+          "lines": 112,
+          "ranges": "1-15",
+          "anchors": [
+            "#L1-L15"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "bike",
+      "title": "claude-opus-5-5-demo",
+      "system": "网页演示",
+      "focus": "中文作者贴与仓库 README 对应同一骑行站点",
+      "source": "riba2534/claude-opus-5-5-demo",
+      "url": "https://github.com/riba2534/claude-opus-5-5-demo",
+      "version": "54adc1fb64155f9dd7c1c90ecae7b8185ac540b8",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "未确认",
+        "assets": "根目录与 README 未找到许可，不采纳。",
+        "evidence": null
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/riba2534/claude-opus-5-5-demo/blob/54adc1fb64155f9dd7c1c90ecae7b8185ac540b8/README.md",
+          "http": 200,
+          "sha256": "e58f099a448dbb90fc92fb0704dc31986a817173bc3d9b213d11d12e17bfe847",
+          "lines": 137,
+          "ranges": "46,84",
+          "anchors": [
+            "#L46",
+            "#L84"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "bay",
+      "title": "palmera-bay",
+      "system": "网页演示",
+      "focus": "作者自述在海岸城镇自由驾驶，帖与仓库内容相符",
+      "source": "vcahlik/palmera-bay",
+      "url": "https://github.com/vcahlik/palmera-bay",
+      "version": "8d17361835784cae757b8b68dd8007487b62be15",
+      "branch": "master",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "未确认",
+        "assets": "根目录与 README 未找到许可，作者链未闭合。",
+        "evidence": null
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/vcahlik/palmera-bay/blob/8d17361835784cae757b8b68dd8007487b62be15/README.md",
+          "http": 200,
+          "sha256": "7e6dd0accffb6a7d0fb4b68b5ea729dd3d0a82f49775c8bde52ed69f1331ac9b",
+          "lines": 74,
+          "ranges": "1-6",
+          "anchors": [
+            "#L1-L6"
+          ]
+        }
+      ],
+      "stage": "线索",
+      "recipes": []
+    },
+    {
+      "id": "fx",
+      "title": "pixelfx",
+      "system": "像素反馈",
+      "focus": "程序生成逐帧反馈的案例，可研究事件起点与衰减",
+      "source": "patch-gg/pixelfx",
+      "url": "https://github.com/patch-gg/pixelfx",
+      "version": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "NOTICE 另列来源并排除 Patch Pixel 字体。不引入效果包。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/LICENSE",
+          "http": 200,
+          "sha256": "0a77565a50c3462831244452f129c38d2adc4fd07897cbeba8adc943f958604e",
+          "lines": 22
+        }
+      },
+      "files": [
+        {
+          "path": "src/fx/pickups/collect-burst.js",
+          "url": "https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/src/fx/pickups/collect-burst.js",
+          "http": 200,
+          "sha256": "14e767332f999978b6234165dde880f7dd21e77eec11f8bb094ae58d9a4d667b",
+          "lines": 89,
+          "ranges": "1-16,26-41,50-52",
+          "anchors": [
+            "#L1-L16",
+            "#L26-L41",
+            "#L50-L52"
+          ]
+        },
+        {
+          "path": "NOTICE.md",
+          "url": "https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/NOTICE.md",
+          "http": 200,
+          "sha256": "d12932473f98b1a3f0b5820ae23d568b52e39294ba7c2d60c0649a93a808af3b",
+          "lines": 11,
+          "ranges": "3-11",
+          "anchors": [
+            "#L3-L11"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "collect"
+      ]
+    },
+    {
+      "id": "dungeon",
+      "title": "threejs-procedural-dungeon",
+      "system": "Three.js",
+      "focus": "以树保证主路连通，再引入可选环路",
+      "source": "majidmanzarpour/threejs-procedural-dungeon",
+      "url": "https://github.com/majidmanzarpour/threejs-procedural-dungeon",
+      "version": "0a2aa0980028cbbc77af6642b4232b45713dc5de",
+      "branch": "main",
+      "access": "GitHub 公开仓库页 HTTP 200，固定版本文本静读",
+      "license": {
+        "code": "MIT",
+        "assets": "依赖、音画、标志及其他素材未逐项核对，全部排除。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/majidmanzarpour/threejs-procedural-dungeon/blob/0a2aa0980028cbbc77af6642b4232b45713dc5de/LICENSE",
+          "http": 200,
+          "sha256": "306512561953da83863404efe11ba8845c6a7cf47a8744321c7cbd67f9944304",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/main.js",
+          "url": "https://github.com/majidmanzarpour/threejs-procedural-dungeon/blob/0a2aa0980028cbbc77af6642b4232b45713dc5de/src/main.js",
+          "http": 200,
+          "sha256": "bce0d92428af8e4040c6aa47b579db7163c46767bddab5a226f143403ec8f7e6",
+          "lines": 2268,
+          "ranges": "237-264,522-541,771,2073-2079",
+          "anchors": [
+            "#L237-L264",
+            "#L522-L541",
+            "#L771",
+            "#L2073-L2079"
+          ]
+        },
+        {
+          "path": "index.html",
+          "url": "https://github.com/majidmanzarpour/threejs-procedural-dungeon/blob/0a2aa0980028cbbc77af6642b4232b45713dc5de/index.html",
+          "http": 200,
+          "sha256": "3755b9b34e89e7fb9011625f5a241707df22736d0ae7540f794f04cf4842844d",
+          "lines": 123,
+          "ranges": "83-85",
+          "anchors": [
+            "#L83-L85"
+          ]
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/majidmanzarpour/threejs-procedural-dungeon/blob/0a2aa0980028cbbc77af6642b4232b45713dc5de/README.md",
+          "http": 200,
+          "sha256": "bb0cf36fbe6773ebe00b68f00c9ea33d73826e95ec0836e6fb7fe549f9ac2444",
+          "lines": 177,
+          "ranges": "3,20-29",
+          "anchors": [
+            "#L3",
+            "#L20-L29"
+          ]
+        }
+      ],
+      "stage": "深读",
+      "recipes": [
+        "loop-route"
+      ]
+    },
+    {
+      "id": "timetrial",
+      "title": "Vehicle Template · Timetrial",
+      "system": "Unreal 官方",
+      "focus": "按顺序过全门才计圈，显示本圈与最佳成绩。蓝图位置 Content/Variant_Timetrial/Blueprints。",
+      "source": "Epic Games",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/vehicle-template-in-unreal-engine",
+      "version": "UE 5.9 文档页面，非固定源码",
+      "access": "官方文档正文可读，未下载样例",
+      "license": {
+        "code": "引擎样例许可待逐件核对",
+        "assets": "只查文档。安装目录 Examples 的定义与分发见 EULA 第 1、5(b) 节。未核具体蓝图与资产。",
+        "terms": "https://www.unrealengine.com/eula/unreal",
+        "evidence": null
+      },
+      "stage": "文档线索",
+      "files": [],
+      "recipes": []
+    },
+    {
+      "id": "lyra",
+      "title": "Lyra Sample Game",
+      "system": "Unreal 官方",
+      "focus": "LyraExperienceDefinition 绑定输入与计分规则。相同地图可对照计时与按点采收。",
+      "source": "Epic Games",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine",
+      "version": "UE 5.9 文档页面，非固定源码",
+      "access": "官方文档正文可读，未下载样例",
+      "license": {
+        "code": "引擎样例许可待逐件核对",
+        "assets": "Fab 物料的具体授权未确认，不推断其属于安装目录 Examples。",
+        "terms": "https://www.unrealengine.com/eula/unreal",
+        "evidence": null,
+        "listing": "https://www.fab.com/listings/93faede1-4434-47c0-85f1-bf27c0820ad0"
+      },
+      "stage": "文档线索",
+      "files": [],
+      "recipes": []
+    }
+  ],
+  "xPosts": [
+    {
+      "url": "https://x.com/rehan_shei/status/2116062680121540611",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Frehan_shei%2Fstatus%2F2116062680121540611",
+      "http": 200,
+      "author": "Rehan Sheikh",
+      "profile": "https://x.com/rehan_shei",
+      "date": "October 30, 2026",
+      "bodySha256": "86c6fcfee5173d2b2795e9d842b55be7453b3182b048014cb23d34002e0713f1",
+      "candidate": "fx",
+      "note": "原发团队自述，短链直达仓库。帖子所述数量与仓库现状不同，按版本处理。",
+      "redirect": {
+        "from": "https://t.co/beTNtsSeOs",
+        "http": 301,
+        "to": "https://github.com/patch-gg/pixelfx"
+      }
+    },
+    {
+      "url": "https://x.com/DDJCXX/status/2116700727443882226",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FDDJCXX%2Fstatus%2F2116700727443882226",
+      "http": 200,
+      "author": "硅基废话",
+      "profile": "https://x.com/DDJCXX",
+      "date": "November 1, 2026",
+      "bodySha256": "de18cb04f7710dbf22b542558d89f221509d913aa9c969375663d562ccd6f4f2",
+      "candidate": "fx",
+      "note": "中文汇总，同仓库转述，不能算第二个项目或原作者。",
+      "redirect": {
+        "from": "https://t.co/QzpHqmjqMw",
+        "http": 301,
+        "to": "https://github.com/patch-gg/pixelfx"
+      }
+    },
+    {
+      "url": "https://x.com/majidmanzarpour/status/2073742439211225234",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fmajidmanzarpour%2Fstatus%2F2073742439211225234",
+      "http": 200,
+      "author": "Majid Manzarpour",
+      "profile": "https://x.com/majidmanzarpour",
+      "date": "July 5, 2026",
+      "bodySha256": "5bf264778d16ae4487cd6eeca7fbcbc734855fe0d85df0507c98e51603ec2193",
+      "candidate": "dungeon",
+      "note": "作者展示 Three.js 程序关卡，仓库 README 第 3 行链接同一作者的 X 主页，未发现直达该帖的链接。"
+    },
+    {
+      "url": "https://x.com/dangreenheck/status/2103004432786993341",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fdangreenheck%2Fstatus%2F2103004432786993341",
+      "http": 200,
+      "author": "Dan Greenheck",
+      "profile": "https://x.com/dangreenheck",
+      "date": "September 24, 2026",
+      "bodySha256": "cdb2e8da5ab98ed684f45c9e83351ec8ecfffbe74b128c6932409c8314e4a655",
+      "candidate": "reel",
+      "note": "作者介绍钓鱼、售卖、升级。站点与 GitHub About 及 README 第 8 行一致。",
+      "redirect": {
+        "from": "https://t.co/5utigy357z",
+        "http": 301,
+        "to": "https://dgreenheck.github.io/tidewater/"
+      }
+    },
+    {
+      "url": "https://x.com/bruno_simon/status/1998361646939689235",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fbruno_simon%2Fstatus%2F1998361646939689235",
+      "http": 200,
+      "author": "Bruno Simon",
+      "profile": "https://x.com/bruno_simon",
+      "date": "December 9, 2025",
+      "bodySha256": "94ac69646822489a2e926d4af9b21f2c509e0f3c4f8b48995e6a9a7f71b35c07",
+      "candidate": "folio",
+      "note": "作者发布新版互动作品集。站点与 GitHub About 一致，驾驶细节据源码。",
+      "redirect": {
+        "from": "https://t.co/rVPv9oWkjL",
+        "http": 301,
+        "to": "https://bruno-simon.com/"
+      }
+    },
+    {
+      "url": "https://x.com/riba2534/status/2102470079254556793",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Friba2534%2Fstatus%2F2102470079254556793",
+      "http": 200,
+      "author": "riba2534",
+      "profile": "https://x.com/riba2534",
+      "date": "September 22, 2026",
+      "bodySha256": "670f88b615f40c5058849390a0bf4565a213e8bbf059a0cc404d98636850d623",
+      "candidate": "bike",
+      "note": "中文原帖骑行演示，作者同名仓库 README 第 46、84 行匹配。未核到许可。",
+      "redirect": {
+        "from": "https://t.co/AAblCrQwWu",
+        "http": 301,
+        "to": "https://claude-opus-5-5.riba2534.cn/"
+      }
+    },
+    {
+      "url": "https://x.com/cedric_chee/status/1905300591041282400",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fcedric_chee%2Fstatus%2F1905300591041282400",
+      "http": 200,
+      "author": "cedric",
+      "profile": "https://x.com/cedric_chee",
+      "date": "March 27, 2025",
+      "bodySha256": "ebcbdf6ccac5a24ceb91ae9078283563ea380e9d6bfd00f096f3c4637be42e7e",
+      "candidate": "vibe",
+      "note": "作者说明用提示词试作飞行游戏，仓库 README 第 42 行经镜像指向同一帖号，已回查官方原帖。"
+    },
+    {
+      "url": "https://x.com/levelsio/status/1894066879758508036",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Flevelsio%2Fstatus%2F1894066879758508036",
+      "http": 200,
+      "author": "@levelsio",
+      "profile": "https://x.com/levelsio",
+      "date": "February 24, 2025",
+      "bodySha256": "13a359f9132a6ec6b66c2159ae92c577491d33d28834396de3d9dd3947393610",
+      "candidate": "vibe",
+      "note": "随速度改变视场角。仓库 README 第 58 行列作灵感，仓库不是该发帖人的作品。"
+    },
+    {
+      "url": "https://x.com/MaddyThorson/status/1238338574220546049",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FMaddyThorson%2Fstatus%2F1238338574220546049",
+      "http": 200,
+      "author": "Madeline Stephanie Thorson",
+      "profile": "https://x.com/MaddyThorson",
+      "date": "March 13, 2020",
+      "bodySha256": "a8858aa9eb961d1fd8e49bd6b288d5d9d41c85fb880652ecfaacbe196dcbcd35",
+      "candidate": "grace-note",
+      "note": "作者解释离边短时仍能跳，关联团队公开片段，仅佐证通用机制，不推定整作开源。"
+    },
+    {
+      "url": "https://x.com/vojtechcahlik/status/2102859401011011953",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fvojtechcahlik%2Fstatus%2F2102859401011011953",
+      "http": 200,
+      "author": "Vojtech Cahlik",
+      "profile": "https://x.com/vojtechcahlik",
+      "date": "September 23, 2026",
+      "bodySha256": "f340482db4929a808c50890a0250c8f429048959eab3b866c4b3aa3deda18418",
+      "candidate": "bay",
+      "note": "作者自述 vibe-coded 海岸漫游，未确认直链和授权，只作线索。"
+    },
+    {
+      "url": "https://x.com/Saccc_c/status/2109962425512734739",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2FSaccc_c%2Fstatus%2F2109962425512734739",
+      "http": 200,
+      "author": "Sac",
+      "profile": "https://x.com/Saccc_c",
+      "date": "October 13, 2026",
+      "bodySha256": "3562310ee733fb02c2acfb65e272b6d6397e7e3d4eddee1e7c556dc8ca0541dd",
+      "candidate": null,
+      "note": "中文原帖说明未来拟开源星球探索作品，发布及许可均待证。"
+    },
+    {
+      "url": "https://x.com/levelsio/status/1901660771505021314",
+      "oembed": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Flevelsio%2Fstatus%2F1901660771505021314",
+      "http": 200,
+      "author": "@levelsio",
+      "profile": "https://x.com/levelsio",
+      "date": "March 17, 2025",
+      "bodySha256": "b77286ad0650f90c08ef16e15f4ea1ee5ab02b0c9694d2bcc8a79eb0e9901cd0",
+      "candidate": null,
+      "note": "主办方公告 2025 Vibe Coding Game Jam。仅作检索背景。"
+    }
+  ]
+}

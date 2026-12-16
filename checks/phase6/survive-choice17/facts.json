@@ -1,0 +1,1328 @@
+{
+  "format": "zaochang/survive-choice/1",
+  "clip": "clip-91",
+  "hz": 60,
+  "observationTick": 180,
+  "question": "想多留一点时间再闪避，还是一闪就能拐回来？",
+  "original": {
+    "name": "平顺",
+    "label": "柔和转向",
+    "recipe": {
+      "version": 1,
+      "ids": [
+        "steam-2163330",
+        "steam-1139900",
+        "G7"
+      ],
+      "options": {
+        "seed": 103,
+        "target": 5,
+        "difficulty": "hard"
+      }
+    },
+    "config": {
+      "engine": "survive",
+      "world": "neon",
+      "feel": "flow",
+      "pattern": "sweep",
+      "seed": 103,
+      "target": 5,
+      "difficulty": "hard"
+    },
+    "path": "/studio/forge/?mix=eyJ2IjoxLCJwIjoiY2xpcC05MSIsInIiOnsidmVyc2lvbiI6MSwiaWRzIjpbInN0ZWFtLTIxNjMzMzAiLCJzdGVhbS0xMTM5OTAwIiwiRzciXSwib3B0aW9ucyI6eyJzZWVkIjoxMDMsInRhcmdldCI6NSwiZGlmZmljdWx0eSI6ImhhcmQifX19",
+    "point": {
+      "v": 1,
+      "code": "6a49efa7",
+      "runs": [
+        [
+          2,
+          90
+        ]
+      ],
+      "end": "b57d5d43"
+    },
+    "atTurn": {
+      "status": "playing",
+      "hp": 2,
+      "shield": 0,
+      "score": 1,
+      "wind": 1,
+      "gold": 0,
+      "x": 713.937,
+      "y": 275,
+      "inv": 0,
+      "cooldown": 0,
+      "hits": 0,
+      "dashes": 0
+    },
+    "feelOrigin": "dossier"
+  },
+  "edited": {
+    "name": "灵敏",
+    "label": "急停转向",
+    "recipe": {
+      "version": 1,
+      "ids": [
+        "steam-2163330",
+        "steam-1139900",
+        "G7"
+      ],
+      "options": {
+        "seed": 103,
+        "target": 5,
+        "difficulty": "hard",
+        "picks": [
+          null,
+          null,
+          "~snap.standard"
+        ]
+      }
+    },
+    "config": {
+      "engine": "survive",
+      "world": "neon",
+      "feel": "snap",
+      "pattern": "sweep",
+      "seed": 103,
+      "target": 5,
+      "difficulty": "hard"
+    },
+    "path": "/studio/forge/?mix=eyJ2IjoxLCJwIjoiY2xpcC05MSIsInIiOnsidmVyc2lvbiI6MSwiaWRzIjpbInN0ZWFtLTIxNjMzMzAiLCJzdGVhbS0xMTM5OTAwIiwiRzciXSwib3B0aW9ucyI6eyJzZWVkIjoxMDMsInRhcmdldCI6NSwiZGlmZmljdWx0eSI6ImhhcmQiLCJwaWNrcyI6W251bGwsbnVsbCwifnNuYXAuc3RhbmRhcmQiXX19fQ",
+    "point": {
+      "v": 1,
+      "code": "4e1c002b",
+      "runs": [
+        [
+          2,
+          90
+        ]
+      ],
+      "end": "c4d56123"
+    },
+    "atTurn": {
+      "status": "playing",
+      "hp": 2,
+      "shield": 0,
+      "score": 1,
+      "wind": 1,
+      "gold": 0,
+      "x": 760.853,
+      "y": 275,
+      "inv": 0,
+      "cooldown": 0,
+      "hits": 0,
+      "dashes": 0
+    },
+    "feelOrigin": "custom"
+  },
+  "manualKey": "~snap.standard",
+  "manualReturnKey": "~flow.standard",
+  "start": {
+    "status": "playing",
+    "hp": 2,
+    "shield": 0,
+    "score": 0,
+    "wind": 0,
+    "gold": 0,
+    "x": 480,
+    "y": 275,
+    "inv": 0,
+    "cooldown": 0,
+    "hits": 0,
+    "dashes": 0,
+    "cores": [
+      {
+        "x": 263.93814412597567,
+        "y": 250.3348578843288,
+        "kind": "gold"
+      },
+      {
+        "x": 699.3776007262059,
+        "y": 295.6651421156712,
+        "kind": "wind"
+      }
+    ]
+  },
+  "keys": {
+    "left": 1,
+    "right": 2,
+    "up": 4,
+    "down": 8,
+    "action": 16
+  },
+  "trials": [
+    {
+      "id": "delayed",
+      "label": "转向后稍晚闪避",
+      "input": [
+        [
+          2,
+          90
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          1,
+          66
+        ]
+      ],
+      "flow": {
+        "events": [
+          [
+            73,
+            "wind"
+          ],
+          [
+            107,
+            "dash"
+          ],
+          [
+            108,
+            "dodge"
+          ],
+          [
+            150,
+            "wind"
+          ]
+        ],
+        "still": 0,
+        "status": "playing",
+        "hp": 2,
+        "shield": 0,
+        "score": 2,
+        "wind": 2,
+        "gold": 0,
+        "x": 555.747,
+        "y": 130.539,
+        "inv": 0,
+        "cooldown": 0.298,
+        "hits": 0,
+        "dashes": 1
+      },
+      "snap": {
+        "events": [
+          [
+            63,
+            "wind"
+          ],
+          [
+            104,
+            "hit"
+          ],
+          [
+            107,
+            "dash"
+          ],
+          [
+            159,
+            "wind"
+          ]
+        ],
+        "still": 0,
+        "status": "playing",
+        "hp": 1,
+        "shield": 0,
+        "score": 2,
+        "wind": 2,
+        "gold": 0,
+        "x": 554.711,
+        "y": 109.481,
+        "inv": 0,
+        "cooldown": 0.111,
+        "hits": 1,
+        "dashes": 1
+      }
+    },
+    {
+      "id": "recover",
+      "label": "只把闪避提前七步",
+      "input": [
+        [
+          2,
+          90
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          1,
+          66
+        ]
+      ],
+      "flow": {
+        "events": [
+          [
+            73,
+            "wind"
+          ],
+          [
+            100,
+            "dash"
+          ],
+          [
+            104,
+            "dodge"
+          ],
+          [
+            147,
+            "wind"
+          ]
+        ],
+        "still": 0,
+        "status": "playing",
+        "hp": 2,
+        "shield": 0,
+        "score": 2,
+        "wind": 2,
+        "gold": 0,
+        "x": 546.266,
+        "y": 133.364,
+        "inv": 0,
+        "cooldown": 0.181,
+        "hits": 0,
+        "dashes": 1
+      },
+      "snap": {
+        "events": [
+          [
+            63,
+            "wind"
+          ],
+          [
+            100,
+            "dash"
+          ],
+          [
+            101,
+            "dodge"
+          ],
+          [
+            155,
+            "wind"
+          ]
+        ],
+        "still": 0,
+        "status": "playing",
+        "hp": 2,
+        "shield": 0,
+        "score": 2,
+        "wind": 2,
+        "gold": 0,
+        "x": 547.207,
+        "y": 116.064,
+        "inv": 0,
+        "cooldown": 0,
+        "hits": 0,
+        "dashes": 1
+      }
+    },
+    {
+      "id": "quickTurn",
+      "label": "闪过就向左拐",
+      "input": [
+        [
+          2,
+          90
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          1,
+          78
+        ]
+      ],
+      "flow": {
+        "events": [
+          [
+            73,
+            "wind"
+          ],
+          [
+            97,
+            "dash"
+          ],
+          [
+            102,
+            "dodge"
+          ],
+          [
+            139,
+            "wind"
+          ],
+          [
+            147,
+            "hit"
+          ]
+        ],
+        "still": 0,
+        "status": "playing",
+        "hp": 1,
+        "shield": 0,
+        "score": 2,
+        "wind": 2,
+        "gold": 0,
+        "x": 518.591,
+        "y": 154.253,
+        "inv": 0.63,
+        "cooldown": 0.131,
+        "hits": 1,
+        "dashes": 1
+      },
+      "snap": {
+        "events": [
+          [
+            63,
+            "wind"
+          ],
+          [
+            97,
+            "dash"
+          ],
+          [
+            99,
+            "dodge"
+          ],
+          [
+            145,
+            "wind"
+          ]
+        ],
+        "still": 0,
+        "status": "playing",
+        "hp": 2,
+        "shield": 0,
+        "score": 2,
+        "wind": 2,
+        "gold": 0,
+        "x": 518.429,
+        "y": 142.42,
+        "inv": 0,
+        "cooldown": 0,
+        "hits": 0,
+        "dashes": 1
+      }
+    },
+    {
+      "id": "holdUp",
+      "label": "再朝上走 0.2 秒",
+      "input": [
+        [
+          2,
+          90
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          1,
+          66
+        ]
+      ],
+      "flow": {
+        "events": [
+          [
+            73,
+            "wind"
+          ],
+          [
+            97,
+            "dash"
+          ],
+          [
+            102,
+            "dodge"
+          ],
+          [
+            146,
+            "wind"
+          ]
+        ],
+        "still": 0,
+        "status": "playing",
+        "hp": 2,
+        "shield": 0,
+        "score": 2,
+        "wind": 2,
+        "gold": 0,
+        "x": 543.417,
+        "y": 130.681,
+        "inv": 0,
+        "cooldown": 0.131,
+        "hits": 0,
+        "dashes": 1
+      },
+      "snap": {
+        "events": [
+          [
+            63,
+            "wind"
+          ],
+          [
+            97,
+            "dash"
+          ],
+          [
+            99,
+            "dodge"
+          ],
+          [
+            155,
+            "wind"
+          ]
+        ],
+        "still": 0,
+        "status": "playing",
+        "hp": 2,
+        "shield": 0,
+        "score": 2,
+        "wind": 2,
+        "gold": 0,
+        "x": 547.009,
+        "y": 115.866,
+        "inv": 0,
+        "cooldown": 0,
+        "hits": 0,
+        "dashes": 1
+      }
+    },
+    {
+      "id": "skip",
+      "label": "同路线不闪避",
+      "input": [
+        [
+          2,
+          90
+        ],
+        [
+          4,
+          24
+        ],
+        [
+          1,
+          66
+        ]
+      ],
+      "flow": {
+        "events": [
+          [
+            73,
+            "wind"
+          ],
+          [
+            111,
+            "hit"
+          ]
+        ],
+        "still": 0,
+        "status": "playing",
+        "hp": 1,
+        "shield": 0,
+        "score": 1,
+        "wind": 1,
+        "gold": 0,
+        "x": 555.794,
+        "y": 204.285,
+        "inv": 0.03,
+        "cooldown": 0,
+        "hits": 1,
+        "dashes": 0
+      },
+      "snap": {
+        "events": [
+          [
+            63,
+            "wind"
+          ],
+          [
+            104,
+            "hit"
+          ]
+        ],
+        "still": 0,
+        "status": "playing",
+        "hp": 1,
+        "shield": 0,
+        "score": 1,
+        "wind": 1,
+        "gold": 0,
+        "x": 552.016,
+        "y": 195.338,
+        "inv": 0,
+        "cooldown": 0,
+        "hits": 1,
+        "dashes": 0
+      }
+    },
+    {
+      "id": "idle",
+      "label": "原地不动",
+      "input": [
+        [
+          0,
+          180
+        ]
+      ],
+      "flow": {
+        "events": [
+          [
+            107,
+            "hit"
+          ]
+        ],
+        "still": 180,
+        "status": "playing",
+        "hp": 1,
+        "shield": 0,
+        "score": 0,
+        "wind": 0,
+        "gold": 0,
+        "x": 480,
+        "y": 275,
+        "inv": 0,
+        "cooldown": 0,
+        "hits": 1,
+        "dashes": 0
+      },
+      "snap": {
+        "events": [
+          [
+            107,
+            "hit"
+          ]
+        ],
+        "still": 180,
+        "status": "playing",
+        "hp": 1,
+        "shield": 0,
+        "score": 0,
+        "wind": 0,
+        "gold": 0,
+        "x": 480,
+        "y": 275,
+        "inv": 0,
+        "cooldown": 0,
+        "hits": 1,
+        "dashes": 0
+      }
+    }
+  ],
+  "delayScan": {
+    "flow": {
+      "gapsKeepingBoth": [
+        [
+          0,
+          20
+        ]
+      ],
+      "samples": [
+        {
+          "gap": 0,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 1,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 2,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 3,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 4,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 5,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 6,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 7,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 8,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 9,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 10,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 11,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 12,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 13,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 14,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 15,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 16,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 17,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 18,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 19,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 20,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 21,
+          "hp": 1,
+          "wind": 2,
+          "firstHit": 111
+        }
+      ]
+    },
+    "snap": {
+      "gapsKeepingBoth": [
+        [
+          0,
+          13
+        ]
+      ],
+      "samples": [
+        {
+          "gap": 0,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 1,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 2,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 3,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 4,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 5,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 6,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 7,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 8,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 9,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 10,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 11,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 12,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 13,
+          "hp": 2,
+          "wind": 2,
+          "firstHit": null
+        },
+        {
+          "gap": 14,
+          "hp": 1,
+          "wind": 2,
+          "firstHit": 104
+        },
+        {
+          "gap": 15,
+          "hp": 1,
+          "wind": 2,
+          "firstHit": 104
+        },
+        {
+          "gap": 16,
+          "hp": 1,
+          "wind": 2,
+          "firstHit": 104
+        },
+        {
+          "gap": 17,
+          "hp": 1,
+          "wind": 2,
+          "firstHit": 104
+        },
+        {
+          "gap": 18,
+          "hp": 1,
+          "wind": 1,
+          "firstHit": 104
+        },
+        {
+          "gap": 19,
+          "hp": 1,
+          "wind": 1,
+          "firstHit": 104
+        },
+        {
+          "gap": 20,
+          "hp": 1,
+          "wind": 1,
+          "firstHit": 104
+        },
+        {
+          "gap": 21,
+          "hp": 1,
+          "wind": 1,
+          "firstHit": 104
+        }
+      ]
+    }
+  },
+  "sensitivities": [
+    {
+      "right": 86,
+      "delayed": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "recover": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quickTurn": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "holdUp": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "right": 87,
+      "delayed": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "recover": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quickTurn": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "holdUp": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "right": 88,
+      "delayed": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "recover": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quickTurn": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "holdUp": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "right": 89,
+      "delayed": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "recover": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quickTurn": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "holdUp": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "right": 90,
+      "delayed": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "recover": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quickTurn": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "holdUp": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "right": 91,
+      "delayed": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "recover": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quickTurn": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "holdUp": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "right": 92,
+      "delayed": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "recover": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quickTurn": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "holdUp": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "right": 93,
+      "delayed": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "recover": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quickTurn": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "holdUp": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "right": 94,
+      "delayed": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "recover": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quickTurn": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "holdUp": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "limits": [
+    "同一起点指从第零步重开。连续向右 90 步后两版位置已不同。",
+    "仅限此配方及动作，3 秒观测不代表通关。",
+    "手选只改局内手感，包含起步、移速、拾取圈和闪避参数。未测原作数值或真人偏好。"
+  ],
+  "engineSha256": "4ffb5a45dacbc1374a7953b9c6d75f6076181a74c5faa5a1ce6896eb6cab6d65"
+}

@@ -1,0 +1,367 @@
+{
+  "source": "18 known public internal cases. No confirmation granted. Rechecked all choices.",
+  "human": false,
+  "cases": [
+    {
+      "id": "H1",
+      "intent": "手作",
+      "party": "未提",
+      "initial": {
+        "status": "clarify",
+        "question": "要保留手作步骤，还是修改玩法？",
+        "explanation": "目前不能亲手完成揉折面团。接单或报价无法代替这一步。",
+        "options": [],
+        "limits": [
+          "handwork"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "H2",
+      "intent": "手作",
+      "party": "未提",
+      "initial": {
+        "status": "clarify",
+        "question": "要保留手作步骤，还是修改玩法？",
+        "explanation": "目前不能亲手完成手工装饰。接单或报价无法代替这一步。",
+        "options": [],
+        "limits": [
+          "handwork"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "H3",
+      "intent": "手作",
+      "party": "未提",
+      "initial": {
+        "status": "clarify",
+        "question": "要保留手作步骤，还是修改玩法？",
+        "explanation": "目前不能亲手完成控制火候。接单或报价无法代替这一步。",
+        "options": [],
+        "limits": [
+          "handwork"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "H4",
+      "intent": "手作",
+      "party": "未提",
+      "initial": {
+        "status": "clarify",
+        "question": "要保留手作步骤，还是修改玩法？",
+        "explanation": "目前不能亲手完成手工塑形。接单或报价无法代替这一步。",
+        "options": [],
+        "limits": [
+          "handwork"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "H5",
+      "intent": "手作",
+      "party": "未提",
+      "initial": {
+        "status": "clarify",
+        "question": "要保留手作步骤，还是修改玩法？",
+        "explanation": "目前不能亲手完成逐针缝制。接单或报价无法代替这一步。",
+        "options": [],
+        "limits": [
+          "handwork"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "S1",
+      "intent": "经营",
+      "party": "未提",
+      "initial": {
+        "status": "clarify",
+        "question": "这家店最想保留哪一步？",
+        "explanation": "目前可做蛋糕生意。若要逐步和面、揉面、烘烤，可以保留原话等后续支持。",
+        "options": [
+          "workshop.switch",
+          "workshop.pulse"
+        ],
+        "limits": [],
+        "action": null,
+        "approved": false
+      },
+      "choices": [
+        {
+          "status": "partial",
+          "question": "",
+          "explanation": null,
+          "options": [
+            "workshop.pulse"
+          ],
+          "limits": [
+            "baking"
+          ],
+          "action": "workshop.switch",
+          "approved": false
+        },
+        {
+          "status": "partial",
+          "question": "",
+          "explanation": null,
+          "options": [
+            "workshop.switch"
+          ],
+          "limits": [
+            "baking"
+          ],
+          "action": "workshop.pulse",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "intent": "经营",
+      "party": "未提",
+      "initial": {
+        "status": "clarify",
+        "question": "先试定价，还是要保留原来的商品？",
+        "explanation": "这局可以试报价和成交。商品会换成蛋糕，不能制作和出售原来的手工品。",
+        "options": [
+          "workshop.switch"
+        ],
+        "limits": [],
+        "action": null,
+        "approved": false
+      },
+      "choices": [
+        {
+          "status": "partial",
+          "question": "",
+          "explanation": null,
+          "options": [],
+          "limits": [
+            "product"
+          ],
+          "action": "workshop.switch",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "intent": "经营",
+      "party": "未提",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          "workshop.pulse"
+        ],
+        "limits": [],
+        "action": null,
+        "approved": false
+      },
+      "choices": [
+        {
+          "status": "review",
+          "question": "",
+          "explanation": null,
+          "options": [],
+          "limits": [],
+          "action": "workshop.pulse",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "Q1",
+      "intent": "待问",
+      "party": "未提",
+      "initial": {
+        "status": "clarify",
+        "question": "想亲手制作，还是经营店铺？",
+        "explanation": "还没有明确要操作的步骤。",
+        "options": [],
+        "limits": [],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "Q2",
+      "intent": "待问",
+      "party": "未提",
+      "initial": {
+        "status": "clarify",
+        "question": "想亲手制作，还是经营店铺？",
+        "explanation": "还没有明确要操作的步骤。",
+        "options": [],
+        "limits": [],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "M1",
+      "intent": "手作",
+      "party": "同机轮流",
+      "initial": {
+        "status": "clarify",
+        "question": "要保留这个要求，还是修改原话？",
+        "explanation": "现有同屏接力不包含你要做的步骤。",
+        "options": [],
+        "limits": [
+          "local",
+          "handwork"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "M2",
+      "intent": "经营",
+      "party": "同机同时",
+      "initial": {
+        "status": "clarify",
+        "question": "要保留这个要求，还是修改原话？",
+        "explanation": "目前不能用两套独立输入同时完成这项操作。",
+        "options": [],
+        "limits": [
+          "local"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "M3",
+      "intent": "经营",
+      "party": "在线同局",
+      "initial": {
+        "status": "clarify",
+        "question": "要保留这个要求，还是修改原话？",
+        "explanation": "分享文件只能各自玩，不能实时同步同一局。",
+        "options": [],
+        "limits": [
+          "online"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "M4",
+      "intent": "经营",
+      "party": "待问",
+      "initial": {
+        "status": "clarify",
+        "question": "共用设备、在线同局，还是各玩一份？",
+        "explanation": "一起玩可能是同机、联机或分开体验，先确认方式。",
+        "options": [],
+        "limits": [
+          "together"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "M5",
+      "intent": "待问",
+      "party": "待问",
+      "initial": {
+        "status": "clarify",
+        "question": "共用设备、在线同局，还是各玩一份？",
+        "explanation": "一起玩可能是同机、联机或分开体验，先确认方式。",
+        "options": [],
+        "limits": [
+          "together"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "M6",
+      "intent": "手作",
+      "party": "各玩",
+      "initial": {
+        "status": "clarify",
+        "question": "要保留手作步骤，还是修改玩法？",
+        "explanation": "目前不能亲手完成手工装饰。接单或报价无法代替这一步。",
+        "options": [],
+        "limits": [
+          "handwork"
+        ],
+        "action": null,
+        "approved": false
+      },
+      "choices": []
+    },
+    {
+      "id": "M7",
+      "intent": "经营",
+      "party": "各玩",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          "workshop.pulse"
+        ],
+        "limits": [],
+        "action": null,
+        "approved": false
+      },
+      "choices": [
+        {
+          "status": "review",
+          "question": "",
+          "explanation": null,
+          "options": [],
+          "limits": [],
+          "action": "workshop.pulse",
+          "approved": false
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "intent": "调度",
+      "party": "未提",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "limits": [],
+        "action": "dispatch.sweep",
+        "approved": false
+      },
+      "choices": []
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "base": "d82e151",
+  "scope": "23 个通用入口，排除独立采收子模块。只按所列本地实现和公开快照字段判断。direct 为已有同类依赖，partial 为可借一部分，none 为本批不建议映射或未验证。没有改动或接入原组件。 仅 direct 且匹配适用 pattern 时提供制作单建议。每条 check 检查当前组件，实验参数仅用于另行制作。",
+  "rows": [
+    {
+      "engine": "aim",
+      "fit": "none",
+      "axes": [],
+      "path": null,
+      "ranges": [],
+      "fields": [],
+      "note": "这次不映射。"
+    },
+    {
+      "engine": "circuit",
+      "fit": "direct",
+      "axes": [
+        "map"
+      ],
+      "path": "production/forge/circuit/index.mjs",
+      "ranges": [
+        "25-32",
+        "169-194",
+        "207-224",
+        "252-256"
+      ],
+      "fields": [
+        "tiles",
+        "remaining"
+      ],
+      "note": "switch 转动联动齿轮再接分支，核对两端端口与通电数量。没有行走补给。",
+      "sha256": "c85662ba7f0b7f5dd89a005aacffd821661c3e37ce295cf352356ed9226e61ea",
+      "patterns": [
+        "switch"
+      ],
+      "check": {
+        "input": "转动一组联动齿轮，查看双方端口、供电和已点亮分支，再逆向操作。",
+        "expect": "两端都接通才导电。断开原支路会让失去电源的灯熄灭。"
+      }
+    },
+    {
+      "engine": "collect",
+      "fit": "partial",
+      "axes": [
+        "queue"
+      ],
+      "path": "production/forge/collect/index.mjs",
+      "ranges": [
+        "79-85",
+        "137-155",
+        "211-221"
+      ],
+      "fields": [
+        "frontOnly",
+        "available",
+        "board",
+        "album"
+      ],
+      "note": "pulse 前排配对移除才露后排。简单档解除遮挡，没有弃牌回流。",
+      "sha256": "1d80b008698c48edb41a8541b4871c75d8a5e7be707dadb69b04f16d33065712"
+    },
+    {
+      "engine": "deck",
+      "fit": "direct",
+      "axes": [
+        "queue"
+      ],
+      "path": "production/forge/deck/index.mjs",
+      "ranges": [
+        "52-58",
+        "110-140",
+        "201-212"
+      ],
+      "fields": [
+        "hand",
+        "resting",
+        "drawPile",
+        "discard",
+        "shuffles"
+      ],
+      "note": "出牌换槽解除限制，抽空才洗。检验先抽后弃，不能承诺按固定顺序回流。",
+      "sha256": "b6e37a2a3c40a0f54727fdb033187f570a8975b6706a4a0e8dc102aa5326ecd4",
+      "patterns": [
+        "sweep",
+        "switch",
+        "pulse"
+      ],
+      "check": {
+        "input": "离开选牌阶段，连续试同槽，再换槽出牌，观察牌袋抽空后的回流。",
+        "expect": "普通和困难模式拒绝立即复用补牌槽，出另一槽才解锁。简单模式不锁。核对先抽后弃。"
+      }
+    },
+    {
+      "engine": "deduce",
+      "fit": "direct",
+      "axes": [
+        "proof"
+      ],
+      "path": "production/forge/deduce/index.mjs",
+      "ranges": [
+        "167-194",
+        "209-241",
+        "270-277"
+      ],
+      "fields": [
+        "proof",
+        "clue",
+        "options",
+        "errors",
+        "lives",
+        "clean"
+      ],
+      "note": "逐条排除后交唯一解。提交缺证免费退回，缺少按问题定价与最坏情形预算。",
+      "sha256": "f51e8b11f836f4edb24c73b9c0ce407b58b1ef52e3b4cbed0c6a82ee9dced329",
+      "patterns": [
+        "sweep",
+        "switch"
+      ],
+      "check": {
+        "input": "只排除一道矛盾就提交，再排除另一道并提交交集中的唯一候选。",
+        "expect": "缺证不让过关且不扣误判机会，完整证据与正确结论才能推进。"
+      }
+    },
+    {
+      "engine": "dispatch",
+      "fit": "direct",
+      "axes": [
+        "store"
+      ],
+      "path": "production/forge/dispatch/index.mjs",
+      "ranges": [
+        "59-63",
+        "97-125",
+        "177-193",
+        "291-305"
+      ],
+      "fields": [
+        "stock",
+        "order",
+        "nextOrder",
+        "packSlots",
+        "crew",
+        "used"
+      ],
+      "note": "switch 先分采果纸，再按单调艇。两库存各限 3，双果单派两艇会堵。没有共享总仓。",
+      "sha256": "5848718919bc407166791e3173acfa7841d5b10267d89e36eaea7e1527c2ef45",
+      "patterns": [
+        "switch"
+      ],
+      "check": {
+        "input": "给双果单派两艇装箱，再撤一艇，比较下一单是否仍可使用原料。",
+        "expect": "单槽遇双艇时拥堵，调走一艇可继续。核对库存和已消耗量，不能凭空多交付。"
+      }
+    },
+    {
+      "engine": "drive",
+      "fit": "partial",
+      "axes": [
+        "pay"
+      ],
+      "path": "production/forge/drive/index.mjs",
+      "ranges": [
+        "74-93",
+        "96-105"
+      ],
+      "fields": [
+        "offRoad",
+        "offTime",
+        "offset",
+        "nextGate",
+        "reason"
+      ],
+      "note": "退回路面让越界累计消退，再过门。只有恢复，没有资本回收。",
+      "sha256": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4"
+    },
+    {
+      "engine": "duel",
+      "fit": "none",
+      "axes": [],
+      "path": null,
+      "ranges": [],
+      "fields": [],
+      "note": "这次不映射。"
+    },
+    {
+      "engine": "fly",
+      "fit": "none",
+      "axes": [],
+      "path": null,
+      "ranges": [],
+      "fields": [],
+      "note": "本批没有验证持久分岔或补给约束。"
+    },
+    {
+      "engine": "idle",
+      "fit": "direct",
+      "axes": [
+        "store"
+      ],
+      "path": "production/forge/idle/index.mjs",
+      "ranges": [
+        "33-33",
+        "55-95",
+        "111-138",
+        "200-214"
+      ],
+      "fields": [
+        "ore",
+        "crystals",
+        "cargo",
+        "capacity",
+        "buildCrystals",
+        "smelt"
+      ],
+      "note": "先扩容，再运输和熔炼。在途占容量，核对投入与到货时差，不套用共享仓公式。",
+      "sha256": "89e4dcd4a9b281e12d655673fa3a39a7b8e4cc30b762afe9b54d5b1227559547",
+      "patterns": [
+        "sweep"
+      ],
+      "check": {
+        "input": "晶仓将满时观察在途货物，比较预留容量和真正到货后的余量。",
+        "expect": "两矿一炉。在途晶体也占容量，到货不应重复占位。"
+      }
+    },
+    {
+      "engine": "jump",
+      "fit": "partial",
+      "axes": [
+        "pay"
+      ],
+      "path": "production/forge/jump/index.mjs",
+      "ranges": [
+        "62-77",
+        "98-104",
+        "124-132"
+      ],
+      "fields": [
+        "grounded",
+        "coyote",
+        "buffer",
+        "jumpKind",
+        "vy"
+      ],
+      "note": "落地重置离台宽限，松开后缓存跳高度改变。仅有短时恢复。",
+      "sha256": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89"
+    },
+    {
+      "engine": "logic",
+      "fit": "direct",
+      "axes": [
+        "map"
+      ],
+      "path": "production/forge/logic/index.mjs",
+      "ranges": [
+        "229-240",
+        "265-288",
+        "320-329"
+      ],
+      "fields": [
+        "gates",
+        "closed",
+        "current",
+        "lit",
+        "previews",
+        "remaining"
+      ],
+      "note": "switch 按序踩板改变可走边，错序不耗步。开关依奇偶，没有一次性泉眼。",
+      "sha256": "fb79d5325c4c71a308d42f2801357439bc17a4f0940bf5385abfb0c77792e414",
+      "patterns": [
+        "switch"
+      ],
+      "check": {
+        "input": "按序踩板，记录改变的桥，试走关闭边并撤销上一次有效移动。",
+        "expect": "闭桥不消耗步数，撤销恢复上一状态的可达边与步数。"
+      }
+    },
+    {
+      "engine": "merge",
+      "fit": "partial",
+      "axes": [
+        "store",
+        "map"
+      ],
+      "path": "production/forge/merge/index.mjs",
+      "ranges": [
+        "170-182",
+        "212-249",
+        "303-312"
+      ],
+      "fields": [
+        "board",
+        "selection",
+        "destination",
+        "earned",
+        "refills"
+      ],
+      "note": "switch 合并落在第二格，影响下次相邻可合位置。无可行组合会重发。",
+      "sha256": "2d2700dafcfc000bbed88e13708967b348f517175e74f3f8bd81588809fdbcbc"
+    },
+    {
+      "engine": "pulse",
+      "fit": "partial",
+      "axes": [
+        "pay"
+      ],
+      "path": "production/forge/pulse/index.mjs",
+      "ranges": [
+        "70-89",
+        "99-138"
+      ],
+      "fields": [
+        "combo",
+        "lives",
+        "repairs",
+        "holding",
+        "next"
+      ],
+      "note": "连续命中 4 次可修复，全局最多两次。连击不是投资余额。",
+      "sha256": "10fae0fb4687670f863ff4486d40a88b833078871dd454f1d94ab007c1df82f1"
+    },
+    {
+      "engine": "quest",
+      "fit": "partial",
+      "axes": [
+        "map",
+        "store"
+      ],
+      "path": "production/forge/quest/index.mjs",
+      "ranges": [
+        "164-186",
+        "288-296"
+      ],
+      "fields": [
+        "stamina",
+        "maxStamina",
+        "link",
+        "stars",
+        "fruits",
+        "mission"
+      ],
+      "note": "先采果恢复再取星，比较体力与交付物。缺少显式边集与回程消耗。",
+      "sha256": "dd295e598103a42a9b678082b1fd2959dfc6111bb8bdec1d7119963f0c41c60c"
+    },
+    {
+      "engine": "settle",
+      "fit": "direct",
+      "axes": [
+        "map",
+        "store"
+      ],
+      "path": "production/forge/settle/index.mjs",
+      "ranges": [
+        "27-55",
+        "106-125",
+        "204-213"
+      ],
+      "fields": [
+        "networks",
+        "output",
+        "preview"
+      ],
+      "note": "switch 接通供电与矿场，再安排工坊。网络之间不共享库存，不能只看总电量。",
+      "sha256": "5c523c0c85706aacccd11e760517303de32b556fe0ac21b3db12454be5f37b6f",
+      "patterns": [
+        "switch"
+      ],
+      "check": {
+        "input": "把矿场与工坊放在两个断开的网络，再连接两块区域，比较可用电与等待数。",
+        "expect": "只能在共享边连通的网络里调度，先供矿场。全图总电量足够不代表每个工坊都有电。"
+      },
+      "extraChecks": {
+        "store": {
+          "input": "在同一电网记录供电、开工的矿场和工坊，再接一个工坊。",
+          "expect": "在产工坊数不得超过工坊总数、供电减开工矿场数、开工矿场数乘 4 三者中的最小值。"
+        }
+      }
+    },
+    {
+      "engine": "sport",
+      "fit": "none",
+      "axes": [],
+      "path": null,
+      "ranges": [],
+      "fields": [],
+      "note": "本批没有验证持久跨回合资源。"
+    },
+    {
+      "engine": "stealth",
+      "fit": "none",
+      "axes": [],
+      "path": null,
+      "ranges": [],
+      "fields": [],
+      "note": "这次不映射。"
+    },
+    {
+      "engine": "story",
+      "fit": "partial",
+      "axes": [
+        "proof",
+        "pay"
+      ],
+      "path": "production/forge/story/index.mjs",
+      "ranges": [
+        "165-182",
+        "214-239",
+        "292-305"
+      ],
+      "fields": [
+        "clue",
+        "verdict",
+        "stock",
+        "committed",
+        "revisions",
+        "history"
+      ],
+      "note": "switch 核对条件再提交，有限改口。不能推出候选交集或提问成本。",
+      "sha256": "3ad8291665c0d7a6d5a412a80aac20a9162fe35abbeb801de6df69e314b66098"
+    },
+    {
+      "engine": "survive",
+      "fit": "none",
+      "axes": [],
+      "path": null,
+      "ranges": [],
+      "fields": [],
+      "note": "这次不映射。"
+    },
+    {
+      "engine": "tactics",
+      "fit": "none",
+      "axes": [],
+      "path": null,
+      "ranges": [],
+      "fields": [],
+      "note": "这次不映射。"
+    },
+    {
+      "engine": "traverse",
+      "fit": "direct",
+      "axes": [
+        "map"
+      ],
+      "path": "production/forge/traverse/index.mjs",
+      "ranges": [
+        "91-96",
+        "109-130",
+        "149-155"
+      ],
+      "fields": [
+        "fuel",
+        "branches",
+        "springs",
+        "charging",
+        "next"
+      ],
+      "note": "分岔比较近道与绕泉恢复。每段泉仅一次，另有停车充能，不照套离散步数。",
+      "sha256": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+      "patterns": [
+        "sweep",
+        "switch",
+        "pulse"
+      ],
+      "check": {
+        "input": "同一段路先后两次经过同一泉眼，保持移动以排除驻足恢复。",
+        "expect": "每段泉只给一次补给。比较第一次与第二次到达时的燃料变化，另计行走成本。"
+      }
+    },
+    {
+      "engine": "workshop",
+      "fit": "direct",
+      "axes": [
+        "pay",
+        "store"
+      ],
+      "path": "production/forge/workshop/index.mjs",
+      "ranges": [
+        "9-15",
+        "33-37",
+        "39-66",
+        "106-133",
+        "166-176"
+      ],
+      "fields": [
+        "raw",
+        "goods",
+        "order",
+        "upgrade",
+        "coins"
+      ],
+      "note": "switch 留周转钱再花 6 添炉，单件增收 2，三份才抵投入。还须算付出动作的机会成本。",
+      "sha256": "4ffee72011ba4eecbdd131546436fc904fae47862c1bf9ed3435772f2e6fd807",
+      "patterns": [
+        "switch"
+      ],
+      "check": {
+        "input": "升级前留足下一批的进货钱。升级后追踪额外收益和投入，比较售两份与三份。",
+        "expect": "添炉花 6，单件增收 2，售三份才抵升级本金。另算被占用的一次行动。"
+      },
+      "extraChecks": {
+        "store": {
+          "input": "在原料与成品都为空时，试把可用资金花在添炉上。对比扣除费用后是否够下一次进货。",
+          "expect": "升级会令下次进货钱不足时必须拒绝，不能扣费后留下无货可售的死局。"
+        }
+      }
+    }
+  ]
+}

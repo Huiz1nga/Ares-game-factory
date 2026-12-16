@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>几米前松手？ · 造场内测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163930;background:#eff3eb;font:16px/1.55 system-ui,"Microsoft Yahei",sans-serif}main{max-width:790px;margin:auto;padding:26px 18px}header,.row,.legend,.modes,.stats{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{color:#306151;font-size:14px;font-weight:bold}h1{font-size:clamp(26px,5vw,38px);letter-spacing:-1px;margin:18px 0 4px}p{margin:0 0 12px}section{padding:18px 22px;background:#fffef9;border:1px solid #d2dfd3;border-radius:20px}button,input{font:inherit;cursor:pointer;touch-action:manipulation}button{min-height:44px;border:1px solid #afc8ba;color:#235645;background:#eff7f0;border-radius:12px;padding:8px 13px}button[aria-pressed=true]{background:#164f40;border-color:#164f40;color:white}button:focus-visible,input:focus-visible{outline:3px solid #e48835;outline-offset:3px}input{width:100%;accent-color:#195d48;min-height:38px;margin:0}
+#amount{font-size:24px;font-weight:bold}.modes{display:grid;grid-template-columns:repeat(4,1fr)}.legend{font-size:13px;color:#536f66;justify-content:flex-start;gap:18px;margin-top:18px}.legend i{display:inline-block;width:16px;height:12px;background:#94dbad;vertical-align:-1px}.legend .marker{background:none;width:6px;border-left:2px dashed #a84b13}
+.track{background:#edf2ea;border-radius:10px;padding:0 15px;height:57px;margin:7px 0;overflow:hidden}.line{position:relative;height:100%;background:linear-gradient(to bottom,transparent 72%,#a9b8ae 72% 76%,transparent 76%)}.end{position:absolute;left:76.52%;width:3.48%;height:100%;background:#94dbad;border-inline:1px solid #327951}.line .flag{position:absolute;top:0;bottom:0;border-left:2px dashed #a84b13}.actor{width:31px;position:absolute;top:8px;transform:translateX(-50%);color:#224b40}.lane:nth-child(2) .actor{color:#57498f}.stats{font-size:14px;color:#4d655b}.lane{margin:13px 0}.status{font-size:15px;font-weight:750;color:#9e420d}.good{color:#146447}#again{background:#164f40;color:white;white-space:nowrap;padding-inline:18px}#summary{flex:1;min-width:155px;line-height:1.5}#outcome{border-top:1px solid #d2dfd3;padding-top:14px}details{margin:16px 0;color:#36564d;font-size:15px}summary{font-weight:bold;cursor:pointer;padding:8px 0}small{color:#526960}footer{font-size:13px;color:#526960}svg{display:block}.num{font-variant-numeric:tabular-nums}
+@media(max-width:530px){body{font-size:15px}main{padding:16px 12px}section{padding:14px}button{padding:6px 5px;font-size:14px}.stats,.legend{font-size:12px;gap:6px}#summary{font-size:14px}#again{padding-inline:12px}.row{gap:5px}.lane{margin-top:10px}header{font-size:13px}.status{font-size:14px}.legend{margin-top:12px;gap:12px}.track{height:52px}.actor{top:5px}.modes{gap:5px}}
+</style>
+<main>
+<header><span>造场　/　移动实验</span><span>内部演练 · 离线</span></header>
+<h1>换成冲刺，要提前几米松手？</h1>
+<p>去 18 米处取货。两人从静止起步，在同一条虚线松手。必须停在绿色区域内，路过无效。</p>
+<section class="num">
+<div class="row"><label for="lead"><strong>离站点还有</strong></label><output id="amount" for="lead"></output></div>
+<input id="lead" type="range" min="0" max="6" step="0.25" value="0.75">
+<div class="modes"><button data-lead="0.75">0.75 米</button><button data-lead="2">2 米</button><button data-lead="3">3 米</button><button data-lead="3.5">3.5 米</button></div>
+<div class="legend"><span><i class="marker"></i>松手线</span><span><i></i> 站点前后各 0.4 米</span></div>
+<div id="lanes"></div>
+<div id="outcome" class="row"><strong id="summary" aria-live="polite"></strong><button id="again">看两人试跑</button></div>
+</section>
+<aside style="margin:14px 0 0;background:#e2eade;border-radius:14px;padding:13px 16px;font-size:14px"><strong>冲刺松手如果要等到采样时才生效？</strong><div id="ticks"></div><div id="hint"></div></aside>
+<details><summary>怎样判断该松手了？</summary>
+<p>两者加速和松手后的减速大小都是 6 米/秒²。直道足够长，步行与冲刺在松手前分别达到 3 和 6 米/秒。滑行距离等于速度的平方除以两倍减速大小，所以冲刺速度翻倍后，滑行距离变成四倍。</p>
+<p>先试 0.75 米，再试 3 米。若希望两种速度都能轻松进站，可以用当前速度估算所需提前量，给出松手提示。自由躲避时应当保留手动方向控制。</p>
+<p>这里按连续时间计算，实际按钮采样可能推迟松手。以 60 帧/秒为例，冲刺多走一帧就是 0.10 米。斜坡、碰撞、转弯、网络延迟及动画位移均未模拟。</p>
+</details>
+<footer>造场自拟参数 · 单轴试验。试跑只回放计算结果，不会改动任何游戏。来源与反例见同目录 RESULT.md。</footer>
+</main>
+<script>
+'use strict'
+// 一维直道，内部长度为演练米，所有时间按秒计算。上游数据不进入模型。
+const goal=18, radius=0.4, rate=6
+const modes=[{label:'步行',cap:3},{label:'冲刺',cap:6}]
+function arrival(lead,cap){
+  if(!Number.isFinite(lead)||lead<0||lead>6||![3,6].includes(cap))throw RangeError('试验只接受 0–6 米提前量与 3 或 6 米/秒速度上限')
+  const release=goal-lead
+  const ramp=cap/rate
+  const rampLength=ramp*cap/2
+  // 当前区间保证离开起点后，先达到速度上限再到松手线。
+  const releaseTime=ramp+(release-rampLength)/cap
+  const stop=release+rampLength
+  const error=stop-goal
+  return {lead,cap,release,releaseTime,ramp,stopTime:releaseTime+ramp,stop,error,
+    status:Math.abs(error)<=radius+1e-10?'停准':error>0?'冲过':'提前停下'}
+}
+function pose(row,elapsed){
+  const t=Math.max(0,elapsed)
+  if(t>=row.stopTime)return {position:row.stop,speed:0,phase:row.status}
+  if(t<row.ramp)return {position:rate*t*t/2,speed:rate*t,phase:'起步'}
+  if(t<row.releaseTime)return {position:row.release-(row.releaseTime-t)*row.cap,speed:row.cap,phase:'前进'}
+  const remaining=row.stopTime-t
+  return {position:row.stop-rate*remaining*remaining/2,speed:rate*remaining,phase:'滑行'}
+}
+
+// 只量化松手事件，其余仍使用连续积分，避免把帧率与积分误差混为一谈。
+function sampled(row,hz){
+  if(![30,60,120].includes(hz))throw RangeError('采样仅接受 30、60、120 Hz')
+  const tick=Math.ceil(row.releaseTime*hz-1e-9)
+  const delay=Math.max(0,tick/hz-row.releaseTime)
+  const stop=row.stop+row.cap*delay
+  return {hz,tick,delay,stop,hit:Math.abs(stop-goal)<=radius+1e-10}
+}
+
+const el=id=>document.getElementById(id)
+const actor='<svg class="actor" aria-hidden="true" viewBox="0 0 32 36"><path fill="currentColor" d="M4 13Q4 2 16 2T28 13V25Q28 30 23 30H9Q4 30 4 25Z"/><rect x="10" y="9" width="19" height="11" rx="5" fill="#ffedc0"/><circle cx="22" cy="14" r="2" fill="#223d36"/><path stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M9 30v3m13-3v3"/><rect x="1" y="14" width="7" height="12" rx="2" fill="#e99652"/></svg>'
+const pretty=n=>n.toFixed(2)
+const x=v=>(v/23*100)+'%'
+let rows=[],anim=0
+function update(){
+  cancelAnimationFrame(anim)
+  const lead=Number(el('lead').value)
+  el('amount').textContent=pretty(lead)+' 米'
+  el('lead').setAttribute('aria-valuetext',pretty(lead)+' 米')
+  for(const b of document.querySelectorAll('[data-lead]'))b.setAttribute('aria-pressed',String(Number(b.dataset.lead)===lead))
+  rows=modes.map(mode=>({...mode,...arrival(lead,mode.cap)}))
+  el('lanes').innerHTML=rows.map(r=>'<div class="lane"><div class="row"><strong>'+r.label+' · '+r.cap+' 米/秒</strong><span class="status'+(r.status==='停准'?' good':'')+'">'+r.status+(r.error===0?'':r.status==='停准'?' · 偏差 '+pretty(Math.abs(r.error))+' 米':' '+pretty(Math.abs(r.error))+' 米')+'</span></div><div class="track"><div class="line"><div class="end"></div><div class="flag" style="left:'+x(r.release)+'"></div>'+actor+'</div></div><div class="stats"><span>停点 '+pretty(r.stop)+' 米</span><span>用时 '+pretty(r.stopTime)+' 秒</span><span class="phase"></span></div></div>').join('')
+  const ok=rows.find(r=>r.status==='停准')
+  el('summary').textContent=ok?ok.label+'能取货。'+(ok.cap===3?'冲刺要更早松手。':'步行要更晚松手。'):'两人都没停准。试着让其中一人取到货。'
+  const checks=[30,60,120].map(hz=>sampled(rows[1],hz))
+  el('ticks').style.cssText='display:flex;justify-content:space-between;gap:6px;padding:6px 0'
+  el('ticks').innerHTML=checks.map(r=>'<div>'+r.hz+' Hz<br><b>'+pretty(r.stop)+' 米</b><br>'+(r.hit?'能取货':'未停准')+'</div>').join('')
+  el('hint').textContent=checks.some(r=>r.hit!==(rows[1].status==='停准'))?'结果变了。30 Hz 晚松手，刚好停在站点边界。':'只量化松手时刻。选 3.5 米，看看三种采样频率的差别。'
+  paint(Infinity)
+}
+function paint(t){
+  const lanes=el('lanes').children
+  rows.forEach((r,i)=>{
+    const s=pose(r,t)
+    lanes[i].querySelector('.actor').style.left=x(s.position)
+    lanes[i].querySelector('.phase').textContent=s.speed===0&&t>0?'已停下':s.phase+' '+s.speed.toFixed(1)+' 米/秒'
+  })
+}
+el('again').onclick=()=>{
+  cancelAnimationFrame(anim)
+  const start=performance.now()
+  const frame=now=>{
+    const t=Math.max(0,now-start)/1000
+    paint(t)
+    if(rows.some(r=>r.stopTime>t))anim=requestAnimationFrame(frame)
+  }
+  frame(start)
+}
+el('lead').oninput=update
+for(const b of document.querySelectorAll('[data-lead]'))b.onclick=()=>{el('lead').value=b.dataset.lead;update()}
+update()
+</script></html>

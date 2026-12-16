@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>机制索引 · 造场研究室</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#193736;--teal:#006c5a;--muted:#506862;--line:#d6e0d9;--paper:#fcfdf8;--pale:#e4f0e6}
+body{margin:0;color:var(--ink);font:15px/1.58 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;background:#f3f6f0}
+main,header>div,footer{max-width:1240px;margin:auto;padding:0 38px}
+button,select,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{border:0;background:none;padding:0}
+a{color:var(--teal);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c65a24;outline-offset:3px}
+header{background:#143c36;color:#fff}
+header>div,nav,.brand,.line,.flags,.summary-head,.links,.pager,.steps{display:flex;align-items:center;gap:12px}
+header>div{justify-content:space-between;min-height:62px}
+.brand{font-size:17px;font-weight:700;letter-spacing:1px}
+.brand svg{width:31px;height:36px}
+header a{color:#d3ead8;font-size:14px;text-decoration:none}
+header a:hover{text-decoration:underline}
+nav{gap:26px}
+main{padding-top:32px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3vw,40px);line-height:1.18;letter-spacing:-.04em}
+h2{font-size:22px;line-height:1.35}
+h3{font-size:16px}
+.lead{color:var(--muted);margin-top:8px}
+.line{justify-content:space-between;flex-wrap:wrap}
+.direction{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.pick{position:relative;overflow:hidden;text-align:left;min-height:143px;padding:18px 18px 16px;border:1px solid #0001;border-radius:13px;color:var(--tone);background:var(--bg)}
+.pick[aria-pressed=true],.pick:hover{box-shadow:inset 0 0 0 2px currentColor}
+.pick>*{display:block;position:relative}
+.pick b{font-size:19px;line-height:1.4;margin:0 0 5px}
+.pick span{font-size:14px}
+.pick small{font-size:13px;font-weight:600;margin-top:22px}
+.pick svg{position:absolute;width:31%;max-width:112px;right:10px;bottom:1px}
+.pick:nth-child(1){--tone:#764216;--bg:#f7e9ce}
+.pick:nth-child(2){--tone:#24476c;--bg:#e2edf7}
+.pick:nth-child(3){--tone:#255849;--bg:#daede2}
+#guide{padding:18px 22px;border-left:4px solid var(--teal);background:var(--paper);margin:-8px 0 24px}
+#guide p{margin:6px 0}
+#guide .links{margin-top:10px}
+#guide .line{align-items:flex-start}
+#guide .trial{color:var(--teal);font-weight:600}
+#guide button{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.catalog{border:1px solid var(--line);background:var(--paper);border-radius:15px;overflow:hidden}
+.tools{padding:22px 24px 18px}
+#count{color:var(--teal);font-weight:500;font-size:16px;white-space:nowrap;margin-left:7px}
+#clear,.reset{font-size:14px;color:var(--teal);font-weight:600;padding:5px 3px}
+#clear:hover,.reset:hover{text-decoration:underline}
+.filters{display:grid;grid-template-columns:1.65fr repeat(4,minmax(0,1fr));align-items:end;gap:12px;margin-top:14px}
+label{font-size:13px;color:var(--muted);font-weight:600}
+select,input{font-size:14px;display:block;min-height:44px;width:100%;margin-top:5px;padding:0 11px;background:white;border:1px solid #b7c9bf;border-radius:8px;font-weight:400;color:var(--ink);text-overflow:ellipsis}
+select:has(option:checked:not([value=""])){background:var(--pale);border-color:var(--teal);font-weight:600}
+.steps{flex-wrap:wrap;gap:7px;margin-top:18px}
+.steps button,.pager button{font-size:14px;background:#f1f4ee;border:1px solid var(--line);border-radius:7px;padding:7px 12px;min-height:39px}
+.steps button span{font-weight:600;margin-left:5px;font-variant-numeric:tabular-nums}
+.steps button:hover,.pager button:hover{border-color:var(--teal)}
+.steps button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+#note{font-size:13px;color:var(--muted);margin-top:12px}
+#results{background:#fff;border-bottom:1px solid var(--line)}
+.repo{border-top:1px solid var(--line)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f1f7ef}
+.repo[open]>summary{background:#edf5ee}
+.repo>summary{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1.38fr) auto 16px;gap:22px;align-items:center;padding:16px 24px}
+.repo>summary:after{content:'＋';font-size:20px;color:var(--teal)}
+.repo[open]>summary:after{content:'−'}
+.name,.desc,.value{overflow-wrap:anywhere;min-width:0}
+.name b,.desc b{display:block;font-size:15px;line-height:1.45}
+.name small,.desc small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.flags{gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.tag{padding:3px 8px;font-size:12px;font-weight:600;color:#3f5957;background:#eff3f2;border-radius:5px;white-space:nowrap}
+.tag.live{background:#dff2e5;color:#126143}
+.tag.play{background:#e5edfa;color:#24476c}
+.tag.only{background:#f8ecd4;color:#71440c}
+.entry{padding:20px 24px;border-top:1px dashed var(--line);font-size:14px}
+.entry h3{color:var(--teal);margin-bottom:7px}
+.entry p{margin-top:7px;overflow-wrap:anywhere}
+.entry p strong{display:inline-block;min-width:65px;color:var(--muted)}
+.entry .tags{font-size:13px;color:var(--muted)}
+.entry .demo{background:#edf5f5;padding:10px 14px;border-radius:7px;margin:12px 0}
+.links{gap:10px 18px;flex-wrap:wrap;font-size:14px;margin-top:15px}
+.pager{justify-content:center;padding:15px}
+.pager span{font-size:14px;min-width:70px;text-align:center}
+.pager button:disabled{opacity:.45;cursor:default}
+.empty{border-top:1px solid var(--line);text-align:center;padding:38px 12px}
+.explain{padding:18px 4px;color:var(--muted);font-size:14px}
+.explain summary{color:var(--teal);font-weight:600;display:list-item;margin-left:15px;list-style:disclosure-closed}
+.explain[open] summary{list-style:disclosure-open}
+.explain p{margin:9px 0}
+footer{padding:7px 38px 28px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:960px){
+ main,header>div,footer{padding-left:22px;padding-right:22px}
+ .pick svg{width:30%;right:0;bottom:-5px}
+ .pick{padding:14px;min-height:145px}
+ .pick span{max-width:90%}
+ .filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .filters label:first-child{grid-column:1/-1}
+ .repo>summary{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 18px;gap:8px 20px}
+ .repo>summary:after{grid-column:3;grid-row:1/3}
+ .flags{grid-column:1/3;justify-content:flex-start}
+}
+@media(max-width:700px){
+ main,header>div,footer{padding-left:14px;padding-right:14px}
+ header>div{min-height:54px}
+ .brand{font-size:15px;gap:7px}
+ .brand svg{width:27px}
+ nav{gap:13px}
+ nav a{font-size:13px}
+ main{padding-top:22px}
+ h2{font-size:20px}
+ .lead{font-size:14px}
+ .direction{grid-template-columns:1fr;gap:8px;margin:17px 0}
+ .pick{min-height:81px;padding:12px 14px;border-radius:10px}
+ .pick b{font-size:17px;margin-bottom:3px}
+ .pick span{max-width:73%;font-size:13px}
+ .pick svg{right:10px;bottom:0;width:72px}
+ .pick small{display:none}
+ .pick b:after{content:' ↗';font-size:14px}
+ #guide{margin:0 0 16px;padding:14px;font-size:14px}
+ .tools{padding:15px 13px}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+ .steps{gap:6px;margin-top:14px}
+ .steps button{font-size:13px;padding:6px 9px;min-height:40px}
+ .steps button span{margin-left:4px}
+ .repo>summary{padding:14px;grid-template-columns:minmax(0,1fr) 16px;gap:8px}
+ .repo>summary:after{grid-row:1;grid-column:2}
+ .desc,.flags{grid-column:1/-1}
+ .name b{font-size:16px}
+ .entry{padding:15px 14px}
+ .entry p strong{min-width:62px}
+ .links{gap:12px 14px}
+ #count{font-size:15px;margin-left:5px}
+ select,input{font-size:16px;padding:0 8px}
+}
+@media(max-width:360px){
+ .brand{letter-spacing:0;font-size:14px}
+ nav{gap:8px}
+ nav a{font-size:12px}
+ .pick svg{width:61px;right:5px}
+ .pick span{max-width:79%}
+ .line{gap:5px}
+ #count{font-size:14px}
+ .steps button{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#c2e6b8" stroke-width="2.5" stroke-linejoin="round"><path d="M3 11 18 3l15 8-15 8zM3 18l15 8 15-8M3 25l15 8 15-8"/><path stroke="#f9d28f" d="m11 11 7-4 7 4-7 4Z"/></svg>造场研究室</div><nav><a href="../workbench/index.html">玩法实验室 ↗</a><a href="./RESULT.md">核对说明</a></nav></div></header>
+<main>
+<h1>机制索引</h1>
+<p class="lead" id="lead"></p>
+<section class="direction" aria-label="按待解决的问题查找">
+<button class="pick" data-focus="harvest" aria-pressed="false"><b>采收经营</b><span>原料不足，扩容还是提速？</span><small>看库存对照 →</small>
+<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><g fill="#e8bd75"><path d="m10 54 44 17 55-21-45-16Z"/><path d="M10 54v22l44 19V71Z" fill="#e9a85b"/><path d="m54 95 55-21V50L54 71Z" fill="#f9d998"/></g><path d="M12 64 54 82l53-20M29 62v22m44-20v22m22-31v24"/><g fill="#f4a254"><circle cx="40" cy="43" r="15"/><circle cx="68" cy="38" r="18"/><circle cx="86" cy="46" r="12"/><circle cx="56" cy="52" r="15"/></g><path d="M69 22Q64 7 50 11q4 14 19 11Zm-28 8Q32 15 19 22q8 12 22 8ZM69 22Q85 20 86 7 70 9 69 22Z" fill="#9fae65"/><path d="M29 43q2-8 9-9m10 19q1-8 8-9m21-16-6-3" stroke="#fff3c9" stroke-width="3.5" stroke-linecap="round"/></svg>
+</button>
+<button class="pick" data-focus="third" aria-pressed="false"><b>第三人称移动</b><span>穿过低梁，镜头会挡住人吗？</span><small>看遮挡对照 →</small>
+<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="m8 76 59-19 45 19-60 19z" fill="#c6dced"/><path d="M18 70V27l60-18 20 7v49l-12 4V30L42 43v39Z" fill="#92b8d5"/><path d="m18 27 23 8 57-19M41 35v47M24 56l12 5"/><path d="M62 58v-9m-6 15 6-7 6 7m-13-9 7-5 7 5" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="41" r="5" fill="#e5a05e"/><path d="M90 79 42 43m48 36-28-28m28 28 1-45" stroke-dasharray="4 4"/><path d="m85 73 11-4 15 6v11L99 91l-14-6Z" fill="#497aa4"/><path d="m85 73 14 6 12-4M99 79v12"/><path d="m86 75-8-6v12l8-1Z" fill="#f3bc7b"/></svg>
+</button>
+<button class="pick" data-focus="survival" aria-pressed="false"><b>俯视生存</b><span>升级后，同一条路会有什么变化？</span><small>看成长对照 →</small>
+<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><ellipse cx="61" cy="54" rx="49" ry="37" stroke-dasharray="5 5"/><ellipse cx="61" cy="54" rx="31" ry="23" fill="#a1d0b6"/><path d="M15 69q15-24 40-16t38-9" stroke-dasharray="3 4"/><path d="m51 66 9-26 12 19-10-2z" fill="#fffbde"/><g fill="#efb565"><path d="m11 34 5-9 5 9-5 9ZM84 70l5-10 5 10-5 10ZM85 19l5-10 5 10-5 9Z"/></g><g fill="#689c83"><circle cx="41" cy="20" r="7"/><circle cx="31" cy="80" r="6"/><circle cx="109" cy="43" r="6"/></g></svg>
+</button>
+</section>
+<section id="guide" hidden aria-live="polite"></section>
+<section class="catalog" aria-label="来源检索">
+<div class="tools">
+<div class="line"><h2>来源库 <span id="count" role="status"></span></h2><button id="clear">重置筛选</button></div>
+<div class="filters">
+<label>关键词<input type="search" id="q" placeholder="搜机制、仓库或验证条件" maxlength="120" autocomplete="off"></label>
+<label>玩法方向<select id="topic"></select></label>
+<label>机制<select id="tags"></select></label>
+<label>代码许可<select id="family"></select></label>
+<label>上游引擎或环境<select id="engine"></select></label>
+</div>
+<div class="steps" id="stages" role="group" aria-label="证据阶段"></div>
+<p id="note"></p>
+</div>
+<div id="results"></div>
+<div class="pager"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</section>
+<details class="explain"><summary>计数、许可与验证边界</summary><div id="method"></div></details>
+</main>
+<footer>造场 · 内部研究　/　离线索引，外部出处需联网打开</footer>
+<script id="data" type="application/json">/*ATLAS*/</script>
+<script>/*UI*/</script>
+</body></html>
+

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "edge-jump",
+    "title": "离沿补跳与落地预按",
+    "source": "Matthew-J-Spencer/Ultimate-2D-Controller",
+    "url": "https://github.com/Matthew-J-Spencer/Ultimate-2D-Controller/blob/31b4ee189ed3e0e7ff85ce09db276bda96903d3e/Scripts/ScriptableStats.cs#L38-L54",
+    "system": "平台跳跃",
+    "observed": "CoyoteTime 0.15 s、JumpBuffer 0.20 s，均为严格小于。执行跳跃消耗两项资格，上升中早松重力系数 3 倍。",
+    "proposal": "按下沿记录时间。自然离台后 95 ms 内可补跳，落地前 115 ms 内的预按仅触发一次。主动起跳禁补跳，失焦清输入。",
+    "check": "离边 94/95 ms、预按 114/115 ms 分别成功/失败。长按不连跳，重开无旧请求。"
+  },
+  {
+    "id": "jump-cut",
+    "title": "松手压低跳高",
+    "source": "godotengine/godot-demo-projects",
+    "url": "https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/2d/platformer/player/player.gd#L27-L48",
+    "system": "平台跳跃",
+    "observed": "JUMP_VELOCITY −725 px/s，负号向上。松开且仍上升时竖速乘 0.6，TERMINAL_VELOCITY 700 px/s。",
+    "proposal": "向下为正，初速 −520 逻辑 px/s，重力 1300 px/s²。上升时首次松开将竖速乘 0.48，关闭二段跳。",
+    "check": "连续模型长按顶点高 104 px，80 ms 松手约 53 px。置 72 px 高台应仅长按可上，下降松手轨迹不变。"
+  },
+  {
+    "id": "run-stop",
+    "title": "松开滑行与急停",
+    "source": "jakesgordon/javascript-tiny-platformer",
+    "url": "https://github.com/jakesgordon/javascript-tiny-platformer/blob/50cbd06c410efe768b7c76f4458387a194130339/platformer.js#L53-L58",
+    "system": "移动手感",
+    "observed": "MAXDX 15 格/s，ACCEL 0.5 s 到顶，FRICTION 1/6 s 刹停。falling 时两项速率减半。",
+    "proposal": "最高 6 格/s，地面匀加速 240 ms 达顶，松开 120 ms 停稳，空中仅有地面加减速的 40%。",
+    "check": "满速地面松开约滑 0.36 格，空中同速若持续悬空则约 0.90 格。速度不得越零倒退。"
+  },
+  {
+    "id": "hang",
+    "title": "挂边横移与松手脱离",
+    "source": "gregorik/Foothold-Core",
+    "url": "https://github.com/gregorik/Foothold-Core/blob/2a8577c9b411c5a402558c5aa317b2167e5f5dca/Source/Foothold/Public/Modes/FootholdLedgeHangMode.h#L30-L52",
+    "system": "攀爬",
+    "observed": "ShimmySpeed 130 cm/s（UE 默认尺度），SettleTime 0.15 s，ClimbUpHoldTime 0.35 s，RegrabDelay 0.4 s。沿边先探测再移动。",
+    "proposal": "落下抓沿后 120 ms 稳住，横挪 1.5 格/s。稳住后朝墙持续 300 ms 且能站立才攀上，主动松手 350 ms 内禁止再抓。",
+    "check": "稳住后 299/300 ms 分界，低顶拒绝攀上，断沿停止。松手后 349 ms 不回吸。"
+  },
+  {
+    "id": "kart-slide",
+    "title": "压弯入漂和出弯回正",
+    "source": "eviltwo/UniKart",
+    "url": "https://github.com/eviltwo/UniKart/blob/619b3ec92cfe0b77c4571b0f70bf133c5af1b399/UniKart/Assets/UniKart/Scripts/Runtime/Kart.cs#L147-L166",
+    "system": "驾驶",
+    "observed": "按漂移键且转向绝对值大于 0.5 锁定方向。DriftFrictionMultiplier 0.2 倍，接地时侧向静摩擦归零。",
+    "proposal": "转向绝对值大于 0.55 且按住漂移键入漂。分解纵横速度，侧向按指数衰减，系数从 8 降至 2.4 s⁻¹，松键后 160 ms 恢复。",
+    "check": "相同初始侧速，无外力 250 ms 后常态残留约 14%，漂移约 55%。反拨不瞬间反漂，松键后再按可换向。"
+  },
+  {
+    "id": "shoulder",
+    "title": "路肩减速与弯道外推",
+    "source": "jakesgordon/javascript-racer",
+    "url": "https://github.com/jakesgordon/javascript-racer/blob/3e8a060b5900755db27f899612a74a77427c853e/v4.final.html#L127-L132",
+    "system": "驾驶",
+    "observed": "centrifugal 0.3，外推和归一化车速平方相关。后赋值的 offRoadDecel 为每秒减半个最高速度，offRoadLimit 是最高速 1/4。",
+    "proposal": "横向中心到边线归一为 1。出界且车速大于最高速的 30% 时每秒额外扣上限的 40%，不因该项降至门槛以下。弯道用速度平方外推。",
+    "check": "无其他力从 80% 出界 0.5 s 后为 60%，低于门槛不加速。相同曲率下速度翻倍，瞬时外推变四倍。"
+  },
+  {
+    "id": "brake",
+    "title": "反向输入先刹停",
+    "source": "brunosimon/folio-2025",
+    "url": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/sources/Game/Physics/PhysicsVehicle.js#L460-L494",
+    "system": "驾驶",
+    "observed": "idleBrake 0.06、reverseBrake 0.4 均为系数。速度超过 0.5 场景单位/模拟秒且反向给油时，推进归零并加重制动。",
+    "proposal": "在直线上把滑行和反向制动分别设为 1.5、6 格/s²。刹至零时钳住一个物理步，持续按反向才倒车。",
+    "check": "从 3 格/s 开始，0.5 s 后松油还剩 2.25 格/s，反向制动刚好停。继续按才倒车，松开停住。"
+  },
+  {
+    "id": "pullback",
+    "title": "高速时看见更远的道路",
+    "source": "brunosimon/folio-2025",
+    "url": "https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/sources/Game/View.js#L679-L708",
+    "system": "镜头",
+    "observed": "跟随模式且 quality.level 为 0 时，speedEdge 5–40 场景单位/s 取平滑焦点 XZ 速度，speedAmplitude −0.4 改缩放比，进而调半径。",
+    "proposal": "按平面速度的 40%–90% 最高速区间平滑拉远，最大半径增加 14%，滤波时间常数 180 ms，固定视场角。减动效时关闭。",
+    "check": "同一路线高速可见更远路标，停稳 1 s 后回到原半径误差小于 1%。开关镜头后同世界坐标命中不变。"
+  },
+  {
+    "id": "wet-drive",
+    "title": "越浪时失去推力",
+    "source": "Unity-Technologies/BoatAttack",
+    "url": "https://github.com/Unity-Technologies/BoatAttack/blob/6acf5f773a440030489cb5e2b3c009fb5fe1e8ce/Assets/Scripts/Boat/Engine.cs#L45-L52",
+    "system": "水面驾驶",
+    "observed": "_yHeight 为水位减推进器高度，大于 −0.1 场景单位才允许推进与转矩。horsePower 18 是加速度系数，油门 modifier 在 0–1。",
+    "proposal": "推进点高出水面超过 3 逻辑 px 时切断推力和主动转向，保留惯性。入水后 90 ms 线性恢复，触水才画尾迹。",
+    "check": "同初速离水后油门和空挡水平速度相同。入水后 45 ms 恢复一半，90 ms 满推。"
+  },
+  {
+    "id": "wheel-hop",
+    "title": "预按越过连续坡坎",
+    "source": "icurtis1/raycast-vehicle",
+    "url": "https://github.com/icurtis1/raycast-vehicle/blob/f9d2457e94c18f71a8eca5884c68d943b6f1e9e5/src/Vehicle.js#L777-L816",
+    "system": "驾驶",
+    "observed": "jumpBufferTime 0.18 s，jumpCooldown 0.5 s，至少一个轮子接地、缓存未过期且冷却已结束才跳。",
+    "proposal": "按下后保留 100 ms 请求，接地且冷却到期时触发一次，冷却 600 ms，起跳清缓存。",
+    "check": "落地前 90 ms 按有效，提前 110 ms 无效。冷却中接地且缓存先过期不得补跳。"
+  },
+  {
+    "id": "air-control",
+    "title": "空中小幅修正落点",
+    "source": "mrdoob/three.js",
+    "url": "https://github.com/mrdoob/three.js/blob/3aa5a9dd62b4f17087edbcc8a60a2477f12662d5/examples/games_fps.html#L383-L414",
+    "system": "物理",
+    "observed": "speedDelta 对应地面 25、空中 8 场景单位/s²。STEPS_PER_FRAME 为 5，帧时上限 0.05 s，再等分碰撞。",
+    "proposal": "地面加速度 20 格/s²，空中 7 格/s²。每次固定物理步按预计位移细分，单段至多角色半径的一半，超限用扫掠检测。",
+    "check": "从静止开始无阻力输入 0.2 s，水平速度分别为 4 与 1.4 格/s。窄平台上高速下落不穿出。"
+  },
+  {
+    "id": "fixed-step",
+    "title": "卡顿后有限补步",
+    "source": "liabru/matter-js",
+    "url": "https://github.com/liabru/matter-js/blob/b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5/src/core/Runner.js#L25-L48",
+    "system": "物理",
+    "observed": "Runner.delta 为 1000/60 ms，maxFrameTime 为 1000/30 ms 的计算预算。timeBuffer 累积并限幅，单帧更新次数另有限制。",
+    "proposal": "60 Hz 固定步，最多补 4 步，超出后丢弃整步积压并保留不足一步的余数。切后台暂停并清积压，重获焦点从新时间起算。显示插值不改判定。",
+    "check": "同脚本 30/60/120 Hz 跑 1 秒均执行 60 步。单次卡住 250 ms 只追 4 步，恢复不补旧输入。"
+  },
+  {
+    "id": "room-budget",
+    "title": "房间大小与开挖预算",
+    "source": "ondras/rot.js",
+    "url": "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/map/digger.ts#L39-L43",
+    "system": "关卡",
+    "observed": "roomWidth 3–9 格，roomHeight 3–5 格，corridorLength 3–10 格。dugPercentage 0.2 按扣边后的面积计算，优先墙可能让结果超出。",
+    "proposal": "26×18 格保留一圈边界，内部至少开 25%。固定种子和 80 次尝试上限。达不到时切换到已验证连通的预设布局。",
+    "check": "内部 384 格，至少开 96 格。测试全拒绝候选时有限退出，回退图从出生点可达终点。"
+  },
+  {
+    "id": "loop-route",
+    "title": "主路保通，再增加捷径",
+    "source": "majidmanzarpour/threejs-procedural-dungeon",
+    "url": "https://github.com/majidmanzarpour/threejs-procedural-dungeon/blob/0a2aa0980028cbbc77af6642b4232b45713dc5de/src/main.js#L237-L264",
+    "system": "关卡",
+    "observed": "rooms 默认 42 间，loops 默认 15%。树外短边还受 mstMean 的 2.2 倍门槛限制，loopChance 是候选概率。对地板再做四邻可达检查。",
+    "proposal": "6 间房先连 5 条主边，选一条不重复的近边形成环路。落到碰撞网格后从出生点遍历，失败重排或回退。",
+    "check": "树版 5 边、环版 6 边，均连通。故意封住唯一通道应拒绝该图。关特效重开同种子布局相同。"
+  },
+  {
+    "id": "tension",
+    "title": "按住采集，松手卸力",
+    "source": "dgreenheck/tidewater",
+    "url": "https://github.com/dgreenheck/tidewater/blob/4811ba48d795197de5621985f404e765c0b7c0ef/src/game/CatchMinigame.js#L58-L80",
+    "system": "采收手感",
+    "observed": "tension 无量纲，band 为 0.30–0.85 区间。超过 1 积累 overload，超过 0.45 s 断线，回安全区每秒抵消 2 s。",
+    "proposal": "长按拉果枝，力度从零每秒加 0.8，松手每秒减 1.2。0.40–0.75 区间累计 900 ms 成功，超过 0.95 连续 250 ms 失败，进度清零可重试。",
+    "check": "连续按 1.5 s 失败。按 850 ms、松 200 ms、按 300 ms 再松 200 ms 应成功一次。收获后锁定结算，换目标且重新按下才开始下一次。失焦暂停并清按住态。"
+  },
+  {
+    "id": "capacity",
+    "title": "满仓回售再扩容",
+    "source": "dgreenheck/tidewater",
+    "url": "https://github.com/dgreenheck/tidewater/blob/4811ba48d795197de5621985f404e765c0b7c0ef/src/game/Gear.js#L25-L29",
+    "system": "经营",
+    "observed": "holdKg 为 30/70/160 kg，cost 为 0/120/400 币。按载重判断能否装入，sell 按 ID 划出库存，buy 先查余额。",
+    "proposal": "果袋初始 4 格，每个唯一果实售 3 币，付 10 币扩至 7 格。满袋提示回售，地上果实保留。",
+    "check": "第五枚不入库。售出四枚得 12 币，重复售原 ID 不加钱。扩容后余额 2 币、可装 7 枚，再捡第五枚成功。"
+  },
+  {
+    "id": "water",
+    "title": "浇水推进与成熟手收",
+    "source": "dongyu-games/godot-farming",
+    "url": "https://github.com/dongyu-games/godot-farming/blob/3d4e81df40e7c21468b0b89f65d2f3964edf5384/prefabs/crop/crop.gd#L73-L102",
+    "system": "采收经营",
+    "observed": "DRY_DAYS_TO_DIE、RIPE_DAYS_TO_WITHER 均为 3 游戏日。实现有成熟后点击采收路径，先 add_stock 再飞入 0.5 s、淡出 0.12 s。",
+    "proposal": "每轮每格最多浇一次，浇过才在换轮时长一阶，两阶成熟。连续缺水两轮或成熟后再过两轮未收则枯萎。点收即入库，飞入 280 ms。",
+    "check": "一轮双浇仍只长一阶，未熟点收无效。成熟连点库存只加 1。动画中重开后不能补记。对照不浇与过熟两条失败路径。"
+  },
+  {
+    "id": "quality",
+    "title": "把握黄金采收期",
+    "source": "msakuta/farmsim",
+    "url": "https://github.com/msakuta/farmsim/blob/645d6d63e93512bc24bfb5af890c687f8caf4812/FarmGame.js#L183-L189",
+    "system": "采收经营",
+    "observed": "玉米估价区间为 1≤amount<2，quality 达 0.75 时封顶 10 币，低于门槛成比例降价。workCost 采收 15、浇水 5 体力。",
+    "proposal": "成熟前点收不耗体。成熟后前 3 s 售 8 币，之后售 4 币，每次收取 2 体力。仅在结算成功时清格。",
+    "check": "成熟后 2999/3000 ms 分别得 8/4 币。剩 1 体力拒绝采收，恢复后重试只结一次。"
+  },
+  {
+    "id": "process",
+    "title": "两份原料加工一份成品",
+    "source": "UnityTechnologies/open-project-1",
+    "url": "https://github.com/UnityTechnologies/open-project-1/blob/608eac98df29cd97821a6115cd52dfb9027345b1/UOP1_Project/Assets/Scripts/Inventory/InventoryManager.cs#L80-L95",
+    "system": "经营",
+    "observed": "有配方且 hasIngredients 按 Amount 整数份比较，通过后只消耗 Use 类，添加 ResultingDish，Add 默认 1 件。",
+    "proposal": "两果和一件可复用压榨工具换一瓶汁。合并同名需求后检查原料与产物容量，一次扣料并入库，工具保留。",
+    "check": "只有一果时两行各需一果也必须失败。有两果快速双击仅产一瓶。无成品位时原料不扣，工具永不消耗。"
+  },
+  {
+    "id": "freight-trip",
+    "title": "就地卖或外送压款",
+    "source": "vithushanms/HarvestChain",
+    "url": "https://github.com/vithushanms/HarvestChain/blob/74c0d164bcfc60122b99766f8fbef5c5ce17e628/src/03_balance.wat#L179-L184",
+    "system": "经营",
+    "observed": "T_MKT 的 multRawBp、multProcBp 单位为基点。城市 6000/14000，travelDays 2 游戏日。基础倍率还要经过定价，抵达计款、返程入账。",
+    "proposal": "一箱原料就地售 6 币，或占用唯一车辆外运得 10 币。出发扣货，下一轮锁款，再下一轮回款。要求首轮还款 5 币的场景偏向现售。",
+    "check": "不设还款，各有 1 箱，现售立即有 6 币，外送余额依次为 0、0、10。重复发车失败，回款后再过一轮金额仍 10。另设首轮还 5 币，现售余 1，外送违约。"
+  },
+  {
+    "id": "dry-soil",
+    "title": "先浇后种的时间成本",
+    "source": "Leoocast/lofi-valley-engine",
+    "url": "https://github.com/Leoocast/lofi-valley-engine/blob/b7c4e62ffece0d19661fad236ce2f0e463004ac4/src/engine/waterEvaporation.ts#L7-L39",
+    "system": "采收经营",
+    "observed": "updateWaterEvaporation 对已浇、无作物、有时间记录的地块检查 minutesElapsed ≥ 120 游戏分钟，清除水分。",
+    "proposal": "第 0 轮预浇，空地在第 0、1 轮保湿，第 2 轮开始时失效。已播种地块改走生长规则，地块上显示剩余轮数。",
+    "check": "第 1 轮末播种享受预浇，第 2 轮开始后播种须重浇。已种苗不因空地计时消失。"
+  },
+  {
+    "id": "sun",
+    "title": "选择日照与水源",
+    "source": "luanti-org/minetest_game",
+    "url": "https://github.com/luanti-org/minetest_game/blob/9e895af6e9feb98332fa1a778001442f5669bc20/mods/farming/init.lua#L21-L58",
+    "system": "采收经营",
+    "observed": "小麦 steps 8 阶，minlight 13 引擎光级，4 份小麦换 1 份面粉。萌芽与后续湿土和光照检查分离。",
+    "proposal": "播种即萌芽，此后每轮需有水且无遮挡才加一阶。遮阴格可移动遮挡，每次消耗一个操作机会。",
+    "check": "水足无光不生长，移开遮挡后才长。无水时只提示缺水，失败保留种子。"
+  },
+  {
+    "id": "view-shake",
+    "title": "震动不改变点选与得分",
+    "source": "phaserjs/phaser",
+    "url": "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/cameras/2d/effects/Shake.js#L152-L165",
+    "system": "镜头",
+    "observed": "Shake.start 默认 duration 100 ms，intensity 0.05 为视口比例，随机偏移再乘 zoom。结束清偏移。",
+    "proposal": "仅有效硬着陆触发 90 ms 纵向震动，上限 2 CSS px。世界层绘制后再画固定 HUD，触点用当前视图逆变换，减动效时关闭。",
+    "check": "同一可见物体中心开关震动都点中。90 ms 归零，失败操作不震，关闭后仍有状态文字。"
+  },
+  {
+    "id": "land",
+    "title": "落地镜头缓冲",
+    "source": "andersonaddo/EZ-Camera-Shake-Unity",
+    "url": "https://github.com/andersonaddo/EZ-Camera-Shake-Unity/blob/d3189b9b347b50078b216efda6d9727cbb66e0c9/Assets/EZ%20Camera%20Shake/Scripts/CameraShakePresets.cs#L11-L18",
+    "system": "视觉反馈",
+    "observed": "Bump 预设 magnitude 2.5、roughness 4 为内部尺度，fadeInTime 0.1 s、fadeOutTime 0.75 s，噪声强度有包络。",
+    "proposal": "从空中转为着地且着地前下落速度超过 5 格/s 时下压 2 逻辑 px，20 ms 达峰，140 ms 回正。和随机震动二选一。",
+    "check": "原地站立不反复触发，小台阶无冲量。20/160 ms 在峰值/零点，重开立即归零。"
+  },
+  {
+    "id": "look",
+    "title": "镜头预留前方落点",
+    "source": "sebLague/2DPlatformer-Tutorial",
+    "url": "https://github.com/sebLague/2DPlatformer-Tutorial/blob/625ad074399d0a026f5c3f618daa39d5d1555d25/Platformer%20E13/Assets/Scripts/CameraFollow.cs#L24-L51",
+    "system": "镜头",
+    "observed": "lookAheadDstX 为场景长度，lookSmoothTimeX、verticalSmoothTime 为秒。焦点框横移且输入同向才充分前看，停止时取剩余距离的 1/4。",
+    "proposal": "以屏宽 18% 做水平死区，越界同向才前看屏宽 12%。水平时间常数 160 ms，垂直 240 ms，边界钳制。",
+    "check": "框内反复微动不移镜。冲到边缘提前看见落点，松手不会瞬间掉头。镜头夹住世界边界。"
+  },
+  {
+    "id": "collect",
+    "title": "实际入库才亮起拾取反馈",
+    "source": "patch-gg/pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/src/fx/pickups/collect-burst.js#L1-L16",
+    "system": "视觉反馈",
+    "observed": "meta.duration 1.35 s、fps 30、loop 为假。中心闪光 t<0.07 s，十字 t<0.16 s，后续有衰减拖尾。",
+    "proposal": "成功入账当帧放大计数，60 ms 达峰，180 ms 收回。动效随机序列独立，减动效时仅更新数字和文字。",
+    "check": "满袋不播成功提示，重复 ID 不连闪。180 ms 后归位，开启关闭效果的下一关布局及账本完全一致。"
+  }
+]

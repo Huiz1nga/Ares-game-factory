@@ -1,0 +1,121 @@
+<style>
+:root{--ink:#fff6e2;--paper:#101929;--card:#1c2940;--edge:#32415d;--muted:#bfd0e2;--hot:#ffbc6a;--act:#7be5cd;--on:#103739}
+.art{background:#192943;container-type:inline-size}
+#map{position:absolute;inset:0}
+.shop{position:absolute;transform:translate(-50%,-50%);width:24%;height:26%;background:#233858;border:2px solid #9ab3ce;border-radius:17%;color:#fff3d8;padding:0;box-shadow:0 5px 0 #0c1e35,0 7px 10px #05142d66;transition:color .22s,background .22s}
+.shop:not(:disabled):hover{border-color:#fff;filter:brightness(1.18)}
+.shop:before{content:"";position:absolute;top:-9%;left:-5%;width:110%;height:22%;background:repeating-linear-gradient(90deg,var(--roof) 0% 12.5%,#fff2c9 12.5% 25%);border-radius:11% 11% 23% 23%;box-shadow:0 3px 0 #11183263}
+.shop span{display:block;font-size:clamp(13px,4.45cqw,23px);font-weight:800;line-height:1.3;margin-top:10%}
+.shop small{font-size:clamp(12px,3.75cqw,18px);color:#efdfbf;display:block;font-weight:600;line-height:1.25;margin-top:2%}
+.shop.lit{background:#ffda86;color:#442519;border-color:#fff6c2;box-shadow:0 0 25px #ffcd78aa,0 5px 0 #ac6036}
+.shop.lit small{color:#603728}
+.shop.wave{animation:echo .47s ease-out}
+@keyframes echo{from{transform:translate(-50%,-50%) scale(.82)}65%{transform:translate(-50%,-50%) scale(1.07)}}
+#sum{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#ffda86;text-align:center;font-size:clamp(24px,9cqw,50px);line-height:1.05;font-weight:800;pointer-events:none}
+#sum small{display:block;font-size:clamp(12px,3.7cqw,18px);letter-spacing:.07em;color:#fcf4dd}
+#sum b{font-family:Georgia,serif}
+#clue{font-weight:bold;color:#ffda86;letter-spacing:.01em;font-size:14px}
+#result[data-phase=won]{border-color:var(--act)}#result[data-phase=lost]{border-color:var(--hot)}
+</style>
+<main>
+<header><span class="mark">造场 · 玩法实验室</span><span class="tag" id="issue"></span></header>
+<div class="title"><h1>风铃夜市</h1><p class="lead">两次敲铃，点亮一整圈。每次只传一格。</p></div>
+<section>
+<div class="art">
+<svg viewBox="0 0 500 414" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1a3056"/><stop offset=".63" stop-color="#6a5877"/><stop offset="1" stop-color="#223651"/></linearGradient>
+ <pattern id="stars" width="73" height="93" patternUnits="userSpaceOnUse"><circle cx="22" cy="25" r="1.5" fill="#ffe2a8"/><circle cx="64" cy="71" r="1.1" fill="#ecfdf8"/><path d="M4 53h9m-4-5v10" stroke="#e8d5ae" stroke-width="1.4"/></pattern>
+ <pattern id="water" width="66" height="16" patternUnits="userSpaceOnUse"><path d="M0 6h28m11 6h13" stroke="#9fd6e1" stroke-width="2" opacity=".4"/></pattern>
+ <g id="bell"><path d="M0 0v16" stroke="#ffd8a2" stroke-width="2"/><path d="M-10 34q0-19 10-19t10 19Z" fill="#ffb46d"/><path d="M-12 34h24M0 34v8" stroke="#ffe4a5" stroke-width="3"/><circle cy="42" r="3" fill="#ffd689"/></g>
+</defs>
+<rect width="500" height="414" fill="url(#sky)"/><rect width="500" height="315" fill="url(#stars)"/>
+<path d="M0 2Q250 70 500 2" fill="none" stroke="#e3b999" stroke-width="2"/>
+<use href="#bell" x="251" y="36"/><use href="#bell" x="31" y="10"/><use href="#bell" x="469" y="10"/>
+<path fill="#13283d" d="M0 325v-26l21-17 21 16v-20l19-12 44 36v-24l36-13 28 15 38 8 23-17 38 34 34-49 58 38 61 8 28-30 51 21v58H0Z"/>
+<path fill="#173755" d="M0 324h500v90H0z"/><path fill="url(#water)" d="M0 324h500v90H0z"/>
+<circle cx="250" cy="207" r="83" fill="#142844" stroke="#fcdea675" stroke-width="2"/><circle cx="250" cy="207" r="75" fill="none" stroke="#e1bd8255" stroke-width="2" stroke-dasharray="3 7"/>
+<g id="links" stroke-linecap="round"></g></svg>
+<div id="map"></div><div id="sum"><b id="total">0/6</b><small>摊灯已亮</small></div>
+</div>
+<div class="panel">
+<div class="stripe"><span id="left" class="meter"></span><span id="medal"></span></div>
+<div class="history" id="history"></div>
+<div id="clue"></div>
+<div class="report" id="result" aria-live="polite"><h2 id="headline"></h2><p id="explain"></p></div>
+<div class="buttons"><button class="primary" id="ask">看清问号 · 转排练</button><button class="secondary" id="undo">退一步</button></div>
+<nav><button id="reset">同夜重来</button><button id="next">换个夜市 →</button></nav>
+</div></section>
+<details class="help"><summary>听铃规则与按键</summary>
+<p>点没亮的店，无视其门槛直接点亮。它和所有旧灯向左右相邻店各传一声。够数就亮，本次新接到的灯下回才能传。门槛写的是同一回合内需要的声数，未达标不累积。</p>
+<p>两个问号里，一家需一声，一家需两声。可随时查看，或在失手后退一步，都会转入排练。赢了再试用两家需两声的摊带头，看看谢幕有何变化。</p>
+<p>数字 1 至 6 直接敲铃，H 看门槛，Z 退一步，R 重开，N 换夜市。共 12 局，重开保持布局，奖章仅在本局展示。</p>
+</details></main>
+<script>
+'use strict'
+/*MODEL*/
+const $=id=>document.getElementById(id),names=['花茶','酥饼','灯笼','糖水','纸鸢','陶铃']
+const pos=[[161,77],[339,77],[416,207],[339,337],[161,337],[84,207]]
+let s=festival()
+const shops=pos.map(([x,y],i)=>{
+  const el=document.createElement('button')
+  el.className='shop'
+  el.style.cssText='left:'+x/5+'%;top:'+y/4.14+'%;--roof:'+['#e97160','#4fb3ae','#e89355'][i%3]
+  el.addEventListener('click',()=>act(i))
+  $('map').append(el)
+  return el
+})
+function act(i){const next=ring(s,i);if(s!==next){s=next;paint()}}
+function paint(){
+  const live=s.state==='play',k=s.acts.length
+  $('issue').textContent='01  /  夜 '+String(s.day+1).padStart(2,'0')
+  $('total').textContent=count(s.lit)+'/6'
+  $('left').textContent='余 '+(2-k)+' 次敲铃'
+  $('medal').textContent=s.help?'排练 · 已知门槛':live?'即兴 · 问号一处 1，一处 2':'即兴 · 已揭晓'
+  $('links').innerHTML=pos.map(([x,y],i)=>{
+    const j=(i+1)%6,[xx,yy]=pos[j],on=has(s.lit,i)||has(s.lit,j)
+    return '<path d="M'+x+' '+y+' L'+xx+' '+yy+'" fill="none" stroke="'+(on?'#ffdc80':'#adbed3')+'" stroke-dasharray="'+(on?'10 6':'2 9')+'" stroke-width="6"/>'
+  }).join('')
+  shops.forEach((el,i)=>{
+    const lit=has(s.lit,i),unknown=live&&!s.help&&s.veil[i],need=unknown?'？':s.need[i]
+    el.className='shop'+(lit?' lit':'')+(has(s.wave,i)?' wave':'')
+    el.innerHTML='<span>'+(i+1)+' '+names[i]+'</span><small>'+(lit?(s.acts.includes(i)?'主铃':'接响')+' · '+need:'需 '+need+' 声')+'</small>'
+    el.disabled=lit||!live
+  })
+  $('history').innerHTML=[0,1].map(i=>'<span class="'+(k>i?'used':'')+'">第'+(i+1)+'响　<b>'+(k>i?names[s.acts[i]]:'待选')+'</b></span>').join('')
+  $('result').dataset.phase=s.state
+  let h='',p=''
+  if(s.state==='won'){
+    h='亮齐了！'+award(s)
+    p=award(s).startsWith('老')?'两家难请的老铺先后开唱，邻摊接声。换一局，试试让小摊先开口。':'街角先响起歌声，老铺随后加入。试试直接敲两家需两声的摊。'
+  }else if(s.state==='lost'){
+    const [a,b]=route(s)
+    h='错过合唱 · 少 '+(6-count(s.lit))+' 盏'
+    p=a===s.acts[0]?'第一响可保留。退一步后试敲'+names[b]+'，让剩下的摊听齐。':'第一响留下的空档太大。重来先敲'+names[a]+'，再敲'+names[b]+'。'
+  }else if(k===0){
+    h=s.help?'找两家难请的店':'先点一家，直接亮灯'
+    p='亮灯向左右各传一声。听够就亮，新亮的店下回才传。'+(s.help?'试试让两家难请的店夹住另一家。':'看线索找出难请的店。')
+  }else{
+    const list=names.filter((_,i)=>has(s.wave,i))
+    h=names[s.acts[0]]+'带头 · '+(list.length?'带亮 '+list.length+' 家':'邻店还在等')
+    p=(list.length?list.join('、')+'这回也会传声。':'旁边两家都缺一声。')+'最后一响，直接点难请的店，别让暗店落单。'
+  }
+  $('clue').textContent='线索 · '+names[clue(s)]+'隔壁的问号要两声。'
+  $('clue').hidden=s.help||!live
+  $('headline').textContent=h;$('explain').textContent=p
+  $('undo').disabled=!k
+  $('ask').textContent=live?(s.help?'已看清 · 排练中':'看清问号 · 转排练'):s.state==='lost'?'排练重试':'再逛一夜 →'
+  $('ask').disabled=live&&s.help
+}
+$('ask').onclick=()=>{s=s.state==='lost'?reveal(festival(s.day)):s.state==='won'?festival((s.day+1)%12):reveal(s);paint()}
+$('undo').onclick=()=>{s=back(s);paint()}
+$('reset').onclick=()=>{s=festival(s.day);paint()}
+$('next').onclick=()=>{s=festival((s.day+1)%12);paint()}
+window.addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
+  const k=e.key.toLowerCase()
+  if(/^[1-6]$/.test(k))act(+k-1)
+  else if(['h','z','r','n'].includes(k))$(({h:'ask',z:'undo',r:'reset',n:'next'})[k]).click()
+})
+paint()
+</script>

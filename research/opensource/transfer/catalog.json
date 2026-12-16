@@ -1,0 +1,2987 @@
+{
+  "version": 1,
+  "aliases": {
+    "input": [
+      "input",
+      "controls",
+      "control",
+      "输入",
+      "操作",
+      "操控",
+      "手感",
+      "按键",
+      "按键延迟",
+      "按键缓冲",
+      "按键失灵",
+      "input-buffer",
+      "controls-feel",
+      "键盘"
+    ],
+    "motion": [
+      "motion",
+      "feel",
+      "handling",
+      "inertia",
+      "movement",
+      "移动",
+      "动效",
+      "转向",
+      "惯性",
+      "刹停",
+      "过冲",
+      "回正",
+      "运动"
+    ],
+    "timing": [
+      "timing",
+      "rhythm",
+      "tempo",
+      "window",
+      "节奏",
+      "节拍",
+      "时机",
+      "判定",
+      "判定窗口",
+      "容错",
+      "抢拍",
+      "错拍",
+      "错过时机",
+      "漏判时机",
+      "节拍判定"
+    ],
+    "level": [
+      "level",
+      "levels",
+      "layout",
+      "generation",
+      "route",
+      "map",
+      "关卡",
+      "地形",
+      "布局",
+      "路线",
+      "难度曲线",
+      "关卡生成",
+      "关卡设计",
+      "场景布局",
+      "生成",
+      "可达性",
+      "关卡节奏",
+      "procedural"
+    ],
+    "camera": [
+      "camera",
+      "follow",
+      "view",
+      "镜头",
+      "跟随",
+      "镜头跟随",
+      "视野",
+      "取景",
+      "相机",
+      "相机遮挡",
+      "镜头遮挡"
+    ],
+    "read": [
+      "read",
+      "readable",
+      "readability",
+      "opening",
+      "onboarding",
+      "tutorial",
+      "首屏",
+      "新手",
+      "首局",
+      "开局",
+      "开局可读",
+      "开局可读性",
+      "可读性",
+      "提示",
+      "预警",
+      "易读性",
+      "onboarding-clarity",
+      "目标不清",
+      "找不到目标"
+    ],
+    "fair": [
+      "fair",
+      "fairness",
+      "collision",
+      "hit",
+      "geometry",
+      "公平",
+      "边界",
+      "碰撞",
+      "判定公平",
+      "漏判",
+      "误判",
+      "几何"
+    ],
+    "feedback": [
+      "feedback",
+      "effects",
+      "fx",
+      "vfx",
+      "反馈",
+      "动画",
+      "视觉反馈",
+      "命中反馈",
+      "操作反馈",
+      "视觉"
+    ],
+    "retry": [
+      "retry",
+      "reset",
+      "restart",
+      "undo",
+      "recovery",
+      "重开",
+      "再试",
+      "重试",
+      "失败恢复",
+      "复位",
+      "撤销"
+    ],
+    "energy": [
+      "energy",
+      "stamina",
+      "boost",
+      "cooldown",
+      "资源",
+      "体力",
+      "能量",
+      "消耗",
+      "冷却",
+      "蓄力",
+      "资源管理"
+    ],
+    "choice": [
+      "choice",
+      "decision",
+      "strategy",
+      "选择",
+      "决策",
+      "取舍",
+      "分支",
+      "策略",
+      "预判"
+    ],
+    "progress": [
+      "progress",
+      "progression",
+      "rewards",
+      "upgrade",
+      "进度",
+      "成长",
+      "升级",
+      "奖励",
+      "计分",
+      "连击",
+      "成长曲线",
+      "经验结转",
+      "成长设计"
+    ],
+    "state": [
+      "state",
+      "replay",
+      "consistency",
+      "deterministic",
+      "状态",
+      "状态一致性",
+      "回放",
+      "去重",
+      "复现",
+      "deterministic-replay"
+    ],
+    "difficulty": [
+      "difficulty",
+      "adaptive",
+      "balance",
+      "难度",
+      "自适应",
+      "自适应难度",
+      "平衡",
+      "强度"
+    ],
+    "economy": [
+      "economy",
+      "price",
+      "production",
+      "cost",
+      "经济",
+      "经营",
+      "价格",
+      "产线",
+      "库存",
+      "结算",
+      "经济平衡",
+      "经济曲线",
+      "经营平衡",
+      "产出",
+      "资源循环"
+    ],
+    "audio": [
+      "audio",
+      "sound",
+      "music",
+      "音效",
+      "音乐",
+      "音频",
+      "声音",
+      "静音"
+    ],
+    "touch": [
+      "touch",
+      "mobile",
+      "gesture",
+      "pointer",
+      "触控",
+      "触摸",
+      "触屏",
+      "手势",
+      "手机",
+      "移动端",
+      "小屏"
+    ],
+    "visibility": [
+      "visibility",
+      "occlusion",
+      "遮挡",
+      "目标被挡",
+      "视线遮挡",
+      "前景遮挡",
+      "遮光"
+    ]
+  },
+  "newEvidence": [
+    {
+      "id": "d-stock",
+      "source": "AJimber/KMN_Solitaire",
+      "version": "c25d7a989898fa5e1db3aff41950b2106d9fba97",
+      "author": "AJimber",
+      "system": "Web",
+      "symbol": "drawFromStock",
+      "observed": "废牌回收独占一次操作，牌库空时翻回废牌并计 1 步，两堆皆空不扣步。顺序与洗牌应分别定义。",
+      "license": {
+        "code": "MIT",
+        "assets": "网页布局、牌面和字体另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/AJimber/KMN_Solitaire/blob/c25d7a989898fa5e1db3aff41950b2106d9fba97/LICENSE",
+          "http": 200,
+          "sha256": "323dc2ed5f3ac0f0ef72745720ccc3641ae485ce7f3901cafbb80103b86d2192",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "game.js",
+          "url": "https://github.com/AJimber/KMN_Solitaire/blob/c25d7a989898fa5e1db3aff41950b2106d9fba97/game.js",
+          "http": 200,
+          "sha256": "3fabeba56cf3bcb44ed9122dae24c42dc099235e0f99b3754d3c92cf621b11e6",
+          "lines": 487,
+          "ranges": "353-367,89-97,121-139,252-255",
+          "links": [
+            "https://github.com/AJimber/KMN_Solitaire/blob/c25d7a989898fa5e1db3aff41950b2106d9fba97/game.js#L353-L367",
+            "https://github.com/AJimber/KMN_Solitaire/blob/c25d7a989898fa5e1db3aff41950b2106d9fba97/game.js#L89-L97",
+            "https://github.com/AJimber/KMN_Solitaire/blob/c25d7a989898fa5e1db3aff41950b2106d9fba97/game.js#L121-L139",
+            "https://github.com/AJimber/KMN_Solitaire/blob/c25d7a989898fa5e1db3aff41950b2106d9fba97/game.js#L252-L255"
+          ]
+        }
+      ],
+      "url": "https://github.com/AJimber/KMN_Solitaire/blob/c25d7a989898fa5e1db3aff41950b2106d9fba97/game.js#L353-L367"
+    },
+    {
+      "id": "d-pairs",
+      "source": "Serkanbyx/memory-game",
+      "version": "a889b1d626d2b8d43289cf1747d2bc85a75a3ee1",
+      "author": "Serkanby",
+      "system": "Web",
+      "symbol": "isLocked / checkForMatch",
+      "observed": "有效翻开 2 张后锁定，配对成功延后 500 ms 处理，失败约 1000 ms 盖回，等待期间不能选第三张。",
+      "license": {
+        "code": "MIT",
+        "assets": "图标、媒体和外围依赖另核。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/Serkanbyx/memory-game/blob/a889b1d626d2b8d43289cf1747d2bc85a75a3ee1/LICENSE",
+          "http": 200,
+          "sha256": "440a4dbbb3fea8ddad30cbb13823fd22088bcc34e66dbb3b38422b10b23ca9c6",
+          "lines": 22
+        }
+      },
+      "files": [
+        {
+          "path": "script.js",
+          "url": "https://github.com/Serkanbyx/memory-game/blob/a889b1d626d2b8d43289cf1747d2bc85a75a3ee1/script.js",
+          "http": 200,
+          "sha256": "2d939d2729f7b6dff2d5aa671c9ebbc10a247d8a6318472e0faaa47e95ada434",
+          "lines": 656,
+          "ranges": "251-262,41-44,216-231,271-295,327-360",
+          "links": [
+            "https://github.com/Serkanbyx/memory-game/blob/a889b1d626d2b8d43289cf1747d2bc85a75a3ee1/script.js#L251-L262",
+            "https://github.com/Serkanbyx/memory-game/blob/a889b1d626d2b8d43289cf1747d2bc85a75a3ee1/script.js#L41-L44",
+            "https://github.com/Serkanbyx/memory-game/blob/a889b1d626d2b8d43289cf1747d2bc85a75a3ee1/script.js#L216-L231",
+            "https://github.com/Serkanbyx/memory-game/blob/a889b1d626d2b8d43289cf1747d2bc85a75a3ee1/script.js#L271-L295",
+            "https://github.com/Serkanbyx/memory-game/blob/a889b1d626d2b8d43289cf1747d2bc85a75a3ee1/script.js#L327-L360"
+          ]
+        }
+      ],
+      "url": "https://github.com/Serkanbyx/memory-game/blob/a889b1d626d2b8d43289cf1747d2bc85a75a3ee1/script.js#L251-L262"
+    },
+    {
+      "id": "d-glide",
+      "source": "tinmarr/Gliderman",
+      "version": "6813e5da2292874d093a003d99b95553308887e6",
+      "author": "Martin Chaperot-Merino",
+      "system": "Unity",
+      "symbol": "pitchCurve / rollCurve / terminalVelocity",
+      "observed": "俯仰、滚转、偏航分别用速度相对上限的归一化值查曲线。上限字段初值 350 场景单位每秒，未推断实际曲线形状。",
+      "license": {
+        "code": "MIT",
+        "assets": "External Libraries、Unity 依赖、声音与图形均单查。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/tinmarr/Gliderman/blob/6813e5da2292874d093a003d99b95553308887e6/LICENSE",
+          "http": 200,
+          "sha256": "2e43a21f4f028ca0e3515951160cd8f1a514471eb3cf17667e52de425a84cb10",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/scripts/Glider/GliderController.cs",
+          "url": "https://github.com/tinmarr/Gliderman/blob/6813e5da2292874d093a003d99b95553308887e6/Assets/scripts/Glider/GliderController.cs",
+          "http": 200,
+          "sha256": "170a9a7b53a3c9979cb1781d5a557ff4c180d3606884795f16df1d41b9d3e79d",
+          "lines": 374,
+          "ranges": "252-254,204,263-270",
+          "links": [
+            "https://github.com/tinmarr/Gliderman/blob/6813e5da2292874d093a003d99b95553308887e6/Assets/scripts/Glider/GliderController.cs#L252-L254",
+            "https://github.com/tinmarr/Gliderman/blob/6813e5da2292874d093a003d99b95553308887e6/Assets/scripts/Glider/GliderController.cs#L204",
+            "https://github.com/tinmarr/Gliderman/blob/6813e5da2292874d093a003d99b95553308887e6/Assets/scripts/Glider/GliderController.cs#L263-L270"
+          ]
+        },
+        {
+          "path": "Assets/scripts/Glider/GliderControllerConfig.cs",
+          "url": "https://github.com/tinmarr/Gliderman/blob/6813e5da2292874d093a003d99b95553308887e6/Assets/scripts/Glider/GliderControllerConfig.cs",
+          "http": 200,
+          "sha256": "0bc59c692721f986707c9fd99888e1a9cedd18f7eed33dd2a16ea58fb272a2ba",
+          "lines": 51,
+          "ranges": "13-23,39-42",
+          "links": [
+            "https://github.com/tinmarr/Gliderman/blob/6813e5da2292874d093a003d99b95553308887e6/Assets/scripts/Glider/GliderControllerConfig.cs#L13-L23",
+            "https://github.com/tinmarr/Gliderman/blob/6813e5da2292874d093a003d99b95553308887e6/Assets/scripts/Glider/GliderControllerConfig.cs#L39-L42"
+          ]
+        }
+      ],
+      "url": "https://github.com/tinmarr/Gliderman/blob/6813e5da2292874d093a003d99b95553308887e6/Assets/scripts/Glider/GliderController.cs#L252-L254"
+    },
+    {
+      "id": "d-wheel",
+      "source": "mikenevermiss/midnight-grid",
+      "version": "9987524d2010721aebf12118deeca1807b2069cc",
+      "author": "mikenevermiss",
+      "system": "Web",
+      "symbol": "p.steer / input / ang",
+      "observed": "有方向和松手跟随率分别 6.5 与 10 每秒，速度绝对值达到 13 场景单位每秒时转角系数减半。固定步 1/60 秒。",
+      "license": {
+        "code": "MIT",
+        "assets": "页面含嵌入的第三方库，许可另核，未执行网页。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/mikenevermiss/midnight-grid/blob/9987524d2010721aebf12118deeca1807b2069cc/LICENSE",
+          "http": 200,
+          "sha256": "433d6078671d077dfa1f2d7229b92ec28949985f8e94bb834d6b7a06e9af9135",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "index.html",
+          "url": "https://github.com/mikenevermiss/midnight-grid/blob/9987524d2010721aebf12118deeca1807b2069cc/index.html",
+          "http": 200,
+          "sha256": "0431b2bec3a3a43555fa28393e3942d23aaafb623c2475f45b0e3329055562a5",
+          "lines": 977,
+          "ranges": "433-442,933-940",
+          "links": [
+            "https://github.com/mikenevermiss/midnight-grid/blob/9987524d2010721aebf12118deeca1807b2069cc/index.html#L433-L442",
+            "https://github.com/mikenevermiss/midnight-grid/blob/9987524d2010721aebf12118deeca1807b2069cc/index.html#L933-L940"
+          ]
+        }
+      ],
+      "url": "https://github.com/mikenevermiss/midnight-grid/blob/9987524d2010721aebf12118deeca1807b2069cc/index.html#L433-L442"
+    },
+    {
+      "id": "d-plane",
+      "source": "assokhi/pong",
+      "version": "765693355d17458accb203c55c202ae89bdf9b0c",
+      "author": "Arvinder / assokhi",
+      "system": "Web",
+      "symbol": "paddleHit",
+      "observed": "按球前缘跨拍面时刻插值，球半径 7、拍长 80 逻辑像素，拍心偏差不超 47 才接，速度乘 1.05 并限 900 像素每秒。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅抽象接触几何，联机功能、站点和标识不用。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/assokhi/pong/blob/765693355d17458accb203c55c202ae89bdf9b0c/LICENSE",
+          "http": 200,
+          "sha256": "1b8a57704c0dab8d60acf0a46d9e624b799f6809a5daebe1539b47f6100a121a",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "server.js",
+          "url": "https://github.com/assokhi/pong/blob/765693355d17458accb203c55c202ae89bdf9b0c/server.js",
+          "http": 200,
+          "sha256": "6f7d0a51bc57765fafa42e7d077fcc1fbe6d2d6fc4533a710c53520829914e7e",
+          "lines": 388,
+          "ranges": "52-76,5-6,46-49",
+          "links": [
+            "https://github.com/assokhi/pong/blob/765693355d17458accb203c55c202ae89bdf9b0c/server.js#L52-L76",
+            "https://github.com/assokhi/pong/blob/765693355d17458accb203c55c202ae89bdf9b0c/server.js#L5-L6",
+            "https://github.com/assokhi/pong/blob/765693355d17458accb203c55c202ae89bdf9b0c/server.js#L46-L49"
+          ]
+        }
+      ],
+      "url": "https://github.com/assokhi/pong/blob/765693355d17458accb203c55c202ae89bdf9b0c/server.js#L52-L76"
+    },
+    {
+      "id": "d-predict",
+      "source": "jakesgordon/javascript-pong",
+      "version": "ca3240536e4f79ab7144388e56ed19de715b6662",
+      "author": "Jake Gordon 与 contributors",
+      "system": "Web",
+      "symbol": "predict / aiReaction",
+      "observed": "根据来球方向与边界估计交点，预测与拍心相差不超过 5 像素就停，平分时重估等待参数为 1 秒。",
+      "license": {
+        "code": "MIT",
+        "assets": "示例图像、声音及依赖分开核对。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/jakesgordon/javascript-pong/blob/ca3240536e4f79ab7144388e56ed19de715b6662/LICENSE",
+          "http": 200,
+          "sha256": "e21a35a09a2eb2681e7b3472226ae95a9317c11bb928dc27f579c5b38068f933",
+          "lines": 19
+        }
+      },
+      "files": [
+        {
+          "path": "pong.js",
+          "url": "https://github.com/jakesgordon/javascript-pong/blob/ca3240536e4f79ab7144388e56ed19de715b6662/pong.js",
+          "http": 200,
+          "sha256": "38ea07c0aee1e393b74d47a0f2437f565a6172073399c853913fda296ca610ee",
+          "lines": 641,
+          "ranges": "381-437,36-52,102-104,353-355",
+          "links": [
+            "https://github.com/jakesgordon/javascript-pong/blob/ca3240536e4f79ab7144388e56ed19de715b6662/pong.js#L381-L437",
+            "https://github.com/jakesgordon/javascript-pong/blob/ca3240536e4f79ab7144388e56ed19de715b6662/pong.js#L36-L52",
+            "https://github.com/jakesgordon/javascript-pong/blob/ca3240536e4f79ab7144388e56ed19de715b6662/pong.js#L102-L104",
+            "https://github.com/jakesgordon/javascript-pong/blob/ca3240536e4f79ab7144388e56ed19de715b6662/pong.js#L353-L355"
+          ]
+        },
+        {
+          "path": "game.js",
+          "url": "https://github.com/jakesgordon/javascript-pong/blob/ca3240536e4f79ab7144388e56ed19de715b6662/game.js",
+          "http": 200,
+          "sha256": "dc27867e038b5e099f6100335adb63a8728f26e06044df8a0c060578ebe9ee77",
+          "lines": 300,
+          "ranges": "224",
+          "links": [
+            "https://github.com/jakesgordon/javascript-pong/blob/ca3240536e4f79ab7144388e56ed19de715b6662/game.js#L224"
+          ]
+        }
+      ],
+      "url": "https://github.com/jakesgordon/javascript-pong/blob/ca3240536e4f79ab7144388e56ed19de715b6662/pong.js#L381-L437"
+    },
+    {
+      "id": "d-net",
+      "source": "blynn/netwalk",
+      "version": "ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9",
+      "author": "Benjamin Lynn",
+      "system": "Native",
+      "symbol": "check_live / rotatecw",
+      "observed": "四方向位表示端口，必须邻格反向端口也开才导通。两格源点启动遍历，每格标记一次，活跃数等于管块数才胜。",
+      "license": {
+        "code": "GPL-2.0-or-later（实现文件头，根附 GPLv3）",
+        "assets": "根文件附 GPLv3，game.c 和 main.c 文件头声明 GPL-2.0-or-later。Vera.ttf 另有条款。仅取连通原则。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/LICENSE",
+          "http": 200,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "lines": 674
+        }
+      },
+      "files": [
+        {
+          "path": "game.c",
+          "url": "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/game.c",
+          "http": 200,
+          "sha256": "fb8adef900b3eaacbb2d3180f88d9483677ab0e43c7284b024532d7971280243",
+          "lines": 274,
+          "ranges": "220-274,5-10,25-28,41-64,163-170",
+          "links": [
+            "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/game.c#L220-L274",
+            "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/game.c#L5-L10",
+            "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/game.c#L25-L28",
+            "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/game.c#L41-L64",
+            "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/game.c#L163-L170"
+          ]
+        },
+        {
+          "path": "main.c",
+          "url": "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/main.c",
+          "http": 200,
+          "sha256": "be64fe6a65627e2c80e7f11e3c2efa37fdbf44ab7b37d77e7d1adc05d34896ba",
+          "lines": 1702,
+          "ranges": "1269-1290,5-10",
+          "links": [
+            "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/main.c#L1269-L1290",
+            "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/main.c#L5-L10"
+          ]
+        },
+        {
+          "path": "README",
+          "url": "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/README",
+          "http": 200,
+          "sha256": "02d969a16c9e77c038b1b077bf93c253c96a45ae25e5a45d040e9e99fc6d6887",
+          "lines": 47,
+          "ranges": "45-47",
+          "links": [
+            "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/README#L45-L47"
+          ]
+        }
+      ],
+      "url": "https://github.com/blynn/netwalk/blob/ce5cda5eb0f4904f79fd94f8bbe399fdb4dc63f9/game.c#L220-L274"
+    },
+    {
+      "id": "d-find",
+      "source": "sonnymay/whimsy-hollow",
+      "version": "5ade54041f8c659831696eecb2f03e4342c03bd2",
+      "author": "Sonny May",
+      "system": "Web",
+      "symbol": "findNearbyObject / foundIds",
+      "observed": "近失范围 30 场景单位，跳过已找到对象。直接交互区会禁用遮盖物，最近邻函数本身未复查遮盖，迁移须补查。",
+      "license": {
+        "code": "MIT",
+        "assets": "插画、配乐和第三方引擎不在授权判断内。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/sonnymay/whimsy-hollow/blob/5ade54041f8c659831696eecb2f03e4342c03bd2/LICENSE",
+          "http": 200,
+          "sha256": "31b204582059eb7acce954a1920b0c0b7a4f6642e11b0e4d2150c6645c217714",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "src/scenes/GameScene.js",
+          "url": "https://github.com/sonnymay/whimsy-hollow/blob/5ade54041f8c659831696eecb2f03e4342c03bd2/src/scenes/GameScene.js",
+          "http": 200,
+          "sha256": "d08b107cf73e1044231a75cee0c3270799ee1a63a9e59c152e862e8d15bcda89",
+          "lines": 3513,
+          "ranges": "2698-2713,27,531-556,1410-1433,1442-1455,2406-2419",
+          "links": [
+            "https://github.com/sonnymay/whimsy-hollow/blob/5ade54041f8c659831696eecb2f03e4342c03bd2/src/scenes/GameScene.js#L2698-L2713",
+            "https://github.com/sonnymay/whimsy-hollow/blob/5ade54041f8c659831696eecb2f03e4342c03bd2/src/scenes/GameScene.js#L27",
+            "https://github.com/sonnymay/whimsy-hollow/blob/5ade54041f8c659831696eecb2f03e4342c03bd2/src/scenes/GameScene.js#L531-L556",
+            "https://github.com/sonnymay/whimsy-hollow/blob/5ade54041f8c659831696eecb2f03e4342c03bd2/src/scenes/GameScene.js#L1410-L1433",
+            "https://github.com/sonnymay/whimsy-hollow/blob/5ade54041f8c659831696eecb2f03e4342c03bd2/src/scenes/GameScene.js#L1442-L1455",
+            "https://github.com/sonnymay/whimsy-hollow/blob/5ade54041f8c659831696eecb2f03e4342c03bd2/src/scenes/GameScene.js#L2406-L2419"
+          ]
+        }
+      ],
+      "url": "https://github.com/sonnymay/whimsy-hollow/blob/5ade54041f8c659831696eecb2f03e4342c03bd2/src/scenes/GameScene.js#L2698-L2713"
+    },
+    {
+      "id": "d-reroute",
+      "source": "akxsingh/Trap-the-cat",
+      "version": "aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5",
+      "author": "Akshat Singh",
+      "system": "Unity",
+      "symbol": "ReconstructPath / GetGridSize",
+      "observed": "每次障碍变化后在 6 邻格广度搜索，回溯后只走 1 格。寻路边界和结局检查口径不同，尺寸返回行列次序不能直接套矩形地图。",
+      "license": {
+        "code": "MIT",
+        "assets": "Unity 工程的贴图、模型、依赖和商标独立。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/LICENSE",
+          "http": 200,
+          "sha256": "50a81a0b234b6d2f3d708395183b7d53932cce45ba56f3b1d5bc26e6e4619dc7",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "Assets/Scripts/Cat/CatService.cs",
+          "url": "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Cat/CatService.cs",
+          "http": 200,
+          "sha256": "6d4239f388794e8d4f12eb27cd609779907a6be1870dcdfd0c1f3df9d92f2fd6",
+          "lines": 214,
+          "ranges": "93-140,51-89,144-178,183-205",
+          "links": [
+            "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Cat/CatService.cs#L93-L140",
+            "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Cat/CatService.cs#L51-L89",
+            "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Cat/CatService.cs#L144-L178",
+            "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Cat/CatService.cs#L183-L205"
+          ]
+        },
+        {
+          "path": "Assets/Scripts/Grid/GridController.cs",
+          "url": "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Grid/GridController.cs",
+          "http": 200,
+          "sha256": "75cffc4fce7dce2e0131f01b6f5b3348b837791c87f19f6f266d4c4f85069eec",
+          "lines": 154,
+          "ranges": "81-103,33-41",
+          "links": [
+            "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Grid/GridController.cs#L81-L103",
+            "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Grid/GridController.cs#L33-L41"
+          ]
+        },
+        {
+          "path": "Assets/Scripts/Grid/GridService.cs",
+          "url": "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Grid/GridService.cs",
+          "http": 200,
+          "sha256": "a608c7eb97c3408370259b3b1ad9cb7e8b9c98f9bed5c583f2563e0af5ffbb4a",
+          "lines": 72,
+          "ranges": "66-67",
+          "links": [
+            "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Grid/GridService.cs#L66-L67"
+          ]
+        }
+      ],
+      "url": "https://github.com/akxsingh/Trap-the-cat/blob/aedd5c95d6296afcfc50bbc7a1e7f19b353b1ac5/Assets/Scripts/Cat/CatService.cs#L93-L140"
+    },
+    {
+      "id": "d-recover",
+      "source": "teddycitrus/shadow-box",
+      "version": "d23767d9f08f5312ba933381171ed79faabfe55e",
+      "author": "teddycitrus",
+      "system": "Web",
+      "symbol": "recoverDelayMs / exhaustedResumeAt",
+      "observed": "最大 100 点，末次主动动作后 600 ms 才恢复，普通每秒 15 点，低速恢复每秒 10 点，耗尽后回到 20 点解锁，跨边界步只累计有效恢复时间。",
+      "license": {
+        "code": "MIT",
+        "assets": "仅取一般运动体力分段计时，媒体、商标及联网服务不用。",
+        "evidence": {
+          "path": "LICENSE",
+          "url": "https://github.com/teddycitrus/shadow-box/blob/d23767d9f08f5312ba933381171ed79faabfe55e/LICENSE",
+          "http": 200,
+          "sha256": "722f15b246a8b685e020f1556f336d0653b7ab1dcf93fffbee81909c3a540bb1",
+          "lines": 21
+        }
+      },
+      "files": [
+        {
+          "path": "shared/match.ts",
+          "url": "https://github.com/teddycitrus/shadow-box/blob/d23767d9f08f5312ba933381171ed79faabfe55e/shared/match.ts",
+          "http": 200,
+          "sha256": "7480d9c352a523419f75a06a3653861b64baae493cedc097d67bf9131d1d49fb",
+          "lines": 296,
+          "ranges": "159-171,115-130,216-219",
+          "links": [
+            "https://github.com/teddycitrus/shadow-box/blob/d23767d9f08f5312ba933381171ed79faabfe55e/shared/match.ts#L159-L171",
+            "https://github.com/teddycitrus/shadow-box/blob/d23767d9f08f5312ba933381171ed79faabfe55e/shared/match.ts#L115-L130",
+            "https://github.com/teddycitrus/shadow-box/blob/d23767d9f08f5312ba933381171ed79faabfe55e/shared/match.ts#L216-L219"
+          ]
+        },
+        {
+          "path": "shared/rules.ts",
+          "url": "https://github.com/teddycitrus/shadow-box/blob/d23767d9f08f5312ba933381171ed79faabfe55e/shared/rules.ts",
+          "http": 200,
+          "sha256": "80fe3193a8b6eda0e4d937a44cc2d42375206e857f7862e89fbf04b77df6f2e3",
+          "lines": 59,
+          "ranges": "25-36,5-8",
+          "links": [
+            "https://github.com/teddycitrus/shadow-box/blob/d23767d9f08f5312ba933381171ed79faabfe55e/shared/rules.ts#L25-L36",
+            "https://github.com/teddycitrus/shadow-box/blob/d23767d9f08f5312ba933381171ed79faabfe55e/shared/rules.ts#L5-L8"
+          ]
+        }
+      ],
+      "url": "https://github.com/teddycitrus/shadow-box/blob/d23767d9f08f5312ba933381171ed79faabfe55e/shared/match.ts#L159-L171"
+    }
+  ],
+  "cards": [
+    {
+      "id": "tr-drive-sweep",
+      "engines": [
+        "drive"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "motion",
+        "input"
+      ],
+      "issues": [],
+      "refs": [
+        "d-wheel"
+      ],
+      "title": "长弯松手能收回车头",
+      "action": "连续弯末端只调回正时间，先试 0.10 秒，保留转入速度。",
+      "test": "同速同弯松键，对比 0.16 秒档，记录方向回到一成时的横向偏移。",
+      "limit": "别把回正和轮胎抓地一起调，否则无法归因。"
+    },
+    {
+      "id": "tr-drive-switch",
+      "engines": [
+        "drive"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "motion",
+        "input"
+      ],
+      "issues": [],
+      "refs": [
+        "d-wheel",
+        "brake"
+      ],
+      "title": "反向弯先看车头过零",
+      "action": "方向从左切右时单测响应时间，试 70 和 140 毫秒两档。",
+      "test": "同一折返点反打，较快档车头应先过中线，逐门核对偏移。",
+      "limit": "不能直接反转横向位置，也不要用松手参数代替反打。"
+    },
+    {
+      "id": "tr-drive-pulse",
+      "engines": [
+        "drive"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "camera",
+        "read"
+      ],
+      "issues": [],
+      "refs": [
+        "pullback",
+        "arm"
+      ],
+      "title": "短门前留出可见路段",
+      "action": "加速接近密门时把高速取景距离先增 12%，慢段保持原构图。",
+      "test": "同速重放，记下一门完整入画到过门的帧数，密段应有更多预览帧。",
+      "limit": "只调镜头，不能移动计分线或增加门宽。"
+    },
+    {
+      "id": "tr-drive",
+      "engines": [
+        "drive"
+      ],
+      "pattern": null,
+      "tags": [
+        "fair",
+        "feedback"
+      ],
+      "issues": [],
+      "refs": [
+        "shoulder"
+      ],
+      "title": "路肩先减速再给纠正机会",
+      "action": "刚压出赛道时让加速退出，试把路外目标速度设成巡航的 58%。",
+      "test": "相同转向分别在路内外按加速，路外应降速，回道才能恢复。",
+      "limit": "减速不能替代漏门检查，也不能修改已过门数。"
+    },
+    {
+      "id": "tr-jump-sweep",
+      "engines": [
+        "jump"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "input",
+        "timing"
+      ],
+      "issues": [],
+      "refs": [
+        "edge-jump",
+        "reg-jumpGrace"
+      ],
+      "title": "连跳时分开预按和离沿补跳",
+      "action": "只调落地前缓存，先试 6 个模拟步，离地宽限保持不变，一跳消费一次。",
+      "test": "落地前 6 步与 7 步各点一次，前者能起跳，后者过期。",
+      "limit": "按住不自动续跳，主动起跳后别再给离沿资格。"
+    },
+    {
+      "id": "tr-jump-switch",
+      "engines": [
+        "jump"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "motion",
+        "input"
+      ],
+      "issues": [],
+      "refs": [
+        "run-stop",
+        "gait"
+      ],
+      "title": "折返台上先刹住再起跑",
+      "action": "换向时把刹停段设为约 8 步，再按原加速曲线反向。",
+      "test": "从相同台心反打，对比 12 步档，记录过零帧和最大越界距离。",
+      "limit": "空中控制另测，别把地面摩擦直接套到空中。"
+    },
+    {
+      "id": "tr-jump-pulse",
+      "engines": [
+        "jump"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "timing",
+        "motion"
+      ],
+      "issues": [],
+      "refs": [
+        "jump-cut"
+      ],
+      "title": "用松手时刻控制远近台",
+      "action": "上升中首次松跳时试把竖速乘 0.55，按住时保留完整弧线。",
+      "test": "固定起跳点，第 4 步松手与一直按住对照，短按峰值更低且能落近台。",
+      "limit": "已下落时不截速，持续松手不能逐帧叠乘。"
+    },
+    {
+      "id": "tr-jump",
+      "engines": [
+        "jump"
+      ],
+      "pattern": null,
+      "tags": [
+        "camera",
+        "read"
+      ],
+      "issues": [],
+      "refs": [
+        "look",
+        "camera-frame"
+      ],
+      "title": "让落脚点先进入画面",
+      "action": "快跑时向前留 18% 画宽，换向后等 5 步再切换偏移。",
+      "test": "固定平台重放，比较起跳前目标台可见帧数，短暂反打不应来回甩镜。",
+      "limit": "只移动视口，不修改碰撞盒或生成间距。"
+    },
+    {
+      "id": "tr-fly-sweep",
+      "engines": [
+        "fly"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "motion",
+        "input"
+      ],
+      "issues": [],
+      "refs": [
+        "d-glide"
+      ],
+      "title": "穿弧门时分开横滚与升降",
+      "action": "按速度占上限比例调横向响应，满速先减 10%，升降参数保持不变。",
+      "test": "固定两次等长横向短按，比较巡航和加速时的侧偏及独立爬升量。",
+      "limit": "系数是二维试玩建议，不能当飞行模拟参数。"
+    },
+    {
+      "id": "tr-fly-switch",
+      "engines": [
+        "fly"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "input",
+        "motion"
+      ],
+      "issues": [],
+      "refs": [
+        "d-glide",
+        "d-wheel"
+      ],
+      "title": "换向门先测消除旧速度的时间",
+      "action": "横向从左改右时单调响应率，先试每秒 8 与 12，垂直响应不动。",
+      "test": "保持同一输入和门位，记录横速变号要几步及第二门中心误差。",
+      "limit": "不要镜像当前位置，侧倾动画不能决定过门。"
+    },
+    {
+      "id": "tr-fly-pulse",
+      "engines": [
+        "fly"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "fair",
+        "level"
+      ],
+      "issues": [],
+      "refs": [
+        "d-plane"
+      ],
+      "title": "加速穿密门按交点判定",
+      "action": "1 个模拟步跨过门平面时用前后位置插值，按交点到门心距离判，边缘取含等号。",
+      "test": "让交点分别在半径内外 0.1 单位，巡航和加速各验一次，只记当前门一次。",
+      "limit": "不能只看帧尾位置，也不能用投影圈当实际门径。"
+    },
+    {
+      "id": "tr-fly",
+      "engines": [
+        "fly"
+      ],
+      "pattern": null,
+      "tags": [
+        "difficulty",
+        "level"
+      ],
+      "issues": [],
+      "refs": [
+        "solution-budget",
+        "speed-bounds"
+      ],
+      "title": "按飞行时间检查急弯可达性",
+      "action": "用最快速度算相邻门的可用步数，在模拟换向所需步数外先留 6 步。",
+      "test": "同种子回放，缩短门距直到余量不足，生成检查应标出该段。",
+      "limit": "可达性须含惯性，不能只比较两门的直线距离。"
+    },
+    {
+      "id": "tr-traverse-sweep",
+      "engines": [
+        "traverse"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "timing",
+        "read"
+      ],
+      "issues": [],
+      "refs": [
+        "dock-once",
+        "reg-proximity"
+      ],
+      "title": "停稳才开始点灯",
+      "action": "进范围且速度低于每秒 0.36 场景单位时累计 18 步，越界清零。",
+      "test": "停满 17 步就离开不得点亮，连续 18 步只点亮 1 盏。",
+      "limit": "远处亮起的提示不代表已可交付。"
+    },
+    {
+      "id": "tr-traverse-switch",
+      "engines": [
+        "traverse"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "choice",
+        "energy"
+      ],
+      "issues": [],
+      "refs": [
+        "terrain-price",
+        "route-quote"
+      ],
+      "title": "蓝泉绕路要看净补给",
+      "action": "分岔前显示两条路的预计耗油与补给，先按每泉 34 点、每段一次核算。",
+      "test": "同油量分别走近路和蓝泉，实到余额应吻合含油箱上限的估算。",
+      "limit": "补给只能算一次，满油不能把溢出部分计入收益。"
+    },
+    {
+      "id": "tr-traverse-pulse",
+      "engines": [
+        "traverse"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "energy",
+        "difficulty"
+      ],
+      "issues": [],
+      "refs": [
+        "energy"
+      ],
+      "title": "长短路分开核算冲刺消耗",
+      "action": "冲刺额外耗油只在有效提速时计，试留够最后 1 秒慢走的油量再提示减速。",
+      "test": "同路段撞停与自由冲刺各持续 30 步，核对额外耗油和到灯余量。",
+      "limit": "保留基础耗油，预警不能替玩家减速或补油。"
+    },
+    {
+      "id": "tr-traverse",
+      "engines": [
+        "traverse"
+      ],
+      "pattern": null,
+      "tags": [
+        "camera",
+        "visibility",
+        "read"
+      ],
+      "issues": [],
+      "refs": [
+        "arm",
+        "boom"
+      ],
+      "title": "冲刺拉远和遮挡回收分开",
+      "action": "冲刺时试拉远 12%，遇遮挡先收近，离开后用约 0.3 秒回到目标。",
+      "test": "重放同一绕石路线，统计角色被挡帧数与回远时长，分支选择应不变。",
+      "limit": "无深度信息时先用遮挡轮廓检查，不套三维引擎单位。"
+    },
+    {
+      "id": "tr-survive-sweep",
+      "engines": [
+        "survive"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "read",
+        "difficulty"
+      ],
+      "issues": [],
+      "refs": [
+        "perimeter",
+        "warning"
+      ],
+      "title": "外圈开局留出第一步",
+      "action": "开场在玩家周围保留至少 0.8 秒常速移动距离，先标出最近光团。",
+      "test": "固定出生点，比较改动前后最早接触帧，最初 48 步应有无伤方向。",
+      "limit": "安全距离只约束开局，不能全局停住追兵。"
+    },
+    {
+      "id": "tr-survive-switch",
+      "engines": [
+        "survive"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "choice",
+        "progress"
+      ],
+      "issues": [],
+      "refs": [
+        "draft"
+      ],
+      "title": "让两色光团改变下次走位",
+      "action": "同一分岔试让金光抵消 1 次接触，青光把移动速度增加约 6%。",
+      "test": "同一段追逐分别拾取两色，比较抵挡次数与 60 步位移，收益应分开。",
+      "limit": "不能只换名字和颜色，同一次拾取只结算一种奖励。"
+    },
+    {
+      "id": "tr-survive-pulse",
+      "engines": [
+        "survive"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "difficulty",
+        "fair"
+      ],
+      "issues": [],
+      "refs": [
+        "crowd",
+        "warning"
+      ],
+      "title": "双增援也要逐个检查上限",
+      "action": "成对出现前先放约 0.65 秒预告，再逐个检查场上总量上限 9。",
+      "test": "已有 8 个时触发增援，只允许再进 1 个，预告期间不能接触扣血。",
+      "limit": "预告结束还要复查落点，不能按整批跳过容量判断。"
+    },
+    {
+      "id": "tr-survive",
+      "engines": [
+        "survive"
+      ],
+      "pattern": null,
+      "tags": [
+        "input",
+        "timing"
+      ],
+      "issues": [],
+      "refs": [
+        "reg-cooldown",
+        "d-recover"
+      ],
+      "title": "闪避冷却从实际发动开始",
+      "action": "成功闪避后试锁 90 个模拟步，冷却内按键只提示剩余时间。",
+      "test": "第 89 步试按，再于第 90 步操作，第二次应能发动且冷却未被试按延长。",
+      "limit": "不要让被拒绝的输入排成自动连闪。"
+    },
+    {
+      "id": "tr-circuit-sweep",
+      "engines": [
+        "circuit"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "level",
+        "feedback"
+      ],
+      "issues": [],
+      "refs": [
+        "d-net"
+      ],
+      "title": "断口两端都对齐才导通",
+      "action": "每转 90 度从光源重算，邻格两端都开口才让光通过。",
+      "test": "只让一端朝向邻格应熄灭，补齐另一端后亮起，下游孤立灯仍不亮。",
+      "limit": "不能用旋转次数或预设朝向直接判胜。"
+    },
+    {
+      "id": "tr-circuit-switch",
+      "engines": [
+        "circuit"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "choice",
+        "read"
+      ],
+      "issues": [],
+      "refs": [
+        "speculative-save",
+        "d-net"
+      ],
+      "title": "联动预览同时显示两枚齿轮",
+      "action": "选中齿轮时预演本格顺转 90 度和搭档逆转 90 度，确认才耗 1 步。",
+      "test": "来回悬停不改棋盘，确认一次两格反向改变，重新选择搭档可逆转。",
+      "limit": "预演必须在副本上完成，不能用预览写入历史。"
+    },
+    {
+      "id": "tr-circuit-pulse",
+      "engines": [
+        "circuit"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "level",
+        "fair"
+      ],
+      "issues": [],
+      "refs": [
+        "d-net",
+        "reg-coverage"
+      ],
+      "title": "移列后双光源分别验灯",
+      "action": "整列循环下移 1 格，同时迁移灯位，从金蓝两端分别追踪可达格。",
+      "test": "让两条线接反，连通数量不变也不能胜，纠正归属后才能一起亮。",
+      "limit": "不要把两路合成一次无色遍历。"
+    },
+    {
+      "id": "tr-circuit",
+      "engines": [
+        "circuit"
+      ],
+      "pattern": null,
+      "tags": [
+        "difficulty",
+        "retry"
+      ],
+      "issues": [],
+      "refs": [
+        "solution-budget",
+        "search-cap"
+      ],
+      "title": "由真实解法给出机关步数",
+      "action": "先从打乱状态回放 1 条合法解，再给实际解长多留 4 步。",
+      "test": "固定种子重放到最后一步接通仍应胜，搜索超限时另记待复查。",
+      "limit": "一条可行解不能标作最短解，超限不能写成无解。"
+    },
+    {
+      "id": "tr-story-sweep",
+      "engines": [
+        "story"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "choice",
+        "progress"
+      ],
+      "issues": [],
+      "refs": [
+        "shared-return",
+        "branch-memory"
+      ],
+      "title": "让信任改变下一次对话",
+      "action": "在回应后记录 1 次信任变化，下一幕按变化前后开放不同回应。",
+      "test": "同一开场只换首答，核对下一幕可选项和后续关系，不只比较台词。",
+      "limit": "不要把所有分支立即归到完全相同的结果。"
+    },
+    {
+      "id": "tr-story-switch",
+      "engines": [
+        "story"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "choice",
+        "read"
+      ],
+      "issues": [],
+      "refs": [
+        "one-visit",
+        "reg-peek"
+      ],
+      "title": "把线索留到推断方向时",
+      "action": "保留最近 1 条已见线索，可按需重看，重看不再发物资。",
+      "test": "同一段对话重看两次，资源不变，选择方向仍由玩家提交。",
+      "limit": "提示不能直接替玩家选出正确去处。"
+    },
+    {
+      "id": "tr-story-pulse",
+      "engines": [
+        "story"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "economy",
+        "choice"
+      ],
+      "issues": [],
+      "refs": [
+        "fallback-edge",
+        "market-lot"
+      ],
+      "title": "物资见底仍有明确出口",
+      "action": "试把耗材选项门槛设为 2 份，余额不足时禁用，并保留 1 条可走分支或明确结局。",
+      "test": "分别带 1 和 2 份进入同一幕，核对可选项，余额不为负且没有空菜单。",
+      "limit": "确有失败代价时给结局，不用无限赠送物资补洞。"
+    },
+    {
+      "id": "tr-story",
+      "engines": [
+        "story"
+      ],
+      "pattern": null,
+      "tags": [
+        "input",
+        "retry"
+      ],
+      "issues": [],
+      "refs": [
+        "release-to-select",
+        "choice-token"
+      ],
+      "title": "上一句确认不穿透下一页",
+      "action": "换页后先等按键松开，再开放新按下沿，候选等待窗先试 12 步。",
+      "test": "持续按住跨过 2 页，只应确认第 1 页，旧编号在新页不可提交。",
+      "limit": "延迟只保护新选项，不能吞掉合法的第一次重新按键。"
+    },
+    {
+      "id": "tr-workshop-sweep",
+      "engines": [
+        "workshop"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "economy",
+        "progress"
+      ],
+      "issues": [],
+      "refs": [
+        "stall-cost",
+        "growth"
+      ],
+      "title": "发货前先看扩建缺口",
+      "action": "第 3 单前需要建仓时，预留 2 木与 5 币，标出交单后还差多少。",
+      "test": "两局同样库存，比较先扩建和先做板，记录完成第 3 单的最早时间。",
+      "limit": "目标只到 3 单时不应催建第 5 单才需要的工厂。"
+    },
+    {
+      "id": "tr-workshop-switch",
+      "engines": [
+        "workshop"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "choice",
+        "economy"
+      ],
+      "issues": [],
+      "refs": [
+        "market-lot",
+        "reg-cooldown"
+      ],
+      "title": "报价被拒只付约定代价",
+      "action": "低预算时以 4 币和 7 币试报价，失败仅扣 4 秒并保留货物。",
+      "test": "相同顾客分别报高低价，对照库存、现金和剩余时间，只成交时扣货。",
+      "limit": "失败不能再计一笔销量，也别把下一单锁死。"
+    },
+    {
+      "id": "tr-workshop-pulse",
+      "engines": [
+        "workshop"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "economy",
+        "difficulty"
+      ],
+      "issues": [],
+      "refs": [
+        "process",
+        "orders"
+      ],
+      "title": "把再生等待算进大单",
+      "action": "按 2 果 1 瓶估算原料，双瓶单至少留出 4 果的采集和加工时间。",
+      "test": "空仓起步分别跑小单和大单，核对完成时间与进账，大单仍记 1 单。",
+      "limit": "不要只把机器时间翻倍，果树再生和已有库存要单算。"
+    },
+    {
+      "id": "tr-workshop",
+      "engines": [
+        "workshop"
+      ],
+      "pattern": null,
+      "tags": [
+        "progress",
+        "economy"
+      ],
+      "issues": [],
+      "refs": [
+        "batch",
+        "throughput"
+      ],
+      "title": "升级前显示真正的瓶颈",
+      "action": "扩容前比较每批 1 件与 2 件的等料时间和成品速度。",
+      "test": "同一补料频率跑 30 秒，若大批成品更少，就提示先补料。",
+      "limit": "产能是上限，不保证实际销量同比提高。"
+    },
+    {
+      "id": "tr-tactics-sweep",
+      "engines": [
+        "tactics"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "level",
+        "choice"
+      ],
+      "issues": [],
+      "refs": [
+        "d-net",
+        "terrain-price"
+      ],
+      "title": "截断红藤后重算相连区域",
+      "action": "每占 1 格，从根部按四邻重算连通范围，再标出失联区域。",
+      "test": "断开唯一桥格与保留第二通路各走一次，只有前者应截断下游。",
+      "limit": "不能按格子颜色总数推断连通，斜角不自动相接。"
+    },
+    {
+      "id": "tr-tactics-switch",
+      "engines": [
+        "tactics"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "choice",
+        "fair"
+      ],
+      "issues": [],
+      "refs": [
+        "d-reroute",
+        "reachable-budget"
+      ],
+      "title": "预判只显示下一步落格",
+      "action": "每轮确认后按当前阻挡重算路径，只预告前方 1 格，平局用稳定方向顺序。",
+      "test": "改变 1 个阻挡格，核对预告与下一次实际落格，矩形边界都要测。",
+      "limit": "别沿用旧路径，六邻参考不能照搬到四邻棋盘。"
+    },
+    {
+      "id": "tr-tactics-pulse",
+      "engines": [
+        "tactics"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "read",
+        "level"
+      ],
+      "issues": [],
+      "refs": [
+        "cell-center",
+        "turn-quota"
+      ],
+      "title": "布灯时预览四向照明",
+      "action": "选中候选灯位后只标上下左右 4 个相邻路格，确认再推进一轮。",
+      "test": "角落、直路和折点各试 1 次，预览覆盖数应等于结算覆盖数。",
+      "limit": "不能把斜角算入，也不要在移动光标时推进路线。"
+    },
+    {
+      "id": "tr-tactics",
+      "engines": [
+        "tactics"
+      ],
+      "pattern": null,
+      "tags": [
+        "input",
+        "fair"
+      ],
+      "issues": [],
+      "refs": [
+        "turn-quota",
+        "speculative-save"
+      ],
+      "title": "一次合法确认只推进一轮",
+      "action": "把可行动作、局面提交和下一轮预告分开，提交上限为 1 次。",
+      "test": "选中无效格连续确认 3 次，回合不动，改选有效格只推进一次。",
+      "limit": "预判不能消耗行动额度或改写后续随机序列。"
+    },
+    {
+      "id": "tr-deck-sweep",
+      "engines": [
+        "deck"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "energy",
+        "choice"
+      ],
+      "issues": [],
+      "refs": [
+        "reg-cooldown",
+        "market-lot"
+      ],
+      "title": "返能只看扣费后的零点",
+      "action": "先核对费用，再扣能量，恰好归零时试返还 2 点，每张只触发一次。",
+      "test": "用同一张 2 费牌比较余能 1、2、3，依次应拒绝、返能、正常扣费。",
+      "limit": "不能先返后扣，拒绝出牌时也不能移走手牌。"
+    },
+    {
+      "id": "tr-deck-switch",
+      "engines": [
+        "deck"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "choice",
+        "progress"
+      ],
+      "issues": [],
+      "refs": [
+        "draft",
+        "d-stock"
+      ],
+      "title": "换牌与加牌改变抽回概率",
+      "action": "从 6 张牌组开始，换牌移除旧编号，加牌只增加 1 张，给出下轮牌数。",
+      "test": "以同一候选分别走两条分支，完整循环后核对 6 张和 7 张的牌号集合。",
+      "limit": "新牌不能只出现在预览，换掉的旧牌不得混回弃牌堆。"
+    },
+    {
+      "id": "tr-deck-pulse",
+      "engines": [
+        "deck"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "choice",
+        "feedback"
+      ],
+      "issues": [],
+      "refs": [
+        "shared-return",
+        "weighted-rate"
+      ],
+      "title": "把连锁顺序的收益显示出来",
+      "action": "绿起手后蓝牌试加 1 点灯光，接红牌再加 3，乱序仍可出牌。",
+      "test": "同样三张牌交换前两张，正序应多得 4 点，基础费用一致。",
+      "limit": "只影响牌序奖励，不能额外复制点亮次数。"
+    },
+    {
+      "id": "tr-deck",
+      "engines": [
+        "deck"
+      ],
+      "pattern": null,
+      "tags": [
+        "state",
+        "retry"
+      ],
+      "issues": [],
+      "refs": [
+        "d-stock"
+      ],
+      "title": "洗回时核对牌数守恒",
+      "action": "牌库抽空后统一收回弃牌，试在补牌前后核对 1 次全部牌号。",
+      "test": "连续抽过两轮，手牌、牌库、弃牌总量应只随加牌或移除改变。",
+      "limit": "参考案例是逆序翻回，本局洗牌需独立定义种子顺序。"
+    },
+    {
+      "id": "tr-collect-sweep",
+      "engines": [
+        "collect"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "level",
+        "read"
+      ],
+      "issues": [],
+      "refs": [
+        "cell-center",
+        "corner-pass"
+      ],
+      "title": "只高亮家具旁可用的空位",
+      "action": "拿起摆件后检查 4 个相邻格，排除越界和占用，合法位置可多于 1 个。",
+      "test": "同一家具旁保留两处空位，两条摆法都可得分，斜角放置不得通过。",
+      "limit": "别只接受示例图里的唯一坐标。"
+    },
+    {
+      "id": "tr-collect-switch",
+      "engines": [
+        "collect"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "state",
+        "choice"
+      ],
+      "issues": [],
+      "refs": [
+        "speculative-save",
+        "market-lot"
+      ],
+      "title": "归位换件前先锁定正确物品",
+      "action": "选中错件时先预演交换两格，列底标记一致且两件都对才打包 1 列。",
+      "test": "把目标改为已归位物品，预演和确认后两格应原样保留。",
+      "limit": "取消拿取必须归还原物，不得复制或吞掉摆件。"
+    },
+    {
+      "id": "tr-collect-pulse",
+      "engines": [
+        "collect"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "input",
+        "fair"
+      ],
+      "issues": [],
+      "refs": [
+        "d-pairs",
+        "d-find"
+      ],
+      "title": "前排配对先核对可见性",
+      "action": "两次选取都先查当前列最前物件，锁定这 2 件后再消除并露出下一排。",
+      "test": "同物点两次、隔着前排点后排、两列同款各试一次，仅末组得 1 分。",
+      "limit": "不要照搬记忆翻牌的盖回时长，也别选取已移走物件。"
+    },
+    {
+      "id": "tr-collect",
+      "engines": [
+        "collect"
+      ],
+      "pattern": null,
+      "tags": [
+        "touch",
+        "input"
+      ],
+      "issues": [],
+      "refs": [
+        "reg-preview",
+        "d-pairs"
+      ],
+      "title": "确认放置前允许取消",
+      "action": "有误放风险时试分成拿取、确认 2 步，原位再按取消，显示当前目标框。",
+      "test": "点错后回原位，库存和分数不变，取消后第一按只拿取。",
+      "limit": "只适合离散选择，不用于持续拖动或按拍操作。"
+    },
+    {
+      "id": "tr-duel-sweep",
+      "engines": [
+        "duel"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "progress",
+        "feedback"
+      ],
+      "issues": [],
+      "refs": [
+        "reg-assistance",
+        "reg-cooldown"
+      ],
+      "title": "连续正确落台才积蓄回弹",
+      "action": "先试连续落对 2 次才送出星铃，途中走错清空本段蓄能。",
+      "test": "对比连续落对和中间错一次，只有前者触发来球，旧分数保留。",
+      "limit": "不能按跳跃次数直接发球，失误别扣掉已完成回合。"
+    },
+    {
+      "id": "tr-duel-switch",
+      "engines": [
+        "duel"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "input",
+        "read"
+      ],
+      "issues": [],
+      "refs": [
+        "reg-turn",
+        "repeat-turn"
+      ],
+      "title": "换台和读向不要共用旧输入",
+      "action": "进入回弹段时清空移动重复计时，方向只选接收侧，等待 1 次新确认。",
+      "test": "跨台时保持方向到来球段，不能继续换台，再改方向应只改变瞄向。",
+      "limit": "切换用途要同步显示箭头，别擅自替玩家选对方向。"
+    },
+    {
+      "id": "tr-duel-pulse",
+      "engines": [
+        "duel"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "timing",
+        "feedback"
+      ],
+      "issues": [],
+      "refs": [
+        "beat-grade",
+        "reg-echo"
+      ],
+      "title": "快慢拍都围绕同一接触点",
+      "action": "用星铃到圈为零点，早晚各试 12 步，分别反馈抢拍和迟拍。",
+      "test": "快慢球各在提前 13、12 步和延后 12、13 步按下，核对边界一致。",
+      "limit": "不能拿整句相对间隔替代单次接触时刻。"
+    },
+    {
+      "id": "tr-duel",
+      "engines": [
+        "duel"
+      ],
+      "pattern": null,
+      "tags": [
+        "timing",
+        "retry"
+      ],
+      "issues": [],
+      "refs": [
+        "reg-slot",
+        "reg-cooldown"
+      ],
+      "title": "上一跳的预按不能穿到下一拍",
+      "action": "只缓存最近 1 次跳跃按下，试保留 5 步，起跳或阶段结束立即清空。",
+      "test": "在旧阶段最后 1 步按下，下一拍未重新按键不得自行回弹。",
+      "limit": "长按不能反复生成新的按下沿。"
+    },
+    {
+      "id": "tr-pulse-sweep",
+      "engines": [
+        "pulse"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "timing",
+        "input"
+      ],
+      "issues": [],
+      "refs": [
+        "reg-echo",
+        "beat-grade"
+      ],
+      "title": "长音头尾分别判",
+      "action": "按下与松开分别比较谱面时刻，两端试用 6 步半窗，尾环合格后才记 1 音。",
+      "test": "头部准时，分别提前 6 和 7 步释放，只有前者过关。",
+      "limit": "仅比较按住时长会让整段迟到也通过。"
+    },
+    {
+      "id": "tr-pulse-switch",
+      "engines": [
+        "pulse"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "input",
+        "fair"
+      ],
+      "issues": [],
+      "refs": [
+        "press-hysteresis",
+        "beat-grade"
+      ],
+      "title": "换轨时拒绝双键代按",
+      "action": "左右轨分开读按下沿，判定时只允许 1 个正确方向，松开后再接下一音。",
+      "test": "同一落点比较左、右、双键三组输入，只有当前目标侧单键命中。",
+      "limit": "持续按住不能跨过连续同侧音，模拟手柄须先做阈值去抖。"
+    },
+    {
+      "id": "tr-pulse-pulse",
+      "engines": [
+        "pulse"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "timing",
+        "feedback"
+      ],
+      "issues": [],
+      "refs": [
+        "beat-grade",
+        "weighted-rate"
+      ],
+      "title": "轻点分开精准窗和有效窗",
+      "action": "普通轻点先试精准正负 2 步、有效正负 6 步，显示偏早或偏晚。",
+      "test": "同一音偏移 2、3、6、7 步，预期为精准、合格、合格、失误。",
+      "limit": "不要按渲染帧算时间，不能以长按连得多个音符。"
+    },
+    {
+      "id": "tr-pulse",
+      "engines": [
+        "pulse"
+      ],
+      "pattern": null,
+      "tags": [
+        "audio",
+        "timing"
+      ],
+      "issues": [],
+      "refs": [
+        "audio-horizon",
+        "reg-audioGrid"
+      ],
+      "title": "声音开关不改变判定时钟",
+      "action": "模拟固定 60 Hz，声音试提前 90 毫秒排程，恢复时从当前拍重新定位。",
+      "test": "同一输入静音、开声、暂停恢复各跑一次，命中与终局步数相同。",
+      "limit": "未经用户打开不发声，退出只释放本场节点，不关闭宿主音频。"
+    },
+    {
+      "id": "tr-stealth-sweep",
+      "engines": [
+        "stealth"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "visibility",
+        "read",
+        "level"
+      ],
+      "issues": [],
+      "refs": [
+        "reg-proximity",
+        "d-find"
+      ],
+      "title": "屋脊要同时挡住亮格和提示",
+      "action": "移动灯每步先判遮挡，再生成受光格，逐格比较屋脊前后 1 格。",
+      "test": "同一灯位只增加一段屋脊，后方格应转暗，前方仍亮。",
+      "limit": "不能只遮住灯的图形而保留背后的受光惩罚。"
+    },
+    {
+      "id": "tr-stealth-switch",
+      "engines": [
+        "stealth"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "timing",
+        "progress"
+      ],
+      "issues": [],
+      "refs": [
+        "dock-once",
+        "one-visit"
+      ],
+      "title": "两处盖印都要真正停稳",
+      "action": "每个爪印格试连续停留 18 步，移动中断进度，盖过的格不再累计。",
+      "test": "同一爪印反复进出仍只有 1 枚，另一个盖完才允许投信。",
+      "limit": "别把阴影中任意停步当作已到爪印。"
+    },
+    {
+      "id": "tr-stealth-pulse",
+      "engines": [
+        "stealth"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "timing",
+        "level"
+      ],
+      "issues": [],
+      "refs": [
+        "warning",
+        "solution-budget"
+      ],
+      "title": "灯灭后的空隙至少容纳一次过街",
+      "action": "计算最慢移动档跨过缺口所需步数，再给暗段多留 6 步。",
+      "test": "从同一等待格起步，比较暗段起点和结束前 1 步起走的受光情况。",
+      "limit": "要计入起步和松手余速，不能只按格数估算。"
+    },
+    {
+      "id": "tr-stealth",
+      "engines": [
+        "stealth"
+      ],
+      "pattern": null,
+      "tags": [
+        "retry",
+        "state"
+      ],
+      "issues": [],
+      "refs": [
+        "reg-checkpoint",
+        "history-fork"
+      ],
+      "title": "失误回到最后一个安全落点",
+      "action": "每次盖印或投递后更新 1 次安全点，暴露超限回到最近有效记录。",
+      "test": "连续两次在同一亮格失误，核对重生位置、已盖印数和剩余爱心。",
+      "limit": "不能重复计入已投的信，也不要把扣掉的心恢复。"
+    },
+    {
+      "id": "tr-quest-sweep",
+      "engines": [
+        "quest"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "choice",
+        "level"
+      ],
+      "issues": [],
+      "refs": [
+        "orders",
+        "solution-budget"
+      ],
+      "title": "委托要求要能在本站完成",
+      "action": "生成路线后分别用采果和追星目标走一遍，核对每条分岔只能取 1 项时仍有可行解。",
+      "test": "互换 1 处分岔的资源，重新验证两份委托各自能否达标。",
+      "limit": "不能把互斥路线的资源加总，也不要默认已学会双收。"
+    },
+    {
+      "id": "tr-quest-switch",
+      "engines": [
+        "quest"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "progress",
+        "choice"
+      ],
+      "issues": [],
+      "refs": [
+        "draft",
+        "one-visit"
+      ],
+      "title": "让熟搭档改变首个采集结果",
+      "action": "两人首次同行时记下组合，再次结伴时给第 1 次摘星双收。",
+      "test": "同一站换 1 名队员，比较首颗星和第二颗星的收益，后者应一致。",
+      "limit": "搭档关系要按组合记录，别给所有解锁角色永久翻倍。"
+    },
+    {
+      "id": "tr-quest-pulse",
+      "engines": [
+        "quest"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "energy",
+        "choice"
+      ],
+      "issues": [],
+      "refs": [
+        "energy",
+        "d-recover"
+      ],
+      "title": "翻山前看得到剩余体力",
+      "action": "整备时显示下一次翻山扣除的 1 或 2 点体力，野炊预计恢复 3 点，末站免扣。",
+      "test": "仅换休息和训练，比较过站体力和技能次数，体力不足时仍有补救选择。",
+      "limit": "回合体力按站结算，不能直接套用实时每秒恢复。"
+    },
+    {
+      "id": "tr-quest",
+      "engines": [
+        "quest"
+      ],
+      "pattern": null,
+      "tags": [
+        "progress",
+        "feedback"
+      ],
+      "issues": [],
+      "refs": [
+        "queue",
+        "reg-farmXP"
+      ],
+      "title": "经验跨级要保留余量",
+      "action": "一次收获跨过 2 个升级门槛时，逐级扣除所需经验，显示余量和新增能力。",
+      "test": "同样经验一次发完和分两次发，最终等级、余量与奖励次数应一致。",
+      "limit": "这是局内成长建议，不创建长期存档或额外货币。"
+    },
+    {
+      "id": "tr-idle-sweep",
+      "engines": [
+        "idle"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "economy",
+        "progress"
+      ],
+      "issues": [],
+      "refs": [
+        "throughput",
+        "reg-buffer"
+      ],
+      "title": "矿场和熔炉都要计算在途量",
+      "action": "仓位判断把已运出未到达的货也算入，逐台试升 1 级，再比较产出。",
+      "test": "同库存各跑 30 秒，分别升矿与升炉，对照积压、到货和实际建楼数。",
+      "limit": "不能把运输中的矿先当成可消费库存。"
+    },
+    {
+      "id": "tr-idle-switch",
+      "engines": [
+        "idle"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "choice",
+        "economy"
+      ],
+      "issues": [],
+      "refs": [
+        "market-lot",
+        "till"
+      ],
+      "title": "卖晶前显示建楼的机会成本",
+      "action": "报价每 4 秒变更一次，展示卖 1 晶后可用币和离建楼还差的晶数。",
+      "test": "同样时点分别出售和保留，记录最早开工时间，成交金额取提交时报价。",
+      "limit": "不能同时把一枚晶用于卖出与建造。"
+    },
+    {
+      "id": "tr-idle-pulse",
+      "engines": [
+        "idle"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "timing",
+        "progress"
+      ],
+      "issues": [],
+      "refs": [
+        "d-find",
+        "reg-cooldown"
+      ],
+      "title": "连击过期只断连，不清蓄力",
+      "action": "先试 1.05 秒连击窗，达到 2 次蓄力才开爆发，爆发期间不叠加。",
+      "test": "间隔 62 和 64 个模拟步各按两次，蓄力同为 2，连击倍率不同。",
+      "limit": "不能把停顿当作自动确认，计数以新按下沿为准。"
+    },
+    {
+      "id": "tr-idle",
+      "engines": [
+        "idle"
+      ],
+      "pattern": null,
+      "tags": [
+        "economy",
+        "fair"
+      ],
+      "issues": [],
+      "refs": [
+        "growth",
+        "reg-automation"
+      ],
+      "title": "升一级要算剩余时间能否回本",
+      "action": "每次升级前估算额外每秒收益，用剩余 20 秒作一次回本对照。",
+      "test": "同一库存选择升或不升，比较到时可建层数并记录实际产量。",
+      "limit": "产量不等于建筑得分，不推算离线期间收益。"
+    },
+    {
+      "id": "tr-sport-sweep",
+      "engines": [
+        "sport"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "timing",
+        "input"
+      ],
+      "issues": [],
+      "refs": [
+        "tap-or-hold",
+        "tension"
+      ],
+      "title": "松手时锁定足球力度",
+      "action": "进入蓄力后实时显示绿区，松开时只采 1 次力度和方向。",
+      "test": "相同方向在绿区前、中、后各松手一次，比较过墙高度与到门位置。",
+      "limit": "绿区只提示力度，不能无视移动门将或直接判进。"
+    },
+    {
+      "id": "tr-sport-switch",
+      "engines": [
+        "sport"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "timing",
+        "motion"
+      ],
+      "issues": [],
+      "refs": [
+        "d-predict",
+        "d-plane"
+      ],
+      "title": "网球到拍看时刻也看距离",
+      "action": "按反弹轨迹预测落点，试在接球圈前后各留 5 步，接触时复核横向位置。",
+      "test": "同一来球分别提前、准时、站偏接球，只有时间和距离同时合格才回击。",
+      "limit": "反弹后要更新预测，圈内站定不能自动挥拍。"
+    },
+    {
+      "id": "tr-sport-pulse",
+      "engines": [
+        "sport"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "fair",
+        "motion"
+      ],
+      "issues": [],
+      "refs": [
+        "d-plane",
+        "dock-once"
+      ],
+      "title": "推杆过洞要检查滚速",
+      "action": "用球本步轨迹到洞心的最近距离验入圈，再给可入洞速度试调 10% 余量。",
+      "test": "同一路径用低速和高速穿过洞心，低速入洞，高速继续滚动。",
+      "limit": "不能只看帧尾位置，也不能让高尔夫沿用网球的接触窗。"
+    },
+    {
+      "id": "tr-sport",
+      "engines": [
+        "sport"
+      ],
+      "pattern": null,
+      "tags": [
+        "feedback",
+        "read"
+      ],
+      "issues": [],
+      "refs": [
+        "dock-score",
+        "weighted-rate"
+      ],
+      "title": "把落点偏差与动作时机分开",
+      "action": "失误后用 2 个独立指标反馈方向偏差和时机或力度差。",
+      "test": "固定方向只改松手或击球时刻，再固定时刻只改方向，对照反馈原因。",
+      "limit": "训练反馈不额外计分，不自动替玩家修正方向。"
+    },
+    {
+      "id": "tr-merge-sweep",
+      "engines": [
+        "merge"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "state",
+        "feedback"
+      ],
+      "issues": [],
+      "refs": [
+        "step-pulse",
+        "supply-on-move"
+      ],
+      "title": "交换消除和连锁下落分开结算",
+      "action": "相邻交换形成至少 3 枚同类才提交，先清除再下落补齐，连锁期暂不接受新交换。",
+      "test": "同盘分别作无效交换和两段连消，前者不变盘，后者只耗 1 步。",
+      "limit": "不要把每段下落都记成一次玩家行动。"
+    },
+    {
+      "id": "tr-merge-switch",
+      "engines": [
+        "merge"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "fair",
+        "progress"
+      ],
+      "issues": [],
+      "refs": [
+        "merge-lock"
+      ],
+      "title": "合并产物本步不能再合",
+      "action": "选中两枚同级同类时只在第二格升 1 级，给新产物标当前步号。",
+      "test": "在旁边预放同等级果子，第一次合并不能立即连升，下一步才可继续。",
+      "limit": "不能把交换消除的自动连锁套到手动合并。"
+    },
+    {
+      "id": "tr-merge-pulse",
+      "engines": [
+        "merge"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "input",
+        "level"
+      ],
+      "issues": [],
+      "refs": [
+        "history-fork",
+        "reachable-budget"
+      ],
+      "title": "原路退一步只撤销路径末端",
+      "action": "同类四邻逐格连线，回到上一格就缩短 1 格，达到 3 枚才可提交。",
+      "test": "先连 3 枚，再退到第 2 枚确认，应不消除。改走另一格再确认只消新路径。",
+      "limit": "不允许斜连，也别在选路阶段提前扣步。"
+    },
+    {
+      "id": "tr-merge",
+      "engines": [
+        "merge"
+      ],
+      "pattern": null,
+      "tags": [
+        "retry",
+        "level"
+      ],
+      "issues": [],
+      "refs": [
+        "solution-budget",
+        "supply-on-move"
+      ],
+      "title": "补盘后先确认还有合法动作",
+      "action": "每次补齐检查至少 1 个当前模式的有效动作，找不到就保留目标并按种子重排。",
+      "test": "比较可动盘和死盘，只有死盘进入重排，分数、余步及已固定奖励不变。",
+      "limit": "各模式用自己的合法性检查，重排必须限次。"
+    },
+    {
+      "id": "tr-settle-sweep",
+      "engines": [
+        "settle"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "level",
+        "choice"
+      ],
+      "issues": [],
+      "refs": [
+        "cell-center",
+        "reg-coverage"
+      ],
+      "title": "公共设施逐户检查覆盖",
+      "action": "公园放在两户相交的邻格时，预演每户分别增加 1 个入住名额。",
+      "test": "用有水和缺水两种布局对照，同一公园不应让未供水住宅直接入住。",
+      "limit": "只算实际受服务的房屋，别按设施个数直接得分。"
+    },
+    {
+      "id": "tr-settle-switch",
+      "engines": [
+        "settle"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "economy",
+        "level"
+      ],
+      "issues": [],
+      "refs": [
+        "d-net",
+        "reg-buffer"
+      ],
+      "title": "拆桥后按独立网络分电",
+      "action": "每次拆建重算相连片区，各风塔试供 5 点，先满足同网矿场，再供工坊。",
+      "test": "拆掉唯一连接桥，另一侧工坊应停止受电，接回后恢复，不能跨网借电。",
+      "limit": "每点供给只能分配一次，同级建筑的分配顺序需稳定。"
+    },
+    {
+      "id": "tr-settle-pulse",
+      "engines": [
+        "settle"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "level",
+        "feedback"
+      ],
+      "issues": [],
+      "refs": [
+        "d-net",
+        "cell-center"
+      ],
+      "title": "街景加成按相邻边去重",
+      "action": "花树只看左右，水景只看上下，连续住宅的每对有效邻居只加 1 次。",
+      "test": "排 3 栋有景住宅应有 2 对邻接，撤去中央景观后按失效边重算。",
+      "limit": "不能从两端重复计边，斜邻也不算一条街。"
+    },
+    {
+      "id": "tr-settle",
+      "engines": [
+        "settle"
+      ],
+      "pattern": null,
+      "tags": [
+        "choice",
+        "retry"
+      ],
+      "issues": [],
+      "refs": [
+        "speculative-save",
+        "reg-preview"
+      ],
+      "title": "建造前给出净变化",
+      "action": "确认前预演 1 次材料、人口和供给变化，换格即替换预览。",
+      "test": "连续预览 3 个位置再取消，材料和得分不变，确认仅按最后位置结算。",
+      "limit": "预览不写入历史，不能用预览结果绕开正式校验。"
+    },
+    {
+      "id": "tr-logic-sweep",
+      "engines": [
+        "logic"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "level",
+        "read"
+      ],
+      "issues": [],
+      "refs": [
+        "reverse-footing",
+        "search-cap"
+      ],
+      "title": "推箱前先查背后的站位",
+      "action": "从每个目标逆推 1 格箱位和再后 1 格站位，标出静态死角。",
+      "test": "在同一箱位后方加墙，原可推方向应消失，错误尝试不扣步。",
+      "limit": "静态可达不能证明多箱同时可解，搜索超限单列。"
+    },
+    {
+      "id": "tr-logic-switch",
+      "engines": [
+        "logic"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "level",
+        "state"
+      ],
+      "issues": [],
+      "refs": [
+        "d-reroute",
+        "one-visit"
+      ],
+      "title": "踩板后立即重算通桥状态",
+      "action": "每点亮 1 个目标切换桥面，把当前目标序号和桥状态都纳入寻路。",
+      "test": "同一位置在切换前后各算一次，旧桥应关闭，新桥开放，旧踏板可通过。",
+      "limit": "不能按固定墙体算完整路径，走回旧踏板不再次切换。"
+    },
+    {
+      "id": "tr-logic-pulse",
+      "engines": [
+        "logic"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "level",
+        "input"
+      ],
+      "issues": [],
+      "refs": [
+        "shortcut",
+        "reg-coverage"
+      ],
+      "title": "滑过目标不算停下",
+      "action": "按方向沿直线推演到第 1 个障碍或边界，预览最后一格，停住才验目标。",
+      "test": "让目标分别处于路径中间与末端，只有停在末端才点亮，两次均只算 1 步。",
+      "limit": "不能把逐格步行的最短路当作滑行解。"
+    },
+    {
+      "id": "tr-logic",
+      "engines": [
+        "logic"
+      ],
+      "pattern": null,
+      "tags": [
+        "retry",
+        "input"
+      ],
+      "issues": [],
+      "refs": [
+        "history-fork",
+        "tap-or-hold"
+      ],
+      "title": "撤一步和整局重来互斥",
+      "action": "按住满 48 步重置，提前松开只撤一步，重置后吞掉这次松手。",
+      "test": "第 47 步松开与第 48 步松开各试一次，前者保留历史，后者回到同种子开局。",
+      "limit": "不能在按下时先撤销一次，终局交由外壳处理。"
+    },
+    {
+      "id": "tr-aim-sweep",
+      "engines": [
+        "aim"
+      ],
+      "pattern": "sweep",
+      "tags": [
+        "timing",
+        "motion"
+      ],
+      "issues": [],
+      "refs": [
+        "dock-once",
+        "reg-proximity"
+      ],
+      "title": "聚焦完成还需主动拍摄",
+      "action": "跟随飞鸟连续对准时试累计 12 个模拟步，离开范围重算，满环后等一次新按键。",
+      "test": "只对准 11 步和满 12 步时各按一次，前者报未稳，后者才记照片。",
+      "limit": "追踪或持续按住本身不能自动得分。"
+    },
+    {
+      "id": "tr-aim-switch",
+      "engines": [
+        "aim"
+      ],
+      "pattern": "switch",
+      "tags": [
+        "visibility",
+        "read",
+        "fair"
+      ],
+      "issues": [],
+      "refs": [
+        "d-find",
+        "reg-proximity"
+      ],
+      "title": "找物容错仍要检查叶片遮挡",
+      "action": "先过滤已拍和中心被挡的精灵，再试给可见目标加 6 个逻辑像素容差。",
+      "test": "同一位置只移开叶片，遮挡时必须拒绝，露出且对准后才允许拍摄。",
+      "limit": "最近邻搜索不能绕过遮挡，也不能混用屏幕和场景坐标。"
+    },
+    {
+      "id": "tr-aim-pulse",
+      "engines": [
+        "aim"
+      ],
+      "pattern": "pulse",
+      "tags": [
+        "choice",
+        "feedback"
+      ],
+      "issues": [],
+      "refs": [
+        "one-visit",
+        "d-find"
+      ],
+      "title": "拍星按当前编号推进",
+      "action": "确认时只检查当前金色编号，成功后冻结该点并把目标序号加 1。",
+      "test": "对后续星、当前星、已拍星分别按键，核对只新增 1 个连线端点。",
+      "limit": "距离最近不代表可以提前拍下一颗。"
+    },
+    {
+      "id": "tr-aim",
+      "engines": [
+        "aim"
+      ],
+      "pattern": null,
+      "tags": [
+        "input",
+        "fair"
+      ],
+      "issues": [],
+      "refs": [
+        "press-hysteresis",
+        "reg-slot"
+      ],
+      "title": "长按快门只结算一张",
+      "action": "拍摄只读按下沿，手柄试用 0.5 按下和 0.375 松开两档阈值。",
+      "test": "按住 60 步再松开，期间只结算一次，未过松开阈值的轻微抖动不连拍。",
+      "limit": "键盘布尔输入直接判沿，不要补造模拟压力。"
+    },
+    {
+      "id": "tr-shared-repeat",
+      "engines": [
+        "circuit",
+        "story",
+        "workshop",
+        "tactics",
+        "deck",
+        "collect",
+        "quest",
+        "idle",
+        "merge",
+        "settle",
+        "logic"
+      ],
+      "pattern": null,
+      "tags": [
+        "input",
+        "touch"
+      ],
+      "issues": [
+        "repeat",
+        "连按",
+        "长按重发",
+        "连发",
+        "选格连跳"
+      ],
+      "refs": [
+        "repeat-turn",
+        "step-pulse"
+      ],
+      "title": "长按移动先等，再稳定重发",
+      "action": "离散选格先走 1 格，等 18 步后每 9 步重发，换向重置等待。",
+      "test": "同键保持 28 步，核对起步、首次重发和第二次重发，确认键不跟着重复。",
+      "limit": "只用于光标移动，不能给确认键、滑行或撤销键自动连发。"
+    },
+    {
+      "id": "tr-shared-aiming",
+      "engines": [
+        "drive",
+        "jump",
+        "fly",
+        "traverse",
+        "survive",
+        "sport",
+        "aim"
+      ],
+      "pattern": null,
+      "tags": [
+        "input",
+        "motion"
+      ],
+      "issues": [
+        "deadzone",
+        "stick",
+        "摇杆",
+        "漂移",
+        "死区",
+        "回中",
+        "摇杆死区",
+        "手柄漂移"
+      ],
+      "refs": [
+        "reg-stick",
+        "stick-deadzone"
+      ],
+      "title": "方向杆回中别让角色漂移",
+      "action": "触控杆中心试设 12% 死区，松开或取消当前指针时立即清方向输入。",
+      "test": "位移幅度 11% 和 13% 各保持 15 步，前者不发方向，后者才开始移动。",
+      "limit": "只在外壳有模拟摇杆时适用，角色惯性仍按场景推进。"
+    },
+    {
+      "id": "tr-shared-touch",
+      "engines": [
+        "*"
+      ],
+      "pattern": null,
+      "tags": [
+        "touch",
+        "input"
+      ],
+      "issues": [
+        "multitouch",
+        "cancel",
+        "多指",
+        "双指",
+        "触控丢键",
+        "卡键",
+        "触控误触",
+        "卡键误触",
+        "双指卡键",
+        "误触"
+      ],
+      "refs": [
+        "reg-strokes",
+        "reg-stick"
+      ],
+      "title": "双指按键各自释放",
+      "action": "每个按钮按指针编号记录，移动和动作允许 2 指并用，取消只清对应按键。",
+      "test": "按住方向再点动作，先后交换抬指顺序，另一指不丢失，最后全部归零。",
+      "limit": "只在触控外壳处理，场景收到的五个布尔量无法恢复指针编号。"
+    },
+    {
+      "id": "tr-shared-tap",
+      "engines": [
+        "circuit",
+        "story",
+        "workshop",
+        "tactics",
+        "deck",
+        "collect",
+        "quest",
+        "idle",
+        "merge",
+        "settle",
+        "logic"
+      ],
+      "pattern": null,
+      "tags": [
+        "touch",
+        "input"
+      ],
+      "issues": [
+        "tap",
+        "swipe",
+        "点按",
+        "滑动误触",
+        "滑动",
+        "滑出误触"
+      ],
+      "refs": [
+        "reg-tap",
+        "reg-swipe"
+      ],
+      "title": "滑出再回来不误点",
+      "action": "轻触选择试取最大位移 8 个 CSS 像素、时长 230 毫秒，按路径峰值判断。",
+      "test": "滑出 40 像素后回原点松手与原地点按对照，只后者提交。",
+      "limit": "仅用于独立点选区，不拦截方向键持续按压和长按动作。"
+    },
+    {
+      "id": "tr-shared-horizon",
+      "engines": [
+        "drive",
+        "jump",
+        "fly",
+        "traverse",
+        "quest"
+      ],
+      "pattern": null,
+      "tags": [
+        "camera",
+        "read"
+      ],
+      "issues": [
+        "framing",
+        "视口",
+        "跟随抖动",
+        "镜头晃动",
+        "看不清落点"
+      ],
+      "refs": [
+        "camera-frame",
+        "look"
+      ],
+      "title": "给下一处目标留取景余量",
+      "action": "先让焦点在画面中央 20% 范围内自由移动，触边后再跟随。",
+      "test": "重放小幅往返和长距离移动，比较镜头反向次数及下一目标可见时长。",
+      "limit": "不移动关卡坐标或改命中范围，固定棋盘不启用跟随。"
+    },
+    {
+      "id": "tr-shared-motion",
+      "engines": [
+        "*"
+      ],
+      "pattern": null,
+      "tags": [
+        "motion",
+        "feedback"
+      ],
+      "issues": [
+        "reduced-motion",
+        "shake",
+        "减弱动效",
+        "抖动",
+        "震屏",
+        "眩晕"
+      ],
+      "refs": [
+        "reg-shake",
+        "reg-squash"
+      ],
+      "title": "收短命中动效，保持判定位置",
+      "action": "试把强调动画压到 6 步内，减弱动效模式改为固定描边，碰撞位置不变。",
+      "test": "同种子输入切换动效开关，末步偏移回零，比较逐步分数与终局。",
+      "limit": "绘制用独立随机序列，不能靠镜头抖动移动交互区。"
+    },
+    {
+      "id": "tr-shared-read",
+      "engines": [
+        "*"
+      ],
+      "pattern": null,
+      "tags": [
+        "read",
+        "feedback"
+      ],
+      "issues": [
+        "first-frame",
+        "首屏难懂",
+        "看不懂",
+        "新手引导",
+        "不知道怎么玩",
+        "上手难",
+        "不知道按什么"
+      ],
+      "refs": [
+        "reg-peek",
+        "reg-dialogue"
+      ],
+      "title": "首屏只点明下一次动作",
+      "action": "开局给 1 条短提示，首个有效动作后换成下一目标，重开恢复初始提示。",
+      "test": "在 352 像素宽下对照首帧与第一次有效操作，检查提示能读完且不遮目标。",
+      "limit": "不要展示整套教程，也别替玩家完成第一步。"
+    },
+    {
+      "id": "tr-shared-commit",
+      "engines": [
+        "*"
+      ],
+      "pattern": null,
+      "tags": [
+        "feedback",
+        "state"
+      ],
+      "issues": [
+        "reward",
+        "重复得分",
+        "重复计分",
+        "误奖励",
+        "反馈过密"
+      ],
+      "refs": [
+        "collect",
+        "reg-assistance"
+      ],
+      "title": "只为真正入账的进度亮起反馈",
+      "action": "在局内进度实际增加时触发 1 次高亮，试用 60 毫秒达峰、180 毫秒复位。",
+      "test": "重复无效操作与一次有效提交对照，高亮次数应跟进度事件而非按键次数一致。",
+      "limit": "不能在绘制中结算，整批奖励用一次反馈标明增量。"
+    },
+    {
+      "id": "tr-shared-clock",
+      "engines": [
+        "*"
+      ],
+      "pattern": null,
+      "tags": [
+        "timing",
+        "fair"
+      ],
+      "issues": [
+        "fps",
+        "framerate",
+        "stutter",
+        "卡顿",
+        "掉帧",
+        "帧率",
+        "补帧",
+        "不跟手",
+        "掉帧卡顿"
+      ],
+      "refs": [
+        "fixed-step",
+        "reg-friction"
+      ],
+      "title": "卡顿时限制补步，不放大动作",
+      "action": "以 60 Hz 驱动场景，每帧最多补 6 步，单次按下沿只消费一次。",
+      "test": "合成 100 毫秒间隙与逐步执行 6 步对照，同输入下状态应一致。",
+      "limit": "更长停顿要明确丢弃积压或暂停，不能用超长单步跨过判定。"
+    },
+    {
+      "id": "tr-shared-retry",
+      "engines": [
+        "*"
+      ],
+      "pattern": null,
+      "tags": [
+        "retry",
+        "state"
+      ],
+      "issues": [
+        "stale",
+        "重开残留",
+        "旧输入",
+        "重试残留",
+        "重开串局"
+      ],
+      "refs": [
+        "reg-generation",
+        "reg-checkpoint"
+      ],
+      "title": "重试前清掉上一局的回调",
+      "action": "每次重开递增 1 个局次编号，让旧反馈失效并清空按键。",
+      "test": "同一种子重开后再送达旧局的延迟反馈，比较首帧状态和首次得分，均不得被改写。",
+      "limit": "回放接手有自己的时间点，不能按从零重开处理。"
+    },
+    {
+      "id": "tr-shared-balance",
+      "engines": [
+        "*"
+      ],
+      "pattern": null,
+      "tags": [
+        "difficulty",
+        "level"
+      ],
+      "issues": [
+        "adaptive-difficulty",
+        "太难",
+        "太易",
+        "太简单",
+        "连败",
+        "难度失衡",
+        "过难",
+        "过易",
+        "难度过高",
+        "难度过低"
+      ],
+      "refs": [
+        "reg-mastery",
+        "reg-relief"
+      ],
+      "title": "同因连败后再给降档建议",
+      "action": "同玩法同路线连续 2 局因同一原因失败，再显示练习建议，调档后冷却 1 局。",
+      "test": "两次同因、两次异因和中途退出分别比较，只有同因完局触发建议。",
+      "limit": "只在结算页提示，不能自动改变用户选择或保存个人轨迹。"
+    },
+    {
+      "id": "tr-shared-solve",
+      "engines": [
+        "circuit",
+        "stealth",
+        "tactics",
+        "collect",
+        "merge",
+        "settle",
+        "logic",
+        "quest"
+      ],
+      "pattern": null,
+      "tags": [
+        "level",
+        "difficulty"
+      ],
+      "issues": [
+        "solvability",
+        "deadlock",
+        "无解",
+        "卡关",
+        "死局",
+        "可解性",
+        "不可达",
+        "关卡无解",
+        "关卡不可达"
+      ],
+      "refs": [
+        "solution-budget",
+        "search-cap"
+      ],
+      "title": "先验证通关路径，再压缩余量",
+      "action": "按当前规则回放至少 1 条解，把预算缩到解长附近再逐步试减。",
+      "test": "对照原解长和少 1 步的预算，前者应能走完，后者仅说明原解走不完。",
+      "limit": "不能用几何连通代替状态求解，超时和无解分开记录。"
+    },
+    {
+      "id": "tr-shared-fork",
+      "engines": [
+        "circuit",
+        "story",
+        "workshop",
+        "deck",
+        "tactics",
+        "collect",
+        "quest",
+        "idle",
+        "merge",
+        "settle",
+        "logic"
+      ],
+      "pattern": null,
+      "tags": [
+        "choice",
+        "state"
+      ],
+      "issues": [
+        "preview",
+        "预览",
+        "预览污染",
+        "误扣费",
+        "预览扣款"
+      ],
+      "refs": [
+        "speculative-save",
+        "reg-preview"
+      ],
+      "title": "换选项时别让预览偷偷成交",
+      "action": "同一局面并排试算 2 个选择，取消清空临时值，确认只提交当前项。",
+      "test": "先看甲再选乙，与直接选乙重放比较，余额、进度和后续候选应相同。",
+      "limit": "试算不得消费正式随机流，不能把悬停当作玩家选择。"
+    },
+    {
+      "id": "tr-shared-money",
+      "engines": [
+        "workshop",
+        "idle"
+      ],
+      "pattern": null,
+      "tags": [
+        "economy",
+        "progress"
+      ],
+      "issues": [
+        "quota",
+        "拆单",
+        "加价",
+        "配额",
+        "重复结算"
+      ],
+      "refs": [
+        "reg-demand",
+        "market-lot"
+      ],
+      "title": "结算前区分库存和剩余配额",
+      "action": "若新增限量加价，试前 2 件加价 50%，每件向下取整，超出部分回原价。",
+      "test": "单价 5 币卖 3 件，整单与拆单都应收 19 币，失败交易不扣配额。",
+      "limit": "仅在明确启用限量活动时试算，不覆盖原本固定价格或整单奖励。"
+    },
+    {
+      "id": "tr-shared-cost",
+      "engines": [
+        "survive",
+        "duel",
+        "quest"
+      ],
+      "pattern": null,
+      "tags": [
+        "energy",
+        "progress"
+      ],
+      "issues": [
+        "exhaust",
+        "疲劳",
+        "耗尽",
+        "体力恢复"
+      ],
+      "refs": [
+        "energy",
+        "d-recover"
+      ],
+      "title": "体力耗尽后留出恢复门槛",
+      "action": "需要持续体力的动作可试在耗尽后等 0.6 秒再恢复，回到 20% 才重启。",
+      "test": "按住与松开各重放一次，记录归零和重启时刻，跨阈值只累计有效时段。",
+      "limit": "仅作可恢复体力的改版选项，不能把不可再生燃料自动补满。"
+    },
+    {
+      "id": "tr-shared-assist",
+      "engines": [
+        "*"
+      ],
+      "pattern": null,
+      "tags": [
+        "state",
+        "choice"
+      ],
+      "issues": [
+        "takeover",
+        "demo",
+        "接手",
+        "演示",
+        "辅助"
+      ],
+      "refs": [
+        "reg-assistance",
+        "reg-peek"
+      ],
+      "title": "区分演示操作和自主完成",
+      "action": "首次调用演示时给本局加 1 个辅助标记，保留原判定并单独记录接手位置。",
+      "test": "同一段输入分别走演示和自主操作，局内分数相同，独立成绩来源应可区分。",
+      "limit": "不得伪造玩家记录，查看提示不能自动触发行动。"
+    },
+    {
+      "id": "tr-shared-audio",
+      "engines": [
+        "*"
+      ],
+      "pattern": null,
+      "tags": [
+        "audio",
+        "feedback"
+      ],
+      "issues": [
+        "mute",
+        "mix",
+        "混音",
+        "静音反馈",
+        "音量"
+      ],
+      "refs": [
+        "reg-bell",
+        "reg-bus"
+      ],
+      "title": "普通动作与达标用不同声部",
+      "action": "声音开启时普通命中只响 1 次，首次达标试用相隔 140 毫秒的双音。",
+      "test": "连过两个普通目标再达标，只在终局听见第二声，静音重放分数应相同。",
+      "limit": "仅用原创合成音，未经开启保持静音，切场时释放本场节点。"
+    },
+    {
+      "id": "tr-shared-timed",
+      "engines": [
+        "drive",
+        "jump",
+        "fly",
+        "traverse",
+        "survive",
+        "pulse",
+        "sport",
+        "stealth",
+        "duel",
+        "aim"
+      ],
+      "pattern": null,
+      "tags": [
+        "timing",
+        "read"
+      ],
+      "issues": [
+        "telegraph",
+        "预告",
+        "抢按",
+        "提前提示",
+        "预判困难"
+      ],
+      "refs": [
+        "warning",
+        "reg-echo"
+      ],
+      "title": "可操作窗口提前给视觉信号",
+      "action": "为时间敏感动作试提前 12 步显示预告，窗口内用形状变化标明可操作。",
+      "test": "静音比较窗口前 1 步、首步与末步，提示变化与实际判定边界一致。",
+      "limit": "预告不等于提前放宽判定，不能把视觉信号只做成颜色变化。"
+    },
+    {
+      "id": "tr-shared-tapping",
+      "engines": [
+        "jump",
+        "duel"
+      ],
+      "pattern": null,
+      "tags": [
+        "input",
+        "timing"
+      ],
+      "issues": [
+        "buffer",
+        "预按",
+        "断跳",
+        "漏按",
+        "提前按"
+      ],
+      "refs": [
+        "reg-slot",
+        "reg-jumpGrace"
+      ],
+      "title": "连续预按只兑现最后一次",
+      "action": "短时间点按 2 次时只保留最近的按下沿，消费后清空，按住不续期。",
+      "test": "第一次提前超过缓存窗，第二次在窗内，落地只跳一次。去掉第二次就不跳。",
+      "limit": "只用于起跳预按，不能把旧按键自动转成下一次回弹。"
+    },
+    {
+      "id": "tr-shared-visibility",
+      "engines": [
+        "aim",
+        "stealth",
+        "traverse"
+      ],
+      "pattern": null,
+      "tags": [
+        "visibility",
+        "read"
+      ],
+      "issues": [
+        "vision-boundary",
+        "遮挡边界",
+        "明暗交界"
+      ],
+      "refs": [
+        "d-find",
+        "boom"
+      ],
+      "title": "明暗交界要分清玩法遮挡和镜头遮挡",
+      "action": "把视线检查分成 2 步，先按场景规则计算受光或可见，再决定如何画遮挡提示。",
+      "test": "在同一位置只切换前景遮挡。潜行看受光格，找物看可拍状态，探路比对镜头收近前后进度。",
+      "limit": "只有参与玩法的遮挡能改变判定，镜头避障不能改变世界位置。"
+    }
+  ]
+}

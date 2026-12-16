@@ -1,0 +1,191 @@
+{
+  "cut": {
+    "tick": 712,
+    "score": 1,
+    "target": 5,
+    "visited": 2,
+    "x": 1.111,
+    "z": 33.182,
+    "fuel": 53.95,
+    "status": "playing"
+  },
+  "sameAsTakeOver": true,
+  "branches": {
+    "walk": {
+      "after": {
+        "tick": 814,
+        "score": 2,
+        "target": 5,
+        "visited": 2,
+        "x": 4.017,
+        "z": 33.182,
+        "fuel": 54.556,
+        "status": "playing"
+      },
+      "finish": {
+        "tick": 1969,
+        "score": 5,
+        "target": 5,
+        "visited": 5,
+        "x": -3.187,
+        "z": 80.318,
+        "fuel": 57.136,
+        "status": "won"
+      }
+    },
+    "sprint": {
+      "after": {
+        "tick": 814,
+        "score": 1,
+        "target": 5,
+        "visited": 2,
+        "x": 5.937,
+        "z": 33.182,
+        "fuel": 46.075,
+        "status": "playing"
+      },
+      "recovered": {
+        "tick": 904,
+        "score": 2,
+        "target": 5,
+        "visited": 2,
+        "x": 3.537,
+        "z": 33.182,
+        "fuel": 47.485,
+        "status": "playing"
+      },
+      "finish": {
+        "tick": 2049,
+        "score": 5,
+        "target": 5,
+        "visited": 5,
+        "x": -3.203,
+        "z": 80.029,
+        "fuel": 57.375,
+        "status": "won"
+      }
+    },
+    "ahead": {
+      "after": {
+        "tick": 814,
+        "score": 1,
+        "target": 5,
+        "visited": 2,
+        "x": 1.111,
+        "z": 36.12,
+        "fuel": 50.563,
+        "status": "playing"
+      }
+    },
+    "idle": {
+      "after": {
+        "tick": 814,
+        "score": 1,
+        "target": 5,
+        "visited": 2,
+        "x": 1.111,
+        "z": 33.182,
+        "fuel": 53.95,
+        "status": "playing"
+      }
+    }
+  },
+  "range": {
+    "walk": [
+      29,
+      76
+    ],
+    "sprint": [
+      19,
+      45
+    ]
+  },
+  "mismatches": [
+    {
+      "feel": "flow",
+      "target": 3,
+      "rejectedBeforeStart": true,
+      "ifReplayed": {
+        "tick": 712,
+        "score": 1,
+        "target": 3,
+        "visited": 2,
+        "x": 1.111,
+        "z": 33.182,
+        "fuel": 53.95,
+        "status": "playing"
+      }
+    },
+    {
+      "feel": "flow",
+      "target": 7,
+      "rejectedBeforeStart": true,
+      "ifReplayed": {
+        "tick": 712,
+        "score": 1,
+        "target": 7,
+        "visited": 2,
+        "x": 1.111,
+        "z": 33.182,
+        "fuel": 53.95,
+        "status": "playing"
+      }
+    },
+    {
+      "feel": "weight",
+      "target": 3,
+      "rejectedBeforeStart": true,
+      "ifReplayed": {
+        "tick": 712,
+        "score": 0,
+        "target": 3,
+        "visited": 1,
+        "x": 0.98,
+        "z": 32.752,
+        "fuel": 26.475,
+        "status": "playing"
+      }
+    },
+    {
+      "feel": "weight",
+      "target": 5,
+      "rejectedBeforeStart": true,
+      "ifReplayed": {
+        "tick": 712,
+        "score": 0,
+        "target": 5,
+        "visited": 1,
+        "x": 0.98,
+        "z": 32.752,
+        "fuel": 26.475,
+        "status": "playing"
+      }
+    },
+    {
+      "feel": "weight",
+      "target": 7,
+      "rejectedBeforeStart": true,
+      "ifReplayed": {
+        "tick": 712,
+        "score": 0,
+        "target": 7,
+        "visited": 1,
+        "x": 0.98,
+        "z": 32.752,
+        "fuel": 26.475,
+        "status": "playing"
+      }
+    }
+  ],
+  "rejected": [
+    "bad-hz",
+    "bad-tick",
+    "invalid-mask",
+    "duration",
+    "overflow",
+    "remove-sprint",
+    "untrusted-score",
+    "extra-effect",
+    "bad-checksum"
+  ]
+}
