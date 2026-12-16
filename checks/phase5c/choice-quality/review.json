@@ -1,0 +1,181 @@
+{
+  "versions": {
+    "app.mjs": "ab85ee044a4f505f667283ee75a0677f81ffae3723741b166119d3fe904580d6",
+    "all.mjs": "69116773105b0620efa3a4baf32ebc45da573a9a9f193cc28ef47aa77e23d47f",
+    "picker.mjs": "d817fd64272706b80dee5bcf54a9ac72908a97793e78ca664c1aef4cabd990ff",
+    "forge.css": "51344f185760cfe906700870eafd757308ae11234bc6088876a91bfa2784287f",
+    "export.mjs": "4dc31b35d19521f6489f1bfcdb89a408b9edaf7a0fcaef69bcc0d0fbd520e67e",
+    "runtime.mjs": "f6e1d87a8a332ae429c36e85aafe6b03fb074a3b28d06be5e8c2e0a02532b203"
+  },
+  "changed": {},
+  "failures": [],
+  "issues": [
+    {
+      "severity": "P1",
+      "issue": "分类文字被裁切",
+      "evidence": [
+        [
+          320,
+          640,
+          9,
+          0,
+          15
+        ],
+        [
+          352,
+          740,
+          10,
+          1.015625,
+          15
+        ],
+        [
+          375,
+          667,
+          10,
+          0.578125,
+          15
+        ],
+        [
+          390,
+          844,
+          11,
+          2.390625,
+          15
+        ],
+        [
+          412,
+          915,
+          12,
+          3.140625,
+          15
+        ]
+      ]
+    },
+    {
+      "severity": "P1",
+      "issue": "搜索同名玩法仍写入首选",
+      "evidence": {
+        "query": "山野探路",
+        "firstMismatch": 47,
+        "search": "drive.sweep",
+        "category": "traverse.sweep",
+        "also": 5350
+      }
+    },
+    {
+      "severity": "P2",
+      "issue": "用分类名搜索会漏掉可选画面",
+      "evidence": {
+        "lost": 6449,
+        "ink": {
+          "before": "找到 2397 款 · 再挑手感",
+          "after": "找到 65 款 · 再挑手感"
+        }
+      }
+    },
+    {
+      "severity": "P1",
+      "issue": "作者回答未出现在二次编辑中",
+      "evidence": {
+        "empty": [
+          "?sport.sweep",
+          "?alpine",
+          "?snap"
+        ],
+        "editMissing": 2,
+        "available": [
+          [
+            "traverse.pulse",
+            "false"
+          ],
+          [
+            "duel.pulse",
+            "false"
+          ]
+        ]
+      }
+    },
+    {
+      "severity": "P1",
+      "issue": "两次互换恢复名称却丢次选",
+      "evidence": {
+        "sameTitles": true,
+        "before": [
+          "traverse.sweep",
+          "ink.spectrum",
+          "flow.standard"
+        ],
+        "again": [
+          "traverse.sweep",
+          "neon.base",
+          "flow.standard"
+        ],
+        "primaryOfB": "neon.base"
+      }
+    },
+    {
+      "severity": "P2",
+      "issue": "退回后重选同名作品不恢复已选特征",
+      "evidence": {
+        "title": "2 / 3　选择画面参考",
+        "picked": "玩法 · 极限竞速 地平线 5",
+        "active": "精选",
+        "empty": "",
+        "cardAfter": "官方封面\n极限竞速 地平线 5弯道驾驶\n沿大弧连续转向过门",
+        "result": [
+          "drive.sweep",
+          "ink.spectrum",
+          "flow.standard"
+        ]
+      }
+    },
+    {
+      "severity": "P1",
+      "issue": "固定拍速与挑选时的减速说明冲突",
+      "evidence": {
+        "rate": 1,
+        "before": "官方封面\nGRIS惯性 · 留白 · 联想\n松开按键时放慢时间，方便规划下一步",
+        "after": {
+          "title": "GRIS",
+          "tag": "惯性 · 留白 联想",
+          "detail": "偏向稍晚按，连按间隔更长，保留乐曲拍速",
+          "edit": "换特征 ›"
+        }
+      }
+    },
+    {
+      "severity": "P2",
+      "issue": "重复作品误报为缺档案",
+      "evidence": {
+        "notice": "已保留百科中指定的分工。「画面」尚未选取或缺少可用档案，请手动补充。",
+        "reason": "原选《极限竞速 地平线 5》尚无对应档案。原稿保留在百科。",
+        "actualArt": "dusk.base"
+      }
+    },
+    {
+      "severity": "复读",
+      "issue": "动作证据不足以说明能开车，建议核对",
+      "evidence": {
+        "name": "奥日与萤火意志",
+        "key": "drive.switch",
+        "primary": "jump.switch",
+        "cues": [
+          "连续变向"
+        ],
+        "decision": "pass",
+        "card": "官方封面\n奥日与萤火意志弯道驾驶\n连续反向过弯，找准车线"
+      }
+    }
+  ],
+  "coverage": {
+    "rows": 3341,
+    "categoryMemberships": 18337,
+    "secondary": 8809,
+    "roundtrip": 18337,
+    "controls": 37,
+    "firstPageItems": 1597,
+    "secondaryTaps": 27,
+    "json": 72,
+    "htmlStarted": 4
+  }
+}

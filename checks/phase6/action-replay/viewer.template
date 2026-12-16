@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>造场 · 挑战回放核对</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f202a;color:#f4f5e8;font:16px/1.5 "Microsoft Yahei UI",sans-serif}
+main{width:min(100% - 30px,960px);margin:22px auto}
+header,nav,.controls,footer,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+h1{font-size:23px;margin:0} p{margin:9px 0;color:#bdd2da}
+#verified{color:#86e7c5}
+button,select{border-radius:10px;border:1px solid #506674;background:#203846;color:inherit;min-height:42px;font:inherit;padding:5px 12px}
+select{max-width:100%}
+button{cursor:pointer}
+button:hover{border-color:#83ddc7}
+#play{background:#91efd0;color:#173531;border-color:transparent;font-weight:bold;min-width:84px}
+canvas{display:block;width:100%;height:auto;background:#1c3442;border-radius:12px}
+#case{flex:1}
+#stats{font-size:17px;font-weight:bold}#stats[data-value=lost]{color:#ffb791}#stats[data-value=won]{color:#91efd0}
+.line{margin:12px 0} #cost{color:#f5de8f}
+input{width:100%;height:26px;accent-color:#9aeccc;margin:5px 0}
+#frame{font-variant-numeric:tabular-nums;color:#c6d7dd}
+footer{color:#aac1cc;font-size:14px;border-top:1px solid #345160;margin-top:14px;padding-top:10px}
+#hint{color:#f1f3d7;min-height:24px}
+@media(max-width:580px){main{margin:14px auto}header,nav,.line,.controls{gap:6px}button,select{font-size:14px;padding:5px 9px}h1{font-size:20px}#verified,p,#frame{font-size:14px}#case{flex-basis:100%}}
+</style>
+<main>
+<header><h1>造场 · 挑战回放核对</h1><span id="verified">核对中…</span></header>
+<p>选择一段按键，比较挑战版和普通版。切换版本保留当前帧。</p>
+<nav>
+<select id="scene" aria-label="玩法"></select>
+<select id="case" aria-label="走法"></select>
+<select id="mode" aria-label="版本"><option value="on">启用挑战</option><option value="off">普通版</option></select>
+</nav>
+<div class="line"><span id="stats"></span><span id="cost"></span></div>
+<canvas width="960" height="540" aria-label="原场景回放"></canvas>
+<input id="scrub" type="range" value="0" min="0" max="1" aria-label="逐帧查看">
+<div class="controls"><button id="play">播放</button><button id="first">开局</button><button id="issue">关键帧</button><button id="end">末帧</button><span id="frame"></span></div>
+<p id="hint"></p>
+<footer><span id="meta"></span><span>本机合成按键 · 60 Hz · 只读回放</span></footer>
+</main>
+<script>
+'use strict'
+/* SOURCE */
+const $=id=>document.getElementById(id)
+const ctx=document.querySelector('canvas').getContext('2d')
+const names={'workshop.pulse':'合批榨汁','settle.sweep':'先园后宅','dispatch.switch':'少跑空程','story.sweep':'送信连选券','quest.sweep':'委托连选券'}
+const labels={clear:'按计划完成',tight:'剩余时间最少的通关局',overspent:'完成原局但超支',survived:'撤回后仍过关',missed:'原局也会失败',locked:'连续三次被拦',recovered:'被拦后换选完成',waived:'救急免券',slow:'开场读十秒后超时'}
+const data=/* CASES */{}
+const options=Object.keys(names)
+let tape,scene,pad,at=0,running=false,startMs=0,startFrame=0,raf=0
+function paint(){
+  const s=scene.snapshot(),k=s.consequence
+  scene.draw(ctx)
+  $('stats').textContent=({won:'已过关',lost:'未过关',playing:'进行中'})[s.status]+' · '+s.score+' / '+s.target
+  $('stats').dataset.value=s.status
+  $('cost').textContent=s.budget?s.budget.spent+' / '+s.budget.limit+' 格 · '+s.goal.progress:k?'余券 '+k.balance+' · 已拦 '+k.rejected+' 次':'普通版 · 无额外条件'
+  $('hint').textContent=s.hint
+  $('frame').textContent=at+' / '+tape.ticks+' 帧 · '+(at/60).toFixed(2)+' 秒'
+  $('scrub').value=at
+}
+function jump(end){
+  if(end<at){scene.reset();at=0}
+  while(at<end){scene.step(1/60,pad({status:'playing'},at));at++}
+  paint()
+}
+function stop(){running=false;cancelAnimationFrame(raf);$('play').textContent='播放'}
+function load(reset=true){
+  stop()
+  tape=data[$('scene').value][$('case').value]
+  pad=fromRuns(tape.runs)
+  const {challenge,...base}=tape.config
+  scene=createScene($('mode').value==='on'?tape.config:base)
+  const frame=reset?0:at
+  at=0
+  $('scrub').max=tape.ticks
+  const desc={snap:'灵敏',flow:'平顺',weight:'厚重',normal:'普通',easy:'简单',hard:'困难',ink:'水墨',dusk:'沙海',neon:'夜城',alpine:'雪岭'}
+  $('meta').textContent=[desc[base.world],desc[base.feel],desc[base.difficulty],'目标 '+base.target,'种子 '+base.seed].join(' · ')
+  jump(frame)
+}
+function list(){
+  const select=$('case')
+  select.replaceChildren()
+  for(const key of Object.keys(data[$('scene').value])){
+    select.add(new Option(labels[key]||key,key))
+  }
+  select.value='clear'
+  load()
+}
+function frame(now){
+  if(!running)return
+  const end=Math.min(tape.ticks,startFrame+Math.floor((now-startMs)*.06))
+  if(end>at)jump(end)
+  if(end>=tape.ticks)stop()
+  else raf=requestAnimationFrame(frame)
+}
+$('play').onclick=()=>{
+  if(running)return stop()
+  if(at===tape.ticks)jump(0)
+  startMs=performance.now();startFrame=at;running=true
+  $('play').textContent='暂停';raf=requestAnimationFrame(frame)
+}
+$('scrub').oninput=()=>{stop();jump(Number($('scrub').value))}
+$('first').onclick=()=>{stop();jump(0)}
+$('end').onclick=()=>{stop();jump(tape.ticks)}
+$('issue').onclick=()=>{
+  stop()
+  const b=tape.result,block=tape.config.challenge==='consequence'&&tape.marks.find(r=>r[5]>0)
+  const i=b.ledger?.findIndex(x=>x[5])??-1
+  const mercy=i!==-1&&tape.marks.find(r=>r[7]===i&&r[3]==='choice')
+  jump(b.firstOver?.tick||block?.[0]||mercy?.[0]||tape.marks.find(r=>r[1]>=1)?.[0]||tape.ticks)
+}
+$('scene').onchange=list
+$('case').onchange=()=>load()
+$('mode').onchange=()=>load(false)
+try{
+  let n=0,ok=0
+  for(const name of options){
+    $('scene').add(new Option(names[name],name))
+    for(const t of Object.values(data[name])){
+      const result=checkExport(createScene,t)
+      n++;ok+=Number(result.won)
+      // 另在有实际画布的实例上从起点走到终点，核对画面绘制没有改变结算。
+      const live=createScene(t.config)
+      live.draw(ctx);apply(live,t.runs);live.draw(ctx)
+      if(JSON.stringify(verdict(live.snapshot()))!==JSON.stringify(t.result))throw Error(name+' 绘制前后结果不同')
+    }
+  }
+  $('verified').textContent='复现 '+n+' 段 · 过关 '+ok+' 段 · 其余含反例'
+  list()
+  document.body.dataset.checked=n
+  document.body.dataset.wins=ok
+}catch(e){
+  $('verified').textContent='未通过 · '+e.message
+  document.body.dataset.checked='error'
+}
+</script>
+</html>

@@ -1,0 +1,527 @@
+{
+  "mode": "library",
+  "schema": "discovery/1",
+  "queriesSha256": "37e7619e10c1b8b64af405e973826a9e808ec4c175dca6b9be22073762e7fa61",
+  "evaluatedAt": "2026-12-14T08:09:40.556Z",
+  "summary": {
+    "total": 120,
+    "positive": {
+      "total": 100,
+      "first": 90,
+      "top5": 90,
+      "firstPct": 90,
+      "top5Pct": 90,
+      "noResults": 8,
+      "wrongFirst": 2,
+      "rejectedFirst": 1,
+      "wrongYear": 0,
+      "beyondFive": 0,
+      "errors": 0
+    },
+    "guard": {
+      "total": 12,
+      "rejectedFirst": 0,
+      "otherFirst": 5,
+      "noResults": 7,
+      "errors": 0
+    },
+    "empty": {
+      "total": 8,
+      "correctlyEmpty": 8,
+      "falseHit": 0,
+      "errors": 0
+    },
+    "noResults": 23,
+    "rejectedFirst": 1,
+    "falseHit": 2,
+    "errors": 0,
+    "failureCount": 10
+  },
+  "failures": [
+    {
+      "number": 16,
+      "group": "positive",
+      "query": "地平线赛车 2012年初代",
+      "accept": [
+        "极限竞速地平线",
+        "极限竞速地平线初代",
+        "Forza Horizon"
+      ],
+      "reject": [
+        "地平线2",
+        "Forza Horizon 2",
+        "Forza Motorsport",
+        "西之绝境"
+      ],
+      "note": "首发年与玩法一起锁定赛车初代。",
+      "expectedYear": 2012,
+      "count": 0,
+      "rank": null,
+      "firstMatch": null,
+      "rejectedFirst": null,
+      "wrongYear": false,
+      "top5": [],
+      "issue": "正向题无结果"
+    },
+    {
+      "number": 19,
+      "group": "positive",
+      "query": "地平线2 埃洛伊",
+      "accept": [
+        "西之绝境",
+        "西域禁地",
+        "Forbidden West"
+      ],
+      "reject": [
+        "极限竞速",
+        "Forza",
+        "零之曙光",
+        "Zero Dawn",
+        "LEGO",
+        "乐高"
+      ],
+      "note": "同名二代靠人物线索区分。",
+      "expectedYear": null,
+      "count": 0,
+      "rank": null,
+      "firstMatch": null,
+      "rejectedFirst": null,
+      "wrongYear": false,
+      "top5": [],
+      "issue": "正向题无结果"
+    },
+    {
+      "number": 24,
+      "group": "positive",
+      "query": "战锤2全面战争",
+      "accept": [
+        "全面战争战锤2",
+        "全面战争战锤二",
+        "Total War Warhammer II"
+      ],
+      "reject": [
+        "战锤40K",
+        "Warhammer 40000",
+        "全面战争战锤3",
+        "Total War Warhammer III"
+      ],
+      "note": "把作品主题放在系列名之前。",
+      "expectedYear": null,
+      "count": 1,
+      "rank": null,
+      "firstMatch": null,
+      "rejectedFirst": "全面战争战锤3",
+      "wrongYear": false,
+      "top5": [
+        {
+          "id": "lore-tw-warhammer-iii",
+          "title": "全面战争：战锤3",
+          "en": "Total War: WARHAMMER III",
+          "year": 2022
+        }
+      ],
+      "issue": "首位命中禁排标题"
+    },
+    {
+      "number": 68,
+      "group": "positive",
+      "query": "瓦罗兰特",
+      "accept": [
+        "无畏契约",
+        "Valorant"
+      ],
+      "reject": [
+        "英雄联盟",
+        "League of Legends",
+        "手游",
+        "Mobile"
+      ],
+      "note": "早期音译指向无畏契约电脑端。",
+      "expectedYear": null,
+      "count": 0,
+      "rank": null,
+      "firstMatch": null,
+      "rejectedFirst": null,
+      "wrongYear": false,
+      "top5": [],
+      "issue": "正向题无结果"
+    },
+    {
+      "number": 69,
+      "group": "positive",
+      "query": "CF穿越火线",
+      "accept": [
+        "穿越火线",
+        "CrossFire"
+      ],
+      "reject": [
+        "枪战王者",
+        "手游",
+        "Mobile",
+        "CrossfireX",
+        "塞拉小队",
+        "Sierra Squad"
+      ],
+      "note": "缩写与正名重复输入，排除手游和衍生作。",
+      "expectedYear": null,
+      "count": 0,
+      "rank": null,
+      "firstMatch": null,
+      "rejectedFirst": null,
+      "wrongYear": false,
+      "top5": [],
+      "issue": "正向题无结果"
+    },
+    {
+      "number": 72,
+      "group": "positive",
+      "query": "守望先锋 归来",
+      "accept": [
+        "守望先锋归来",
+        "守望先锋2",
+        "Overwatch 2"
+      ],
+      "reject": [
+        "守望先锋联赛",
+        "Overwatch League"
+      ],
+      "note": "按二代上线时的中文名称检索。",
+      "expectedYear": null,
+      "count": 1,
+      "rank": null,
+      "firstMatch": null,
+      "rejectedFirst": null,
+      "wrongYear": false,
+      "top5": [
+        {
+          "id": "A5",
+          "title": "守望先锋",
+          "en": "Overwatch",
+          "year": 2022
+        }
+      ],
+      "issue": "返回列表中没有目标"
+    },
+    {
+      "number": 75,
+      "group": "positive",
+      "query": "魔兽争霸三 冰封王座",
+      "accept": [
+        "魔兽争霸3",
+        "魔兽争霸三",
+        "Warcraft III"
+      ],
+      "reject": [
+        "魔兽世界",
+        "World of Warcraft",
+        "魔兽争霸2",
+        "Warcraft II",
+        "炉石",
+        "Hearthstone"
+      ],
+      "note": "从资料片常用名查找所属三代游戏。",
+      "expectedYear": null,
+      "count": 0,
+      "rank": null,
+      "firstMatch": null,
+      "rejectedFirst": null,
+      "wrongYear": false,
+      "top5": [],
+      "issue": "正向题无结果"
+    },
+    {
+      "number": 89,
+      "group": "positive",
+      "query": "nba2k24",
+      "accept": [
+        "NBA 2K24"
+      ],
+      "reject": [
+        "NBA 2K23",
+        "NBA 2K25",
+        "MyTEAM",
+        "Arcade Edition"
+      ],
+      "note": "体育年度版，数字不能错位。",
+      "expectedYear": null,
+      "count": 0,
+      "rank": null,
+      "firstMatch": null,
+      "rejectedFirst": null,
+      "wrongYear": false,
+      "top5": [],
+      "issue": "正向题无结果"
+    },
+    {
+      "number": 91,
+      "group": "positive",
+      "query": "shuangrenchengxing",
+      "accept": [
+        "双人成行",
+        "It Takes Two"
+      ],
+      "reject": [
+        "逃出生天",
+        "A Way Out",
+        "双影奇境",
+        "Split Fiction"
+      ],
+      "note": "全拼连写，区分同团队合作作品。",
+      "expectedYear": null,
+      "count": 0,
+      "rank": null,
+      "firstMatch": null,
+      "rejectedFirst": null,
+      "wrongYear": false,
+      "top5": [],
+      "issue": "正向题无结果"
+    },
+    {
+      "number": 93,
+      "group": "positive",
+      "query": "太空狼人杀amongus",
+      "accept": [
+        "Among Us",
+        "我们之中",
+        "太空狼人杀"
+      ],
+      "reject": [
+        "鹅鸭杀",
+        "Goose Goose Duck",
+        "虚拟现实",
+        "Among Us VR",
+        "Among Us 3D"
+      ],
+      "note": "民间名称与不带空格的英文原名并列。",
+      "expectedYear": null,
+      "count": 0,
+      "rank": null,
+      "firstMatch": null,
+      "rejectedFirst": null,
+      "wrongYear": false,
+      "top5": [],
+      "issue": "正向题无结果"
+    }
+  ],
+  "guardReview": [
+    {
+      "number": 101,
+      "query": "COD 战区手游 Warzone Mobile",
+      "first": {
+        "id": "cod-warzone-mobile",
+        "title": "使命召唤：战区手游（已停运）",
+        "en": "Call of Duty: Warzone Mobile",
+        "year": 2024
+      },
+      "count": 1,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 102,
+      "query": "地平线 西之绝境 炙炎海岸",
+      "first": null,
+      "count": 0,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 103,
+      "query": "极限竞速 Motorsport 赛道版",
+      "first": {
+        "id": "console-forza-motorsport-2023",
+        "title": "极限竞速（2023）",
+        "en": "Forza Motorsport",
+        "year": 2023
+      },
+      "count": 9,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 104,
+      "query": "战锤 鼠疫系列",
+      "first": null,
+      "count": 0,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 105,
+      "query": "No Man’s Land 无人区",
+      "first": null,
+      "count": 0,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 106,
+      "query": "深空之眼",
+      "first": null,
+      "count": 0,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 107,
+      "query": "CS2 城市建设 天际线",
+      "first": null,
+      "count": 0,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 108,
+      "query": "蔚蓝档案 Blue Archive",
+      "first": {
+        "id": "east-blue-archive",
+        "title": "蔚蓝档案",
+        "en": "Blue Archive",
+        "year": 2021
+      },
+      "count": 1,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 109,
+      "query": "双影奇境 split fiction",
+      "first": {
+        "id": "west-split-fiction",
+        "title": "双影奇境",
+        "en": "Split Fiction",
+        "year": 2025
+      },
+      "count": 1,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 110,
+      "query": "星际拓荒 outer wilds",
+      "first": {
+        "id": "lore-outer-wilds",
+        "title": "星际拓荒",
+        "en": "Outer Wilds",
+        "year": 2019
+      },
+      "count": 1,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 111,
+      "query": "天外世界 outer worlds",
+      "first": null,
+      "count": 0,
+      "rejectedFirst": null,
+      "issue": null
+    },
+    {
+      "number": 112,
+      "query": "魔兽世界 怀旧服",
+      "first": null,
+      "count": 0,
+      "rejectedFirst": null,
+      "issue": null
+    }
+  ],
+  "positiveGroups": [
+    {
+      "name": "使命召唤",
+      "from": 1,
+      "to": 11,
+      "total": 11,
+      "first": 11,
+      "top5": 11,
+      "firstPct": 100,
+      "top5Pct": 100,
+      "noResults": 0,
+      "wrongFirst": 0,
+      "rejectedFirst": 0,
+      "wrongYear": 0,
+      "beyondFive": 0,
+      "errors": 0
+    },
+    {
+      "name": "地平线赛车",
+      "from": 12,
+      "to": 16,
+      "total": 5,
+      "first": 4,
+      "top5": 4,
+      "firstPct": 80,
+      "top5Pct": 80,
+      "noResults": 1,
+      "wrongFirst": 0,
+      "rejectedFirst": 0,
+      "wrongYear": 0,
+      "beyondFive": 0,
+      "errors": 0
+    },
+    {
+      "name": "西之绝境与相关作品",
+      "from": 17,
+      "to": 22,
+      "total": 6,
+      "first": 5,
+      "top5": 5,
+      "firstPct": 83.33,
+      "top5Pct": 83.33,
+      "noResults": 1,
+      "wrongFirst": 0,
+      "rejectedFirst": 0,
+      "wrongYear": 0,
+      "beyondFive": 0,
+      "errors": 0
+    },
+    {
+      "name": "战锤",
+      "from": 23,
+      "to": 30,
+      "total": 8,
+      "first": 7,
+      "top5": 7,
+      "firstPct": 87.5,
+      "top5Pct": 87.5,
+      "noResults": 0,
+      "wrongFirst": 1,
+      "rejectedFirst": 1,
+      "wrongYear": 0,
+      "beyondFive": 0,
+      "errors": 0
+    },
+    {
+      "name": "无人深空",
+      "from": 31,
+      "to": 34,
+      "total": 4,
+      "first": 4,
+      "top5": 4,
+      "firstPct": 100,
+      "top5Pct": 100,
+      "noResults": 0,
+      "wrongFirst": 0,
+      "rejectedFirst": 0,
+      "wrongYear": 0,
+      "beyondFive": 0,
+      "errors": 0
+    },
+    {
+      "name": "其他热门作品",
+      "from": 35,
+      "to": 100,
+      "total": 66,
+      "first": 59,
+      "top5": 59,
+      "firstPct": 89.39,
+      "top5Pct": 89.39,
+      "noResults": 6,
+      "wrongFirst": 1,
+      "rejectedFirst": 0,
+      "wrongYear": 0,
+      "beyondFive": 0,
+      "errors": 0
+    }
+  ]
+}

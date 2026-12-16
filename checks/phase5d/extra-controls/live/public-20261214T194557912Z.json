@@ -1,0 +1,3048 @@
+{
+  "synthetic": true,
+  "publicOnly": true,
+  "denominator": 648,
+  "limit": 7200,
+  "groups": [
+    {
+      "engine": "dispatch",
+      "pattern": "sweep",
+      "n": 108,
+      "caption": "看时限派两只飞艇，合力送重件或分头抢单",
+      "keys": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "passes": {
+        "won": 108,
+        "replayed": 108,
+        "changedOutcome": 108,
+        "recovered": 108,
+        "mechanic": 108
+      },
+      "observed": {
+        "idle": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "held": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 72,
+          "maxScore": 1
+        },
+        "repeat": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 36,
+          "maxScore": 1
+        },
+        "rotate": {
+          "won": 24,
+          "lost": 84,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "convoy": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 51,
+          "maxScore": 1
+        },
+        "main": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "replayed": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "noAction": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "noHorizontal": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 36,
+          "maxScore": 1
+        },
+        "noVertical": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "swap-switch": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "swap-pulse": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 54,
+          "maxScore": 1
+        },
+        "recovery": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        }
+      },
+      "byDifficulty": {
+        "easy": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "convoy": 0
+        },
+        "normal": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "convoy": 0
+        },
+        "hard": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "convoy": 0
+        }
+      },
+      "details": {
+        "fasterDespiteError": 90
+      },
+      "blocking": [],
+      "priority": [],
+      "review": [
+        "rotate 固定输入达两成胜率"
+      ],
+      "notes": [],
+      "diagnosticExceptions": [],
+      "example": {
+        "config": {
+          "engine": "dispatch",
+          "pattern": "sweep",
+          "difficulty": "hard",
+          "feel": "weight",
+          "world": "ink",
+          "seed": 1,
+          "target": 5,
+          "tempo": "steady"
+        },
+        "observed": {
+          "idle": {
+            "status": "lost",
+            "score": 0,
+            "tick": 674,
+            "lives": 0,
+            "misses": 2
+          },
+          "held": {
+            "status": "lost",
+            "score": 1,
+            "tick": 674,
+            "lives": 0,
+            "misses": 2
+          },
+          "repeat": {
+            "status": "lost",
+            "score": 0,
+            "tick": 674,
+            "lives": 0,
+            "misses": 2
+          },
+          "rotate": {
+            "status": "lost",
+            "score": 1,
+            "tick": 990,
+            "lives": 0,
+            "misses": 2
+          },
+          "convoy": {
+            "status": "lost",
+            "score": 1,
+            "tick": 990,
+            "lives": 0,
+            "misses": 2
+          },
+          "main": {
+            "status": "won",
+            "score": 5,
+            "tick": 1261,
+            "lives": 2,
+            "misses": 0
+          },
+          "replayed": {
+            "status": "won",
+            "score": 5,
+            "tick": 1261,
+            "lives": 2,
+            "misses": 0
+          },
+          "noAction": {
+            "status": "lost",
+            "score": 0,
+            "tick": 674,
+            "lives": 0,
+            "misses": 2
+          },
+          "noHorizontal": {
+            "status": "lost",
+            "score": 0,
+            "tick": 674,
+            "lives": 0,
+            "misses": 2
+          },
+          "noVertical": {
+            "status": "won",
+            "score": 5,
+            "tick": 1261,
+            "lives": 2,
+            "misses": 0
+          },
+          "swap-switch": {
+            "status": "lost",
+            "score": 0,
+            "tick": 3240,
+            "lives": 0,
+            "misses": 0
+          },
+          "swap-pulse": {
+            "status": "lost",
+            "score": 1,
+            "tick": 819,
+            "lives": 0,
+            "misses": 2
+          },
+          "recovery": {
+            "status": "won",
+            "score": 5,
+            "tick": 1033,
+            "lives": 1,
+            "misses": 1
+          }
+        },
+        "issues": [],
+        "details": {
+          "fasterDespiteError": true
+        },
+        "won": true,
+        "tape": [
+          [
+            0,
+            "left"
+          ],
+          [
+            18,
+            "action"
+          ],
+          [
+            36,
+            "action"
+          ],
+          [
+            270,
+            "left"
+          ],
+          [
+            288,
+            "action"
+          ],
+          [
+            306,
+            "left"
+          ],
+          [
+            324,
+            "action"
+          ],
+          [
+            684,
+            "right"
+          ],
+          [
+            702,
+            "action"
+          ],
+          [
+            720,
+            "action"
+          ],
+          [
+            972,
+            "left"
+          ],
+          [
+            990,
+            "action"
+          ]
+        ],
+        "replayed": true,
+        "pair": {
+          "different": true,
+          "removed": [
+            990,
+            "action"
+          ],
+          "original": {
+            "status": "won",
+            "score": 5,
+            "tick": 1261,
+            "lives": 2,
+            "misses": 0
+          },
+          "omitted": {
+            "status": "lost",
+            "score": 4,
+            "tick": 1640,
+            "lives": 0,
+            "misses": 2
+          }
+        },
+        "changedOutcome": true,
+        "orders": {
+          "paired": 2,
+          "parallelTicks": 185
+        },
+        "mechanic": true,
+        "recovered": true
+      }
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "switch",
+      "n": 108,
+      "caption": "给备料和装箱分配信使，让前后工序接上",
+      "keys": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "passes": {
+        "won": 108,
+        "replayed": 108,
+        "changedOutcome": 108,
+        "recovered": 108,
+        "mechanic": 108
+      },
+      "observed": {
+        "idle": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "held": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "repeat": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "rotate": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "convoy": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "main": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "replayed": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "noAction": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "noHorizontal": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "noVertical": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "swap-sweep": {
+          "won": 6,
+          "lost": 102,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "swap-pulse": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 79,
+          "maxScore": 3
+        },
+        "recovery": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        }
+      },
+      "byDifficulty": {
+        "easy": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "convoy": 36
+        },
+        "normal": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "convoy": 36
+        },
+        "hard": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "convoy": 36
+        }
+      },
+      "details": {
+        "fasterDespiteError": 0
+      },
+      "blocking": [],
+      "priority": [
+        "convoy 固定输入达八成胜率"
+      ],
+      "review": [],
+      "notes": [],
+      "diagnosticExceptions": [],
+      "example": {
+        "config": {
+          "engine": "dispatch",
+          "pattern": "switch",
+          "difficulty": "hard",
+          "feel": "weight",
+          "world": "ink",
+          "seed": 1,
+          "target": 5,
+          "tempo": "steady"
+        },
+        "observed": {
+          "idle": {
+            "status": "lost",
+            "score": 0,
+            "tick": 3240,
+            "lives": 0,
+            "misses": 0
+          },
+          "held": {
+            "status": "lost",
+            "score": 0,
+            "tick": 3240,
+            "lives": 0,
+            "misses": 0
+          },
+          "repeat": {
+            "status": "lost",
+            "score": 0,
+            "tick": 3240,
+            "lives": 0,
+            "misses": 0
+          },
+          "rotate": {
+            "status": "lost",
+            "score": 0,
+            "tick": 3240,
+            "lives": 0,
+            "misses": 0
+          },
+          "convoy": {
+            "status": "won",
+            "score": 5,
+            "tick": 3078,
+            "lives": 0,
+            "misses": 0
+          },
+          "main": {
+            "status": "won",
+            "score": 5,
+            "tick": 2515,
+            "lives": 0,
+            "misses": 0
+          },
+          "replayed": {
+            "status": "won",
+            "score": 5,
+            "tick": 2515,
+            "lives": 0,
+            "misses": 0
+          },
+          "noAction": {
+            "status": "lost",
+            "score": 0,
+            "tick": 3240,
+            "lives": 0,
+            "misses": 0
+          },
+          "noHorizontal": {
+            "status": "lost",
+            "score": 0,
+            "tick": 3240,
+            "lives": 0,
+            "misses": 0
+          },
+          "noVertical": {
+            "status": "lost",
+            "score": 0,
+            "tick": 3240,
+            "lives": 0,
+            "misses": 0
+          },
+          "swap-sweep": {
+            "status": "lost",
+            "score": 1,
+            "tick": 674,
+            "lives": 0,
+            "misses": 2
+          },
+          "swap-pulse": {
+            "status": "lost",
+            "score": 0,
+            "tick": 577,
+            "lives": 0,
+            "misses": 2
+          },
+          "recovery": {
+            "status": "won",
+            "score": 5,
+            "tick": 2857,
+            "lives": 0,
+            "misses": 0
+          }
+        },
+        "issues": [],
+        "details": {
+          "fasterDespiteError": false
+        },
+        "won": true,
+        "tape": [
+          [
+            0,
+            "left"
+          ],
+          [
+            18,
+            "action"
+          ],
+          [
+            36,
+            "right"
+          ],
+          [
+            54,
+            "action"
+          ],
+          [
+            504,
+            "left"
+          ],
+          [
+            522,
+            "up"
+          ],
+          [
+            576,
+            "left"
+          ],
+          [
+            594,
+            "action"
+          ],
+          [
+            990,
+            "left"
+          ],
+          [
+            1008,
+            "up"
+          ],
+          [
+            1062,
+            "left"
+          ],
+          [
+            1080,
+            "action"
+          ],
+          [
+            1440,
+            "up"
+          ],
+          [
+            1494,
+            "right"
+          ],
+          [
+            1512,
+            "action"
+          ],
+          [
+            1962,
+            "up"
+          ],
+          [
+            2016,
+            "left"
+          ],
+          [
+            2034,
+            "action"
+          ]
+        ],
+        "replayed": true,
+        "pair": {
+          "different": true,
+          "removed": [
+            2034,
+            "action"
+          ],
+          "original": {
+            "status": "won",
+            "score": 5,
+            "tick": 2515,
+            "lives": 0,
+            "misses": 0
+          },
+          "omitted": {
+            "status": "lost",
+            "score": 4,
+            "tick": 3240,
+            "lives": 0,
+            "misses": 0
+          }
+        },
+        "changedOutcome": true,
+        "orders": {
+          "spent": [
+            7,
+            7
+          ],
+          "remaining": 12.083333333333336
+        },
+        "mechanic": true,
+        "recovered": true
+      }
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "pulse",
+      "n": 108,
+      "caption": "读下一站的风向预告，提前改派信使",
+      "keys": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "passes": {
+        "won": 108,
+        "replayed": 108,
+        "changedOutcome": 108,
+        "recovered": 108,
+        "mechanic": 108
+      },
+      "observed": {
+        "idle": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "held": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 51,
+          "maxScore": 1
+        },
+        "repeat": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 27,
+          "maxScore": 1
+        },
+        "rotate": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 72,
+          "maxScore": 2
+        },
+        "convoy": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 31,
+          "maxScore": 3
+        },
+        "main": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "replayed": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "noAction": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "noHorizontal": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 27,
+          "maxScore": 1
+        },
+        "noVertical": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 1
+        },
+        "swap-sweep": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 1
+        },
+        "swap-switch": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 106,
+          "maxScore": 3
+        },
+        "recovery": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        }
+      },
+      "byDifficulty": {
+        "easy": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "convoy": 0,
+          "current": 36,
+          "previewLate": 36,
+          "currentLate": 36
+        },
+        "normal": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "convoy": 0,
+          "current": 36,
+          "previewLate": 36,
+          "currentLate": 36
+        },
+        "hard": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "convoy": 0,
+          "current": 36,
+          "previewLate": 26,
+          "currentLate": 18
+        }
+      },
+      "details": {
+        "prepositioned": 108,
+        "current": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "previewLate": {
+          "won": 98,
+          "lost": 10,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "currentLate": {
+          "won": 90,
+          "lost": 18,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "latePreviewOnly": 8,
+        "lateCurrentOnly": 0
+      },
+      "blocking": [],
+      "priority": [],
+      "review": [],
+      "notes": [
+        "只读当窗也可全胜"
+      ],
+      "diagnosticExceptions": [],
+      "example": {
+        "config": {
+          "engine": "dispatch",
+          "pattern": "pulse",
+          "difficulty": "hard",
+          "feel": "weight",
+          "world": "ink",
+          "seed": 1,
+          "target": 5,
+          "tempo": "steady"
+        },
+        "observed": {
+          "idle": {
+            "status": "lost",
+            "score": 0,
+            "tick": 577,
+            "lives": 0,
+            "misses": 2
+          },
+          "held": {
+            "status": "lost",
+            "score": 0,
+            "tick": 577,
+            "lives": 0,
+            "misses": 2
+          },
+          "repeat": {
+            "status": "lost",
+            "score": 0,
+            "tick": 577,
+            "lives": 0,
+            "misses": 2
+          },
+          "rotate": {
+            "status": "lost",
+            "score": 1,
+            "tick": 819,
+            "lives": 0,
+            "misses": 2
+          },
+          "convoy": {
+            "status": "lost",
+            "score": 1,
+            "tick": 819,
+            "lives": 0,
+            "misses": 2
+          },
+          "main": {
+            "status": "won",
+            "score": 5,
+            "tick": 1318,
+            "lives": 2,
+            "misses": 0
+          },
+          "replayed": {
+            "status": "won",
+            "score": 5,
+            "tick": 1318,
+            "lives": 2,
+            "misses": 0
+          },
+          "noAction": {
+            "status": "lost",
+            "score": 0,
+            "tick": 577,
+            "lives": 0,
+            "misses": 2
+          },
+          "noHorizontal": {
+            "status": "lost",
+            "score": 0,
+            "tick": 577,
+            "lives": 0,
+            "misses": 2
+          },
+          "noVertical": {
+            "status": "lost",
+            "score": 1,
+            "tick": 819,
+            "lives": 0,
+            "misses": 2
+          },
+          "swap-sweep": {
+            "status": "lost",
+            "score": 1,
+            "tick": 990,
+            "lives": 0,
+            "misses": 2
+          },
+          "swap-switch": {
+            "status": "lost",
+            "score": 2,
+            "tick": 3240,
+            "lives": 0,
+            "misses": 0
+          },
+          "recovery": {
+            "status": "won",
+            "score": 5,
+            "tick": 1553,
+            "lives": 1,
+            "misses": 1
+          }
+        },
+        "issues": [],
+        "details": {
+          "advanced": 2,
+          "current": {
+            "status": "won",
+            "score": 5,
+            "tick": 1318,
+            "lives": 2,
+            "misses": 0
+          },
+          "previewLate": {
+            "status": "lost",
+            "score": 2,
+            "tick": 1054,
+            "lives": 0,
+            "misses": 2
+          },
+          "currentLate": {
+            "status": "lost",
+            "score": 1,
+            "tick": 819,
+            "lives": 0,
+            "misses": 2
+          }
+        },
+        "won": true,
+        "tape": [
+          [
+            0,
+            "left"
+          ],
+          [
+            18,
+            "action"
+          ],
+          [
+            36,
+            "action"
+          ],
+          [
+            342,
+            "left"
+          ],
+          [
+            360,
+            "down"
+          ],
+          [
+            378,
+            "left"
+          ],
+          [
+            396,
+            "down"
+          ],
+          [
+            594,
+            "down"
+          ],
+          [
+            828,
+            "left"
+          ],
+          [
+            846,
+            "down"
+          ],
+          [
+            864,
+            "left"
+          ],
+          [
+            882,
+            "down"
+          ],
+          [
+            1062,
+            "down"
+          ]
+        ],
+        "replayed": true,
+        "pair": {
+          "different": true,
+          "removed": [
+            1062,
+            "down"
+          ],
+          "original": {
+            "status": "won",
+            "score": 5,
+            "tick": 1318,
+            "lives": 2,
+            "misses": 0
+          },
+          "omitted": {
+            "status": "lost",
+            "score": 4,
+            "tick": 1553,
+            "lives": 0,
+            "misses": 2
+          }
+        },
+        "changedOutcome": true,
+        "orders": {
+          "windows": 5,
+          "early": 2
+        },
+        "mechanic": true,
+        "recovered": true
+      }
+    },
+    {
+      "engine": "deduce",
+      "pattern": "sweep",
+      "n": 108,
+      "caption": "先校时再核对车程，找出可能的交接站",
+      "keys": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "passes": {
+        "won": 108,
+        "replayed": 108,
+        "changedOutcome": 108,
+        "recovered": 108,
+        "mechanic": 108
+      },
+      "observed": {
+        "idle": {
+          "won": 0,
+          "lost": 0,
+          "playing": 108,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "held": {
+          "won": 0,
+          "lost": 0,
+          "playing": 108,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "repeat": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "rotate": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 72,
+          "maxScore": 3
+        },
+        "main": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "replayed": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "noAction": {
+          "won": 0,
+          "lost": 0,
+          "playing": 108,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "noHorizontal": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "noVertical": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "swap-switch": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 57,
+          "maxScore": 3
+        },
+        "swap-pulse": {
+          "won": 0,
+          "lost": 105,
+          "playing": 3,
+          "unobserved": 0,
+          "positive": 54,
+          "maxScore": 3
+        },
+        "recovery": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        }
+      },
+      "byDifficulty": {
+        "easy": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "signalCases": 93
+        },
+        "normal": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "signalCases": 180
+        },
+        "hard": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "signalCases": 180
+        }
+      },
+      "details": {
+        "ticketCases": 540,
+        "signalCases": 453,
+        "signal": "按表盘原读数会改变可乘车集合",
+        "secondFirst": 108,
+        "secondFirstBlocked": 0,
+        "chargedOnOrderChange": 0,
+        "restored": 108
+      },
+      "blocking": [],
+      "priority": [],
+      "review": [],
+      "notes": [],
+      "diagnosticExceptions": [],
+      "example": {
+        "config": {
+          "engine": "deduce",
+          "pattern": "sweep",
+          "difficulty": "hard",
+          "feel": "weight",
+          "world": "ink",
+          "seed": 1,
+          "target": 5,
+          "tempo": "steady"
+        },
+        "observed": {
+          "idle": {
+            "status": "playing",
+            "score": 0,
+            "tick": 7200,
+            "lives": 2,
+            "errors": 0
+          },
+          "held": {
+            "status": "playing",
+            "score": 0,
+            "tick": 7200,
+            "lives": 1,
+            "errors": 1
+          },
+          "repeat": {
+            "status": "lost",
+            "score": 0,
+            "tick": 19,
+            "lives": 0,
+            "errors": 2
+          },
+          "rotate": {
+            "status": "lost",
+            "score": 1,
+            "tick": 199,
+            "lives": 0,
+            "errors": 2
+          },
+          "main": {
+            "status": "won",
+            "score": 5,
+            "tick": 775,
+            "lives": 2,
+            "errors": 0
+          },
+          "replayed": {
+            "status": "won",
+            "score": 5,
+            "tick": 775,
+            "lives": 2,
+            "errors": 0
+          },
+          "noAction": {
+            "status": "playing",
+            "score": 0,
+            "tick": 7200,
+            "lives": 2,
+            "errors": 0
+          },
+          "noHorizontal": {
+            "status": "lost",
+            "score": 0,
+            "tick": 55,
+            "lives": 0,
+            "errors": 2
+          },
+          "noVertical": {
+            "status": "won",
+            "score": 5,
+            "tick": 775,
+            "lives": 2,
+            "errors": 0
+          },
+          "swap-switch": {
+            "status": "lost",
+            "score": 0,
+            "tick": 55,
+            "lives": 0,
+            "errors": 2
+          },
+          "swap-pulse": {
+            "status": "lost",
+            "score": 0,
+            "tick": 91,
+            "lives": 0,
+            "errors": 2
+          },
+          "recovery": {
+            "status": "won",
+            "score": 5,
+            "tick": 811,
+            "lives": 2,
+            "errors": 1
+          }
+        },
+        "issues": [],
+        "details": {
+          "cases": 5,
+          "signalCases": 5,
+          "spentAndRegained": true,
+          "secondFirst": true,
+          "blocked": false,
+          "charged": 0,
+          "feedback": ""
+        },
+        "won": true,
+        "tape": [
+          [
+            0,
+            "right"
+          ],
+          [
+            18,
+            "action"
+          ],
+          [
+            36,
+            "right"
+          ],
+          [
+            54,
+            "action"
+          ],
+          [
+            72,
+            "right"
+          ],
+          [
+            90,
+            "action"
+          ],
+          [
+            180,
+            "action"
+          ],
+          [
+            198,
+            "right"
+          ],
+          [
+            216,
+            "action"
+          ],
+          [
+            234,
+            "right"
+          ],
+          [
+            252,
+            "action"
+          ],
+          [
+            342,
+            "right"
+          ],
+          [
+            360,
+            "action"
+          ],
+          [
+            378,
+            "right"
+          ],
+          [
+            396,
+            "action"
+          ],
+          [
+            414,
+            "right"
+          ],
+          [
+            432,
+            "action"
+          ],
+          [
+            522,
+            "action"
+          ],
+          [
+            540,
+            "left"
+          ],
+          [
+            558,
+            "action"
+          ],
+          [
+            576,
+            "left"
+          ],
+          [
+            594,
+            "action"
+          ],
+          [
+            684,
+            "left"
+          ],
+          [
+            702,
+            "action"
+          ],
+          [
+            720,
+            "right"
+          ],
+          [
+            738,
+            "action"
+          ],
+          [
+            756,
+            "right"
+          ],
+          [
+            774,
+            "action"
+          ]
+        ],
+        "first": {
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "signal": true,
+          "detail": {
+            "actual": 531,
+            "departures": [
+              537,
+              533,
+              531
+            ],
+            "arrivals": [
+              569,
+              577,
+              565
+            ]
+          },
+          "notes": [
+            "站钟 09:04  快13分",
+            "最晚 09:29 到站"
+          ],
+          "cards": [
+            [
+              "茶山",
+              "发 08:57",
+              "行 32 分"
+            ],
+            [
+              "花桥",
+              "发 08:53",
+              "行 44 分"
+            ],
+            [
+              "月湾",
+              "发 08:51",
+              "行 34 分"
+            ]
+          ]
+        },
+        "replayed": true,
+        "pair": {
+          "different": true,
+          "removed": [
+            108,
+            "left"
+          ],
+          "original": {
+            "status": "won",
+            "score": 5,
+            "tick": 811,
+            "lives": 2,
+            "errors": 1
+          },
+          "omitted": {
+            "status": "lost",
+            "score": 0,
+            "tick": 127,
+            "lives": 0,
+            "errors": 2
+          },
+          "firstCorrection": {
+            "status": "playing",
+            "score": 1,
+            "tick": 144,
+            "lives": 1,
+            "errors": 1
+          },
+          "guard": "先核对两条记录",
+          "undo": [
+            -1,
+            1
+          ]
+        },
+        "changedOutcome": true,
+        "mechanic": true,
+        "recovered": true
+      }
+    },
+    {
+      "engine": "deduce",
+      "pattern": "switch",
+      "n": 108,
+      "caption": "对照图案与条纹，逐项排除不符的信物",
+      "keys": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "passes": {
+        "won": 108,
+        "replayed": 108,
+        "changedOutcome": 108,
+        "recovered": 108,
+        "mechanic": 108
+      },
+      "observed": {
+        "idle": {
+          "won": 0,
+          "lost": 0,
+          "playing": 108,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "held": {
+          "won": 0,
+          "lost": 0,
+          "playing": 108,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "repeat": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "rotate": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 57,
+          "maxScore": 2
+        },
+        "main": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "replayed": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "noAction": {
+          "won": 0,
+          "lost": 0,
+          "playing": 108,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "noHorizontal": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "noVertical": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "swap-sweep": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 54,
+          "maxScore": 2
+        },
+        "swap-pulse": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 27,
+          "maxScore": 2
+        },
+        "recovery": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        }
+      },
+      "byDifficulty": {
+        "easy": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "signalCases": 180
+        },
+        "normal": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "signalCases": 180
+        },
+        "hard": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "signalCases": 180
+        }
+      },
+      "details": {
+        "ticketCases": 540,
+        "signalCases": 540,
+        "signal": "单条信息各余两个候选，交叉唯一",
+        "secondFirst": 108,
+        "secondFirstBlocked": 0,
+        "chargedOnOrderChange": 0,
+        "restored": 108
+      },
+      "blocking": [],
+      "priority": [],
+      "review": [],
+      "notes": [],
+      "diagnosticExceptions": [],
+      "example": {
+        "config": {
+          "engine": "deduce",
+          "pattern": "switch",
+          "difficulty": "hard",
+          "feel": "weight",
+          "world": "ink",
+          "seed": 1,
+          "target": 5,
+          "tempo": "steady"
+        },
+        "observed": {
+          "idle": {
+            "status": "playing",
+            "score": 0,
+            "tick": 7200,
+            "lives": 2,
+            "errors": 0
+          },
+          "held": {
+            "status": "playing",
+            "score": 0,
+            "tick": 7200,
+            "lives": 2,
+            "errors": 0
+          },
+          "repeat": {
+            "status": "lost",
+            "score": 0,
+            "tick": 37,
+            "lives": 0,
+            "errors": 2
+          },
+          "rotate": {
+            "status": "lost",
+            "score": 0,
+            "tick": 55,
+            "lives": 0,
+            "errors": 2
+          },
+          "main": {
+            "status": "won",
+            "score": 5,
+            "tick": 739,
+            "lives": 2,
+            "errors": 0
+          },
+          "replayed": {
+            "status": "won",
+            "score": 5,
+            "tick": 739,
+            "lives": 2,
+            "errors": 0
+          },
+          "noAction": {
+            "status": "playing",
+            "score": 0,
+            "tick": 7200,
+            "lives": 2,
+            "errors": 0
+          },
+          "noHorizontal": {
+            "status": "lost",
+            "score": 0,
+            "tick": 73,
+            "lives": 0,
+            "errors": 2
+          },
+          "noVertical": {
+            "status": "won",
+            "score": 5,
+            "tick": 739,
+            "lives": 2,
+            "errors": 0
+          },
+          "swap-sweep": {
+            "status": "lost",
+            "score": 0,
+            "tick": 37,
+            "lives": 0,
+            "errors": 2
+          },
+          "swap-pulse": {
+            "status": "lost",
+            "score": 0,
+            "tick": 163,
+            "lives": 0,
+            "errors": 2
+          },
+          "recovery": {
+            "status": "won",
+            "score": 5,
+            "tick": 793,
+            "lives": 2,
+            "errors": 1
+          }
+        },
+        "issues": [],
+        "details": {
+          "cases": 5,
+          "signalCases": 5,
+          "spentAndRegained": true,
+          "secondFirst": true,
+          "blocked": false,
+          "charged": 0,
+          "feedback": ""
+        },
+        "won": true,
+        "tape": [
+          [
+            0,
+            "action"
+          ],
+          [
+            18,
+            "left"
+          ],
+          [
+            36,
+            "action"
+          ],
+          [
+            54,
+            "left"
+          ],
+          [
+            72,
+            "action"
+          ],
+          [
+            162,
+            "action"
+          ],
+          [
+            180,
+            "left"
+          ],
+          [
+            198,
+            "action"
+          ],
+          [
+            216,
+            "left"
+          ],
+          [
+            234,
+            "action"
+          ],
+          [
+            324,
+            "action"
+          ],
+          [
+            342,
+            "left"
+          ],
+          [
+            360,
+            "action"
+          ],
+          [
+            378,
+            "left"
+          ],
+          [
+            396,
+            "action"
+          ],
+          [
+            486,
+            "action"
+          ],
+          [
+            504,
+            "right"
+          ],
+          [
+            522,
+            "action"
+          ],
+          [
+            540,
+            "right"
+          ],
+          [
+            558,
+            "action"
+          ],
+          [
+            648,
+            "right"
+          ],
+          [
+            666,
+            "action"
+          ],
+          [
+            684,
+            "left"
+          ],
+          [
+            702,
+            "action"
+          ],
+          [
+            720,
+            "left"
+          ],
+          [
+            738,
+            "action"
+          ]
+        ],
+        "first": {
+          "answer": [
+            2,
+            1,
+            0
+          ],
+          "signal": true,
+          "detail": {
+            "shape": [
+              0,
+              1
+            ],
+            "stripe": [
+              0,
+              2
+            ]
+          },
+          "notes": [
+            "口供  叶或花形扣",
+            "照片  偶数道纹"
+          ],
+          "cards": [
+            [
+              "茶山",
+              "叶形扣",
+              "2道纹"
+            ],
+            [
+              "花桥",
+              "花形扣",
+              "1道纹"
+            ],
+            [
+              "月湾",
+              "月形扣",
+              "4道纹"
+            ]
+          ]
+        },
+        "replayed": true,
+        "pair": {
+          "different": true,
+          "removed": [
+            72,
+            "left"
+          ],
+          "original": {
+            "status": "won",
+            "score": 5,
+            "tick": 757,
+            "lives": 2,
+            "errors": 1
+          },
+          "omitted": {
+            "status": "lost",
+            "score": 0,
+            "tick": 91,
+            "lives": 0,
+            "errors": 2
+          },
+          "firstCorrection": {
+            "status": "playing",
+            "score": 1,
+            "tick": 108,
+            "lives": 1,
+            "errors": 1
+          },
+          "guard": "先核对两条记录",
+          "undo": [
+            -1,
+            1
+          ]
+        },
+        "changedOutcome": true,
+        "mechanic": true,
+        "recovered": true
+      }
+    },
+    {
+      "engine": "deduce",
+      "pattern": "pulse",
+      "n": 108,
+      "caption": "按山线和海线的换乘记录，还原寄送路线",
+      "keys": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "passes": {
+        "won": 108,
+        "replayed": 108,
+        "changedOutcome": 108,
+        "recovered": 108,
+        "mechanic": 108
+      },
+      "observed": {
+        "idle": {
+          "won": 0,
+          "lost": 0,
+          "playing": 108,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "held": {
+          "won": 0,
+          "lost": 0,
+          "playing": 108,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "repeat": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "rotate": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 78,
+          "maxScore": 3
+        },
+        "main": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "replayed": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "noAction": {
+          "won": 0,
+          "lost": 0,
+          "playing": 108,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "noHorizontal": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 0,
+          "maxScore": 0
+        },
+        "noVertical": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        },
+        "swap-sweep": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 45,
+          "maxScore": 3
+        },
+        "swap-switch": {
+          "won": 0,
+          "lost": 108,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 45,
+          "maxScore": 3
+        },
+        "recovery": {
+          "won": 108,
+          "lost": 0,
+          "playing": 0,
+          "unobserved": 0,
+          "positive": 108,
+          "maxScore": 5
+        }
+      },
+      "byDifficulty": {
+        "easy": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "signalCases": 0
+        },
+        "normal": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "signalCases": 0
+        },
+        "hard": {
+          "n": 36,
+          "won": 36,
+          "recovered": 36,
+          "changedOutcome": 36,
+          "signalCases": 180
+        }
+      },
+      "details": {
+        "ticketCases": 540,
+        "signalCases": 180,
+        "signal": "倒查第一段改成正查会选错",
+        "secondFirst": 0,
+        "secondFirstBlocked": 108,
+        "chargedOnOrderChange": 0,
+        "restored": 108
+      },
+      "blocking": [],
+      "priority": [],
+      "review": [],
+      "notes": [],
+      "diagnosticExceptions": [],
+      "example": {
+        "config": {
+          "engine": "deduce",
+          "pattern": "pulse",
+          "difficulty": "hard",
+          "feel": "weight",
+          "world": "ink",
+          "seed": 1,
+          "target": 5,
+          "tempo": "steady"
+        },
+        "observed": {
+          "idle": {
+            "status": "playing",
+            "score": 0,
+            "tick": 7200,
+            "lives": 2,
+            "errors": 0
+          },
+          "held": {
+            "status": "playing",
+            "score": 0,
+            "tick": 7200,
+            "lives": 1,
+            "errors": 1
+          },
+          "repeat": {
+            "status": "lost",
+            "score": 0,
+            "tick": 19,
+            "lives": 0,
+            "errors": 2
+          },
+          "rotate": {
+            "status": "lost",
+            "score": 0,
+            "tick": 91,
+            "lives": 0,
+            "errors": 2
+          },
+          "main": {
+            "status": "won",
+            "score": 5,
+            "tick": 793,
+            "lives": 2,
+            "errors": 0
+          },
+          "replayed": {
+            "status": "won",
+            "score": 5,
+            "tick": 793,
+            "lives": 2,
+            "errors": 0
+          },
+          "noAction": {
+            "status": "playing",
+            "score": 0,
+            "tick": 7200,
+            "lives": 2,
+            "errors": 0
+          },
+          "noHorizontal": {
+            "status": "lost",
+            "score": 0,
+            "tick": 55,
+            "lives": 0,
+            "errors": 2
+          },
+          "noVertical": {
+            "status": "won",
+            "score": 5,
+            "tick": 793,
+            "lives": 2,
+            "errors": 0
+          },
+          "swap-sweep": {
+            "status": "lost",
+            "score": 0,
+            "tick": 199,
+            "lives": 0,
+            "errors": 2
+          },
+          "swap-switch": {
+            "status": "lost",
+            "score": 0,
+            "tick": 55,
+            "lives": 0,
+            "errors": 2
+          },
+          "recovery": {
+            "status": "won",
+            "score": 5,
+            "tick": 811,
+            "lives": 2,
+            "errors": 1
+          }
+        },
+        "issues": [],
+        "details": {
+          "cases": 5,
+          "signalCases": 5,
+          "spentAndRegained": true,
+          "secondFirst": false,
+          "blocked": true,
+          "charged": 0,
+          "feedback": "先标出第一站"
+        },
+        "won": true,
+        "tape": [
+          [
+            0,
+            "left"
+          ],
+          [
+            18,
+            "action"
+          ],
+          [
+            36,
+            "left"
+          ],
+          [
+            54,
+            "action"
+          ],
+          [
+            72,
+            "right"
+          ],
+          [
+            90,
+            "action"
+          ],
+          [
+            180,
+            "left"
+          ],
+          [
+            198,
+            "action"
+          ],
+          [
+            216,
+            "right"
+          ],
+          [
+            234,
+            "action"
+          ],
+          [
+            252,
+            "left"
+          ],
+          [
+            270,
+            "action"
+          ],
+          [
+            360,
+            "left"
+          ],
+          [
+            378,
+            "action"
+          ],
+          [
+            396,
+            "right"
+          ],
+          [
+            414,
+            "action"
+          ],
+          [
+            432,
+            "left"
+          ],
+          [
+            450,
+            "action"
+          ],
+          [
+            540,
+            "right"
+          ],
+          [
+            558,
+            "action"
+          ],
+          [
+            576,
+            "left"
+          ],
+          [
+            594,
+            "action"
+          ],
+          [
+            612,
+            "right"
+          ],
+          [
+            630,
+            "action"
+          ],
+          [
+            720,
+            "action"
+          ],
+          [
+            738,
+            "right"
+          ],
+          [
+            756,
+            "action"
+          ],
+          [
+            774,
+            "left"
+          ],
+          [
+            792,
+            "action"
+          ]
+        ],
+        "first": {
+          "answer": [
+            1,
+            0,
+            1
+          ],
+          "signal": true,
+          "detail": {
+            "backward": true,
+            "legs": [
+              "海",
+              "海",
+              "山"
+            ]
+          },
+          "notes": [
+            "终点 月湾",
+            "倒查 海 → 海 → 山"
+          ],
+          "cards": [
+            [
+              "茶山",
+              "山",
+              "月湾",
+              "海",
+              "花桥"
+            ],
+            [
+              "花桥",
+              "山",
+              "茶山",
+              "海",
+              "月湾"
+            ],
+            [
+              "月湾",
+              "山",
+              "花桥",
+              "海",
+              "茶山"
+            ]
+          ]
+        },
+        "replayed": true,
+        "pair": {
+          "different": true,
+          "removed": [
+            108,
+            "left"
+          ],
+          "original": {
+            "status": "won",
+            "score": 5,
+            "tick": 829,
+            "lives": 2,
+            "errors": 1
+          },
+          "omitted": {
+            "status": "lost",
+            "score": 0,
+            "tick": 127,
+            "lives": 0,
+            "errors": 2
+          },
+          "firstCorrection": {
+            "status": "playing",
+            "score": 1,
+            "tick": 144,
+            "lives": 1,
+            "errors": 1
+          },
+          "guard": "先核对两条记录",
+          "undo": [
+            -1,
+            -1
+          ]
+        },
+        "changedOutcome": true,
+        "mechanic": true,
+        "recovered": true
+      }
+    }
+  ],
+  "extra": {
+    "convoySensitivity": [
+      {
+        "target": 5,
+        "frames": 330,
+        "won": 108,
+        "byDifficulty": {
+          "easy": 36,
+          "normal": 36,
+          "hard": 36
+        }
+      },
+      {
+        "target": 5,
+        "frames": 390,
+        "won": 72,
+        "byDifficulty": {
+          "easy": 36,
+          "normal": 36,
+          "hard": 0
+        }
+      },
+      {
+        "target": 3,
+        "frames": 360,
+        "won": 108,
+        "byDifficulty": {
+          "easy": 36,
+          "normal": 36,
+          "hard": 36
+        }
+      },
+      {
+        "target": 7,
+        "frames": 360,
+        "won": 108,
+        "byDifficulty": {
+          "easy": 36,
+          "normal": 36,
+          "hard": 36
+        }
+      }
+    ],
+    "burst": [
+      {
+        "pattern": "sweep",
+        "feel": "snap",
+        "attempts": [
+          {
+            "spacing": 2,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 4,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 6,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 8,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 10,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 12,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 14,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 18,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          }
+        ],
+        "misleading": true,
+        "advice": "↓ 从云桥调来一艇　↑ 召回本岛艇",
+        "actual": "西港没有可召回的艇"
+      },
+      {
+        "pattern": "sweep",
+        "feel": "flow",
+        "attempts": [
+          {
+            "spacing": 2,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 4,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 6,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 8,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 10,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 12,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 14,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 18,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          }
+        ],
+        "misleading": true,
+        "advice": "↓ 从云桥调来一艇　↑ 召回本岛艇",
+        "actual": "西港没有可召回的艇"
+      },
+      {
+        "pattern": "sweep",
+        "feel": "weight",
+        "attempts": [
+          {
+            "spacing": 2,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 4,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 6,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 8,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 10,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 12,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 14,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 18,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          }
+        ],
+        "misleading": true,
+        "advice": "↓ 从云桥调来一艇　↑ 召回本岛艇",
+        "actual": "西港没有可召回的艇"
+      },
+      {
+        "pattern": "switch",
+        "feel": "snap",
+        "attempts": [
+          {
+            "spacing": 2,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 4,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 6,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 8,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 10,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 12,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 14,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 18,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          }
+        ],
+        "misleading": true,
+        "advice": "↓ 从纸坊调来一艇　↑ 召回本岛艇",
+        "actual": "果园没有可召回的艇"
+      },
+      {
+        "pattern": "switch",
+        "feel": "flow",
+        "attempts": [
+          {
+            "spacing": 2,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 4,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 6,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 8,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 10,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 12,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 14,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 18,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          }
+        ],
+        "misleading": true,
+        "advice": "↓ 从纸坊调来一艇　↑ 召回本岛艇",
+        "actual": "果园没有可召回的艇"
+      },
+      {
+        "pattern": "switch",
+        "feel": "weight",
+        "attempts": [
+          {
+            "spacing": 2,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 4,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 6,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 8,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 10,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 12,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 14,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 18,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          }
+        ],
+        "misleading": true,
+        "advice": "↓ 从纸坊调来一艇　↑ 召回本岛艇",
+        "actual": "果园没有可召回的艇"
+      },
+      {
+        "pattern": "pulse",
+        "feel": "snap",
+        "attempts": [
+          {
+            "spacing": 2,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 4,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 6,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 8,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 10,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 12,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 14,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 18,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          }
+        ],
+        "misleading": true,
+        "advice": "↓ 从云桥调来一艇　↑ 召回本岛艇",
+        "actual": "西港没有可召回的艇"
+      },
+      {
+        "pattern": "pulse",
+        "feel": "flow",
+        "attempts": [
+          {
+            "spacing": 2,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 4,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 6,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 8,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 10,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 12,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 14,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 18,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          }
+        ],
+        "misleading": true,
+        "advice": "↓ 从云桥调来一艇　↑ 召回本岛艇",
+        "actual": "西港没有可召回的艇"
+      },
+      {
+        "pattern": "pulse",
+        "feel": "weight",
+        "attempts": [
+          {
+            "spacing": 2,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 4,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 6,
+            "sent": 0,
+            "line": null,
+            "event": "ready"
+          },
+          {
+            "spacing": 8,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 10,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 12,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 14,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          },
+          {
+            "spacing": 18,
+            "sent": 1,
+            "line": 0,
+            "event": "dispatch"
+          }
+        ],
+        "misleading": true,
+        "advice": "↓ 从云桥调来一艇　↑ 召回本岛艇",
+        "actual": "西港没有可召回的艇"
+      }
+    ],
+    "issues": [
+      "快速换岛后派艇缺失或去向改变 12",
+      "空岛显示可召回且执行被拒"
+    ]
+  },
+  "sha256": {
+    "production/forge/dispatch/index.mjs": "83fdf1c19cad3e6b2593bab1a31a66a2f562f1cd00084e2b93ec8168d751c53a",
+    "production/forge/deduce/index.mjs": "f51e8b11f836f4edb24c73b9c0ce407b58b1ef52e3b4cbed0c6a82ee9dced329",
+    "studio/forge/runtime.mjs": "582755fb5d7435409c3f87b38e35e2a60c0f0baad433c0d179ca3bf2e1cf5423",
+    "studio/forge/finish.mjs": "2fdae9f0069663523c67271e609ea62cb98aae6a08a6d7742a06b5998f6b4997",
+    "fusion/weave/components.mjs": "3eb36dab1bd7f0ccd3cb0c5440537bac31447375470647c68304f77251d5231e",
+    "checks/phase5d/extra-controls/live/SCOPE.md": "e5ed0a5563cdf9bba33d4c4983d89b6de44a00532d0300e3cb81449f92aa5678",
+    "checks/phase5d/extra-controls/live/run.mjs": "49c624e76cb7ffd4e2707b43634921932e8a380c507e0d5f2531b772e05dc213",
+    "checks/phase5d/extra-controls/live/stage.mjs": "3d56130cfb9f979e35825c2e28deef3cba470ab67ead077c130d83eb550d16d6",
+    "checks/phase5d/extra-controls/live/audit.mjs": "1099a5e0b50b1c5fb0b32fb29d07ea3c3a6b47e19c6dc1430ac5ff68bff80089",
+    "checks/phase5d/extra-controls/live/dispatch.mjs": "6a7307ea1696b7c0c1a0610a44c0b86edc9f2c8b519f0ca12fb29628965d6649",
+    "checks/phase5d/extra-controls/live/deduce.mjs": "62eba45eca181bd2811c2e3a2da60a296015c7f063a8ef31dc5cb44a8329f17a",
+    "checks/phase5d/extra-controls/live/signals.mjs": "b8d3e9ac629e0060eca17ff15b86dade28b58ddce8e66fa49bd70b860de64b89"
+  },
+  "started": "2026-12-14T19:45:57.912Z",
+  "elapsedMs": 5762,
+  "node": "v24.16.0"
+}

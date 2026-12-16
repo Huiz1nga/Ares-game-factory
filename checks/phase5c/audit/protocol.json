@@ -1,0 +1,65 @@
+{
+  "id": "zaochang/phase5c/11a/v1",
+  "base": "1f2755b41c2711a93097aed3d50fd6acddb9e1d7",
+  "mode": "internal-synthetic",
+  "humanEvidence": false,
+  "population": {
+    "size": 3341,
+    "source": "library/database.mjs#games",
+    "idHash": "58d14eb422db324854aa27ee67d0ebb2ec1d8a26839ea5b7dd5cd03feafb9151",
+    "identityHash": "f67cb76945a11f7ee8cb41a7db37f56a74b7842510cca905c8002a89e81093fc",
+    "order": "JavaScript UTF-16 ascending id",
+    "identity": "[id,title,en??null,year??null] ordered by id"
+  },
+  "sample": {
+    "rows": 1000,
+    "roles": [
+      "play",
+      "art",
+      "feel"
+    ],
+    "opts": {
+      "difficulty": "normal",
+      "seed": 42,
+      "target": 5
+    },
+    "algorithm": "HMAC-SHA256(32 random bytes, domain/row/slot/counter) BE32, reject non-full modulo tail; indices start at 0. domain=id/registrationSHA256. Splice from a new sorted frame per row.",
+    "policy": "组内无放回、跨组有放回，保留所有重复及与历史偶合的三元组。不读档案或结果选题，不补、不换、不调序。先登记再独占领取一次，损坏或失密则隔离。"
+  },
+  "custody": [
+    "候选版本、角色来源清单、规则表、场景适配器、控制器、渲染环境及全部依赖先固定摘要，获总控新指令后才允许运行。审计方单独保管题目和证据，实施者不得读题或获知逐题结果。",
+    "冻结的百科身份按原 ID 逐条比对。新增作品另列，缺失、错版、改名无可复核迁移证据按缺口。不得用内容池、推荐池或相近游戏重填。",
+    "候选执行进程无私库、网络和结果写入访问。逐行只给原三项和固定参数，不给题号、考卷或分数。审查硬编码、环境分支和统计异常，发现疑点冻结报告。",
+    "首答每行仅一次。异常、拒绝、超时和未返回留在分母内。重复题号与越界中止评分。自动化复演、消融、回放仅验证首答，不可拿最好结果。"
+  ],
+  "evidence": [
+    "独立审核员绑定候选摘要、题号、原始三项和角色，核实证据内容后发票据。profile 仅记录原档案存在，必须另验身份、资料范围和证据摘要。",
+    "direct 须原身份、角色专档 roleDossier、可定位事实 sourceFact、限制 limit 及单项消融 fieldAblation。rule 须原身份、同等事实和限制、明确规则链 ruleTrace 与单项消融，单列局部设计。",
+    "consented 须生成前明确逐项同意 priorConsent 及 replacementTrace。无交互的主测不自动同意。未经许可的换位换款记违规，整题作缺口。具体思路须 specificIdea，其他记 gap。",
+    "组级最弱项优先 gap > idea > consented > rule > direct。最弱项之外仍保留逐角色标签。未换款且三项 direct/rule 并有 coherentPlan 及 roleLock 计原题有据方案。直接与含规则方案单列。",
+    "运行验证须 ready、replay、realInput、observedObjective、noIdleWin 及 rendered。计为原题可玩还须原题有据方案、threeEffects 和 visualControl。替代另列，交付另凭 editExportOffline。",
+    "仅审计方核对凭据内容并独立锁定收据清单摘要。证据散列证明完整性，不能代替对来源语义或体验的核对。"
+  ],
+  "probes": {
+    "determinism": "1/60 秒。每题最长 3600 帧，按位 left,right,up,down,action。五次真实得分到 5，重置后每帧状态、得分、位置和终局一致。全程静置不得胜利，去动作键另记。无适配或误控列未证，不推断人类不能玩。",
+    "interaction": "统一脉冲 30 帧右、30 松、30 左、30 松、20 动作、20 上、20 下。对比静置的归一化位移。前 30 帧需存活，18 个检测点至少两次位移不小于 0.005。再核对实际操作与目标事件因果。",
+    "visual": "固定 960×540 无界面画面，统一脉冲第 0、30、60 帧，逐角色同条件消融。64×36 分格，强边集合至少 20 点，Jaccard 距离至少 0.25 达两帧。还需复核结构变化，纯换色、字幕及噪声无效。不可比列未证。",
+    "clustering": "按已复核核心动作与胜负事件类，五个依序目标点相对起点的二维归一化布局，18 个脉冲位移样本。布局 RMS <0.04 且响应 RMS <0.02 连边，取连通分量。可比点不足保守合并。排除颜色、文案、名称、题目、种子及仅画面变化。分母为各组实际验证可玩数，另报全题占比、同簇碰撞率。",
+    "ablation": "强制逐槽旁路该项并换成预先锁定的对照参数。另两项、初始状态与输入保持不变。玩法须改变可执行动作、目标条件或布局，画面须通过结构差异核对，手感须控制响应 RMS 变化至少 0.02。回退到同一默认值无证时不计贡献。",
+    "delivery": "只改一个用户可见选项，复核其他两项、原版、复建、导出并断网重玩。未执行不计入实际交付。"
+  },
+  "reporting": {
+    "denominators": [
+      "1000 original rows",
+      "3000 original role positions",
+      "1000 per role",
+      "validated playable rows"
+    ],
+    "referenceGates": {
+      "originalPlan": 0.8,
+      "originalPlayable": 0.6,
+      "maxClusterOfPlayable": 0.1
+    },
+    "interpretation": "阶段目标仅作内部参照。DDD 严格直档与含规则局部贡献分别给数，任何违规或证据链不全不得宣布整体达标。抽样比例附 Wilson 95% 区间。无成功时重复度不适用。分组推荐、真人喜好和付费均不推断。"
+  }
+}

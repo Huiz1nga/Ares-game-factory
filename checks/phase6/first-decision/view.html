@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;base-uri 'none'">
+<title>第一步，试两次 · 造场开发组</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#10151d;color:#f0f3ef;color-scheme:dark;font:15px/1.55 "Microsoft YaHei UI",system-ui,sans-serif;--a:#a6f2cf;--b:#ffcf86;--edge:#34424d}
+body{margin:0}main{max-width:1160px;margin:0 auto;padding:28px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--a);cursor:pointer}
+button,select{border:1px solid var(--edge);padding:8px 14px;background:#212b35;border-radius:9px;min-height:43px;font-weight:600}
+button:hover,select:hover{border-color:#a6f2cf}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--b)}
+header,.picks,.bar,.side h2,.tail,.buttons{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding-bottom:18px}
+.brand{font-weight:750;letter-spacing:.07em}.brand i{display:inline-block;vertical-align:-2px;border:3px solid var(--a);border-left:9px solid var(--b);width:21px;height:16px;margin-right:12px;transform:skew(-14deg)}
+.picks{flex-wrap:wrap}#game{max-width:100%}
+small,#owners,.meta,#stamp,.muted{color:#adc0cf;font-size:14px}
+#owners{margin-top:16px}#owners b{color:var(--a);font-weight:600}
+h1{font-size:clamp(21px,3vw,32px);margin:20px 0 4px;letter-spacing:.01em}
+#why{margin:0 0 19px}.stage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.side{--key:var(--a);min-width:0;padding:14px;background:#1a232e;border-radius:15px;border:1px solid var(--edge)}
+.side+.side{--key:var(--b)}
+.side h2{margin:0 0 11px;font-size:18px;font-weight:650}
+.tag{display:inline-grid;place-items:center;background:var(--key);color:#13232a;width:25px;height:25px;border-radius:7px;font:800 15px system-ui}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.side canvas{border-radius:8px}
+.key{margin-left:auto;font-size:13px;color:var(--key);white-space:nowrap}
+.line{display:block;color:var(--key);font-weight:700;font-size:19px;margin-top:12px;font-variant-numeric:tabular-nums}
+.bar{margin:18px 0 10px}#scrub{min-width:50px;flex:1}#stamp{font-variant-numeric:tabular-nums;white-space:nowrap}
+.buttons{flex-wrap:wrap}#play,#manual{background:var(--a);border-color:var(--a);color:#133228}
+#manual{margin-left:auto;background:transparent;color:var(--a)}
+#marker{color:#cee3f0;padding:8px 0;min-height:42px}
+#lab{max-width:900px;margin:auto}
+details{margin-top:14px;border-top:1px solid var(--edge);padding:13px 0}
+summary{cursor:pointer}
+details p{margin:6px 0}.tail{margin-top:18px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+#source{font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:750px){
+main{padding:14px}header{gap:13px;padding-bottom:12px}.picks{width:100%;gap:6px}.picks select{flex:1;min-width:0;font-size:14px;padding:6px}
+.stage{grid-template-columns:1fr;gap:9px}.side{padding:10px}.side h2{font-size:15px;margin-bottom:7px}.line{margin-top:7px;font-size:16px}
+h1{font-size:20px;margin-top:12px}#owners,#why{font-size:13px;margin:8px 0}.bar{margin:10px 0 6px}
+.buttons{gap:6px}.buttons button{flex:auto;font-size:14px;padding:6px 10px}.key{font-size:12px}#play{min-width:80px}#marker{font-size:13px}
+}
+PLAYER_STYLES
+</style></head>
+<body><main>
+<header><div class="brand"><i></i>造场　/　第一步，试两次</div><div class="picks"><select id="game" aria-label="玩法"></select><select id="mode" aria-label="分支"></select><button id="next">下一组 →</button></div></header>
+<div id="owners"></div><h1></h1><p class="muted" id="why"></p>
+<section id="watch"><div class="stage">
+<article class="side"><h2><b class="tag">A</b><span></span><b class="key"></b></h2><canvas width="960" height="540" aria-label="第一条按键回放"></canvas><output class="line"></output></article>
+<article class="side"><h2><b class="tag">B</b><span></span><b class="key"></b></h2><canvas width="960" height="540" aria-label="第二条按键回放"></canvas><output class="line"></output></article></div>
+<div class="bar"><input id="scrub" type="range" min="0" value="0" aria-label="回放帧"><span id="stamp"></span></div>
+<div class="buttons"><button id="play">同步播放</button><button id="before">分歧前</button><button id="end">看结果</button><button id="reset">回开头</button><button id="manual">自己试这一局</button></div>
+<div id="marker"></div></section>
+<section id="lab" hidden><div id="live"></div><button id="leave">← 回到两条按键</button></section>
+<details><summary>看按法和原来的提示</summary><div id="guide"></div></details>
+<footer class="tail"><small id="source"></small><small>开发组演示 · 局内时间 · 未测真人决策速度</small></footer>
+</main>
+<script>
+BUNDLE
+const q=s=>document.querySelector(s),qa=s=>Array.from(document.querySelectorAll(s))
+const choices=availableClips(),engines=Array.from(new Set(choices.map(x=>x.config.engine)))
+const ctxs=qa('.side canvas').map(x=>x.getContext('2d'))
+const create=c=>decorate(wrapGoal(factories[c.engine]))(c)
+let clip,pair,row,playing=false,last=0,debt=0,raf=0,live=null
+const sec=n=>(n/60).toFixed(2)+' 秒'
+const keyNames={left:'←',right:'→',down:'↓',up:'↑',action:'动作'}
+const keys=v=>Object.keys(keyNames).filter(k=>v[k]).map(k=>keyNames[k]).join(' + ')||'松手'
+function stop(){
+ playing=false;cancelAnimationFrame(raf);last=0;debt=0
+ q('#play').textContent=pair&&pair.frame===clip.frames?'再播一遍':'同步播放'
+}
+function paint(){
+ pair.draw(...ctxs)
+ pair.snapshot().forEach((s,i)=>{
+   qa('.key')[i].textContent=keys(s.pressed)
+   qa('.line')[i].textContent=s.line
+ })
+ const n=pair.frame
+ q('#scrub').value=n;q('#stamp').textContent=sec(n)+' / '+sec(clip.frames)
+ q('#marker').textContent=n<=clip.first?'从第 '+(clip.first+1)+' 帧开始，两边的按法不同。':n<=clip.effect?'按法已经分开，等这一手的结果。':
+   n===clip.frames?'两边的分数'+(row.sameScore?'相同，留意画面下的变化。':'不同，可以自己试一次。'):'从 '+sec(clip.effect+1)+' 起，已经能看到持续的状态差异。'
+}
+function run(now){
+ if(!playing)return
+ if(last)debt+=Math.min(.1,(now-last)/1000)*60
+ last=now
+ if(debt>=1){while(debt>=1&&pair.step())debt--;paint()}
+ if(pair.frame>=clip.frames)stop()
+ else raf=requestAnimationFrame(run)
+}
+function seek(n){stop();pair.seek(n);paint();stop()}
+function closeLive(){
+ if(live){live.destroy();live=null}
+ q('#lab').hidden=true;q('#watch').hidden=false
+}
+function loadChoice(key){
+ stop();closeLive()
+ const t=choices.find(x=>x.key===key)
+ row=meta[key]
+ pair=createPair(t.config,create)
+ clip=pair.clip
+ q('h1').textContent=clip.question
+ q('#owners').textContent=[clip.kind,...row.titles.map((x,i)=>['玩法','画面','手感'][i]+' · '+x)].join('　/　')
+ q('#source').textContent=t.game+' · '+row.verb+' · 路线 '+t.config.seed
+ q('#why').textContent=row.opening
+ qa('.side h2 span').forEach((el,i)=>el.textContent=i?clip.right:clip.left)
+ q('#scrub').max=clip.frames
+ q('#guide').replaceChildren()
+ for(const line of ['键盘 · '+row.control,'工坊问题 · '+row.prompt,...clip.commands.map((steps,i)=>'AB'[i]+' · '+(steps.map(([n,d])=>sec(n)+' '+keys(clip.keys(i,n))+' 按 '+sec(d)).join('，')||'不按键'))]){
+   const p=document.createElement('p');p.textContent=line;q('#guide').append(p)
+ }
+ paint()
+ q('#play').textContent='同步播放'
+}
+function loadGame(e){
+ q('#game').value=e
+ const list=choices.filter(x=>x.config.engine===e)
+ q('#mode').replaceChildren(...list.map(x=>new Option(meta[x.key].variant,x.key)))
+ q('#mode').value=(list.find(x=>x.kind==='原序默认')||list[0]).key
+ loadChoice(q('#mode').value)
+}
+q('#game').replaceChildren(...engines.map((e,i)=>new Option(String(i+1).padStart(2,'0')+'  '+choices.find(x=>x.config.engine===e).game,e)))
+q('#game').onchange=e=>loadGame(e.target.value)
+q('#mode').onchange=e=>loadChoice(e.target.value)
+q('#next').onclick=()=>loadGame(engines[(engines.indexOf(q('#game').value)+1)%engines.length])
+q('#play').onclick=()=>{
+ if(playing){stop();return}
+ if(pair.frame===clip.frames)seek(0)
+ playing=true;q('#play').textContent='暂停'
+ raf=requestAnimationFrame(run)
+}
+q('#manual').onclick=()=>{
+ stop();q('#lab').hidden=false;q('#watch').hidden=true
+ live=mountPlayer(q('#live'),create,clip.config,gestures)
+ q('#lab').scrollIntoView({block:'nearest'})
+}
+q('#leave').onclick=()=>{closeLive();paint()}
+q('#end').onclick=()=>seek(clip.frames);q('#before').onclick=()=>seek(clip.first);q('#reset').onclick=()=>seek(0)
+q('#scrub').oninput=e=>seek(+e.target.value)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+loadGame(engines[0])
+</script></body></html>

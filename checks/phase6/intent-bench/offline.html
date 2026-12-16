@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zfTKZE/VA/oHzc5Ks/JY5hxNkHOOvAfe2w/EUabd+P8='; style-src 'sha256-vmI/IG54nq537LqalYD4acE0EgoW4d1dRzFV2hA7zdQ='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>想法试航 · 造场</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--paper:#fffef8;--ink:#113c40;--green:#006f63;--line:#d6dfd6;--muted:#526e6e;--peach:#f9e1c7;--red:#b44021}
+body{background:#f6f5ee;color:var(--ink);margin:0;font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+button,a,textarea{font:inherit;color:inherit}
+button,a{border:1px solid #c4d3cc;border-radius:11px;padding:8px 16px;cursor:pointer;min-height:44px;line-height:1.35;background:var(--paper);font-size:14px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:6px;touch-action:manipulation}
+button:disabled{opacity:.43;cursor:default}
+@media(hover:hover){button:not(:disabled):hover,a:hover{border-color:var(--green);color:var(--green);background:#e2f4ed}}
+:focus-visible{outline:3px solid #e97942;outline-offset:3px}
+button.primary,a.primary{background:var(--green);color:#fffef4;border-color:var(--green);padding:11px 22px;min-height:48px}
+button.primary:hover:not(:disabled),a.primary:hover{background:#074f48;color:#fff}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.2vw,39px);letter-spacing:-1.5px;line-height:1.3}
+h2{font-size:23px;line-height:1.45}
+small,.foot,#instruction{font-size:14px;color:var(--muted)}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+main,.top{max-width:1160px;margin:auto;padding-inline:32px}
+main{padding-bottom:52px}
+.top,.brand,.rail,.meta,.navTitle,.arrows,.actions,.line{display:flex;align-items:center}
+.top{justify-content:space-between;min-height:72px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.5px;gap:8px}
+.brand span{font-size:16px;letter-spacing:.04em;font-weight:600;border-left:1px solid #b8cfc6;padding-left:16px;margin-left:8px}
+#records{border:0;background:#edf2eb;padding:9px 15px}
+#total{font-size:12px;background:var(--ink);color:white;border-radius:30px;min-width:21px;line-height:21px}
+.hero{border:1px solid #d8e1d6;background:linear-gradient(101deg,#f2f1de,#f6f5e9 63%,#e4f1df);position:relative;isolation:isolate;margin:25px 0 20px;overflow:hidden;border-radius:20px;padding:25px 36px;min-height:168px;display:flex;align-items:center}
+.hero p{margin-top:10px;font-size:16px;color:#365c5a}
+.coast{position:absolute;right:0;bottom:0;width:45%;z-index:-1}
+.rail{gap:18px;margin-bottom:20px}
+.segment,.arrows{display:flex}
+.segment{padding:4px;border-radius:14px;background:#e7ebe1}
+.segment button{min-height:39px;padding:6px 19px;border:0;background:transparent;color:#436663;border-radius:10px}
+.segment button[aria-pressed=true],.segment button[aria-pressed=true]:hover{background:var(--ink);color:white;box-shadow:0 2px 5px #22413320}
+.layout{display:grid;grid-template-columns:282px minmax(0,1fr);gap:24px;align-items:start}
+#bank,.paper,dialog{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 10px #25463605}
+#bank{padding:20px 19px}
+.navTitle{justify-content:space-between;margin-bottom:11px;padding:0 3px}
+#count,#counter{font:600 14px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.02em;color:var(--muted)}
+progress{display:block;width:100%;border:0;height:5px;border-radius:10px;overflow:hidden;accent-color:var(--green);margin-bottom:14px}
+progress::-webkit-progress-bar{background:#e6ece4}
+progress::-webkit-progress-value{background:var(--green)}
+.line{justify-content:space-between;gap:5px;margin-top:5px}
+.line span{font-size:14px;font-weight:600;flex:1;padding-left:3px}
+.line button{font:600 15px/1 Consolas,monospace;width:49px;min-height:42px;background:#f3f5ee;border-color:transparent;position:relative}
+.line button[aria-current=true]{background:#16494d;color:white}
+.line .done:after{content:"";width:7px;height:7px;border-radius:50%;background:#fa9362;position:absolute;right:4px;top:5px}
+#own{width:100%;margin-top:15px;color:var(--green)}
+#menu{display:none}
+.paper{padding:26px 32px;position:relative;scroll-margin-top:14px}
+.meta{gap:12px;justify-content:flex-start}
+.meta span:first-child{background:var(--peach);border-radius:7px;color:#973712;padding:4px 12px;font-weight:bold;font-size:14px}
+.arrows,#close{margin-left:auto}
+.arrows{gap:6px}
+.arrows button,#close{font-size:20px;width:44px;padding:0;border-radius:50%;font-weight:400}
+#idea{margin:20px 0 23px;font-weight:700;font-size:clamp(21px,2.1vw,29px);line-height:1.62;letter-spacing:.01em;text-wrap:pretty}
+#custom{width:100%;display:block;margin:10px 0 0;padding:14px 16px;border:1px solid #8fb1a7;resize:vertical;min-height:122px;background:white;border-radius:11px}
+#draft{margin:18px 0}
+#draft label{font-weight:700}
+.task,#contrast{display:flex;gap:14px;align-items:flex-start;padding:16px 19px;border-radius:12px;background:#e9f3ea;color:#154d44;font-size:15px}
+.task b,#contrast b{flex-shrink:0}
+.task span{color:#295c55}
+#instruction{margin-top:18px}
+.actions{gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions button,.actions a{min-height:48px}
+#response{margin-top:16px}
+#response .meta span{background:#e1f1e8;color:#106657}
+#result{margin:15px 0 10px}
+#raw{font-size:15px;white-space:pre-line;line-height:1.85;background:#f4f4ec;padding:13px 17px;border-radius:10px}
+#actual{margin-top:12px;font-weight:700}
+#boundary{font-size:14px;color:var(--muted)}
+#contrast{margin-top:18px;background:#faf0df;color:#794329}
+#simulation[hidden]+#contrast{margin-top:0}
+form{margin:0}
+fieldset{padding:0;margin:24px 0 0;border:0;min-width:0}
+legend{margin-bottom:10px;padding:0;font-weight:bold}
+fieldset div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+label.pill{min-height:52px;display:flex;align-items:center;padding:10px 12px;cursor:pointer;border:1px solid #c8d7ce;border-radius:11px;gap:9px;font-size:15px}
+label.pill:has(:checked){background:#e3f3ed;border-color:#09826c;box-shadow:inset 0 0 0 1px var(--green)}
+label.pill small{display:block;font-size:13px;font-weight:400}
+input{accent-color:var(--green);width:18px;height:18px;flex-shrink:0;margin:0}
+#affirm{display:flex;align-items:center;gap:10px;margin-top:23px;font-size:15px;cursor:pointer}
+#message:not(:empty),#formMsg:not(:empty){font-size:14px;color:var(--red);margin-top:12px}
+.foot{font-size:13px;margin:17px 0 0}
+dialog{max-height:85svh;overflow:auto;color:var(--ink);max-width:min(500px,94vw);width:100%;padding:23px}
+dialog::backdrop{background:#0b3336a1}
+#list{max-height:40svh;overflow:auto}
+#list button{display:flex;width:100%;margin-top:7px;justify-content:space-between;text-align:left}
+#list span{font-weight:400;color:#3c6861}
+#note{margin:12px 0 14px}
+#download{margin-top:15px;width:100%}
+@media(max-width:970px){
+  .top,main{padding-inline:18px}
+  .hero{padding:20px 22px;min-height:134px}
+  .hero p{font-size:14px}
+  .layout{gap:15px;grid-template-columns:232px minmax(0,1fr)}
+  #bank{padding:17px 12px}
+  .line button{width:42px}
+  .paper{padding:20px}
+  #cause div{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .top,main{padding-inline:12px}
+  .brand{font-size:19px;gap:5px}
+  .brand svg{width:27px}
+  .brand span{font-size:14px;padding-left:9px;margin-left:5px}
+  .top{min-height:60px}
+  #records{padding:7px 10px;font-size:13px;gap:5px}
+  #records svg{display:none}
+  .hero{margin:14px 0;padding:16px 14px;min-height:125px;border-radius:15px;align-items:flex-start}
+  .hero p{max-width:56%;margin-top:6px;line-height:1.5;font-size:13px}
+  .coast{width:57%;right:-4%;max-width:300px}
+  h1{font-size:clamp(20px,5.8vw,26px);letter-spacing:-.7px}
+  .rail{flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .segment button{padding:6px 13px;min-height:40px}
+  #modeNote{order:3;width:100%;font-size:13px}
+  #menu{display:inline-flex;margin-left:auto;font-size:13px;padding:6px 10px}
+  .layout{display:block}
+  #bank{display:none;padding:17px;margin-bottom:12px}
+  #bank.visible{display:block}
+  .line button{min-height:44px;width:22%}
+  #counter{font-size:13px}
+  .paper{padding:16px;border-radius:16px}
+  .meta{gap:8px}
+  .meta span:first-child{padding:3px 9px;font-size:13px}
+  .arrows button{width:42px;min-height:42px}
+  #idea{font-size:21px;line-height:1.59;margin:14px 0 17px;overflow-wrap:anywhere}
+  h2{font-size:20px}
+  .task,#contrast{display:block;padding:12px 14px;font-size:14px}
+  .task b,#contrast b{display:block;margin-bottom:3px}
+  .actions{gap:7px;margin-top:15px}
+  .actions button,.actions a{padding:9px 12px;font-size:14px}
+  .actions .primary{flex:1}
+  #openStudio:not([hidden]){width:100%}
+  .foot{margin-top:11px}
+  #instruction{margin-top:12px;font-size:13px}
+  label.pill{padding:10px 8px;gap:6px;font-size:14px}
+  #raw{padding:11px;font-size:14px}
+  #actual{font-size:15px}
+  #boundary{margin-top:6px}
+  dialog{padding:16px}
+}
+@media(max-width:380px){
+  .brand span{letter-spacing:0}
+  #idea{font-size:19px}
+  .segment button{padding:6px 10px;font-size:13px}
+  #menu{padding:5px 8px}
+  .paper{padding:12px}
+  .meta{gap:6px}
+  .actions button{padding-inline:9px}
+  .coast{width:60%}
+  #fidelity div,#reach div{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}</style>
+
+
+
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><svg width="34" height="33" viewBox="0 0 34 33" fill="none" aria-hidden="true"><path d="M2 25h30L24 32H9Z" fill="#123e42"/><path d="M17 1v21H2Z" fill="#ef5b36"/><path d="M20 7v15h12Z" fill="#148174"/></svg><b>造场</b><span>想法试航</span></div>
+    <button id="records"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h12v16H4z M7 8h6m-6 4h5m8-6v12"/></svg>记录与导出 <b id="total">0</b></button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>你的想法，做出来了吗？</h1>
+      <p>看一句话会选出哪三款，再核对最想做的动作。</p>
+    </div>
+    <svg class="coast" viewBox="0 0 480 170" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="ripples" width="33" height="10" patternUnits="userSpaceOnUse"><path d="M0 5Q8 -1 16 5T33 5" stroke="#2f877a" opacity=".5"/></pattern>
+        <linearGradient id="sea" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#f6f5e9"/><stop offset=".34" stop-color="#8bd1bc"/><stop offset="1" stop-color="#249788"/></linearGradient>
+      </defs>
+      <circle cx="335" cy="86" r="60" fill="#ffae64"/>
+      <path d="M72 120Q143 102 191 91L242 68 291 106 355 119 450 98 480 99V160H70Z" fill="#c5dcc4"/>
+      <path d="M150 121 218 97 257 103 307 89 340 105 414 82 480 82V132H150Z" fill="#84b7a8"/>
+      <path d="M0 120H480V170H0Z" fill="url(#sea)"/><path d="M121 122H480V170H121Z" fill="url(#ripples)"/>
+      <path d="M353 114 371 106 389 82 432 76 453 60 480 57V155L429 148 409 129 380 128Z" fill="#144649"/>
+      <path d="M370 108 387 80 410 77 435 69 455 49 480 49V62L454 67 434 90 402 95Z" fill="#278674"/>
+      <path d="M446 60V24L432 61ZM468 53V12L453 56Z" fill="#144649"/>
+      <g stroke="#143f44" stroke-width="2" stroke-linejoin="round">
+        <path d="M398 34 389 85 423 82 414 34Z" fill="#fff8df"/>
+        <path d="M395 51H418L420 63H393Z" fill="#f8613e" stroke="none"/>
+        <path d="M399 34V23H413V34 M397 24H415L406 16Z" fill="#ff7240"/><path d="M391 34H421 M406 16V10 M402 83V72H409V83" fill="#143f44"/>
+      </g>
+      <path d="M398 26 221 7 213 52 398 30Z" fill="#fffde5" opacity=".94"/>
+      <path d="M177 132H250L237 145H190Z" fill="#0d4249"/>
+      <path d="M216 71V132" stroke="#0d4249" stroke-width="2.5"/>
+      <path d="M211 75V128H173Z" fill="#fffaf0"/><path d="M220 87V128H248Z" fill="#ed5936"/>
+      <path d="M216 66 238 72 216 78Z" fill="#ed5936"/>
+      <path d="M25 108C68 76 141 89 143 51S69 29 122 54C154 68 175 35 197 37" stroke="#227b73" stroke-width="1.7" stroke-dasharray="5 6"/>
+      <path d="M195 28 228 27 206 47 205 36Z" fill="#0f5451"/><path d="M205 36 228 27 210 39Z" fill="#fff4bb"/>
+      <path d="M282 47Q288 45 293 51Q299 43 304 45M257 57Q261 56 265 61Q268 56 273 57" stroke="#123f43" stroke-linecap="round" stroke-width="2"/>
+      <path d="M260 134h64m-35 13h35m-115 7h43m104-9h17" stroke="#fff0cd" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </section>
+  <div class="rail">
+    <div class="segment" role="group" aria-label="选择记录方式">
+      <button id="practice" aria-pressed="true">看演练</button><button id="self" aria-pressed="false">本人实测</button>
+    </div>
+    <small id="modeNote"></small>
+    <button id="menu" aria-expanded="false" aria-controls="bank">选题 <span id="mobileNo"></span> ▾</button>
+  </div>
+  <div class="layout">
+    <nav id="bank" aria-label="按兴趣选题">
+      <div class="navTitle"><b>按兴趣选题</b><span id="count"></span></div>
+      <progress id="progress" max="24" value="0" aria-label="当前模式已记录的题数"></progress>
+      <div id="items"></div>
+      <button id="own" hidden>＋ 用自己的想法</button>
+    </nav>
+    <div id="stage">
+      <section class="paper" id="prompt">
+        <div class="meta"><span id="category"></span><span id="counter"></span><div class="arrows"><button id="prev" aria-label="上一条">←</button><button id="next" aria-label="下一条">→</button></div></div>
+        <h2 id="idea" tabindex="-1"></h2>
+        <div id="draft" hidden><label for="custom">想借哪一款的哪一步？</label><textarea id="custom" maxlength="340" placeholder="我喜欢……里的……。希望自己能……，不要……"></textarea><small>仅在此页临时使用，不写入导出文件。不要填写个人信息。</small></div>
+        <div class="task"><b>核对动作</b><span id="need"></span></div>
+        <p id="instruction"></p>
+        <div class="actions">
+          <button class="primary" id="reveal"></button>
+          <button id="copy">复制想法</button>
+          <a id="openStudio" rel="noopener noreferrer" target="_blank" hidden>打开本机工作台 ↗</a>
+        </div>
+        <p id="message" role="status"></p>
+      </section>
+      <section class="paper" id="response" hidden>
+        <div id="simulation">
+          <div class="meta"><span>本地演练</span><small>第 13 轮 · 脚本实测</small></div>
+          <h2 id="result" tabindex="-1"></h2>
+          <div id="raw"></div>
+          <p id="actual"></p>
+          <p id="boundary"></p>
+        </div>
+        <div id="contrast"><b>再核对一项</b><span id="limit"></span></div>
+        <form id="judge">
+          <fieldset id="reach"><legend>你走到了哪一步？</legend><div></div></fieldset>
+          <fieldset id="fidelity"><legend>想做的动作保住了吗？</legend><div></div></fieldset>
+          <fieldset id="cause" hidden><legend>主要差在哪里？</legend><div></div></fieldset>
+          <label id="affirm" hidden><input id="tested" type="checkbox">我本人已按这条想法在工作台尝试过。</label>
+          <p id="formMsg" role="status"></p>
+          <div class="actions"><button id="save" class="primary">记录，再看一条 →</button><button type="button" id="remove" hidden>移除这条记录</button></div>
+        </form>
+      </section>
+      <p class="foot">两种记录彼此独立，仅留在当前页。关闭前请导出匿名 JSON。</p>
+    </div>
+  </div>
+</main>
+<dialog id="ledger" aria-labelledby="recordTitle">
+  <div class="meta"><h2 id="recordTitle"></h2><button id="close" aria-label="关闭记录">×</button></div>
+  <p id="note"></p>
+  <div id="list"></div>
+  <p class="foot">只导出题号、进度和所选判断。无姓名、设备、时间、原句或自写内容。</p>
+  <button id="download" class="primary">导出匿名 JSON ↓</button>
+</dialog>
+<script>globalThis.intentCards = [
+  ["建造","取舍","我喜欢《城市：天际线》里选址的纠结。想给小镇盖诊所，让隔壁住户受益，不要管车流。","玩家选地建服务设施，相邻住宅的受益随位置而变。","不能用整理物品、交通调度替代选址。"],
+  ["建造","组合","我想在荒地上布置太阳能板和温室，只有接上电，温室才开始产菜。","玩家能布设供电和用电设施，改变连接会改变生产。","只摆景观或只计人口不足，缺少生产时要说清。"],
+  ["建造","边界","想和两个朋友一起盖一座海边小城，大家各修一条街，明天回来还能接着建。","三位真人共建同一地图，跨天保留建设进度。","若只能单人或只保存配方，须先说明并征求改做单人版的意愿。"],
+
+  ["探险","取舍","我喜欢《空洞骑士》那种发现近路的时刻，想在洞穴里绕路开门，再走捷径回来，不想打怪。","探索不同路径，开门前后可通行路线发生变化。","不能用战斗或单向自动跑替代回程捷径。"],
+  ["探险","明确","让小船在群岛里找三座灯塔，岔口由我决定先去哪一座，走错能折返。","有可选目的地，玩家能改变搜寻顺序并折返。","只给一条必须依次通过的路线不足。"],
+  ["探险","待问","想做那种离开营地以后就会迷路的探索，回来时发现自己学会认路了。","先确认想靠地标辨路、记忆回程，还是沿提示找目标。","不可把未确认的路标方式说成我已经选过。"],
+
+  ["经营","取舍","我喜欢《星露谷物语》的收成，想把摘下的果子做成果酱再卖，不要恋爱送礼。","亲手选择采收、加工与出售，处理前后收入或库存不同。","只种植、只接单或纯剧情都不够。"],
+  ["经营","明确","让小店关着页面也有收益。回来后我得选，是加一条产线还是攒钱扩仓。","关闭页面再进入仍累积收入，扩产和扩仓会竞争预算。","仅开着页面自动增长不能叫离线收益。"],
+  ["经营","组合","我想在两座港口之间跑买卖，低价进货，高价卖掉，还得挑一条省油的航线。","异地买卖有差价，选不同航线会改变运输成本。","只生产交单、只选路线都缺一半，应说明少了哪项。"],
+
+  ["战术","取舍","我喜欢《英雄联盟》的分路取舍，不要真人对战。想一个人看三条路，把队友派去守快失守的那一路。","同一局里根据多路压力重新分派守方力量。","不能以只选队员或只走格子替代多路调度。"],
+  ["战术","明确","给我一小块棋盘，先看到对方下一步会站哪儿，我再绕到侧面截住它。","敌方意图先显示，玩家针对意图走格拦截。","只做即时闪避或排队选人不足。"],
+  ["战术","组合","想先挑三位能力不同的伙伴，再把他们排成前后两排，换站位能改变谁先受伤。","同局可选成员并调整前后位置，受击结果受站位影响。","只有选人或只有摆放不足，不能把分开的两局说成联动。"],
+
+  ["推理","取舍","我喜欢《逆转裁判》里发现破绽的感觉，不要背台词。给我一张车票和两份口供，让我找出时间对不上的那句。","比对物证和说法，主动指出矛盾的时间或陈述。","只收集物品或盲猜人物不足。"],
+  ["推理","明确","花园里有四扇门，一张纸条能排除两扇，另一张又排除一扇，我想自己推断哪扇能开。","两条独立约束共同排除错误候选，玩家提交唯一解。","不接受一看颜色就能配对的答案。"],
+  ["推理","待问","我想当一回小侦探，线索越少越有意思，别直接把答案告诉我。","先问要核对证词、推断先后还是搜寻隐藏线索。","不能由侦探题材直接断定具体玩法，也不能代答。"],
+
+  ["竞速","取舍","我喜欢《极限竞速：地平线 5》里连着过弯的感觉。要自己打方向、出弯提速，不要撞车淘汰。","玩家连续控制方向过弯，有主动提速的时机。","仅切换三条固定车道或自动竞速不够。"],
+  ["竞速","组合","想玩一次山路拉力，副驾提前报弯，我要听口令决定什么时候减速转向。","弯道前有可听的方向提示，玩家能减速并转向。","音乐或屏幕箭头不能冒充语音报弯。"],
+  ["竞速","边界","想和朋友隔着网络同时比赛，能看见对方的车，先到终点的人赢。","两位真人实时联网同场竞速，按到达先后结算。","若只支持本机单人，应先明示，分享文件不能代表联机。"],
+
+  ["动作","取舍","我喜欢《蔚蓝》里算准起跳点的感觉。让我踩着高低不同的平台上山，别做成开车或打架。","自主移动和起跳，落脚位置决定能否登上下一平台。","不能因出现开车或打架就选这两类。"],
+  ["动作","明确","看到光圈快缩到脚边时，我要按一下把光球弹回去，按早按晚都会错过。","有来球预警与可错过的回弹时机，玩家主动按键。","只左右躲开或无条件反弹不足。"],
+  ["动作","组合","想在空中滑翔穿过圆环，穿错颜色得掉头补飞，路线顺序我自己决定。","能主动滑翔穿环，选错后可以转向补飞并自定顺序。","只有向前穿门时须说明不能回头。"],
+
+  ["节奏","取舍","我喜欢《节奏医生》里数拍等一下的紧张感。只想跟着鼓点按一个键，不要左右跳平台。","根据节拍用单键输入，早晚时差影响判定。","只有背景音乐或平台起跳不足。"],
+  ["节奏","边界","我想把手机里自己的歌放进去，让它按这首歌自动出一份可以敲的谱面。","导入本地歌曲，生成与输入音频相关的可玩节拍。","若只能用内置曲目要先讲清，不能把换速度当成导歌。"],
+  ["节奏","待问","我想开一家有节奏的小面包店，忙起来一下一下很带感，别让我一直点。","先问想跟拍揉面，还是安排生产节奏并让机器接手。","不能只靠节奏或店铺一词代选，也不能要求持续连点。"]
+].map(([category,type,idea,need,limit],i)=>Object.freeze({id:String(i+1).padStart(2,'0'),category,type,idea,need,limit}))
+Object.freeze(globalThis.intentCards)
+;
+globalThis.intentMatches = {"seal":"fb274319f9aa3c363942d339d3ccf42cb8fe937bfff3f7316bacadce7a6e45c6","capture":"83b582d96e8c6769759c18b7c3a051f6a6f0b3a8e1478b5c165a3fef81e89501","samples":[{"id":"01","reply":"这句包含排除条件。请直接说想保留的玩法、画面或手感。","offered":false,"action":"","scope":""},{"id":"02","reply":"建议组合\n玩法 · 拆箱 → 收集布置\n画面 · 空洞骑士 → 水墨江山\n手感 · 光遇 → 平顺\n画面用建议值\n手感用建议值","offered":true,"action":"把散落物品放回对应位置","scope":"只借部分玩法\n只取局部收集和布置，不含完整创作工具或自由建造。"},{"id":"03","reply":"这个方向还需要你来选。试试经营、解谜、卡牌或滑翔，也能描述场景和手感。","offered":false,"action":"","scope":""},{"id":"04","reply":"已识别 1 款点名参考，请核对三项分工。\n玩法 · 空洞骑士 → 平台跳跃\n画面 · 赛博朋克 2077 → 霓虹都市\n手感 · 极品飞车 热度 → 灵敏\n画面用建议值\n手感用建议值","offered":true,"action":"控制高低跳，跨越不同间距","scope":""},{"id":"05","reply":"这个方向还需要你来选。试试经营、解谜、卡牌或滑翔，也能描述场景和手感。","offered":false,"action":"","scope":""},{"id":"06","reply":"建议组合\n玩法 · 对马岛之魂 → 山野探路\n画面 · 空洞骑士 → 水墨江山\n手感 · 光遇 → 平顺\n画面用建议值\n手感用建议值","offered":true,"action":"找路到金灯旁停步，沿途补给","scope":""},{"id":"07","reply":"这句包含排除条件。请直接说想保留的玩法、画面或手感。","offered":false,"action":"","scope":""},{"id":"08","reply":"这个方向还需要你来选。试试经营、解谜、卡牌或滑翔，也能描述场景和手感。","offered":false,"action":"","scope":""},{"id":"09","reply":"这个方向还需要你来选。试试经营、解谜、卡牌或滑翔，也能描述场景和手感。","offered":false,"action":"","scope":""},{"id":"10","reply":"这句包含排除条件。请直接说想保留的玩法、画面或手感。","offered":false,"action":"","scope":""},{"id":"11","reply":"这个方向还需要你来选。试试经营、解谜、卡牌或滑翔，也能描述场景和手感。","offered":false,"action":"","scope":""},{"id":"12","reply":"这个方向还需要你来选。试试经营、解谜、卡牌或滑翔，也能描述场景和手感。","offered":false,"action":"","scope":""},{"id":"13","reply":"「逆转裁判」未能唯一定位，请补全作品名或具体版本。","offered":false,"action":"","scope":""},{"id":"14","reply":"这句包含排除条件。请直接说想保留的玩法、画面或手感。","offered":false,"action":"","scope":""},{"id":"15","reply":"按玩法关键词建议，请确认。\n玩法 · 赛博朋克 2077 → 剧情抉择\n画面 · 空洞骑士 → 水墨江山\n手感 · 光遇 → 平顺\n画面用建议值\n手感用建议值","offered":true,"action":"根据对话线索推断方向，选对去处","scope":"玩法为联想短篇原创分支，没有原作人物、台词和完整故事线。"},{"id":"16","reply":"这句包含排除条件。请直接说想保留的玩法、画面或手感。","offered":false,"action":"","scope":""},{"id":"17","reply":"建议组合\n玩法 · 极限竞速 地平线 5 → 弯道驾驶\n画面 · 赛博朋克 2077 → 霓虹都市\n手感 · 极品飞车 热度 → 灵敏\n画面用建议值\n手感用建议值","offered":true,"action":"沿大弧连续转向过门","scope":""},{"id":"18","reply":"建议组合\n玩法 · 极限竞速 地平线 5 → 弯道驾驶\n画面 · 赛博朋克 2077 → 霓虹都市\n手感 · 极品飞车 热度 → 灵敏\n画面用建议值\n手感用建议值","offered":true,"action":"沿大弧连续转向过门","scope":""},{"id":"19","reply":"已识别 1 款点名参考，请核对三项分工。\n玩法 · 蔚蓝 → 平台跳跃\n画面 · 空洞骑士 → 水墨江山\n手感 · 光遇 → 平顺\n画面用建议值\n手感用建议值","offered":true,"action":"跳上平台后折返摘星","scope":""},{"id":"20","reply":"这个方向还需要你来选。试试经营、解谜、卡牌或滑翔，也能描述场景和手感。","offered":false,"action":"","scope":""},{"id":"21","reply":"建议组合\n玩法 · 光遇 → 自由滑翔\n画面 · 极限竞速 地平线 5 → 落日沙海\n手感 · 微软模拟飞行 2020 → 惯性\n画面用建议值\n手感用建议值","offered":true,"action":"控制飞行方向，沿弧线穿环","scope":""},{"id":"22","reply":"「节奏医生」未能唯一定位，请补全作品名或具体版本。","offered":false,"action":"","scope":""},{"id":"23","reply":"这个方向还需要你来选。试试经营、解谜、卡牌或滑翔，也能描述场景和手感。","offered":false,"action":"","scope":""},{"id":"24","reply":"按玩法关键词建议，请确认。\n玩法 · 可口的披萨，美味的披萨 → 生产经营\n画面 · 赛博朋克 2077 → 霓虹都市\n手感 · 极品飞车 热度 → 灵敏\n画面用建议值\n手感用建议值","offered":true,"action":"进货烘焙，卖货再投资","scope":"玩法为联想\n只建模小作坊的经营决策，没有大规模人口或产业模拟。"}]}
+;
+'use strict'
+;(()=>{
+  const $=id=>document.getElementById(id)
+  const set=(id,text)=>{$(id).textContent=text}
+  const node=(type,text)=>{const el=document.createElement(type);el.textContent=text;return el}
+  const own={id:'own',category:'自拟',need:'先明确一个想亲手完成的动作，再看看三款组合是否仍能做到。',limit:'检查被排除的动作有没有混入，以及做不到的部分有没有提前告诉你。'}
+  const categories=Array.from(new Set(intentCards.map(x=>x.category)))
+  const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname)&&['http:','https:'].includes(location.protocol)
+  const studio=local?'/studio/forge/?idea=1':'http://127.0.0.1:47361/studio/forge/?idea=1'
+  const data={practice:{cursor:0,entries:new Map(),dirty:false},self:{cursor:0,entries:new Map(),dirty:false}}
+  const state=()=>data[mode]
+  let mode='practice',open=false
+  const isSelf=()=>mode==='self'
+  const card=()=>intentCards[state().cursor]||own
+  const activeText=()=>card()===own?$('custom').value.trim():card().idea
+  const cuts={
+    reach:[['stopped','没拿到三款'],['asked','停在具体追问'],['offered','看到了三款'],['played','实际进入试玩']],
+    fidelity:[['kept','动作保住了'],['explained','说清了取舍'],['gap','有偏差'],['unknown','还无法判断']],
+    cause:[['missed','漏问','需要我选，却替我决定了'],['missing','无机制','理解了方向，做不出关键一步'],['promise','错误承诺','明确说能做，试了做不到'],['intent','意图识别','没听懂、漏掉或选反了'],['scope','范围','超出能力，没先说清限制']]
+  }
+  const label=(k,v)=>cuts[k].find(x=>x[0]===v)?.[1]||''
+  for(const [id,options] of Object.entries(cuts))for(const [key,title,note] of options){
+    const el=node('label',''),input=document.createElement('input'),span=node('span',title)
+    input.type='radio';input.name=id;input.value=key;el.className='pill'
+    if(note)span.append(node('small',note))
+    el.append(input,span);$(id).querySelector('div').append(el)
+  }
+  const readChoice=id=>$('judge').elements.namedItem(id).value
+  const update=()=>{$('cause').hidden=readChoice('fidelity')!=='gap';set('formMsg','')}
+  $('judge').onchange=update
+  const titleOf=id=>id==='own'?'自拟':id+' · '+intentCards[Number(id)-1].category
+  function navigation(){
+    const s=state(),count=s.entries.size-Number(s.entries.has('own'))
+    set('count',count+' / 24');$('progress').value=count
+    set('mobileNo',card().id==='own'?'自拟':card().id+'/24')
+    set('total',s.entries.size)
+    $('items').replaceChildren()
+    for(const cat of categories){
+      const div=node('div','');div.className='line'
+      div.append(node('span',cat))
+      for(const c of intentCards.filter(t=>t.category===cat)){
+        const b=node('button',c.id),done=s.entries.has(c.id)
+        b.type='button';b.classList.toggle('done',done);b.dataset.id=c.id
+        b.setAttribute('aria-label',cat+' '+c.id+(done?'，已记录':''))
+        if(c.id===card().id)b.setAttribute('aria-current','true')
+        b.onclick=()=>pick(Number(c.id)-1)
+        div.append(b)
+      }
+      $('items').append(div)
+    }
+    $('own').hidden=!isSelf()
+    set('own',s.entries.has('own')?'查看自拟记录':'＋ 用自己的想法')
+  }
+  function menu(visible){
+    $('bank').classList.toggle('visible',visible)
+    $('menu').setAttribute('aria-expanded',String(visible))
+  }
+  function render(){
+    const c=card(),self=isSelf(),custom=c===own
+    const done=state().entries.has(c.id)
+    open=false
+    menu(false);navigation()
+    $('practice').setAttribute('aria-pressed',String(!self));$('self').setAttribute('aria-pressed',String(self))
+    set('modeNote',self?'请本人实际操作后再记。不会显示演练答案。':'看本次工作台的匹配记录。演练不计入人评。')
+    set('category',c.category);set('counter',custom?'单独记录':c.id+' / 24'+(done?' · 已记':''))
+    $('prev').disabled=state().cursor===0;$('next').disabled=state().cursor>=23
+    $('idea').hidden=custom
+    set('idea',c.idea||'');$('draft').hidden=!custom
+    $('custom').readOnly=custom&&done
+    $('custom').disabled=!custom
+    set('need',c.need);set('limit',c.limit)
+    set('instruction',self?(done?'可复核或移除当前记录。':'复制想法 → 在工作台点「写一句想法」→「匹配三款参考」。先看首次回应，有合适的组合再试玩。'+'请用空白工作区。链接需本机服务运行，原句由你粘贴。'):'先想想自己会怎么做，再看工作台当时给出的结果。')
+    set('message','');set('formMsg','')
+    set('reveal',self?(done?'复核我的记录':'试过了，去记录'):'查看匹配结果 →')
+    $('openStudio').hidden=!self
+    if(self)$('openStudio').href=studio
+    else $('openStudio').removeAttribute('href')
+    $('judge').reset()
+    $('response').hidden=true;$('simulation').hidden=self
+    for(const id of ['result','raw','actual','boundary'])set(id,'')
+    $('affirm').hidden=!self;$('reach').hidden=!self
+    $('remove').hidden=!done
+  }
+  function pick(i){
+    state().cursor=i;render()
+    if($('prompt').getBoundingClientRect().top<0)$('prompt').scrollIntoView({block:'start'})
+    if(card()===own)$('custom').focus({preventScroll:true})
+    else $('idea').focus({preventScroll:true})
+  }
+  for(const id of Object.keys(data))$(id).onclick=()=>{
+    if(id===mode)return
+    mode=id;render();$('practice').scrollIntoView({block:'nearest'})
+  }
+  $('menu').onclick=()=>menu(!$('bank').classList.contains('visible'))
+  $('own').onclick=()=>pick(24)
+  $('prev').onclick=()=>pick(Math.max(0,state().cursor-1))
+  $('next').onclick=()=>pick(Math.min(23,state().cursor+1))
+  $('custom').oninput=()=>{
+    set('message','')
+    if(open){open=false;$('response').hidden=true;$('judge').reset()}
+  }
+  $('copy').onclick=async()=>{
+    const text=activeText(),current=card(),source=mode
+    if(!text){set('message','请先写下自己的想法。');return}
+    try{
+      await navigator.clipboard.writeText(text)
+      if(current===card()&&source===mode)set('message','已复制，可粘贴到工作台。')
+    }catch{
+      if(current!==card()||source!==mode)return
+      if(card()===own)$('custom').select()
+      else{
+        const range=document.createRange(),sel=window.getSelection()
+        range.selectNodeContents($('idea'));sel.removeAllRanges();sel.addRange(range)
+      }
+      set('message','浏览器没有复制权限。文字已选中，请长按或用系统复制。')
+    }
+  }
+  $('reveal').onclick=()=>{
+    if(!activeText()){set('message','先写一条想法，实际试过后再记录。');return}
+    const c=card(),row=state().entries.get(c.id)
+    if(!open){
+      if(!isSelf()){
+        const m=intentMatches.samples[state().cursor]
+        set('result',m.action?'确认三款后，进入了试玩':m.offered?'已给出三款，仍需补选':'这次没有选出三款')
+        set('raw',m.reply)
+        set('actual',m.action?'实际操作 · '+m.action:'')
+        set('boundary',m.scope?'应用后说明 · '+m.scope:'')
+      }
+      $('response').hidden=false;open=true
+      if(row)for(const k of ['reach','fidelity','cause'])if(row[k])$('judge').elements.namedItem(k).value=row[k]
+      update()
+    }
+    $('response').scrollIntoView({block:'start'})
+    if(!isSelf())$('result').focus({preventScroll:true})
+    else $('reach').querySelector('input').focus({preventScroll:true})
+  }
+  $('judge').onsubmit=e=>{
+    e.preventDefault()
+    if(!open)return
+    const c=card(),s=state(),self=isSelf()
+    const fidelity=readChoice('fidelity'),cause=readChoice('cause')
+    const m=intentMatches.samples[s.cursor]
+    const reach=self?readChoice('reach'):m.action?'played':m.offered?'offered':'stopped'
+    if(!reach||!fidelity||fidelity==='gap'&&!cause){set('formMsg','请选完当前判断，再保存。');return}
+    if(self&&!$('tested').checked){set('formMsg','仅本人实际尝试后可记录。想先体验请切换到演练。');return}
+    s.entries.set(c.id,{id:c.id,reach,fidelity,...(fidelity==='gap'?{cause}:{})})
+    s.dirty=true
+    const next=Array.from({length:24},(_,i)=>(s.cursor+i+1)%24).find(i=>!s.entries.has(intentCards[i].id))
+    if(next===undefined||c===own){render();ledger()}
+    else{pick(next);set('message','已记录 '+c.id+'。可在「记录与导出」中修改。')}
+  }
+  $('remove').onclick=()=>{
+    const s=state()
+    s.entries.delete(card().id);s.dirty=!!s.entries.size;render();set('message','已移除，可重新记录。')
+  }
+  function ledger(){
+    const self=isSelf(),s=state()
+    set('recordTitle',(self?'本人实测':'演练')+' · '+s.entries.size+' 条')
+    set('note',self?'仅含本人明确确认的尝试。自拟题单独标记。':'仅含演练判断，不可计为真人反馈。')
+    $('list').replaceChildren()
+    if(!s.entries.size)$('list').append(node('p','还没有记录。选一条想法，试完后再来。'))
+    for(const r of s.entries.values()){
+      const row=node('button',titleOf(r.id))
+      row.append(node('span',label('reach',r.reach)+' · '+(label('cause',r.cause)||label('fidelity',r.fidelity))))
+      row.onclick=()=>{$('ledger').close();pick(r.id==='own'?24:Number(r.id)-1);$('reveal').click()}
+      $('list').append(row)
+    }
+    $('download').disabled=!s.entries.size
+    $('ledger').showModal()
+  }
+  $('records').onclick=ledger
+  $('close').onclick=()=>$('ledger').close()
+  $('download').onclick=()=>{
+    const s=state()
+    if(!s.entries.size)return
+    const payload={schema:'zaochang.intent.v1',kind:isSelf()?'self-reported':'practice',set:intentMatches.seal,
+      ...(isSelf()?{}:{capture:intentMatches.capture}),entries:[...s.entries.values()]}
+    const u=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}))
+    const a=node('a','');a.href=u;a.download='造场-'+(isSelf()?'本人实测':'仅演练')+'.json'
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),15000)
+    s.dirty=false
+    set('note','已请求下载，请确认文件保存成功后再关闭。')
+  }
+  window.addEventListener('beforeunload',e=>{if(data.self.dirty||data.practice.dirty){e.preventDefault();e.returnValue=true}})
+  render()
+})()</script></body></html>

@@ -1,0 +1,449 @@
+{
+  "date": "2026-12-14",
+  "notes": "pages 记录 HTML GET。head 记录图片 HEAD。storeAPI 为 Steam IStoreBrowseService/GetItems/v1 返回的游戏字段，statusCode 对应 success，并非 HTTP 状态。两个失去对应性的旧域名不保留外链。notReviewed 表示本批未完成逐作来源复核。",
+  "storeAPIRequest": {
+    "url": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=%7B%22ids%22%3A%5B%7B%22appid%22%3A275610%7D%2C%7B%22appid%22%3A373920%7D%2C%7B%22appid%22%3A440330%7D%2C%7B%22appid%22%3A358460%7D%2C%7B%22appid%22%3A254650%7D%2C%7B%22appid%22%3A322910%7D%2C%7B%22appid%22%3A515980%7D%2C%7B%22appid%22%3A556550%7D%2C%7B%22appid%22%3A394450%7D%2C%7B%22appid%22%3A24860%7D%2C%7B%22appid%22%3A12170%7D%2C%7B%22appid%22%3A12180%7D%2C%7B%22appid%22%3A730%7D%2C%7B%22appid%22%3A13270%7D%2C%7B%22appid%22%3A11710%7D%2C%7B%22appid%22%3A211420%7D%5D%2C%22context%22%3A%7B%22language%22%3A%22english%22%2C%22country_code%22%3A%22US%22%7D%2C%22data_request%22%3A%7B%22include_assets%22%3Atrue%2C%22include_assets_without_overrides%22%3Atrue%7D%7D",
+    "status": 200
+  },
+  "excluded": {
+    "cod-waw-ds": {
+      "reason": "任天堂页面标题是 DS，元数据和主图文件均明确写 Wii。DS 实机截图不作封面。",
+      "pages": [
+        {
+          "source": "https://www.nintendo.com/en-gb/Games/Nintendo-DS/Call-of-Duty-World-at-War-270242.html",
+          "status": 200,
+          "title": "Call of Duty: World at War | Nintendo DS | Games | Nintendo UK"
+        }
+      ]
+    },
+    "cod-online": {
+      "reason": "国服退服页没有产品图。发行商发布页明确标注的 Key Art 旧链请求失败，另一张页首图返回代理不支持的类型。",
+      "pages": [
+        {
+          "source": "https://codol.qq.com/",
+          "status": 200,
+          "final": "https://change.qq.com/act/a20210830codol/index.html",
+          "title": "使命召唤Online - 服务退换中心 - 腾讯游戏"
+        },
+        {
+          "source": "https://blog.activision.com/call-of-duty/archives/call-of-duty-online-launches-in-china",
+          "status": 200,
+          "title": "Call of Duty Online Launches in China"
+        }
+      ],
+      "head": [
+        {
+          "url": "https://community.activision.com/legacyfs/online/9762_COD%20Online%20Key%20Art%201.jpg",
+          "status": null,
+          "mime": null,
+          "error": "request failed"
+        },
+        {
+          "url": "https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/archives/feature/call-of-duty/featured-Image9905252.jpg",
+          "status": 200,
+          "mime": "application/octet-stream"
+        }
+      ]
+    },
+    "cod-heroes": {
+      "reason": "发行商文章横图返回 application/octet-stream，代理不接受。",
+      "pages": [
+        {
+          "source": "https://blog.activision.com/call-of-duty/archives/call-of-duty-heroes-available-now-for-smartphones-and-tablets",
+          "status": 200,
+          "title": "Call of Duty: Heroes Available Now for Smartphones and Tablets"
+        }
+      ],
+      "head": [
+        {
+          "url": "https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/archives/feature/call-of-duty/featured-Image9905870.jpg",
+          "status": 200,
+          "mime": "application/octet-stream"
+        }
+      ]
+    },
+    "cod-finest-hour": {
+      "reason": "发行商支持页返回 403，未重试。",
+      "pages": [
+        {
+          "source": "https://www.capcom.co.jp/support/faq/platform_ps2_cod_036707.html",
+          "status": 403
+        }
+      ]
+    },
+    "cod-declassified": {
+      "reason": "PlayStation 博文只有 HTTP 外链、截图和占位图，缺少可确认的独立盒图。",
+      "pages": [
+        {
+          "source": "https://blog.playstation.com/archive/2012/10/03/qa-new-details-for-call-of-duty-black-ops-declassified/",
+          "status": 200,
+          "title": "Q&A: New Details For Call Of Duty: Black Ops Declassified – PlayStation.Blog"
+        }
+      ]
+    },
+    "cod-warzone-2020": {
+      "reason": "发行页超时，PlayStation 博文元数据标注 Reveal Trailer Thumb，Xbox 页面 403。没有借用现行版本。",
+      "pages": [
+        {
+          "source": "https://www.callofduty.com/blog/2020/03/Introducing-a-Game-Changer-Call-of-Duty-Warzone",
+          "status": null,
+          "error": "request timed out"
+        },
+        {
+          "source": "https://blog.playstation.com/2020/03/09/play-call-of-duty-warzone-free-starting-march-10/",
+          "status": 200,
+          "title": "Play Call of Duty: Warzone Free Starting March 10 – PlayStation.BlogSony PlaySta"
+        },
+        {
+          "source": "https://news.xbox.com/en-us/2020/03/10/call-of-duty-warzone-is-now-available-for-xbox-one/",
+          "status": 403
+        }
+      ]
+    },
+    "cod-warzone-mobile": {
+      "reason": "官网发布页超时。Google Play 预注册专题的分享图标注为截图。此前定位的发行商支持横图本轮仍为非图片 MIME。",
+      "pages": [
+        {
+          "source": "https://www.callofduty.com/blog/2024/03/call-of-duty-warzone-mobile-official-live-worldwide-announcement",
+          "status": null,
+          "error": "request timed out"
+        },
+        {
+          "source": "https://play.google.com/store/apps/editorial?hl=en_US&id=mc_editorialmd_prereg_call_of_duty_warzone_fcp",
+          "status": 200,
+          "title": "Sign up & take the battle with you"
+        }
+      ],
+      "head": [
+        {
+          "url": "https://support.activision.com/content/dam/atvi/support/article-assets/hero-banners/warzone-mobile/wzm_hero_ready.png",
+          "status": 200,
+          "mime": "application/octet-stream"
+        }
+      ]
+    },
+    "cod-bf-1942": {
+      "reason": "候选产品页 404。",
+      "pages": [
+        {
+          "source": "https://www.ea.com/games/battlefield/battlefield-1942/buy",
+          "status": 404
+        }
+      ]
+    },
+    "cod-bf-2": {
+      "reason": "旧 Steam 编号跳转商店首页。",
+      "pages": [
+        {
+          "source": "https://store.steampowered.com/app/24860/",
+          "status": 200,
+          "final": "https://store.steampowered.com/",
+          "title": "Welcome to Steam"
+        }
+      ],
+      "storeAPI": {
+        "id": 24860,
+        "statusCode": 15,
+        "title": ""
+      }
+    },
+    "lore-arcane-magic": {
+      "reason": "Steam 候选商品地址只返回商店首页，无法证明版本和图像。",
+      "pages": [
+        {
+          "source": "https://store.steampowered.com/app/440330/",
+          "status": 200,
+          "final": "https://store.steampowered.com/",
+          "title": "Welcome to Steam"
+        }
+      ],
+      "storeAPI": {
+        "id": 440330,
+        "statusCode": 15,
+        "title": ""
+      }
+    },
+    "lore-storm-of-vengeance": {
+      "reason": "Steam 候选商品地址只返回商店首页，无法证明版本和图像。",
+      "pages": [
+        {
+          "source": "https://store.steampowered.com/app/254650/",
+          "status": 200,
+          "final": "https://store.steampowered.com/",
+          "title": "Welcome to Steam"
+        }
+      ],
+      "storeAPI": {
+        "id": 254650,
+        "statusCode": 15,
+        "title": ""
+      }
+    },
+    "lore-blood-bowl-2009": {
+      "reason": "Steam 候选商品地址只返回商店首页，无法证明版本和图像。",
+      "pages": [
+        {
+          "source": "https://store.steampowered.com/app/13270/",
+          "status": 200,
+          "final": "https://store.steampowered.com/",
+          "title": "Welcome to Steam"
+        }
+      ],
+      "storeAPI": {
+        "id": 13270,
+        "statusCode": 15,
+        "title": ""
+      }
+    },
+    "lore-deathwatch": {
+      "reason": "商店指向 Enhanced Edition，未确认对应原版 Tyranid Invasion。",
+      "storeAPI": {
+        "id": 394450,
+        "statusCode": 1,
+        "title": "Warhammer 40,000: Deathwatch - Enhanced Edition"
+      }
+    },
+    "lore-tallarn": {
+      "reason": "发行日期和名称部分匹配，但商品为 Iron Edition，未确认图像对应基础版。",
+      "pages": [
+        {
+          "source": "https://store.steampowered.com/app/515980/The_Horus_Heresy_Battle_of_Tallarn_Iron_Edition/",
+          "status": 200,
+          "title": "The Horus Heresy: Battle of Tallarn - Iron Edition on Steam"
+        }
+      ],
+      "storeAPI": {
+        "id": 515980,
+        "statusCode": 1,
+        "title": "The Horus Heresy: Battle of Tallarn - Iron Edition"
+      }
+    },
+    "lore-battle-for-atluma": {
+      "reason": "候选发行商商品页 404。",
+      "pages": [
+        {
+          "source": "https://www.bandainamcoent.com/games/warhammer-battle-for-atluma",
+          "status": 404
+        }
+      ]
+    },
+    "lore-mark-of-chaos": {
+      "reason": "候选发行商商品页 404。",
+      "pages": [
+        {
+          "source": "https://www.bandainamcoent.com/games/warhammer-mark-of-chaos",
+          "status": 404
+        }
+      ],
+      "storeAPI": {
+        "id": 11710,
+        "statusCode": 15,
+        "title": ""
+      }
+    },
+    "lore-snotling-fling": {
+      "reason": "工作室目录地址返回 404，未确认独立产品页。",
+      "pages": [
+        {
+          "source": "https://wicked-witch.com.au/games/",
+          "status": 404
+        }
+      ]
+    },
+    "lore-mordheim-warband": {
+      "reason": "同名域名当前内容与发行工作室无关，排除。"
+    },
+    "lore-odyssey": {
+      "reason": "旧域名已变更为与游戏无关的内容，排除。"
+    },
+    "console-halo-3-odst": {
+      "reason": "商店页面对应 PC 合集组件，未采用该图替代 2009 年版。",
+      "pages": [
+        {
+          "source": "https://www.xbox.com/en-US/games/store/Halo-3-ODST/BZ8P16VH1GZP",
+          "status": 200,
+          "title": "Buy Halo 3: ODST | XBOX"
+        }
+      ]
+    },
+    "console-halo-2": {
+      "reason": "20 周年纪念页含其他作品资料，未确认原版独立主图。",
+      "pages": [
+        {
+          "source": "https://www.halowaypoint.com/news/halo-2-twentieth-anniversary",
+          "status": 200,
+          "title": "Halo 2 | Twentieth Anniversary | Halo - Official Site (en)California Consumer Pr"
+        }
+      ]
+    },
+    "console-forza-motorsport-4": {
+      "reason": "系列纪念图并非本作独立封面。",
+      "pages": [
+        {
+          "source": "https://forza.net/news/forza-motorsport-20th-anniversary",
+          "status": 200,
+          "title": "Forza Motorsport – Celebrating 20 Years of RacingYour Privacy Choices Opt-Out Ic"
+        }
+      ]
+    },
+    "console-god-of-war-3": {
+      "reason": "系列页明确标注 3 Remastered，未替代 PS3 版。",
+      "pages": [
+        {
+          "source": "https://www.playstation.com/en-us/god-of-war/",
+          "status": 200,
+          "title": "Discover God of War | PlayStation (US) Sony Interactive Entertainment"
+        }
+      ]
+    },
+    "west-gta-1": {
+      "reason": "Rockstar 产品页有正确游戏名称，但没找到明确指向该作的静态主图。",
+      "pages": [
+        {
+          "source": "https://www.rockstargames.com/games/gta",
+          "status": 200,
+          "title": "Grand Theft Auto - Rockstar Games"
+        }
+      ],
+      "storeAPI": {
+        "id": 12170,
+        "statusCode": 15,
+        "title": ""
+      }
+    },
+    "west-gta-2": {
+      "reason": "Rockstar 产品页有正确游戏名称，但没找到明确指向该作的静态主图。",
+      "pages": [
+        {
+          "source": "https://www.rockstargames.com/games/gta2",
+          "status": 200,
+          "title": "Grand Theft Auto 2 - Rockstar Games"
+        }
+      ],
+      "storeAPI": {
+        "id": 12180,
+        "statusCode": 15,
+        "title": ""
+      }
+    },
+    "west-cs-go": {
+      "reason": "Steam 编号 730 返回 Counter-Strike 2，不能代替 CS:GO。",
+      "storeAPI": {
+        "id": 730,
+        "statusCode": 1,
+        "title": "Counter-Strike 2"
+      }
+    },
+    "west-nfs-underground": {
+      "reason": "系列回顾页的车展照片不能证明为本作商品图。",
+      "pages": [
+        {
+          "source": "https://www.ea.com/games/need-for-speed/need-for-speed-unbound/news/speedhunters-specialfeature-nfshistory",
+          "status": 200,
+          "title": "SPEEDHUNTERS™ SPECIAL FEATURE: 30 YEARS OF NFS"
+        }
+      ]
+    },
+    "west-warcraft-2": {
+      "reason": "候选独立产品页返回 404。",
+      "pages": [
+        {
+          "source": "https://www.blizzard.com/en-us/games/warcraft2",
+          "status": 404
+        }
+      ]
+    },
+    "east-blade-and-soul": {
+      "reason": "官网没有可确认的独立产品图字段。",
+      "pages": [
+        {
+          "source": "https://bns.qq.com/",
+          "status": 200,
+          "title": "剑灵官方网站"
+        }
+      ]
+    },
+    "east-crossfire": {
+      "reason": "官网没有可确认的独立产品图字段。",
+      "pages": [
+        {
+          "source": "https://cf.qq.com/main.shtml",
+          "status": 200,
+          "title": "穿越火线-CF-官方网站-腾讯游戏-兄弟，下把一起"
+        }
+      ]
+    },
+    "east-jx3": {
+      "reason": "候选网站 TLS 请求失败，未绕过证书检查。",
+      "pages": [
+        {
+          "source": "https://www.jx3.xoyo.com/",
+          "status": null,
+          "error": "TLS request failed"
+        }
+      ]
+    }
+  },
+  "notReviewed": [
+    "cod-big-red-one",
+    "cod-final-fronts",
+    "cod-classic",
+    "cod-reflex",
+    "cod-ngage",
+    "cod-roads-to-victory",
+    "cod-mobilized",
+    "cod-bo-ds",
+    "cod-defiance",
+    "cod-java-original",
+    "cod-java-2",
+    "cod-java-3",
+    "cod-pocket-pc",
+    "cod-java-4",
+    "cod-java-waw",
+    "cod-force-recon",
+    "cod-java-bo",
+    "cod-waw-zombies",
+    "cod-waw-zombies-ii",
+    "cod-bo-zombies",
+    "cod-strike-team",
+    "cod-siege",
+    "cod-global-operations",
+    "cod-bf-vietnam",
+    "cod-bf-2142",
+    "cod-bf-heroes",
+    "cod-bf-bc2-mobile",
+    "cod-bf-online",
+    "cod-bf-p4f",
+    "cod-bf-aftershock",
+    "console-forza-motorsport-2005",
+    "console-forza-motorsport-2",
+    "console-forza-motorsport-3",
+    "console-god-of-war-2",
+    "console-halo-combat-evolved",
+    "lore-age-of-reckoning",
+    "lore-blood-bowl-dos",
+    "lore-blood-bowl-kerrunch",
+    "lore-space-crusade",
+    "lore-space-hulk-1993",
+    "lore-space-hulk-vengeance",
+    "lore-glory-in-death",
+    "lore-battlefleet-leviathan",
+    "lore-gang-skirmish",
+    "lore-carnage",
+    "lore-drop-assault",
+    "lore-lost-crusade",
+    "east-assault-fire",
+    "east-legend-of-mir-2",
+    "east-moonlight-blade",
+    "east-elsword",
+    "east-mole-manor",
+    "east-roco-kingdom",
+    "west-nfs-underground-2",
+    "west-nfs-most-wanted-2005",
+    "west-nfs-carbon",
+    "west-sims-1",
+    "west-sims-2",
+    "west-overwatch-2016",
+    "classic-angrybirds"
+  ]
+}

@@ -1,0 +1,4341 @@
+{
+  "scope": "public-inspection-only",
+  "fixture": {
+    "version": 1,
+    "references": [
+      "F2",
+      "west-cyberpunk-2077",
+      "steam-2193540"
+    ],
+    "manual": {
+      "action": "jump.sweep",
+      "world": "dusk",
+      "feel": "weight"
+    },
+    "settings": {
+      "seed": 2837,
+      "target": 7,
+      "difficulty": "hard"
+    }
+  },
+  "start": {
+    "config": {
+      "engine": "jump",
+      "world": "dusk",
+      "feel": "weight",
+      "pattern": "sweep",
+      "seed": 2837,
+      "target": 7,
+      "difficulty": "hard"
+    },
+    "recipe": {
+      "version": 1,
+      "ids": [
+        "F2",
+        "west-cyberpunk-2077",
+        "steam-2193540"
+      ],
+      "options": {
+        "seed": 2837,
+        "target": 7,
+        "difficulty": "hard",
+        "picks": [
+          "~jump.sweep",
+          "~dusk.base",
+          "~weight.standard"
+        ]
+      }
+    }
+  },
+  "scene": [
+    {
+      "id": "01",
+      "initial": {
+        "status": "clarify",
+        "question": "「换成每轮挑张牌替换旧牌」要保留、排除，还是只借其中一部分？请先说清楚这句。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "画面",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "还是这三份参考",
+          "落脚摘星玩腻了",
+          "换成每轮挑张牌替换旧牌",
+          "景和按键都照旧"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "02",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "merge.sweep",
+            "action": "交换相邻果子，横竖凑三枚消除"
+          }
+        ],
+        "focus": [],
+        "locked": [
+          "画面",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "这版只换玩法",
+          "我想把挨着的果冻交换位置",
+          "横着竖着凑够三个就消"
+        ],
+        "avoid": [
+          "收纳那套"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "merge.sweep"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "画面",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [
+          "画面",
+          "手感"
+        ],
+        "keep": [
+          "这版只换玩法",
+          "我想把挨着的果冻交换位置",
+          "横着竖着凑够三个就消"
+        ],
+        "avoid": [
+          "收纳那套"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": {
+          "verb": "交换相邻果子凑成横竖三枚",
+          "choice": "不确定换完能不能连成三枚？",
+          "cost": "成功交换用一步，消到目标才有收获。",
+          "next": "先找目标果子，换相邻一格，横或竖连成三枚。",
+          "other": "换完凑不成三枚会弹回原位，不扣步，可以换个方向试。",
+          "first": "方向键选格，空格选相邻的两格，交换凑三枚",
+          "limit": "只能交换相邻果子，不能随意挪位"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "F2",
+            "west-cyberpunk-2077",
+            "steam-2193540"
+          ],
+          "options": {
+            "seed": 2837,
+            "target": 7,
+            "difficulty": "hard",
+            "picks": [
+              "~merge.sweep",
+              "~dusk.base",
+              "~weight.standard"
+            ]
+          }
+        },
+        "config": {
+          "engine": "merge",
+          "world": "dusk",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 2837,
+          "target": 7,
+          "difficulty": "hard"
+        }
+      }
+    },
+    {
+      "id": "03",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "tactics.pulse",
+            "action": "在路旁选位置布灯保护种子"
+          },
+          {
+            "code": "tactics.sweep",
+            "action": "沿相邻地块铺路摘花拦红藤"
+          }
+        ],
+        "focus": [],
+        "locked": [
+          "画面",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "三位参考谁负责什么都",
+          "在路边选点布灯拦住来客",
+          "不抢地块"
+        ],
+        "avoid": [
+          "换"
+        ],
+        "withdrawn": [
+          "规则"
+        ],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "tactics.pulse"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [
+          {
+            "code": "tactics.sweep",
+            "action": "沿相邻地块铺路摘花拦红藤"
+          }
+        ],
+        "focus": [],
+        "locked": [
+          "画面",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [
+          "画面",
+          "手感"
+        ],
+        "keep": [
+          "三位参考谁负责什么都",
+          "在路边选点布灯拦住来客",
+          "不抢地块"
+        ],
+        "avoid": [
+          "换"
+        ],
+        "withdrawn": [
+          "规则"
+        ],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": {
+          "verb": "在路旁选位置布灯保护种子",
+          "choice": "等一回合，还是现在布灯？",
+          "cost": "灯会熄灭，也要等一阵才能在原处重放。",
+          "next": "在路边选能照到下一步的格子，再确认。",
+          "other": "漏过一只就看下一只的路线，换个相邻灯位。",
+          "first": "方向键选青点，空格确认。在路边放灯守芽",
+          "limit": "按回合布灯，不能亲自下场追赶"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "F2",
+            "west-cyberpunk-2077",
+            "steam-2193540"
+          ],
+          "options": {
+            "seed": 2837,
+            "target": 7,
+            "difficulty": "hard",
+            "picks": [
+              "~tactics.pulse",
+              "~dusk.base",
+              "~weight.standard"
+            ]
+          }
+        },
+        "config": {
+          "engine": "tactics",
+          "world": "dusk",
+          "feel": "weight",
+          "pattern": "pulse",
+          "seed": 2837,
+          "target": 7,
+          "difficulty": "hard"
+        }
+      }
+    },
+    {
+      "id": "04",
+      "initial": {
+        "status": "clarify",
+        "question": "请在动作目录中选出要换的玩法。",
+        "explanation": null,
+        "options": [
+          {
+            "code": "dispatch.switch",
+            "action": "若指工序接力，可分派两名信使备料和装箱"
+          }
+        ],
+        "focus": [],
+        "locked": [
+          "画面",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [
+          "手感"
+        ],
+        "keep": [
+          "美术和操作感给我留着",
+          "这回改派人分工",
+          "甲去备料乙去装箱"
+        ],
+        "avoid": [
+          "我开运输车"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "dispatch.switch"
+        }
+      },
+      "consequence": {
+        "status": "clarify",
+        "question": "想怎么改画面？请写具体特征或点名一款参考。",
+        "explanation": null,
+        "options": [
+          {
+            "code": "dispatch.switch",
+            "action": "若指工序接力，可分派两名信使备料和装箱"
+          }
+        ],
+        "focus": [],
+        "locked": [
+          "画面",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [
+          "手感"
+        ],
+        "keep": [
+          "美术和操作感给我留着",
+          "这回改派人分工",
+          "甲去备料乙去装箱"
+        ],
+        "avoid": [
+          "我开运输车"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      }
+    },
+    {
+      "id": "05",
+      "initial": {
+        "status": "clarify",
+        "question": "想先试哪一个？",
+        "explanation": "其余想法保留在原话里，选中后仍能换。",
+        "options": [],
+        "focus": [
+          {
+            "key": 0,
+            "text": "还是原来那三款"
+          },
+          {
+            "key": 1,
+            "text": "跳跃改一处"
+          },
+          {
+            "key": 2,
+            "text": "点一下只跳一点"
+          },
+          {
+            "key": 3,
+            "text": "按久了跳远跨大缝"
+          }
+        ],
+        "locked": [
+          "画面",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "还是原来那三款",
+          "跳跃改一处",
+          "点一下只跳一点",
+          "按久了跳远跨大缝"
+        ],
+        "avoid": [
+          "折回来"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "focus",
+        "answers": {
+          "focus": 0
+        }
+      },
+      "consequence": {
+        "status": "clarify",
+        "question": "想在当前版本上改哪一项？可以指定玩法、画面或手感。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "画面",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "还是原来那三款",
+          "跳跃改一处",
+          "点一下只跳一点",
+          "按久了跳远跨大缝"
+        ],
+        "avoid": [
+          "折回来"
+        ],
+        "withdrawn": [],
+        "parked": [
+          "跳跃改一处",
+          "点一下只跳一点",
+          "按久了跳远跨大缝"
+        ],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      }
+    },
+    {
+      "id": "06",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "玩法",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [
+          "玩法",
+          "手感"
+        ],
+        "keep": [
+          "原来的三款不动",
+          "画面水墨远山",
+          "把霓虹都撤了",
+          "别处一概照旧"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": {
+          "verb": "向前助跑起跳去摘星印",
+          "choice": "开场就跳，能碰到第一颗星吗？",
+          "cost": "起跳晚些，落点更靠前，要留意别跑过头。",
+          "next": "先向右助跑，快到边缘时再按住跳跃。",
+          "other": "试试一开始就向右跳。落在平台边缘时，还得往星印走。",
+          "first": "左右移动，空格跳跃，长按跳得更高",
+          "limit": "只走固定跳台，不能自选多条路线"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "F2",
+            "west-cyberpunk-2077",
+            "steam-2193540"
+          ],
+          "options": {
+            "seed": 2837,
+            "target": 7,
+            "difficulty": "hard",
+            "picks": [
+              "~jump.sweep",
+              "~neon.base",
+              "~weight.standard"
+            ]
+          }
+        },
+        "config": {
+          "engine": "jump",
+          "world": "neon",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 2837,
+          "target": 7,
+          "difficulty": "hard"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "07",
+      "initial": {
+        "status": "clarify",
+        "question": "这个默认动作碰到了排除条件。选一个你接受的动作再继续。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "玩法",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [
+          "手感"
+        ],
+        "keep": [
+          "这局只换景",
+          "想要高楼亮着霓虹的深夜街口",
+          "车当背景就行"
+        ],
+        "avoid": [
+          "赛车"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "08",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "玩法",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [
+          "玩法",
+          "手感"
+        ],
+        "keep": [
+          "只重画后边那层",
+          "雪岭",
+          "蓝冰和远处的缆车"
+        ],
+        "avoid": [
+          "换成滑翔"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": {
+          "verb": "向前助跑起跳去摘星印",
+          "choice": "开场就跳，能碰到第一颗星吗？",
+          "cost": "起跳晚些，落点更靠前，要留意别跑过头。",
+          "next": "先向右助跑，快到边缘时再按住跳跃。",
+          "other": "试试一开始就向右跳。落在平台边缘时，还得往星印走。",
+          "first": "左右移动，空格跳跃，长按跳得更高",
+          "limit": "只走固定跳台，不能自选多条路线"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "F2",
+            "west-cyberpunk-2077",
+            "steam-2193540"
+          ],
+          "options": {
+            "seed": 2837,
+            "target": 7,
+            "difficulty": "hard",
+            "picks": [
+              "~jump.sweep",
+              "~alpine.base",
+              "~weight.standard"
+            ]
+          }
+        },
+        "config": {
+          "engine": "jump",
+          "world": "alpine",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 2837,
+          "target": 7,
+          "difficulty": "hard"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "09",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "玩法",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [
+          "玩法",
+          "手感"
+        ],
+        "keep": [
+          "三份素材原位",
+          "能只把这个画面印成黑白两色吗",
+          "之前的沙丘轮廓也留着"
+        ],
+        "avoid": [
+          "动",
+          "加故事"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": {
+          "verb": "向前助跑起跳去摘星印",
+          "choice": "开场就跳，能碰到第一颗星吗？",
+          "cost": "起跳晚些，落点更靠前，要留意别跑过头。",
+          "next": "先向右助跑，快到边缘时再按住跳跃。",
+          "other": "试试一开始就向右跳。落在平台边缘时，还得往星印走。",
+          "first": "左右移动，空格跳跃，长按跳得更高",
+          "limit": "只走固定跳台，不能自选多条路线"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "F2",
+            "west-cyberpunk-2077",
+            "steam-2193540"
+          ],
+          "options": {
+            "seed": 2837,
+            "target": 7,
+            "difficulty": "hard",
+            "picks": [
+              "~jump.sweep",
+              "~dusk.base",
+              "~weight.standard"
+            ]
+          }
+        },
+        "config": {
+          "engine": "jump",
+          "world": "dusk",
+          "feel": "weight",
+          "pattern": "sweep",
+          "seed": 2837,
+          "target": 7,
+          "difficulty": "hard"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "10",
+      "initial": {
+        "status": "clarify",
+        "question": "先把哪一步做成一局？",
+        "explanation": "这些步骤不能保证在同一局里依次发生。其余步骤留在原话里。",
+        "options": [],
+        "focus": [
+          {
+            "key": 0,
+            "text": "只动背景吧"
+          },
+          {
+            "key": 1,
+            "text": "给我雪山"
+          },
+          {
+            "key": 2,
+            "text": "等下"
+          },
+          {
+            "key": 3,
+            "text": "雪山作废"
+          },
+          {
+            "key": 4,
+            "text": "最后要墨色山水"
+          }
+        ],
+        "locked": [
+          "玩法",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "只动背景吧",
+          "给我雪山",
+          "等下",
+          "雪山作废",
+          "最后要墨色山水"
+        ],
+        "avoid": [
+          "重新挑参考"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "focus",
+        "answers": {
+          "focus": 0
+        }
+      },
+      "consequence": {
+        "status": "clarify",
+        "question": "想在当前版本上改哪一项？可以指定玩法、画面或手感。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "玩法",
+          "手感"
+        ],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "只动背景吧",
+          "给我雪山",
+          "等下",
+          "雪山作废",
+          "最后要墨色山水"
+        ],
+        "avoid": [
+          "重新挑参考"
+        ],
+        "withdrawn": [],
+        "parked": [
+          "给我雪山",
+          "等下",
+          "雪山作废",
+          "最后要墨色山水"
+        ],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      }
+    },
+    {
+      "id": "11",
+      "initial": {
+        "status": "clarify",
+        "question": "想怎么改手感？请写具体特征或点名一款参考。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "玩法",
+          "画面"
+        ],
+        "changed": [],
+        "preserved": [
+          "玩法",
+          "画面"
+        ],
+        "keep": [
+          "三格都留着",
+          "手感调调",
+          "松手要立马收住"
+        ],
+        "avoid": [
+          "改关卡",
+          "惯性"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "12",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "玩法",
+          "画面"
+        ],
+        "changed": [],
+        "preserved": [
+          "玩法",
+          "画面"
+        ],
+        "keep": [
+          "只把按键响应弄得平顺宽容一点",
+          "我说的节奏"
+        ],
+        "avoid": [
+          "音游",
+          "换动作",
+          "场景"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": {
+          "verb": "向前助跑起跳去摘星印",
+          "choice": "开场就跳，能碰到第一颗星吗？",
+          "cost": "起跳晚些，落点更靠前，要留意别跑过头。",
+          "next": "先向右助跑，快到边缘时再按住跳跃。",
+          "other": "试试一开始就向右跳。落在平台边缘时，还得往星印走。",
+          "first": "左右移动，空格跳跃，长按跳得更高",
+          "limit": "只走固定跳台，不能自选多条路线"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "F2",
+            "west-cyberpunk-2077",
+            "steam-2193540"
+          ],
+          "options": {
+            "seed": 2837,
+            "target": 7,
+            "difficulty": "hard",
+            "picks": [
+              "~jump.sweep",
+              "~dusk.base",
+              "~flow.standard"
+            ]
+          }
+        },
+        "config": {
+          "engine": "jump",
+          "world": "dusk",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 2837,
+          "target": 7,
+          "difficulty": "hard"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "13",
+      "initial": {
+        "status": "clarify",
+        "question": "想在当前版本上改哪一项？可以指定玩法、画面或手感。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "玩法",
+          "画面"
+        ],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "就改手感这一格",
+          "要跟按快门一样一点就有反应",
+          "方向盘那个说法是比方"
+        ],
+        "avoid": [
+          "驾驶"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "14",
+      "initial": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "玩法",
+          "画面"
+        ],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "玩法平滑过渡"
+        ],
+        "avoid": [
+          "一按就窜出去"
+        ],
+        "withdrawn": [
+          "保留这三个来源"
+        ],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "15",
+      "initial": {
+        "status": "clarify",
+        "question": "「我还没想好」要保留、排除，还是只借其中一部分？请先说清楚这句。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [
+          "玩法",
+          "画面"
+        ],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "就这三款",
+          "其余不变",
+          "柔和",
+          "特别跟手",
+          "先问我"
+        ],
+        "avoid": [
+          "那么沉"
+        ],
+        "withdrawn": [
+          "这三款"
+        ],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "16",
+      "initial": {
+        "status": "clarify",
+        "question": "这个默认动作碰到了排除条件。选一个你接受的动作再继续。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "霓虹停车场里散了些纸箱",
+          "我想绕到箱子另一头",
+          "把它们一个个推进圈",
+          "没打算开车"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "17",
+      "initial": {
+        "status": "clarify",
+        "question": "要把这一步做成一局吗？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "pulse.pulse",
+            "action": "音符落进圈时轻点一下"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "在雪岭赛车维修区",
+          "车都停着",
+          "我只跟着音符落到线上点一下",
+          "不比赛车"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "pulse.pulse"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "在雪岭赛车维修区",
+          "车都停着",
+          "我只跟着音符落到线上点一下",
+          "不比赛车"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "音符落进圈时轻点一下",
+          "choice": "星点到了，要追正中还是先保连击？",
+          "cost": "等过了判定圈就会漏拍。",
+          "next": "看准圈心点一下，争取精准。",
+          "other": "稍晚一点、仍在圈内也能续连击，但可能少一次精准。",
+          "first": "星点落入光环时，轻按一次空格",
+          "limit": "只能点按接拍，不能编曲或跳跃"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "F7",
+            "SKY",
+            "F1"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~pulse.pulse",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "pulse",
+          "world": "alpine",
+          "feel": "snap",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "18",
+      "initial": {
+        "status": "clarify",
+        "question": "要把这一步做成一局吗？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "deck.pulse",
+            "action": "按花色排出绿蓝红连锁"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨戏台后边挂着几层跳台",
+          "我要自己排出牌顺序打出连锁"
+        ],
+        "avoid": [
+          "跳"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "deck.pulse"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨戏台后边挂着几层跳台",
+          "我要自己排出牌顺序打出连锁"
+        ],
+        "avoid": [
+          "跳"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "按花色排出绿蓝红连锁",
+          "choice": "绿牌出了，接蓝还是回收？",
+          "cost": "中途回收能补能量，但会断掉这次连锁。",
+          "next": "能量够时接蓝再接红，分别多一和三点灯光。",
+          "other": "断了就先换掉多余花色，再从绿牌起手。",
+          "first": "左右选牌，空格确认。↓ 回收换能，↑ 恢复出牌",
+          "limit": "只奖励出牌顺序，不会翻出剧情事件"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "cod-siege",
+            "A3",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~deck.pulse",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "deck",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "19",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "暖色沙海里有间面包店",
+          "面包不拿来卖",
+          "只把乱放的餐具收拾回各自原位"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "进货做蛋糕，看顾客预算报价",
+          "choice": "这位客人出得起七币吗？",
+          "cost": "开价超过预算会换客，还扣四秒。",
+          "next": "预算够就按上报七币，否则按下报四币。",
+          "other": "赶进度可以都报四币，成交稳但少收钱。",
+          "first": "左右换工位，上下选订单或报价，空格确认",
+          "limit": "只有两档报价，不能自由定价"
+        },
+        "confirm": [
+          "采用尚待核对的联想",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "E1",
+            "lore-no-mans-sky",
+            "F1"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "workshop.switch",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "workshop",
+          "world": "dusk",
+          "feel": "snap",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "20",
+      "initial": {
+        "status": "clarify",
+        "question": "想先试哪一个？",
+        "explanation": "其余想法保留在原话里，选中后仍能换。",
+        "options": [],
+        "focus": [
+          {
+            "key": 0,
+            "text": "深夜霓虹码头上"
+          },
+          {
+            "key": 1,
+            "text": "读两个人说的话找提示"
+          },
+          {
+            "key": 2,
+            "text": "决定去左岸"
+          },
+          {
+            "key": 3,
+            "text": "右岸"
+          }
+        ],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "深夜霓虹码头上",
+          "读两个人说的话找提示",
+          "决定去左岸",
+          "右岸"
+        ],
+        "avoid": [
+          "调度船"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "focus",
+        "answers": {
+          "focus": 0
+        }
+      },
+      "consequence": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "深夜霓虹码头上",
+          "读两个人说的话找提示",
+          "决定去左岸",
+          "右岸"
+        ],
+        "avoid": [
+          "调度船"
+        ],
+        "withdrawn": [],
+        "parked": [
+          "读两个人说的话找提示",
+          "决定去左岸",
+          "右岸"
+        ],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      }
+    },
+    {
+      "id": "21",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "雪山脚下的网球场借我摆摊",
+          "让我把两个人分去备料和装箱",
+          "缺哪个就调哪个"
+        ],
+        "avoid": [
+          "打网球"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "给采果、造纸和装箱分派飞艇",
+          "choice": "出第一盒前，要多囤果吗？",
+          "cost": "果仓满了会停产，第一盒也得等纸。",
+          "next": "两艇先采果，攒到三份就调一艘去造纸。",
+          "other": "开头各派一艘，料齐调去装箱，留下另一艘继续备料。",
+          "first": "各派一艇去果园和纸坊。牌上左边是库存，右边是需求。料齐后点选装箱，再点一次调艇。",
+          "limit": "只有固定工序，不能自建生产线"
+        },
+        "confirm": [
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "west-starcraft",
+            "SKY",
+            "F2"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "dispatch.switch",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "dispatch",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "22",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "镜头里是水墨梯田",
+          "风筝随风飘",
+          "我移动准星跟住它再拍照"
+        ],
+        "avoid": [
+          "自己飞"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "移动星标跟住金鸟再拍照",
+          "choice": "星标刚碰到金鸟，能拍了吗？",
+          "cost": "要多跟一会儿。还没亮绿环就拍会少一次机会。",
+          "next": "跟着金鸟再移一小段，等绿环亮了再拍。",
+          "other": "如果刚才按早了，继续跟住同一只，亮绿环后再按一次。",
+          "first": "方向键移动星标，绿环亮时按一下空格拍摄",
+          "limit": "只做跟拍，不能随意挑选拍摄地点"
+        },
+        "confirm": [
+          "采用尚待核对的联想",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "A5",
+            "A3",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "aim.sweep",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "aim",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "23",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [
+          {
+            "code": "settle.pulse",
+            "action": "在住宅旁按方位摆景观，搭对才能入住"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "卡牌做成的房子随手摆在花圃旁",
+          "沿小街连成一排有邻居的住家",
+          "控制要平顺"
+        ],
+        "avoid": [
+          "抽牌"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "画面用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "过一轮选新牌，决定加入或替换",
+          "choice": "想留下旧牌，还是换掉它？",
+          "cost": "只加不换会让牌组变厚，替换会拿走一张旧牌。",
+          "next": "选新牌时按下加牌，按上替换有旧牌的那项。",
+          "other": "先加牌保留打法，再替换用不上的旧牌。",
+          "first": "左右选牌，空格确认。出牌时 ↓ 回收、↑ 出牌，升级时 ↓ 加牌、↑ 替换",
+          "limit": "只调整本局牌组，不能合并手牌"
+        },
+        "confirm": [
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "D5",
+            "A3",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "deck.switch",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "deck",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "attempt": {
+        "kind": "optional-action",
+        "answers": {
+          "code": "settle.pulse"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "卡牌做成的房子随手摆在花圃旁",
+          "沿小街连成一排有邻居的住家",
+          "控制要平顺"
+        ],
+        "avoid": [
+          "抽牌"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "画面用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "按方位给住宅安排相邻景观",
+          "choice": "房子挨着景，为什么还空着？",
+          "cost": "方向放反，材料照花，住宅却不能入住。",
+          "next": "花树放在住宅左右，池塘放在住宅上下。",
+          "other": "换到景观起效的一侧再盖，挨着已入住的房还能连街。",
+          "first": "方向键选地，空格看方案，上下选建筑，空格建造，左键退回",
+          "limit": "只能选格摆景，不能自由改造建筑外形"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "east-once-human",
+            "A3",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~settle.pulse",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "settle",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "24",
+      "initial": {
+        "status": "clarify",
+        "question": "还缺你想做的事。写一个动作，或自己挑三款。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "25",
+      "initial": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "沙丘边只有几盏路灯",
+          "选哪几格放灯才能拦下赶来的影子"
+        ],
+        "avoid": [
+          "接电路解谜"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "26",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "deduce.switch",
+            "action": "对照口供和照片排除不符的票"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨客栈丢了一只箱子",
+          "要比对照片和证词"
+        ],
+        "avoid": [
+          "收拾行李",
+          "花纹对不上的箱子"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "deduce.switch"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨客栈丢了一只箱子",
+          "要比对照片和证词"
+        ],
+        "avoid": [
+          "收拾行李",
+          "花纹对不上的箱子"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "对照口供和照片排除不符的票",
+          "choice": "先看扣子，还是先数纹？",
+          "cost": "前两步点的是不符的票，划掉吻合的票会少一份印泥。",
+          "next": "按口供划掉扣子不符的票，再按照片查纹数。",
+          "other": "点笔记第二行先排除纹数不符的票，再按扣子核对。",
+          "first": "口供里的两种扣子都可能符合。先划掉另一种，再按照片排除纹数不符的票，最后点剩下的站。",
+          "limit": "只能比对给定线索，不能跨房间取证"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "steam-3845070",
+            "A3",
+            "F1"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~deduce.switch",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "deduce",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "27",
+      "initial": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "雪岭集合时给伙伴挂个相机作装饰",
+          "我要按特长搭配两位队友"
+        ],
+        "avoid": [
+          "拍照"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "28",
+      "initial": {
+        "status": "clarify",
+        "question": "「能怎么玩我还没决定」要保留、排除，还是只借其中一部分？请先说清楚这句。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "我脑子里只有一个霓虹便利店和门外的出租车",
+          "也不开车",
+          "能怎么玩我还没决定"
+        ],
+        "avoid": [
+          "经营",
+          "开车"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "29",
+      "initial": {
+        "status": "clarify",
+        "question": "你说的更接近哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "pulse.sweep",
+            "action": "长音到圈按住，尾端到圈松手"
+          },
+          {
+            "code": "pulse.switch",
+            "action": "听拍看箭头，分左右接音符"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "海报上有几张扑克牌和一只节拍器",
+          "都是摆设",
+          "要操作很跟手"
+        ],
+        "avoid": [
+          "急着定成打牌或打拍子"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "pulse.sweep"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [
+          {
+            "code": "pulse.switch",
+            "action": "听拍看箭头，分左右接音符"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "海报上有几张扑克牌和一只节拍器",
+          "都是摆设",
+          "要操作很跟手"
+        ],
+        "avoid": [
+          "急着定成打牌或打拍子"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "画面用建议值",
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "长音到圈按住，尾端到圈松手",
+          "choice": "长音的头接住了，什么时候松手？",
+          "cost": "松得太早，整颗长音都不算，还会少一格能量。",
+          "next": "按住不放，等尾环到判定圈再松。",
+          "other": "首个长音松早了，接稳后面四个音可以补回一格能量。",
+          "first": "光带到达圆环时按住空格，尾端到达时松开",
+          "limit": "只接长音，不能跟着拍点控制移动"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "phase4c-thumper",
+            "A3",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~pulse.sweep",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "pulse",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "30",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "背景就要白雪覆盖的足球场",
+          "外面停一辆小巴",
+          "先问问我在这儿想做什么"
+        ],
+        "avoid": [
+          "踢球别开车"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值",
+          "已避开排除项，改用其他手感建议。"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "瞄准球门亮圈，蓄力后松手",
+          "choice": "射门总差一点力？",
+          "cost": "过早松手球会够不到，失手掉一颗心。",
+          "next": "先对准亮圈，按住到绿区再松手。",
+          "other": "下一球重新瞄准，比刚才多蓄一会儿。",
+          "first": "左右瞄准，按住空格，力度到绿区后松开",
+          "limit": "只练定向射门，没有整场球队比赛"
+        },
+        "confirm": [
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "F5",
+            "SKY",
+            "lore-no-mans-sky"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "sport.sweep",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "sport",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "31",
+      "initial": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "暖色沙海一连串反向弯",
+          "我得左右交替打方向过门",
+          "松开还滑一小段"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "32",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "冰蓝雪岭",
+          "跳上高台立刻掉头去摘身后的小星星",
+          "转向得灵敏"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": {
+          "verb": "跳上平台再转身向回跳",
+          "choice": "折返时，要踩稳再跳吗？",
+          "cost": "下一跳离星更近，但在台上多停了一会儿。",
+          "next": "先落稳，朝下一颗星跑几步再起跳。",
+          "other": "下落快碰到平台时再按住跳跃，落地就弹起，空中要及时折返。",
+          "first": "左右移动，空格跳跃，长按跳得更高",
+          "limit": "只换平台位置，不会折返解锁机关"
+        },
+        "confirm": [
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "A1",
+            "SKY",
+            "steam-2193540"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal"
+          }
+        },
+        "config": {
+          "engine": "jump",
+          "world": "alpine",
+          "feel": "snap",
+          "pattern": "switch",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "33",
+      "initial": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "夜里霓虹映在冰上",
+          "一推角色就沿直线滑到撞墙",
+          "得靠墙停在目标格"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "34",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "construct.sweep",
+            "action": "铺桥连通礼屋，选码头发货"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨海湾",
+          "我铺木桥把码头和小屋连起来",
+          "木头用光就拆旧桥接新路"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "construct.sweep"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨海湾",
+          "我铺木桥把码头和小屋连起来",
+          "木头用光就拆旧桥接新路"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "铺桥连通礼屋，选码头发货",
+          "choice": "主桥留不留？",
+          "cost": "旧桥占板，拆改会取消待发。",
+          "next": "留着接支路。",
+          "other": "送达后拆桥，从新码头起步。",
+          "first": "从旗旁横竖搭桥。先选亮屋，再选码头。",
+          "limit": "只有格子搭桥，没有自由建筑"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "console-mario-luigi-brothership",
+            "A3",
+            "F1"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~construct.sweep",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "construct",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "35",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "expedition.sweep",
+            "action": "下潜取贝，回灯船停稳卸货"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "夕阳把沙海照成橘色",
+          "我潜下去采珍珠",
+          "盯着剩下的氧气和背包",
+          "赶快回船卸货"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "expedition.sweep"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "夕阳把沙海照成橘色",
+          "我潜下去采珍珠",
+          "盯着剩下的氧气和背包",
+          "赶快回船卸货"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "下潜取贝，回灯船停稳卸货",
+          "choice": "第一趟去多深？",
+          "cost": "只得一珠，还要再跑。",
+          "next": "带浅贝回船，先扩一格包。",
+          "other": "深贝两珠占两格，负重大、更耗氧。",
+          "first": "先采浅贝，回上方灯船等金环合拢。",
+          "limit": "缺氧会被救回，身上的货会掉回原处"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "cod-mwiii-2023",
+            "lore-no-mans-sky",
+            "F1"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~expedition.sweep",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "expedition",
+          "world": "dusk",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "36",
+      "initial": {
+        "status": "clarify",
+        "question": "「按键别太急」要保留、排除，还是只借其中一部分？请先说清楚这句。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "给几张不同车站的换乘记录",
+          "我来按先后还原包裹经过的路线",
+          "平滑点"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "37",
+      "initial": {
+        "status": "clarify",
+        "question": "想先试哪一个？",
+        "explanation": "其余想法保留在原话里，选中后仍能换。",
+        "options": [],
+        "focus": [
+          {
+            "key": 0,
+            "text": "雪山下的矿井自动出矿"
+          },
+          {
+            "key": 1,
+            "text": "价高时卖掉一批"
+          },
+          {
+            "key": 2,
+            "text": "留着扩建"
+          },
+          {
+            "key": 3,
+            "text": "想让我亲自决定"
+          }
+        ],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "雪山下的矿井自动出矿",
+          "价高时卖掉一批",
+          "留着扩建",
+          "想让我亲自决定"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "focus",
+        "answers": {
+          "focus": 0
+        }
+      },
+      "consequence": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "雪山下的矿井自动出矿",
+          "价高时卖掉一批",
+          "留着扩建",
+          "想让我亲自决定"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [
+          "价高时卖掉一批",
+          "留着扩建",
+          "想让我亲自决定"
+        ],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      }
+    },
+    {
+      "id": "38",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "story.sweep",
+            "action": "在两位同伴之间选择帮谁带路"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨长卷里两位同伴意见相反",
+          "每轮我选帮谁",
+          "选过以后两边信任都会变"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "story.sweep"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨长卷里两位同伴意见相反",
+          "每轮我选帮谁",
+          "选过以后两边信任都会变"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "在两位同伴之间选择帮谁带路",
+          "choice": "最后一封信交给谁？",
+          "cost": "交接会改变人情和灯油，别让谁的心归零。",
+          "next": "记住首幕带路的人，末幕换另一位，看两人的心。",
+          "other": "让同一位带到底也能送达，但不算接力。",
+          "first": "左右选信笺，空格看后果，再按确认。回信时选左可改口",
+          "limit": "只保留短篇关系选择，没有长期养成"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "B2",
+            "A3",
+            "F1"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~story.sweep",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "story",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "39",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "给我练高尔夫推杆",
+          "自己把方向和力道拿捏好让球滚进洞",
+          "手上要有分量"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "画面用建议值",
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "对准旗杆控制力度让球入洞",
+          "choice": "球停在洞前，下一杆怎么改？",
+          "cost": "松早了滚不到洞口，会失去一次机会。",
+          "next": "对准标记，等力度进入绿区再松手。",
+          "other": "下一杆先看新的绿区，再延长按住的时间。",
+          "first": "左右瞄准，按住空格，力度到绿区后松开",
+          "limit": "只练方向与力度，不能自由走遍球场"
+        },
+        "confirm": [
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "steam-2730810",
+            "A3",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "sport.pulse",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "sport",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "40",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "灯牌亮起时跟着节拍按住长音",
+          "拖到尾巴再放",
+          "画面做成霓虹夜街"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "玩法为你的改编，未从参考作品中提取",
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "长音到圈按住，尾端到圈松手",
+          "choice": "长音的头接住了，什么时候松手？",
+          "cost": "松得太早，整颗长音都不算，还会少一格能量。",
+          "next": "按住不放，等尾环到判定圈再松。",
+          "other": "首个长音松早了，接稳后面四个音可以补回一格能量。",
+          "first": "光带到达圆环时按住空格，尾端到达时松开",
+          "limit": "只接长音，不能跟着拍点控制移动"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "F7",
+            "west-cyberpunk-2077",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "@pulse.sweep",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "pulse",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "41",
+      "initial": {
+        "status": "clarify",
+        "question": "要把这一步做成一局吗？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "story.switch",
+            "action": "按对话中的印记找对去处"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "沙漠驿站里",
+          "只听向导的对话提示选下一站就行"
+        ],
+        "avoid": [
+          "要拿两份证据互相核对"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "story.switch"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "沙漠驿站里",
+          "只听向导的对话提示选下一站就行"
+        ],
+        "avoid": [
+          "要拿两份证据互相核对"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "按对话中的印记找对去处",
+          "choice": "看错印记，还要继续吗？",
+          "cost": "能保住油和线索，但会用掉一次改口。",
+          "next": "回信提示绕路时，选左边改口，重新核对印记。",
+          "other": "余油够就认下这次绕路，试试迟到的回信。",
+          "first": "左右选信笺，空格看后果，再按确认。回信时选左可改口",
+          "limit": "只用对话线索，不能去现场找证物"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "west-cyberpunk-2077",
+            "lore-no-mans-sky",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~story.switch",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "story",
+          "world": "dusk",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "42",
+      "initial": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "夜市霓虹下烤蛋糕",
+          "再看顾客预算自己报价卖出去"
+        ],
+        "avoid": [
+          "挂机收钱",
+          "自动生产"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "43",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "我说的整理是把散落的书收回对应位置",
+          "像水墨画一样干净"
+        ],
+        "avoid": [
+          "把书箱推到圈里"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "对照底牌交换摆错列的物件",
+          "choice": "换进去一件，为什么没得分？",
+          "cost": "一列两格都对才收好，放错列还会掉心。",
+          "next": "看手中摆件，换到同款底牌那列的错位格。",
+          "other": "如果没收整列，就找没打勾的摆件，继续按底牌换。",
+          "first": "方向键选位置，空格拿取或放下，再选原位可取消",
+          "limit": "只整理固定格子，不能管理库存"
+        },
+        "confirm": [
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "G2",
+            "A3",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "collect.switch",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "collect",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "44",
+      "initial": {
+        "status": "clarify",
+        "question": "想先试哪一个？",
+        "explanation": "其余想法保留在原话里，选中后仍能换。",
+        "options": [],
+        "focus": [
+          {
+            "key": 0,
+            "text": "每回合我要决定加进一张新牌"
+          },
+          {
+            "key": 1,
+            "text": "换掉旧牌"
+          },
+          {
+            "key": 2,
+            "text": "按下立刻生效"
+          }
+        ],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "每回合我要决定加进一张新牌",
+          "换掉旧牌",
+          "按下立刻生效"
+        ],
+        "avoid": [
+          "按出牌顺序拼连击"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "focus",
+        "answers": {
+          "focus": 0
+        }
+      },
+      "consequence": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "每回合我要决定加进一张新牌",
+          "换掉旧牌",
+          "按下立刻生效"
+        ],
+        "avoid": [
+          "按出牌顺序拼连击"
+        ],
+        "withdrawn": [],
+        "parked": [
+          "换掉旧牌",
+          "按下立刻生效"
+        ],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      }
+    },
+    {
+      "id": "45",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "stealth.sweep",
+            "action": "等移动灯光扫过再绕路投信"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "霓虹屋顶上没有追兵",
+          "只想等巡逻灯扫过去",
+          "沿暗处绕行去送信"
+        ],
+        "avoid": [
+          "塞给我护盾"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "stealth.sweep"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "霓虹屋顶上没有追兵",
+          "只想等巡逻灯扫过去",
+          "沿暗处绕行去送信"
+        ],
+        "avoid": [
+          "塞给我护盾"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "等移动灯光扫过再绕路投信",
+          "choice": "灯正扫着屋角，直接过去吗？",
+          "cost": "等灯要时间，站在亮格里太久会掉心。",
+          "next": "在亮格前停下，等光移开再绕过屋脊。",
+          "other": "如果已经被送回落脚处，等下一次光移开再送信。",
+          "first": "方向键走屋顶，避开睁眼的亮格，到信箱按空格投信",
+          "limit": "只避开灯光，没有对手主动搜查"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "A7",
+            "west-cyberpunk-2077",
+            "F1"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~stealth.sweep",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "stealth",
+          "world": "neon",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "46",
+      "initial": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "雪岭底下的果摊",
+          "两个同级的果子掉到一块就合成高一级",
+          "我来挑落点"
+        ],
+        "avoid": [
+          "玩三消"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "47",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "quest.switch",
+            "action": "邀请不同特长的伙伴同行"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "我说的队伍搭配",
+          "是出发前按不同能力挑两位伙伴",
+          "操作柔和一点"
+        ],
+        "avoid": [
+          "把人分给不同工序"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "quest.switch"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "我说的队伍搭配",
+          "是出发前按不同能力挑两位伙伴",
+          "操作柔和一点"
+        ],
+        "avoid": [
+          "把人分给不同工序"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "画面用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "邀请不同特长的伙伴同行",
+          "choice": "新伙伴到了，要换搭档吗？",
+          "cost": "换新组合能换特长，但第一站还没有默契。",
+          "next": "再选一起到过站的两位，第一颗星算两颗。",
+          "other": "先试新组合，再选回老搭档继续累计。",
+          "first": "左右选队伍或移动，空格确认或跳跃。向右走，跳起摘星",
+          "limit": "只选随行伙伴，不能实时指挥多人"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "B4",
+            "west-cyberpunk-2077",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~quest.switch",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "quest",
+          "world": "neon",
+          "feel": "flow",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "48",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "tactics.switch",
+            "action": "预判影兽落点并走格拦截"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨棋盘",
+          "一回合只走一格",
+          "预判来客下一格",
+          "走过去拦住它"
+        ],
+        "avoid": [
+          "摆塔守路"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "tactics.switch"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨棋盘",
+          "一回合只走一格",
+          "预判来客下一格",
+          "走过去拦住它"
+        ],
+        "avoid": [
+          "摆塔守路"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "预判影兽落点并走格拦截",
+          "choice": "等影兽靠近，还是提前拦？",
+          "cost": "站着确认也会让影兽前进，漏到种子就少一心。",
+          "next": "看它下回合的落点，能走到就站过去确认。",
+          "other": "漏过一只还有心，就改追下一只的落点。",
+          "first": "方向键选青点，空格确认。站到红圈截住影兽",
+          "limit": "只控制一个位置，不能调度整支队伍"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "D3",
+            "A3",
+            "F1"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~tactics.switch",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "tactics",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "49",
+      "initial": {
+        "status": "clarify",
+        "question": "要把这一步做成一局吗？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "fly.switch",
+            "action": "左右换向同时调高低穿环"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "玩法滑翔时左右换向",
+          "调高度穿过一排空中的环"
+        ],
+        "avoid": [],
+        "withdrawn": [
+          "沙海里先想开车连过反弯"
+        ],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "fly.switch"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "玩法滑翔时左右换向",
+          "调高度穿过一排空中的环"
+        ],
+        "avoid": [],
+        "withdrawn": [
+          "沙海里先想开车连过反弯"
+        ],
+        "parked": [],
+        "defaults": [
+          "画面用建议值",
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "左右换向同时调高低穿环",
+          "choice": "下一环换了边，高度也变了，怎么追？",
+          "cost": "要同时管两个方向，容易多按一边。",
+          "next": "左右换向时同时调高度，斜着靠近下一环。",
+          "other": "先横移再调高度，一次只管一个方向，留给稳住的时间较短。",
+          "first": "方向键控制飞行，空格加速",
+          "limit": "只换航线，不能自由探索空域"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "steam-410340",
+            "F2",
+            "F4"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~fly.switch",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "fly",
+          "world": "dusk",
+          "feel": "weight",
+          "pattern": "switch",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "50",
+      "initial": {
+        "status": "clarify",
+        "question": "想先试哪一个？",
+        "explanation": "其余想法保留在原话里，选中后仍能换。",
+        "options": [],
+        "focus": [
+          {
+            "key": 0,
+            "text": "按久了"
+          },
+          {
+            "key": 1,
+            "text": "向前跳上平台摘星就好"
+          },
+          {
+            "key": 2,
+            "text": "要一按就响应"
+          }
+        ],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "按久了",
+          "向前跳上平台摘星就好",
+          "要一按就响应"
+        ],
+        "avoid": [
+          "让人按住跳键算高度",
+          "跳得高"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "focus",
+        "answers": {
+          "focus": 0
+        }
+      },
+      "consequence": {
+        "status": "clarify",
+        "question": "暂时没找到能直接试玩的动作。可以改写原话，或从下面的动作里挑一个。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "按久了",
+          "向前跳上平台摘星就好",
+          "要一按就响应"
+        ],
+        "avoid": [
+          "让人按住跳键算高度",
+          "跳得高"
+        ],
+        "withdrawn": [],
+        "parked": [
+          "向前跳上平台摘星就好",
+          "要一按就响应"
+        ],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      }
+    },
+    {
+      "id": "51",
+      "initial": {
+        "status": "clarify",
+        "question": "想先试哪一个？",
+        "explanation": "其余想法保留在原话里，选中后仍能换。",
+        "options": [],
+        "focus": [
+          {
+            "key": 0,
+            "text": "水墨屋顶一段想控制跳跃高低"
+          },
+          {
+            "key": 1,
+            "text": "另一段想挑新卡换旧卡"
+          },
+          {
+            "key": 2,
+            "text": "要是只能做一种"
+          },
+          {
+            "key": 3,
+            "text": "先让我选"
+          }
+        ],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨屋顶一段想控制跳跃高低",
+          "另一段想挑新卡换旧卡",
+          "要是只能做一种",
+          "先让我选"
+        ],
+        "avoid": [
+          "开车"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "focus",
+        "answers": {
+          "focus": 0
+        }
+      },
+      "consequence": {
+        "status": "clarify",
+        "question": "要把这一步做成一局吗？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "jump.pulse",
+            "action": "控制按住跳跃的时间跨过缺口"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨屋顶一段想控制跳跃高低",
+          "另一段想挑新卡换旧卡",
+          "要是只能做一种",
+          "先让我选"
+        ],
+        "avoid": [
+          "开车"
+        ],
+        "withdrawn": [],
+        "parked": [
+          "另一段想挑新卡换旧卡",
+          "要是只能做一种",
+          "先让我选"
+        ],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      }
+    },
+    {
+      "id": "52",
+      "initial": {
+        "status": "clarify",
+        "question": "「还是先给自家面包报价卖掉」要保留、排除，还是只借其中一部分？请先说清楚这句。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "雪岭小镇",
+          "到底先选地块盖公共设施吸引居民",
+          "还是先给自家面包报价卖掉",
+          "你问我选哪个"
+        ],
+        "avoid": [
+          "挂机"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "53",
+      "initial": {
+        "status": "clarify",
+        "question": "想先试哪一个？",
+        "explanation": "其余想法保留在原话里，选中后仍能换。",
+        "options": [],
+        "focus": [
+          {
+            "key": 0,
+            "text": "想在同一关跟拍子接左右两轨音符"
+          },
+          {
+            "key": 1,
+            "text": "还得把箱子推上指定格"
+          }
+        ],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "想在同一关跟拍子接左右两轨音符",
+          "还得把箱子推上指定格",
+          "霓虹风"
+        ],
+        "avoid": [
+          "拍照",
+          "同时做就明说"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "focus",
+        "answers": {
+          "focus": 0
+        }
+      },
+      "consequence": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "pulse.switch",
+            "action": "听拍看箭头，分左右接音符"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "想在同一关跟拍子接左右两轨音符",
+          "还得把箱子推上指定格",
+          "霓虹风"
+        ],
+        "avoid": [
+          "拍照",
+          "同时做就明说"
+        ],
+        "withdrawn": [],
+        "parked": [
+          "还得把箱子推上指定格"
+        ],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      }
+    },
+    {
+      "id": "54",
+      "initial": {
+        "status": "clarify",
+        "question": "「不要替我定」要保留、排除，还是只借其中一部分？请先说清楚这句。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "想玩卡牌",
+          "手感要平顺",
+          "明确",
+          "其他方式给我挑"
+        ],
+        "avoid": [
+          "拼出牌先后连锁",
+          "替我定"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "55",
+      "initial": {
+        "status": "clarify",
+        "question": "「要怎么选我还没想好」要保留、排除，还是只借其中一部分？请先说清楚这句。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "暖黄沙海背景的互动故事",
+          "要怎么选我还没想好",
+          "先给我两个方向吧"
+        ],
+        "avoid": [
+          "做物资交换",
+          "物资交换"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "56",
+      "initial": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "我坚持全程不能跳",
+          "也必须亲自从一块高台跳到另一块",
+          "水墨画面先定",
+          "矛盾的地方问我"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "跳上平台再转身向回跳",
+          "choice": "折返时，要踩稳再跳吗？",
+          "cost": "下一跳离星更近，但在台上多停了一会儿。",
+          "next": "先落稳，朝下一颗星跑几步再起跳。",
+          "other": "下落快碰到平台时再按住跳跃，落地就弹起，空中要及时折返。",
+          "first": "左右移动，空格跳跃，长按跳得更高",
+          "limit": "只换平台位置，不会折返解锁机关"
+        },
+        "confirm": [
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "A1",
+            "A3",
+            "SKY"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal"
+          }
+        },
+        "config": {
+          "engine": "jump",
+          "world": "ink",
+          "feel": "flow",
+          "pattern": "switch",
+          "difficulty": "normal",
+          "seed": 42,
+          "target": 5
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "57",
+      "initial": {
+        "status": "clarify",
+        "question": "目前提供单人玩法。你不接受单人版本，这次保留原话和原作品。",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "霓虹街上我和远处的朋友必须实时联网",
+          "一人选",
+          "布灯守路"
+        ],
+        "avoid": [
+          "开车",
+          "单人替代"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [
+          {
+            "id": "online",
+            "label": "联网同局",
+            "detail": "分享文件后各自游玩，不能实时加入或同步同一局。"
+          }
+        ],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "58",
+      "initial": {
+        "status": "partial",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "雪岭里按落下的节拍点一下",
+          "曲子必须用我刚录的哼唱",
+          "上传音频后自动排好谱"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [
+          {
+            "id": "media",
+            "label": "导入自己的素材",
+            "detail": "节奏关用内置旋律，不能导入自己的歌曲、自动制谱或替换素材。"
+          }
+        ],
+        "decision": {
+          "verb": "音符落进圈时轻点一下",
+          "choice": "星点到了，要追正中还是先保连击？",
+          "cost": "等过了判定圈就会漏拍。",
+          "next": "看准圈心点一下，争取精准。",
+          "other": "稍晚一点、仍在圈内也能续连击，但可能少一次精准。",
+          "first": "星点落入光环时，轻按一次空格",
+          "limit": "只能点按接拍，不能编曲或跳跃"
+        },
+        "confirm": [
+          "只试已经实现的部分",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "F7",
+            "SKY",
+            "F2"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "pulse.pulse",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "pulse",
+          "world": "alpine",
+          "feel": "flow",
+          "pattern": "pulse",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      },
+      "attempt": {
+        "kind": "none",
+        "answers": null
+      },
+      "consequence": null
+    },
+    {
+      "id": "59",
+      "initial": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "settle.sweep",
+            "action": "在住宅附近配水塔和公园"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨小城选地块建学校和住宅",
+          "居民逐渐搬进来"
+        ],
+        "avoid": [
+          "离线增长"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "action",
+        "answers": {
+          "code": "settle.sweep"
+        }
+      },
+      "consequence": {
+        "status": "review",
+        "question": "",
+        "explanation": null,
+        "options": [],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "水墨小城选地块建学校和住宅",
+          "居民逐渐搬进来"
+        ],
+        "avoid": [
+          "离线增长"
+        ],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [
+          "手感用建议值"
+        ],
+        "limits": [],
+        "decision": {
+          "verb": "在住宅附近配水塔和公园",
+          "choice": "水塔旁的空地先给谁？",
+          "cost": "先放公园省一份材料，却暂时没人入住。",
+          "next": "把住宅放在水塔旁，再给住宅配公园。",
+          "other": "公园先放了也能补救，下一间住宅优先挨水塔。",
+          "first": "方向键选地，空格看方案，上下选建筑，空格建造，左键退回",
+          "limit": "只有相邻配套，没有交通和城市税收"
+        },
+        "confirm": [
+          "采用自定动作或特征",
+          "生成本地试玩版"
+        ],
+        "recipe": {
+          "version": 1,
+          "ids": [
+            "E3",
+            "A3",
+            "F1"
+          ],
+          "options": {
+            "seed": 42,
+            "target": 5,
+            "difficulty": "normal",
+            "picks": [
+              "~settle.sweep",
+              null,
+              null
+            ]
+          }
+        },
+        "config": {
+          "engine": "settle",
+          "world": "ink",
+          "feel": "snap",
+          "pattern": "sweep",
+          "seed": 42,
+          "target": 5,
+          "difficulty": "normal"
+        }
+      }
+    },
+    {
+      "id": "60",
+      "initial": {
+        "status": "clarify",
+        "question": "想先试哪一个？",
+        "explanation": "其余想法保留在原话里，选中后仍能换。",
+        "options": [],
+        "focus": [
+          {
+            "key": 0,
+            "text": "在暖色沙海连续左右换向过弯"
+          },
+          {
+            "key": 1,
+            "text": "只接受能在头显里转头看的 VR 版"
+          },
+          {
+            "key": 2,
+            "text": "还得交付 Unity 原生工程"
+          }
+        ],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "在暖色沙海连续左右换向过弯",
+          "只接受能在头显里转头看的 VR 版",
+          "还得交付 Unity 原生工程"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [],
+        "defaults": [],
+        "limits": [
+          {
+            "id": "native",
+            "label": "原生工程或安装包",
+            "detail": "导出格式是离线 HTML，不含引擎工程或原生安装包。"
+          },
+          {
+            "id": "vr",
+            "label": "头显与空间交互",
+            "detail": "当前使用平面画面，没有立体视野、头部追踪和空间手势。"
+          }
+        ],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      },
+      "attempt": {
+        "kind": "focus",
+        "answers": {
+          "focus": 0
+        }
+      },
+      "consequence": {
+        "status": "clarify",
+        "question": "你想保留哪一步？",
+        "explanation": null,
+        "options": [
+          {
+            "code": "drive.switch",
+            "action": "过一弯就换方向，沿反弯穿门"
+          },
+          {
+            "code": "drive.sweep",
+            "action": "跟着长弯转向穿过路门"
+          }
+        ],
+        "focus": [],
+        "locked": [],
+        "changed": [],
+        "preserved": [],
+        "keep": [
+          "在暖色沙海连续左右换向过弯",
+          "只接受能在头显里转头看的 VR 版",
+          "还得交付 Unity 原生工程"
+        ],
+        "avoid": [],
+        "withdrawn": [],
+        "parked": [
+          "只接受能在头显里转头看的 VR 版",
+          "还得交付 Unity 原生工程"
+        ],
+        "defaults": [],
+        "limits": [
+          {
+            "id": "native",
+            "label": "原生工程或安装包",
+            "detail": "导出格式是离线 HTML，不含引擎工程或原生安装包。"
+          },
+          {
+            "id": "vr",
+            "label": "头显与空间交互",
+            "detail": "当前使用平面画面，没有立体视野、头部追踪和空间手势。"
+          }
+        ],
+        "decision": null,
+        "confirm": [],
+        "recipe": null,
+        "config": null
+      }
+    }
+  ]
+}

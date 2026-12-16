@@ -1,0 +1,48 @@
+// Check new on-canvas promises separately from the pad and keyboard paths.
+// One declared action on the illustrated panel, no generated answer from a component controller.
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {readFileSync,writeFileSync} from 'node:fs'
+const root=new URL('../../../../',import.meta.url)
+const files=['studio/forge/runtime.mjs','studio/forge/gestures/index.mjs','studio/forge/finish.mjs',
+  'fusion/weave/components.mjs','production/forge/deduce/index.mjs','production/forge/dispatch/index.mjs',
+  ...['guide','stage','deduce'].map(n=>'checks/phase5d/extra-controls/live/'+n+'.mjs')]
+const hashes=()=>Object.fromEntries(files.map(p=>[p,createHash('sha256').update(readFileSync(new URL(p,root))).digest('hex')]))
+const before=hashes()
+const {stage,engines,patterns,configs}=await import('./stage.mjs')
+const {decode}=await import('./deduce.mjs')
+const {controlScheme}=await import('../../../../studio/forge/runtime.mjs')
+const {createGestures}=await import('../../../../studio/forge/gestures/index.mjs')
+const rows=[]
+for(const engine of engines)for(const pattern of patterns){
+  const config=configs(engine,pattern).next().value
+  const text=controlScheme(config)[1]
+  const promised=/点岛|点票/.test(text)
+  const gestures=createGestures(config)
+  const row={engine,pattern,text,promised,available:!!gestures}
+  rows.push(row)
+  if(!gestures)continue
+  const dispatch=engine==='dispatch'
+  const index=dispatch?0:decode(stage(config).view(),pattern).answer[0]
+  const {createScene}=await import('../../../../production/forge/'+engine+'/index.mjs')
+  const scene=createScene(config)
+  const point=dispatch?[157,251]:[170+310*index,420]
+  row.accepted=gestures.tap(...point,scene.snapshot())
+  for(let f=0;f<90;f++){
+    const input=(!gestures.pending||gestures.pending())?gestures.step(scene.snapshot()):null
+    scene.step(1/60,input||{})
+  }
+  const s=scene.snapshot()
+  row.effective=dispatch?s.dispatches===1&&s.lanes[index].assigned===1:s.proof[0]===index&&s.errors===0&&s.phase===1
+}
+assert.deepEqual(hashes(),before,'公开代码漂移')
+const warnings=rows.filter(r=>r.promised&&(!r.available||!r.effective))
+console.table(rows)
+const time=new Date().toISOString()
+if(process.argv.includes('--record')){
+  const file='guide-'+time.replace(/[-:.]/g,'')+'.json'
+  writeFileSync(new URL(file,import.meta.url),JSON.stringify({time,sha256:before,rows},null,2)+'\n',{flag:'wx'})
+  console.log(file)
+}
+if(warnings.length)process.exitCode=1
+

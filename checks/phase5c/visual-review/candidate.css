@@ -1,0 +1,159 @@
+/* 审查用候选。只作用于播放器，接在现有 player.css 后面。 */
+.zcplay .zc-visual-surface { position:relative; width:100%; aspect-ratio:16 / 9 }
+.zcplay .zc-visual-surface canvas { display:block; }
+.zcplay:not(:fullscreen):not(.zcmobile) .zcscreen {
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: transparent;
+}
+.zcplay:not(:fullscreen):not(.zcmobile) .zcscreen canvas {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+.zcplay:is([data-state=won],[data-state=lost],[data-state=paused]) .zchud {
+  display: none;
+}
+.zcplay[data-state=ready] .zccurtain,
+.zcplay[data-state=playing] .zchud {
+  position: static;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  margin-top: 4px;
+  height: auto;
+  min-height: 48px;
+  background: #102334;
+  border-radius: 10px;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.zcplay[data-state=ready] .zccurtain {
+  justify-content: center;
+  background: transparent;
+  padding: 2px 0;
+}
+.zcplay[data-state=ready] [data-start] {
+  min-height: 44px;
+  padding: 8px 24px;
+  font-size: 15px;
+  box-shadow: none;
+}
+.zcplay .zccurtain strong:empty { display: none; }
+.zcplay .zchud > * {
+  background: none;
+  backdrop-filter: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+.zcplay .zchud span {
+  flex: 1 1 auto;
+  max-width: none;
+  font-size: 13px;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+.zcplay .zchud b { font-size: 16px; color: #bcf693; }
+.zcplay .zcline button { min-height: 44px; }
+@media (pointer: coarse), (max-width:750px) {
+  .zcplay:not(:fullscreen):not(.zcmobile) .zcline { padding-top: 4px; }
+  .zcplay:not(:fullscreen):not(.zcmobile)[data-state=ready] .zcline span {
+    display: block;
+    flex: 1 0 100%;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.4;
+    opacity: 1;
+  }
+  .zcplay:not(:fullscreen):not(.zcmobile)[data-state=ready] .zcpad {display:none}
+  .zcplay .zcpad button[data-key=action] { margin-left:0; min-width:65px; padding-inline:4px; }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  .zcplay:is(:fullscreen,.zcmobile) .zcscreen {
+    width: min(100vw,calc((100dvh - 188px)*16/9)); aspect-ratio:auto;
+  }
+  .zcplay:is(:fullscreen,.zcmobile) .zcscreen canvas {height:auto;aspect-ratio:16/9}
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zcline span {
+    display:block; flex:1 0 100%; text-align:center;
+  }
+}
+@media (pointer:fine) {
+  .zcplay:is(:fullscreen,.zcmobile) .zcscreen {
+    width:min(100vw,calc((100dvh - 124px)*16/9)); aspect-ratio:auto;
+  }
+  .zcplay:is(:fullscreen,.zcmobile) canvas {height:auto;aspect-ratio:16/9}
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  .zcplay:is(:fullscreen,.zcmobile) {
+    --field-width: min(calc(100vw - 230px), calc((100dvh - 52px)*16/9));
+    display: grid;
+    grid-template-rows: minmax(0,1fr) 48px;
+    grid-template-columns: minmax(0,1fr) var(--field-width) minmax(0,1fr);
+    align-items:center;
+  }
+  .zcplay:is(:fullscreen,.zcmobile) .zcscreen {
+    grid-column:2;
+    grid-row:1;
+    width:100%;
+    aspect-ratio:auto;
+    border-radius:0;
+    background:transparent;
+  }
+  .zcplay:is(:fullscreen,.zcmobile) canvas {height:auto;aspect-ratio:16/9}
+  .zcplay:is(:fullscreen,.zcmobile):is([data-state=ready],[data-state=playing]) .zcscreen {
+    position: static; overflow: visible;
+  }
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zccurtain {
+    position:absolute; inset: 0 0 48px calc((100% + var(--field-width)) / 2);
+    padding:0; margin:0;
+  }
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] [data-start] {
+    font-size:14px; padding:10px 9px; gap:6px;
+  }
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=playing] .zchud {
+    position:absolute; inset: 12px 0 auto;
+    display:grid; grid-template-columns:1fr var(--field-width) 1fr;
+    background:none; padding:0; margin:0; gap:0; align-items:start;
+    justify-items:center;
+  }
+  .zcplay:is(:fullscreen,.zcmobile) .zchud b {grid-column:1; padding:6px 0}
+  .zcplay:is(:fullscreen,.zcmobile) .zchud span {
+    grid-column:3; width:calc(100% - 14px); text-align:center;
+    line-height:1.45; font-size:13px; text-wrap:balance;
+  }
+  .zcplay:is(:fullscreen,.zcmobile) .zcline {
+    grid-column:1 / -1;
+    grid-row:2;
+    width:100%;
+    padding: 0 12px;
+    justify-content:center;
+    gap: 14px;
+  }
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zcline span {
+    display:block; font-size:13px; max-width:54%; line-height:1.35;
+  }
+  .zcplay:is(:fullscreen,.zcmobile) .zcpad {
+    display:grid;
+    position:absolute;
+    inset:50px 0 48px;
+    width:auto;
+    height:auto;
+    padding:0;
+    margin:0;
+    grid-template-columns: 1fr 1fr var(--field-width) 1fr 1fr;
+    grid-template-rows:repeat(3,52px);
+    align-content:center;
+    justify-items:center;
+    gap:8px 0;
+  }
+  .zcplay:is(:fullscreen,.zcmobile):not([data-state=playing]) .zcpad {visibility:hidden}
+  .zcplay:is(:fullscreen,.zcmobile) .zcpad button {margin:0; width:52px; height:52px; background:#24394c}
+  .zcplay:is(:fullscreen,.zcmobile) [data-key=left] {grid-area:2/1}
+  .zcplay:is(:fullscreen,.zcmobile) [data-key=right] {grid-area:2/2}
+  .zcplay:is(:fullscreen,.zcmobile) [data-key=up] {grid-area:1/1/2/3}
+  .zcplay:is(:fullscreen,.zcmobile) [data-key=down] {grid-area:3/1/4/3}
+  .zcplay:is(:fullscreen,.zcmobile) .zcpad button[data-key=action] {
+    grid-area:2/4/3/6; margin:0; width:92px; height:56px; background:var(--green);
+  }
+}

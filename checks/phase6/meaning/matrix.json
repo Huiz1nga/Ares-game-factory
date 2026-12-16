@@ -1,0 +1,2334 @@
+{
+  "start": "2026-12-14T21:50:32.683Z",
+  "sources": {
+    "fusion/weave/components.mjs": "c9487a8c67b7fcd645536d493703bc91b82543988b2fda4a7925032cee49aab4",
+    "fusion/weave/evidence.mjs": "d59620bdd4ee49ed82551f0a8c1e8a88cc2aa1156e90d18ecd2b900b332227e0",
+    "studio/forge/all.mjs": "07b270cc53770622aa7f918654acf30e20389b25bd9617256a7b5a3306fd5e59",
+    "studio/forge/app.mjs": "db7990a64c16cee2309fbf5914c04e69bbc16c9ca9bdc76e08f6db0f3e3cd84c",
+    "studio/forge/decision.mjs": "df77fb34e390f87a4998502ee197ed15dfdd2cb1bf5bcfe51a271cb19be6bc63",
+    "studio/forge/extra-decisions/index.mjs": "68274fb708662531586dca4dfa49ea45efa535276f11174c87fddd270294f348",
+    "studio/forge/extra-controls/guidance.mjs": "d1211aaa13cf78a16c92b9e4ad3bab5cf502077daab702edd429e891612eb4f7",
+    "studio/forge/extra-controls/tips.mjs": "dd47bf92ffe9b1b48ed332f0dfd22b67df0d5cf829d2effeaa01de74056ad9c5",
+    "studio/forge/island-controls/guidance.mjs": "e345f090ac72a6ec95f718176a1d465b39286ac8308400811af4e409d2a0d588",
+    "studio/forge/island-controls/tips.mjs": "4a1d6a138eb832f976f627da05fda95fb96f0cb7a7c89c44b96930a38f55cf0f",
+    "studio/forge/controls.mjs": "cbb58d37256ebd5eda43078a1f77940bba43e8db3581b2dbfd91e1db4ee74423",
+    "studio/forge/guidance.mjs": "799c9667d7ed5e824fc4f8305e08963bcca90127f0ed3515c2a566ef1409c510",
+    "studio/forge/language.mjs": "aa88514e9fffd9b2d0b08e33a7443384e583e80e2912489500623ae7ff2d8c9d",
+    "studio/forge/runtime.mjs": "9f4194ee3023d01e419beb8680283ee359bc65b57aa6f13e978746d2c1933681",
+    "studio/forge/export.mjs": "4dc31b35d19521f6489f1bfcdb89a408b9edaf7a0fcaef69bcc0d0fbd520e67e",
+    "studio/forge/finish.mjs": "5610ba7a7f63566eacc0e4a33b7483ee2f9dbd71100fe5edcd227ea09702d37b",
+    "studio/forge/embed.mjs": "25cb98ae41d280098d61af1a5f4bca6d84e85e3dd6f833b664fd45ca713df157",
+    "studio/forge/player.css": "a451b340d2fbae69d8928a2e0060ca5d317b64e712bf7fc5d5196f90aa319761",
+    "production/forge/drive/index.mjs": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+    "production/forge/jump/index.mjs": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+    "production/forge/fly/index.mjs": "6fb2cac567b878e9f17339966da161cab04a6c6868f9a01b4bb98a97d0f7e708",
+    "production/forge/traverse/index.mjs": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+    "production/forge/circuit/index.mjs": "c85662ba7f0b7f5dd89a005aacffd821661c3e37ce295cf352356ed9226e61ea",
+    "production/forge/story/index.mjs": "3ad8291665c0d7a6d5a412a80aac20a9162fe35abbeb801de6df69e314b66098",
+    "production/forge/workshop/index.mjs": "4ffee72011ba4eecbdd131546436fc904fae47862c1bf9ed3435772f2e6fd807",
+    "production/forge/tactics/index.mjs": "b4af3624af930f7f1b5a1c0e825236e8fb6da626cc5087d250601b6f9d280624",
+    "production/forge/deck/index.mjs": "b6e37a2a3c40a0f54727fdb033187f570a8975b6706a4a0e8dc102aa5326ecd4",
+    "production/forge/collect/index.mjs": "1d80b008698c48edb41a8541b4871c75d8a5e7be707dadb69b04f16d33065712",
+    "production/forge/duel/index.mjs": "93efe9423a7ee2bdc1bc737eb1d6a771ba3396eda7d7393470acdc2ceb0335c8",
+    "production/forge/pulse/index.mjs": "10fae0fb4687670f863ff4486d40a88b833078871dd454f1d94ab007c1df82f1",
+    "production/forge/stealth/index.mjs": "a9545c91aa7f2c319a2382fd5e0d6d67946e475e473be7407c374918db30a4ba",
+    "production/forge/quest/index.mjs": "dd295e598103a42a9b678082b1fd2959dfc6111bb8bdec1d7119963f0c41c60c",
+    "production/forge/idle/index.mjs": "89e4dcd4a9b281e12d655673fa3a39a7b8e4cc30b762afe9b54d5b1227559547",
+    "production/forge/sport/index.mjs": "44c20579443cb9c08fb1ef7b63f3d3c9b45b89a127a7066a2044282df0848b00",
+    "production/forge/merge/index.mjs": "2d2700dafcfc000bbed88e13708967b348f517175e74f3f8bd81588809fdbcbc",
+    "production/forge/settle/index.mjs": "5c523c0c85706aacccd11e760517303de32b556fe0ac21b3db12454be5f37b6f",
+    "production/forge/logic/index.mjs": "fb79d5325c4c71a308d42f2801357439bc17a4f0940bf5385abfb0c77792e414",
+    "production/forge/dispatch/index.mjs": "5848718919bc407166791e3173acfa7841d5b10267d89e36eaea7e1527c2ef45",
+    "production/forge/construct/index.mjs": "f68db46d7c0a15dd6f60a51b21622ada58fe13bcab6584827fa128753317d936",
+    "production/forge/expedition/index.mjs": "cffdc848c4bf8d72015baa89d4f6a08e6f250a91256a6acd3464a9c3cc18d119",
+    "production/forge/deduce/index.mjs": "f51e8b11f836f4edb24c73b9c0ce407b58b1ef52e3b4cbed0c6a82ee9dced329",
+    "production/forge/aim/index.mjs": "49b7b1413b61084718085ed7e97b453de1617696b9fff72907f7c114f2f977d5"
+  },
+  "engines": 24,
+  "cases": 1944,
+  "comparisons": 2331,
+  "numericMismatches": [],
+  "missing": [],
+  "rows": [
+    {
+      "key": "drive.sweep",
+      "action": "沿大弧连续转向过门",
+      "unit": "门",
+      "controls": [
+        "加速",
+        "左右控制转向，空格加速"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "长弯一开始就加速吗？",
+        "move": "跟着弯道转向，加速过第一道门。",
+        "cost": "能早些过门，但车更容易偏离路心。",
+        "alternative": "先松着加速，只练把车留在路中间。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 转向回正",
+        "how": "约 1.5 秒的演示里，先右后左，松手后方向盘逐渐回正，看车偏离路心多远。",
+        "limit": "车仍在前进，弯道也会改变偏移。连贯与原速相同。"
+      },
+      "hints": [
+        "前方左弯，左右转向，松手回正。按住动作键加速"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "drive.switch",
+      "action": "连续反向过弯，找准车线",
+      "unit": "门",
+      "controls": [
+        "加速",
+        "左右控制转向，空格加速"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "过门后还要沿原方向打弯吗？",
+        "move": "看到弯道反过来，就松开旧方向，跟新弯修正。",
+        "cost": "换向要看路，第一道门过了也不能一直按住。",
+        "alternative": "试着多按一小会儿再回正，看第二个弯里偏出去多远。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 转向回正",
+        "how": "约 1.5 秒的演示里，先右后左，松手后方向盘逐渐回正，看车偏离路心多远。",
+        "limit": "车仍在前进，弯道也会改变偏移。连贯与原速相同。"
+      },
+      "hints": [
+        "前方左弯，左右转向，松手回正。按住动作键加速",
+        "松开加速，向左回到路面"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "drive.pulse",
+      "action": "在疏密变化的弯道间掌握时机",
+      "unit": "门",
+      "controls": [
+        "加速",
+        "左右控制转向，空格加速"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "第一段短，第二段长，在哪段加速？",
+        "move": "先稳住短弯，过第一道门再加速。",
+        "cost": "第一道门到得晚些，第二段用时更短。",
+        "alternative": "也可先加速抢第一道门，过门后松开加速再转长弯。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 转向回正",
+        "how": "约 1.5 秒的演示里，先右后左，松手后方向盘逐渐回正，看车偏离路心多远。",
+        "limit": "车仍在前进，弯道也会改变偏移。连贯与原速相同。"
+      },
+      "hints": [
+        "前方左弯，左右转向，松手回正。按住动作键加速",
+        "松开加速，向左回到路面"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "jump.sweep",
+      "action": "连续向前起跳摘星",
+      "unit": "星",
+      "controls": [
+        "跳跃",
+        "左右移动，空格跳跃，长按跳得更高"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "开场就跳，能碰到第一颗星吗？",
+        "move": "先向右助跑，快到边缘时再按住跳跃。",
+        "cost": "起跳晚些，落点更靠前，要留意别跑过头。",
+        "alternative": "试试一开始就向右跳。落在平台边缘时，还得往星印走。"
+      },
+      "response": "空中逐渐提速",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 空中横移",
+        "how": "约 2.2 秒的演示里，起跳时轻点右，逐渐提速，看落地时横移多少。",
+        "limit": "起步慢时，即使有惯性也可能跳得近。连贯与原速相同。"
+      },
+      "hints": [
+        "向右助跑，按住跳跃跨过缺口，收集星印。",
+        "空中可左右修正，松开跳跃可降低高度。"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "jump.switch",
+      "action": "跳上平台后折返摘星",
+      "unit": "星",
+      "controls": [
+        "跳跃",
+        "左右移动，空格跳跃，长按跳得更高"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "折返时，要踩稳再跳吗？",
+        "move": "先落稳，朝下一颗星跑几步再起跳。",
+        "cost": "下一跳离星更近，但在台上多停了一会儿。",
+        "alternative": "下落快碰到平台时再按住跳跃，落地就弹起，空中要及时折返。"
+      },
+      "response": "空中逐渐提速",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 空中横移",
+        "how": "约 2.2 秒的演示里，起跳时轻点右，逐渐提速，看落地时横移多少。",
+        "limit": "起步慢时，即使有惯性也可能跳得近。连贯与原速相同。"
+      },
+      "hints": [
+        "向右助跑，按住跳跃跨过缺口，收集星印。",
+        "空中可左右修正，松开跳跃可降低高度。"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "jump.pulse",
+      "action": "控制高低跳，跨越不同间距",
+      "unit": "星",
+      "controls": [
+        "跳跃",
+        "左右移动，空格跳跃，长按跳得更高"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "第二个缺口更宽，还用小跳吗？",
+        "move": "到第二个缺口，按住跳跃直到开始下落。",
+        "cost": "跳得高，落地也晚些。",
+        "alternative": "起跳后很快松手，试试低跳能落到哪里。落地不一定就能摘星。"
+      },
+      "response": "空中逐渐提速",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 空中横移",
+        "how": "约 2.2 秒的演示里，起跳时轻点右，逐渐提速，看落地时横移多少。",
+        "limit": "起步慢时，即使有惯性也可能跳得近。连贯与原速相同。"
+      },
+      "hints": [
+        "向右助跑，按住跳跃跨过缺口，收集星印。",
+        "空中可左右修正，松开跳跃可降低高度。"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "fly.sweep",
+      "action": "控制飞行方向，沿弧线穿环",
+      "unit": "环",
+      "controls": [
+        "加速",
+        "方向键控制飞行，空格加速",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "沿弧线穿环，先加速还是先对准？",
+        "move": "起飞就加速，同时把白点移进金环。",
+        "cost": "到环更早，留给修正的时间更短。",
+        "alternative": "先对准再加速，出了圈就松开加速重新调。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 滑翔余势",
+        "how": "约 1.85 秒的演示里，向右上飞再松开，横向速度逐渐减小，看最终位置。",
+        "limit": "前进仍在继续，横移远近还受起步影响。连贯与原速相同。"
+      },
+      "hints": [
+        "向右上飞，让白点进入金环。"
+      ],
+      "colorTerms": [
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "fly.switch",
+      "action": "左右换向，调整高度穿环",
+      "unit": "环",
+      "controls": [
+        "加速",
+        "方向键控制飞行，空格加速",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "下一环换了边，高度也变了，怎么追？",
+        "move": "左右换向时同时调高度，斜着靠近下一环。",
+        "cost": "要同时管两个方向，容易多按一边。",
+        "alternative": "先横移再调高度，一次只管一个方向，留给稳住的时间较短。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 滑翔余势",
+        "how": "约 1.85 秒的演示里，向右上飞再松开，横向速度逐渐减小，看最终位置。",
+        "limit": "前进仍在继续，横移远近还受起步影响。连贯与原速相同。"
+      },
+      "hints": [
+        "向右上飞，让白点进入金环。"
+      ],
+      "colorTerms": [
+        "hints"
+      ]
+    },
+    {
+      "key": "fly.pulse",
+      "action": "穿越间距变化的航门",
+      "unit": "环",
+      "controls": [
+        "加速",
+        "方向键控制飞行，空格加速",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "穿过高环，下一环又近又低怎么办？",
+        "move": "第一环后松开加速，往下调到第二环。",
+        "cost": "过这段要久些，能多留一点时间对准。",
+        "alternative": "也可以持续加速，但要更早往下调。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 滑翔余势",
+        "how": "约 1.85 秒的演示里，向右上飞再松开，横向速度逐渐减小，看最终位置。",
+        "limit": "前进仍在继续，横移远近还受起步影响。连贯与原速相同。"
+      },
+      "hints": [
+        "向右上飞，让白点进入金环。"
+      ],
+      "colorTerms": [
+        "hints"
+      ]
+    },
+    {
+      "key": "traverse.sweep",
+      "action": "找路到金灯旁停步，沿途补给",
+      "unit": "盏",
+      "controls": [
+        "冲刺",
+        "方向键移动，空格冲刺，金灯旁停步，去蓝泉补给",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "第一盏灯前绕不绕蓝泉？",
+        "move": "先经过蓝泉补油，再到金灯旁松开方向。",
+        "cost": "绕路多走一段，抵达时能多留些油。",
+        "alternative": "第一段走近路，后面再绕泉，别一直抄近路。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 步行收力",
+        "how": "约 1.85 秒的演示里，向前再斜走，逐渐提速，松手后看总共走了多远。",
+        "limit": "路程包含起步和停步，本段没有冲刺。连贯与原速相同。"
+      },
+      "hints": [
+        "向前走 · 右蓝泉补给，左近路 · 灯油 80",
+        "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+        "向前走 · 右蓝泉补给，左近路 · 灯油 52"
+      ],
+      "colorTerms": [
+        "action",
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "traverse.switch",
+      "action": "在两侧绕行，用蓝泉补油",
+      "unit": "盏",
+      "controls": [
+        "冲刺",
+        "方向键移动，空格冲刺，金灯旁停步，去蓝泉补给",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "蓝泉换边了，还走近路吗？",
+        "move": "先看这段蓝泉在哪边，绕过去再回到金灯。",
+        "cost": "只走近路虽短，却少了一次补油。",
+        "alternative": "油足时省下一次绕行，下一段改去蓝泉。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 步行收力",
+        "how": "约 1.85 秒的演示里，向前再斜走，逐渐提速，松手后看总共走了多远。",
+        "limit": "路程包含起步和停步，本段没有冲刺。连贯与原速相同。"
+      },
+      "hints": [
+        "向前走 · 右蓝泉补给，左近路 · 灯油 80",
+        "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+        "向前走 · 右蓝泉补给，左近路 · 灯油 52"
+      ],
+      "colorTerms": [
+        "action",
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "traverse.pulse",
+      "action": "长短路径间权衡冲刺和补给",
+      "unit": "盏",
+      "controls": [
+        "冲刺",
+        "方向键移动，空格冲刺，金灯旁停步，去蓝泉补给",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "这一段省路，还是留油？",
+        "move": "留意段长，先绕泉再到金灯旁停步。",
+        "cost": "每段都去蓝泉要多走路，油满也存不下更多。",
+        "alternative": "先试第一段直走近路，后面再沿蓝泉补油。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 步行收力",
+        "how": "约 1.85 秒的演示里，向前再斜走，逐渐提速，松手后看总共走了多远。",
+        "limit": "路程包含起步和停步，本段没有冲刺。连贯与原速相同。"
+      },
+      "hints": [
+        "向前走 · 右蓝泉补给，左近路 · 灯油 80",
+        "向前走 · 右蓝泉补给，左近路 · 灯油 66",
+        "向前走 · 右蓝泉补给，左近路 · 灯油 52"
+      ],
+      "colorTerms": [
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "circuit.sweep",
+      "action": "转动石片，接通一条完整光路",
+      "unit": "灯",
+      "controls": [
+        "转动",
+        "方向键选格，空格转动，点亮所有灯",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "先接光源，还是先转远处的灯？",
+        "move": "从光源旁第一块开始转，让光先走出去。",
+        "cost": "有光通过不一定就亮灯，还要把后面接上。",
+        "alternative": "也能先转远处的灯，但入口断着时，灯还不会亮。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 机关选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 300 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只移动光标，没操作机关。连贯与原速相同。"
+      },
+      "hints": [
+        "方向选格 · 顺时针转动接通星灯"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "circuit.switch",
+      "action": "转动联动齿轮，接通分支",
+      "unit": "灯",
+      "controls": [
+        "转动",
+        "方向键选格，空格转动，点亮所有灯",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "这枚齿轮要倒转一格，怎么省步？",
+        "move": "转和它咬合的另一枚一次，两枚会反向转动。",
+        "cost": "另一枚也会动，要一起看两边的接口。",
+        "alternative": "原来那枚连转三次也能到同一位置，但要多用两步。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 机关选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 300 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只移动光标，没操作机关。连贯与原速相同。"
+      },
+      "hints": [
+        "齿轮成对反转 · 选另一枚可反向",
+        "固定格不耗步，另选一格",
+        "转动分支 · 同时点亮所有星灯",
+        "有灯熄灭了，需同时接通"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "circuit.pulse",
+      "action": "平移整列，同时接通金蓝两路",
+      "unit": "灯",
+      "controls": [
+        "移列",
+        "左右选列，空格下移一格，接通金蓝两路"
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "一整列想往上挪一格怎么办？",
+        "move": "同一列往下移两次，三行循环后就相当于上移一格。",
+        "cost": "两步会一起移动金蓝两路，留意原来接好的那一路。",
+        "alternative": "如果只差下移一格就只按一次。连按三次会回原位，步数不退。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 机关选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 300 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只移动光标，没操作机关。连贯与原速相同。"
+      },
+      "hints": [
+        "左右选列 · 金光接星，蓝光接月",
+        "红叉表示接错光源 · 金星蓝月",
+        "有灯熄灭了，需同时接通"
+      ],
+      "colorTerms": [
+        "action",
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "story.sweep",
+      "action": "选择回应，维护同伴的信任",
+      "unit": "幕",
+      "controls": [
+        "确认",
+        "左右选信笺，空格看后果，再按确认。回信时选左可改口"
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "最后一封信交给谁？",
+        "move": "记住首幕带路的人，末幕换另一位，看两人的心。",
+        "cost": "交接会改变人情和灯油，别让谁的心归零。",
+        "alternative": "让同一位带到底也能送达，但不算接力。"
+      },
+      "response": "约 67 毫秒内可改口",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 确认后改向",
+        "how": "约 1.8 秒的演示里，两次确认后分别立即按左、稍后按右，约有 67 毫秒能撤回待确认的选择。",
+        "limit": "按局内时间计，回信页改口另算次数。连贯与原速相同。"
+      },
+      "hints": [
+        "左右选，心别归零",
+        "改向可撤回",
+        "左右选择，再确认"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "story.switch",
+      "action": "根据对话线索推断方向，选对去处",
+      "unit": "幕",
+      "controls": [
+        "确认",
+        "左右选信笺，空格看后果，再按确认。回信时选左可改口"
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "看错印记，还要继续吗？",
+        "move": "回信提示绕路时，选左边改口，重新核对印记。",
+        "cost": "能保住油和线索，但会用掉一次改口。",
+        "alternative": "余油够就认下这次绕路，试试迟到的回信。"
+      },
+      "response": "约 67 毫秒内可改口",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 确认后改向",
+        "how": "约 1.8 秒的演示里，两次确认后分别立即按左、稍后按右，约有 67 毫秒能撤回待确认的选择。",
+        "limit": "按局内时间计，回信页改口另算次数。连贯与原速相同。"
+      },
+      "hints": [
+        "左右选，错路费油",
+        "改向可撤回",
+        "左右选择，再确认"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "story.pulse",
+      "action": "在分支故事中控制物资消耗",
+      "unit": "幕",
+      "controls": [
+        "确认",
+        "左右选信笺，空格看后果，再按确认。回信时选左可改口"
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "最后点灯，还是架桥？",
+        "move": "倒数第二幕看收支，想点灯就先留油。",
+        "cost": "换油会消耗绳，末幕不一定还够架桥。",
+        "alternative": "反过来先留绳，末幕看清扣量再选架桥。"
+      },
+      "response": "约 67 毫秒内可改口",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 确认后改向",
+        "how": "约 1.8 秒的演示里，两次确认后分别立即按左、稍后按右，约有 67 毫秒能撤回待确认的选择。",
+        "limit": "按局内时间计，回信页改口另算次数。连贯与原速相同。"
+      },
+      "hints": [
+        "左右选，物资别透支",
+        "改向可撤回",
+        "左右选择，再确认",
+        "左改口，右收下结局"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "workshop.sweep",
+      "action": "伐木加工，投入木料建仓扩产",
+      "unit": "单",
+      "controls": [
+        "确认",
+        "左右换工位，上下选订单或报价，空格确认",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "木板够一单，发不发？",
+        "move": "等到两块，去发货处按上接大单。",
+        "cost": "两块一起出也只算一单，建仓还得留原木。",
+        "alternative": "先发小单回款，扩仓后再攒两块。"
+      },
+      "response": "轻点移动一次，按住约 383 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 切换工位",
+        "how": "约 2.2 秒的演示里，先向右换再向左换，按住同一方向键约 383 毫秒后开始连换。",
+        "limit": "等待时长以局内时间计。只切工位，不执行订单。连贯与原速相同。"
+      },
+      "hints": [
+        "确认伐木，左右换工位",
+        "原料够了，去锯板",
+        "2份木料做1份木板",
+        "货已备好，去发货，↑接大单",
+        "去伐木，凑齐2份再加工"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "workshop.switch",
+      "action": "进货烘焙，卖货再投资",
+      "unit": "单",
+      "controls": [
+        "确认",
+        "左右换工位，上下选订单或报价，空格确认",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "这位客人出得起七币吗？",
+        "move": "预算够就按上报七币，否则按下报四币。",
+        "cost": "开价超过预算会换客，还扣四秒。",
+        "alternative": "赶进度可以都报四币，成交稳但少收钱。"
+      },
+      "response": "轻点移动一次，按住约 383 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 切换工位",
+        "how": "约 2.2 秒的演示里，先向右换再向左换，按住同一方向键约 383 毫秒后开始连换。",
+        "limit": "等待时长以局内时间计。只切工位，不执行订单。连贯与原速相同。"
+      },
+      "hints": [
+        "确认进2袋，左右换工位",
+        "原料够了，去烤糕",
+        "1份面粉做1份蛋糕",
+        "货已备好，去出售，留意预算",
+        "钱不够，先卖现货"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "workshop.pulse",
+      "action": "采果、加工和升级，再按订单交货",
+      "unit": "单",
+      "controls": [
+        "确认",
+        "左右换工位，上下选订单或报价，空格确认",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "先交一杯，还是攒两杯？",
+        "move": "先交小单筹钱，开精酿后按上交两杯。",
+        "cost": "单笔收入提高，但要多采果、多榨汁。",
+        "alternative": "只求交够单数，就有一杯交一杯。"
+      },
+      "response": "轻点移动一次，按住约 383 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 切换工位",
+        "how": "约 2.2 秒的演示里，先向右换再向左换，按住同一方向键约 383 毫秒后开始连换。",
+        "limit": "等待时长以局内时间计。只切工位，不执行订单。连贯与原速相同。"
+      },
+      "hints": [
+        "确认采果，左右换工位",
+        "原料够了，去榨汁",
+        "2份苹果做1份果汁",
+        "货已备好，去交单，↑接大单",
+        "果树再生，等1秒可采",
+        "去采果，凑齐2份再加工"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "tactics.sweep",
+      "action": "扩张领地，截断红藤并收集花朵",
+      "unit": "次",
+      "controls": [
+        "确认",
+        "方向键选青点，空格确认。沿青地摘花，抢红圈断藤",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "先铺青地，还是留在家里等？",
+        "move": "沿相邻的格子向花铺路，留意红藤下一格。",
+        "cost": "在家确认也会过一回合，红藤进家会掉一颗心。",
+        "alternative": "已经漏过一次就趁藤退回，重新把青地接向花。"
+      },
+      "response": "轻点移动一次，按住约 283 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 战棋选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 283 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。没有确认落点，回合不会推进。连贯与原速相同。"
+      },
+      "hints": [
+        "连青地摘花，可截断红藤。",
+        "选与青地相邻的格子。"
+      ],
+      "colorTerms": [
+        "action",
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "tactics.switch",
+      "action": "走格预判，拦截扑向种子的影兽",
+      "unit": "次",
+      "controls": [
+        "确认",
+        "方向键选青点，空格确认。站到红圈截住影兽",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "等影兽靠近，还是提前拦？",
+        "move": "看它下回合的落点，能走到就站过去确认。",
+        "cost": "站着确认也会让影兽前进，漏到种子就少一心。",
+        "alternative": "漏过一只还有心，就改追下一只的落点。"
+      },
+      "response": "轻点移动一次，按住约 283 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 战棋选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 283 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。没有确认落点，回合不会推进。连贯与原速相同。"
+      },
+      "hints": [
+        "走三格内青点，拦红圈。",
+        "走青点拦红圈，原地可等。",
+        "站到红圈，确认拦截。",
+        "选青点，不能走进种子。",
+        "走两格内青点，拦红圈。"
+      ],
+      "colorTerms": [
+        "controls",
+        "hints"
+      ]
+    },
+    {
+      "key": "tactics.pulse",
+      "action": "在路边布灯，照亮来路保护种子",
+      "unit": "次",
+      "controls": [
+        "确认",
+        "方向键选青点，空格确认。在路边放灯守芽",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "等一回合，还是现在布灯？",
+        "move": "在路边选能照到下一步的格子，再确认。",
+        "cost": "灯会熄灭，也要等一阵才能在原处重放。",
+        "alternative": "漏过一只就看下一只的路线，换个相邻灯位。"
+      },
+      "response": "轻点移动一次，按住约 283 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 战棋选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 283 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。没有确认落点，回合不会推进。连贯与原速相同。"
+      },
+      "hints": [
+        "路边青点布灯，照亮邻格。",
+        "灯仍在亮，移到下个青点。",
+        "只能在路边青点布灯。",
+        "路边布灯照邻格，影走两步。"
+      ],
+      "colorTerms": [
+        "controls",
+        "hints"
+      ]
+    },
+    {
+      "key": "deck.sweep",
+      "action": "回收能量，让手牌循环生效",
+      "unit": "轮",
+      "controls": [
+        "确认",
+        "左右选牌，空格确认。↓ 回收换能，↑ 恢复出牌",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "现在点灯，还是先蓄满能量？",
+        "move": "用绿牌或按下回收，满五能再出耗能牌。",
+        "cost": "回收这手不点灯，满能出牌才多三点灯光。",
+        "alternative": "灯就差一点时，直接打出能点亮它的牌。"
+      },
+      "response": "轻点移动一次，按住约 383 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 切换手牌",
+        "how": "约 2.2 秒的演示里，先向右换再向左换，按住同一方向键约 383 毫秒后开始连换。",
+        "limit": "等待时长以局内时间计。只选牌，不会出牌或消耗能量。连贯与原速相同。"
+      },
+      "hints": [
+        "左右选牌，确认出牌点灯",
+        "灯光已含3点奖励",
+        "确认回收换能，↑恢复出牌",
+        "能量已满，耗能牌多3灯光",
+        "点亮一盏，余光留给下一盏",
+        "左右换牌，另出一张后解锁",
+        "左上是耗能，↓可回收换能",
+        "已点亮，左右换牌"
+      ],
+      "colorTerms": [
+        "decision"
+      ]
+    },
+    {
+      "key": "deck.switch",
+      "action": "选择加入或替换的牌，调整牌组",
+      "unit": "轮",
+      "controls": [
+        "确认",
+        "左右选牌，空格确认。出牌时 ↓ 回收、↑ 出牌，升级时 ↓ 加牌、↑ 替换",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "想留下旧牌，还是换掉它？",
+        "move": "选新牌时按下加牌，按上替换有旧牌的那项。",
+        "cost": "只加不换会让牌组变厚，替换会拿走一张旧牌。",
+        "alternative": "先加牌保留打法，再替换用不上的旧牌。"
+      },
+      "response": "轻点移动一次，按住约 383 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 切换手牌",
+        "how": "约 2.2 秒的演示里，先向右换再向左换，按住同一方向键约 383 毫秒后开始连换。",
+        "limit": "等待时长以局内时间计。只选牌，不会出牌或消耗能量。连贯与原速相同。"
+      },
+      "hints": [
+        "左右选牌，确认出牌点灯",
+        "左上是耗能，↓可回收换能",
+        "确认回收换能，↑恢复出牌",
+        "确认换走苔鹿，↓改为加牌",
+        "左右换牌，另出一张后解锁"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "deck.pulse",
+      "action": "安排出牌顺序，打出连锁",
+      "unit": "轮",
+      "controls": [
+        "确认",
+        "左右选牌，空格确认。↓ 回收换能，↑ 恢复出牌",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "绿牌出了，接蓝还是回收？",
+        "move": "能量够时接蓝再接红，分别多一和三点灯光。",
+        "cost": "中途回收能补能量，但会断掉这次连锁。",
+        "alternative": "断了就先换掉多余花色，再从绿牌起手。"
+      },
+      "response": "轻点移动一次，按住约 383 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 切换手牌",
+        "how": "约 2.2 秒的演示里，先向右换再向左换，按住同一方向键约 383 毫秒后开始连换。",
+        "limit": "等待时长以局内时间计。只选牌，不会出牌或消耗能量。连贯与原速相同。"
+      },
+      "hints": [
+        "左右选牌，确认出牌点灯",
+        "接蓝牌多得1灯光",
+        "灯光已含1点奖励",
+        "确认回收换能，↑恢复出牌",
+        "左上是耗能，↓可回收换能",
+        "点亮一盏，余光留给下一盏",
+        "左右换牌，另出一张后解锁"
+      ],
+      "colorTerms": [
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "collect.sweep",
+      "action": "摆放物件，匹配相邻的空位",
+      "unit": "件",
+      "controls": [
+        "确认",
+        "方向键选位置，空格拿取或放下，再选原位可取消",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "已经摆对了，还能换位置吗？",
+        "move": "先摆在家具旁的中排空格，再选同一件挪到家具侧边。",
+        "cost": "能腾出中排，多两次确认，分数不变。",
+        "alternative": "不用腾位置就留在原格，接着摆下一件。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 托盘选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 300 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只移动选框，碰到边缘可能停在同一格。连贯与原速相同。"
+      },
+      "hints": [
+        "台灯放在发光扶椅旁，别放斜角。",
+        "没靠在家具旁，换个空位。",
+        "爱心用完了，重新试试。"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "collect.switch",
+      "action": "把散落物品放回对应位置",
+      "unit": "件",
+      "controls": [
+        "确认",
+        "方向键选位置，空格拿取或放下，再选原位可取消",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "换进去一件，为什么没得分？",
+        "move": "看手中摆件，换到同款底牌那列的错位格。",
+        "cost": "一列两格都对才收好，放错列还会掉心。",
+        "alternative": "如果没收整列，就找没打勾的摆件，继续按底牌换。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 托盘选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 300 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只移动选框，碰到边缘可能停在同一格。连贯与原速相同。"
+      },
+      "hints": [
+        "看底牌，选错位摆件交换。",
+        "选底牌是台灯的列，换掉错件。",
+        "带勾的已经放对了。",
+        "选底牌是茶壶的列，换掉错件。",
+        "爱心用完了，重新试试。"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "collect.pulse",
+      "action": "找相同物品，消去配对",
+      "unit": "件",
+      "controls": [
+        "确认",
+        "方向键选位置，空格拿取或放下，再选原位可取消",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "拿起一件，找不到另一件怎么办？",
+        "move": "再点原位把它放回，重新挑一对能拿的同款。",
+        "cost": "放回不掉心，但重新拿要多两次确认。",
+        "alternative": "看准另一件就直接配对。拿不同款来试会掉心。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 托盘选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 300 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只移动选框，碰到边缘可能停在同一格。连贯与原速相同。"
+      },
+      "hints": [
+        "确认两件同款，收进展示台。",
+        "再选一个书本，原位可放回。",
+        "请选两个相同的摆件。",
+        "每列从下往上，选两件同款。",
+        "再选一个蛋糕，原位可放回。",
+        "先拿每列最前面的摆件。",
+        "再选一个台灯，原位可放回。"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "duel.sweep",
+      "action": "接连躲过预警，积蓄回弹力量",
+      "unit": "次",
+      "controls": [
+        "回弹",
+        "左右换台躲波纹，金圈亮时空格回弹"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "连续落台后，什么时候回应？",
+        "move": "连跳到亮台，蓄满后等拍心再按。",
+        "cost": "太晚会漏拍掉心，还要重新蓄能。",
+        "alternative": "窗口刚亮就回也能得分，可能少一次正中。"
+      },
+      "response": "起跳和落地间隔适中",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 连续换台",
+        "how": "约 2 秒的演示里，左右交替点五次，每跳用时约 267 毫秒，看实际跳几次。",
+        "limit": "按局内时间计，空中按得太早或已到台边会少跳。连贯与原速相同。"
+      },
+      "hints": [
+        "连跳亮台蓄能",
+        "剩下 3 颗心",
+        "剩下 2 颗心"
+      ],
+      "colorTerms": [
+        "controls"
+      ]
+    },
+    {
+      "key": "duel.switch",
+      "action": "看清方向预兆，及时闪避回应",
+      "unit": "次",
+      "controls": [
+        "回弹",
+        "左右换台躲波纹，金圈亮时空格回弹，看箭头选方向"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "转向后立刻回，还是等拍心？",
+        "move": "先对准提示方向，再等拍心按一下。",
+        "cost": "等得过久会漏拍，少一颗心。",
+        "alternative": "方向对了就趁窗口刚开回弹，先保这一分。"
+      },
+      "response": "起跳和落地间隔适中",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 连续换台",
+        "how": "约 2 秒的演示里，左右交替点五次，每跳用时约 267 毫秒，看实际跳几次。",
+        "limit": "按局内时间计，空中按得太早或已到台边会少跳。连贯与原速相同。"
+      },
+      "hints": [
+        "左右跳到亮台",
+        "剩下 3 颗心",
+        "剩下 2 颗心",
+        "原地转向，再回弹",
+        "圈亮按回弹"
+      ],
+      "colorTerms": [
+        "controls"
+      ]
+    },
+    {
+      "key": "duel.pulse",
+      "action": "掌握时机，弹回飞来的能量",
+      "unit": "次",
+      "controls": [
+        "回弹",
+        "左右换台躲波纹，金圈亮时空格回弹"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "这次想接住，还是想正中？",
+        "move": "躲开后等拍心按一下，看正中次数。",
+        "cost": "错过整个窗口会掉心，连拍也会断。",
+        "alternative": "窗口刚开就回，先拿分再练准点。"
+      },
+      "response": "起跳和落地间隔适中",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 连续换台",
+        "how": "约 2 秒的演示里，左右交替点五次，每跳用时约 267 毫秒，看实际跳几次。",
+        "limit": "按局内时间计，空中按得太早或已到台边会少跳。连贯与原速相同。"
+      },
+      "hints": [
+        "左右跳到亮台",
+        "圈亮按回弹",
+        "剩下 1 颗心"
+      ],
+      "colorTerms": [
+        "controls"
+      ]
+    },
+    {
+      "key": "pulse.sweep",
+      "action": "踩准落点，按住长音再松开",
+      "unit": "组",
+      "controls": [
+        "打拍",
+        "光带到达圆环时按住空格，尾端到达时松开",
+        false,
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "长音的头接住了，什么时候松手？",
+        "move": "按住不放，等尾环到判定圈再松。",
+        "cost": "松得太早，整颗长音都不算，还会少一格能量。",
+        "alternative": "首个长音松早了，接稳后面四个音可以补回一格能量。"
+      },
+      "response": "落点前后都留出容错，保留乐曲拍速",
+      "exampleFeel": {
+        "label": "平顺 · 固定拍速",
+        "how": "约 3.43 秒的演示里，提早按住再提早松开，允许早约 133 毫秒、晚约 117 毫秒。",
+        "limit": "长音还要看松手时机。拍速固定，节奏档不生效。"
+      },
+      "hints": [
+        "头到按住，尾到松开",
+        "保持按住，尾环到圈时松开",
+        "松早了，跟下一拍"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "pulse.switch",
+      "action": "分别接住左轨和右轨的音符",
+      "unit": "组",
+      "controls": [
+        null,
+        "星点落入光环时，按对应的左键或右键"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "看不准左右，可以两边一起按吗？",
+        "move": "箭头进圈时只按对应的一边。",
+        "cost": "两边一起按会判错轨，少一格能量。",
+        "alternative": "首拍按错就松开，接下来连续接对四个音能补一格能量。"
+      },
+      "response": "落点前后都留出容错，保留乐曲拍速",
+      "exampleFeel": {
+        "label": "平顺 · 固定拍速",
+        "how": "约 3.15 秒的演示里，提前按左再按右，允许早约 133 毫秒、晚约 117 毫秒。",
+        "limit": "方向按错也会漏掉这一拍。拍速固定，节奏档不生效。"
+      },
+      "hints": [
+        "箭头进圈，按对应左右键",
+        "漏拍，跟下一拍"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "pulse.pulse",
+      "action": "跟随星点落下的节拍轻点",
+      "unit": "组",
+      "controls": [
+        "打拍",
+        "星点落入光环时，轻按一次空格",
+        false,
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "星点到了，要追正中还是先保连击？",
+        "move": "看准圈心点一下，争取精准。",
+        "cost": "等过了判定圈就会漏拍。",
+        "alternative": "稍晚一点、仍在圈内也能续连击，但可能少一次精准。"
+      },
+      "response": "落点前后都留出容错，保留乐曲拍速",
+      "exampleFeel": {
+        "label": "平顺 · 固定拍速",
+        "how": "约 3.15 秒的演示里，连续两拍都稍早按，允许早约 133 毫秒、晚约 117 毫秒。",
+        "limit": "容许时间不同也可能同判。拍速固定，节奏档不生效。"
+      },
+      "hints": [
+        "音符进圈，点按一下"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "stealth.sweep",
+      "action": "避开移动的亮格，把信投到街角",
+      "unit": "封",
+      "controls": [
+        "投信",
+        "方向键走屋顶，避开睁眼的亮格，到信箱按空格投信",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "灯正扫着屋角，直接过去吗？",
+        "move": "在亮格前停下，等光移开再绕过屋脊。",
+        "cost": "等灯要时间，站在亮格里太久会掉心。",
+        "alternative": "如果已经被送回落脚处，等下一次光移开再送信。"
+      },
+      "response": "每格平稳移动",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 走格速度",
+        "how": "约 1.85 秒的演示里，先上后下，走一格用时约 200 毫秒，看共走完几格。",
+        "limit": "按局内时间计，停在同一行也可能走了不同步数。连贯与原速相同。"
+      },
+      "hints": [
+        "绕开屋脊，避开亮格去投信",
+        "走到金色信箱上再投信"
+      ],
+      "colorTerms": [
+        "hints"
+      ]
+    },
+    {
+      "key": "stealth.switch",
+      "action": "在阴影里停步盖印，集齐两枚再投信",
+      "unit": "封",
+      "controls": [
+        "投信",
+        "方向键走屋顶，在两枚青爪印上停步盖印，到信箱按空格投信",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "踩到青色爪印后马上走吗？",
+        "move": "松开方向，在原地停到盖印再继续。",
+        "cost": "停步要花时间，但盖印处也成了新落脚点。",
+        "alternative": "走早了没盖上，就折回来停稳，集齐两枚再投信。"
+      },
+      "response": "每格平稳移动",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 走格速度",
+        "how": "约 1.85 秒的演示里，先上后下，走一格用时约 200 毫秒，看共走完几格。",
+        "limit": "按局内时间计，停在同一行也可能走了不同步数。连贯与原速相同。"
+      },
+      "hints": [
+        "在两枚青色爪印上停步",
+        "梦灯亮了，回到落脚处"
+      ],
+      "colorTerms": [
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "stealth.pulse",
+      "action": "等梦灯熄灭，穿过交替亮起的屋脊",
+      "unit": "封",
+      "controls": [
+        "投信",
+        "方向键走屋顶，避开睁眼的亮格，到信箱按空格投信",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "前面变黄了，这一轮还赶吗？",
+        "move": "在入口等下一轮灯灭，再连续穿过亮过的几格。",
+        "cost": "要多等一轮。黄格快亮时才出发，可能在途中掉心。",
+        "alternative": "如果被送回起点，先别急着走，等刚熄灯再出发。"
+      },
+      "response": "每格平稳移动",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 走格速度",
+        "how": "约 1.85 秒的演示里，先上后下，走一格用时约 200 毫秒，看共走完几格。",
+        "limit": "按局内时间计，停在同一行也可能走了不同步数。连贯与原速相同。"
+      },
+      "hints": [
+        "等灯暗了再走，途中可停步",
+        "走到金色信箱上再投信",
+        "梦灯亮了，回到落脚处"
+      ],
+      "colorTerms": [
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "quest.sweep",
+      "action": "接下旅行委托，跳起采果或摘星",
+      "unit": "站",
+      "controls": [
+        "行动",
+        "左右选队伍或移动，空格确认或跳跃。向右走，跳起摘星"
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "第一站想摘果还是追星？",
+        "move": "选果园采收，跳起够星后留在地面拿果。",
+        "cost": "要同时交齐两样，光摘星不够。",
+        "alternative": "选追星快递就不用交果，得多跳几次摘星。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 出发跑跳",
+        "how": "约 2.5 秒的演示里，确认出发后向右跳一次，逐渐提速，看落地的位置。",
+        "limit": "要看出发后的跑跳，营地选项不会自己移动。连贯与原速相同。"
+      },
+      "hints": [
+        "左右选，确认出发",
+        "向右走，跳起摘星"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "quest.switch",
+      "action": "招募旅伴，按不同能力搭配队友",
+      "unit": "站",
+      "controls": [
+        "行动",
+        "左右选队伍或移动，空格确认或跳跃。向右走，跳起摘星"
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "新伙伴到了，要换搭档吗？",
+        "move": "再选一起到过站的两位，第一颗星算两颗。",
+        "cost": "换新组合能换特长，但第一站还没有默契。",
+        "alternative": "先试新组合，再选回老搭档继续累计。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 出发跑跳",
+        "how": "约 2.5 秒的演示里，确认出发后向右跳一次，逐渐提速，看落地的位置。",
+        "limit": "要看出发后的跑跳，营地选项不会自己移动。连贯与原速相同。"
+      },
+      "hints": [
+        "左右选，确认邀请",
+        "向右走，跳起摘星"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "quest.pulse",
+      "action": "安排休息和训练，管理体力完成冒险",
+      "unit": "站",
+      "controls": [
+        "行动",
+        "左右选队伍或移动，空格确认或跳跃。向右走，跳起摘星"
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "经验够学双收，现在用吗？",
+        "move": "先学双收，起跳后再按一次，下一处星果都拿。",
+        "cost": "学技能要花经验，这次就不能选野炊。",
+        "alternative": "体力紧时先野炊，把经验留到下一站。"
+      },
+      "response": "起步和回正较平缓，便于连续调整",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 出发跑跳",
+        "how": "约 2.5 秒的演示里，确认出发后向右跳一次，逐渐提速，看落地的位置。",
+        "limit": "要看出发后的跑跳，营地选项不会自己移动。连贯与原速相同。"
+      },
+      "hints": [
+        "左右选，确认出发",
+        "空中再按可双收"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "idle.sweep",
+      "action": "让矿场和熔炉自动生产，升级建楼",
+      "unit": "层",
+      "controls": [
+        "确认",
+        "左右选设施，空格升级矿炉或建楼",
+        false
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "八币先开双产还是先扩矿炉？",
+        "move": "先开双产，及时建楼，给下次熔炼空出两格。",
+        "cost": "仓里只空一格，开了双产也只能再装一颗。",
+        "alternative": "先升矿和炉也能建楼，但不会多炼那一颗。"
+      },
+      "response": "轻点移动一次，按住约 367 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 切换工位",
+        "how": "约 2.2 秒的演示里，先向右换再向左换，按住同一方向键约 367 毫秒后开始连换。",
+        "limit": "等待时长以局内时间计。选项不会自动确认，生产仍会继续。连贯与原速相同。"
+      },
+      "hints": [
+        "自动采炼，建楼得分",
+        "晶仓已扩至4格",
+        "加快熔炼速度，扩仓两格",
+        "还差1币，等租金到账",
+        "提高采矿速度，扩仓两格",
+        "还差3币，等租金到账"
+      ],
+      "colorTerms": [
+        "hints"
+      ]
+    },
+    {
+      "key": "idle.switch",
+      "action": "在出售与扩建间平衡收支，再投资",
+      "unit": "层",
+      "controls": [
+        "确认",
+        "左右选项，↑ 优先挖矿，↓ 优先熔炼，空格确认",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "低价卖过一颗，怎么补均价？",
+        "move": "四币卖了一颗，就等六币再卖一颗。",
+        "cost": "这两颗均价回到五币，但建楼少了两颗晶石。",
+        "alternative": "缺钱就先按现价卖，后面要留晶石等高价。"
+      },
+      "response": "轻点移动一次，按住约 367 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 切换工位",
+        "how": "约 2.2 秒的演示里，先向右换再向左换，按住同一方向键约 367 毫秒后开始连换。",
+        "limit": "等待时长以局内时间计。选项不会自动确认，生产仍会继续。连贯与原速相同。"
+      },
+      "hints": [
+        "自动采炼，建楼得分",
+        "晶仓已扩至4格",
+        "↑优先挖矿，↓优先熔炼",
+        "熔炉优先，再按↓还原",
+        "还差1币，等租金到账",
+        "熔炉优先，↓恢复均分",
+        "矿井优先，再按↑还原",
+        "还差3币，等租金到账"
+      ],
+      "colorTerms": [
+        "hints"
+      ]
+    },
+    {
+      "key": "idle.pulse",
+      "action": "蓄力引发连锁爆发，把资源投入建设",
+      "unit": "层",
+      "controls": [
+        "确认",
+        "左右换工位，多次点按蓄力，爆发后建楼",
+        false
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "蓄两格就爆发，还是等五格？",
+        "move": "连按蓄满五格，再移到爆发确认。",
+        "cost": "要多按三次，换来更长的加速时间。",
+        "alternative": "急用热芯就两格先放，单次加速更短。"
+      },
+      "response": "轻点移动一次，按住约 367 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 切换工位",
+        "how": "约 2.2 秒的演示里，先向右换再向左换，按住同一方向键约 367 毫秒后开始连换。",
+        "limit": "等待时长以局内时间计。选项不会自动确认，生产仍会继续。连贯与原速相同。"
+      },
+      "hints": [
+        "连按蓄力，向右爆发",
+        "至少蓄两次，连按倍率高",
+        "至少蓄力两次"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "sport.sweep",
+      "action": "调整方向与力度，把球送进球门",
+      "unit": "球",
+      "controls": [
+        "蓄力",
+        "左右瞄准，按住空格，力度到绿区后松开"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "射门总差一点力？",
+        "move": "先对准亮圈，按住到绿区再松手。",
+        "cost": "过早松手球会够不到，失手掉一颗心。",
+        "alternative": "下一球重新瞄准，比刚才多蓄一会儿。"
+      },
+      "response": "准线逐渐减速",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 准线横移",
+        "how": "约 1.5 秒的演示里，点右再松开，准线渐渐停下，看横向偏移。",
+        "limit": "本段没有击球，无法比较落球位置。连贯与原速相同。"
+      },
+      "hints": [
+        "向右瞄球门亮圈，按住到绿区松开。",
+        "按住，向右微调到亮圈。",
+        "看弧线能否绕过人墙。",
+        "被挡住了，瞄向球门亮圈。",
+        "向左瞄球门亮圈，按住到绿区松开。",
+        "按住，向左微调到亮圈。"
+      ],
+      "colorTerms": [
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "sport.switch",
+      "action": "移动到落点，抓住时机回击网球",
+      "unit": "球",
+      "controls": [
+        "回击",
+        "左右移动到圆圈，亮绿时按空格回击"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "接到了球，为什么没得分？",
+        "move": "先跑进接球圈，挥拍时朝发亮的空当。",
+        "cost": "回到对手那边可能被接住，还会少一心。",
+        "alternative": "下一球重新看亮区，别沿用上一球的方向。"
+      },
+      "response": "球员逐渐停步",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 球员横移",
+        "how": "约 1.5 秒的演示里，点右再松开，球员渐渐停下，看横向偏移。",
+        "limit": "本段没有击球，无法比较落球位置。连贯与原速相同。"
+      },
+      "hints": [
+        "向右跑到圈，变绿时击球。",
+        "早了，等球弹起再挥拍。",
+        "向左跑到圈，变绿时击球。"
+      ],
+      "colorTerms": [
+        "controls",
+        "hints"
+      ]
+    },
+    {
+      "key": "sport.pulse",
+      "action": "控制蓄力和方向，让球滚入旗洞",
+      "unit": "球",
+      "controls": [
+        "蓄力",
+        "左右瞄准，按住空格，力度到绿区后松开"
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "球停在洞前，下一杆怎么改？",
+        "move": "对准标记，等力度进入绿区再松手。",
+        "cost": "松早了滚不到洞口，会失去一次机会。",
+        "alternative": "下一杆先看新的绿区，再延长按住的时间。"
+      },
+      "response": "准线逐渐减速",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 准线横移",
+        "how": "约 1.5 秒的演示里，点右再松开，准线渐渐停下，看横向偏移。",
+        "limit": "本段没有击球，无法比较落球位置。连贯与原速相同。"
+      },
+      "hints": [
+        "向右瞄旗杆，按住到绿区松开。",
+        "按住，向右微调到亮圈。",
+        "看球滚向洞口。",
+        "力度小了，等到绿区再松开。",
+        "向左瞄旗杆，按住到绿区松开。"
+      ],
+      "colorTerms": [
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "merge.sweep",
+      "action": "交换相邻果子，横竖凑三枚并触发连消",
+      "unit": "份",
+      "controls": [
+        "确认",
+        "方向键选格，空格选相邻的两格，交换凑三枚",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "不确定换完能不能连成三枚？",
+        "move": "先找目标果子，换相邻一格，横或竖连成三枚。",
+        "cost": "成功交换用一步，消到目标才有收获。",
+        "alternative": "换完凑不成三枚会弹回原位，不扣步，可以换个方向试。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 果子选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 300 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只移动选框，不交换或合并。连贯与原速相同。"
+      },
+      "hints": [
+        "交换相邻果，消掉青梨",
+        "再选相邻格，横竖凑三枚",
+        "只选上下左右相邻格"
+      ],
+      "colorTerms": [
+        "hints"
+      ]
+    },
+    {
+      "key": "merge.switch",
+      "action": "合并同种同级果子，选好落点合出皇冠",
+      "unit": "份",
+      "controls": [
+        "确认",
+        "方向键选同种同级的相邻果子，空格合并",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "同一对果子，先选哪一枚？",
+        "move": "一对同款一级果，第二下选靠着同款二级果的那枚，接着合皇冠。",
+        "cost": "升到二级会花一步，还要再合一次才拿到皇冠。",
+        "alternative": "试试反着选。果子落在第二格，落得远就接不上旁边那枚。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 果子选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 300 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只移动选框，不交换或合并。连贯与原速相同。"
+      },
+      "hints": [
+        "合并同种同级，两个 2 合成皇冠",
+        "第二格是落点，选同种同级",
+        "只选上下左右相邻格"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "merge.pulse",
+      "action": "连起相邻同类果子，完成指定颜色的请求",
+      "unit": "份",
+      "controls": [
+        "确认",
+        "空格选起点，方向键连同色，再按空格消除",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "目标果子连了两枚，要收吗？",
+        "move": "沿着同款再走一格，三枚就能确认收一份。",
+        "cost": "两枚就确认会取消，不扣步，也没收获。",
+        "alternative": "如果还能连到五枚且还差两份，一次确认可收两份。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 果子选位",
+        "how": "约 2.63 秒的演示里，先往左移再往右移，按住同一方向键约 300 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只移动选框，不交换或合并。连贯与原速相同。"
+      },
+      "hints": [
+        "选中青梨，沿相邻同种果连线",
+        "沿同种果子走，至少三枚",
+        "可以确认，连五枚有奖励",
+        "收到啦！",
+        "选中柠檬，沿相邻同种果连线",
+        "沿同种果子走，原路可退",
+        "至少三枚，已取消不扣步"
+      ],
+      "colorTerms": [
+        "action",
+        "controls",
+        "hints"
+      ]
+    },
+    {
+      "key": "settle.sweep",
+      "action": "选择地块与公共设施，吸引居民入住",
+      "unit": "点",
+      "controls": [
+        "确认",
+        "方向键选地，空格看方案，上下选建筑，空格建造，左键退回",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "水塔旁的空地先给谁？",
+        "move": "把住宅放在水塔旁，再给住宅配公园。",
+        "cost": "先放公园省一份材料，却暂时没人入住。",
+        "alternative": "公园先放了也能补救，下一间住宅优先挨水塔。"
+      },
+      "response": "轻点移动一次，按住约 383 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 地块选位",
+        "how": "约 2.42 秒的演示里，先往左移再往右移，按住同一方向键约 383 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只看地块，不会施工或花材料。连贯与原速相同。"
+      },
+      "hints": [
+        "方向键选地，确认挑建筑",
+        "确认建水塔 · 邻格供水",
+        "确认建住宅 · 需紧邻水塔",
+        "确认建公园 · 有水再住1人",
+        "方向键换地，确认可改建",
+        "住宅挨水塔，旁加公园"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "settle.switch",
+      "action": "连接供能点和基地，利用相邻地块扩建",
+      "unit": "点",
+      "controls": [
+        "确认",
+        "方向键选地，空格看方案，上下选建筑，空格建造，左键退回",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "风塔旁先放矿场还是工坊？",
+        "move": "先接矿场，再把工坊连进同一片电网。",
+        "cost": "工坊先建也要花材料，没有矿石就得等。",
+        "alternative": "已经放了工坊，就在相连的空格补矿场。"
+      },
+      "response": "轻点移动一次，按住约 383 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 地块选位",
+        "how": "约 2.42 秒的演示里，先往左移再往右移，按住同一方向键约 383 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只看地块，不会施工或花材料。连贯与原速相同。"
+      },
+      "hints": [
+        "方向键选地，确认挑建筑",
+        "确认建风塔 · 提供5电",
+        "确认建矿场 · 耗1电产4矿",
+        "确认建工坊 · 需同网1电1矿",
+        "缺电，请紧邻建风塔",
+        "建筑相邻联网，连上矿和电"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "settle.pulse",
+      "action": "安放景观与住宅，沿街连起合适的邻居",
+      "unit": "点",
+      "controls": [
+        "确认",
+        "方向键选地，空格看方案，上下选建筑，空格建造，左键退回",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "房子挨着景，为什么还空着？",
+        "move": "花树放在住宅左右，池塘放在住宅上下。",
+        "cost": "方向放反，材料照花，住宅却不能入住。",
+        "alternative": "换到景观起效的一侧再盖，挨着已入住的房还能连街。"
+      },
+      "response": "轻点移动一次，按住约 383 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 地块选位",
+        "how": "约 2.42 秒的演示里，先往左移再往右移，按住同一方向键约 383 毫秒后开始连移。",
+        "limit": "等待时长以局内时间计。只看地块，不会施工或花材料。连贯与原速相同。"
+      },
+      "hints": [
+        "方向键选地，确认挑建筑",
+        "确认建花树 · 美化左右",
+        "确认建住宅 · 需紧邻景观",
+        "确认建池塘 · 美化上下",
+        "方向键换地，确认可改建",
+        "小屋挨景，相邻再连街"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "logic.sweep",
+      "action": "绕到箱子后方，把箱子推入金圈",
+      "unit": "处",
+      "controls": [
+        "撤销",
+        "把箱子推进金圈。方向键移动，空格撤销",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "第一步绕错边了怎么办？",
+        "move": "轻按一次撤销，回到上一步再绕到箱后。",
+        "cost": "步数会退还，但要重新走这一步。",
+        "alternative": "站位已经对准金圈，就接着推，省一次回退。"
+      },
+      "response": "轻点移动一次，按住约 333 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 连续试走",
+        "how": "约 2.5 秒的演示里，依次按住右、上、左、下，按住同一方向键约 333 毫秒后再次试走。",
+        "limit": "等待时长以局内时间计。撞到阻挡时，尝试次数可能多于走出的步数。连贯与原速相同。"
+      },
+      "hints": [
+        "推蓝箱入金圈，卡住按撤销。",
+        "还没走过，方向键移动。",
+        "已撤回，步数也还给你了。"
+      ],
+      "colorTerms": [
+        "action",
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "logic.switch",
+      "action": "按序踩下踏板，利用交替开合的桥",
+      "unit": "处",
+      "controls": [
+        "撤销",
+        "按编号踩机关。方向键移动，空格撤销",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "踏板方向选错，要继续走吗？",
+        "move": "轻按撤销，退回上一格再看哪座桥开着。",
+        "cost": "退回能还一步，也会撤回这一步点亮的踏板。",
+        "alternative": "位置合适就直接走向下一块踏板。"
+      },
+      "response": "轻点移动一次，按住约 333 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 连续试走",
+        "how": "约 2.5 秒的演示里，依次按住右、上、左、下，按住同一方向键约 333 毫秒后再次试走。",
+        "limit": "等待时长以局内时间计。撞到阻挡时，尝试次数可能多于走出的步数。连贯与原速相同。"
+      },
+      "hints": [
+        "先踩 1 号，桥会交替开。",
+        "还没走过，方向键移动。",
+        "前面没路，换个方向。",
+        "已撤回，步数也还给你了。"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "logic.pulse",
+      "action": "预判滑行落点，把角色停在金圈上",
+      "unit": "处",
+      "controls": [
+        "撤销",
+        "滑到尽头才会停。方向键移动，空格撤销",
+        true
+      ],
+      "touch": true,
+      "firstStep": null,
+      "decision": {
+        "prompt": "滑出去后没停在想要的位置？",
+        "move": "轻按撤销，回到这次滑行的起点。",
+        "cost": "会退回整段，不能只倒退一格。",
+        "alternative": "先看哪面墙能挡住你，再决定要不要重滑。"
+      },
+      "response": "轻点移动一次，按住约 333 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 连续试走",
+        "how": "约 2.5 秒的演示里，依次按住右、上、左、下，按住同一方向键约 333 毫秒后再次试走。",
+        "limit": "等待时长以局内时间计。撞到阻挡时，尝试次数可能多于走出的步数。连贯与原速相同。"
+      },
+      "hints": [
+        "滑到头才停，停在金圈上。",
+        "还没走过，方向键移动。",
+        "到不了金圈，轻按撤销。",
+        "已撤回，步数也还给你了。",
+        "步数不够了，轻按撤销换路。"
+      ],
+      "colorTerms": [
+        "action",
+        "hints"
+      ]
+    },
+    {
+      "key": "dispatch.sweep",
+      "action": "看时限派两只飞艇，合力送重件或分头抢单",
+      "unit": "单",
+      "controls": [
+        "派艇",
+        "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+        true
+      ],
+      "touch": true,
+      "firstStep": "先看哪单最急。双艇岛等第一艘起飞再点一次，单艇岛只留一艘。拥堵了就点岛下的艇撤一艘。",
+      "decision": {
+        "prompt": "先保急件，还是先分头送两单？",
+        "move": "双艇港先派两艘，回来后分开送轻件。",
+        "cost": "合抬占用两艘艇，轻件得等返航。",
+        "alternative": "还有两颗心时可先分送轻件，重件超时会掉一心。"
+      },
+      "response": "轻点移动一次，按住约 400 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 派艇到站",
+        "how": "约 1.47 秒里，先选右岛再派一艇。出发到靠岸需约 0.93 秒，留意横移距离。",
+        "limit": "航程按局内时间计。到站后仍需等待结算。连贯按原速运行。"
+      },
+      "hints": [
+        "东港重件要两艇合抬",
+        "轻件分头送，越早到越好",
+        "云桥没有可召回的艇",
+        "闲艇已派完，按下从别线调来"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "dispatch.switch",
+      "action": "给备料和装箱分配信使，让前后工序接上",
+      "unit": "单",
+      "controls": [
+        "派艇",
+        "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+        true
+      ],
+      "touch": true,
+      "firstStep": "各派一艇去果园和纸坊。牌上左边是库存，右边是需求。料齐后点选装箱，再点一次调艇。",
+      "decision": {
+        "prompt": "出第一盒前，要多囤果吗？",
+        "move": "两艇先采果，攒到三份就调一艘去造纸。",
+        "cost": "果仓满了会停产，第一盒也得等纸。",
+        "alternative": "开头各派一艘，料齐调去装箱，留下另一艘继续备料。"
+      },
+      "response": "轻点移动一次，按住约 400 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 派艇到站",
+        "how": "约 1.47 秒里，先选右岛再派一艇。出发到靠岸需约 0.93 秒，留意横移距离。",
+        "limit": "航程按局内时间计。到站后仍需等待结算。连贯按原速运行。"
+      },
+      "hints": [
+        "先派到果园和纸坊",
+        "本单要1果、1纸，齐了装箱",
+        "纸坊没有可召回的艇",
+        "闲艇已派完，按下从别线调来"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "dispatch.pulse",
+      "action": "读下一站的风向预告，提前改派信使",
+      "unit": "单",
+      "controls": [
+        "派艇",
+        "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+        true
+      ],
+      "touch": true,
+      "firstStep": "开窗时只数已到站的艇。看清要一艘还是两艘，多了也扣心。下轮可提前派。",
+      "decision": {
+        "prompt": "这一班只要一艘，闲艇去哪？",
+        "move": "看下轮岛名，先把空艇派过去。",
+        "cost": "提前占用第二艘，派错岛要花时间改派。",
+        "alternative": "先留一艘在港，开窗后再派到下一岛，记得调来前一艘。"
+      },
+      "response": "轻点移动一次，按住约 400 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 派艇到站",
+        "how": "约 1.47 秒里，先选右岛再派一艇。出发到靠岸需约 0.93 秒，留意横移距离。",
+        "limit": "航程按局内时间计。到站后仍需等待结算。连贯按原速运行。"
+      },
+      "hints": [
+        "东港开窗时要正好1艇",
+        "云桥没有可召回的艇",
+        "闲艇已派完，按下从别线调来"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "construct.sweep",
+      "action": "在海上铺桥接通礼屋，选择发货码头，拆掉旧桥再用",
+      "unit": "份",
+      "controls": [
+        "搭拆",
+        "铺桥接通礼屋，点礼屋再点亮起的码头。再点原格拆回。方向键选格，空格操作",
+        true
+      ],
+      "touch": true,
+      "firstStep": "从旗旁横竖搭桥。先选亮屋，再选码头。",
+      "decision": {
+        "prompt": "主桥留不留？",
+        "move": "留着接支路。",
+        "cost": "旧桥占板，拆改会取消待发。",
+        "alternative": "送达后拆桥，从新码头起步。"
+      },
+      "response": "轻点移动一次，按住约 317 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连续选格",
+        "how": "先移一格，按住约 317 毫秒后开始连移。",
+        "limit": "按局内时间计，抵边会停。"
+      },
+      "hints": [
+        "用桥板把邮局和礼屋连起来",
+        "再点一次，拆回一块桥板",
+        "先选发光礼屋，再点亮码头"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "construct.switch",
+      "action": "围着花心填出可旋转的岛形，材料不够就拆回",
+      "unit": "份",
+      "controls": [
+        "搭拆",
+        "照图种草，点花心交付。再点原格拆回。方向键选格，空格操作",
+        true
+      ],
+      "touch": true,
+      "firstStep": "照图种草，可转不可翻。拼好选花心。",
+      "decision": {
+        "prompt": "旧草地拆多少？",
+        "move": "转一转图样，复用旧地。",
+        "cost": "多连一格也不合图，孤岛仍占材料。",
+        "alternative": "拆掉多余的草地，绕花心重拼。"
+      },
+      "response": "轻点移动一次，按住约 317 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连续选格",
+        "how": "先移一格，按住约 317 毫秒后开始连移。",
+        "limit": "按局内时间计，抵边会停。"
+      },
+      "hints": [
+        "照图拼草地，蝴蝶结对准花心",
+        "再点一次，拆回一块草地",
+        "还缺2格相连草地",
+        "再按一次会扣心，移开可取消"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "construct.pulse",
+      "action": "靠礁石筑堤，把指定大小的池水与外海隔开",
+      "unit": "份",
+      "controls": [
+        "搭拆",
+        "围出指定大小的池水，点花心交付。再点原格拆回。方向键选格，空格操作",
+        true
+      ],
+      "touch": true,
+      "firstStep": "照格数围池，花算一格。围好选花心。",
+      "decision": {
+        "prompt": "池塘靠礁围吗？",
+        "move": "借礁石挡水，少用堤石。",
+        "cost": "礁石挪不动，可能围不够格。",
+        "alternative": "往另一边扩，再填掉多出的水格。"
+      },
+      "response": "轻点移动一次，按住约 317 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连续选格",
+        "how": "先移一格，按住约 317 毫秒后开始连移。",
+        "limit": "按局内时间计，抵边会停。"
+      },
+      "hints": [
+        "围住花，池水共2格，花也算",
+        "再点一次，拆回一块堤石",
+        "围住花，池水共3格，花也算",
+        "池水仍与外海相通",
+        "再按一次会扣心，移开可取消",
+        "围住花，池水共4格，花也算"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "expedition.sweep",
+      "action": "下潜采珠，权衡背包和氧气，回到灯船停稳卸货",
+      "unit": "分",
+      "controls": [
+        "采集",
+        "点贝采集，点船返航，停稳等金环合拢再离开。方向键游动，空格采贝",
+        true
+      ],
+      "touch": true,
+      "firstStep": "先采浅贝，回上方灯船等金环合拢。",
+      "decision": {
+        "prompt": "第一趟去多深？",
+        "move": "带浅贝回船，先扩一格包。",
+        "cost": "只得一珠，还要再跑。",
+        "alternative": "深贝两珠占两格，负重大、更耗氧。"
+      },
+      "response": "速度逐渐升降，松手后慢慢停住",
+      "exampleFeel": {
+        "label": "平顺 · 空包游动",
+        "how": "逐渐提速，松手后滑一小段。",
+        "limit": "空包浅水，数字是全程画布位移。"
+      },
+      "hints": [
+        "浅贝一珠，深贝两珠 · 采后回船"
+      ],
+      "colorTerms": [
+        "controls",
+        "firstStep"
+      ]
+    },
+    {
+      "key": "expedition.switch",
+      "action": "把日贝和月贝带回配对，一起带回或分两趟寄存",
+      "unit": "分",
+      "controls": [
+        "采集",
+        "点贝采集，点船返航，停稳等金环合拢再离开。方向键游动，空格采贝",
+        true
+      ],
+      "touch": true,
+      "firstStep": "日贝月贝各采一枚，回船等金环合拢。",
+      "decision": {
+        "prompt": "先寄存还是一次带齐？",
+        "move": "先交一色，补氧再取另一色。",
+        "cost": "单色只寄存，不计分。",
+        "alternative": "一次带齐日月，留足返程氧气。"
+      },
+      "response": "速度逐渐升降，松手后慢慢停住",
+      "exampleFeel": {
+        "label": "平顺 · 空包游动",
+        "how": "逐渐提速，松手后滑一小段。",
+        "limit": "空包浅水，数字是全程画布位移。"
+      },
+      "hints": [
+        "采日和月，回灯船配一对"
+      ],
+      "colorTerms": [
+        "controls",
+        "decision",
+        "firstStep"
+      ]
+    },
+    {
+      "key": "expedition.pulse",
+      "action": "趁潮抢亮贝或耗氧撬开闭贝，留够返船时间",
+      "unit": "分",
+      "controls": [
+        "采集",
+        "点贝采集，点船返航，停稳等金环合拢再离开。方向键游动，空格采贝",
+        true
+      ],
+      "touch": true,
+      "firstStep": "换潮前采亮贝，回船等金环合拢。",
+      "decision": {
+        "prompt": "闭贝要不要等？",
+        "move": "先游到旁边的水里，等亮再采得两珠。",
+        "cost": "等潮耗氧，水流也会推你走。",
+        "alternative": "直接撬只得一珠，还额外耗氧。"
+      },
+      "response": "速度逐渐升降，松手后慢慢停住",
+      "exampleFeel": {
+        "label": "平顺 · 空包游动",
+        "how": "逐渐提速，松手后滑一小段。",
+        "limit": "空包浅水，数字是全程画布位移。"
+      },
+      "hints": [
+        "右边亮贝值两珠 · 采后回船"
+      ],
+      "colorTerms": [
+        "controls",
+        "firstStep"
+      ]
+    },
+    {
+      "key": "deduce.sweep",
+      "action": "先校时再核对车程，找出可能的交接站",
+      "unit": "件",
+      "controls": [
+        "核对",
+        "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+        true
+      ],
+      "touch": true,
+      "firstStep": "钟快就减，慢就加。先划掉赶不上或要等超过五分钟的车。再看最早或最晚到站时间，排除一张再送件。",
+      "decision": {
+        "prompt": "先校钟，还是先核对到站时间？",
+        "move": "先算准站钟，排除早开或要等超过五分钟的车。",
+        "cost": "能赶上的车仍可能到错时间，别急着交件。",
+        "alternative": "先点第二行，把车程加到发车时间上，排除一张，再回头校钟。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 连续翻票",
+        "how": "这 1.6 秒先按住右键，再轻点左键。按住约 300 毫秒后开始连翻。",
+        "limit": "等待按局内时间计。只翻票，不核对，也不扣印泥。连贯按原速运行。"
+      },
+      "hints": [
+        "左右选 · 上下换步 · 确认"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "deduce.switch",
+      "action": "对照图案与条纹，逐项排除不符的信物",
+      "unit": "件",
+      "controls": [
+        "核对",
+        "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+        true
+      ],
+      "touch": true,
+      "firstStep": "口供里的两种扣子都可能符合。先划掉另一种，再按照片排除纹数不符的票，最后点剩下的站。",
+      "decision": {
+        "prompt": "先看扣子，还是先数纹？",
+        "move": "按口供划掉扣子不符的票，再按照片查纹数。",
+        "cost": "前两步点的是不符的票，划掉吻合的票会少一份印泥。",
+        "alternative": "点笔记第二行先排除纹数不符的票，再按扣子核对。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 连续翻票",
+        "how": "这 1.6 秒先按住右键，再轻点左键。按住约 300 毫秒后开始连翻。",
+        "limit": "等待按局内时间计。只翻票，不核对，也不扣印泥。连贯按原速运行。"
+      },
+      "hints": [
+        "左右选 · 上下换步 · 确认",
+        "爱心用完，重开再试"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "deduce.pulse",
+      "action": "按山线和海线的换乘记录，还原寄送路线",
+      "unit": "件",
+      "controls": [
+        "核对",
+        "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+        true
+      ],
+      "touch": true,
+      "firstStep": "从起点那张票看指定线路，点箭头指向的站。接着从新站出发，一共走三段。",
+      "decision": {
+        "prompt": "想回头核对一段，从哪步改？",
+        "move": "点笔记第二行，再点第二步标过的票，保留第一步。",
+        "cost": "要重新标第二步，才能交件。",
+        "alternative": "回到第一行撤第一步，两步都会清掉，从起点重新走。"
+      },
+      "response": "轻点移动一次，按住约 300 毫秒开始连移",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 连续翻票",
+        "how": "这 1.6 秒先按住右键，再轻点左键。按住约 300 毫秒后开始连翻。",
+        "limit": "等待按局内时间计。只翻票，不核对，也不扣印泥。连贯按原速运行。"
+      },
+      "hints": [
+        "左右选 · 上下换步 · 确认"
+      ],
+      "colorTerms": []
+    },
+    {
+      "key": "aim.sweep",
+      "action": "跟随飞行轨迹，找准时机拍摄",
+      "unit": "次",
+      "controls": [
+        "拍摄",
+        "方向键移动星标，绿环亮时按一下空格拍摄",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "星标刚碰到金鸟，能拍了吗？",
+        "move": "跟着金鸟再移一小段，等绿环亮了再拍。",
+        "cost": "要多跟一会儿。还没亮绿环就拍会少一次机会。",
+        "alternative": "如果刚才按早了，继续跟住同一只，亮绿环后再按一次。"
+      },
+      "response": "取景框逐渐停下",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 取景移动",
+        "how": "约 1.8 秒的演示里，先右再上，松手后星标渐渐停下，看最后停在哪。",
+        "limit": "本段没拍摄，不能比较拍摄成功率。连贯与原速相同。"
+      },
+      "hints": [
+        "方向追踪金鸟，绿环亮时拍",
+        "移动星标，对准金光"
+      ],
+      "colorTerms": [
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "aim.switch",
+      "action": "从遮挡中辨认目标，移动准星扫描",
+      "unit": "次",
+      "controls": [
+        "拍摄",
+        "方向键移动星标，绿环亮时按一下空格拍摄",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "追到叶片后，还要按拍摄吗？",
+        "move": "跟着小精灵移动，等它露出来、亮绿环再拍。",
+        "cost": "等它露头要时间。被叶片挡住时拍会用掉一次机会。",
+        "alternative": "已经拍到叶子也能补救，等同一个小精灵出来再拍。"
+      },
+      "response": "取景框逐渐停下",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 取景移动",
+        "how": "约 1.8 秒的演示里，先右再上，松手后星标渐渐停下，看最后停在哪。",
+        "limit": "本段没拍摄，不能比较拍摄成功率。连贯与原速相同。"
+      },
+      "hints": [
+        "对准小精灵，避开叶片拍摄",
+        "移动星标，对准金光",
+        "叶片遮住了，等它探头"
+      ],
+      "colorTerms": [
+        "controls",
+        "decision",
+        "hints"
+      ]
+    },
+    {
+      "key": "aim.pulse",
+      "action": "按顺序捕捉光点，连出星图",
+      "unit": "次",
+      "controls": [
+        "拍摄",
+        "方向键移动星标，绿环亮时按一下空格拍摄",
+        true
+      ],
+      "touch": false,
+      "firstStep": null,
+      "decision": {
+        "prompt": "要保住连拍，还是慢慢找下一颗星？",
+        "move": "拍完一颗就看下一个金色编号，绿环亮起就拍。",
+        "cost": "中间停太久，连拍会重新计数。",
+        "alternative": "先看清编号再拍。断了连拍，之前点亮的星还在。"
+      },
+      "response": "取景框逐渐停下",
+      "exampleFeel": {
+        "label": "平顺 · 连贯 · 取景移动",
+        "how": "约 1.8 秒的演示里，先右再上，松手后星标渐渐停下，看最后停在哪。",
+        "limit": "本段没拍摄，不能比较拍摄成功率。连贯与原速相同。"
+      },
+      "hints": [
+        "对准金色 1 号星，按序连线",
+        "移动星标，对准金光"
+      ],
+      "colorTerms": [
+        "controls",
+        "decision",
+        "hints"
+      ]
+    }
+  ],
+  "end": "2026-12-14T21:50:32.903Z"
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' data:; frame-src blob:; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>下一步，你来 · 造场</title>
+<style>/*DESIGN*/</style></head>
+<body>
+<header><div class="wrap top">
+<div class="logo"><svg viewBox="0 0 44 28" aria-hidden="true"><path d="M7 1H43L12 23H37L31 28H0L29 6H1Z"/><path d="M2 12H13L7 17H2ZM32 11H42L36 16H26Z"/></svg>造场</div>
+<span class="cap">接力试玩</span><span class="tag">造场出品 <i></i> 离线版</span>
+</div></header>
+<main class="wrap">
+<div class="heading"><h1>下一步，你来<span>。</span></h1><p>点 A 或 B 看结果，接手后还能自己改。</p></div>
+<nav id="list" aria-label="切换游戏"></nav>
+<section class="demo">
+<div class="preview">
+<div class="viewport"><canvas id="screen" width="960" height="540" aria-label="游戏实机回放"></canvas></div>
+<div class="playback"><button id="toggle" type="button" aria-label="暂停回放">Ⅱ</button>
+<span id="label">实机回放</span><div class="track"><i id="progress"></i></div>
+<button id="rewind" type="button">回到接力点</button></div>
+</div>
+<div class="choices"><p class="overline" id="context"></p><h2 id="question"></h2>
+<p class="detail" id="detail"></p>
+<div class="ab" aria-label="对比同一局面的两种操作"><button data-pick="0"><b>A</b><span></span></button><button data-pick="1"><b>B</b><span></span></button></div>
+<p class="outcome" id="outcome" role="status"></p>
+<div class="go"><button id="take" class="primary">回到这步，自己选 <span>↗</span></button><button id="save" aria-label="下载当前这一局" title="下载可再创作的单局文件">下载单局 ↓</button></div>
+</div></section>
+<footer><span>接手会回到刚才两种结果之前。由你来按第一步。</span><span>仅供内部演练 · 三款原创网页游戏</span></footer>
+<p id="problem" hidden role="alert">回放载入失败。请用桌面版 Edge 或 Chrome 打开完整文件。</p>
+</main>
+<dialog id="panel" aria-labelledby="panel-name"><div class="bar"><b id="panel-name"></b><span id="panel-tip"></span><button id="back">返回对照 ×</button></div><div id="frame"></div></dialog>
+<script type="application/json" id="cases"><!--LOCAL--></script>
+<script type="module">/*JS*/</script>
+</body></html>

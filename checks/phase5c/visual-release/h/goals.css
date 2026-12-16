@@ -1,0 +1,14 @@
+/* 进阶横屏多一行目标。仅为此状态预留下栏，给靠右的工具键让出命中区。 */
+@media (pointer:coarse) and (orientation:landscape) {
+  .zcplay:is(:fullscreen,.zcmobile):has(> .zc-goal) {
+    --field-width:min(calc(100vw - 230px),calc((100dvh - 84px)*16/9));
+  }
+  .zcplay:is(:fullscreen,.zcmobile):has(> .zc-goal)[data-state=ready] .zccurtain {
+    pointer-events:none;
+    bottom:80px;
+  }
+  .zcplay:is(:fullscreen,.zcmobile):has(> .zc-goal)[data-state=ready] [data-start] {
+    pointer-events:auto;
+  }
+  .zcplay:is(:fullscreen,.zcmobile):has(> .zc-goal) .zcpad {bottom:80px}
+}

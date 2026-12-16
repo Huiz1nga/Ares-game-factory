@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>同一句原话，先问怎么玩 · 造场内部示意</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;margin:0;background:#f6f1e8;color:#392c24}
+main{width:min(100% - 32px,490px);margin:clamp(18px,8vh,74px) auto 24px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#735d4f;font-size:13px}
+strong{color:#703d29;font-size:16px}header span{border:1px solid #cdbca9;border-radius:80px;padding:3px 10px}
+article{background:#fffdf9;padding:clamp(17px,4vw,26px);border:1px solid #e0d3c5;border-radius:20px;margin:15px 0;box-shadow:0 5px 12px #9e6a3510}
+blockquote{margin:0 0 22px;padding:14px;background:#f5eae0;border-radius:12px;color:#6f3d2b}
+small{display:block;color:#795e4b;font-size:13px;margin-bottom:4px}
+h1{font-size:23px;line-height:1.4;margin:4px 0 8px;outline:none;letter-spacing:-.02em}
+p{font-size:15px;color:#654f41;margin:5px 0 18px}
+nav{display:grid;gap:10px}
+button{font:inherit;text-align:left;cursor:pointer;min-height:48px;font-weight:600;color:#473327;border:1px solid #cebeaa;background:#fffefa;border-radius:12px;padding:12px 15px;touch-action:manipulation}
+nav button::after{content:"›";color:#995438;float:right;font-size:21px;line-height:1.15}
+button:focus-visible{outline:3px solid #764d27;outline-offset:2px}
+button:hover,button:active{background:#fff0df;border-color:#a36437}
+footer button{background:none;border:0;padding:4px 2px;color:#7a452d;font-size:14px}
+footer span{font-size:12px}
+#prior{font-weight:600;color:#975229}
+</style>
+<main>
+<header><strong>造场 / 写一句想法</strong><span>内部交互示意</span></header>
+<article>
+<blockquote><small>保留你的原话</small>想和姐姐一起做手工巧克力。</blockquote>
+<small id="prior"></small>
+<h1 tabindex="-1" id="question"></h1>
+<p id="help"></p>
+<nav id="choices" aria-label="选择你的意思"></nav>
+</article>
+<footer><button id="back">上一步</button><span>离线示意 · 不保存、不生成游戏</span><button id="reset">重置</button></footer>
+</main>
+<script>
+const flow={
+ start:['你们想怎么一起玩？','先确认两个人怎么参与，再看能做哪一步。',[['共用一台设备','local'],['两地实时玩同一局','online'],['发给姐姐，各玩一份','action']]],
+ local:['共用设备时，怎么操作？','目前只有一套玩家输入。',[['轮流操作','turn'],['两人同时按不同的键','joint']]],
+ online:['这局需要实时同步','目前只能把文件发给对方各自玩，不能实时加入同一局。你的联机要求会保留。',[]],
+ turn:['需要轮流交接','可以约好轮流传递设备。目前只确认有一套输入，无法保证自动交接回合和分开计分。',[]],
+ joint:['需要两套独立输入','目前无法让两人同时分工操作。不会擅自改成单人版。',[]],
+ action:['你最想亲手做哪一步？','各自打开一份，不共享进度。这里先问你的想法。',[['亲手做巧克力','hands'],['经营店铺，接单和定价','shop'],['保留原话，暂不选','stop']]],
+ hands:['保留手作要求','下一步请说清要控制什么，比如浇模时控制倒入量。没有对应操作时先停下，不能用卖货代替。',[]],
+ shop:['保留经营要求','先核对商品、接单和定价规则。改成另一种商品前，仍需你确认。',[]],
+ stop:['暂不选择','原话保留在当前页，尚未选定玩法。',[]]
+}
+const el=id=>document.getElementById(id),historySteps=[]
+function render(){
+ const [title,description,buttons]=flow[historySteps.at(-1)?.[1]||'start']
+ el('prior').textContent=historySteps.map(row=>row[0]).join(' / ')
+ el('question').textContent=title
+ el('help').textContent=description
+ el('choices').replaceChildren(...buttons.map(row=>{
+  const b=document.createElement('button')
+  b.textContent=row[0]
+  b.onclick=()=>{historySteps.push(row);render()}
+  return b
+ }))
+ el('back').disabled=!historySteps.length
+ el('back').style.visibility=historySteps.length?'visible':'hidden'
+ el('question').focus({preventScroll:true})
+}
+el('back').onclick=()=>{historySteps.pop();render()}
+el('reset').onclick=()=>{historySteps.length=0;render()}
+render()
+</script>
+</html>

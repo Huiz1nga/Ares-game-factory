@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>造场 · 同帧看画法</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171b;color:#e6edef;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1088px,94%);margin:28px auto 48px}h1,h2{line-height:1.24;letter-spacing:.01em;margin:.3em 0}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:22px}small{color:#eab96c;letter-spacing:.16em}p{color:#b3c4c7;margin:.5em 0}.menu,section{display:flex;gap:16px}.menu{margin:18px 0;flex-wrap:wrap;align-items:end}label{display:block;min-width:8em;flex:auto}label,figcaption{font-size:14px;color:#d7e4de}select{display:block;width:100%;background:#1b2b32;color:inherit;border:1px solid #41565e;min-height:42px;padding:0 9px;font:inherit;margin-top:4px;border-radius:5px}select:focus-visible{outline:3px solid #88e9d7}figure{margin:0;flex:1;min-width:0;max-width:352px}figcaption{display:flex;justify-content:space-between;margin-bottom:6px}b{color:#ffd48a}.shot{position:relative;overflow:hidden;aspect-ratio:16/9;background:#203035}img{position:absolute;width:300%;height:auto;display:block}.pair img{width:400%}output{display:block;margin:14px auto;color:#97ecd5}hr{margin:32px 0;border:none;border-top:1px solid #30434a}a{color:#94e4dd}
+@media(max-width:800px){section{display:grid;grid-template-columns:1fr;justify-items:center;gap:14px}figure{width:100%}main{margin:12px auto}.menu{gap:10px;margin:10px 0}body{font-size:14px}figcaption,label{font-size:12px}}
+</style>
+<main>
+<small>造场　/　内部演练　·　M 图层已接入</small>
+<h1>这些字和色块还看得清吗？</h1>
+<p>同一局、同一时刻。先找时限、费用和选框，再比较光色。每张图按 352 × 198 采样。</p>
+<div class="menu"><label>玩法<select id="game"></select></label><label>画面处理<select id="mode"></select></label></div>
+<section id="trial"></section>
+<output id="metric" aria-live="polite"></output>
+<p>百分数表示文字与底图之间的明暗差保留了多少。它衡量像素，无法判断玩家是否读对。试验保护只在这组对照中生效。</p>
+<hr>
+<h2>两种画法，哪些地方不一样？</h2>
+<p>固定世界、构图和按键，只换画面处理。可以直接比较最相近的色调与纹理。</p>
+<div class="menu"><label>同帧场景<select id="compare"></select></label><label>左图<select id="first"></select></label><label>右图<select id="second"></select></label></div>
+<section class="pair" id="pair"></section>
+<p>这里比较造场组件的效果，取色均为合成数据。没有对具体作品的视觉还原度打分。</p>
+<p><a href="./RESULT.md">查看方法、局限和复验命令</a> · <a href="./evidence/audit.json">查看全部测量数据</a></p>
+</main>
+<script>
+const examples={"deduce":[["night",1,0.525,0.969],["mono",1,0.868,0.987],["pixel",1,0.865,0.987],["tech",1,0.875,0.959]],"dispatch":[["night",1,0.462,0.963],["noir",1,0.587,0.964],["spectrum",1,0.9,0.993],["accent",1,0.998,1]],"deck":[["night",1,0.436,0.961],["noir",1,0.569,0.961],["cosmos",1,0.836,0.983],["mono",1,0.776,0.965]],"merge":[["mono",1,0.733,0.969],["accent",1,0.975,0.984],["cosmos",1,0.847,0.984],["night",1,0.388,0.958]],"logic":[["mono",1,0.746,0.968],["night",1,0.402,0.946]],"circuit":[["mono",1,0.737,0.97],["night",1,0.41,0.962]],"settle":[["night",1,0.386,0.964],["cosmos",1,0.848,0.986]],"story":[["night",1,0.527,0.968],["mono",1,0.859,0.978]],"workshop":[["night",1,0.412,0.961],["noir",1,0.55,0.959]],"idle":[["mono",1,0.779,0.981],["night",1,0.425,0.961]],"quest":[["night",1,0.4,0.96],["mono",1,0.719,0.949],["citrus",1,0.71,0.904],["rain",1,0.489,0.965]]}
+const keys=["base","spectrum","pixel","paper","manga","anime","candy","duskfilm","gallery","deep","aurora","ocean","field","mystic","cosmos","tech","ember","mono","clean","pastel","vintage","noir","violet","accent"]
+const nameMap={"spectrum":"暗部低彩取色","pixel":"街机像素","paper":"印刷纸本","manga":"漫画网点","anime":"风中花瓣","candy":"糖霜色","duskfilm":"旧片暖光","gallery":"天然光影","deep":"幽夜薄雾","aurora":"极光雪原","ocean":"潮汐水光","field":"林荫","mystic":"流萤幻境","cosmos":"深空星轨","tech":"冷光电子","ember":"余烬沙尘","mono":"黑白剪影","clean":"几何平涂","pastel":"暖阳斑影","vintage":"铜色旧梦","noir":"夜雨灯影","violet":"梦境色散","base":"原画","night":"幽夜薄雾 × 暗部低彩","rain":"夜雨灯影 × 暗部低彩","accent":"冷紫与暖黄强调色","citrus":"糖霜色 × 明亮暖调"}
+const gameNames={deduce:'交叉推理',dispatch:'多线调度',deck:'组牌',merge:'合并',quest:'冒险',story:'故事',logic:'解谜',workshop:'工坊',circuit:'机关',settle:'建造',idle:'经营'}
+const q=id=>document.getElementById(id)
+function options(id,entries,first){
+ const el=q(id);el.replaceChildren()
+ for(const [k,v] of entries)el.add(new Option(v,k))
+ el.value=first
+}
+const caption=id=>nameMap[id]||id
+function shot(container,title,source,x,y,number){
+ const fig=document.createElement('figure'),cap=document.createElement('figcaption')
+ cap.textContent=title
+ if(number!=null){
+   const n=document.createElement('b');n.textContent=Math.round(number*100)+'%';cap.append(n)
+ }
+ const frame=document.createElement('div'),img=document.createElement('img')
+ frame.className='shot';img.src='./evidence/'+source
+ img.style.left=(-x*100)+'%';img.style.top=(-y*202/198*100)+'%';img.alt=title
+ frame.append(img);fig.append(cap,frame);q(container).append(fig)
+}
+function selectGame(){
+ const row=examples[q('game').value]
+ options('mode',row.map(([k])=>[k,caption(k)]),row[0][0])
+ paint()
+}
+function paint(){
+ const game=q('game').value,rows=examples[game],at=rows.findIndex(r=>r[0]===q('mode').value)
+ q('trial').replaceChildren()
+ for(const [i,title] of ['原画','当前画法','试验保护'].entries())shot('trial',title,game+'-trial.png',i,at,rows[at][i+1])
+ q('metric').textContent= game==='merge'||game==='circuit'?'注意观察物件色相、选中边缘和余量。':'观察面板字迹、按钮与周围景物之间的明暗。'
+}
+function pair(){
+ q('pair').replaceChildren()
+ for(const t of ['first','second']){
+   const k=q(t).value,i=keys.indexOf(k)
+   shot('pair',caption(k),q('compare').value+'-all.jpg',i%4,Math.floor(i/4))
+ }
+}
+options('game',Object.keys(examples).map(k=>[k,gameNames[k]]),'dispatch')
+options('compare',['quest','deduce','deck'].map(k=>[k,gameNames[k]]),'quest')
+for(const t of ['first','second'])options(t,keys.map(k=>[k,caption(k)]),t==='first'?'candy':'pastel')
+q('game').onchange=selectGame;q('mode').onchange=paint
+for(const t of ['first','second','compare'])q(t).onchange=pair
+selectGame();pair()
+</script></html>

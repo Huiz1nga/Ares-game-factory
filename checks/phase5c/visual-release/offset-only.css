@@ -1,0 +1,6 @@
+/* 只在对照回放中注入。令开始按钮中心比其后的动作按钮中心高约 75px。 */
+@media (pointer:coarse) and (orientation:landscape) and (min-height:320px) {
+  .zcplay:is(:fullscreen,.zcmobile)[data-state=ready] .zccurtain {
+    padding-bottom: 96px;
+  }
+}

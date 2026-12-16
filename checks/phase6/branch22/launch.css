@@ -1,0 +1,27 @@
+:root{--mint:#bfe8ff;--peach:#e1f753;--ground:#0a121e;--edge:#2a3c50;--panel:#172434}
+body{background:radial-gradient(ellipse 75% 690px at 18% 2%,#233651,transparent),var(--ground)}
+.brand{min-height:44px}
+.hero h1{font-weight:900;transform:skewX(-4deg)}
+.poster video{width:100%;aspect-ratio:16/9;display:block;background:#0d1a2c;object-fit:cover}
+.actions .main:hover{background:#edff87}
+.text-link{display:inline-flex;align-items:center;min-height:44px;color:var(--mint);font-size:14px;font-weight:660}
+#different{border:0;margin:0;padding:48px 0}
+.slalom{display:grid;grid-template-columns:1fr 1.06fr;gap:34px;align-items:center;padding:35px 0;border-bottom:1px solid var(--edge)}
+.slalom h2{font-size:clamp(22px,2vw,32px);margin:9px 0}
+.slalom p{font-size:14px}
+.twolines{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.twolines>div{border:1px solid var(--edge);background:#172437;padding:17px 19px 9px;border-radius:13px}
+.twolines b{font-size:18px}.twolines>div+div b{color:var(--peach)}
+.twolines span{display:block;color:#c2cedb;margin-top:5px;font-size:13px}
+.twolines .letters{gap:0 16px}
+@media(max-width:960px){.slalom{grid-template-columns:1fr;gap:16px;padding:24px 0}}
+@media(max-width:540px){.twolines{grid-template-columns:1fr;gap:8px}.twolines>div{padding:13px 16px 4px}.twolines .letters{gap:0 22px}}
+.pair{margin-top:12px}
+.pair p{font-size:14px}
+.cake{display:grid;align-items:center;grid-template-columns:1fr .65fr;gap:32px;margin:8px 0 36px;background:var(--panel);border-radius:18px;padding:25px 30px}
+.cake p{max-width:37em;margin:12px 0 0}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0 40px}
+.samples>div{padding:20px 24px 12px;background:var(--panel);border-radius:17px;display:flex;flex-direction:column;align-items:flex-start}
+.samples p{flex:1;font-size:14px;margin-top:8px}
+@media(max-width:800px){.cake,.samples{grid-template-columns:1fr;gap:13px}.cake{padding:20px}.cake .thumb{display:none}#different{padding:28px 0}.samples>div{padding:17px 18px 9px}.hero .intro br:not(.wide){display:none}.hero h1{font-size:clamp(28px,7.7vw,44px)}}
+@media(max-width:570px){.hero{margin:23px 0}.hero .actions .main{padding-inline:13px}.intro .actions{gap:5px 11px}.intro .actions a{font-size:13px}.hero .intro h1{margin:10px 0}.hero .intro p{line-height:1.65}.hero .poster{margin:0}.grid{gap:12px}}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' data:; frame-src blob:; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>这一手你来 · 造场</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--accent:#c4fc9b;--muted:#a1b1b9;--line:#ffffff20;--ink:#f5f8fa}
+body{margin:0;font:15px/1.6 system-ui,"Microsoft YaHei UI",sans-serif;color:var(--ink);background:#091015;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(95% 75% at 8% -4%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 65%)}
+button,a{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+button{border:0;background:transparent;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+button:disabled{opacity:.6;cursor:wait}
+nav,.bar,.brand,.label,.transport,.foot,.zone,.bar button{display:flex;align-items:center}
+.wrap{width:min(1300px,92%);margin-inline:auto}
+.bar{justify-content:space-between;gap:10px;padding-block:25px;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-weight:800;font-size:20px;letter-spacing:.05em}
+.brand svg{fill:var(--accent);width:29px;height:24px}
+.brand span{font-size:13px;font-weight:550;color:#bdc8ca;padding-left:14px;border-left:1px solid var(--line);letter-spacing:.02em}
+.label{color:#bdd0ce;gap:8px;font-size:13px}
+.label:before{content:"";border:1px solid var(--accent);width:6px;height:6px;border-radius:50%}
+#main{padding:clamp(24px,5.5vw,86px) 0 26px}
+.hero{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(315px,1fr);gap:clamp(24px,4vw,66px);align-items:center}
+.screen{min-width:0}
+.frame{border:1px solid #ffffff21;background:#121e26;aspect-ratio:16/9;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 18px 48px #0003}
+video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.transport{padding:10px 0 0;gap:12px;font-size:13px;color:#bdc9d0}
+#toggle{padding:5px;background:#ffffff0a;border-radius:30px;display:grid;place-content:center;min-width:40px;min-height:40px}
+#toggle svg{width:18px;height:18px;fill:var(--ink)}
+#toggle[data-on=false] #pauseIcon,#toggle[data-on=true] #playIcon{display:none}
+#seek{position:relative;flex:1;min-height:38px;display:flex;align-items:center}
+#seek:before{content:"";width:100%;height:4px;background:#34434d;border-radius:4px}
+#filled{position:absolute;left:0;height:4px;background:#e9f0f2;border-radius:4px;width:0}
+#cut{position:absolute;top:0;bottom:0;left:0;width:32px;transform:translateX(-50%);display:grid;place-items:center}
+#cut:before{content:"";background:var(--accent);height:11px;width:11px;border-radius:3px;transform:rotate(45deg);box-shadow:0 0 0 2px #111c22}
+#freeze{color:var(--accent);font-weight:700;min-height:40px;margin-left:3px}
+#time{font-variant-numeric:tabular-nums;min-width:75px;text-align:center}
+.kicker{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.04em}
+h1{font-size:clamp(30px,3.5vw,50px);font-weight:830;line-height:1.25;letter-spacing:-.035em;margin:.4em 0 .44em;text-wrap:balance}
+#question{margin:0;color:#c1ced6;text-wrap:pretty;font-size:clamp(15px,1.35vw,18px);max-width:24em}
+#enter{margin-top:26px;display:flex;width:100%;align-items:center;justify-content:space-between;background:var(--accent);color:#0d1819;border-radius:13px;padding:15px 21px;font-weight:780;font-size:17px;gap:10px}
+#enter:hover{filter:brightness(1.06)}
+#enter span:last-child{font-size:25px;line-height:1}
+.extra{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:13px;font-size:13px;color:#abb9c0}
+#keep{flex-shrink:0;text-decoration:underline;text-underline-offset:4px}
+nav{margin-top:clamp(23px,4vw,62px);gap:14px}
+nav button{display:flex;flex:1;gap:16px;text-align:left;align-items:center;border-radius:15px;padding:19px 22px;border:1px solid var(--line);background:#121d24;min-height:82px}
+nav button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,#121d24)}
+nav button:hover{background-color:#223036}
+.num{font-size:14px;color:#96aab6;font-variant-numeric:tabular-nums;font-weight:750}
+nav button[aria-pressed=true] .num{color:var(--accent)}
+nav b{display:block;font-size:17px;line-height:1.4}
+nav small{display:block;color:#9db0be;font-size:13px;margin-top:2px}
+.foot{justify-content:space-between;color:var(--muted);font-size:13px;gap:10px;margin-top:24px}
+.zone{height:100vh;height:100dvh;flex-direction:column;overflow:hidden}
+.zone .bar{width:100%;background:#0d1921;min-height:54px;flex-shrink:0;padding:6px max(12px,4vw);gap:10px}
+.zone .bar button{gap:8px;justify-content:center;color:var(--accent);min-height:42px;font-weight:730;text-align:left}
+#tip{color:#d2e0e4;font-size:14px;text-align:right;flex:1;min-width:0}
+#host{width:100%;flex:1;min-height:0}
+iframe{border:0;width:100%;height:100%;display:block;background:#0a141c}
+@media(max-width:960px){
+.wrap{max-width:700px}.bar{padding-block:18px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+#main{padding:24px 0}.copy{display:grid;grid-template-columns:1fr auto;gap:3px 18px;align-items:start}
+.kicker,h1,#question{grid-column:1}#question{max-width:none}h1{font-size:30px;margin:3px 0 5px}
+#enter,.extra{grid-column:2}#enter{grid-row:1/3;align-self:center;margin-top:10px;min-width:220px}.extra{grid-row:3}
+nav button{padding:12px;gap:9px;min-height:72px}nav b{font-size:15px}
+}
+@media(max-width:680px){
+.bar{padding-block:13px}.brand{font-size:17px;gap:7px}.brand svg{width:23px}.brand span{padding-left:9px;font-size:12px}.label{font-size:11px;gap:5px}
+#main{padding:16px 0 20px}.frame{border-radius:12px}.transport{gap:8px;padding-top:4px;font-size:12px}
+.copy{display:block}.hero{gap:11px}.kicker{font-size:12px}h1{font-size:clamp(23px,6.2vw,31px);margin:6px 0 9px}
+#question{font-size:14px}#enter{padding:12px 16px;margin-top:16px;font-size:16px;min-height:51px}.extra{font-size:12px;margin-top:9px}
+nav{gap:7px;margin-top:23px}nav button{display:block;text-align:left;padding:9px 10px;border-radius:11px;min-height:66px;line-height:1.25}
+nav b{font-size:14px;letter-spacing:-.02em}nav small{display:none}.num{font-size:11px;display:block;margin-bottom:6px}
+.foot{align-items:start;font-size:12px;margin:17px 0;display:block}.foot span{display:block;margin-bottom:2px}
+.zone .bar{padding:5px 11px;gap:12px}.zone .bar button{font-size:14px;flex-shrink:0}#tip{font-size:12px;line-height:1.4}
+}
+@media(max-width:360px){.brand span{display:none}nav button{padding:8px 6px}nav b{font-size:13px}.extra{gap:4px;font-size:11px}}
+</style></head>
+<body>
+<div class="wrap" id="browse">
+<header class="bar"><div class="brand"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M1 1h29v5L12 20h17v5H1v-5L19 6H1z"/><path d="M1 9h10L1 17z"/></svg>造场<span>这一手你来</span></div><div class="label">编辑部实录 · 内部试玩</div></header>
+<main id="main">
+<div class="hero">
+<div class="screen">
+<div class="frame"><video id="film" playsinline loop muted preload="auto" aria-label="造场原创游戏实机回放"></video></div>
+<div class="transport">
+<button id="toggle" data-on="false" aria-label="播放"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="pauseIcon" d="M5 3h4v14H5zM12 3h4v14h-4z"/><path id="playIcon" d="M5 2l13 8L5 18z"/></svg></button>
+<div id="seek"><div id="filled"></div><button id="cut" aria-label="停在接手点"></button></div>
+<span id="time">0.0 / 0.0</span><button id="freeze">停在接手点</button>
+</div></div>
+<div class="copy">
+<div class="kicker" id="series"></div>
+<h1 aria-live="polite" id="title"></h1>
+<p id="question"></p>
+<button id="enter"><span id="start">接手这一步</span><span aria-hidden="true">↗</span></button>
+<div class="extra"><span>试玩后可在局内改版和保存</span><a id="keep" download>下载原局 ↗</a></div>
+</div></div>
+<nav id="list" aria-label="切换实机片段"></nav>
+<footer class="foot"><span>三段实机，三个选择。可反复接手，随时重来。</span><span>单机体验 · 无需联网</span></footer>
+</main></div>
+<section class="zone" id="play" hidden>
+<div class="bar"><button id="back">‹ 返回片段</button><span id="tip" hidden></span><button id="hint" aria-controls="tip" aria-expanded="false">给点提示</button></div>
+<div id="host"></div>
+</section>
+<script id="assets" type="application/json">__REEL_DATA__</script>
+<script>
+const $=id=>document.getElementById(id),v=$('film'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+const items=JSON.parse($('assets').textContent)
+let current,scrollAt=0,paused=motion.matches
+function uri(data,type){
+  const raw=atob(data),bytes=new Uint8Array(raw.length)
+  for(let n=0;n<raw.length;n++)bytes[n]=raw.charCodeAt(n)
+  return URL.createObjectURL(new Blob([bytes],{type}))
+}
+const sync=()=>{$('toggle').dataset.on=String(!v.paused);$('toggle').setAttribute('aria-label',v.paused?'播放':'暂停')}
+const progress=()=>{
+  const d=v.duration,t=v.currentTime
+  if(!Number.isFinite(d)||!d)return
+  $('filled').style.width=100*t/d+'%'
+  $('cut').style.left=100*current.time/d+'%'
+  $('time').textContent=t.toFixed(2)+' / '+d.toFixed(1)
+}
+function resume(){if(!paused&&!document.hidden&&!$('browse').hidden)v.play().catch(sync)}
+function show(item){
+  if(current===item)return
+  current=item
+  v.pause()
+  document.documentElement.style.setProperty('--accent',item.color)
+  $('series').textContent=String(item.n).padStart(3,'0')+'　/　'+item.channel+'　·　'+item.title
+  $('title').textContent=item.caption
+  $('question').textContent=item.tease
+  for(const it of items)it.tab.setAttribute('aria-pressed',String(it===item))
+  item.src??=uri(item.video,'video/mp4')
+  item.html??=uri(item.game,'text/html;charset=utf-8')
+  v.src=item.src
+  v.muted=true
+  $('start').textContent=item.frame?'继续刚才那局':'从 '+item.time.toFixed(2)+' 秒接手'
+  $('keep').href=item.html
+  $('keep').download='造场-'+item.n+'-'+item.title+'-从接手点开始.html'
+  $('freeze').disabled=$('cut').disabled=true
+  resume()
+}
+for(const item of items){
+  const b=document.createElement('button'),num=document.createElement('span'),box=document.createElement('span'),name=document.createElement('b'),channel=document.createElement('small')
+  num.className='num';num.textContent=String(item.n).padStart(3,'0')
+  name.textContent=item.topic;channel.textContent=item.title
+  box.append(name,channel);b.append(num,box);b.onclick=()=>show(item)
+  $('list').append(b);item.tab=b
+}
+function toggle(){paused=!v.paused;if(paused)v.pause();else resume()}
+v.onclick=$('toggle').onclick=toggle
+v.onloadedmetadata=()=>{$('freeze').disabled=$('cut').disabled=false;progress()}
+v.onplay=v.onpause=sync
+v.ontimeupdate=progress
+$('freeze').onclick=$('cut').onclick=()=>{
+  paused=true;v.pause();v.currentTime=current.time;progress()
+}
+function hint(open){
+  $('hint').setAttribute('aria-expanded',String(open))
+  $('hint').textContent=open?'收起':'给点提示'
+  $('tip').hidden=!open
+}
+$('hint').onclick=()=>hint($('tip').hidden)
+$('enter').onclick=()=>{
+  const it=current
+  scrollAt=window.scrollY;v.pause()
+  $('browse').hidden=true;$('play').hidden=false
+  hint(false)
+  $('tip').textContent=it.lead
+  if(!it.frame){
+    const f=document.createElement('iframe')
+    f.title='接手'+it.title
+    f.allowFullscreen=true
+    f.src=it.html;it.frame=f;$('host').append(f)
+  }
+  for(const item of items)if(item.frame)item.frame.hidden=it!==item
+  $('back').focus({preventScroll:true})
+}
+$('back').onclick=()=>{
+  current.frame.blur()
+  $('play').hidden=true;$('browse').hidden=false
+  $('start').textContent='继续刚才那局'
+  $('enter').focus({preventScroll:true});window.scrollTo(0,scrollAt);resume()
+}
+document.addEventListener('visibilitychange',()=>document.hidden?v.pause():resume())
+show(items[0])
+</script></body></html>

@@ -1,0 +1,147 @@
+// Optional second layer. Real mountPlayer, isolated event targets and a deterministic display clock.
+// Run as a separate Node command. No port, user profile, display device or real browser required.
+import {readFileSync,writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+const args=process.argv.slice(2)
+if(args.some(x=>!['--record','--mount-only','--strict'].includes(x)))throw Error('参数不支持')
+const root=new URL('../../../../',import.meta.url)
+const inputs=['production/forge/dispatch/index.mjs','production/forge/deduce/index.mjs','studio/forge/runtime.mjs',
+  'studio/forge/finish.mjs','studio/forge/gestures/index.mjs','fusion/weave/components.mjs',
+  ...['stage','dispatch','deduce','integrate'].map(x=>'checks/phase5d/extra-controls/live/'+x+'.mjs')]
+function hashes(){
+  return Object.fromEntries(inputs.map(path=>[path,createHash('sha256').update(readFileSync(new URL(path,root))).digest('hex')]))
+}
+const start=Date.now(),before=hashes()
+if(!args.includes('--mount-only'))await import('./run.mjs')
+const {engines,patterns,feels,configs,blind,outcome}=await import('./stage.mjs')
+const {dispatchCase}=await import('./dispatch.mjs')
+const {solveCases}=await import('./deduce.mjs')
+const {mountPlayer}=await import('../../../../studio/forge/runtime.mjs')
+const {createGestures}=await import('../../../../studio/forge/gestures/index.mjs')
+const {decorate}=await import('../../../../studio/forge/finish.mjs')
+const make={}
+for(const e of engines)make[e]=decorate((await import('../../../../production/forge/'+e+'/index.mjs')).createScene)
+
+const keys={left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',action:'Space'}
+const nop=()=>{}
+const canvas=new Proxy({createLinearGradient:()=>({addColorStop:nop}),createRadialGradient:()=>({addColorStop:nop})},
+  {get:(obj,key)=>obj[key]??nop})
+class Element extends EventTarget {
+  dataset={}
+  getContext(){return canvas}
+  removeAttribute(){}
+  setPointerCapture(){}
+  focus(){}
+  replaceChildren(){}
+  fire(type,props={}){this.dispatchEvent(Object.assign(new Event(type,{cancelable:true}),props))}
+}
+
+function mounted(config,mode,tape,n,hold=1){
+  let ms=0,step=null
+  const el=new Element(),nodes=new Map()
+  el.querySelector=s=>{
+    if(!nodes.has(s))nodes.set(s,new Element())
+    return nodes.get(s)
+  }
+  const buttons={}
+  el.querySelector('.zcplay').querySelectorAll=q=>{
+    if(!el.innerHTML)throw Error('未挂载')
+    if(!Object.keys(buttons).length){
+      for(const [,key] of el.innerHTML.matchAll(/data-key="(\w+)"/g)){
+        const b=new Element()
+        b.dataset.key=key
+        buttons[key]=b
+      }
+    }
+    if(q.includes('data-held'))return Object.values(buttons).filter(b=>b.dataset.held)
+    return Object.values(buttons).filter(b=>!q.includes(':not')||b.dataset.key!=='action')
+  }
+  const env={window:new Element(),document:new Element(),performance:{now:()=>ms},
+    matchMedia:q=>({matches:mode==='pad'&&q.includes('pointer:coarse')}),
+    requestAnimationFrame:fn=>{assert.equal(step,null);step=fn;return 1},cancelAnimationFrame:()=>{step=null}}
+  const saved=new Map(Object.keys(env).map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]))
+  let player
+  try{
+    Object.assign(globalThis,env)
+    player=mountPlayer(el,make[config.engine],config,createGestures)
+    el.querySelector('[data-start]').fire('click')
+    function keyEvent(key,down){
+      if(mode==='keyboard')window.fire(down?'keydown':'keyup',{code:keys[key]})
+      else buttons[key].fire(down?'pointerdown':'pointerup',{pointerType:'touch',pointerId:1})
+    }
+    const inputs=new Map(tape)
+    for(let i=0;i<n&&step;i++){
+      if(inputs.has(i-hold))keyEvent(inputs.get(i-hold),false)
+      if(inputs.has(i))keyEvent(inputs.get(i),true)
+      const frame=step
+      step=null
+      ms+=1000/60
+      frame(ms)
+    }
+    const s=player.snapshot()
+    assert.equal(el.querySelector('[data-score]').textContent,s.score+' / '+s.target)
+    assert.equal(el.querySelector('[data-hint]').textContent,s.hint)
+    assert.equal(s.mode,s.status)
+    return s
+  }finally{
+    player?.destroy()
+    for(const [k,descriptor] of saved){
+      if(descriptor)Object.defineProperty(globalThis,k,descriptor)
+      else delete globalThis[k]
+    }
+  }
+}
+
+const sessions=[],timing=[],rotation={},convoy=[]
+for(const engine of engines)for(const pattern of patterns){
+  const config={...configs(engine,pattern).next().value,difficulty:'hard',feel:'weight'}
+  const {tape,end}=engine==='dispatch'?dispatchCase(config):solveCases(config)
+  for(const mode of ['keyboard','pad']){
+    const {mode:state,...finished}=mounted(config,mode,tape,end.tick)
+    assert.deepEqual(finished,end)
+    assert.equal(state,'won')
+    sessions.push({engine,pattern,mode,...outcome(finished)})
+  }
+}
+for(const c of configs('dispatch','sweep')){
+  const group=rotation[c.difficulty]??={n:0,won:0,perfect:0}
+  const s=blind(c,'rotate')
+  group.n++
+  if(s.status==='won'){
+    group.won++
+    if(!s.misses)group.perfect++
+  }
+}
+for(const mode of ['keyboard','pad']){
+  const config={...configs('dispatch','switch').next().value,difficulty:'hard',feel:'weight'}
+  const tape=[]
+  for(let t=0;t<3240;t+=360)tape.push([t,t?'right':'left'],[t+18,t?'down':'action'],[t+36,t?'down':'action'])
+  convoy.push({mode,...outcome(mounted(config,mode,tape,3240,3))})
+  for(const feel of feels){
+    const c={...config,feel}
+    const say=events=>mounted(c,mode,events,54,3)
+    const prefix=[[0,'left'],[6,'action']]
+    const baseline=say(prefix)
+    const fast=say([...prefix,[12,'right']])
+    const slow=say([...prefix,[18,'right']])
+    const repeat=say([...prefix,[12,'action']])
+    timing.push({mode,feel,baseline:baseline.dispatches,fast:fast.dispatches,fastEvent:fast.event,
+      slow:slow.dispatches,repeat:repeat.dispatches})
+  }
+}
+assert.deepEqual(hashes(),before,'运行中源文件变化，不能合并报告')
+const report={synthetic:true,environment:'Node EventTarget, 60 Hz, no layout or pixels',
+  started:new Date(start).toISOString(),node:process.version,sha256:before,sessions,rotation,convoy,timing}
+console.log('播放器逐字段复演',sessions.length,'场')
+console.log('右移确认循环',JSON.stringify(rotation))
+console.log('播放器固定装箱循环',JSON.stringify(convoy))
+console.table(timing)
+if(args.includes('--record')){
+  const path='mounted-'+report.started.replace(/[-:.]/g,'')+'.json'
+  writeFileSync(new URL(path,import.meta.url),JSON.stringify(report,null,2)+'\n',{flag:'wx'})
+  console.error('已记录 '+path)
+}
+if(args.includes('--strict')&&(convoy.some(x=>x.status==='won')||
+  timing.some(x=>x.fast!==1||x.repeat!==2||x.baseline!==1||x.slow!==1)))process.exitCode=1
+

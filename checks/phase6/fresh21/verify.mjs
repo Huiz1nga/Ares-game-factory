@@ -1,0 +1,155 @@
+import {visit} from './surface.mjs'
+import {digest} from '../fresh20/browser.mjs'
+const id='run-'+Date.now()
+console.log(id)
+const {go,view,read,button,btn,txt,tap,keys,pause,shot,dl,write,close,audit,page,local}=await visit(id)
+audit.checks=[]
+audit.steps=[]
+audit.observed={}
+async function see(label,match=[],absent=[]){
+  const t=await shot(label)
+  const missing=match.filter(r=>!r.test(t)).map(String),unexpected=absent.filter(r=>r.test(t)).map(String)
+  audit.checks.push({label,missing,unexpected})
+  console.log(label,...missing,...unexpected)
+  if(missing.length||unexpected.length)process.exitCode=1
+  write()
+  return t
+}
+async function test(name,run){
+  try{
+    await run()
+    audit.steps.push({name,completed:true})
+  }catch(e){
+    audit.steps.push({name,completed:false,error:e.message.slice(0,310)})
+    console.error(name,e.message.slice(0,270))
+    process.exitCode=1
+    await shot('stop-'+name).catch(()=>{})
+  }
+  write()
+}
+async function buttons(...choices){for(const q of choices)await btn(q)}
+async function juice(){await buttons('开始试玩','确认','向右','确认','向右','确认')}
+const rect=async name=>{
+  const b=button(name)
+  if(!await b.count())return null
+  const box=await b.boundingBox()
+  return box&&{...box,onScreen:box.y>=0&&box.y+box.height<=844&&box.x>=0&&box.x+box.width<=390}
+}
+try{
+  await test('front',async()=>{
+    await go('start')
+    await see('01-intro',[/播放互动实录/,/出题/])
+    await tap(90,546)
+    await view()
+    await see('02-film')
+    await tap(122,468)
+    await pause(4140)
+    await tap(280,540)
+    await pause(4140)
+    await see('03-options')
+    await tap(294,613)
+    await pause(550)
+    await see('04-handoff',[/接手这一步/,/出题 ↓/])
+    audit.observed.firstViewport={challenge:await rect(/^出题/),relay:await rect(/导出接力版/)}
+    await buttons('接手这一步','向右','加速')
+    await pause(1130)
+    await btn('暂停')
+    const t=await see('05-drive')
+    audit.observed.attempt=t.split('\n').filter(l=>/这次没达成|小挑战完成|路肩|^(\d+) \/ 5$/.test(l)).slice(0,5)
+    await dl(/导出接力版/,'straight.html')
+    await page().mouse.wheel(0,-216)
+    await pause(410)
+    await see('06-find-challenge',[/留在路面上，穿过第一道绿门/])
+    await btn(/^出题/)
+    await see('07-export',[/下载挑战版/])
+    await dl(/下载挑战版/,'question.html')
+    await go('straight.html')
+    await see('08-default',[/本局小挑战/,/留在路面上，穿过第一道绿门/,/接手这一步/])
+    await go('question.html')
+    await see('09-challenge',[/随附挑战/,/留在路面上，穿过第一道绿门/,/接手这一步/])
+  })
+  await test('bridge',async()=>{
+    await go('pick')
+    await see('10-pick',[/双桨灯会/,/试三种玩法/])
+    await txt('试三种玩法')
+    await pause(550)
+    await see('11-rules',[/踏板开桥/])
+    await tap(199,411)
+    await view()
+    await see('12-bridge',[/两人互相开桥/,/上排第3岛/])
+    await btn('开始试玩')
+    await tap(166,334)
+    await pause(550)
+    await see('13-first-pad',[/换团团过桥/])
+    await btn('换人')
+    await tap(280,425)
+    await pause(660)
+    await see('14-second-pad',[/换阿栗过桥/,/^0 \/ 3$/m])
+    await btn('留给朋友这一步')
+    await see('15-pin',[/进度 0 \/ 3/,/导出接力版/])
+    await dl(/导出接力版/,'relay.html')
+    await go('relay.html')
+    await see('16-friend',[/进度 0 \/ 3/,/看这道题/],[/两人互相开桥/])
+    await btn('看这道题')
+    await see('17-brief',[/两人互相开桥/,/从起点试这题/])
+    await buttons('从起点试这题','接手这一步','换人')
+    await tap(337,361)
+    await pause(530)
+    await btn('换人')
+    await tap(335,423)
+    await pause(550)
+    await see('18-won',[/小挑战完成/,/^1 \/ 3$/m])
+    await btn(/改这局/)
+    await pause(750)
+    await tap(194,70)
+    await tap(44,534)
+    await see('19-change',[/附上原目标 3/,/目标 3 → 5/,/朋友将从头开始/])
+    await dl(/下载我的版本/,'reply.html')
+    await go('reply.html',false)
+    await see('20-return',[/收到的目标改动\s*3 → 5/,/只换目标，重新开局/,/得分达到 5/],[/收到的接力点/])
+    await btn('开始试玩')
+    await keys('ArrowRight','ArrowRight','Space','ArrowRight','ArrowRight','ArrowRight','ArrowRight','Space','ArrowRight','ArrowRight','ArrowRight','Space','ArrowRight')
+    await see('21-return-played',[/^1 \/ 5$/m,/两人接力，灯笼点亮了/])
+  })
+  await test('three',async()=>{
+    await go('pick')
+    await tap(337,36)
+    await view()
+    await tap(108,191)
+    await see('22-main',[/主要玩法/,/波西亚时光/])
+    await tap(127,479)
+    await see('23-style',[/蔚蓝/])
+    await tap(121,368)
+    await see('24-controls',[/光遇/])
+    await tap(119,363)
+    await pause(650)
+    await see('25-result',[/雪峰风车集/,/生产经营 · 雪岭晨光/,/波西亚时光/,/蔚蓝/,/光遇/])
+    await juice()
+    await pause(240)
+    await see('26-order',[/^1 \/ 5$/m])
+    await buttons('暂停','给朋友出题')
+    await see('27-initial-menu',[/从头开始/,/交完下一单，钱比接单前多/])
+    await tap(336,222)
+    await btn('留给朋友这一步')
+    const t=await see('28-checkpoint',[/已留 1\/5/,/库存 0 · 10 币/],[/给朋友出题|换题 \/ 出题|出题 ↓/])
+    audit.observed.afterPin=t.split('\n').filter(l=>l.length<110&&/已附接力点|导出接力版|给朋友出题|换题 \/ 出题|出题 ↓/.test(l))
+    await dl(/导出接力版/,'shop-saved.html')
+    await btn('移除')
+    await see('29-removed',[/给朋友出题/,/^1 \/ 5$/m])
+    await buttons('给朋友出题',/交完下一单/)
+    await see('30-reset-menu',[/从头开始/,/交完下一单，钱比接单前多/])
+    await dl(/下载挑战版/,'shop-question.html')
+    await go('shop-saved.html')
+    await see('31-shop-saved',[/已交 1 \/ 5 单/,/接手这一步/],[/交完下一单|看这道题|随附挑战/])
+    await go('shop-question.html')
+    await see('32-shop-question',[/交完下一单，钱比接单前多/,/开始试玩/],[/收到的接力点/])
+    await juice()
+    await pause(300)
+    await see('33-shop-played',[/小挑战完成/,/已交 1 单 · 10 币/,/^1 \/ 5$/m])
+  })
+}finally{
+  for(const f of audit.files)if(digest(local(f.file))!==f.sha256||!audit.contexts.some(c=>c.file===f.file&&c.offline))process.exitCode=1
+  if(audit.files.length!==6||audit.faults.length||audit.blocked.length)process.exitCode=1
+  console.log({stages:audit.steps,observations:audit.observed,pages:audit.contexts.length,downloads:audit.files.length,faults:audit.faults,blocked:audit.blocked})
+  await close()
+}

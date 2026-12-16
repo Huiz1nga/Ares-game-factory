@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src file: 'self';script-src 'self' file:;style-src 'unsafe-inline'">
+<title>造场 · 明暗保护对照</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#131816;color:#f8f7ec;font:15px/1.58 system-ui,"Microsoft YaHei",sans-serif;color-scheme:dark;--green:#bef5ca;--muted:#bac8c0;--line:#3a463f}
+body{margin:0 auto;padding:22px 0 35px;width:min(960px,calc(100% - 32px))}
+p,h1,h2{margin:0}
+a{color:var(--green);text-underline-offset:4px}
+header,.line,.bar,nav,.versions,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:13px}
+header strong{color:var(--green);font-size:17px}
+h1{font-size:clamp(21px,3vw,29px);margin:18px 0 4px;line-height:1.34}
+h2{font-size:19px;margin-bottom:7px}
+p{color:var(--muted)}
+.line{margin:17px 0 10px}
+nav,.versions{gap:6px}
+button{font:inherit;min-height:40px;border-radius:7px;border:1px solid var(--line);background:#1e2723;color:#f1f6f2;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #ffd891;outline-offset:2px}
+[aria-pressed=true]{background:var(--green);color:#162118;border-color:var(--green);font-weight:640}
+.versions button:first-child[aria-pressed=true]{background:#ffdb9c;border-color:#ffdb9c}
+#main{display:block;width:100%;min-height:0;padding:0;overflow:hidden;position:relative;aspect-ratio:16/9;border:none;border-radius:9px;background:#18231e}
+#main img{position:absolute;width:100%;left:0;top:0}
+#main.candidate img{top:-100%}
+.bar{padding:12px 0;color:var(--muted);font-size:14px;flex-wrap:wrap}
+#value{color:var(--green);font-weight:650;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer}
+details img{display:block;max-width:100%;margin:12px auto}
+aside{margin:22px 0 10px;border-top:1px solid var(--line);padding-top:18px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:15px 0}
+.phones a{text-decoration:none;display:block}
+.phones img{display:block;width:100%;border-radius:7px;margin-top:8px}
+footer{font-size:13px;flex-wrap:wrap;margin-top:18px;color:var(--muted)}
+@media(max-width:680px){
+ body{padding-top:13px;width:calc(100% - 24px)}
+ .line{flex-direction:column;gap:7px}
+ nav,.versions{width:100%}
+ nav button,.versions button{padding:0 4px;flex:1}
+ .phones{display:block}
+ .phones a{margin-top:12px}
+ .phones img{max-width:320px}
+ header{font-size:12px}
+ header strong{font-size:15px}
+ .bar{font-size:13px;gap:3px}
+ p{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><strong>造场 · 明暗保护对照</strong><span>第 12 轮 R · 内部预览</span></header>
+<main>
+<h1>同一画面，切换保护范围</h1>
+<p id="note"></p>
+<div class="line">
+<nav aria-label="场景"><button>故事</button><button>经营</button><button>工坊</button><button>生存</button></nav>
+<div class="versions" aria-label="版本"><button>Q 生产版</button><button>R 候选版</button></div>
+</div>
+<button id="main" aria-label="切到另一版本"><img alt=""></button>
+<div class="bar"><span id="value" aria-live="polite"></span><span>点画面或按空格切换　·　<a id="full" href="#">查看原尺寸</a></span></div>
+<details><summary>同时看两张小图与不同场景</summary>
+<p>每行左图来自生产版，右图来自候选。首行与上方同一时刻，第二行换用另一组雪岭配置。</p>
+<img id="pair" alt="同机位小图对比"><img id="extra" alt="雪岭同操作对比">
+</details>
+<aside>
+<h2>窄屏提示，保留原有操作说明</h2>
+<p>三张均为 320 × 640 视口的播放器截图。调度显示当前目标港口，推理显示选中票和线索，生存拾取后方位随新物件变化。绿底一行是候选预览。</p>
+<div class="phones">
+<a href="evidence/phone-320-dispatch-pulse.png">调度 · 港口时间<img src="evidence/phone-320-dispatch-pulse.png" alt="调度计时与到岗数"></a>
+<a href="evidence/phone-320-deduce-sweep.png">推理 · 切换车票<img src="evidence/phone-320-deduce-sweep.png" alt="推理选中发车时间"></a>
+<a href="evidence/phone-320-survive-switch.png">生存 · 拾取后<img src="evidence/phone-320-survive-switch.png" alt="生存换位与生命"></a>
+</div>
+</aside>
+<details>
+<summary>生存的标签位置会不会残留？</summary>
+<p>左右仍是生产版和候选。由上到下对应开局、向右移动拾取一枚、停止输入后失败。只对现有画面做局部保护，角色和物件原有遮挡关系保持不变。</p>
+<img src="evidence/motion-switch-night.png" alt="物件换位前后与结束">
+</details>
+<footer><span>数值为原画文字明暗差保留比例，不能代表真人识读率。</span><a href="RESULT.md">复验记录与接入方法</a></footer>
+</main>
+<script src="gallery.js"></script>
+</body></html>

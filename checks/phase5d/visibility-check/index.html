@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'self' file:">
+<title>造场 · 画面辨识手册</title>
+<style>
+:root{--bg:#121615;--muted:#b3bdb7;--soft:#222925;--line:#38423c;--jade:#a5edc4;--text:#f4f4e9;--gold:#ffd18b;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--text)}
+body,h1,h2,p,figure{margin:0} a{color:var(--jade);text-underline-offset:4px}
+button,select{cursor:pointer;font:inherit;color:inherit;border:1px solid var(--line);background:var(--soft);padding:0 14px;min-height:40px;border-radius:7px}
+button:hover,select:hover{border-color:var(--jade)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+body{width:min(1096px,calc(100% - 40px));margin:auto}
+header,.top,.index-head,.zoom-tools,.close-up,.controls,figcaption,.meta,.foot{display:flex;gap:10px;align-items:center;justify-content:space-between}
+header{padding:22px 0 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-size:16px;font-weight:700}
+.brand svg{color:var(--jade)}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,Consolas,monospace}
+.top{margin:26px 0 12px;flex-wrap:wrap}
+h1{font-size:clamp(24px,3vw,33px);font-weight:630;letter-spacing:.01em;line-height:1.35}
+#seq{color:var(--jade);font-size:15px;letter-spacing:.03em;display:block;margin-bottom:5px}
+.controls{gap:7px}
+.controls button{font-size:20px;width:43px;padding:0}
+select{max-width:205px}
+#notes{max-width:860px;font-size:16px;color:#d0dbd2;line-height:1.75}
+#warn{background:#483522;color:var(--gold);border-radius:5px;padding:3px 8px;font-size:13px;margin-right:9px}
+.triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:21px}
+figcaption{font-size:15px;margin-bottom:9px;line-height:1.35;font-weight:600}
+figcaption em{font:14px ui-monospace,Consolas,monospace;color:var(--muted);font-style:normal;margin-right:8px}
+figcaption small{color:var(--muted);font-size:13px;font-weight:400}
+figure:last-child figcaption,figure:last-child strong,figure:last-child figcaption em{color:var(--jade)}
+.panel,.mini,.zoom{display:block;position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;min-height:0;background:#080b0a}
+.panel{padding:0;border:0;border-radius:6px;cursor:zoom-in}
+.panel:hover{box-shadow:0 0 0 2px var(--jade)}
+.panel img,.mini img,.zoom img{position:absolute;max-width:none;width:300%;left:0;top:0}
+figure:nth-child(2) img{left:-100%}
+figure:last-child img,.mini img{left:-200%}
+.metric{display:flex;gap:8px;align-items:center;min-height:42px;font-size:13px;color:var(--muted);line-height:1.35}
+.metric strong{margin-left:auto;font-size:17px;font-weight:600;color:var(--text)}
+.swatch{display:inline-block;width:17px;height:17px;border-radius:50%;border:1px solid #fff3;margin-right:-4px}
+.meta{font-size:13px;align-items:baseline;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+.meta span:last-child{font-variant-numeric:tabular-nums}
+.index-head{margin:34px 0 14px}
+.index-head a,.foot{font-size:13px}
+h2{font-size:18px;font-weight:600}
+#list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 11px}
+#list button{font-size:14px;text-align:left;background:transparent;padding:3px 3px 6px;border-color:transparent}
+#list button:hover{border-color:var(--muted)}
+#list button[aria-current=true]{border-color:var(--jade);background:#25362e;color:var(--jade)}
+.mini{border-radius:4px;margin-bottom:6px}
+.caption{margin-left:4px}
+.caption b{font:13px ui-monospace,Consolas,monospace;color:var(--muted);margin-right:6px}
+.caption i{color:var(--gold);font-style:normal;float:right;padding-right:5px;font-size:12px}
+details{padding:15px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+summary{font-size:16px;cursor:pointer;color:var(--text)}
+details p{margin-top:10px;max-width:850px}
+#devices{margin:30px 0 0}
+.device{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.device a{font-size:14px;text-decoration:none;padding:7px 13px;border:1px solid var(--line);border-radius:6px}
+.foot{color:var(--muted);padding:18px 0 40px;flex-wrap:wrap}
+dialog{width:min(988px,96vw,calc((100dvh - 136px)*1.77778 + 28px));max-height:calc(100dvh - 12px);padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:#19201d;color:var(--text)}
+dialog::backdrop{background:#080c0be8}
+.zoom img{width:100%}
+.zoom-tools{gap:5px;justify-content:flex-start;margin-top:10px}
+.zoom-tools button{flex:1;padding:0 3px;font-size:14px}
+.zoom-tools button[aria-pressed=true]{background:var(--jade);color:var(--bg);font-weight:650}
+.close-up{margin-bottom:9px;font-size:14px}
+.close-up button{padding:0 8px;min-height:32px}
+@media(max-width:860px){
+ #list{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .triptych{gap:9px}
+ .metric{font-size:12px}
+ .metric strong{font-size:15px}
+ .swatch{display:none}
+ body{width:calc(100% - 28px)}
+}
+@media(max-width:740px){
+ .triptych{grid-template-columns:minmax(0,1fr);gap:17px;margin-top:15px}
+ .top{margin:17px 0 11px}
+ #seq{font-size:13px;display:block}
+ .controls{width:100%}
+ select{flex:1;max-width:none;min-width:0}
+ header{padding:14px 0 12px}
+ header .wide{display:none}
+ #notes{font-size:14px}
+ .metric{min-height:32px;font-size:13px}
+ .swatch{display:inline-block}
+ #list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
+ figcaption{font-size:14px;margin-bottom:6px}
+ .meta{gap:6px}
+ .index-head{margin-top:24px}
+ .brand{font-size:15px}
+ .index-head h2{font-size:16px}
+}
+@media(max-width:485px){
+ #list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ dialog{padding:9px}
+ .zoom-tools button{font-size:13px}
+}
+@media(max-width:365px){header .sample{display:none} .brand{white-space:nowrap}}
+#compare{display:none}
+@media(max-width:740px){#compare{display:block;width:auto;flex-shrink:0;white-space:nowrap;padding:0 8px;color:var(--jade);font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="26" height="23" viewBox="0 0 26 23" aria-hidden="true"><path d="M1 16L9 2H16L8 16ZM10 21L21 2H25L14 21Z" fill="currentColor"/><path d="M17 21L24 9V21Z" fill="#edc087"/></svg>造场 · 画面辨识手册</div><div><span class="wide">第 12 轮　/　</span><span class="sample">23 类实绘　·　</span>内部演练</div></header>
+<main>
+<section id="case" aria-label="同一操作的三个版本">
+<div class="top">
+ <div aria-live="polite"><span id="seq" class="mono"></span><h1></h1></div>
+ <div class="controls"><button id="prev" aria-label="上一组">←</button><select id="pick" aria-label="选择对照组"></select><button id="next" aria-label="下一组">→</button><button id="compare">大图对照</button></div>
+</div>
+<p id="notes"><span id="warn" hidden>待复查</span><span id="note"></span></p>
+<div class="triptych"></div>
+<div class="meta"><span id="method"></span><span id="state"></span></div>
+</section>
+<div class="index-head"><h2>12 组对照</h2><a href="#devices">查看小屏操作实图 ↓</a></div>
+<nav id="list" aria-label="按场景查看"></nav>
+<details open id="devices">
+<summary>播放器实图 · 轻触或按右键之后</summary>
+<p>同一播放器分别运行在 4 种模拟视口。打开原图可检查按钮与画布边界。这里是运行中的截屏，时点与上方冻结画面不同。</p>
+<div class="device"><a href="evidence/dispatch-320.png">调度　320 × 640</a><a href="evidence/deduce-390.png">推理　390 × 844</a><a href="evidence/merge-844.png">消除　844 × 390</a><a href="evidence/deck-1024.png">卡牌　1024 × 600</a></div>
+</details>
+<details>
+<summary>其余场景与测量说明</summary>
+<p>全部 23 类的同一套暗色组合。每行依次是原画、只加画法与当前生产版。总览经缩放压缩，只供查看构图。</p>
+<div class="device"><a href="evidence/group-0.jpg">推理至机关解谜</a><a href="evidence/group-1.jpg">收集至故事</a><a href="evidence/group-2.jpg">工坊至潜行</a><a href="evidence/group-3.jpg">养成至跳跃</a><a href="evidence/group-4.jpg">飞行、探索与生存</a></div>
+<p>在 352 × 198 的无损画面上，比较正常绘字与仅略去绘字时同一批像素的明暗差，以原画为 100%。有 15 类在当前帧能测到文字，其余 8 类不计入文字统计。黑白画法下的色差来自玩家可见的两处物件，去掉平均灰度后算色距，同样以原画为 100%。</p>
+<p>每组三幅画面的按键、时钟与场景相同。原画保留地域图层，只关闭后期处理。中图是隔离保护效果的实验对照。右图由生产版直接绘制。放大使用 960 × 540 的 WebP 预览。按左右键翻组，放大后可按 1、2、3 切换版本。</p>
+<p>这里测量的是像素变化，无法推断玩家识读成功率、色觉适应性或对参考作品的还原程度。<a href="RESULT.md">完整记录与复验方法</a></p>
+</details>
+</main>
+<div class="foot"><span>本地对照 · 仅使用公开选项与合成输入</span><a href="#case">回到对照 ↑</a></div>
+<dialog id="viewer" aria-labelledby="zoomTitle">
+ <div class="close-up"><strong id="zoomTitle"></strong><button id="close">关闭</button></div>
+ <div class="zoom"><img alt=""></div>
+ <div class="zoom-tools" aria-label="选择版本"><button>1 原画</button><button>2 只加画法</button><button>3 生产版</button></div>
+</dialog>
+<script src="plates.js"></script>
+<script src="viewer.js"></script>
+</body></html>

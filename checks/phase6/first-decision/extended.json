@@ -1,0 +1,594 @@
+{
+  "uncovered": [],
+  "trialsByEngine": [
+    {
+      "engine": "jump",
+      "show": "落稳后第二跳不助跑",
+      "script": "r20 ra31 .40 ra30 .76",
+      "frames": 387,
+      "commands": [
+        [
+          0,
+          20,
+          "r"
+        ],
+        [
+          20,
+          31,
+          "ra"
+        ],
+        [
+          157,
+          30,
+          "ra"
+        ]
+      ],
+      "opened": [
+        [
+          "jump.pulse",
+          "jump.sweep"
+        ]
+      ],
+      "observations": [
+        {
+          "key": "jump.sweep",
+          "final": {
+            "score": 1,
+            "status": "lost"
+          },
+          "hint": "跌出云层，重开再试。"
+        },
+        {
+          "key": "jump.switch",
+          "final": {
+            "score": 1,
+            "status": "lost"
+          },
+          "hint": "跌出云层，重开再试。"
+        },
+        {
+          "key": "jump.pulse",
+          "final": {
+            "score": 1,
+            "status": "playing"
+          },
+          "hint": "向右走近星印。"
+        }
+      ]
+    },
+    {
+      "engine": "fly",
+      "show": "过第一环后往右下压",
+      "script": "ru55 .155 rd40 .217",
+      "frames": 677,
+      "commands": [
+        [
+          0,
+          55,
+          "ru"
+        ],
+        [
+          298,
+          40,
+          "rd"
+        ]
+      ],
+      "opened": [
+        [
+          "fly.sweep",
+          "fly.switch"
+        ],
+        [
+          "fly.pulse",
+          "fly.sweep"
+        ]
+      ],
+      "observations": [
+        {
+          "key": "fly.sweep",
+          "final": {
+            "score": 2,
+            "status": "playing",
+            "misses": 0
+          },
+          "hint": "向左下飞，让白点进入金环。"
+        },
+        {
+          "key": "fly.switch",
+          "final": {
+            "score": 1,
+            "status": "playing",
+            "misses": 1
+          },
+          "hint": "向左上飞，让白点进入金环。"
+        },
+        {
+          "key": "fly.pulse",
+          "final": {
+            "score": 1,
+            "status": "playing",
+            "misses": 1
+          },
+          "hint": "向左上飞，让白点进入金环。"
+        }
+      ]
+    },
+    {
+      "engine": "fly",
+      "show": "过第一环后先向左下，再向下",
+      "script": "ru55 .155 ld34 d37 .191",
+      "frames": 667,
+      "commands": [
+        [
+          0,
+          55,
+          "ru"
+        ],
+        [
+          298,
+          34,
+          "ld"
+        ],
+        [
+          332,
+          37,
+          "d"
+        ]
+      ],
+      "opened": [
+        [
+          "fly.pulse",
+          "fly.sweep"
+        ],
+        [
+          "fly.pulse",
+          "fly.switch"
+        ]
+      ],
+      "observations": [
+        {
+          "key": "fly.sweep",
+          "final": {
+            "score": 1,
+            "status": "playing",
+            "misses": 1
+          },
+          "hint": "已对准，松开方向键稳住，按住加速。"
+        },
+        {
+          "key": "fly.switch",
+          "final": {
+            "score": 1,
+            "status": "playing",
+            "misses": 1
+          },
+          "hint": "向右上飞，让白点进入金环。"
+        },
+        {
+          "key": "fly.pulse",
+          "final": {
+            "score": 2,
+            "status": "playing",
+            "misses": 0
+          },
+          "hint": "向左上飞，让白点进入金环。"
+        }
+      ]
+    },
+    {
+      "engine": "traverse",
+      "show": "绕泉后往右前方走一段，停稳等灯",
+      "script": "ul90 u62 .20 ur175 .96",
+      "frames": 443,
+      "commands": [
+        [
+          0,
+          90,
+          "ul"
+        ],
+        [
+          90,
+          62,
+          "u"
+        ],
+        [
+          172,
+          175,
+          "ur"
+        ]
+      ],
+      "opened": [
+        [
+          "traverse.sweep",
+          "traverse.switch"
+        ]
+      ],
+      "observations": [
+        {
+          "key": "traverse.sweep",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "visited": 1
+          },
+          "hint": "靠近金灯后松开方向 · 灯油 54"
+        },
+        {
+          "key": "traverse.switch",
+          "final": {
+            "score": 1,
+            "status": "playing",
+            "visited": 1
+          },
+          "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 58"
+        },
+        {
+          "key": "traverse.pulse",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "visited": 1
+          },
+          "hint": "回头找金灯，靠近后停步 · 灯油 53"
+        }
+      ]
+    },
+    {
+      "engine": "survive",
+      "show": "拿到右侧光团后往左上走",
+      "script": "ru17 r61 ul100 .36",
+      "frames": 192,
+      "commands": [
+        [
+          0,
+          16,
+          "ru"
+        ],
+        [
+          16,
+          54,
+          "r"
+        ],
+        [
+          70,
+          89,
+          "ul"
+        ]
+      ],
+      "opened": [
+        [
+          "survive.sweep",
+          "survive.switch"
+        ],
+        [
+          "survive.pulse",
+          "survive.sweep"
+        ]
+      ],
+      "observations": [
+        {
+          "key": "survive.sweep",
+          "final": {
+            "score": 2,
+            "status": "playing",
+            "hp": 3,
+            "gold": 1,
+            "shield": 1,
+            "wind": 1
+          },
+          "hint": "侧移，躲开带箭头的冲刺路线！"
+        },
+        {
+          "key": "survive.switch",
+          "final": {
+            "score": 1,
+            "status": "playing",
+            "hp": 3,
+            "gold": 1,
+            "shield": 1,
+            "wind": 0
+          },
+          "hint": "侧移，躲开带箭头的冲刺路线！"
+        },
+        {
+          "key": "survive.pulse",
+          "final": {
+            "score": 1,
+            "status": "playing",
+            "hp": 3,
+            "gold": 1,
+            "shield": 1,
+            "wind": 0
+          },
+          "hint": "侧移，躲开带箭头的冲刺路线！"
+        }
+      ]
+    },
+    {
+      "engine": "survive",
+      "show": "拿到右侧光团后平移向左",
+      "script": "ru17 r61 l100 .36",
+      "frames": 192,
+      "commands": [
+        [
+          0,
+          16,
+          "ru"
+        ],
+        [
+          16,
+          54,
+          "r"
+        ],
+        [
+          70,
+          89,
+          "l"
+        ]
+      ],
+      "opened": [
+        [
+          "survive.pulse",
+          "survive.sweep"
+        ],
+        [
+          "survive.pulse",
+          "survive.switch"
+        ]
+      ],
+      "observations": [
+        {
+          "key": "survive.sweep",
+          "final": {
+            "score": 1,
+            "status": "playing",
+            "hp": 3,
+            "gold": 1,
+            "shield": 0,
+            "wind": 0
+          },
+          "hint": "护盾挡住了影兽！"
+        },
+        {
+          "key": "survive.switch",
+          "final": {
+            "score": 1,
+            "status": "playing",
+            "hp": 3,
+            "gold": 1,
+            "shield": 0,
+            "wind": 0
+          },
+          "hint": "护盾挡住了影兽！"
+        },
+        {
+          "key": "survive.pulse",
+          "final": {
+            "score": 2,
+            "status": "playing",
+            "hp": 3,
+            "gold": 2,
+            "shield": 0,
+            "wind": 0
+          },
+          "hint": "护盾挡住了影兽！"
+        }
+      ]
+    },
+    {
+      "engine": "workshop",
+      "show": "连续取三次原料",
+      "script": "a2 .15 a2 .15 a2 .30",
+      "frames": 100,
+      "commands": [
+        [
+          0,
+          2,
+          "a"
+        ],
+        [
+          26,
+          2,
+          "a"
+        ],
+        [
+          51,
+          2,
+          "a"
+        ]
+      ],
+      "opened": [
+        [
+          "workshop.pulse",
+          "workshop.sweep"
+        ]
+      ],
+      "observations": [
+        {
+          "key": "workshop.sweep",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "raw": 4,
+            "goods": 0,
+            "coins": 5
+          },
+          "hint": "原料已满，去加工"
+        },
+        {
+          "key": "workshop.switch",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "raw": 2,
+            "goods": 0,
+            "coins": 0
+          },
+          "hint": "钱不够，先卖现货"
+        },
+        {
+          "key": "workshop.pulse",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "raw": 2,
+            "goods": 0,
+            "coins": 5
+          },
+          "hint": "果树再生中，稍等一下"
+        }
+      ]
+    },
+    {
+      "engine": "deck",
+      "show": "先出绿牌，再接蓝牌",
+      "script": "a3 .15 l3 .15 a3 .42",
+      "frames": 122,
+      "commands": [
+        [
+          0,
+          3,
+          "a"
+        ],
+        [
+          27,
+          3,
+          "l"
+        ],
+        [
+          53,
+          3,
+          "a"
+        ]
+      ],
+      "opened": [
+        [
+          "deck.pulse",
+          "deck.switch"
+        ]
+      ],
+      "observations": [
+        {
+          "key": "deck.sweep",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "energy": 3,
+            "light": 2,
+            "spent": 1,
+            "recovered": 2,
+            "chain": 0
+          },
+          "hint": "左右换牌，另出一张后解锁"
+        },
+        {
+          "key": "deck.switch",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "energy": 3,
+            "light": 2,
+            "spent": 1,
+            "recovered": 2,
+            "chain": 0
+          },
+          "hint": "左右换牌，另出一张后解锁"
+        },
+        {
+          "key": "deck.pulse",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "energy": 3,
+            "light": 3,
+            "spent": 1,
+            "recovered": 2,
+            "chain": 2
+          },
+          "hint": "左右换牌，另出一张后解锁"
+        }
+      ]
+    },
+    {
+      "engine": "idle",
+      "show": "先升矿，等晶石出来再按第三项",
+      "script": "a3 .368 r2 .15 r2 .15 a2 .55",
+      "frames": 413,
+      "commands": [
+        [
+          0,
+          3,
+          "a"
+        ],
+        [
+          332,
+          2,
+          "r"
+        ],
+        [
+          347,
+          2,
+          "r"
+        ],
+        [
+          362,
+          2,
+          "a"
+        ]
+      ],
+      "opened": [
+        [
+          "idle.sweep",
+          "idle.switch"
+        ]
+      ],
+      "observations": [
+        {
+          "key": "idle.sweep",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "coins": 4,
+            "ore": 2,
+            "crystals": 3,
+            "quarry": 1,
+            "furnace": 0,
+            "bursts": 0,
+            "charge": 0
+          },
+          "hint": "还差4币，等租金到账"
+        },
+        {
+          "key": "idle.switch",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "coins": 9,
+            "ore": 2,
+            "crystals": 2,
+            "quarry": 1,
+            "furnace": 0,
+            "bursts": 0,
+            "charge": 0
+          },
+          "hint": "售出一晶，收入5币"
+        },
+        {
+          "key": "idle.pulse",
+          "final": {
+            "score": 0,
+            "status": "playing",
+            "coins": 7,
+            "ore": 2,
+            "crystals": 1,
+            "quarry": 0,
+            "furnace": 0,
+            "bursts": 0,
+            "charge": 1
+          },
+          "hint": "先爆发获得热芯"
+        }
+      ]
+    }
+  ]
+}

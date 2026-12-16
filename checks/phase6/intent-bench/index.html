@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>想法试航 · 造场</title>
+<link rel="stylesheet" href="style.css">
+<script src="cards.js" defer></script>
+<script src="matches.js" defer></script>
+<script src="desk.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><svg width="34" height="33" viewBox="0 0 34 33" fill="none" aria-hidden="true"><path d="M2 25h30L24 32H9Z" fill="#123e42"/><path d="M17 1v21H2Z" fill="#ef5b36"/><path d="M20 7v15h12Z" fill="#148174"/></svg><b>造场</b><span>想法试航</span></div>
+    <button id="records"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h12v16H4z M7 8h6m-6 4h5m8-6v12"/></svg>记录与导出 <b id="total">0</b></button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>你的想法，做出来了吗？</h1>
+      <p>看一句话会选出哪三款，再核对最想做的动作。</p>
+    </div>
+    <svg class="coast" viewBox="0 0 480 170" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="ripples" width="33" height="10" patternUnits="userSpaceOnUse"><path d="M0 5Q8 -1 16 5T33 5" stroke="#2f877a" opacity=".5"/></pattern>
+        <linearGradient id="sea" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#f6f5e9"/><stop offset=".34" stop-color="#8bd1bc"/><stop offset="1" stop-color="#249788"/></linearGradient>
+      </defs>
+      <circle cx="335" cy="86" r="60" fill="#ffae64"/>
+      <path d="M72 120Q143 102 191 91L242 68 291 106 355 119 450 98 480 99V160H70Z" fill="#c5dcc4"/>
+      <path d="M150 121 218 97 257 103 307 89 340 105 414 82 480 82V132H150Z" fill="#84b7a8"/>
+      <path d="M0 120H480V170H0Z" fill="url(#sea)"/><path d="M121 122H480V170H121Z" fill="url(#ripples)"/>
+      <path d="M353 114 371 106 389 82 432 76 453 60 480 57V155L429 148 409 129 380 128Z" fill="#144649"/>
+      <path d="M370 108 387 80 410 77 435 69 455 49 480 49V62L454 67 434 90 402 95Z" fill="#278674"/>
+      <path d="M446 60V24L432 61ZM468 53V12L453 56Z" fill="#144649"/>
+      <g stroke="#143f44" stroke-width="2" stroke-linejoin="round">
+        <path d="M398 34 389 85 423 82 414 34Z" fill="#fff8df"/>
+        <path d="M395 51H418L420 63H393Z" fill="#f8613e" stroke="none"/>
+        <path d="M399 34V23H413V34 M397 24H415L406 16Z" fill="#ff7240"/><path d="M391 34H421 M406 16V10 M402 83V72H409V83" fill="#143f44"/>
+      </g>
+      <path d="M398 26 221 7 213 52 398 30Z" fill="#fffde5" opacity=".94"/>
+      <path d="M177 132H250L237 145H190Z" fill="#0d4249"/>
+      <path d="M216 71V132" stroke="#0d4249" stroke-width="2.5"/>
+      <path d="M211 75V128H173Z" fill="#fffaf0"/><path d="M220 87V128H248Z" fill="#ed5936"/>
+      <path d="M216 66 238 72 216 78Z" fill="#ed5936"/>
+      <path d="M25 108C68 76 141 89 143 51S69 29 122 54C154 68 175 35 197 37" stroke="#227b73" stroke-width="1.7" stroke-dasharray="5 6"/>
+      <path d="M195 28 228 27 206 47 205 36Z" fill="#0f5451"/><path d="M205 36 228 27 210 39Z" fill="#fff4bb"/>
+      <path d="M282 47Q288 45 293 51Q299 43 304 45M257 57Q261 56 265 61Q268 56 273 57" stroke="#123f43" stroke-linecap="round" stroke-width="2"/>
+      <path d="M260 134h64m-35 13h35m-115 7h43m104-9h17" stroke="#fff0cd" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </section>
+  <div class="rail">
+    <div class="segment" role="group" aria-label="选择记录方式">
+      <button id="practice" aria-pressed="true">看演练</button><button id="self" aria-pressed="false">本人实测</button>
+    </div>
+    <small id="modeNote"></small>
+    <button id="menu" aria-expanded="false" aria-controls="bank">选题 <span id="mobileNo"></span> ▾</button>
+  </div>
+  <div class="layout">
+    <nav id="bank" aria-label="按兴趣选题">
+      <div class="navTitle"><b>按兴趣选题</b><span id="count"></span></div>
+      <progress id="progress" max="24" value="0" aria-label="当前模式已记录的题数"></progress>
+      <div id="items"></div>
+      <button id="own" hidden>＋ 用自己的想法</button>
+    </nav>
+    <div id="stage">
+      <section class="paper" id="prompt">
+        <div class="meta"><span id="category"></span><span id="counter"></span><div class="arrows"><button id="prev" aria-label="上一条">←</button><button id="next" aria-label="下一条">→</button></div></div>
+        <h2 id="idea" tabindex="-1"></h2>
+        <div id="draft" hidden><label for="custom">想借哪一款的哪一步？</label><textarea id="custom" maxlength="340" placeholder="我喜欢……里的……。希望自己能……，不要……"></textarea><small>仅在此页临时使用，不写入导出文件。不要填写个人信息。</small></div>
+        <div class="task"><b>核对动作</b><span id="need"></span></div>
+        <p id="instruction"></p>
+        <div class="actions">
+          <button class="primary" id="reveal"></button>
+          <button id="copy">复制想法</button>
+          <a id="openStudio" rel="noopener noreferrer" target="_blank" hidden>打开本机工作台 ↗</a>
+        </div>
+        <p id="message" role="status"></p>
+      </section>
+      <section class="paper" id="response" hidden>
+        <div id="simulation">
+          <div class="meta"><span>本地演练</span><small>第 13 轮 · 脚本实测</small></div>
+          <h2 id="result" tabindex="-1"></h2>
+          <div id="raw"></div>
+          <p id="actual"></p>
+          <p id="boundary"></p>
+        </div>
+        <div id="contrast"><b>再核对一项</b><span id="limit"></span></div>
+        <form id="judge">
+          <fieldset id="reach"><legend>你走到了哪一步？</legend><div></div></fieldset>
+          <fieldset id="fidelity"><legend>想做的动作保住了吗？</legend><div></div></fieldset>
+          <fieldset id="cause" hidden><legend>主要差在哪里？</legend><div></div></fieldset>
+          <label id="affirm" hidden><input id="tested" type="checkbox">我本人已按这条想法在工作台尝试过。</label>
+          <p id="formMsg" role="status"></p>
+          <div class="actions"><button id="save" class="primary">记录，再看一条 →</button><button type="button" id="remove" hidden>移除这条记录</button></div>
+        </form>
+      </section>
+      <p class="foot">两种记录彼此独立，仅留在当前页。关闭前请导出匿名 JSON。</p>
+    </div>
+  </div>
+</main>
+<dialog id="ledger" aria-labelledby="recordTitle">
+  <div class="meta"><h2 id="recordTitle"></h2><button id="close" aria-label="关闭记录">×</button></div>
+  <p id="note"></p>
+  <div id="list"></div>
+  <p class="foot">只导出题号、进度和所选判断。无姓名、设备、时间、原句或自写内容。</p>
+  <button id="download" class="primary">导出匿名 JSON ↓</button>
+</dialog>
+</body></html>

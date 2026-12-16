@@ -1,0 +1,4695 @@
+{
+  "version": "Chrome/159.0.8154.58",
+  "sources": {
+    "../../../studio/forge/visibility.mjs": "85d494006a4dde25897991a435d56f9b0c621ff2774be496639dc5902d52ce6e",
+    "../../../studio/forge/runtime.mjs": "582755fb5d7435409c3f87b38e35e2a60c0f0baad433c0d179ca3bf2e1cf5423",
+    "../../../studio/forge/lens/index.mjs": "bc023e888d893270b1b41e2fe47dee7eb98aa4032a8b8178c3e4dfae30489d4a",
+    "../../../studio/forge/extra-controls/lens.mjs": "355814716b50989f72c356d25a1ad4ab41de397259bb5652be4da2be057f9153",
+    "../../../studio/forge/finish.mjs": "f37dc16d1a7028523a201177305a0d3df76a03b83fd64ccab0e09633066d6f90",
+    "../../../production/forge/drive/index.mjs": "e4edfa42ea413a2a8689241da142a7398f36d379dd47dc3dcc910c7c6026b9a4",
+    "../../../production/forge/jump/index.mjs": "ab38d8b568d1184bddc0c119953f61bdc3ff39d402db2fcb4f11ffe9bd5e8c89",
+    "../../../production/forge/fly/index.mjs": "6fb2cac567b878e9f17339966da161cab04a6c6868f9a01b4bb98a97d0f7e708",
+    "../../../production/forge/traverse/index.mjs": "dd43aad92cb6e5c39c8a397e8f6add9732e3175e6144e5db39235a7cf077d7ff",
+    "../../../production/forge/survive/index.mjs": "1ba8caef608aaa9a6777ba47f73928bb1cc81d7a6b27c5cad2e247d6636ca5c1",
+    "../../../production/forge/circuit/index.mjs": "c85662ba7f0b7f5dd89a005aacffd821661c3e37ce295cf352356ed9226e61ea",
+    "../../../production/forge/story/index.mjs": "3ad8291665c0d7a6d5a412a80aac20a9162fe35abbeb801de6df69e314b66098",
+    "../../../production/forge/workshop/index.mjs": "4ffee72011ba4eecbdd131546436fc904fae47862c1bf9ed3435772f2e6fd807",
+    "../../../production/forge/tactics/index.mjs": "b4af3624af930f7f1b5a1c0e825236e8fb6da626cc5087d250601b6f9d280624",
+    "../../../production/forge/deck/index.mjs": "b6e37a2a3c40a0f54727fdb033187f570a8975b6706a4a0e8dc102aa5326ecd4",
+    "../../../production/forge/collect/index.mjs": "1d80b008698c48edb41a8541b4871c75d8a5e7be707dadb69b04f16d33065712",
+    "../../../production/forge/duel/index.mjs": "93efe9423a7ee2bdc1bc737eb1d6a771ba3396eda7d7393470acdc2ceb0335c8",
+    "../../../production/forge/pulse/index.mjs": "10fae0fb4687670f863ff4486d40a88b833078871dd454f1d94ab007c1df82f1",
+    "../../../production/forge/stealth/index.mjs": "a9545c91aa7f2c319a2382fd5e0d6d67946e475e473be7407c374918db30a4ba",
+    "../../../production/forge/quest/index.mjs": "dd295e598103a42a9b678082b1fd2959dfc6111bb8bdec1d7119963f0c41c60c",
+    "../../../production/forge/idle/index.mjs": "89e4dcd4a9b281e12d655673fa3a39a7b8e4cc30b762afe9b54d5b1227559547",
+    "../../../production/forge/sport/index.mjs": "44c20579443cb9c08fb1ef7b63f3d3c9b45b89a127a7066a2044282df0848b00",
+    "../../../production/forge/merge/index.mjs": "2d2700dafcfc000bbed88e13708967b348f517175e74f3f8bd81588809fdbcbc",
+    "../../../production/forge/settle/index.mjs": "5c523c0c85706aacccd11e760517303de32b556fe0ac21b3db12454be5f37b6f",
+    "../../../production/forge/logic/index.mjs": "fb79d5325c4c71a308d42f2801357439bc17a4f0940bf5385abfb0c77792e414",
+    "../../../production/forge/dispatch/index.mjs": "5848718919bc407166791e3173acfa7841d5b10267d89e36eaea7e1527c2ef45",
+    "../../../production/forge/deduce/index.mjs": "f51e8b11f836f4edb24c73b9c0ce407b58b1ef52e3b4cbed0c6a82ee9dced329",
+    "../../../production/forge/aim/index.mjs": "49b7b1413b61084718085ed7e97b453de1617696b9fff72907f7c114f2f977d5",
+    "playerCss": "a451b340d2fbae69d8928a2e0060ca5d317b64e712bf7fc5d5196f90aa319761"
+  },
+  "errors": [],
+  "outside": [],
+  "photos": [
+    {
+      "name": "deduce-390.png",
+      "sha256": "cd06deacdf6665a1dab48ad2b83c940e6ba73d001e3fbc8fdee166264ec38865"
+    },
+    {
+      "name": "dispatch-390.png",
+      "sha256": "9a26c3ca198c0a4a69c653716f9c7414c9f95eecbeb19c22131b52ddaa0110a0"
+    },
+    {
+      "name": "deck-390.png",
+      "sha256": "eee3a0517f308a1f4261e3a4777f6dcbf81146dabce3e77c4e41758a88c796ba"
+    },
+    {
+      "name": "merge-390.png",
+      "sha256": "c143421ade381355dee956f57445d684977cf0d891c476ecf7bff789408a98ca"
+    },
+    {
+      "name": "deduce-1024.png",
+      "sha256": "259d7de74b949e08c88f9f156f59abea58d6d4130ce4e42b6d038a7485e9fb31"
+    },
+    {
+      "name": "dispatch-1024.png",
+      "sha256": "bd8aa738ef835b43bf001dc5c64336339bf202359a1d47104ed1bd4534e36e93"
+    },
+    {
+      "name": "deck-1024.png",
+      "sha256": "398943ed021c95392eda499ef8e2a574ccf9d0d4d43566db0d8cdc86654023e6"
+    },
+    {
+      "name": "merge-1024.png",
+      "sha256": "b6a276e41bcbff783e7215beda6e73f0800275af812c80b5d37df364af39e56d"
+    },
+    {
+      "name": "deduce-320.png",
+      "sha256": "8f18b32fe3ccfd1e383dde6bbc83b9ae2d226a60e4da4665e7a63bf476770274"
+    },
+    {
+      "name": "dispatch-320.png",
+      "sha256": "5ce731d71cd94b11c8740907e11d3d91698a2c13f84df874fa9bffa163a9d536"
+    },
+    {
+      "name": "deck-320.png",
+      "sha256": "3fd8fb44b44e96d69ba15434c909237a15ce057aadcc340c6f9f171aec1bb619"
+    },
+    {
+      "name": "merge-320.png",
+      "sha256": "0c71691ef8cc430a562a81932968be8dfd0a328824c08d5753711ca256988803"
+    },
+    {
+      "name": "deduce-844.png",
+      "sha256": "8e566f03a5430b137c4aad6f445088ab2e597b3ad77cfc83ca701fd2bc14b883"
+    },
+    {
+      "name": "dispatch-844.png",
+      "sha256": "477ff2cf8fc9b12d1526cb90cc2c8c0c7e16b4da5486f789fb906ac26534e388"
+    },
+    {
+      "name": "deck-844.png",
+      "sha256": "37913739beac2ff1ac51ad1ecb0568545def06b89babdc24fc4542d38252bedc"
+    },
+    {
+      "name": "merge-844.png",
+      "sha256": "e7af12d67a94915e69ca7728e183d4b1282c81a0789c1c64d31fc5ef39655600"
+    }
+  ],
+  "records": [
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "deduce",
+        "pattern": "sweep",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 1,
+      "overflow": 0,
+      "hint": "左右选 · 上下换步 · 确认",
+      "held": true,
+      "after": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "dispatch",
+        "pattern": "pulse",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 1,
+      "overflow": 0,
+      "hint": "西港开窗时要正好1艇",
+      "held": true,
+      "after": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "deck",
+        "pattern": "switch",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "cosmos",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 2,
+      "overflow": 0,
+      "hint": "左右选牌，确认出牌点灯",
+      "held": true,
+      "after": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "merge",
+        "pattern": "sweep",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "mono",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 14,
+      "overflow": 0,
+      "hint": "交换相邻果，消掉葡萄",
+      "held": true,
+      "after": 15
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "logic",
+        "pattern": "switch",
+        "world": "dusk",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "mono",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "先踩 1 号，桥会交替开。"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "collect",
+        "pattern": "switch",
+        "world": "alpine",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 1,
+      "overflow": 0,
+      "hint": "看底牌，选错位摆件交换。"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "circuit",
+        "pattern": "pulse",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "mono",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 62.2109375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 170.6328125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 303.421875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 7,
+      "overflow": 0,
+      "hint": "左右选列 · 金光接星，蓝光接月"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "tactics",
+        "pattern": "switch",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "mono",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 17,
+      "overflow": 0,
+      "hint": "走两格内青点，拦红圈。"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "settle",
+        "pattern": "sweep",
+        "world": "dusk",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 7,
+      "overflow": 0,
+      "hint": "方向键选地，确认挑建筑"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "story",
+        "pattern": "switch",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 62.2109375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 170.6328125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 303.421875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 0,
+      "overflow": 0,
+      "hint": "左右选，错路费油"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "workshop",
+        "pattern": "pulse",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 0,
+      "overflow": 0,
+      "hint": "确认采果，左右换工位"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "idle",
+        "pattern": "sweep",
+        "world": "alpine",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "noir",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 62.2109375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 170.6328125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 303.421875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 0,
+      "overflow": 0,
+      "hint": "自动采炼，建楼得分"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "aim",
+        "pattern": "switch",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "对准小精灵，避开叶片拍摄"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "duel",
+        "pattern": "sweep",
+        "world": "dusk",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 62.2109375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 170.6328125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 303.421875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "连跳亮台蓄能"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "stealth",
+        "pattern": "pulse",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "等灯暗了再走，途中可停步"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "quest",
+        "pattern": "switch",
+        "world": "alpine",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 62.2109375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 170.6328125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 303.421875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 0,
+      "overflow": 0,
+      "hint": "左右选，确认邀请"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "sport",
+        "pattern": "switch",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 62.2109375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 170.6328125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 303.421875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "向右跑到圈，变绿时击球。"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "pulse",
+        "pattern": "sweep",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 195,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "头到按住，尾到松开"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "drive",
+        "pattern": "pulse",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 62.2109375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 170.6328125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 303.421875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "前方左弯，左右转向，松手回正。按住动作键加速"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "jump",
+        "pattern": "switch",
+        "world": "alpine",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 62.2109375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 170.6328125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 303.421875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "向右助跑，按住跳跃跨过缺口，收集星印。"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "fly",
+        "pattern": "sweep",
+        "world": "dusk",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "向右上飞，让白点进入金环。"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "traverse",
+        "pattern": "sweep",
+        "world": "dusk",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 66"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cfg": {
+        "engine": "survive",
+        "pattern": "pulse",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        366,
+        205.875
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 136.671875,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 246.828125,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 357,
+          "y": 295.875,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 43.515625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 114.5546875,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 185.59375,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 256.625,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 337.0703125,
+          "y": 354.375,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "靠近金光得盾，青光提速，按闪避穿怪。"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "deduce",
+        "pattern": "sweep",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 1,
+      "overflow": 0,
+      "hint": "左右选 · 上下换步 · 确认",
+      "after": 2
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "dispatch",
+        "pattern": "pulse",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 1,
+      "overflow": 0,
+      "hint": "西港开窗时要正好1艇",
+      "after": 2
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "deck",
+        "pattern": "switch",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "cosmos",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 2,
+      "overflow": 0,
+      "hint": "左右选牌，确认出牌点灯",
+      "after": 0
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "merge",
+        "pattern": "sweep",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "mono",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 14,
+      "overflow": 0,
+      "hint": "交换相邻果，消掉葡萄",
+      "after": 15
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "logic",
+        "pattern": "switch",
+        "world": "dusk",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "mono",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "先踩 1 号，桥会交替开。"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "collect",
+        "pattern": "switch",
+        "world": "alpine",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 1,
+      "overflow": 0,
+      "hint": "看底牌，选错位摆件交换。"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "circuit",
+        "pattern": "pulse",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "mono",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 7,
+      "overflow": 0,
+      "hint": "左右选列 · 金光接星，蓝光接月"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "tactics",
+        "pattern": "switch",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "mono",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 17,
+      "overflow": 0,
+      "hint": "走两格内青点，拦红圈。"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "settle",
+        "pattern": "sweep",
+        "world": "dusk",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 7,
+      "overflow": 0,
+      "hint": "方向键选地，确认挑建筑"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "story",
+        "pattern": "switch",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 0,
+      "overflow": 0,
+      "hint": "左右选，错路费油"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "workshop",
+        "pattern": "pulse",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 0,
+      "overflow": 0,
+      "hint": "确认采果，左右换工位"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "idle",
+        "pattern": "sweep",
+        "world": "alpine",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "noir",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 0,
+      "overflow": 0,
+      "hint": "自动采炼，建楼得分"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "aim",
+        "pattern": "switch",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "对准小精灵，避开叶片拍摄"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "duel",
+        "pattern": "sweep",
+        "world": "dusk",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "连跳亮台蓄能"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "stealth",
+        "pattern": "pulse",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "等灯暗了再走，途中可停步"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "quest",
+        "pattern": "switch",
+        "world": "alpine",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 0,
+      "overflow": 0,
+      "hint": "左右选，确认邀请"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "sport",
+        "pattern": "switch",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "向右跑到圈，变绿时击球。"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "pulse",
+        "pattern": "sweep",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "头到按住，尾到松开"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "drive",
+        "pattern": "pulse",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "前方左弯，左右转向，松手回正。按住动作键加速"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "jump",
+        "pattern": "switch",
+        "world": "alpine",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "向右助跑，按住跳跃跨过缺口，收集星印。"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "fly",
+        "pattern": "sweep",
+        "world": "dusk",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "向右上飞，让白点进入金环。"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "traverse",
+        "pattern": "sweep",
+        "world": "dusk",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "向前走 · 左蓝泉补给，右近路 · 灯油 66"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "cfg": {
+        "engine": "survive",
+        "pattern": "pulse",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        110,
+        12,
+        804,
+        452.25
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 724,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 775,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 832.5,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 890,
+          "y": 548.25,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": null,
+      "overflow": 0,
+      "hint": "靠近金光得盾，青光提速，按闪避穿怪。"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "cfg": {
+        "engine": "deduce",
+        "pattern": "sweep",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        296,
+        166.5
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 113.328125,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 200.171875,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 287,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 36.875,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 94.625,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 152.375,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 210.125,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 275.5,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 1,
+      "overflow": 0,
+      "hint": "左右选 · 上下换步 · 确认",
+      "held": true,
+      "after": 2
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "cfg": {
+        "engine": "dispatch",
+        "pattern": "pulse",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        12,
+        12,
+        296,
+        166.5
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 113.328125,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 200.171875,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 287,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 36.875,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 94.625,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 152.375,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 210.125,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 275.5,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 1,
+      "overflow": 0,
+      "hint": "西港开窗时要正好1艇",
+      "held": true,
+      "after": 2
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "cfg": {
+        "engine": "deck",
+        "pattern": "switch",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "cosmos",
+      "canvas": [
+        12,
+        12,
+        296,
+        166.5
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 113.328125,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 200.171875,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 287,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 36.875,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 94.625,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 152.375,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 210.125,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 275.5,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 2,
+      "overflow": 0,
+      "hint": "左右选牌，确认出牌点灯",
+      "held": true,
+      "after": 0
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "cfg": {
+        "engine": "merge",
+        "pattern": "sweep",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "mono",
+      "canvas": [
+        12,
+        12,
+        296,
+        166.5
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 33,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 113.328125,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 200.171875,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 287,
+          "y": 256.5,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 36.875,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 94.625,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 152.375,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 210.125,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 275.5,
+          "y": 315,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 14,
+      "overflow": 0,
+      "hint": "交换相邻果，消掉葡萄",
+      "held": true,
+      "after": 15
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "cfg": {
+        "engine": "deduce",
+        "pattern": "sweep",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        121.5625,
+        2,
+        600.875,
+        337.984375
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 331.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 387.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 450,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 512.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 30.390625,
+          "y": 196,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 91.171875,
+          "y": 196,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 60.78125,
+          "y": 136,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 60.78125,
+          "y": 256,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 783.21875,
+          "y": 198,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 1,
+      "overflow": 0,
+      "hint": "左右选 · 上下换步 · 确认",
+      "held": true,
+      "after": 2
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "cfg": {
+        "engine": "dispatch",
+        "pattern": "pulse",
+        "world": "ink",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "night",
+      "canvas": [
+        121.5625,
+        2,
+        600.875,
+        337.984375
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 331.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 387.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 450,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 512.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 30.390625,
+          "y": 196,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 91.171875,
+          "y": 196,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 60.78125,
+          "y": 136,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 60.78125,
+          "y": 256,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 783.21875,
+          "y": 198,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 1,
+      "overflow": 0,
+      "hint": "西港开窗时要正好1艇",
+      "held": true,
+      "after": 2
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "cfg": {
+        "engine": "deck",
+        "pattern": "switch",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "cosmos",
+      "canvas": [
+        121.5625,
+        2,
+        600.875,
+        337.984375
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 331.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 387.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 450,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 512.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 30.390625,
+          "y": 196,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 91.171875,
+          "y": 196,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 60.78125,
+          "y": 136,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 60.78125,
+          "y": 256,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 783.21875,
+          "y": 198,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 2,
+      "overflow": 0,
+      "hint": "左右选牌，确认出牌点灯",
+      "held": true,
+      "after": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "cfg": {
+        "engine": "merge",
+        "pattern": "sweep",
+        "world": "neon",
+        "seed": 7352,
+        "target": 5,
+        "feel": "flow",
+        "difficulty": "normal"
+      },
+      "id": "mono",
+      "canvas": [
+        121.5625,
+        2,
+        600.875,
+        337.984375
+      ],
+      "status": "playing",
+      "buttons": [
+        {
+          "key": "暂停",
+          "x": 331.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "重来",
+          "x": 387.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "音效关",
+          "x": 450,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "全屏",
+          "x": 512.5,
+          "y": 366,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "left",
+          "x": 30.390625,
+          "y": 196,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "right",
+          "x": 91.171875,
+          "y": 196,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "up",
+          "x": 60.78125,
+          "y": 136,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "down",
+          "x": 60.78125,
+          "y": 256,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        },
+        {
+          "key": "action",
+          "x": 783.21875,
+          "y": 198,
+          "overlap": 0,
+          "hit": true,
+          "fits": true,
+          "inside": true
+        }
+      ],
+      "selected": 14,
+      "overflow": 0,
+      "hint": "交换相邻果，消掉葡萄",
+      "held": true,
+      "after": 15
+    }
+  ]
+}

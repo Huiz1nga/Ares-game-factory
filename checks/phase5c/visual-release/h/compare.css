@@ -1,0 +1,15 @@
+/* 仅限双版弹窗，短横屏把参考类型和 B 下拉选择并为一行。 */
+@media (orientation:landscape) and (max-width:930px),
+       (orientation:portrait) and (max-width:720px) and (max-height:670px) {
+  #compare-dialog[open] {gap:4px; padding:8px 10px; max-height:96dvh; max-width:96vw}
+  #compare-dialog .heading button {font-size:20px; line-height:1.2; min-height:38px; min-width:38px}
+  #compare-dialog [data-duet] figcaption {padding:2px 8px}
+}
+@media (orientation:landscape) and (max-width:720px) {
+  #compare-dialog .cmp-tools {display:grid; grid-template-columns:minmax(136px,36%) minmax(0,1fr)}
+  #compare-dialog .cmp-tools label {gap:6px}
+}
+@media (orientation:portrait) and (max-width:720px) and (max-height:670px) {
+  #compare-dialog [data-duet] canvas {max-height:18dvh}
+  #compare-dialog [data-duet] {gap:5px}
+}

@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';connect-src 'none'">
+<title>手感试验台 · 同一组按键</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--green:#cbf69b;--blue:#8ee5dc;--light:#e9f3f0;--muted:#a8bbc2}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#18363d 0,transparent 48%),#0b171f;font:15px/1.55 'Microsoft YaHei UI',system-ui,sans-serif;color:var(--light);min-height:100vh}
+main{max-width:1110px;margin:auto;padding:28px 22px}
+header,nav,.tools,.source,figcaption{display:flex;align-items:center;gap:12px}
+header,nav,.source,figcaption{justify-content:space-between}
+h1,h2,p,figure{margin:0}h1{font-size:30px}h2{font-size:21px;line-height:1.4;margin-top:18px}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--green)}select,button{border-radius:12px;border:1px solid #49707c;background:#173645;color:var(--light);padding:7px 12px;min-height:44px}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue)}
+#engine{min-width:190px}#play{background:var(--green);color:#142b27;font-weight:700;border:none;min-width:82px}
+em{font-style:normal;color:var(--green)}.muted,small,.source{color:var(--muted)}
+.source{font-size:13px;margin:5px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 8px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #314a55;background:#071420}
+figcaption{margin:0 0 8px}figcaption select{flex:1;min-width:0;color:var(--green);font-weight:700}
+figure+figure select{color:var(--blue)}b{font-size:18px}
+.output{min-height:2em;font-variant-numeric:tabular-nums;font-weight:600;margin:6px 0 0;overflow-wrap:anywhere}
+.tools{padding:10px 0;border-top:1px solid #324651}.tools input{flex:1;min-width:0;height:40px}
+#time{font:15px monospace;color:var(--blue)}
+#readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0;gap:8px}
+.tile{background:#16303d;padding:14px;border-radius:12px}.tile strong{display:block;font-size:17px;color:#e6f6fc}
+.tile div{font-size:16px;color:var(--blue);margin-top:4px;font-variant-numeric:tabular-nums}
+#hint{color:#ffdc9e}#unit{color:var(--muted);margin-top:2px}
+@media(max-width:580px){main{padding:14px 10px}header{gap:6px}body{font-size:14px}h1{font-size:21px}h2{font-size:17px;margin-top:12px}#engine{min-width:0;width:47%}.grid{gap:6px;margin:8px 0 2px}.source{font-size:12px;flex-wrap:wrap;gap:2px}.source span:last-child{display:none}.tools{gap:6px}#play{min-width:62px}select,button{padding:6px;font-size:14px}figcaption{gap:5px}figcaption b{font-size:15px}.output{min-height:3.2em;font-size:13px}.tile strong,.tile div{font-size:13px}.tile{padding:8px}.tools input{margin:0}#time{font-size:12px}#readouts{gap:4px}canvas{border-radius:6px}}
+</style></head><body>
+<main>
+<header><h1>手感试验台</h1><select id="engine" aria-label="玩法"></select></header>
+<div class="source"><span>只测生成原型 · 无原作实测参数</span><span>雪岭　普通　目标 5　原速</span></div>
+<h2 id="question"></h2>
+<p class="muted" id="guide"></p>
+<div class="grid">
+<figure><figcaption><b>A</b><select id="a" aria-label="左侧手感"></select></figcaption><canvas width="960" height="540"></canvas><div id="ma" class="output"></div></figure>
+<figure><figcaption><b>B</b><select id="b" aria-label="右侧手感"></select></figcaption><canvas width="960" height="540"></canvas><div id="mb" class="output"></div></figure>
+</div>
+<div class="tools"><button id="play">播放</button><input type="range" id="progress" min="0" step="1" value="0" aria-label="逐帧查看"><span id="time"></span><button id="next">下一帧</button></div>
+<p id="hint"></p>
+<h2>再做一次短操作</h2>
+<p id="unit"></p><section id="readouts"></section>
+<p class="muted" id="limit"></p>
+</main><script>
+'use strict'
+/*SCENES*/
+const get=id=>document.getElementById(id),fields=['left','right','up','down','action']
+const canvases=[...document.querySelectorAll('canvas')],plots=canvases.map(c=>c.getContext('2d',{alpha:false,willReadFrequently:true}))
+let row,tick=0,running=false,stamp,scenes,indices,frame
+function halt(){running=false;cancelAnimationFrame(frame);get('play').textContent=tick===row.masks.length?'重播':'播放'}
+function seek(n){
+  n=Math.max(0,Math.min(n,row.masks.length))
+  if(!scenes||n<tick){scenes=indices.map(i=>factories[row.c.engine]({...row.c,feel:row.menu.options[i].feel}));tick=0}
+  while(tick<n){const mask=row.masks[tick++],pressed=Object.fromEntries(fields.map((k,i)=>[k,Boolean(mask&(1<<i))]))
+    for(const s of scenes)s.step(1/60,pressed)}
+  scenes.forEach((s,i)=>{
+    s.draw(plots[i])
+    get(i?'mb':'ma').textContent=row.tapes[indices[i]].filter(x=>x[0]<=tick).at(-1)[1]
+  })
+  get('progress').value=tick
+  get('time').textContent=(tick/60).toFixed(2)+' 秒'
+}
+function animate(t){
+  if(!running)return
+  if(stamp==null)stamp=t-1000*tick/60
+  seek(Math.floor((t-stamp)*.06))
+  if(tick>=row.masks.length)halt()
+  else frame=requestAnimationFrame(animate)
+}
+function replay(){if(running)return halt();if(tick===row.masks.length)seek(0);running=true;stamp=null;get('play').textContent='暂停';frame=requestAnimationFrame(animate)}
+function select(i){
+  halt()
+  const idx=[+get('a').value,+get('b').value]
+  if(idx[0]===idx[1]){idx[1-i]=indices[i];get(i?'a':'b').value=idx[1-i]}
+  indices=idx;scenes=null;seek(0)
+}
+function choose(n){
+  row=rows[n]
+  get('engine').value=n
+  const m=row.menu
+  get('question').textContent=m.question
+  get('guide').textContent=row.guide
+  get('hint').textContent=m.boundary
+  get('unit').textContent=m.exercise+' '+m.unit
+  get('limit').textContent='同一关、同一时钟、同一组按键。上方是工坊动作对比，下方是独立的局内短测。毫秒数不含设备延迟。'
+  get('readouts').replaceChildren()
+  for(const id of ['a','b'])get(id).replaceChildren()
+  for(const [i,o] of m.options.entries()){
+    for(const id of ['a','b'])get(id).add(new Option(o.label,i))
+    const card=document.createElement('div'),title=document.createElement('strong'),metric=document.createElement('div')
+    title.textContent=o.label;metric.textContent=o.caption;card.className='tile'
+    card.append(title,metric);get('readouts').append(card)
+  }
+  get('a').value=0;get('b').value=2;get('progress').max=row.masks.length;select(0)
+}
+rows.forEach((row,i)=>get('engine').add(new Option(row.label,i)))
+get('engine').onchange=e=>choose(+e.target.value)
+get('a').onchange=()=>select(0);get('b').onchange=()=>select(1)
+get('play').onclick=replay
+get('next').onclick=()=>{halt();seek(tick+1)}
+get('progress').oninput=e=>{halt();seek(+e.target.value)}
+choose(0)
+</script></body></html>

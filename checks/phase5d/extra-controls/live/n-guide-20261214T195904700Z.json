@@ -1,0 +1,2235 @@
+{
+  "time": "2026-12-14T19:59:04.700Z",
+  "route": {
+    "entry": "studio/forge/controls.mjs",
+    "legacy": false,
+    "goal": true
+  },
+  "sha256": {
+    "studio/forge/app.mjs": "b91fa6df5a37a2099c489e8d1b75a4c5e6a017eddfe03b312ac0e85c43ceddd8",
+    "studio/forge/controls.mjs": "4fe3eea52f45d3df8d528d3442c69661252bcf2173e4de79c8c99dfbfd69bcb9",
+    "studio/forge/runtime.mjs": "582755fb5d7435409c3f87b38e35e2a60c0f0baad433c0d179ca3bf2e1cf5423",
+    "studio/forge/finish.mjs": "8258d5a0ab6f4d5c56ab1a588c5932eedf35102d8a868bfc26cc362956e5dd2c",
+    "fusion/weave/components.mjs": "3eb36dab1bd7f0ccd3cb0c5440537bac31447375470647c68304f77251d5231e",
+    "production/forge/dispatch/index.mjs": "6d0ebbb3b4439d6b66579912b6b9d51a46830e23bf87d7992c26567400817f67",
+    "production/forge/deduce/index.mjs": "f51e8b11f836f4edb24c73b9c0ce407b58b1ef52e3b4cbed0c6a82ee9dced329",
+    "checks/phase5d/extra-controls/live/check.mjs": "014e7b1ac29afb9efb0456b23dd9257d3dd16405c7bb30aedf1b9ad285434025",
+    "checks/phase5d/extra-controls/live/guide.mjs": "8a81cae8488cce462c023c633c4fe4f8ad5e9f9e2766e26c9db58c08a3be0f97",
+    "checks/phase5d/extra-controls/live/integrate.mjs": "ba1eb34ce0b88781fd3d8ff0e0c9072b4374f88c36305043f4567f2f7b5ac81d",
+    "checks/phase5d/extra-controls/live/wiring.mjs": "1aff85ac09ffb631a1e04b9d627e056322486f886025e8dadf3ab13cd6e2f041",
+    "checks/phase5d/extra-controls/live/player.mjs": "b55370e74f8f99747da759babc7db20d624b362072e3820ed409385f06738ab3",
+    "checks/phase5d/extra-controls/live/stage.mjs": "3d56130cfb9f979e35825c2e28deef3cba470ab67ead077c130d83eb550d16d6",
+    "checks/phase5d/extra-controls/live/deduce.mjs": "62eba45eca181bd2811c2e3a2da60a296015c7f063a8ef31dc5cb44a8329f17a",
+    "checks/phase5d/extra-controls/live/dispatch.mjs": "6a7307ea1696b7c0c1a0610a44c0b86edc9f2c8b519f0ca12fb29628965d6649",
+    "studio/forge/gestures/index.mjs": "6df2cb34f030296ae02a6bef886f206f94871d417b9f8368d2d1b01b569bee2b",
+    "studio/forge/extra-controls/index.mjs": "ef1be7d94f8035cd5559c7e97e4dd405f96806cf35f5f88f87a8a49717994b5a",
+    "production/goals/index.mjs": "8e65f048c57c02a77efc1046b1abc02267c212501280506e988636e25b2fa72d"
+  },
+  "rows": [
+    {
+      "engine": "dispatch",
+      "pattern": "sweep",
+      "feel": "snap",
+      "text": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "recall": true,
+        "selectOnly": true,
+        "transfer": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，点「派艇」，↑ 召回，↓ 改派",
+      "trace": [
+        [
+          75,
+          "left",
+          1,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          80,
+          "action",
+          0,
+          ""
+        ],
+        [
+          81,
+          "release",
+          0,
+          ""
+        ],
+        [
+          178,
+          "up",
+          0,
+          ""
+        ],
+        [
+          179,
+          "release",
+          0,
+          ""
+        ]
+      ],
+      "handoff": [
+        [
+          4,
+          "left",
+          1,
+          ""
+        ],
+        [
+          5,
+          "release",
+          0,
+          ""
+        ],
+        [
+          9,
+          "action",
+          0,
+          ""
+        ],
+        [
+          10,
+          "release",
+          0,
+          ""
+        ],
+        [
+          29,
+          "right",
+          0,
+          ""
+        ],
+        [
+          30,
+          "release",
+          1,
+          ""
+        ],
+        [
+          34,
+          "action",
+          1,
+          ""
+        ],
+        [
+          35,
+          "release",
+          1,
+          ""
+        ],
+        [
+          54,
+          "right",
+          1,
+          ""
+        ],
+        [
+          55,
+          "release",
+          2,
+          ""
+        ],
+        [
+          79,
+          "down",
+          2,
+          ""
+        ],
+        [
+          80,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "sweep",
+      "feel": "flow",
+      "text": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "recall": true,
+        "selectOnly": true,
+        "transfer": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，点「派艇」，↑ 召回，↓ 改派",
+      "trace": [
+        [
+          75,
+          "left",
+          1,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          84,
+          "action",
+          0,
+          ""
+        ],
+        [
+          85,
+          "release",
+          0,
+          ""
+        ],
+        [
+          178,
+          "up",
+          0,
+          ""
+        ],
+        [
+          179,
+          "release",
+          0,
+          ""
+        ]
+      ],
+      "handoff": [
+        [
+          4,
+          "left",
+          1,
+          ""
+        ],
+        [
+          5,
+          "release",
+          0,
+          ""
+        ],
+        [
+          13,
+          "action",
+          0,
+          ""
+        ],
+        [
+          14,
+          "release",
+          0,
+          ""
+        ],
+        [
+          29,
+          "right",
+          0,
+          ""
+        ],
+        [
+          30,
+          "release",
+          1,
+          ""
+        ],
+        [
+          38,
+          "action",
+          1,
+          ""
+        ],
+        [
+          39,
+          "release",
+          1,
+          ""
+        ],
+        [
+          54,
+          "right",
+          1,
+          ""
+        ],
+        [
+          55,
+          "release",
+          2,
+          ""
+        ],
+        [
+          79,
+          "down",
+          2,
+          ""
+        ],
+        [
+          80,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "sweep",
+      "feel": "weight",
+      "text": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "recall": true,
+        "selectOnly": true,
+        "transfer": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，点「派艇」，↑ 召回，↓ 改派",
+      "trace": [
+        [
+          75,
+          "left",
+          1,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          89,
+          "action",
+          0,
+          ""
+        ],
+        [
+          90,
+          "release",
+          0,
+          ""
+        ],
+        [
+          178,
+          "up",
+          0,
+          ""
+        ],
+        [
+          179,
+          "release",
+          0,
+          ""
+        ]
+      ],
+      "handoff": [
+        [
+          4,
+          "left",
+          1,
+          ""
+        ],
+        [
+          5,
+          "release",
+          0,
+          ""
+        ],
+        [
+          18,
+          "action",
+          0,
+          ""
+        ],
+        [
+          19,
+          "release",
+          0,
+          ""
+        ],
+        [
+          29,
+          "right",
+          0,
+          ""
+        ],
+        [
+          30,
+          "release",
+          1,
+          ""
+        ],
+        [
+          43,
+          "action",
+          1,
+          ""
+        ],
+        [
+          44,
+          "release",
+          1,
+          ""
+        ],
+        [
+          54,
+          "right",
+          1,
+          ""
+        ],
+        [
+          55,
+          "release",
+          2,
+          ""
+        ],
+        [
+          79,
+          "down",
+          2,
+          ""
+        ],
+        [
+          80,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "switch",
+      "feel": "snap",
+      "text": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "recall": true,
+        "selectOnly": true,
+        "transfer": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，点「派艇」，↑ 召回，↓ 改派",
+      "trace": [
+        [
+          75,
+          "left",
+          1,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          80,
+          "action",
+          0,
+          ""
+        ],
+        [
+          81,
+          "release",
+          0,
+          ""
+        ],
+        [
+          178,
+          "up",
+          0,
+          ""
+        ],
+        [
+          179,
+          "release",
+          0,
+          ""
+        ]
+      ],
+      "handoff": [
+        [
+          4,
+          "left",
+          1,
+          ""
+        ],
+        [
+          5,
+          "release",
+          0,
+          ""
+        ],
+        [
+          9,
+          "action",
+          0,
+          ""
+        ],
+        [
+          10,
+          "release",
+          0,
+          ""
+        ],
+        [
+          29,
+          "right",
+          0,
+          ""
+        ],
+        [
+          30,
+          "release",
+          1,
+          ""
+        ],
+        [
+          34,
+          "action",
+          1,
+          ""
+        ],
+        [
+          35,
+          "release",
+          1,
+          ""
+        ],
+        [
+          54,
+          "right",
+          1,
+          ""
+        ],
+        [
+          55,
+          "release",
+          2,
+          ""
+        ],
+        [
+          79,
+          "down",
+          2,
+          ""
+        ],
+        [
+          80,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "switch",
+      "feel": "flow",
+      "text": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "recall": true,
+        "selectOnly": true,
+        "transfer": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，点「派艇」，↑ 召回，↓ 改派",
+      "trace": [
+        [
+          75,
+          "left",
+          1,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          84,
+          "action",
+          0,
+          ""
+        ],
+        [
+          85,
+          "release",
+          0,
+          ""
+        ],
+        [
+          178,
+          "up",
+          0,
+          ""
+        ],
+        [
+          179,
+          "release",
+          0,
+          ""
+        ]
+      ],
+      "handoff": [
+        [
+          4,
+          "left",
+          1,
+          ""
+        ],
+        [
+          5,
+          "release",
+          0,
+          ""
+        ],
+        [
+          13,
+          "action",
+          0,
+          ""
+        ],
+        [
+          14,
+          "release",
+          0,
+          ""
+        ],
+        [
+          29,
+          "right",
+          0,
+          ""
+        ],
+        [
+          30,
+          "release",
+          1,
+          ""
+        ],
+        [
+          38,
+          "action",
+          1,
+          ""
+        ],
+        [
+          39,
+          "release",
+          1,
+          ""
+        ],
+        [
+          54,
+          "right",
+          1,
+          ""
+        ],
+        [
+          55,
+          "release",
+          2,
+          ""
+        ],
+        [
+          79,
+          "down",
+          2,
+          ""
+        ],
+        [
+          80,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "switch",
+      "feel": "weight",
+      "text": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "recall": true,
+        "selectOnly": true,
+        "transfer": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，点「派艇」，↑ 召回，↓ 改派",
+      "trace": [
+        [
+          75,
+          "left",
+          1,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          89,
+          "action",
+          0,
+          ""
+        ],
+        [
+          90,
+          "release",
+          0,
+          ""
+        ],
+        [
+          178,
+          "up",
+          0,
+          ""
+        ],
+        [
+          179,
+          "release",
+          0,
+          ""
+        ]
+      ],
+      "handoff": [
+        [
+          4,
+          "left",
+          1,
+          ""
+        ],
+        [
+          5,
+          "release",
+          0,
+          ""
+        ],
+        [
+          18,
+          "action",
+          0,
+          ""
+        ],
+        [
+          19,
+          "release",
+          0,
+          ""
+        ],
+        [
+          29,
+          "right",
+          0,
+          ""
+        ],
+        [
+          30,
+          "release",
+          1,
+          ""
+        ],
+        [
+          43,
+          "action",
+          1,
+          ""
+        ],
+        [
+          44,
+          "release",
+          1,
+          ""
+        ],
+        [
+          54,
+          "right",
+          1,
+          ""
+        ],
+        [
+          55,
+          "release",
+          2,
+          ""
+        ],
+        [
+          79,
+          "down",
+          2,
+          ""
+        ],
+        [
+          80,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "pulse",
+      "feel": "snap",
+      "text": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "recall": true,
+        "selectOnly": true,
+        "transfer": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，点「派艇」，↑ 召回，↓ 改派",
+      "trace": [
+        [
+          75,
+          "left",
+          1,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          80,
+          "action",
+          0,
+          ""
+        ],
+        [
+          81,
+          "release",
+          0,
+          ""
+        ],
+        [
+          178,
+          "up",
+          0,
+          ""
+        ],
+        [
+          179,
+          "release",
+          0,
+          ""
+        ]
+      ],
+      "handoff": [
+        [
+          4,
+          "left",
+          1,
+          ""
+        ],
+        [
+          5,
+          "release",
+          0,
+          ""
+        ],
+        [
+          9,
+          "action",
+          0,
+          ""
+        ],
+        [
+          10,
+          "release",
+          0,
+          ""
+        ],
+        [
+          29,
+          "right",
+          0,
+          ""
+        ],
+        [
+          30,
+          "release",
+          1,
+          ""
+        ],
+        [
+          34,
+          "action",
+          1,
+          ""
+        ],
+        [
+          35,
+          "release",
+          1,
+          ""
+        ],
+        [
+          54,
+          "right",
+          1,
+          ""
+        ],
+        [
+          55,
+          "release",
+          2,
+          ""
+        ],
+        [
+          79,
+          "down",
+          2,
+          ""
+        ],
+        [
+          80,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "pulse",
+      "feel": "flow",
+      "text": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "recall": true,
+        "selectOnly": true,
+        "transfer": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，点「派艇」，↑ 召回，↓ 改派",
+      "trace": [
+        [
+          75,
+          "left",
+          1,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          84,
+          "action",
+          0,
+          ""
+        ],
+        [
+          85,
+          "release",
+          0,
+          ""
+        ],
+        [
+          178,
+          "up",
+          0,
+          ""
+        ],
+        [
+          179,
+          "release",
+          0,
+          ""
+        ]
+      ],
+      "handoff": [
+        [
+          4,
+          "left",
+          1,
+          ""
+        ],
+        [
+          5,
+          "release",
+          0,
+          ""
+        ],
+        [
+          13,
+          "action",
+          0,
+          ""
+        ],
+        [
+          14,
+          "release",
+          0,
+          ""
+        ],
+        [
+          29,
+          "right",
+          0,
+          ""
+        ],
+        [
+          30,
+          "release",
+          1,
+          ""
+        ],
+        [
+          38,
+          "action",
+          1,
+          ""
+        ],
+        [
+          39,
+          "release",
+          1,
+          ""
+        ],
+        [
+          54,
+          "right",
+          1,
+          ""
+        ],
+        [
+          55,
+          "release",
+          2,
+          ""
+        ],
+        [
+          79,
+          "down",
+          2,
+          ""
+        ],
+        [
+          80,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "dispatch",
+      "pattern": "pulse",
+      "feel": "weight",
+      "text": "点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，空格派艇，↑ 召回，↓ 改派",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "recall": true,
+        "selectOnly": true,
+        "transfer": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点岛派艇，没闲艇时再点改派，点驻艇召回。左右选岛，点「派艇」，↑ 召回，↓ 改派",
+      "trace": [
+        [
+          75,
+          "left",
+          1,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          89,
+          "action",
+          0,
+          ""
+        ],
+        [
+          90,
+          "release",
+          0,
+          ""
+        ],
+        [
+          178,
+          "up",
+          0,
+          ""
+        ],
+        [
+          179,
+          "release",
+          0,
+          ""
+        ]
+      ],
+      "handoff": [
+        [
+          4,
+          "left",
+          1,
+          ""
+        ],
+        [
+          5,
+          "release",
+          0,
+          ""
+        ],
+        [
+          18,
+          "action",
+          0,
+          ""
+        ],
+        [
+          19,
+          "release",
+          0,
+          ""
+        ],
+        [
+          29,
+          "right",
+          0,
+          ""
+        ],
+        [
+          30,
+          "release",
+          1,
+          ""
+        ],
+        [
+          43,
+          "action",
+          1,
+          ""
+        ],
+        [
+          44,
+          "release",
+          1,
+          ""
+        ],
+        [
+          54,
+          "right",
+          1,
+          ""
+        ],
+        [
+          55,
+          "release",
+          2,
+          ""
+        ],
+        [
+          79,
+          "down",
+          2,
+          ""
+        ],
+        [
+          80,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "deduce",
+      "pattern": "sweep",
+      "feel": "snap",
+      "text": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "notes": true,
+        "deliver": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点票核对，点上方笔记换步。左右选票，上下换步，点「核对」",
+      "trace": [
+        [
+          75,
+          "right",
+          2,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          77,
+          "action",
+          0,
+          ""
+        ],
+        [
+          78,
+          "release",
+          0,
+          ""
+        ],
+        [
+          100,
+          "up",
+          0,
+          ""
+        ],
+        [
+          101,
+          "release",
+          0,
+          ""
+        ],
+        [
+          125,
+          "down",
+          0,
+          ""
+        ],
+        [
+          126,
+          "release",
+          0,
+          ""
+        ],
+        [
+          150,
+          "right",
+          0,
+          ""
+        ],
+        [
+          151,
+          "release",
+          1,
+          ""
+        ],
+        [
+          152,
+          "action",
+          1,
+          ""
+        ],
+        [
+          153,
+          "release",
+          1,
+          ""
+        ],
+        [
+          175,
+          "right",
+          1,
+          ""
+        ],
+        [
+          176,
+          "release",
+          2,
+          ""
+        ],
+        [
+          177,
+          "action",
+          2,
+          ""
+        ],
+        [
+          178,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "deduce",
+      "pattern": "sweep",
+      "feel": "flow",
+      "text": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "notes": true,
+        "deliver": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点票核对，点上方笔记换步。左右选票，上下换步，点「核对」",
+      "trace": [
+        [
+          75,
+          "right",
+          2,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          77,
+          "action",
+          0,
+          ""
+        ],
+        [
+          78,
+          "release",
+          0,
+          ""
+        ],
+        [
+          100,
+          "up",
+          0,
+          ""
+        ],
+        [
+          101,
+          "release",
+          0,
+          ""
+        ],
+        [
+          125,
+          "down",
+          0,
+          ""
+        ],
+        [
+          126,
+          "release",
+          0,
+          ""
+        ],
+        [
+          150,
+          "right",
+          0,
+          ""
+        ],
+        [
+          151,
+          "release",
+          1,
+          ""
+        ],
+        [
+          152,
+          "action",
+          1,
+          ""
+        ],
+        [
+          153,
+          "release",
+          1,
+          ""
+        ],
+        [
+          175,
+          "right",
+          1,
+          ""
+        ],
+        [
+          176,
+          "release",
+          2,
+          ""
+        ],
+        [
+          177,
+          "action",
+          2,
+          ""
+        ],
+        [
+          178,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "deduce",
+      "pattern": "sweep",
+      "feel": "weight",
+      "text": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "notes": true,
+        "deliver": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点票核对，点上方笔记换步。左右选票，上下换步，点「核对」",
+      "trace": [
+        [
+          75,
+          "right",
+          2,
+          ""
+        ],
+        [
+          76,
+          "release",
+          0,
+          ""
+        ],
+        [
+          77,
+          "action",
+          0,
+          ""
+        ],
+        [
+          78,
+          "release",
+          0,
+          ""
+        ],
+        [
+          100,
+          "up",
+          0,
+          ""
+        ],
+        [
+          101,
+          "release",
+          0,
+          ""
+        ],
+        [
+          125,
+          "down",
+          0,
+          ""
+        ],
+        [
+          126,
+          "release",
+          0,
+          ""
+        ],
+        [
+          150,
+          "right",
+          0,
+          ""
+        ],
+        [
+          151,
+          "release",
+          1,
+          ""
+        ],
+        [
+          152,
+          "action",
+          1,
+          ""
+        ],
+        [
+          153,
+          "release",
+          1,
+          ""
+        ],
+        [
+          175,
+          "right",
+          1,
+          ""
+        ],
+        [
+          176,
+          "release",
+          2,
+          ""
+        ],
+        [
+          177,
+          "action",
+          2,
+          ""
+        ],
+        [
+          178,
+          "release",
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "deduce",
+      "pattern": "switch",
+      "feel": "snap",
+      "text": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "notes": true,
+        "deliver": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点票核对，点上方笔记换步。左右选票，上下换步，点「核对」",
+      "trace": [
+        [
+          75,
+          "action",
+          2,
+          ""
+        ],
+        [
+          76,
+          "release",
+          2,
+          ""
+        ],
+        [
+          100,
+          "up",
+          2,
+          ""
+        ],
+        [
+          101,
+          "release",
+          2,
+          ""
+        ],
+        [
+          125,
+          "down",
+          2,
+          ""
+        ],
+        [
+          126,
+          "release",
+          2,
+          ""
+        ],
+        [
+          150,
+          "left",
+          2,
+          ""
+        ],
+        [
+          151,
+          "release",
+          1,
+          ""
+        ],
+        [
+          152,
+          "action",
+          1,
+          ""
+        ],
+        [
+          153,
+          "release",
+          1,
+          ""
+        ],
+        [
+          175,
+          "left",
+          1,
+          ""
+        ],
+        [
+          176,
+          "release",
+          0,
+          ""
+        ],
+        [
+          177,
+          "action",
+          0,
+          ""
+        ],
+        [
+          178,
+          "release",
+          0,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "deduce",
+      "pattern": "switch",
+      "feel": "flow",
+      "text": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "notes": true,
+        "deliver": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点票核对，点上方笔记换步。左右选票，上下换步，点「核对」",
+      "trace": [
+        [
+          75,
+          "action",
+          2,
+          ""
+        ],
+        [
+          76,
+          "release",
+          2,
+          ""
+        ],
+        [
+          100,
+          "up",
+          2,
+          ""
+        ],
+        [
+          101,
+          "release",
+          2,
+          ""
+        ],
+        [
+          125,
+          "down",
+          2,
+          ""
+        ],
+        [
+          126,
+          "release",
+          2,
+          ""
+        ],
+        [
+          150,
+          "left",
+          2,
+          ""
+        ],
+        [
+          151,
+          "release",
+          1,
+          ""
+        ],
+        [
+          152,
+          "action",
+          1,
+          ""
+        ],
+        [
+          153,
+          "release",
+          1,
+          ""
+        ],
+        [
+          175,
+          "left",
+          1,
+          ""
+        ],
+        [
+          176,
+          "release",
+          0,
+          ""
+        ],
+        [
+          177,
+          "action",
+          0,
+          ""
+        ],
+        [
+          178,
+          "release",
+          0,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "deduce",
+      "pattern": "switch",
+      "feel": "weight",
+      "text": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "notes": true,
+        "deliver": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点票核对，点上方笔记换步。左右选票，上下换步，点「核对」",
+      "trace": [
+        [
+          75,
+          "action",
+          2,
+          ""
+        ],
+        [
+          76,
+          "release",
+          2,
+          ""
+        ],
+        [
+          100,
+          "up",
+          2,
+          ""
+        ],
+        [
+          101,
+          "release",
+          2,
+          ""
+        ],
+        [
+          125,
+          "down",
+          2,
+          ""
+        ],
+        [
+          126,
+          "release",
+          2,
+          ""
+        ],
+        [
+          150,
+          "left",
+          2,
+          ""
+        ],
+        [
+          151,
+          "release",
+          1,
+          ""
+        ],
+        [
+          152,
+          "action",
+          1,
+          ""
+        ],
+        [
+          153,
+          "release",
+          1,
+          ""
+        ],
+        [
+          175,
+          "left",
+          1,
+          ""
+        ],
+        [
+          176,
+          "release",
+          0,
+          ""
+        ],
+        [
+          177,
+          "action",
+          0,
+          ""
+        ],
+        [
+          178,
+          "release",
+          0,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "deduce",
+      "pattern": "pulse",
+      "feel": "snap",
+      "text": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "notes": true,
+        "deliver": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点票核对，点上方笔记换步。左右选票，上下换步，点「核对」",
+      "trace": [
+        [
+          75,
+          "left",
+          2,
+          ""
+        ],
+        [
+          76,
+          "release",
+          1,
+          ""
+        ],
+        [
+          77,
+          "action",
+          1,
+          ""
+        ],
+        [
+          78,
+          "release",
+          1,
+          ""
+        ],
+        [
+          100,
+          "up",
+          1,
+          ""
+        ],
+        [
+          101,
+          "release",
+          1,
+          ""
+        ],
+        [
+          125,
+          "down",
+          1,
+          ""
+        ],
+        [
+          126,
+          "release",
+          1,
+          ""
+        ],
+        [
+          150,
+          "left",
+          1,
+          ""
+        ],
+        [
+          151,
+          "release",
+          0,
+          ""
+        ],
+        [
+          152,
+          "action",
+          0,
+          ""
+        ],
+        [
+          153,
+          "release",
+          0,
+          ""
+        ],
+        [
+          175,
+          "right",
+          0,
+          ""
+        ],
+        [
+          176,
+          "release",
+          1,
+          ""
+        ],
+        [
+          177,
+          "action",
+          1,
+          ""
+        ],
+        [
+          178,
+          "release",
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "deduce",
+      "pattern": "pulse",
+      "feel": "flow",
+      "text": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "notes": true,
+        "deliver": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点票核对，点上方笔记换步。左右选票，上下换步，点「核对」",
+      "trace": [
+        [
+          75,
+          "left",
+          2,
+          ""
+        ],
+        [
+          76,
+          "release",
+          1,
+          ""
+        ],
+        [
+          77,
+          "action",
+          1,
+          ""
+        ],
+        [
+          78,
+          "release",
+          1,
+          ""
+        ],
+        [
+          100,
+          "up",
+          1,
+          ""
+        ],
+        [
+          101,
+          "release",
+          1,
+          ""
+        ],
+        [
+          125,
+          "down",
+          1,
+          ""
+        ],
+        [
+          126,
+          "release",
+          1,
+          ""
+        ],
+        [
+          150,
+          "left",
+          1,
+          ""
+        ],
+        [
+          151,
+          "release",
+          0,
+          ""
+        ],
+        [
+          152,
+          "action",
+          0,
+          ""
+        ],
+        [
+          153,
+          "release",
+          0,
+          ""
+        ],
+        [
+          175,
+          "right",
+          0,
+          ""
+        ],
+        [
+          176,
+          "release",
+          1,
+          ""
+        ],
+        [
+          177,
+          "action",
+          1,
+          ""
+        ],
+        [
+          178,
+          "release",
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "engine": "deduce",
+      "pattern": "pulse",
+      "feel": "weight",
+      "text": "点票核对，点上方笔记换步。左右选票，上下换步，空格核对",
+      "available": true,
+      "promised": true,
+      "status": "verified",
+      "checks": {
+        "cancel": true,
+        "drag": true,
+        "blank": true,
+        "first": true,
+        "notes": true,
+        "deliver": true
+      },
+      "failed": [],
+      "instructions": "可直接点选画面。点票核对，点上方笔记换步。左右选票，上下换步，点「核对」",
+      "trace": [
+        [
+          75,
+          "left",
+          2,
+          ""
+        ],
+        [
+          76,
+          "release",
+          1,
+          ""
+        ],
+        [
+          77,
+          "action",
+          1,
+          ""
+        ],
+        [
+          78,
+          "release",
+          1,
+          ""
+        ],
+        [
+          100,
+          "up",
+          1,
+          ""
+        ],
+        [
+          101,
+          "release",
+          1,
+          ""
+        ],
+        [
+          125,
+          "down",
+          1,
+          ""
+        ],
+        [
+          126,
+          "release",
+          1,
+          ""
+        ],
+        [
+          150,
+          "left",
+          1,
+          ""
+        ],
+        [
+          151,
+          "release",
+          0,
+          ""
+        ],
+        [
+          152,
+          "action",
+          0,
+          ""
+        ],
+        [
+          153,
+          "release",
+          0,
+          ""
+        ],
+        [
+          175,
+          "right",
+          0,
+          ""
+        ],
+        [
+          176,
+          "release",
+          1,
+          ""
+        ],
+        [
+          177,
+          "action",
+          1,
+          ""
+        ],
+        [
+          178,
+          "release",
+          1,
+          ""
+        ]
+      ]
+    }
+  ]
+}
