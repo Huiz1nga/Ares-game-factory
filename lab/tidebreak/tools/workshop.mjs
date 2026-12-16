@@ -1,0 +1,16 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {createRequire} from 'node:module'
+const req=createRequire(import.meta.url)
+const {transform}=req('esbuild')
+const base=new URL('../',import.meta.url)
+const read=f=>readFile(new URL(f,base),'utf8')
+const model=(await read('play/pilot-stack.mjs')).replace('export function createPilot','function createPilot')
+if(!model.includes('function buildKite()')||!model.includes('function bake('))throw Error('model internals changed')
+const inspect=(await read('workshop/inspect.mjs')).replace('/*MODEL*/',()=>model)
+const {code}=await transform(inspect,{target:'es2021',minify:true,format:'iife',charset:'utf8'})
+const css=await read('workshop/style.css')
+const doc=(await read('workshop/index.html')).replace('/*WORKSHOP_CSS*/',()=>css).replace('/*APP_JS*/',()=>code.replace(/<\/script/gi,'<\\/script'))
+if(/<script[^>]+src=|<link[^>]+stylesheet|[a-zA-Z]:[\\/]+Users[\\/]/.test(doc))throw Error('unexpected link')
+await mkdir(new URL('release/',base),{recursive:true})
+await writeFile(new URL('release/Stacks.html',base),doc)
+console.log('Stacks.html',Buffer.byteLength(doc))
