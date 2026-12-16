@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><base href="../../game/">
+<title>ALPINE / 07 • mountain landmarks</title><style>body{margin:0;background:#223141}canvas{display:block}</style>
+<canvas id="sheet" width="1800" height="1014"></canvas>
+<script type="module">
+import * as T from './three.module.min.js'
+import {festival} from './festival.js'
+import {terrain,centre,baseY,gap,pilotY,courseFor,baseConfig} from './src/course.js'
+import {createForest} from './alpine-forest.js'
+import {world,mountainImage} from './alpine-world.js'
+import {patterns} from './venue.js'
+import {createSkier} from './alpine-rider.js'
+const low=location.search.includes('low')
+const target=document.querySelector('canvas'),g=target.getContext('2d')
+if(low){target.width=1740;target.height=848}
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'})
+r.setPixelRatio(1);r.setSize(low?504:1260,low?983:708)
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(57,low?435/848:16/9,.075,3850)
+scene.fog=new T.FogExp2(0xbed1ec,.00594)
+const sun=new T.DirectionalLight(0xffcb92,3.19),fill=new T.HemisphereLight(0xc0defd,0xa7b9d8,1.55),rim=new T.DirectionalLight(0xafceff,.61)
+sun.position.set(-36,36,-24);rim.position.set(11,9,9)
+scene.add(sun,fill,rim)
+const mountain=world(T,scene,await mountainImage()),trees=createForest(T,scene,terrain,centre,47,low,(await import('./src/course.js')).narrows)
+const course=courseFor(baseConfig),venue=patterns(scene,low),places=festival(scene,low)
+const skier=createSkier(T);scene.add(skier.root)
+const data={
+  mobile:[0,712,1116,1620],mobilelate:[123,772,1307,1672],
+  ridge:[0,18,52,166],forest:[186,386,412,493],park:[704,734,815,872],
+  lip:[953,1008,1048,1081],ice:[1100,1126,1168,1200],
+  gorge:[1250,1307,1328,1444],village:[1496,1540,1594,1623],finish:[1643,1661,1683,1701],
+  evening:[0,390,732,1102],night:[1498,1610,1640,1690],detail:[18,399,739,1694]
+}
+function snap(d,i,set){
+ const blue=(set==='evening'||set==='night')?1:0,wing=d>=1100&&d<1496,t=d/22
+ const x=centre(d),y=wing?pilotY(d):terrain(x,d),q=(wing?4.24:3.79)+(low?.19:0)
+ const p=wing?Math.atan2(pilotY(d+.6)-pilotY(d-.6),1.2):Math.atan2(terrain(x,d+.5)-terrain(x,d-.5),1)
+ const cy=Math.max(y+(wing?3.16+(low?.044:0):2.03+(low?.073:0)),terrain(x,d-q)+.71)
+ cam.position.set(x,cy,-d+q)
+ cam.rotation.set(-Math.atan2(cy-y-.84,q)+(low?.107:.144),0,0,'YXZ')
+ cam.fov=(wing?63.5:57.1)+(low?17.3:0)
+ if(set==='detail'){
+   const [a,side,off,h]=[[46,1,25.2,5],[437,1,24.32,3.7],[776,1,25.55,4.4],[1707,1,24.2,2.2]][i]
+   cam.lookAt(centre(a)+side*off,baseY(a)+h,-a);cam.fov=32
+ }
+ cam.updateProjectionMatrix()
+ const s={d,c:course,cfg:{scene:blue?'blue':'sunset'},wing}
+ mountain.update(d,t,cam,blue);trees.update(d);venue.update(s,t);places.update(d,t,s,blue)
+ skier.root.position.set(x,y,-d);skier.root.rotation.set(p,0,0);skier.root.visible=set!=='detail'
+ skier.pose({time:t,sport:wing?'wing':'ski',distance:d,speed:22})
+ const fog=gap(d),C=c=>new T.Color(c)
+ scene.fog.color.copy(C(0xbed1ec)).lerp(C(0x9ccbdf),fog).lerp(C(0x505e92),blue);scene.fog.density=(low?.00736:.00594)-fog*.0019
+ sun.intensity=3.19-.91*blue;sun.color.copy(C(0xffcb92)).lerp(C(0xafceff),blue)
+ fill.color.copy(C(0xc0defd)).lerp(C(0x83bcff),blue);fill.groundColor.copy(C(0xa7b9d8)).lerp(C(0x655ca7),blue);fill.intensity=1.55*(1-.26*blue)
+ rim.intensity=.61+.27*blue;rim.color.copy(C(0xafceff)).lerp(C(0xffcb92),blue)
+ r.render(scene,cam)
+ const u=low?i*435:(i%2)*900,v=low?0:Math.floor(i/2)*507
+ g.drawImage(r.domElement,u,v,low?434:899,low?848:506)
+ g.fillStyle='#102136bf';g.fillRect(u+13,v+13,121,25)
+ g.fillStyle='#faf5ee';g.font='600 13px Segoe UI';g.fillText(set.toUpperCase()+'  /  '+d+' m',u+21,v+30)
+}
+window.renderSheet=set=>{data[set].forEach((d,i)=>snap(d,i,set));return r.getContext().getError()}
+window.ready=true
+</script></html>

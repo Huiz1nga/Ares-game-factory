@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>ALPINE / 07 • Rider review</title>
+<style>body{margin:0;background:#b4cfdf;color:#192d40}canvas{display:block}</style>
+<canvas id="sheet" width="1680" height="1050"></canvas>
+<script type="module">
+import * as T from '../../game/three.module.min.js'
+import {createSkier} from '../../game/alpine-rider.js'
+const sheet=document.querySelector('#sheet'),out=sheet.getContext('2d')
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'})
+renderer.setPixelRatio(1);renderer.setSize(840,786)
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(29,560/524,.015,45)
+const rider=createSkier(T);scene.add(rider.root)
+const sun=new T.DirectionalLight(0xffe0bc,3.2);sun.position.set(-3.8,5.1,2.3)
+sun.castShadow=true; sun.shadow.mapSize.set(1536,1536)
+Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:18})
+sun.shadow.bias=-.00018;sun.shadow.normalBias=.012;scene.add(sun)
+const rim=new T.DirectionalLight(0xb9deff,1.63);rim.position.set(3,2,-4);scene.add(rim)
+const fill=new T.HemisphereLight(0xb2d9ff,0xcedce9,1.29);scene.add(fill)
+const ground=new T.Mesh(new T.PlaneGeometry(50,50),new T.ShadowMaterial({opacity:.23,color:0x163658}))
+ground.rotation.x=-Math.PI*.5;ground.position.y=-.002;ground.receiveShadow=true;scene.add(ground)
+const horizon=out.createLinearGradient(0,0,0,524);horizon.addColorStop(0,'#8399ab');horizon.addColorStop(1,'#dae9ee')
+function poseFor(sport,n,set){
+ const base={sport,time:2.36,speed:20,wing:1,distance:6.4,throttle:.48}
+ const moves=[{turn:.81,edge:.85},{turn:-.82,edge:-.86},{preload:.98,turn:.1,edge:.09},
+  {trick:1,flight:.52},{trick:3,flight:.52},{trick:2,flight:.52}]
+ if(set==='turns')return {...base,...moves[n]}
+ if(set==='wing')return {...base,wing:[1,1,.62,.25,0,.93][n],dive:[0,.26,.64,1,.98,.32][n],turn:[0,.19,.55,-.4,0,.67][n],edge:[0,.36,.32,-.52,0,.69][n]}
+ if(set==='bike')return {...base,...[{throttle:0,speed:0},{throttle:1,speed:24},{impact:.7},{flight:.52,throttle:.25},{edge:.93,turn:.86},{edge:-.92,turn:-.98}][n]}
+ if(set==='detail')return {...base,time:1.1}
+ return {...base,...(n>=3?sport==='wing'?{dive:.76,wing:.82,edge:.36,turn:.3}:sport==='bike'?{edge:.61,turn:.53,throttle:.7}:sport==='board'?{trick:1,flight:.47}:{turn:.86,edge:.84}:{})}
+}
+const angles=[[.54,.27,1],[1,.19,.03],[.61,.25,-1],[-.47,.31,1],[-1,.17,-.11],[.64,.48,-1]]
+function draw(sport,set,i,index=i,lineup=false){
+ const w=lineup?420:560,h=524
+ camera.aspect=w/h;camera.updateProjectionMatrix()
+ if(renderer.domElement.width!==w*1.5)renderer.setSize(w*1.5,786)
+
+ const p=poseFor(sport,i,set),wing=sport==='wing',bike=sport==='bike',board=sport==='board',detail=set==='detail'
+ if(lineup&&index<4){
+   if(sport==='ski')Object.assign(p,{edge:.38,turn:.43})
+   if(sport==='board')Object.assign(p,{edge:.37,turn:.25})
+   if(sport==='bike')Object.assign(p,{edge:.22,turn:.22})
+ }
+ rider.pose(p);scene.updateMatrixWorld(true)
+ const box=new T.Box3().makeEmpty()
+ rider.root.traverseVisible(m=>{if(m.geometry){m.geometry.computeBoundingBox();box.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld))}})
+ const mid=box.getCenter(new T.Vector3())
+ if(!wing){mid.x*=.68;mid.z*=.55}
+ let dir=angles[i],length=bike?4.66:wing?4.23:board?3.91:4.19
+ if(wing)dir=[[.33,.68,1],[1,.31,.08],[.64,.58,-1],[.04,1,.23],[-.81,.68,-1],[.28,.32,1]][i]
+ if(set==='turns')dir=[[.41,.29,1],[.24,.28,1],[.96,.12,-.18],[.82,.26,-.44],[-.8,.11,-.02],[-.6,.19,1]][i]
+ if(set==='wing')dir=[[0,1,.01],[.1,.36,1],[.28,.91,1],[0,.92,.15],[.94,.52,.06],[-.63,.75,-.67]][i]
+ if(set==='bike')dir=[[1,.02,.01],[-.22,.26,1],[.47,.14,-1],[-1,.1,0],[.1,.22,-1],[.4,.21,1]][i]
+ if(detail){
+   dir=[[.09,.21,1],[.4,.08,-1],[.9,.17,.54],[.4,.52,1],[1,.21,-.2],[-.4,.21,-1]][i]
+   const node=i===1?rider.root.getObjectByName('Prismatic lens'):rider.root.getObjectByName('Storm shell')
+   mid.copy(node.localToWorld(new T.Vector3(0,i===1?.08:.3,i===1?-.11:.13)))
+   if(i>2)mid.set(0,bike?.52:wing?.86:.23,i===3?.23:i===5?-.32:0)
+   length=i===1?1.12:i<3?1.72:bike?2.92:2.05
+ }
+ if(lineup)dir=[[.26,.32,1],[-.44,.33,1],[.65,.27,1],[.36,.7,1],[.44,.36,-1],[.75,.27,-.48],[-1,.2,-.3],[.05,.99,.38]][index]
+ const d=new T.Vector3(...dir).normalize()
+ if(!detail){
+   // Fit projected vertices, not the local bounding boxes of diagonal limbs.
+   const right=new T.Vector3().crossVectors(camera.up,d).normalize(),up=new T.Vector3().crossVectors(d,right)
+   const tangent=Math.tan(camera.fov*Math.PI/360),q=new T.Vector3()
+   let needed=0
+   rider.root.traverseVisible(m=>{
+     if(!m.geometry)return
+     const pos=m.geometry.attributes.position
+     for(let i=0;i<pos.count;i++){
+       q.fromBufferAttribute(pos,i).applyMatrix4(m.matrixWorld).sub(mid)
+       const forward=q.dot(d),horizontal=Math.abs(q.dot(right))/(tangent*camera.aspect*.93),vertical=Math.abs(q.dot(up))/(tangent*.865)
+       needed=Math.max(needed,forward+Math.max(horizontal,vertical))
+     }
+   })
+   length=needed
+ }
+ camera.position.copy(mid).addScaledVector(d,length);camera.lookAt(mid)
+ ground.visible=!wing&&!p.flight
+ renderer.render(scene,camera)
+ const cols=lineup?4:3,x=index%cols*w,y=Math.floor(index/cols)*525
+ out.save();out.translate(x,y);out.fillStyle=horizon;out.fillRect(0,0,w,525)
+ out.drawImage(renderer.domElement,0,0,w-1,524)
+ out.fillStyle='#203a4c';out.font='600 12px Segoe UI';out.fillText('ALPINE  /  07      '+sport.toUpperCase()+'     '+set.toUpperCase()+'  0'+(i+1),17,25)
+ out.restore()
+ const a=out.getImageData(x+2,y+36,w-4,485).data,density=new Uint32Array(256)
+ let count=0
+ for(let k=0;k<a.length;k+=16){
+   const v=Math.round(.2126*a[k]+.7152*a[k+1]+.0722*a[k+2]);density[v]++;count++
+ }
+ function quantile(q){let n=0;for(let k=0;k<256;k++){n+=density[k];if(n>=count*q)return k}}
+ return {pose:p,screenLuma:[quantile(.05),quantile(.5),quantile(.95)],bounds:[box.min.toArray(),box.max.toArray()],draws:renderer.info.render.calls,triangles:renderer.info.render.triangles}
+}
+window.renderSheet=(sport,set='motion')=>sport==='lineup'?
+  ['ski','board','bike','wing','ski','board','bike','wing'].map((s,i)=>draw(s,i===5?'turns':i===6?'bike':'motion',i<4?0:i===4?5:i===5?3:i===6?3:4,i,true)):
+  Array.from({length:6},(_,i)=>draw(sport,set,i))
+window.renderSheet('ski')
+window.ready=true
+</script></html>
