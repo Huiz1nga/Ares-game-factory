@@ -7,6 +7,11 @@
     "node": ">=24"
   },
   "scripts": {
+    "parabox:check": "node integration/parabox/release.mjs --check",
+    "parabox:candidate": "node integration/parabox/release.mjs --candidate",
+    "parabox:prepare": "node integration/parabox/release.mjs",
+    "parabox:submit": "node integration/parabox/release.mjs --submit",
+    "parabox:verify": "node integration/parabox/verify.mjs",
     "start": "node tools/start.mjs",
     "test:highlights": "node --test checks/highlights/*.test.mjs checks/phase5b/*.test.mjs studio/highlights/share/*.test.mjs studio/highlights/portable/*.test.mjs library/next-dna/*.test.mjs studio/orchard/tests/*.test.mjs && node checks/capture-highlights.mjs && node studio/highlights/editorial/verify.mjs --reels",
     "test:highlights-ui": "node checks/highlights/guide.mjs && node checks/highlights/flow.mjs && node checks/highlights/modes.mjs && node checks/clip-takeover/browser.mjs",
@@ -47,7 +52,9 @@
     "check:all": "npm run check:team && npm test && npm run test:forge && npm run test:weave"
   },
   "devDependencies": {
+    "ajv": "8.20.0",
     "esbuild": "0.28.2",
+    "fflate": "0.8.4",
     "playwright": "1.65.2"
   }
 }

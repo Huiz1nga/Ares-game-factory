@@ -6,6 +6,8 @@
 
 ## 三款首发游戏
 
+[Parabox 自动交接](integration/parabox/README.md)提供三款游戏的打包、清单校验、六个入口的浏览器实测和子模块补丁。完整安装依赖和浏览器后，在已同步的 Ares main 上执行 `npm run parabox:prepare`，默认不向 Parabox 写入。
+
 [源码与接手说明](games/flagships/README.md)涵盖 [09 燃雪山脊](games/flagships/09-alpine-world/)、[10 回声车场](games/flagships/10-echo-crash/) 和 [11 金野突围](games/flagships/11-golden-field/)。拉取后双击 `games/flagships/index.html` 就能离线试玩。只做单款优化时，可按接手说明只下载对应目录。下方平台入口仍保留原先的联调版本。
 
 ## 第一次运行

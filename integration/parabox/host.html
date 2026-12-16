@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>造场 · 三款游戏联调</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101216;color:#eef1f4;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1580px;margin:auto;padding:20px 3vw 16px}header,nav,footer,.bar,.tools,.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer,.bar{justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid #2c3037}header strong{font-size:18px;letter-spacing:1.6px}header b{color:#ffb46f;font:700 13px monospace;letter-spacing:.12em;margin-right:12px}header span{color:#b0bac6}button{padding:8px 15px;border:1px solid #39404b;border-radius:8px;color:#e5eaf0;background:#1d2129;font:inherit;cursor:pointer;min-height:40px}button[aria-pressed=true]{color:#17181b;background:#ffbe82;border-color:#ffbe82;font-weight:650}button:disabled{opacity:.42;cursor:default}button:hover:not(:disabled),button:focus-visible{border-color:#ffbe82}button:focus-visible{outline:2px solid #ffbe82;outline-offset:3px}nav button{border:0;background:none}h1{font-size:22px;line-height:1.25;margin:0 10px 0 0}.bar{margin:16px 0 13px}small,footer,p{color:#acb5c0;font-size:13px}p{margin:8px 0}.grid{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:15px}.switch button{font-size:13px;min-height:34px;padding:5px 12px}.switch button[aria-pressed=true]{color:#ffc285;background:#322921;border-color:#865e42}
+#stage{position:relative;display:grid;place-items:center;background:#080a0d;border-radius:12px;overflow:hidden;aspect-ratio:16/9;max-height:calc(100dvh - 230px);min-height:290px;width:100%;align-self:start}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#message{padding:16px;text-align:center}.tools{margin:13px 0}.tools small{margin-left:auto}aside{background:#181b21;border:1px solid #2d323a;border-radius:12px;padding:17px;display:flex;flex-direction:column;gap:3px}aside b{font:600 12px monospace;color:#a9b6c5;letter-spacing:.08em}#status{font-size:17px;font-weight:640;color:#98e4c7}#events{list-style:none;padding:11px 0;margin:9px 0;border-top:1px solid #2c323b;font:12px/1.9 monospace;color:#adb8c6}#events li:last-child{color:#ffbe82}#digest{margin-top:auto;overflow-wrap:anywhere}footer{border-top:1px solid #292f38;padding-top:12px;margin-top:10px;font-size:12px}#retry{color:#ffc185}button[hidden]{display:none}
+@media(max-width:880px){main{padding:12px 3vw}header{gap:12px;padding-bottom:10px}.grid{grid-template-columns:1fr}.bar{margin:12px 0}h1{font-size:19px}.bar>small{display:none}button,nav button{padding:7px 11px}#stage{aspect-ratio:16/10;min-height:300px;max-height:68dvh}aside{padding:12px}#events{margin:3px 0;max-height:128px;overflow:auto}#digest{margin-top:0}.tools small{width:100%;margin:0}nav{gap:2px}header strong{font-size:15px}}@media(max-width:520px){#stage{aspect-ratio:9/12}h1{display:none}.tools{gap:5px;margin:8px 0}}
+</style>
+<main>
+<header><strong><b>ARES　/　造场</b>游戏联调</strong><nav id="games" aria-label="选择游戏"></nav></header>
+<div class="bar"><div class="switch"><h1 id="title"></h1><div class="switch" id="modes" aria-label="选择启动模式"></div></div><small id="version"></small></div>
+<div class="grid"><div>
+<section id="stage"><span id="message">正在读取游戏…</span></section>
+<div class="tools"><button id="pause" disabled>暂停</button><button id="restart" disabled>重开</button><button id="quit" disabled>退出</button><button id="retry" hidden>重试</button><small id="help"></small></div>
+</div>
+<aside><b>SESSION　/　会话</b><output id="status" aria-live="polite">初始化</output><small id="counter"></small><ol id="events"></ol><small id="digest"></small><small id="size"></small></aside>
+</div>
+<footer><span id="source"></span><span>Parabox 清单草案 0.1　·　联调环境不计入正式游玩记录</span></footer>
+</main>
+<!--HOST-->
+</html>
